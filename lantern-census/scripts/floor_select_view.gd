@@ -66,7 +66,8 @@ const COLUMBARIUM_AWNING := Color(0.46, 0.44, 0.48)
 const LOCULUS_AWNING := Color(0.28, 0.38, 0.34)
 const ARCOSOLIUM_AWNING := Color(0.46, 0.32, 0.24)
 const CUBICULUM_AWNING := Color(0.62, 0.54, 0.40)
-const WINDOW_W := 4272.0
+const HYPOGEUM_AWNING := Color(0.36, 0.48, 0.42)
+const WINDOW_W := 4348.0
 
 var notice_label: Label
 var purse_label: Label
@@ -284,6 +285,8 @@ func _awning_for(floor_id: String) -> Color:
 		return ARCOSOLIUM_AWNING
 	if floor_id == "cubiculum":
 		return CUBICULUM_AWNING
+	if floor_id == "hypogeum":
+		return HYPOGEUM_AWNING
 	return CHART_AWNING
 
 
