@@ -283,7 +283,11 @@ func _run() -> void:
 	_test_wing56_lessons()
 	_test_wing57_lessons()
 	_test_wing58_lessons()
+	_test_ballpeen_splits_behind_and_right()
+	_test_ballpeen_refuses_left_right_and_behind()
+	_test_ballpeen_blocked_does_not_spill()
 	_test_wing59_lessons()
+	_test_wing60_lessons()
 	_test_game_object()
 
 
@@ -1138,7 +1142,7 @@ func _arm_lane(pattern: Array) -> Dictionary:
 
 func _test_rooms() -> void:
 	var catalog := Rooms.all()
-	check(catalog.size() == 472, "fifty-nine wings have 472 rooms")
+	check(catalog.size() == 480, "sixty wings have 480 rooms")
 	check(catalog[0].name == "Haul" and catalog[7].name == "Two Orders", "rooms 1 through 8 stay the first wing")
 	check(catalog[8].name == "Straight" and catalog[15].name == "Balance", "rooms 9 through 16 are the second wing")
 	check(catalog[16].name == "Span" and catalog[23].name == "Ledger", "rooms 17 through 24 are the third wing")
@@ -1198,6 +1202,7 @@ func _test_rooms() -> void:
 	check(catalog[448].name == "Header Step" and catalog[455].name == "Header Hold", "rooms 449 through 456 are the fifty-seventh wing")
 	check(catalog[456].name == "Crosspeen Step" and catalog[463].name == "Crosspeen Hold", "rooms 457 through 464 are the fifty-eighth wing")
 	check(catalog[464].name == "Sethammer Step" and catalog[471].name == "Sethammer Hold", "rooms 465 through 472 are the fifty-ninth wing")
+	check(catalog[472].name == "Ballpeen Step" and catalog[479].name == "Ballpeen Hold", "rooms 473 through 480 are the sixtieth wing")
 	for index in catalog.size():
 		var bridge_count := int(catalog[index].budget.get(Rules.Kind.BRIDGE, 0))
 		var grate_count := int(catalog[index].budget.get(Rules.Kind.GRATE, 0))
@@ -1256,6 +1261,9 @@ func _test_rooms() -> void:
 		var header_count := int(catalog[index].budget.get(Rules.Kind.HEADER, 0))
 		var crosspeen_count := int(catalog[index].budget.get(Rules.Kind.CROSSPEEN, 0))
 		var sethammer_count := int(catalog[index].budget.get(Rules.Kind.SETHAMMER, 0))
+		var ballpeen_count := int(catalog[index].budget.get(Rules.Kind.BALLPEEN, 0))
+		if index < 472:
+			check(ballpeen_count == 0, "room %d does not use the ballpeen" % (index + 1))
 		if index < 464:
 			check(sethammer_count == 0, "room %d does not use the sethammer" % (index + 1))
 		if index < 456:
@@ -2935,8 +2943,66 @@ func _test_rooms() -> void:
 			check(drop_count == 0, "room %d does not use the drop" % (index + 1))
 			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
 			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
-		else:
+		elif index < 472:
 			check(sethammer_count >= 1, "room %d depends on the sethammer" % (index + 1))
+			check(ballpeen_count == 0, "room %d does not use the ballpeen" % (index + 1))
+			check(crosspeen_count == 0, "room %d does not use the crosspeen" % (index + 1))
+			check(header_count == 0, "room %d does not use the header" % (index + 1))
+			check(rounder_count == 0, "room %d does not use the rounder" % (index + 1))
+			check(creaser_count == 0, "room %d does not use the creaser" % (index + 1))
+			check(stake_count == 0, "room %d does not use the stake" % (index + 1))
+			check(mandrel_count == 0, "room %d does not use the mandrel" % (index + 1))
+			check(pritchel_count == 0, "room %d does not use the pritchel" % (index + 1))
+			check(bick_count == 0, "room %d does not use the bick" % (index + 1))
+			check(sledge_count == 0, "room %d does not use the sledge" % (index + 1))
+			check(anvil_count == 0, "room %d does not use the anvil" % (index + 1))
+			check(snap_count == 0, "room %d does not use the snap" % (index + 1))
+			check(bolster_count == 0, "room %d does not use the bolster" % (index + 1))
+			check(sett_count == 0, "room %d does not use the sett" % (index + 1))
+			check(punch_count == 0, "room %d does not use the punch" % (index + 1))
+			check(drift_count == 0, "room %d does not use the drift" % (index + 1))
+			check(flatter_count == 0, "room %d does not use the flatter" % (index + 1))
+			check(swage_count == 0, "room %d does not use the swage" % (index + 1))
+			check(fuller_count == 0, "room %d does not use the fuller" % (index + 1))
+			check(hardie_count == 0, "room %d does not use the hardie" % (index + 1))
+			check(breast_count == 0, "room %d does not use the breast" % (index + 1))
+			check(gauge_count == 0, "room %d does not use the gauge" % (index + 1))
+			check(trashboard_count == 0, "room %d does not use the trashboard" % (index + 1))
+			check(bridle_count == 0, "room %d does not use the bridle" % (index + 1))
+			check(jointer_count == 0, "room %d does not use the jointer" % (index + 1))
+			check(wrest_count == 0, "room %d does not use the wrest" % (index + 1))
+			check(throat_count == 0, "room %d does not use the throat" % (index + 1))
+			check(point_count == 0, "room %d does not use the point" % (index + 1))
+			check(shin_count == 0, "room %d does not use the shin" % (index + 1))
+			check(frog_count == 0, "room %d does not use the frog" % (index + 1))
+			check(sole_count == 0, "room %d does not use the sole" % (index + 1))
+			check(hake_count == 0, "room %d does not use the hake" % (index + 1))
+			check(beam_count == 0, "room %d does not use the beam" % (index + 1))
+			check(clevis_count == 0, "room %d does not use the clevis" % (index + 1))
+			check(stilt_count == 0, "room %d does not use the stilt" % (index + 1))
+			check(heel_count == 0, "room %d does not use the heel" % (index + 1))
+			check(slade_count == 0, "room %d does not use the slade" % (index + 1))
+			check(landside_count == 0, "room %d does not use the landside" % (index + 1))
+			check(moldboard_count == 0, "room %d does not use the moldboard" % (index + 1))
+			check(coulter_count == 0, "room %d does not use the coulter" % (index + 1))
+			check(share_count == 0, "room %d does not use the share" % (index + 1))
+			check(prong_count == 0, "room %d does not use the prong" % (index + 1))
+			check(fork_count == 0, "room %d does not use the fork" % (index + 1))
+			check(harrow_count == 0, "room %d does not use the harrow" % (index + 1))
+			check(hoe_count == 0, "room %d does not use the hoe" % (index + 1))
+			check(rake_count == 0, "room %d does not use the rake" % (index + 1))
+			check(shed_count == 0, "room %d does not use the shed" % (index + 1))
+			check(slip_count == 0, "room %d does not use the slip" % (index + 1))
+			check(pass_count == 0, "room %d does not use the pass" % (index + 1))
+			check(twin_count == 0, "room %d does not use the twin" % (index + 1))
+			check(dwell_count == 0, "room %d does not use the dwell" % (index + 1))
+			check(lift_count == 0, "room %d does not use the lift" % (index + 1))
+			check(drop_count == 0, "room %d does not use the drop" % (index + 1))
+			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
+			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
+		else:
+			check(ballpeen_count >= 1, "room %d depends on the ballpeen" % (index + 1))
+			check(sethammer_count == 0, "room %d does not use the sethammer" % (index + 1))
 			check(crosspeen_count == 0, "room %d does not use the crosspeen" % (index + 1))
 			check(header_count == 0, "room %d does not use the header" % (index + 1))
 			check(rounder_count == 0, "room %d does not use the rounder" % (index + 1))
@@ -6423,6 +6489,46 @@ func _test_game_object() -> void:
 	check(main._kind_for_key(KEY_F1) == Rules.Kind.DRIFT, "F1 stays the drift beside the sethammer")
 	check(main._kind_for_key(KEY_PAGEUP) == Rules.Kind.FLATTER, "Page Up stays the flatter beside the sethammer")
 	check(main._kind_for_key(KEY_F) == -1, "F stays a control beside the sethammer")
+	check(main._kind_for_key(KEY_F17) == Rules.Kind.BALLPEEN, "F17 selects the ballpeen")
+	check(main._key_label(Rules.Kind.BALLPEEN) == "F17", "ballpeen key is F17")
+	check(Rules.KIND_NAME[Rules.Kind.BALLPEEN] == "Ballpeen", "the tray labels the ballpeen")
+	check(main._tray_count_line(Rules.Kind.BALLPEEN, 1) == "1 ahead", "the ballpeen count reads 1 ahead")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F16", "ballpeen does not take the sethammer key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F15", "ballpeen does not take the crosspeen key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F14", "ballpeen does not take the header key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F13", "ballpeen does not take the rounder key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F12", "ballpeen does not take the creaser key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F11", "ballpeen does not take the stake key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F10", "ballpeen does not take the mandrel key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F9", "ballpeen does not take the pritchel key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F8", "ballpeen does not take the bick key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F7", "ballpeen does not take the sledge key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F6", "ballpeen does not take the anvil key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F5", "ballpeen does not take the snap key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F4", "ballpeen does not take the bolster key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F3", "ballpeen does not take the sett key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F2", "ballpeen does not take the punch key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "F1", "ballpeen does not take the drift key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "Page Up", "ballpeen does not take the flatter key")
+	check(main._key_label(Rules.Kind.BALLPEEN) != "f", "ballpeen does not take F")
+	check(main._kind_for_key(KEY_F16) == Rules.Kind.SETHAMMER, "F16 stays the sethammer beside the ballpeen")
+	check(main._kind_for_key(KEY_F15) == Rules.Kind.CROSSPEEN, "F15 stays the crosspeen beside the ballpeen")
+	check(main._kind_for_key(KEY_F14) == Rules.Kind.HEADER, "F14 stays the header beside the ballpeen")
+	check(main._kind_for_key(KEY_F13) == Rules.Kind.ROUNDER, "F13 stays the rounder beside the ballpeen")
+	check(main._kind_for_key(KEY_F12) == Rules.Kind.CREASER, "F12 stays the creaser beside the ballpeen")
+	check(main._kind_for_key(KEY_F11) == Rules.Kind.STAKE, "F11 stays the stake beside the ballpeen")
+	check(main._kind_for_key(KEY_F10) == Rules.Kind.MANDREL, "F10 stays the mandrel beside the ballpeen")
+	check(main._kind_for_key(KEY_F9) == Rules.Kind.PRITCHEL, "F9 stays the pritchel beside the ballpeen")
+	check(main._kind_for_key(KEY_F8) == Rules.Kind.BICK, "F8 stays the bick beside the ballpeen")
+	check(main._kind_for_key(KEY_F7) == Rules.Kind.SLEDGE, "F7 stays the sledge beside the ballpeen")
+	check(main._kind_for_key(KEY_F6) == Rules.Kind.ANVIL, "F6 stays the anvil beside the ballpeen")
+	check(main._kind_for_key(KEY_F5) == Rules.Kind.SNAP, "F5 stays the snap beside the ballpeen")
+	check(main._kind_for_key(KEY_F4) == Rules.Kind.BOLSTER, "F4 stays the bolster beside the ballpeen")
+	check(main._kind_for_key(KEY_F3) == Rules.Kind.SETT, "F3 stays the sett beside the ballpeen")
+	check(main._kind_for_key(KEY_F2) == Rules.Kind.PUNCH, "F2 stays the punch beside the ballpeen")
+	check(main._kind_for_key(KEY_F1) == Rules.Kind.DRIFT, "F1 stays the drift beside the ballpeen")
+	check(main._kind_for_key(KEY_PAGEUP) == Rules.Kind.FLATTER, "Page Up stays the flatter beside the ballpeen")
+	check(main._kind_for_key(KEY_F) == -1, "F stays a control beside the ballpeen")
 	check(main._kind_for_key(KEY_COMMA) == Rules.Kind.TWIN, "comma stays on the twin beside the pass")
 	check(main._kind_for_key(KEY_MINUS) == Rules.Kind.ARM, "minus stays on the arm beside the pass")
 	check(main._kind_for_key(KEY_EQUAL) == Rules.Kind.DROP, "equals stays on the drop beside the pass")
@@ -6497,6 +6603,7 @@ func _test_game_object() -> void:
 	check(not main.is_unlocked(449), "room 449 stays locked until room 448 is cleared")
 	check(not main.is_unlocked(457), "room 457 stays locked until room 456 is cleared")
 	check(not main.is_unlocked(465), "room 465 stays locked until room 464 is cleared")
+	check(not main.is_unlocked(473), "room 473 stays locked until room 472 is cleared")
 	check(not main.testing_select(8), "locked room 9 cannot be selected")
 	check(main.testing_select(0), "room 1 can be selected")
 	var before: int = main.testing_tray(Rules.Kind.BELT)
@@ -6732,7 +6839,11 @@ func _test_game_object() -> void:
 			check(not main.is_unlocked(466), "room 466 stays locked until room 465 is cleared")
 		if index == 471:
 			check(main.is_unlocked(472), "clearing room 471 unlocks room 472")
-			check(not main.is_unlocked(473), "there is no room 473")
+			check(main.is_unlocked(473), "clearing room 472 unlocks room 473")
+			check(not main.is_unlocked(474), "room 474 stays locked until room 473 is cleared")
+		if index == 479:
+			check(main.is_unlocked(480), "clearing room 479 unlocks room 480")
+			check(not main.is_unlocked(481), "there is no room 481")
 	check(main.is_unlocked(72), "clearing room 71 unlocks room 72")
 	check(main.is_unlocked(80), "clearing room 79 unlocks room 80")
 	check(main.is_unlocked(88), "clearing room 87 unlocks room 88")
@@ -6828,8 +6939,10 @@ func _test_game_object() -> void:
 	check(main.is_unlocked(464), "clearing room 463 unlocks room 464")
 	check(main.is_unlocked(465), "clearing room 464 unlocks room 465")
 	check(main.is_unlocked(472), "clearing room 471 unlocks room 472")
-	check(not main.is_unlocked(473), "there is no room 473 to unlock")
-	check(not main.testing_select(472), "room select rejects an unknown room")
+	check(main.is_unlocked(473), "clearing room 472 unlocks room 473")
+	check(main.is_unlocked(480), "clearing room 479 unlocks room 480")
+	check(not main.is_unlocked(481), "there is no room 481 to unlock")
+	check(not main.testing_select(480), "room select rejects an unknown room")
 	_check_window(main)
 	main.queue_free()
 
@@ -7536,7 +7649,7 @@ func _check_window(main) -> void:
 	check(main.testing_select(103), "select the shed side bin to measure the window")
 	var shed_lay: Dictionary = main._layout()
 	var size: Vector2 = shed_lay.size
-	check(size.x == 1491.0 and size.y == 720.0, "the window is 1491 by 720 (%s)" % size)
+	check(size.x == 1516.0 and size.y == 720.0, "the window is 1516 by 720 (%s)" % size)
 	_check_tray_fits(shed_lay, "shed side bin")
 	var shed_tab: Rect2 = shed_lay.tabs[103]
 	check(shed_tab.position.y + shed_tab.size.y < (shed_lay.play as Rect2).position.y, "the shed room tab stays above the board")
@@ -8377,13 +8490,36 @@ func _check_window(main) -> void:
 	var sethammer_held_tab: Rect2 = sethammer_held_lay.tabs[471]
 	check(sethammer_held_tab.position.y + sethammer_held_tab.size.y < (sethammer_held_lay.play as Rect2).position.y, "the sethammer hold tab stays above the board")
 	check(sethammer_tab.position.y + sethammer_tab.size.y < (sethammer_held_lay.play as Rect2).position.y, "the sethammer step tab stays above the board beside the sethammer hold")
-	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	check(main.testing_select(472), "select ballpeen step to measure the ballpeen window")
+	var ballpeen_lay: Dictionary = main._layout()
+	_check_tray_fits(ballpeen_lay, "ballpeen step")
+	var ballpeen_tab: Rect2 = ballpeen_lay.tabs[472]
+	check(ballpeen_tab.position.y + ballpeen_tab.size.y < (ballpeen_lay.play as Rect2).position.y, "the ballpeen room tab stays above the board")
+	check(sethammer_held_tab.position.y + sethammer_held_tab.size.y < (ballpeen_lay.play as Rect2).position.y, "the sethammer hold tab stays above the board beside the ballpeen")
+	check(absf(ballpeen_tab.size.y - 7.0) < 0.01, "the ballpeen tab is 7 px tall (%s)" % ballpeen_tab.size.y)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 48, "the sixtieth wing fills the forty-eighth row")
+	check(main.testing_pickup(3, 2), "pickup returns the room 473 ballpeen")
+	check(main.testing_tray(Rules.Kind.BALLPEEN) == 1, "room 473 tray holds one ballpeen")
+	check(Rules.KIND_NAME[Rules.Kind.BALLPEEN] == "Ballpeen", "room 473 tray labels the ballpeen")
+	check(main._tray_count_line(Rules.Kind.BALLPEEN, 1) == "1 ahead", "room 473 tray shows 1 ahead")
+	check(main._key_label(Rules.Kind.BALLPEEN) == "F17", "room 473 tray shows the ballpeen key")
+	check(main.testing_select(473), "select still ballpeen to measure a six-row board")
+	var ballpeen_still_lay: Dictionary = main._layout()
+	_check_tray_fits(ballpeen_still_lay, "ballpeen still")
+	check(float(ballpeen_still_lay.cell) >= 15.0, "a six-row cell stays at least 15 px beside the ballpeen (%s)" % ballpeen_still_lay.cell)
+	check(main.testing_select(479), "select the ballpeen hold to measure the window")
+	var ballpeen_held_lay: Dictionary = main._layout()
+	_check_tray_fits(ballpeen_held_lay, "ballpeen held")
+	var ballpeen_held_tab: Rect2 = ballpeen_held_lay.tabs[479]
+	check(ballpeen_held_tab.position.y + ballpeen_held_tab.size.y < (ballpeen_held_lay.play as Rect2).position.y, "the ballpeen hold tab stays above the board")
+	check(ballpeen_tab.position.y + ballpeen_tab.size.y < (ballpeen_held_lay.play as Rect2).position.y, "the ballpeen step tab stays above the board beside the ballpeen hold")
+	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var footer_size: Vector2 = main.font.get_string_size(footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
 	var footer_w := footer_size.x
 	check(footer_w <= size.x - 48.0, "the footer fits the window (%s px)" % footer_w)
 	check(footer_w > 600.0, "the footer stays readable (%s px)" % footer_w)
 	var tab_w: float = shed_lay.tabs[0].size.x
-	check(absf(tab_w - 137.1) < 0.01, "the room tab is 137.1 px wide (%s)" % tab_w)
+	check(absf(tab_w - 139.6) < 0.01, "the room tab is 139.6 px wide (%s)" % tab_w)
 	var worst := ""
 	var worst_w := 0.0
 	for room in Rooms.all():
@@ -8447,6 +8583,7 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 	var saw_header := false
 	var saw_crosspeen := false
 	var saw_sethammer := false
+	var saw_ballpeen := false
 	for slot in lay.tray:
 		var rect: Rect2 = slot.rect
 		check(rect.position.x >= 0.0 and rect.position.y >= play.position.y + play.size.y, "%s tray stays below the board" % label)
@@ -8545,6 +8682,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 			saw_crosspeen = true
 		if int(slot.kind) == Rules.Kind.SETHAMMER:
 			saw_sethammer = true
+		if int(slot.kind) == Rules.Kind.BALLPEEN:
+			saw_ballpeen = true
 	if label.begins_with("shed"):
 		check(saw_shed, "the shed tray slot is on the shed room")
 	elif label.begins_with("hoe"):
@@ -8611,6 +8750,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 		check(saw_punch, "the punch tray slot is on the punch room")
 	elif label.begins_with("sethammer"):
 		check(saw_sethammer, "the sethammer tray slot is on the sethammer room")
+	elif label.begins_with("ballpeen"):
+		check(saw_ballpeen, "the ballpeen tray slot is on the ballpeen room")
 	elif label.begins_with("sett"):
 		check(saw_sett, "the sett tray slot is on the sett room")
 	elif label.begins_with("bolster"):
@@ -22901,3 +23042,245 @@ func _test_wing59_lessons() -> void:
 	check(not held_bick.quota_ok, "sethammer hold's bick misses because the plate does not step through the left source (%s)" % held_bick.text)
 	check(not held_sledge.quota_ok, "sethammer hold's sledge misses because the plate goes right into the wall (%s)" % held_sledge.text)
 	check(not held_breast.quota_ok, "sethammer hold's breast misses because the plate goes forward into the wall (%s)" % held_breast.text)
+
+func _test_ballpeen_splits_behind_and_right() -> void:
+	var open := {
+		"id": 0, "name": "open ballpeen", "blurb": "", "rule": "", "w": 6, "h": 5,
+		"sources": [Rooms.source(3, 2, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(2, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(1, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(4, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var placed := [Rooms.piece(Rules.Kind.BALLPEEN, 2, 2, Rules.Dir.EAST)]
+	var sent := World.simulate(open, placed, 8)
+	var punch := World.simulate(open, [Rooms.piece(Rules.Kind.PUNCH, 2, 2, Rules.Dir.EAST)], 8)
+	check(_trace(sent) == "5:1,2:0|5:2,3:1", "an open ballpeen sends the waiter behind and the arrival right, got %s" % _trace(sent))
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.SETHAMMER, 2, 2, Rules.Dir.EAST)], 8)) == "5:1,2:0|5:2,1:1", "an open sethammer sends the arrival left")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.CROSSPEEN, 2, 2, Rules.Dir.EAST)], 8)) == "5:2,3:0|5:2,1:1", "an open crosspeen sends the waiter right and the arrival left")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.HEADER, 2, 2, Rules.Dir.EAST)], 8)) == "5:2,1:0|5:2,3:1", "an open header sends the waiter left and the arrival right")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.ROUNDER, 2, 2, Rules.Dir.EAST)], 8)) == "5:2,1:0|5:4,2:1", "an open rounder steps the arrival forward through the ahead source")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.CREASER, 2, 2, Rules.Dir.EAST)], 8)) == "5:4,2:0|5:2,3:1", "an open creaser steps the waiter forward and sends the arrival right")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.ANVIL, 2, 2, Rules.Dir.EAST)], 8)) == "5:4,2:0|5:2,3:1", "an open anvil steps the waiter forward and sends the arrival right")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.STAKE, 2, 2, Rules.Dir.EAST)], 8)) == "5:2,3:0|5:4,2:1", "an open stake steps the waiter right and the arrival forward")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.MANDREL, 2, 2, Rules.Dir.EAST)], 8)) == "5:2,1:0|5:2,3:1", "an open mandrel sends the waiter left and the arrival right without a source step")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.PRITCHEL, 2, 2, Rules.Dir.EAST)], 8)) == "5:2,3:0|5:2,1:1", "an open pritchel sends the waiter right and the arrival left without stepping the arrival")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.BICK, 2, 2, Rules.Dir.EAST)], 8)) == "5:1,2:0|5:2,1:1", "an open bick sends the waiter behind and the arrival left without stepping the arrival")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.SLEDGE, 2, 2, Rules.Dir.EAST)], 8)) == "5:1,2:0|5:2,3:1", "an open sledge shares the behind and right lane without stepping the arrival")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.BREAST, 2, 2, Rules.Dir.EAST)], 8)) == "5:1,2:0|5:4,2:1", "an open breast steps the arrival forward through the ahead source")
+	check(_trace(punch).is_empty() and punch.world.machines[Vector2i(2, 2)].hold == Rules.Mat.ORE and int(punch.world.sources[0].pending) == Rules.Mat.INGOT, "a punch holds because it does not step the plate through the ahead source")
+	var step := {
+		"id": 0, "name": "ballpeen step lane", "blurb": "", "rule": "", "w": 6, "h": 6,
+		"sources": [
+			Rooms.source(3, 2, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(1, 2, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(2, 3, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(0, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(4, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var stepped := World.simulate(step, placed, 8)
+	var again := World.simulate(step, placed, 16)
+	var held_sledge := World.simulate(step, [Rooms.piece(Rules.Kind.SLEDGE, 2, 2, Rules.Dir.EAST)], 8)
+	var stepped_sethammer := World.simulate(step, [Rooms.piece(Rules.Kind.SETHAMMER, 2, 2, Rules.Dir.EAST)], 8)
+	check(_trace(stepped) == "5:0,2:0|5:2,4:1", "a ballpeen steps the waiter behind and the arrival right, got %s" % _trace(stepped))
+	check(_trace(again) == "5:0,2:0|5:2,4:1|13:0,2:0|13:2,4:1", "the next ballpeen pair repeats the behind and right split, got %s" % _trace(again))
+	check(_trace(held_sledge).is_empty() and held_sledge.world.machines[Vector2i(2, 2)].hold == Rules.Mat.ORE and int(held_sledge.world.sources[0].pending) == Rules.Mat.INGOT, "a sledge holds because it does not step the arrival through the right source")
+	check(_trace(stepped_sethammer) == "5:0,2:0|5:2,1:1", "a sethammer steps behind and sends the arrival left, got %s" % _trace(stepped_sethammer))
+	var south := {
+		"id": 0, "name": "south ballpeen", "blurb": "", "rule": "", "w": 6, "h": 6,
+		"sources": [Rooms.source(2, 3, Rules.Dir.NORTH, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(3, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(1, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var turned := World.simulate(south, [Rooms.piece(Rules.Kind.BALLPEEN, 2, 2, Rules.Dir.SOUTH)], 8)
+	check(_trace(turned) == "5:2,1:0|5:1,2:1", "a south ballpeen still sends the waiter behind and the arrival right, got %s" % _trace(turned))
+	var lone := {
+		"id": 0, "name": "lone", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.ORE], 4)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var waiting := World.simulate(lone, [Rooms.piece(Rules.Kind.BALLPEEN, 1, 1, Rules.Dir.EAST)], 3)
+	check(waiting.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and waiting.trace.is_empty(), "one ore stays in the ballpeen")
+	var same := {
+		"id": 0, "name": "same", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.ORE], 1)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var refused := World.simulate(same, [Rooms.piece(Rules.Kind.BALLPEEN, 1, 1, Rules.Dir.EAST)], 6)
+	check(refused.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and int(refused.world.sources[0].pending) == Rules.Mat.ORE, "the same material does not release a ballpeen")
+
+
+func _test_ballpeen_refuses_left_right_and_behind() -> void:
+	var left_side := {
+		"id": 0, "name": "ballpeen left", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 0, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(2, 1, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.BALLPEEN, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.PLATE, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.EAST)], 4)
+	var board_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.BALLPEEN, 1, 1, Rules.Dir.EAST)], 4)
+	check(int(belt_left.counts[Rules.Mat.PLATE]) >= 1, "a belt takes a plate from the left of the ballpeen cell, got %s" % _trace(belt_left))
+	check(int(board_left.counts[Rules.Mat.PLATE]) == 0 and int(board_left.world.sources[0].pending) == Rules.Mat.PLATE, "a ballpeen refuses that same plate from the left")
+	var right_side := {
+		"id": 0, "name": "ballpeen right", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 2, Rules.Dir.NORTH, [Rules.Mat.INGOT], 1)],
+		"sinks": [Rooms.sink(2, 1, [Rules.Mat.INGOT])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.BALLPEEN, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.INGOT, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.EAST)], 4)
+	var board_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.BALLPEEN, 1, 1, Rules.Dir.EAST)], 4)
+	check(int(belt_right.counts[Rules.Mat.INGOT]) >= 1, "a belt takes an ingot from the right of the ballpeen cell, got %s" % _trace(belt_right))
+	check(int(board_right.counts[Rules.Mat.INGOT]) == 0 and int(board_right.world.sources[0].pending) == Rules.Mat.INGOT, "a ballpeen refuses that same ingot from the right")
+	var behind_lane := {
+		"id": 0, "name": "ballpeen behind refuse", "blurb": "", "rule": "", "w": 3, "h": 1,
+		"sources": [Rooms.source(0, 0, Rules.Dir.EAST, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(2, 0, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.BALLPEEN, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.PLATE, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt := World.simulate(behind_lane, [Rooms.piece(Rules.Kind.BELT, 1, 0, Rules.Dir.EAST)], 4)
+	var board_behind := World.simulate(behind_lane, [Rooms.piece(Rules.Kind.BALLPEEN, 1, 0, Rules.Dir.EAST)], 4)
+	check(int(belt.counts[Rules.Mat.PLATE]) >= 1, "a belt takes a plate from behind the ballpeen cell, got %s" % _trace(belt))
+	check(int(board_behind.counts[Rules.Mat.PLATE]) == 0 and int(board_behind.world.sources[0].pending) == Rules.Mat.PLATE, "a ballpeen refuses that same plate from behind")
+
+
+func _test_ballpeen_blocked_does_not_spill() -> void:
+	var behind_bin := {
+		"id": 0, "name": "behind ingot bin", "blurb": "", "rule": "", "w": 6, "h": 6,
+		"sources": [
+			Rooms.source(3, 2, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(1, 2, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(2, 3, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(0, 2, [Rules.Mat.INGOT]),
+			Rooms.sink(2, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(4, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var blocked := World.simulate(behind_bin, [Rooms.piece(Rules.Kind.BALLPEEN, 2, 2, Rules.Dir.EAST)], 8)
+	var spilled := World.simulate(behind_bin, [Rooms.piece(Rules.Kind.CROSSPEEN, 2, 2, Rules.Dir.EAST)], 8)
+	check(_trace(blocked).is_empty() and blocked.world.machines[Vector2i(2, 2)].hold == Rules.Mat.ORE and int(blocked.world.sources[0].pending) == Rules.Mat.INGOT, "a blocked behind exit leaves both items in place")
+	check(_trace(spilled) == "5:2,4:0|5:2,1:1", "a crosspeen spills the pair the ballpeen holds, got %s" % _trace(spilled))
+
+
+func _test_wing60_lessons() -> void:
+	var wrong_kinds := [
+		Rules.Kind.BELT, Rules.Kind.DWELL, Rules.Kind.TWIN, Rules.Kind.PASS, Rules.Kind.SLIP,
+		Rules.Kind.SHED, Rules.Kind.HOOK, Rules.Kind.RAKE, Rules.Kind.HOE, Rules.Kind.HARROW,
+		Rules.Kind.FLATTER, Rules.Kind.PUNCH, Rules.Kind.THROAT, Rules.Kind.FULLER, Rules.Kind.DRIFT,
+		Rules.Kind.SWAGE, Rules.Kind.HARDIE, Rules.Kind.GAUGE, Rules.Kind.TRASHBOARD, Rules.Kind.BRIDLE,
+		Rules.Kind.JOINTER, Rules.Kind.WREST, Rules.Kind.SHIN, Rules.Kind.FROG, Rules.Kind.SOLE,
+		Rules.Kind.HAKE, Rules.Kind.BEAM, Rules.Kind.CLEVIS, Rules.Kind.STILT, Rules.Kind.HEEL,
+		Rules.Kind.SLADE, Rules.Kind.LANDSIDE, Rules.Kind.MOLDBOARD, Rules.Kind.COULTER, Rules.Kind.SHARE,
+		Rules.Kind.FORK, Rules.Kind.PRONG, Rules.Kind.SETT, Rules.Kind.BOLSTER, Rules.Kind.SNAP,
+		Rules.Kind.ANVIL, Rules.Kind.SLEDGE, Rules.Kind.BREAST, Rules.Kind.BICK, Rules.Kind.PRITCHEL,
+		Rules.Kind.MANDREL, Rules.Kind.STAKE, Rules.Kind.CREASER, Rules.Kind.ROUNDER, Rules.Kind.HEADER,
+		Rules.Kind.CROSSPEEN, Rules.Kind.SETHAMMER,
+	]
+	for index in range(472, 480):
+		var room: Dictionary = Rooms.all()[index]
+		var solved: Dictionary = World.simulate(room, room.solution)
+		check(solved.quota_ok and solved.error == "", "room %d ballpeen clears (%s)" % [room.id, solved.text])
+		for kind in wrong_kinds:
+			var missed: Dictionary = World.simulate(room, _swap_kind(room.solution, Rules.Kind.BALLPEEN, kind))
+			check(not missed.quota_ok, "%s misses room %d (%s)" % [Rules.KIND_NAME[kind], room.id, missed.text])
+	var still: Dictionary = Rooms.all()[473]
+	var belt_still: Dictionary = World.simulate(still, _swap_kind(still.solution, Rules.Kind.BALLPEEN, Rules.Kind.BELT), 2)
+	check(belt_still.world.machines[Vector2i(3, 5)].hold < 0 and int(belt_still.world.sources[0].pending) == Rules.Mat.ORE, "still ballpeen's belt leaves the first ore on the source")
+	var seat: Dictionary = Rooms.all()[474]
+	var parked := []
+	for piece in seat.solution:
+		if int(piece.kind) != Rules.Kind.BALLPEEN:
+			parked.append(piece)
+	parked.append(Rooms.piece(Rules.Kind.BALLPEEN, 5, 0, Rules.Dir.NORTH))
+	var left: Dictionary = World.simulate(seat, parked)
+	check(not left.quota_ok, "leaving the seat ballpeen parked misses (%s)" % left.text)
+	var gate: Dictionary = Rooms.all()[475]
+	var gate_run: Dictionary = World.simulate(gate, gate.solution)
+	check(int(gate_run.counts[Rules.Mat.INGOT]) == 59 and int(gate_run.counts[Rules.Mat.PLATE]) == 60, "ballpeen gate is the one-tick pair (%s)" % gate_run.text)
+	var two: Dictionary = Rooms.all()[476]
+	var one := []
+	for piece in two.solution:
+		if int(piece.x) == 1:
+			one.append(piece)
+	var lane: Dictionary = World.simulate(two, one)
+	check(int(lane.counts[Rules.Mat.INGOT]) == 59 and int(lane.counts[Rules.Mat.PLATE]) == 60 and not lane.success, "one ballpeen lane is half of two ballpeens (%s)" % lane.text)
+	var scrap: Dictionary = Rooms.all()[477]
+	var scrap_run: Dictionary = World.simulate(scrap, scrap.solution)
+	check(int(scrap_run.discarded) > 0 and int(scrap_run.counts[Rules.Mat.INGOT]) == 29 and int(scrap_run.counts[Rules.Mat.PLATE]) == 30, "ballpeen scrap discards the extra stream (%s)" % scrap_run.text)
+	var bin: Dictionary = Rooms.all()[478]
+	var lower := []
+	for piece in bin.solution:
+		if int(piece.x) != 3 or int(piece.y) != 2:
+			lower.append(piece)
+	var stream: Dictionary = World.simulate(bin, lower)
+	check(int(stream.counts[Rules.Mat.INGOT]) == 0 and int(stream.counts[Rules.Mat.PLATE]) == 30 and not stream.success, "the lower stream is not the ballpeen bin quota (%s)" % stream.text)
+	var pressed: Dictionary = World.simulate(bin, [
+		Rooms.piece(Rules.Kind.BALLPEEN, 3, 2, Rules.Dir.NORTH),
+		Rooms.piece(Rules.Kind.KILN, 3, 4, Rules.Dir.SOUTH),
+		Rooms.piece(Rules.Kind.BELT, 3, 5, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.BELT, 2, 5, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.PRESS, 1, 5, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.BELT, 1, 6, Rules.Dir.EAST),
+	])
+	check(int(pressed.counts[Rules.Mat.INGOT]) == 0 and int(pressed.counts[Rules.Mat.PLATE]) == 118 and not pressed.success, "pressing every ingot misses the ballpeen bin (%s)" % pressed.text)
+	var held_room: Dictionary = Rooms.all()[479]
+	var waiting: Dictionary = World.simulate(held_room, held_room.solution, 2)
+	var leaving: Dictionary = World.simulate(held_room, held_room.solution, 3)
+	var finished: Dictionary = World.simulate(held_room, held_room.solution)
+	var belt_early: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.BELT), 2)
+	var held_sethammer: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.SETHAMMER))
+	var held_crosspeen: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.CROSSPEEN))
+	var held_header: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.HEADER))
+	var held_rounder: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.ROUNDER))
+	var held_creaser: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.CREASER))
+	var held_anvil: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.ANVIL))
+	var held_stake: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.STAKE))
+	var held_punch: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.PUNCH))
+	var held_mandrel: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.MANDREL))
+	var held_pritchel: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.PRITCHEL))
+	var held_bick: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.BICK))
+	var held_sledge: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.SLEDGE))
+	var held_breast: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BALLPEEN, Rules.Kind.BREAST))
+	check(waiting.world.machines[Vector2i(3, 2)].hold == Rules.Mat.ORE and waiting.trace.is_empty(), "ballpeen hold keeps the first ore through the empty tick")
+	check(leaving.world.machines[Vector2i(3, 2)].hold < 0 and _trace(leaving) == "3:5,2:2", "ballpeen hold leaves on the arrival tick and the cell is empty, got %s" % _trace(leaving))
+	check(belt_early.world.machines[Vector2i(3, 5)].hold < 0 and int(belt_early.world.sources[0].pending) == Rules.Mat.ORE, "a belt refuses the ahead arrival, so the first ore stays on the source")
+	check(int(finished.counts[Rules.Mat.INGOT]) == 29 and int(finished.counts[Rules.Mat.PLATE]) == 30, "ballpeen hold feeds the kiln and the plate bin (%s)" % finished.text)
+	check(not held_sethammer.quota_ok, "ballpeen hold's sethammer misses because the plate goes left into the wall (%s)" % held_sethammer.text)
+	check(not held_crosspeen.quota_ok, "ballpeen hold's crosspeen misses because the ore goes right and the plate bin refuses it (%s)" % held_crosspeen.text)
+	check(not held_header.quota_ok, "ballpeen hold's header misses because the ore goes left into the wall (%s)" % held_header.text)
+	check(not held_rounder.quota_ok, "ballpeen hold's rounder misses because the ore goes left into the wall (%s)" % held_rounder.text)
+	check(not held_creaser.quota_ok, "ballpeen hold's creaser misses because the ore goes forward into the wall (%s)" % held_creaser.text)
+	check(not held_anvil.quota_ok, "ballpeen hold's anvil misses because the ore goes forward into the wall (%s)" % held_anvil.text)
+	check(not held_stake.quota_ok, "ballpeen hold's stake misses because the ore goes right and the plate bin refuses it (%s)" % held_stake.text)
+	check(not held_punch.quota_ok, "ballpeen hold's punch misses because the ore goes right and the plate bin refuses it (%s)" % held_punch.text)
+	check(not held_mandrel.quota_ok, "ballpeen hold's mandrel misses because the ore goes left into the wall (%s)" % held_mandrel.text)
+	check(not held_pritchel.quota_ok, "ballpeen hold's pritchel misses because the ore goes right and the plate bin refuses it (%s)" % held_pritchel.text)
+	check(not held_bick.quota_ok, "ballpeen hold's bick misses because the plate goes left into the wall (%s)" % held_bick.text)
+	check(not held_sledge.quota_ok, "ballpeen hold's sledge misses because the plate does not step through the right source (%s)" % held_sledge.text)
+	check(not held_breast.quota_ok, "ballpeen hold's breast misses because the plate goes forward into the wall (%s)" % held_breast.text)

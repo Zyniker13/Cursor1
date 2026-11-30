@@ -985,8 +985,9 @@ func _can_take(machine: Machine, mat: int, arrival: int) -> bool:
 		or machine.kind == Rules.Kind.HEADER
 		or machine.kind == Rules.Kind.CROSSPEEN
 		or machine.kind == Rules.Kind.SETHAMMER
+		or machine.kind == Rules.Kind.BALLPEEN
 	):
-		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, or a sethammer may already be holding.
+		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, or a sethammer, or a ballpeen may already be holding.
 		return false
 	if machine.kind == Rules.Kind.BRIDGE:
 		if arrival == machine.dir:
@@ -1130,6 +1131,8 @@ func _accept(dest: Vector2i, mat: int, arrival: int) -> bool:
 		return _accept_crosspeen(dest, machine, mat, arrival)
 	if machine.kind == Rules.Kind.SETHAMMER:
 		return _accept_sethammer(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.BALLPEEN:
+		return _accept_ballpeen(dest, machine, mat, arrival)
 	if not _can_take(machine, mat, arrival):
 		return false
 	if _holder(machine.kind):
@@ -3396,6 +3399,54 @@ func _accept_sethammer(pos: Vector2i, machine: Machine, mat: int, arrival: int) 
 	return true
 
 
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## behind and the arrival moves one cell right, if both cells can take them.
+## Behind is opposite the facing. Right is one turn clockwise. The ballpeen
+## is empty afterwards. If either exit refuses, neither item leaves and the
+## arrival is not accepted. When the cell directly behind is only a source,
+## the waiter moves through that cell into the next cell behind. When the
+## cell directly right is only a source, the arrival moves through that cell
+## into the next cell right. A lone item never leaves, including on the next
+## tick and the tick after that. The ballpeen does not accept from the left,
+## from the right, or from behind. It does not spill, rotate, alternate, or
+## keep either item. A sledge steps the waiter through a behind source and
+## sends the arrival right without stepping through a source. A hake sends
+## both without stepping. A sethammer steps the waiter through a behind
+## source and the arrival through a left source.
+func _accept_ballpeen(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var behind_dir := Rules.opposite(machine.dir)
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var behind_pos := pos + Rules.vec(behind_dir)
+	var behind_sent: bool = _accept(behind_pos, machine.hold, behind_dir)
+	if not behind_sent and _source_only(behind_pos):
+		behind_sent = _accept(behind_pos + Rules.vec(behind_dir), machine.hold, behind_dir)
+	var right_sent := false
+	if behind_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			right_sent = _accept(right_pos + Rules.vec(right_dir), mat, right_dir)
+	if not behind_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
 func _checkpoint() -> Dictionary:
 	var machines_copy := {}
 	for pos in machines.keys():

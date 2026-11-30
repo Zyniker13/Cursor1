@@ -51,6 +51,7 @@ extends RefCounted
 ## Wing 57 is rooms 449-456.
 ## Wing 58 is rooms 457-464.
 ## Wing 59 is rooms 465-472.
+## Wing 60 is rooms 473-480.
 ## The dwell is taught before a later room depends on it.
 ## The twin is taught before a later room depends on it.
 ## The pass is taught before a later room depends on it.
@@ -96,11 +97,14 @@ extends RefCounted
 ## The bick is taught before a later room depends on it.
 ## The pritchel is taught before a later room depends on it.
 ## The mandrel is taught before a later room depends on it.
-## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, and the sethammer are taught before a later room depends on them.
+## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen are taught before a later room depends on them.
 ## Each solution is a full layout, not a delta from the initial pieces.
 ## Quotas are minimums inside SIM_TICKS.
 
 const Rules = preload("res://scripts/foundry.gd")
+
+const BALLPEEN_MISS := "A sethammer sends the plate left into the wall, so the ore does not stay in the kiln. A crosspeen sends the ore right and the plate bin refuses it. A header sends the ore left into the wall. A rounder sends the ore left into the wall. A creaser sends the ore forward into the wall. An anvil sends the ore forward into the wall. A stake sends the ore right and the plate bin refuses it. A punch sends the ore right and the plate bin refuses it. A mandrel sends the ore left into the wall. A pritchel sends the ore right and the plate bin refuses it. A bick sends the plate left into the wall, so the ore does not stay in the kiln. A sledge does not step the plate through the right source, so the ore does not stay in the kiln. A breast sends the plate forward into the wall, so the ore does not stay in the kiln."
+const BALLPEEN_HOLD_MISS := "A sethammer would send the plate left into the wall, so the ore would not stay in the kiln. A crosspeen would send the ore right and the plate bin would refuse it. A header would send the ore left into the wall. A rounder would send the ore left into the wall. A creaser would send the ore forward into the wall. An anvil would send the ore forward into the wall. A stake would send the ore right and the plate bin would refuse it. A punch would send the ore right and the plate bin would refuse it. A mandrel would send the ore left into the wall. A pritchel would send the ore right and the plate bin would refuse it. A bick would send the plate left into the wall, so the ore would not stay in the kiln. A sledge would not step the plate through the right source, so the ore would not stay in the kiln. A breast would send the plate forward into the wall, so the ore would not stay in the kiln. A lone item never leaves."
 
 
 static func all() -> Array:
@@ -577,6 +581,14 @@ static func all() -> Array:
 		sethammer_scrap(),
 		sethammer_bin(),
 		sethammer_hold(),
+		ballpeen_step(),
+		still_ballpeen(),
+		seat_ballpeen(),
+		ballpeen_gate(),
+		two_ballpeens(),
+		ballpeen_scrap(),
+		ballpeen_bin(),
+		ballpeen_hold(),
 	]
 
 
@@ -17776,6 +17788,301 @@ static func sethammer_hold() -> Dictionary:
 		"initial": [],
 		"solution": [
 			piece(rules.Kind.SETHAMMER, 3, 2, rules.Dir.NORTH),
+			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+static func ballpeen_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 473,
+		"name": "Ballpeen Step",
+		"blurb": "The first item arrives from ahead and leaves behind, through a source, into a kiln. The plate leaves right, through a source.",
+		"rule": "The first item is ore. It arrives from ahead and leaves behind. The cell directly behind is only a source, so the ore steps through into the kiln. The plate leaves right and steps through a source onto the plate bin. A sledge steps the ore through the behind source and does not step the plate through the right source. " + BALLPEEN_MISS + " A belt refuses an arrival from ahead.",
+		"w": 6,
+		"h": 6,
+		"sources": [
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(5, 2, [rules.Mat.PLATE]),
+			sink(3, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(3, 0), cell(2, 2)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.BALLPEEN, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.BALLPEEN, 3, 2, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func still_ballpeen() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 474,
+		"name": "Still Ballpeen",
+		"blurb": "The tray has one belt, on the crossing. The ballpeen faces north. The first item arrives from ahead and leaves behind, and the later item leaves right.",
+		"rule": "The tray has one belt, on the crossing. The ballpeen faces north and takes the pair from ahead. The ore leaves behind, through a source, into the kiln, and the plate leaves right through a source onto the plate bin. The belt turns the ingot off that lane. A filter scraps a side stream. A sledge does not step the plate through the right source. " + BALLPEEN_MISS + " A belt on the ballpeen cell refuses an arrival from ahead.",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(4, 5, [rules.Mat.INGOT]),
+			sink(5, 2, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 4)],
+		"walls": [cell(3, 0), cell(2, 2)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.BALLPEEN, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.BALLPEEN, 3, 2, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 4, rules.Dir.NORTH),
+		],
+	}
+
+
+static func seat_ballpeen() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 475,
+		"name": "Seat Ballpeen",
+		"blurb": "The ballpeen starts off the lane. Seat it where the ore arrives from ahead and leaves behind.",
+		"rule": "The ballpeen starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves behind, through a source, into the kiln, and the plate leaves right through a source. Leaving it parked misses. A sledge does not step the plate. " + BALLPEEN_MISS + "",
+		"w": 6,
+		"h": 6,
+		"sources": [
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(5, 2, [rules.Mat.PLATE]),
+			sink(3, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(3, 0), cell(2, 2)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.BALLPEEN, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [
+			piece(rules.Kind.BALLPEEN, 5, 0, rules.Dir.NORTH),
+		],
+		"solution": [
+			piece(rules.Kind.BALLPEEN, 3, 2, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func ballpeen_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 476,
+		"name": "Ballpeen Gate",
+		"blurb": "A wall closes the side. The ore still leaves behind, through a source, into the kiln, and the plate leaves right.",
+		"rule": "A wall closes the side. The first item arrives from ahead and leaves behind. The cell directly behind is only a source, so the ore steps through into the kiln. The plate leaves right and steps through a source. A sledge does not step the plate. " + BALLPEEN_MISS + "",
+		"w": 6,
+		"h": 6,
+		"sources": [
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(5, 2, [rules.Mat.PLATE]),
+			sink(3, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(3, 0), cell(2, 2)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.BALLPEEN, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 59, rules.Mat.PLATE, 60]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.BALLPEEN, 3, 2, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func two_ballpeens() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 477,
+		"name": "Two Ballpeens",
+		"blurb": "Two ballpeens take two lanes from ahead. Each ore leaves behind, through a source, and each plate leaves right.",
+		"rule": "Two ballpeens take two lanes from ahead. Each first item leaves behind and steps through a source into its kiln. Each plate leaves right and steps through a source onto its plate bin. One lane is half. A sledge does not step the plate. " + BALLPEEN_MISS + "",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(1, 1, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(2, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(6, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(3, 2, [rules.Mat.PLATE]),
+			sink(7, 2, [rules.Mat.PLATE]),
+			sink(1, 5, [rules.Mat.INGOT]),
+			sink(5, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 0), cell(0, 2), cell(5, 0), cell(4, 2)],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.BALLPEEN, 2,
+		]),
+		"quota": kv([rules.Mat.INGOT, 118, rules.Mat.PLATE, 120]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.BALLPEEN, 1, 2, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 1, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.BALLPEEN, 5, 2, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 5, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func ballpeen_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 478,
+		"name": "Ballpeen Scrap",
+		"blurb": "The ore leaves behind, away from the scrap, and the plate leaves right.",
+		"rule": "The first item arrives from ahead and leaves behind, through a source, into the kiln, away from the scrap. The plate leaves right through a source onto the plate bin. A filter throws its own stream east into the chute. A sledge does not step the plate. " + BALLPEEN_MISS + "",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(4, 5, [rules.Mat.INGOT]),
+			sink(5, 2, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 4)],
+		"walls": [cell(3, 0), cell(2, 2)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.BALLPEEN, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.BALLPEEN, 3, 2, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 4, rules.Dir.NORTH),
+		],
+	}
+
+
+static func ballpeen_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 479,
+		"name": "Ballpeen Bin",
+		"blurb": "The ore leaves behind, through a source, into the split, and the plate leaves right. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves behind. The cell directly behind is only a source, so the ore steps through into the kiln. The plate leaves right through a source onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. A sledge does not step the plate. " + BALLPEEN_MISS + "",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 6, rules.Dir.EAST, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(4, 6, [rules.Mat.INGOT]),
+			sink(5, 2, [rules.Mat.PLATE]),
+			sink(0, 5, [rules.Mat.PLATE]),
+			sink(2, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(3, 0), cell(2, 2)],
+		"budget": kv([
+			rules.Kind.BELT, 3,
+			rules.Kind.BALLPEEN, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 104]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.BALLPEEN, 3, 2, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.SPLITTER, 3, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 3, 6, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 2, 5, rules.Dir.WEST),
+			piece(rules.Kind.PRESS, 1, 5, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 1, 6, rules.Dir.EAST),
+		],
+	}
+
+
+static func ballpeen_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 480,
+		"name": "Ballpeen Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter behind and arrival right, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter behind through a source and the arrival right through a source, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + BALLPEEN_HOLD_MISS + "",
+		"w": 7,
+		"h": 6,
+		"sources": [
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(4, 5, [rules.Mat.INGOT]),
+			sink(5, 2, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(3, 0), cell(2, 2)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.BALLPEEN, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.BALLPEEN, 3, 2, rules.Dir.NORTH),
 			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
 			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
 		],
