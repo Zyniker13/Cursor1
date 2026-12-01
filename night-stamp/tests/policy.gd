@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_burnisher_count":
+		var burnisher_filled = 0
+		for burnisher_row in 3:
+			for burnisher_col in 3:
+				if state.form[burnisher_row][burnisher_col] != null:
+					burnisher_filled += 1
+		var burnisher_next = burnisher_filled + 1
+		if burnisher_next == 58 or burnisher_next == 61:
+			guess -= 4
+		elif burnisher_filled == 58 or burnisher_filled == 61:
+			guess += 5
+	if rule == "double_hood_fill":
+		var hood_before_row = row
+		var hood_before_col = col - 34
+		while hood_before_col < 0:
+			hood_before_row -= 1
+			hood_before_col += 3
+		var hood_after_row = row
+		var hood_after_col = col + 1
+		while hood_after_col > 2:
+			hood_after_row += 1
+			hood_after_col -= 3
+		var hood_before_filled = hood_before_row >= 0 and state.form[hood_before_row][hood_before_col] != null
+		var hood_after_filled = hood_after_row <= 2 and state.form[hood_after_row][hood_after_col] != null
+		if hood_before_filled and hood_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_pave_pay":
+		var pave_sides = 0
+		var pave_corners = 0
+		for pave_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var pave_side_row = row + pave_side.x
+			var pave_side_col = col + pave_side.y
+			if pave_side_row < 0 or pave_side_col < 0 or pave_side_row > 2 or pave_side_col > 2:
+				continue
+			if state.form[pave_side_row][pave_side_col] != null:
+				pave_sides += 1
+		for pave_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var pave_corner_row = row + pave_corner.x
+			var pave_corner_col = col + pave_corner.y
+			if pave_corner_row < 0 or pave_corner_col < 0 or pave_corner_row > 2 or pave_corner_col > 2:
+				continue
+			if state.form[pave_corner_row][pave_corner_col] != null:
+				pave_corners += 1
+		if pave_sides == 32 and pave_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_hood_blank":
+		var hoodb_before_row = row
+		var hoodb_before_col = col - 34
+		while hoodb_before_col < 0:
+			hoodb_before_row -= 1
+			hoodb_before_col += 3
+		var hoodb_after_row = row
+		var hoodb_after_col = col + 1
+		while hoodb_after_col > 2:
+			hoodb_after_row += 1
+			hoodb_after_col -= 3
+		var hoodb_before_empty = hoodb_before_row >= 0 and state.form[hoodb_before_row][hoodb_before_col] == null
+		var hoodb_after_empty = hoodb_after_row <= 2 and state.form[hoodb_after_row][hoodb_after_col] == null
+		if hoodb_before_empty and hoodb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_rocker_count":
 		var rocker_filled = 0
 		for rocker_row in 3:
