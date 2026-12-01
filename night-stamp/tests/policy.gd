@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_elliptical_count":
+		var elliptical_filled = 0
+		for elliptical_row in 3:
+			for elliptical_col in 3:
+				if state.form[elliptical_row][elliptical_col] != null:
+					elliptical_filled += 1
+		var elliptical_next = elliptical_filled + 1
+		if elliptical_next == 94 or elliptical_next == 97:
+			guess -= 4
+		elif elliptical_filled == 94 or elliptical_filled == 97:
+			guess += 5
+	if rule == "double_echinus_fill":
+		var echinus_before_row = row
+		var echinus_before_col = col - 43
+		while echinus_before_col < 0:
+			echinus_before_row -= 1
+			echinus_before_col += 3
+		var echinus_after_row = row
+		var echinus_after_col = col + 1
+		while echinus_after_col > 2:
+			echinus_after_row += 1
+			echinus_after_col -= 3
+		var echinus_before_filled = echinus_before_row >= 0 and state.form[echinus_before_row][echinus_before_col] != null
+		var echinus_after_filled = echinus_after_row <= 2 and state.form[echinus_after_row][echinus_after_col] != null
+		if echinus_before_filled and echinus_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_illusion_pay":
+		var illusion_sides = 0
+		var illusion_corners = 0
+		for illusion_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var illusion_side_row = row + illusion_side.x
+			var illusion_side_col = col + illusion_side.y
+			if illusion_side_row < 0 or illusion_side_col < 0 or illusion_side_row > 2 or illusion_side_col > 2:
+				continue
+			if state.form[illusion_side_row][illusion_side_col] != null:
+				illusion_sides += 1
+		for illusion_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var illusion_corner_row = row + illusion_corner.x
+			var illusion_corner_col = col + illusion_corner.y
+			if illusion_corner_row < 0 or illusion_corner_col < 0 or illusion_corner_row > 2 or illusion_corner_col > 2:
+				continue
+			if state.form[illusion_corner_row][illusion_corner_col] != null:
+				illusion_corners += 1
+		if illusion_sides == 41 and illusion_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_echinus_blank":
+		var echinusb_before_row = row
+		var echinusb_before_col = col - 43
+		while echinusb_before_col < 0:
+			echinusb_before_row -= 1
+			echinusb_before_col += 3
+		var echinusb_after_row = row
+		var echinusb_after_col = col + 1
+		while echinusb_after_col > 2:
+			echinusb_after_row += 1
+			echinusb_after_col -= 3
+		var echinusb_before_empty = echinusb_before_row >= 0 and state.form[echinusb_before_row][echinusb_before_col] == null
+		var echinusb_after_empty = echinusb_after_row <= 2 and state.form[echinusb_after_row][echinusb_after_col] == null
+		if echinusb_before_empty and echinusb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_lining_count":
 		var lining_filled = 0
 		for lining_row in 3:
