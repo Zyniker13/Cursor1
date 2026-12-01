@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_stipple_count":
+		var stipple_filled = 0
+		for stipple_row in 3:
+			for stipple_col in 3:
+				if state.form[stipple_row][stipple_col] != null:
+					stipple_filled += 1
+		var stipple_next = stipple_filled + 1
+		if stipple_next == 38 or stipple_next == 41:
+			guess -= 4
+		elif stipple_filled == 38 or stipple_filled == 41:
+			guess += 5
+	if rule == "double_cavetto_fill":
+		var cavetto_before_row = row
+		var cavetto_before_col = col - 26
+		while cavetto_before_col < 0:
+			cavetto_before_row -= 1
+			cavetto_before_col += 3
+		var cavetto_after_row = row
+		var cavetto_after_col = col + 1
+		while cavetto_after_col > 2:
+			cavetto_after_row += 1
+			cavetto_after_col -= 3
+		var cavetto_before_filled = cavetto_before_row >= 0 and state.form[cavetto_before_row][cavetto_before_col] != null
+		var cavetto_after_filled = cavetto_after_row <= 2 and state.form[cavetto_after_row][cavetto_after_col] != null
+		if cavetto_before_filled and cavetto_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_collet_pay":
+		var collet_sides = 0
+		var collet_corners = 0
+		for collet_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var collet_side_row = row + collet_side.x
+			var collet_side_col = col + collet_side.y
+			if collet_side_row < 0 or collet_side_col < 0 or collet_side_row > 2 or collet_side_col > 2:
+				continue
+			if state.form[collet_side_row][collet_side_col] != null:
+				collet_sides += 1
+		for collet_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var collet_corner_row = row + collet_corner.x
+			var collet_corner_col = col + collet_corner.y
+			if collet_corner_row < 0 or collet_corner_col < 0 or collet_corner_row > 2 or collet_corner_col > 2:
+				continue
+			if state.form[collet_corner_row][collet_corner_col] != null:
+				collet_corners += 1
+		if collet_sides == 24 and collet_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_cavetto_blank":
+		var cavettob_before_row = row
+		var cavettob_before_col = col - 26
+		while cavettob_before_col < 0:
+			cavettob_before_row -= 1
+			cavettob_before_col += 3
+		var cavettob_after_row = row
+		var cavettob_after_col = col + 1
+		while cavettob_after_col > 2:
+			cavettob_after_row += 1
+			cavettob_after_col -= 3
+		var cavettob_before_empty = cavettob_before_row >= 0 and state.form[cavettob_before_row][cavettob_before_col] == null
+		var cavettob_after_empty = cavettob_after_row <= 2 and state.form[cavettob_after_row][cavettob_after_col] == null
+		if cavettob_before_empty and cavettob_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_aquatint_count":
 		var aquatint_filled = 0
 		for aquatint_row in 3:
