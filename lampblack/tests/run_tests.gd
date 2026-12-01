@@ -29,7 +29,7 @@ func _run() -> void:
 	for index in Puzzles.count():
 		var puzzle: Dictionary = Puzzles.get_puzzle(index)
 		var wing := str(puzzle["wing"])
-		if wing == "West Wing" or wing == "North Wing" or wing == "South Wing" or wing == "Attic Wing" or wing == "Cellar Wing" or wing == "Gallery Wing" or wing == "Court Wing" or wing == "Nave Wing" or wing == "Cloister Wing" or wing == "Porch Wing" or wing == "Oriel Wing" or wing == "Veil Wing" or wing == "Shade Wing" or wing == "Screen Wing" or wing == "Glaze Wing" or wing == "Mica Wing" or wing == "Baize Wing" or wing == "Scrim Wing" or wing == "Gauze Wing" or wing == "Voile Wing" or wing == "Lawn Wing" or wing == "Muslin Wing" or wing == "Cambric Wing" or wing == "Holland Wing" or wing == "Buckram Wing" or wing == "Ticking Wing" or wing == "Denim Wing" or wing == "Canvas Wing" or wing == "Drill Wing" or wing == "Twill Wing" or wing == "Duck Wing" or wing == "Nankeen Wing" or wing == "Jean Wing" or wing == "Linsey Wing" or wing == "Huck Wing" or wing == "Dimity Wing" or wing == "Osnaburg Wing" or wing == "Nainsook Wing" or wing == "Longcloth Wing" or wing == "Organdy Wing" or wing == "Tarlatan Wing" or wing == "Percale Wing" or wing == "Batiste Wing" or wing == "Broadcloth Wing":
+		if wing == "West Wing" or wing == "North Wing" or wing == "South Wing" or wing == "Attic Wing" or wing == "Cellar Wing" or wing == "Gallery Wing" or wing == "Court Wing" or wing == "Nave Wing" or wing == "Cloister Wing" or wing == "Porch Wing" or wing == "Oriel Wing" or wing == "Veil Wing" or wing == "Shade Wing" or wing == "Screen Wing" or wing == "Glaze Wing" or wing == "Mica Wing" or wing == "Baize Wing" or wing == "Scrim Wing" or wing == "Gauze Wing" or wing == "Voile Wing" or wing == "Lawn Wing" or wing == "Muslin Wing" or wing == "Cambric Wing" or wing == "Holland Wing" or wing == "Buckram Wing" or wing == "Ticking Wing" or wing == "Denim Wing" or wing == "Canvas Wing" or wing == "Drill Wing" or wing == "Twill Wing" or wing == "Duck Wing" or wing == "Nankeen Wing" or wing == "Jean Wing" or wing == "Linsey Wing" or wing == "Huck Wing" or wing == "Dimity Wing" or wing == "Osnaburg Wing" or wing == "Nainsook Wing" or wing == "Longcloth Wing" or wing == "Organdy Wing" or wing == "Tarlatan Wing" or wing == "Percale Wing" or wing == "Batiste Wing" or wing == "Broadcloth Wing" or wing == "Chambray Wing":
 			_check_undo_restores_exact_state(index)
 	_check_alert_step()
 	_check_west_lit_step_still_loses()
@@ -133,6 +133,8 @@ func _run() -> void:
 	_check_batiste_snuffs_are_required()
 	_check_broadcloth_rooms()
 	_check_broadcloth_snuffs_are_required()
+	_check_chambray_rooms()
+	_check_chambray_snuffs_are_required()
 	_check_lawn_snuffs_are_required()
 	_check_puzzle_select_shows_both_wings()
 	print("%d passed, %d failed" % [_passed, _failed])
@@ -140,30 +142,30 @@ func _run() -> void:
 
 func _check_wings() -> void:
 	var wings: Array = Puzzles.wings()
-	_check(Puzzles.count() == 272, "forty-five wings together are 272 puzzles")
-	_check(wings.size() == 45, "puzzle select lists forty-five wings")
+	_check(Puzzles.count() == 278, "forty-six wings together are 278 puzzles")
+	_check(wings.size() == 46, "puzzle select lists forty-six wings")
 	_check(
-		wings.size() == 45 and str(wings[0]["name"]) == "East Wing" and int(wings[0]["count"]) == 8 and int(wings[0]["first"]) == 0,
+		wings.size() == 46 and str(wings[0]["name"]) == "East Wing" and int(wings[0]["count"]) == 8 and int(wings[0]["first"]) == 0,
 		"the east wing still has 8 puzzles"
 	)
 	_check(
-		wings.size() == 45 and str(wings[1]["name"]) == "West Wing" and int(wings[1]["count"]) == 6 and int(wings[1]["first"]) == 8,
+		wings.size() == 46 and str(wings[1]["name"]) == "West Wing" and int(wings[1]["count"]) == 6 and int(wings[1]["first"]) == 8,
 		"the west wing has 6 puzzles"
 	)
 	_check(
-		wings.size() == 45 and str(wings[2]["name"]) == "North Wing" and int(wings[2]["count"]) == 6 and int(wings[2]["first"]) == 14,
+		wings.size() == 46 and str(wings[2]["name"]) == "North Wing" and int(wings[2]["count"]) == 6 and int(wings[2]["first"]) == 14,
 		"the north wing has 6 puzzles"
 	)
 	_check(
-		wings.size() == 45 and str(wings[3]["name"]) == "South Wing" and int(wings[3]["count"]) == 6 and int(wings[3]["first"]) == 20,
+		wings.size() == 46 and str(wings[3]["name"]) == "South Wing" and int(wings[3]["count"]) == 6 and int(wings[3]["first"]) == 20,
 		"the south wing has 6 puzzles"
 	)
 	_check(
-		wings.size() == 45 and str(wings[4]["name"]) == "Attic Wing" and int(wings[4]["count"]) == 6 and int(wings[4]["first"]) == 26,
+		wings.size() == 46 and str(wings[4]["name"]) == "Attic Wing" and int(wings[4]["count"]) == 6 and int(wings[4]["first"]) == 26,
 		"the attic has 6 puzzles"
 	)
 	_check(
-		wings.size() == 45 and str(wings[5]["name"]) == "Cellar Wing" and int(wings[5]["count"]) == 6 and int(wings[5]["first"]) == 32,
+		wings.size() == 46 and str(wings[5]["name"]) == "Cellar Wing" and int(wings[5]["count"]) == 6 and int(wings[5]["first"]) == 32,
 		"the cellar has 6 puzzles"
 	)
 	var south_titles: PackedStringArray = PackedStringArray([
@@ -231,7 +233,7 @@ func _check_wings() -> void:
 			cellar_ok = false
 	_check(cellar_ok, "the cellar is numbered 33 through 38 and each banner names its rule")
 	_check(
-		wings.size() == 45 and str(wings[6]["name"]) == "Gallery Wing" and int(wings[6]["count"]) == 6 and int(wings[6]["first"]) == 38,
+		wings.size() == 46 and str(wings[6]["name"]) == "Gallery Wing" and int(wings[6]["count"]) == 6 and int(wings[6]["first"]) == 38,
 		"the gallery has 6 puzzles"
 	)
 	var gallery_titles: PackedStringArray = PackedStringArray([
@@ -260,7 +262,7 @@ func _check_wings() -> void:
 			gallery_ok = false
 	_check(gallery_ok, "the gallery is numbered 39 through 44 and each banner names its rule")
 	_check(
-		wings.size() == 45 and str(wings[7]["name"]) == "Court Wing" and int(wings[7]["count"]) == 6 and int(wings[7]["first"]) == 44,
+		wings.size() == 46 and str(wings[7]["name"]) == "Court Wing" and int(wings[7]["count"]) == 6 and int(wings[7]["first"]) == 44,
 		"the court has 6 puzzles"
 	)
 	var court_titles: PackedStringArray = PackedStringArray([
@@ -289,7 +291,7 @@ func _check_wings() -> void:
 			court_ok = false
 	_check(court_ok, "the court is numbered 45 through 50 and each banner names its rule")
 	_check(
-		wings.size() == 45 and str(wings[8]["name"]) == "Nave Wing" and int(wings[8]["count"]) == 6 and int(wings[8]["first"]) == 50,
+		wings.size() == 46 and str(wings[8]["name"]) == "Nave Wing" and int(wings[8]["count"]) == 6 and int(wings[8]["first"]) == 50,
 		"the nave has 6 puzzles"
 	)
 	var nave_titles: PackedStringArray = PackedStringArray([
@@ -322,7 +324,7 @@ func _check_wings() -> void:
 	var first_bell: Dictionary = Puzzles.get_puzzle(50)
 	_check(str(first_bell["lesson"]).count(".") == 1, "room 51 states the bell rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[9]["name"]) == "Cloister Wing" and int(wings[9]["count"]) == 6 and int(wings[9]["first"]) == 56,
+		wings.size() == 46 and str(wings[9]["name"]) == "Cloister Wing" and int(wings[9]["count"]) == 6 and int(wings[9]["first"]) == 56,
 		"the cloister has 6 puzzles"
 	)
 	var cloister_titles: PackedStringArray = PackedStringArray([
@@ -355,7 +357,7 @@ func _check_wings() -> void:
 	var first_grate: Dictionary = Puzzles.get_puzzle(56)
 	_check(str(first_grate["lesson"]).count(".") == 1, "room 57 states the grate rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[10]["name"]) == "Porch Wing" and int(wings[10]["count"]) == 6 and int(wings[10]["first"]) == 62,
+		wings.size() == 46 and str(wings[10]["name"]) == "Porch Wing" and int(wings[10]["count"]) == 6 and int(wings[10]["first"]) == 62,
 		"the porch has 6 puzzles"
 	)
 	var porch_titles: PackedStringArray = PackedStringArray([
@@ -388,7 +390,7 @@ func _check_wings() -> void:
 	var first_sill: Dictionary = Puzzles.get_puzzle(62)
 	_check(str(first_sill["lesson"]).count(".") == 1, "room 63 states the sill rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[11]["name"]) == "Oriel Wing" and int(wings[11]["count"]) == 6 and int(wings[11]["first"]) == 68,
+		wings.size() == 46 and str(wings[11]["name"]) == "Oriel Wing" and int(wings[11]["count"]) == 6 and int(wings[11]["first"]) == 68,
 		"the oriel has 6 puzzles"
 	)
 	var oriel_titles: PackedStringArray = PackedStringArray([
@@ -421,7 +423,7 @@ func _check_wings() -> void:
 	var first_pane: Dictionary = Puzzles.get_puzzle(68)
 	_check(str(first_pane["lesson"]).count(".") == 1, "room 69 states the pane rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[12]["name"]) == "Veil Wing" and int(wings[12]["count"]) == 6 and int(wings[12]["first"]) == 74,
+		wings.size() == 46 and str(wings[12]["name"]) == "Veil Wing" and int(wings[12]["count"]) == 6 and int(wings[12]["first"]) == 74,
 		"the veil has 6 puzzles"
 	)
 	var veil_titles: PackedStringArray = PackedStringArray([
@@ -454,7 +456,7 @@ func _check_wings() -> void:
 	var first_cloth: Dictionary = Puzzles.get_puzzle(74)
 	_check(str(first_cloth["lesson"]).count(".") == 1, "room 75 states the curtain rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[13]["name"]) == "Shade Wing" and int(wings[13]["count"]) == 6 and int(wings[13]["first"]) == 80,
+		wings.size() == 46 and str(wings[13]["name"]) == "Shade Wing" and int(wings[13]["count"]) == 6 and int(wings[13]["first"]) == 80,
 		"the shade has 6 puzzles"
 	)
 	var shade_titles: PackedStringArray = PackedStringArray([
@@ -487,7 +489,7 @@ func _check_wings() -> void:
 	var first_shade: Dictionary = Puzzles.get_puzzle(80)
 	_check(str(first_shade["lesson"]).count(".") == 1, "room 81 states the shade rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[14]["name"]) == "Screen Wing" and int(wings[14]["count"]) == 6 and int(wings[14]["first"]) == 86,
+		wings.size() == 46 and str(wings[14]["name"]) == "Screen Wing" and int(wings[14]["count"]) == 6 and int(wings[14]["first"]) == 86,
 		"the screen has 6 puzzles"
 	)
 	var screen_titles: PackedStringArray = PackedStringArray([
@@ -520,7 +522,7 @@ func _check_wings() -> void:
 	var first_screen: Dictionary = Puzzles.get_puzzle(86)
 	_check(str(first_screen["lesson"]).count(".") == 1, "room 87 states the screen rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[15]["name"]) == "Glaze Wing" and int(wings[15]["count"]) == 6 and int(wings[15]["first"]) == 92,
+		wings.size() == 46 and str(wings[15]["name"]) == "Glaze Wing" and int(wings[15]["count"]) == 6 and int(wings[15]["first"]) == 92,
 		"the glaze has 6 puzzles"
 	)
 	var glaze_titles: PackedStringArray = PackedStringArray([
@@ -553,7 +555,7 @@ func _check_wings() -> void:
 	var first_glaze: Dictionary = Puzzles.get_puzzle(92)
 	_check(str(first_glaze["lesson"]).count(".") == 1, "room 93 states the glaze rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[16]["name"]) == "Mica Wing" and int(wings[16]["count"]) == 6 and int(wings[16]["first"]) == 98,
+		wings.size() == 46 and str(wings[16]["name"]) == "Mica Wing" and int(wings[16]["count"]) == 6 and int(wings[16]["first"]) == 98,
 		"the mica has 6 puzzles"
 	)
 	var mica_titles: PackedStringArray = PackedStringArray([
@@ -586,7 +588,7 @@ func _check_wings() -> void:
 	var first_mica: Dictionary = Puzzles.get_puzzle(98)
 	_check(str(first_mica["lesson"]).count(".") == 1, "room 99 states the mica rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[17]["name"]) == "Baize Wing" and int(wings[17]["count"]) == 6 and int(wings[17]["first"]) == 104,
+		wings.size() == 46 and str(wings[17]["name"]) == "Baize Wing" and int(wings[17]["count"]) == 6 and int(wings[17]["first"]) == 104,
 		"the baize has 6 puzzles"
 	)
 	var baize_titles: PackedStringArray = PackedStringArray([
@@ -619,7 +621,7 @@ func _check_wings() -> void:
 	var first_baize: Dictionary = Puzzles.get_puzzle(104)
 	_check(str(first_baize["lesson"]).count(".") == 1, "room 105 states the baize rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[18]["name"]) == "Scrim Wing" and int(wings[18]["count"]) == 6 and int(wings[18]["first"]) == 110,
+		wings.size() == 46 and str(wings[18]["name"]) == "Scrim Wing" and int(wings[18]["count"]) == 6 and int(wings[18]["first"]) == 110,
 		"the scrim has 6 puzzles"
 	)
 	var scrim_titles: PackedStringArray = PackedStringArray([
@@ -652,7 +654,7 @@ func _check_wings() -> void:
 	var first_scrim: Dictionary = Puzzles.get_puzzle(110)
 	_check(str(first_scrim["lesson"]).count(".") == 1, "room 111 states the scrim rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[19]["name"]) == "Gauze Wing" and int(wings[19]["count"]) == 6 and int(wings[19]["first"]) == 116,
+		wings.size() == 46 and str(wings[19]["name"]) == "Gauze Wing" and int(wings[19]["count"]) == 6 and int(wings[19]["first"]) == 116,
 		"the gauze has 6 puzzles"
 	)
 	var gauze_titles: PackedStringArray = PackedStringArray([
@@ -685,7 +687,7 @@ func _check_wings() -> void:
 	var first_gauze: Dictionary = Puzzles.get_puzzle(116)
 	_check(str(first_gauze["lesson"]).count(".") == 1, "room 117 states the gauze rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[20]["name"]) == "Voile Wing" and int(wings[20]["count"]) == 6 and int(wings[20]["first"]) == 122,
+		wings.size() == 46 and str(wings[20]["name"]) == "Voile Wing" and int(wings[20]["count"]) == 6 and int(wings[20]["first"]) == 122,
 		"the voile has 6 puzzles"
 	)
 	var voile_titles: PackedStringArray = PackedStringArray([
@@ -718,7 +720,7 @@ func _check_wings() -> void:
 	var first_voile: Dictionary = Puzzles.get_puzzle(122)
 	_check(str(first_voile["lesson"]).count(".") == 1, "room 123 states the voile rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[21]["name"]) == "Lawn Wing" and int(wings[21]["count"]) == 6 and int(wings[21]["first"]) == 128,
+		wings.size() == 46 and str(wings[21]["name"]) == "Lawn Wing" and int(wings[21]["count"]) == 6 and int(wings[21]["first"]) == 128,
 		"the lawn has 6 puzzles"
 	)
 	var lawn_titles: PackedStringArray = PackedStringArray([
@@ -751,7 +753,7 @@ func _check_wings() -> void:
 	var first_lawn: Dictionary = Puzzles.get_puzzle(128)
 	_check(str(first_lawn["lesson"]).count(".") == 1, "room 129 states the lawn rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[22]["name"]) == "Muslin Wing" and int(wings[22]["count"]) == 6 and int(wings[22]["first"]) == 134,
+		wings.size() == 46 and str(wings[22]["name"]) == "Muslin Wing" and int(wings[22]["count"]) == 6 and int(wings[22]["first"]) == 134,
 		"the muslin has 6 puzzles"
 	)
 	var muslin_titles: PackedStringArray = PackedStringArray([
@@ -784,7 +786,7 @@ func _check_wings() -> void:
 	var first_muslin: Dictionary = Puzzles.get_puzzle(134)
 	_check(str(first_muslin["lesson"]).count(".") == 1, "room 135 states the muslin rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[23]["name"]) == "Cambric Wing" and int(wings[23]["count"]) == 6 and int(wings[23]["first"]) == 140,
+		wings.size() == 46 and str(wings[23]["name"]) == "Cambric Wing" and int(wings[23]["count"]) == 6 and int(wings[23]["first"]) == 140,
 		"the cambric has 6 puzzles"
 	)
 	var cambric_titles: PackedStringArray = PackedStringArray([
@@ -817,7 +819,7 @@ func _check_wings() -> void:
 	var first_cambric: Dictionary = Puzzles.get_puzzle(140)
 	_check(str(first_cambric["lesson"]).count(".") == 1, "room 141 states the cambric rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[24]["name"]) == "Holland Wing" and int(wings[24]["count"]) == 6 and int(wings[24]["first"]) == 146,
+		wings.size() == 46 and str(wings[24]["name"]) == "Holland Wing" and int(wings[24]["count"]) == 6 and int(wings[24]["first"]) == 146,
 		"the holland has 6 puzzles"
 	)
 	var holland_titles: PackedStringArray = PackedStringArray([
@@ -850,7 +852,7 @@ func _check_wings() -> void:
 	var first_holland: Dictionary = Puzzles.get_puzzle(146)
 	_check(str(first_holland["lesson"]).count(".") == 1, "room 147 states the holland rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[25]["name"]) == "Buckram Wing" and int(wings[25]["count"]) == 6 and int(wings[25]["first"]) == 152,
+		wings.size() == 46 and str(wings[25]["name"]) == "Buckram Wing" and int(wings[25]["count"]) == 6 and int(wings[25]["first"]) == 152,
 		"the buckram has 6 puzzles"
 	)
 	var buckram_titles: PackedStringArray = PackedStringArray([
@@ -883,7 +885,7 @@ func _check_wings() -> void:
 	var first_buckram: Dictionary = Puzzles.get_puzzle(152)
 	_check(str(first_buckram["lesson"]).count(".") == 1, "room 153 states the buckram rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[26]["name"]) == "Ticking Wing" and int(wings[26]["count"]) == 6 and int(wings[26]["first"]) == 158,
+		wings.size() == 46 and str(wings[26]["name"]) == "Ticking Wing" and int(wings[26]["count"]) == 6 and int(wings[26]["first"]) == 158,
 		"the ticking has 6 puzzles"
 	)
 	var ticking_titles: PackedStringArray = PackedStringArray([
@@ -916,7 +918,7 @@ func _check_wings() -> void:
 	var first_ticking: Dictionary = Puzzles.get_puzzle(158)
 	_check(str(first_ticking["lesson"]).count(".") == 1, "room 159 states the ticking rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[27]["name"]) == "Denim Wing" and int(wings[27]["count"]) == 6 and int(wings[27]["first"]) == 164,
+		wings.size() == 46 and str(wings[27]["name"]) == "Denim Wing" and int(wings[27]["count"]) == 6 and int(wings[27]["first"]) == 164,
 		"the denim has 6 puzzles"
 	)
 	var denim_titles: PackedStringArray = PackedStringArray([
@@ -949,7 +951,7 @@ func _check_wings() -> void:
 	var first_denim: Dictionary = Puzzles.get_puzzle(164)
 	_check(str(first_denim["lesson"]).count(".") == 1, "room 165 states the denim rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[28]["name"]) == "Canvas Wing" and int(wings[28]["count"]) == 6 and int(wings[28]["first"]) == 170,
+		wings.size() == 46 and str(wings[28]["name"]) == "Canvas Wing" and int(wings[28]["count"]) == 6 and int(wings[28]["first"]) == 170,
 		"the canvas has 6 puzzles"
 	)
 	var canvas_titles: PackedStringArray = PackedStringArray([
@@ -982,7 +984,7 @@ func _check_wings() -> void:
 	var first_canvas: Dictionary = Puzzles.get_puzzle(170)
 	_check(str(first_canvas["lesson"]).count(".") == 1, "room 171 states the canvas rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[29]["name"]) == "Drill Wing" and int(wings[29]["count"]) == 6 and int(wings[29]["first"]) == 176,
+		wings.size() == 46 and str(wings[29]["name"]) == "Drill Wing" and int(wings[29]["count"]) == 6 and int(wings[29]["first"]) == 176,
 		"the drill has 6 puzzles"
 	)
 	var drill_titles: PackedStringArray = PackedStringArray([
@@ -1015,7 +1017,7 @@ func _check_wings() -> void:
 	var first_drill: Dictionary = Puzzles.get_puzzle(176)
 	_check(str(first_drill["lesson"]).count(".") == 1, "room 177 states the drill rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[30]["name"]) == "Twill Wing" and int(wings[30]["count"]) == 6 and int(wings[30]["first"]) == 182,
+		wings.size() == 46 and str(wings[30]["name"]) == "Twill Wing" and int(wings[30]["count"]) == 6 and int(wings[30]["first"]) == 182,
 		"the twill has 6 puzzles"
 	)
 	var twill_titles: PackedStringArray = PackedStringArray([
@@ -1048,7 +1050,7 @@ func _check_wings() -> void:
 	var first_twill: Dictionary = Puzzles.get_puzzle(182)
 	_check(str(first_twill["lesson"]).count(".") == 1, "room 183 states the twill rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[31]["name"]) == "Duck Wing" and int(wings[31]["count"]) == 6 and int(wings[31]["first"]) == 188,
+		wings.size() == 46 and str(wings[31]["name"]) == "Duck Wing" and int(wings[31]["count"]) == 6 and int(wings[31]["first"]) == 188,
 		"the duck has 6 puzzles"
 	)
 	var duck_titles: PackedStringArray = PackedStringArray([
@@ -1081,7 +1083,7 @@ func _check_wings() -> void:
 	var first_duck: Dictionary = Puzzles.get_puzzle(188)
 	_check(str(first_duck["lesson"]).count(".") == 1, "room 189 states the duck rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[32]["name"]) == "Nankeen Wing" and int(wings[32]["count"]) == 6 and int(wings[32]["first"]) == 194,
+		wings.size() == 46 and str(wings[32]["name"]) == "Nankeen Wing" and int(wings[32]["count"]) == 6 and int(wings[32]["first"]) == 194,
 		"the nankeen has 6 puzzles"
 	)
 	var nankeen_titles: PackedStringArray = PackedStringArray([
@@ -1114,7 +1116,7 @@ func _check_wings() -> void:
 	var first_nankeen: Dictionary = Puzzles.get_puzzle(194)
 	_check(str(first_nankeen["lesson"]).count(".") == 1, "room 195 states the nankeen rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[33]["name"]) == "Jean Wing" and int(wings[33]["count"]) == 6 and int(wings[33]["first"]) == 200,
+		wings.size() == 46 and str(wings[33]["name"]) == "Jean Wing" and int(wings[33]["count"]) == 6 and int(wings[33]["first"]) == 200,
 		"the jean has 6 puzzles"
 	)
 	var jean_titles: PackedStringArray = PackedStringArray([
@@ -1147,7 +1149,7 @@ func _check_wings() -> void:
 	var first_jean: Dictionary = Puzzles.get_puzzle(200)
 	_check(str(first_jean["lesson"]).count(".") == 1, "room 201 states the jean rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[34]["name"]) == "Linsey Wing" and int(wings[34]["count"]) == 6 and int(wings[34]["first"]) == 206,
+		wings.size() == 46 and str(wings[34]["name"]) == "Linsey Wing" and int(wings[34]["count"]) == 6 and int(wings[34]["first"]) == 206,
 		"the linsey has 6 puzzles"
 	)
 	var linsey_titles: PackedStringArray = PackedStringArray([
@@ -1180,7 +1182,7 @@ func _check_wings() -> void:
 	var first_linsey: Dictionary = Puzzles.get_puzzle(206)
 	_check(str(first_linsey["lesson"]).count(".") == 1, "room 207 states the linsey rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[35]["name"]) == "Huck Wing" and int(wings[35]["count"]) == 6 and int(wings[35]["first"]) == 212,
+		wings.size() == 46 and str(wings[35]["name"]) == "Huck Wing" and int(wings[35]["count"]) == 6 and int(wings[35]["first"]) == 212,
 		"the huck has 6 puzzles"
 	)
 	var huck_titles: PackedStringArray = PackedStringArray([
@@ -1213,7 +1215,7 @@ func _check_wings() -> void:
 	var first_huck: Dictionary = Puzzles.get_puzzle(212)
 	_check(str(first_huck["lesson"]).count(".") == 1, "room 213 states the huck rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[36]["name"]) == "Dimity Wing" and int(wings[36]["count"]) == 6 and int(wings[36]["first"]) == 218,
+		wings.size() == 46 and str(wings[36]["name"]) == "Dimity Wing" and int(wings[36]["count"]) == 6 and int(wings[36]["first"]) == 218,
 		"the dimity has 6 puzzles"
 	)
 	var dimity_titles: PackedStringArray = PackedStringArray([
@@ -1248,7 +1250,7 @@ func _check_wings() -> void:
 
 
 	_check(
-		wings.size() == 45 and str(wings[37]["name"]) == "Osnaburg Wing" and int(wings[37]["count"]) == 6 and int(wings[37]["first"]) == 224,
+		wings.size() == 46 and str(wings[37]["name"]) == "Osnaburg Wing" and int(wings[37]["count"]) == 6 and int(wings[37]["first"]) == 224,
 		"the osnaburg has 6 puzzles"
 	)
 	var osnaburg_titles: PackedStringArray = PackedStringArray([
@@ -1281,7 +1283,7 @@ func _check_wings() -> void:
 	var first_osnaburg: Dictionary = Puzzles.get_puzzle(224)
 	_check(str(first_osnaburg["lesson"]).count(".") == 1, "room 225 states the osnaburg rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[38]["name"]) == "Nainsook Wing" and int(wings[38]["count"]) == 6 and int(wings[38]["first"]) == 230,
+		wings.size() == 46 and str(wings[38]["name"]) == "Nainsook Wing" and int(wings[38]["count"]) == 6 and int(wings[38]["first"]) == 230,
 		"the nainsook has 6 puzzles"
 	)
 	var nainsook_titles: PackedStringArray = PackedStringArray([
@@ -1314,7 +1316,7 @@ func _check_wings() -> void:
 	var first_nainsook: Dictionary = Puzzles.get_puzzle(230)
 	_check(str(first_nainsook["lesson"]).count(".") == 1, "room 231 states the nainsook rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[39]["name"]) == "Longcloth Wing" and int(wings[39]["count"]) == 6 and int(wings[39]["first"]) == 236,
+		wings.size() == 46 and str(wings[39]["name"]) == "Longcloth Wing" and int(wings[39]["count"]) == 6 and int(wings[39]["first"]) == 236,
 		"the longcloth has 6 puzzles"
 	)
 	var longcloth_titles: PackedStringArray = PackedStringArray([
@@ -1347,7 +1349,7 @@ func _check_wings() -> void:
 	var first_longcloth: Dictionary = Puzzles.get_puzzle(236)
 	_check(str(first_longcloth["lesson"]).count(".") == 1, "room 237 states the longcloth rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[40]["name"]) == "Organdy Wing" and int(wings[40]["count"]) == 6 and int(wings[40]["first"]) == 242,
+		wings.size() == 46 and str(wings[40]["name"]) == "Organdy Wing" and int(wings[40]["count"]) == 6 and int(wings[40]["first"]) == 242,
 		"the organdy has 6 puzzles"
 	)
 	var organdy_titles: PackedStringArray = PackedStringArray([
@@ -1380,7 +1382,7 @@ func _check_wings() -> void:
 	var first_organdy: Dictionary = Puzzles.get_puzzle(242)
 	_check(str(first_organdy["lesson"]).count(".") == 1, "room 243 states the organdy rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[41]["name"]) == "Tarlatan Wing" and int(wings[41]["count"]) == 6 and int(wings[41]["first"]) == 248,
+		wings.size() == 46 and str(wings[41]["name"]) == "Tarlatan Wing" and int(wings[41]["count"]) == 6 and int(wings[41]["first"]) == 248,
 		"the tarlatan has 6 puzzles"
 	)
 	var tarlatan_titles: PackedStringArray = PackedStringArray([
@@ -1413,7 +1415,7 @@ func _check_wings() -> void:
 	var first_tarlatan: Dictionary = Puzzles.get_puzzle(248)
 	_check(str(first_tarlatan["lesson"]).count(".") == 1, "room 249 states the tarlatan rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[42]["name"]) == "Percale Wing" and int(wings[42]["count"]) == 6 and int(wings[42]["first"]) == 254,
+		wings.size() == 46 and str(wings[42]["name"]) == "Percale Wing" and int(wings[42]["count"]) == 6 and int(wings[42]["first"]) == 254,
 		"the percale has 6 puzzles"
 	)
 	var percale_titles: PackedStringArray = PackedStringArray([
@@ -1446,7 +1448,7 @@ func _check_wings() -> void:
 	var first_percale: Dictionary = Puzzles.get_puzzle(254)
 	_check(str(first_percale["lesson"]).count(".") == 1, "room 255 states the percale rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[43]["name"]) == "Batiste Wing" and int(wings[43]["count"]) == 6 and int(wings[43]["first"]) == 260,
+		wings.size() == 46 and str(wings[43]["name"]) == "Batiste Wing" and int(wings[43]["count"]) == 6 and int(wings[43]["first"]) == 260,
 		"the batiste has 6 puzzles"
 	)
 	var batiste_titles: PackedStringArray = PackedStringArray([
@@ -1479,7 +1481,7 @@ func _check_wings() -> void:
 	var first_batiste: Dictionary = Puzzles.get_puzzle(260)
 	_check(str(first_batiste["lesson"]).count(".") == 1, "room 261 states the batiste rule in one sentence")
 	_check(
-		wings.size() == 45 and str(wings[44]["name"]) == "Broadcloth Wing" and int(wings[44]["count"]) == 6 and int(wings[44]["first"]) == 266,
+		wings.size() == 46 and str(wings[44]["name"]) == "Broadcloth Wing" and int(wings[44]["count"]) == 6 and int(wings[44]["first"]) == 266,
 		"the broadcloth has 6 puzzles"
 	)
 	var broadcloth_titles: PackedStringArray = PackedStringArray([
@@ -1511,6 +1513,39 @@ func _check_wings() -> void:
 	_check(broadcloth_listed, "the broadcloth is numbered 267 through 272 and each banner names its rule")
 	var first_broadcloth: Dictionary = Puzzles.get_puzzle(266)
 	_check(str(first_broadcloth["lesson"]).count(".") == 1, "room 267 states the broadcloth rule in one sentence")
+	_check(
+		wings.size() == 46 and str(wings[45]["name"]) == "Chambray Wing" and int(wings[45]["count"]) == 6 and int(wings[45]["first"]) == 272,
+		"the chambray has 6 puzzles"
+	)
+	var chambray_titles: PackedStringArray = PackedStringArray([
+		"The Dark Chambray",
+		"The Hidden Chambray",
+		"The Passed Check",
+		"The Open Chambray",
+		"The Crossed Step",
+		"The Last Chambray",
+	])
+	var chambray_rules: PackedStringArray = PackedStringArray([
+		"the chambray starts dark",
+		"the guard does not see a lit tile through the dark chambray",
+		"a second lamp's light passes through the dark chambray",
+		"a guard can enter the dark chambray",
+		"the early step onto the dark chambray fails and the chambray lights",
+		"the leaving step succeeds and the chambray goes dark",
+	])
+	var chambray_listed := true
+	for i in chambray_titles.size():
+		var chambray_room: Dictionary = Puzzles.get_puzzle(272 + i)
+		var chambray_lesson := str(chambray_room["lesson"])
+		if str(chambray_room["title"]) != chambray_titles[i] or str(chambray_room["wing"]) != "Chambray Wing" or int(chambray_room["wing_number"]) != i + 1 or int(chambray_room["number"]) != 273 + i:
+			chambray_listed = false
+		if not chambray_lesson.begins_with("This room is about the rule that ") or not chambray_lesson.contains(chambray_rules[i]):
+			chambray_listed = false
+		if i == 0 and chambray_lesson.count(".") != 1:
+			chambray_listed = false
+	_check(chambray_listed, "the chambray is numbered 273 through 278 and each banner names its rule")
+	var first_chambray: Dictionary = Puzzles.get_puzzle(272)
+	_check(str(first_chambray["lesson"]).count(".") == 1, "room 273 states the chambray rule in one sentence")
 func _index_of(title: String) -> int:
 	for i in Puzzles.count():
 		if str(Puzzles.get_puzzle(i)["title"]) == title:
@@ -1825,6 +1860,7 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	var percale := false
 	var batiste := false
 	var broadcloth := false
+	var chambray := false
 	var nave_buttons := PackedStringArray()
 	var nave_tips := PackedStringArray()
 	var cloister_buttons := PackedStringArray()
@@ -1899,6 +1935,8 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	var batiste_tips := PackedStringArray()
 	var broadcloth_buttons := PackedStringArray()
 	var broadcloth_tips := PackedStringArray()
+	var chambray_buttons := PackedStringArray()
+	var chambray_tips := PackedStringArray()
 	var wing_y := {}
 	var legend_y := -1.0
 	var legend := ""
@@ -1909,7 +1947,7 @@ func _check_puzzle_select_shows_both_wings() -> void:
 		var node: Node = stack.pop_back()
 		if node is Label:
 			var label := node as Label
-			if label.text == "East Wing" or label.text == "West Wing" or label.text == "North Wing" or label.text == "South Wing" or label.text == "Attic Wing" or label.text == "Cellar Wing" or label.text == "Gallery Wing" or label.text == "Court Wing" or label.text == "Nave Wing" or label.text == "Cloister Wing" or label.text == "Porch Wing" or label.text == "Oriel Wing" or label.text == "Veil Wing" or label.text == "Shade Wing" or label.text == "Screen Wing" or label.text == "Glaze Wing" or label.text == "Mica Wing" or label.text == "Baize Wing" or label.text == "Scrim Wing" or label.text == "Gauze Wing" or label.text == "Voile Wing" or label.text == "Lawn Wing" or label.text == "Muslin Wing" or label.text == "Cambric Wing" or label.text == "Holland Wing" or label.text == "Buckram Wing" or label.text == "Ticking Wing" or label.text == "Denim Wing" or label.text == "Canvas Wing" or label.text == "Drill Wing" or label.text == "Twill Wing" or label.text == "Duck Wing" or label.text == "Nankeen Wing" or label.text == "Jean Wing" or label.text == "Linsey Wing" or label.text == "Huck Wing" or label.text == "Dimity Wing" or label.text == "Osnaburg Wing" or label.text == "Nainsook Wing" or label.text == "Longcloth Wing" or label.text == "Organdy Wing" or label.text == "Tarlatan Wing" or label.text == "Percale Wing" or label.text == "Batiste Wing" or label.text == "Broadcloth Wing":
+			if label.text == "East Wing" or label.text == "West Wing" or label.text == "North Wing" or label.text == "South Wing" or label.text == "Attic Wing" or label.text == "Cellar Wing" or label.text == "Gallery Wing" or label.text == "Court Wing" or label.text == "Nave Wing" or label.text == "Cloister Wing" or label.text == "Porch Wing" or label.text == "Oriel Wing" or label.text == "Veil Wing" or label.text == "Shade Wing" or label.text == "Screen Wing" or label.text == "Glaze Wing" or label.text == "Mica Wing" or label.text == "Baize Wing" or label.text == "Scrim Wing" or label.text == "Gauze Wing" or label.text == "Voile Wing" or label.text == "Lawn Wing" or label.text == "Muslin Wing" or label.text == "Cambric Wing" or label.text == "Holland Wing" or label.text == "Buckram Wing" or label.text == "Ticking Wing" or label.text == "Denim Wing" or label.text == "Canvas Wing" or label.text == "Drill Wing" or label.text == "Twill Wing" or label.text == "Duck Wing" or label.text == "Nankeen Wing" or label.text == "Jean Wing" or label.text == "Linsey Wing" or label.text == "Huck Wing" or label.text == "Dimity Wing" or label.text == "Osnaburg Wing" or label.text == "Nainsook Wing" or label.text == "Longcloth Wing" or label.text == "Organdy Wing" or label.text == "Tarlatan Wing" or label.text == "Percale Wing" or label.text == "Batiste Wing" or label.text == "Broadcloth Wing" or label.text == "Chambray Wing":
 				wing_y[label.text] = label.get_parent().position.y
 			if label.text == "East Wing":
 				east = true
@@ -2149,6 +2187,12 @@ func _check_puzzle_select_shows_both_wings() -> void:
 					if child is Button and str((child as Button).text).is_valid_int():
 						broadcloth_buttons.append((child as Button).text)
 						broadcloth_tips.append((child as Button).tooltip_text)
+			elif label.text == "Chambray Wing":
+				chambray = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						chambray_buttons.append((child as Button).text)
+						chambray_tips.append((child as Button).tooltip_text)
 			elif label.text.begins_with("Gold diamond"):
 				legend_y = label.position.y
 				legend = label.text
@@ -2160,10 +2204,10 @@ func _check_puzzle_select_shows_both_wings() -> void:
 				puzzle_buttons += 1
 		for child in node.get_children():
 			stack.append(child)
-	_check(east and west and north and south and attic and cellar and gallery and court and nave and cloister and porch and oriel and veil and shade and screen and glaze and mica and baize and scrim and gauze and voile and lawn and muslin and cambric and holland and buckram and ticking and denim and canvas and drill and twill and duck and nankeen and jean and linsey and huck and dimity and osnaburg and nainsook and longcloth and organdy and tarlatan and percale and batiste and broadcloth, "puzzle select shows all forty-five wings")
+	_check(east and west and north and south and attic and cellar and gallery and court and nave and cloister and porch and oriel and veil and shade and screen and glaze and mica and baize and scrim and gauze and voile and lawn and muslin and cambric and holland and buckram and ticking and denim and canvas and drill and twill and duck and nankeen and jean and linsey and huck and dimity and osnaburg and nainsook and longcloth and organdy and tarlatan and percale and batiste and broadcloth and chambray, "puzzle select shows all forty-six wings")
 	_check(
-		wing_y.has("East Wing") and wing_y.has("West Wing") and wing_y.has("North Wing") and wing_y.has("South Wing") and wing_y.has("Attic Wing") and wing_y.has("Cellar Wing") and wing_y.has("Gallery Wing") and wing_y.has("Court Wing") and wing_y.has("Nave Wing") and wing_y.has("Cloister Wing") and wing_y.has("Porch Wing") and wing_y.has("Oriel Wing") and wing_y.has("Veil Wing") and wing_y.has("Shade Wing") and wing_y.has("Screen Wing") and float(wing_y["East Wing"]) < float(wing_y["West Wing"]) and float(wing_y["West Wing"]) < float(wing_y["North Wing"]) and float(wing_y["North Wing"]) < float(wing_y["South Wing"]) and float(wing_y["South Wing"]) < float(wing_y["Attic Wing"]) and float(wing_y["Attic Wing"]) < float(wing_y["Cellar Wing"]) and float(wing_y["Cellar Wing"]) < float(wing_y["Gallery Wing"]) and float(wing_y["Gallery Wing"]) < float(wing_y["Court Wing"]) and float(wing_y["Court Wing"]) < float(wing_y["Nave Wing"]) and float(wing_y["Nave Wing"]) < float(wing_y["Cloister Wing"]) and float(wing_y["Cloister Wing"]) < float(wing_y["Porch Wing"]) and float(wing_y["Porch Wing"]) < float(wing_y["Oriel Wing"]) and float(wing_y["Oriel Wing"]) < float(wing_y["Veil Wing"]) and float(wing_y["Veil Wing"]) < float(wing_y["Shade Wing"]) and float(wing_y["Shade Wing"]) < float(wing_y["Screen Wing"]) and wing_y.has("Glaze Wing") and float(wing_y["Screen Wing"]) < float(wing_y["Glaze Wing"]) and wing_y.has("Mica Wing") and float(wing_y["Glaze Wing"]) < float(wing_y["Mica Wing"]) and wing_y.has("Baize Wing") and float(wing_y["Mica Wing"]) < float(wing_y["Baize Wing"]) and wing_y.has("Scrim Wing") and float(wing_y["Baize Wing"]) < float(wing_y["Scrim Wing"]) and wing_y.has("Gauze Wing") and float(wing_y["Scrim Wing"]) < float(wing_y["Gauze Wing"]) and wing_y.has("Voile Wing") and float(wing_y["Gauze Wing"]) < float(wing_y["Voile Wing"]) and wing_y.has("Lawn Wing") and float(wing_y["Voile Wing"]) < float(wing_y["Lawn Wing"]) and wing_y.has("Muslin Wing") and float(wing_y["Lawn Wing"]) < float(wing_y["Muslin Wing"]) and wing_y.has("Cambric Wing") and float(wing_y["Muslin Wing"]) < float(wing_y["Cambric Wing"]) and wing_y.has("Holland Wing") and float(wing_y["Cambric Wing"]) < float(wing_y["Holland Wing"]) and wing_y.has("Buckram Wing") and float(wing_y["Holland Wing"]) < float(wing_y["Buckram Wing"]) and wing_y.has("Ticking Wing") and float(wing_y["Buckram Wing"]) < float(wing_y["Ticking Wing"]) and wing_y.has("Denim Wing") and float(wing_y["Ticking Wing"]) < float(wing_y["Denim Wing"]) and wing_y.has("Canvas Wing") and float(wing_y["Denim Wing"]) < float(wing_y["Canvas Wing"]) and wing_y.has("Drill Wing") and float(wing_y["Canvas Wing"]) < float(wing_y["Drill Wing"]) and wing_y.has("Twill Wing") and float(wing_y["Drill Wing"]) < float(wing_y["Twill Wing"]) and wing_y.has("Duck Wing") and float(wing_y["Twill Wing"]) < float(wing_y["Duck Wing"]) and wing_y.has("Nankeen Wing") and float(wing_y["Duck Wing"]) < float(wing_y["Nankeen Wing"]) and wing_y.has("Jean Wing") and float(wing_y["Nankeen Wing"]) < float(wing_y["Jean Wing"]) and wing_y.has("Linsey Wing") and float(wing_y["Jean Wing"]) < float(wing_y["Linsey Wing"]) and wing_y.has("Huck Wing") and float(wing_y["Linsey Wing"]) < float(wing_y["Huck Wing"]) and wing_y.has("Dimity Wing") and float(wing_y["Huck Wing"]) < float(wing_y["Dimity Wing"]) and wing_y.has("Osnaburg Wing") and float(wing_y["Dimity Wing"]) < float(wing_y["Osnaburg Wing"]) and wing_y.has("Nainsook Wing") and float(wing_y["Osnaburg Wing"]) < float(wing_y["Nainsook Wing"]) and wing_y.has("Longcloth Wing") and float(wing_y["Nainsook Wing"]) < float(wing_y["Longcloth Wing"]) and wing_y.has("Organdy Wing") and float(wing_y["Longcloth Wing"]) < float(wing_y["Organdy Wing"]) and wing_y.has("Tarlatan Wing") and float(wing_y["Organdy Wing"]) < float(wing_y["Tarlatan Wing"]) and wing_y.has("Percale Wing") and float(wing_y["Tarlatan Wing"]) < float(wing_y["Percale Wing"]) and wing_y.has("Batiste Wing") and float(wing_y["Percale Wing"]) < float(wing_y["Batiste Wing"]) and wing_y.has("Broadcloth Wing") and float(wing_y["Batiste Wing"]) < float(wing_y["Broadcloth Wing"]),
-		"the forty-five wings are listed in order"
+		wing_y.has("East Wing") and wing_y.has("West Wing") and wing_y.has("North Wing") and wing_y.has("South Wing") and wing_y.has("Attic Wing") and wing_y.has("Cellar Wing") and wing_y.has("Gallery Wing") and wing_y.has("Court Wing") and wing_y.has("Nave Wing") and wing_y.has("Cloister Wing") and wing_y.has("Porch Wing") and wing_y.has("Oriel Wing") and wing_y.has("Veil Wing") and wing_y.has("Shade Wing") and wing_y.has("Screen Wing") and float(wing_y["East Wing"]) < float(wing_y["West Wing"]) and float(wing_y["West Wing"]) < float(wing_y["North Wing"]) and float(wing_y["North Wing"]) < float(wing_y["South Wing"]) and float(wing_y["South Wing"]) < float(wing_y["Attic Wing"]) and float(wing_y["Attic Wing"]) < float(wing_y["Cellar Wing"]) and float(wing_y["Cellar Wing"]) < float(wing_y["Gallery Wing"]) and float(wing_y["Gallery Wing"]) < float(wing_y["Court Wing"]) and float(wing_y["Court Wing"]) < float(wing_y["Nave Wing"]) and float(wing_y["Nave Wing"]) < float(wing_y["Cloister Wing"]) and float(wing_y["Cloister Wing"]) < float(wing_y["Porch Wing"]) and float(wing_y["Porch Wing"]) < float(wing_y["Oriel Wing"]) and float(wing_y["Oriel Wing"]) < float(wing_y["Veil Wing"]) and float(wing_y["Veil Wing"]) < float(wing_y["Shade Wing"]) and float(wing_y["Shade Wing"]) < float(wing_y["Screen Wing"]) and wing_y.has("Glaze Wing") and float(wing_y["Screen Wing"]) < float(wing_y["Glaze Wing"]) and wing_y.has("Mica Wing") and float(wing_y["Glaze Wing"]) < float(wing_y["Mica Wing"]) and wing_y.has("Baize Wing") and float(wing_y["Mica Wing"]) < float(wing_y["Baize Wing"]) and wing_y.has("Scrim Wing") and float(wing_y["Baize Wing"]) < float(wing_y["Scrim Wing"]) and wing_y.has("Gauze Wing") and float(wing_y["Scrim Wing"]) < float(wing_y["Gauze Wing"]) and wing_y.has("Voile Wing") and float(wing_y["Gauze Wing"]) < float(wing_y["Voile Wing"]) and wing_y.has("Lawn Wing") and float(wing_y["Voile Wing"]) < float(wing_y["Lawn Wing"]) and wing_y.has("Muslin Wing") and float(wing_y["Lawn Wing"]) < float(wing_y["Muslin Wing"]) and wing_y.has("Cambric Wing") and float(wing_y["Muslin Wing"]) < float(wing_y["Cambric Wing"]) and wing_y.has("Holland Wing") and float(wing_y["Cambric Wing"]) < float(wing_y["Holland Wing"]) and wing_y.has("Buckram Wing") and float(wing_y["Holland Wing"]) < float(wing_y["Buckram Wing"]) and wing_y.has("Ticking Wing") and float(wing_y["Buckram Wing"]) < float(wing_y["Ticking Wing"]) and wing_y.has("Denim Wing") and float(wing_y["Ticking Wing"]) < float(wing_y["Denim Wing"]) and wing_y.has("Canvas Wing") and float(wing_y["Denim Wing"]) < float(wing_y["Canvas Wing"]) and wing_y.has("Drill Wing") and float(wing_y["Canvas Wing"]) < float(wing_y["Drill Wing"]) and wing_y.has("Twill Wing") and float(wing_y["Drill Wing"]) < float(wing_y["Twill Wing"]) and wing_y.has("Duck Wing") and float(wing_y["Twill Wing"]) < float(wing_y["Duck Wing"]) and wing_y.has("Nankeen Wing") and float(wing_y["Duck Wing"]) < float(wing_y["Nankeen Wing"]) and wing_y.has("Jean Wing") and float(wing_y["Nankeen Wing"]) < float(wing_y["Jean Wing"]) and wing_y.has("Linsey Wing") and float(wing_y["Jean Wing"]) < float(wing_y["Linsey Wing"]) and wing_y.has("Huck Wing") and float(wing_y["Linsey Wing"]) < float(wing_y["Huck Wing"]) and wing_y.has("Dimity Wing") and float(wing_y["Huck Wing"]) < float(wing_y["Dimity Wing"]) and wing_y.has("Osnaburg Wing") and float(wing_y["Dimity Wing"]) < float(wing_y["Osnaburg Wing"]) and wing_y.has("Nainsook Wing") and float(wing_y["Osnaburg Wing"]) < float(wing_y["Nainsook Wing"]) and wing_y.has("Longcloth Wing") and float(wing_y["Nainsook Wing"]) < float(wing_y["Longcloth Wing"]) and wing_y.has("Organdy Wing") and float(wing_y["Longcloth Wing"]) < float(wing_y["Organdy Wing"]) and wing_y.has("Tarlatan Wing") and float(wing_y["Organdy Wing"]) < float(wing_y["Tarlatan Wing"]) and wing_y.has("Percale Wing") and float(wing_y["Tarlatan Wing"]) < float(wing_y["Percale Wing"]) and wing_y.has("Batiste Wing") and float(wing_y["Percale Wing"]) < float(wing_y["Batiste Wing"]) and wing_y.has("Broadcloth Wing") and float(wing_y["Batiste Wing"]) < float(wing_y["Broadcloth Wing"]) and wing_y.has("Chambray Wing") and float(wing_y["Broadcloth Wing"]) < float(wing_y["Chambray Wing"]),
+		"the forty-six wings are listed in order"
 	)
 	_check(legend_y >= float(wing_y["Cellar Wing"]) + 32.0, "the cellar row sits above the legend")
 	_check(legend_y >= float(wing_y["Gallery Wing"]) + 32.0, "the gallery row sits above the legend")
@@ -2205,6 +2249,7 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(legend_y >= float(wing_y["Percale Wing"]) + 32.0, "the percale row sits above the legend")
 	_check(legend_y >= float(wing_y["Batiste Wing"]) + 32.0, "the batiste row sits above the legend")
 	_check(legend_y >= float(wing_y["Broadcloth Wing"]) + 32.0, "the broadcloth row sits above the legend")
+	_check(legend_y >= float(wing_y["Chambray Wing"]) + 32.0, "the chambray row sits above the legend")
 	_check(float(wing_y["East Wing"]) == 126.0, "the wing rows start at y 126")
 	_check(nave_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the nave row is labeled 1 through 6")
 	_check(
@@ -2262,6 +2307,7 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(legend.contains("Smooth sheen"), "the legend names the percale as a smooth sheen")
 	_check(legend.contains("Soft plain"), "the legend names the batiste as a soft plain")
 	_check(legend.contains("Firm plain"), "the legend names the broadcloth as a firm plain")
+	_check(legend.contains("Crossed weave"), "the legend names the chambray as a crossed weave")
 	_check(legend_text_h <= 260.0, "the legend text fits the legend box")
 	_check(controls_text_h <= 120.0, "the control hint fits above the first wing")
 	_check(hint.contains("Ctrl+Shift+1–6 screen"), "the control hint names the screen binding")
@@ -2294,6 +2340,7 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(hint.contains("F19–F24 percale"), "the control hint names the percale binding")
 	_check(hint.contains("Shift+F19–F24 batiste"), "the control hint names the batiste binding")
 	_check(hint.contains("Alt+F19–F24 broadcloth"), "the control hint names the broadcloth binding")
+	_check(hint.contains("Alt+Shift+F19–F24 chambray"), "the control hint names the chambray binding")
 	_check(mica_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the mica row is labeled 1 through 6")
 	_check(
 		mica_tips == PackedStringArray(["The Dark Step", "The Seen Gap", "The Passed Lamp", "The Long Road", "The Early Catch", "The Last Mica"]),
@@ -2438,6 +2485,11 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(
 		broadcloth_tips == PackedStringArray(["The Dark Broadcloth", "The Hidden Broadcloth", "The Passed Grain", "The Open Broadcloth", "The Firm Step", "The Last Broadcloth"]),
 		"the broadcloth buttons name the six broadcloths"
+	)
+	_check(chambray_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the chambray row is labeled 1 through 6")
+	_check(
+		chambray_tips == PackedStringArray(["The Dark Chambray", "The Hidden Chambray", "The Passed Check", "The Open Chambray", "The Crossed Step", "The Last Chambray"]),
+		"the chambray buttons name the six chambrays"
 	)
 	_check(porch_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the porch row is labeled 1 through 6")
 	_check(
@@ -3372,6 +3424,31 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(main._percale_index(broadcloth_first) == -1, "the percale handler ignores alt+F19")
 	_check(main._nave_index(broadcloth_first) == -1, "the nave handler ignores alt+F19")
 	_check(main._huck_index(broadcloth_first) == -1, "the huck handler ignores alt+F19")
+	var chambray_first := InputEventKey.new()
+	chambray_first.physical_keycode = KEY_F19
+	chambray_first.keycode = KEY_F19
+	chambray_first.alt_pressed = true
+	chambray_first.shift_pressed = true
+	var chambray_last := InputEventKey.new()
+	chambray_last.physical_keycode = KEY_F24
+	chambray_last.keycode = KEY_F24
+	chambray_last.alt_pressed = true
+	chambray_last.shift_pressed = true
+	var chambray_physical := InputEventKey.new()
+	chambray_physical.physical_keycode = KEY_F20
+	chambray_physical.keycode = KEY_NONE
+	chambray_physical.alt_pressed = true
+	chambray_physical.shift_pressed = true
+	_check(main._puzzle_index_for_key(chambray_first) == 272, "alt+shift+F19 without meta and ctrl selects the first chambray room")
+	_check(main._puzzle_index_for_key(chambray_last) == 277, "alt+shift+F24 without meta and ctrl selects the last chambray room")
+	_check(main._puzzle_index_for_key(chambray_physical) == 273, "the physical alt+shift+F20 key selects the second chambray room")
+	_check(main._chambray_index(chambray_first) == 0, "the chambray handler takes alt+shift+F19")
+	_check(main._chambray_index(broadcloth_first) == -1, "the chambray handler ignores alt+F19")
+	_check(main._chambray_index(batiste_first) == -1, "the chambray handler ignores shift+F19")
+	_check(main._broadcloth_index(chambray_first) == -1, "the broadcloth handler ignores alt+shift+F19")
+	_check(main._batiste_index(chambray_first) == -1, "the batiste handler ignores alt+shift+F19")
+	_check(main._oriel_index(chambray_first) == -1, "the oriel handler ignores alt+shift+F19")
+	_check(main._nave_index(chambray_first) == -1, "the nave handler ignores alt+shift+F19")
 	var nainsook_first := InputEventKey.new()
 	nainsook_first.physical_keycode = KEY_F19
 	nainsook_first.keycode = KEY_F19
@@ -3820,10 +3897,14 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(main._cambric_index(lawn_last) == -1, "the cambric handler ignores meta+alt+shift+6")
 	_check(main._muslin_index(cambric_plain) == -1, "the muslin handler ignores meta+1")
 	_check(main._puzzle_index_for_key(north_key) == 14, "ctrl+1 stays on the north wing")
-	var row_y := 126.0 + 45.0 * 36.0
+	var row_y := 126.0 + 46.0 * 36.0
 	var bottom := row_y + 270.0
-	var avail := 2568.0 - 124.0 - bottom - 28.0
+	var avail := 2604.0 - 124.0 - bottom - 28.0
 	_check(avail / 8.0 >= 48.0, "an 8-tile board still draws at 48 pixels")
+	var broadcloth_rows := 126.0 + 45.0 * 36.0
+	var broadcloth_bottom := broadcloth_rows + 270.0
+	var broadcloth_avail := 2568.0 - 124.0 - broadcloth_bottom - 28.0
+	_check(broadcloth_avail / 8.0 >= 48.0, "the broadcloth still fits in a 2568 window")
 	var batiste_rows := 126.0 + 44.0 * 36.0
 	var batiste_bottom := batiste_rows + 270.0
 	var batiste_avail := 2532.0 - 124.0 - batiste_bottom - 28.0
@@ -3845,7 +3926,7 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	var longcloth_avail := 2388.0 - 124.0 - longcloth_bottom - 28.0
 	_check(longcloth_avail / 8.0 >= 48.0, "the longcloth still fits in a 2388 window")
 	_check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280, "the window stays 1280 wide")
-	_check(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 2568, "the window is 2568 tall")
+	_check(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 2604, "the window is 2604 tall")
 	main.free()
 
 
@@ -16140,3 +16221,342 @@ func _check_broadcloth_leave_lights() -> void:
 	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
 	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a broadcloth lets through")
 	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_broadcloth_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the broadcloth and cannot enter a voile")
+
+func _check_chambray_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Chambray Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_chambray_rooms() -> void:
+	_check_chambray_identity()
+	_check_earlier_wings_have_no_chambrays()
+	_check_dark_chambray()
+	_check_hidden_chambray()
+	_check_passed_check()
+	_check_open_chambray()
+	_check_crossed_step()
+	_check_last_chambray()
+	_check_chambray_leave_goes_dark()
+
+
+func _check_chambray_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Chambray Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Chambray Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each chambray room has its own layout")
+	_check(title_ok, "each chambray room has its own name")
+	_check(once and wing_titles.size() == 6, "the chambray titles are not reused")
+
+
+func _chambray_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Chambray Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_chambrays() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Chambray Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("<"):
+				clean = false
+	_check(clean, "earlier wings have no chambrays")
+
+
+func _chambray_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.CHAMBRAY:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_chambray() -> void:
+	var index := _chambray_room("The Dark Chambray")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHAMBRAY)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the chambray starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark chambray, because the light stops")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark chambray, because a guard cannot enter it")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark chambray is a huck")
+
+
+func _check_hidden_chambray() -> void:
+	var index := _chambray_room("The Hidden Chambray")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _chambray_swap(state, Rules.Tile.DRILL)
+	var canvas := _chambray_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark chambray")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden chambray")
+
+
+func _check_passed_check() -> void:
+	var index := _chambray_room("The Passed Check")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHAMBRAY)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark chambray")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed check, because its second lamp stops")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed check")
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_chambray() -> void:
+	var index := _chambray_room("The Open Chambray")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHAMBRAY)
+	var spec := _solution_spec(puzzle)
+	var voile := _chambray_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _chambray_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _chambray_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _chambray_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _chambray_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _chambray_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _chambray_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _chambray_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark chambray, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the chambray and walks around a voile")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark chambray fails and the chambray lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open chambray")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open chambray, because the guard cannot enter it")
+
+
+func _check_crossed_step() -> void:
+	var index := _chambray_room("The Crossed Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _chambray_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _chambray_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _chambray_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _chambray_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _chambray_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark chambray fails and the chambray lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and the chambray goes dark")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(_spec_result(state, spec) == "win", "the solution clears the crossed step")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the crossed step")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the crossed step")
+
+
+func _check_last_chambray() -> void:
+	var index := _chambray_room("The Last Chambray")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _chambray_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _chambray_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _chambray_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _chambray_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _chambray_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _chambray_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _chambray_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _chambray_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving chambray starts dark and the other chambray is dark")
+	_check(onto["reason"] == "dark" and int(onto["state"]["player"]["x"]) == 3 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the chambray fails and the chambray lights")
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and not Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and the chambray stays dark")
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last chambray")
+
+
+func _check_chambray_leave_goes_dark() -> void:
+	var rows := PackedStringArray(["######", "#.S<G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _chambray_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _chambray_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _chambray_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _chambray_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _chambray_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _chambray_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _chambray_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _chambray_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _chambray_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _chambray_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the chambray starts dark and the light passes")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["x"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark chambray fails and the chambray lights")
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and the chambray stays dark")
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a chambray lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_chambray_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the chambray and cannot enter a voile")
