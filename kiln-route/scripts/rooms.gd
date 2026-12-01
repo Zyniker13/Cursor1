@@ -53,6 +53,7 @@ extends RefCounted
 ## Wing 59 is rooms 465-472.
 ## Wing 60 is rooms 473-480.
 ## Wing 61 is rooms 481-488.
+## Wing 62 is rooms 489-496.
 ## The dwell is taught before a later room depends on it.
 ## The twin is taught before a later room depends on it.
 ## The pass is taught before a later room depends on it.
@@ -98,7 +99,7 @@ extends RefCounted
 ## The bick is taught before a later room depends on it.
 ## The pritchel is taught before a later room depends on it.
 ## The mandrel is taught before a later room depends on it.
-## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen are taught before a later room depends on them.
+## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising are taught before a later room depends on them.
 ## Each solution is a full layout, not a delta from the initial pieces.
 ## Quotas are minimums inside SIM_TICKS.
 
@@ -110,6 +111,8 @@ const BALLPEEN_HOLD_MISS := "A sethammer would send the plate left into the wall
 const STRAIGHTPEEN_MISS := "A ballpeen sends the ore behind onto the plate bin. A sethammer sends the ore behind onto the plate bin. A crosspeen sends the ore right into the wall. A header sends the ore left into the wall. A rounder sends the ore left into the wall. A creaser sends the plate right into the wall, so the ore does not stay in the kiln. An anvil sends the plate right into the wall, so the ore does not stay in the kiln. A stake sends the ore right into the wall. A punch sends the ore right into the wall. A mandrel sends the ore left into the wall. A pritchel sends the ore right into the wall. A bick sends the ore behind onto the plate bin. A sledge sends the ore behind onto the plate bin. A breast sends the ore behind onto the plate bin. A gauge does not step the plate through the behind source, so the ore does not stay in the kiln."
 const STRAIGHTPEEN_HOLD_MISS := "A ballpeen would send the ore behind onto the plate bin. A sethammer would send the ore behind onto the plate bin. A crosspeen would send the ore right into the wall. A header would send the ore left into the wall. A rounder would send the ore left into the wall. A creaser would send the plate right into the wall, so the ore would not stay in the kiln. An anvil would send the plate right into the wall, so the ore would not stay in the kiln. A stake would send the ore right into the wall. A punch would send the ore right into the wall. A mandrel would send the ore left into the wall. A pritchel would send the ore right into the wall. A bick would send the ore behind onto the plate bin. A sledge would send the ore behind onto the plate bin. A breast would send the ore behind onto the plate bin. A gauge would not step the plate through the behind source, so the ore would not stay in the kiln. A lone item never leaves."
 
+const RAISING_MISS := "A straightpeen sends the ore forward into the wall. A ballpeen sends the ore behind onto the plate bin. A sethammer sends the ore behind onto the plate bin. A crosspeen sends the ore right into the wall. A header sends the plate right into the wall, so the ore does not stay in the kiln. A rounder does not step the ore through the left source. A creaser sends the ore forward into the wall. An anvil sends the ore forward into the wall. A stake sends the ore right into the wall. A punch sends the ore right into the wall. A mandrel does not step the ore through the left source. A pritchel sends the ore right into the wall. A bick sends the ore behind onto the plate bin. A sledge sends the ore behind onto the plate bin. A breast sends the ore behind onto the plate bin. A bolster does not step the plate through the behind source, so the ore does not stay in the kiln."
+const RAISING_HOLD_MISS := "A straightpeen would send the ore forward into the wall. A ballpeen would send the ore behind onto the plate bin. A sethammer would send the ore behind onto the plate bin. A crosspeen would send the ore right into the wall. A header would send the plate right into the wall, so the ore would not stay in the kiln. A rounder would not step the ore through the left source. A creaser would send the ore forward into the wall. An anvil would send the ore forward into the wall. A stake would send the ore right into the wall. A punch would send the ore right into the wall. A mandrel would not step the ore through the left source. A pritchel would send the ore right into the wall. A bick would send the ore behind onto the plate bin. A sledge would send the ore behind onto the plate bin. A breast would send the ore behind onto the plate bin. A bolster would not step the plate through the behind source, so the ore would not stay in the kiln. A lone item never leaves."
 
 static func all() -> Array:
 	return [
@@ -601,6 +604,14 @@ static func all() -> Array:
 		straightpeen_scrap(),
 		straightpeen_bin(),
 		straightpeen_hold(),
+		raising_step(),
+		still_raising(),
+		seat_raising(),
+		raising_gate(),
+		two_raisings(),
+		raising_scrap(),
+		raising_bin(),
+		raising_hold(),
 	]
 
 
@@ -18382,6 +18393,302 @@ static func straightpeen_hold() -> Dictionary:
 		"initial": [],
 		"solution": [
 			piece(rules.Kind.STRAIGHTPEEN, 3, 2, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func raising_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 489,
+		"name": "Raising Step",
+		"blurb": "The first item arrives from ahead and leaves left, through a source, into a kiln. The plate leaves behind, through a source.",
+		"rule": "The first item is ore. It arrives from ahead and leaves left. The cell directly left is only a source, so the ore steps through into the kiln. The plate leaves behind and steps through a source onto the plate bin. A bolster steps the ore through the left source and does not step the plate through the behind source. " + RAISING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 6,
+		"h": 6,
+		"sources": [
+			source(2, 2, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(5, 2, [rules.Mat.PLATE]),
+			sink(3, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.RAISING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.RAISING, 3, 2, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func still_raising() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 490,
+		"name": "Still Raising",
+		"blurb": "The tray has one belt, on the crossing. The raising faces west. The first item arrives from ahead and leaves left, and the later item leaves behind.",
+		"rule": "The tray has one belt, on the crossing. The raising faces west and takes the pair from ahead. The ore leaves left, through a source, into the kiln, and the plate leaves behind through a source onto the plate bin. The belt turns the ingot off that lane. A filter scraps a side stream. A bolster does not step the plate through the behind source. " + RAISING_MISS + " A belt on the raising cell refuses an arrival from ahead.",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(2, 2, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(0, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(4, 5, [rules.Mat.INGOT]),
+			sink(5, 2, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 4)],
+		"walls": [cell(1, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.RAISING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.RAISING, 3, 2, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 4, rules.Dir.NORTH),
+		],
+	}
+
+
+static func seat_raising() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 491,
+		"name": "Seat Raising",
+		"blurb": "The raising starts off the lane. Seat it where the ore arrives from ahead and leaves left.",
+		"rule": "The raising starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves left, through a source, into the kiln, and the plate leaves behind through a source. Leaving it parked misses. A bolster does not step the plate. " + RAISING_MISS + "",
+		"w": 6,
+		"h": 6,
+		"sources": [
+			source(2, 2, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(5, 2, [rules.Mat.PLATE]),
+			sink(3, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.RAISING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [
+			piece(rules.Kind.RAISING, 5, 0, rules.Dir.WEST),
+		],
+		"solution": [
+			piece(rules.Kind.RAISING, 3, 2, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func raising_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 492,
+		"name": "Raising Gate",
+		"blurb": "A wall closes the side. The ore still leaves left, through a source, into the kiln, and the plate leaves behind.",
+		"rule": "A wall closes the side. The first item arrives from ahead and leaves left. The cell directly left is only a source, so the ore steps through into the kiln. The plate leaves behind and steps through a source. A bolster does not step the plate. " + RAISING_MISS + "",
+		"w": 6,
+		"h": 6,
+		"sources": [
+			source(2, 2, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(5, 2, [rules.Mat.PLATE]),
+			sink(3, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.RAISING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 59, rules.Mat.PLATE, 60]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.RAISING, 3, 2, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func two_raisings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 493,
+		"name": "Two Raisings",
+		"blurb": "Two raisings take two lanes from ahead. Each ore leaves left, through a source, and each plate leaves behind.",
+		"rule": "Two raisings take two lanes from ahead. Each first item leaves left and steps through a source into its kiln. Each plate leaves behind and steps through a source onto its plate bin. One lane is half. A bolster does not step the plate. " + RAISING_MISS + "",
+		"w": 9,
+		"h": 6,
+		"sources": [
+			source(0, 2, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(1, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 2, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(6, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(3, 2, [rules.Mat.PLATE]),
+			sink(8, 2, [rules.Mat.PLATE]),
+			sink(1, 5, [rules.Mat.INGOT]),
+			sink(6, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 1), cell(4, 2), cell(6, 1)],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.RAISING, 2,
+		]),
+		"quota": kv([rules.Mat.INGOT, 118, rules.Mat.PLATE, 120]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.RAISING, 1, 2, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 1, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.RAISING, 6, 2, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 6, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func raising_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 494,
+		"name": "Raising Scrap",
+		"blurb": "The ore leaves left, away from the scrap, and the plate leaves behind.",
+		"rule": "The first item arrives from ahead and leaves left, through a source, into the kiln, away from the scrap. The plate leaves behind through a source onto the plate bin. A filter throws its own stream east into the chute. A bolster does not step the plate. " + RAISING_MISS + "",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(2, 2, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(0, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(4, 5, [rules.Mat.INGOT]),
+			sink(5, 2, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 4)],
+		"walls": [cell(1, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.RAISING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.RAISING, 3, 2, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 4, rules.Dir.NORTH),
+		],
+	}
+
+
+static func raising_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 495,
+		"name": "Raising Bin",
+		"blurb": "The ore leaves left, through a source, into the split, and the plate leaves behind. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves left. The cell directly left is only a source, so the ore steps through into the kiln. The plate leaves behind through a source onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. A bolster does not step the plate. " + RAISING_MISS + "",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(2, 2, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(0, 6, rules.Dir.EAST, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(4, 6, [rules.Mat.INGOT]),
+			sink(5, 2, [rules.Mat.PLATE]),
+			sink(0, 5, [rules.Mat.PLATE]),
+			sink(2, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.BELT, 3,
+			rules.Kind.RAISING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 104]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.RAISING, 3, 2, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.SPLITTER, 3, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 3, 6, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 2, 5, rules.Dir.WEST),
+			piece(rules.Kind.PRESS, 1, 5, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 1, 6, rules.Dir.EAST),
+		],
+	}
+
+
+static func raising_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 496,
+		"name": "Raising Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter left and arrival behind, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter left through a source and the arrival behind through a source, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + RAISING_HOLD_MISS + "",
+		"w": 7,
+		"h": 6,
+		"sources": [
+			source(2, 2, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(4, 5, [rules.Mat.INGOT]),
+			sink(5, 2, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.RAISING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.RAISING, 3, 2, rules.Dir.WEST),
 			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
 			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
 		],
