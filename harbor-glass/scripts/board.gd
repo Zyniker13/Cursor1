@@ -345,6 +345,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_plinth(at, rot)
 		"mutule":
 			_draw_mutule(at, rot)
+		"modillion":
+			_draw_modillion(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2581,6 +2583,42 @@ func _mutule_block(center: Vector2, dir: String, mark: Color) -> void:
 	var at := center + outward * cell * 0.22 - Vector2(span, span)
 	draw_rect(Rect2(at, Vector2(span * 2.0, span * 2.0)), mark, true)
 	draw_line(center + outward * cell * 0.08, center + outward * cell * 0.2, mark, 2.0)
+
+func _draw_modillion(at: Vector2i, rot: int) -> void:
+	# A scrolled bracket on each open heading. Dry, one on every heading except
+	# the facing. Flooded, one on every heading except the opposite.
+	var center := _center(at)
+	var facing := Tracer.modillion_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	if flooded:
+		for turn in [0, 1, -1]:
+			_modillion_scroll(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	for turn in [1, 2, -1]:
+		_modillion_scroll(center, Tracer.rotate_dir(facing, turn), mark)
+
+func _modillion_scroll(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	var side := Vector2.RIGHT
+	match dir:
+		"N":
+			outward = Vector2.UP
+			side = Vector2.RIGHT
+		"E":
+			outward = Vector2.RIGHT
+			side = Vector2.DOWN
+		"S":
+			outward = Vector2.DOWN
+			side = Vector2.LEFT
+		_:
+			outward = Vector2.LEFT
+			side = Vector2.UP
+	var tip := center + outward * cell * 0.26
+	var heel := center + outward * cell * 0.08
+	draw_line(heel, tip, mark, 2.0)
+	draw_arc(tip, cell * 0.07, 0.0, PI, 8, mark, 2.0)
+	draw_line(heel, heel + side * cell * 0.1, mark, 2.0)
 
 func _scotia_post(center: Vector2, dir: String, sx: float, sy: float, reach: float, thick: float, pocket: float) -> Rect2:
 	if dir == "N" or dir == "S":

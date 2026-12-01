@@ -17,7 +17,7 @@ class_name ChartBook
 # The Corona holds eight more. The Bead holds eight more. The Quirk holds eight more.
 # The Cyma holds eight more. The Fascia holds eight more. The Soffit holds eight more.
 # The Drip holds eight more. The Beak holds eight more. The Hood holds eight more.
-# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds the last eight.
+# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds eight more. The Modillion holds the last eight.
 # Piece rotations are degrees. Mirrors and panes use 0 or 90 (the other two
 # facings repeat). Prisms use 0, 90, 180, and 270. A stain uses 0 for red and
 # 90 for blue, and that number is a color, not a facing. A vane uses 0, 90,
@@ -640,6 +640,24 @@ class_name ChartBook
 # pass east and west. No straight flooded set is still unused. A flooded
 # north roll passes east, south, and west and stays shut while dry. An impost
 # passes that same water.
+# A modillion has a facing. Rotation changes it the same way: 0 north, 90 east,
+# 180 south, 270 west. While its row is dry, every heading except the facing
+# passes straight through, and that pass costs no bounce. A dry north
+# modillion passes east, south, and west, and stops north. One click faces
+# east and only north, south, and west pass. Opposite dry facings do not share
+# that set. While that row is flooded, every heading except the opposite
+# passes straight through. A flooded north modillion passes north, east, and
+# west, and stops south. One click faces east and only north, east, and south
+# pass. A flooded south modillion passes east, south, and west. Opposite
+# flooded facings do not share that set. Every three-heading dry set, every
+# single heading, and all four are already passed by some molding on some
+# facing, so this chapter takes the first dry rule. A dry ovolo and a dry hood
+# pass east, south, and west. A dry mutule passes only south and east, so it
+# misses. Every flooded set that is not a straight pair is already taken too.
+# A flooded north threshold and a flooded north baguette pass north, east, and
+# west. A flooded north mutule passes east, south, and west, which this water
+# is not. A dry roll and a dry impost stop every heading or only one, so both
+# miss these charts.
 # See BeamTracer.
 #
 # Every chart starts away from its solution: a wrong rotation, a wrong socket,
@@ -709,6 +727,7 @@ const REGULA := "The Regula"
 const APOPHYGE := "The Apophyge"
 const PLINTH := "The Plinth"
 const MUTULE := "The Mutule"
+const MODILLION := "The Modillion"
 
 static func all() -> Array:
 	var book: Array = []
@@ -775,6 +794,7 @@ static func all() -> Array:
 	book.append_array(apophyge())
 	book.append_array(plinth())
 	book.append_array(mutule())
+	book.append_array(modillion())
 	return book
 
 
@@ -1028,6 +1048,10 @@ static func plinth() -> Array:
 
 static func mutule() -> Array:
 	return [chart_495(), chart_496(), chart_497(), chart_498(), chart_499(), chart_500(), chart_501(), chart_502()]
+
+
+static func modillion() -> Array:
+	return [chart_503(), chart_504(), chart_505(), chart_506(), chart_507(), chart_508(), chart_509(), chart_510()]
 
 static func chart_1() -> Dictionary:
 	# One mirror. "/" sends the eastbound beam north into the dock.
@@ -16547,6 +16571,152 @@ static func chart_502() -> Dictionary:
 		90,
 		0,
 		true
+	)
+
+
+static func _modillion(id: String, name: String, x: int, y: int, start_rot: int, sol_rot: int) -> Dictionary:
+	return {
+		"id": id,
+		"name": name,
+		"kind": "modillion",
+		"movable": false,
+		"sockets": [{"id": "a", "x": x, "y": y}],
+		"start_socket": "a",
+		"start_rot": start_rot,
+		"solution_socket": "a",
+		"solution_rot": sol_rot,
+	}
+
+
+static func _modillion_chart(id: String, title: String, teach: String, win: String, start_rot: int, sol_rot: int) -> Dictionary:
+	# The hull path is on every chart. High water lights the hull, so a flooded
+	# turn does not clear even when its open docks match a dry facing.
+	var stop := int(sol_rot) % 360
+	var lanterns: Array = [
+		_lantern("Ls", 4, 1, "S", "red"),
+		_lantern("Ln", 4, 7, "N", "white"),
+		_lantern("Le", 0, 4, "E", "blue"),
+		_lantern("Lw", 6, 4, "W", "red"),
+		_lantern("Lh", 7, 1, "S", "white"),
+	]
+	return {
+		"id": id,
+		"title": title,
+		"harbor": MODILLION,
+		"win": win,
+		"teach": teach,
+		"cols": 9,
+		"rows": 8,
+		"tide_phases": [0, 4],
+		"start_tide_index": 0,
+		"solution_tide_index": 0,
+		"obstacles": [],
+		"lanterns": lanterns,
+		"docks": [
+			_dock("Nd", 4, 3, "white", true, stop == 0),
+			_dock("Kb", 3, 1, "blue", false, true),
+			_dock("Ks", 4, 5, "red", true, stop == 180),
+			_dock("Ke", 5, 4, "blue", true, stop == 90),
+			_dock("Kw", 2, 4, "red", true, stop == 270),
+		],
+		"boats": [
+			_boat("Hb", 8, 3),
+		],
+		"fixtures": [
+			_fixture("Ma", "tide_mirror", 7, 4, 90),
+			_fixture("Mb", "tide_mirror", 8, 4, 0),
+		],
+		"pieces": [
+			_modillion("O", "Modillion", 4, 4, start_rot, sol_rot),
+		],
+	}
+
+
+static func chart_503() -> Dictionary:
+	return _modillion_chart(
+		"503",
+		"The Dry Modillion",
+		"Leave the tide below the modillion. While it is dry, east, south, and west pass, and north stops. Every three-heading dry set is already used, and every single heading is already used, and all four are already used. A dry ovolo passes this same east, south, and west. A dry hood passes this same east, south, and west. A dry mutule passes only south and east, so the west dock stays dark. High water lights the hull and lights the north dock.",
+		"The dry modillion leaves the north dock dark. East, south, and west pass. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_504() -> Dictionary:
+	return _modillion_chart(
+		"504",
+		"The Turned Modillion",
+		"Turn the modillion once. North, south, and west pass. The east dock stays dark. A dry fascia passes this same set while facing west. A dry beak passes this same set while facing west. A dry soffit passes east, south, and west while facing east.",
+		"The turned modillion leaves the east dock dark. North, south, and west pass. The hull stays dark.",
+		0,
+		90
+	)
+
+
+static func chart_505() -> Dictionary:
+	return _modillion_chart(
+		"505",
+		"The Far Dentil",
+		"Leave the tide below the modillion. A dry dentil passes south and west, so the west dock lights and the east dock stays dark. A dry torus passes only south and east. A dry cymatium passes only south and east. A dry plinth passes only south and east.",
+		"The dry modillion leaves the north dock dark. East, south, and west pass. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_506() -> Dictionary:
+	return _modillion_chart(
+		"506",
+		"The Short Gutta",
+		"Leave the tide below the modillion. A dry gutta passes only north. A flooded north gutta passes east and west. A dry cill stops every heading. A flooded north cill passes east and west. A dry archivolt stops every heading. A flooded north archivolt passes east and west.",
+		"The dry modillion leaves the north dock dark. East, south, and west pass. The hull stays dark.",
+		180,
+		0
+	)
+
+
+static func chart_507() -> Dictionary:
+	return _modillion_chart(
+		"507",
+		"The Still Roll",
+		"Leave the tide below the modillion. A dry roll stops every heading, so the east, south, and west docks stay dark. A flooded north roll passes east, south, and west. A dry impost passes only north. A flooded north impost passes east, south, and west.",
+		"The dry modillion leaves the north dock dark. East, south, and west pass. The hull stays dark.",
+		270,
+		0
+	)
+
+
+static func chart_508() -> Dictionary:
+	return _modillion_chart(
+		"508",
+		"The Cold Thumb",
+		"Leave the tide below the modillion. A dry thumb stops every heading, so the east, south, and west docks stay dark. A flooded north thumb passes north and east. A dry staff stops every heading. A flooded north staff passes south and east. A dry apophyge passes only south and east. A flooded north apophyge passes south and west. A dry regula passes only south and east. A flooded north regula passes north and west.",
+		"The dry modillion leaves the north dock dark. East, south, and west pass. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_509() -> Dictionary:
+	return _modillion_chart(
+		"509",
+		"The Thin Reed",
+		"Leave the tide below the modillion. A dry reed stops every heading, so the east, south, and west docks stay dark. A flooded reed passes every heading. A dry cavetto passes north, east, and west while facing south. A dry drip passes east, south, and west while facing east.",
+		"The dry modillion leaves the north dock dark. East, south, and west pass. The hull stays dark.",
+		180,
+		0
+	)
+
+
+static func chart_510() -> Dictionary:
+	return _modillion_chart(
+		"510",
+		"The Modillion Line",
+		"Leave the tide below the modillion. While it is dry, east, south, and west pass, and north stops. No unused three-heading dry set remains, and no unused single heading remains, and no unused set of all four remains. A dry ovolo and a dry hood pass this same east, south, and west. A dry cavetto, a dry throat, a dry echinus, and a dry annulet pass it while facing south. A dry fascia and a dry beak pass it while facing west. A dry soffit and a dry drip pass it while facing east. A dry mutule passes only south and east. A dry plinth passes only south and east. A dry apophyge passes only south and east. A dry regula passes only south and east. A dry cymatium passes only south and east. A dry torus passes only south and east. A dry astragal passes south and west on one facing. A dry scotia passes north and west on one facing. A dry ogee passes north and east on one facing. A dry dentil passes south and west. A dry staff stops every heading. A dry gutta passes only north. A flooded north gutta passes east and west. A flooded north cill passes east and west. A flooded north archivolt passes east and west. A dry roll stops every heading. A flooded north roll passes east, south, and west. A dry impost passes only north. A flooded north impost passes east, south, and west. No unused flooded set that is not a straight pair remains. A flooded north threshold and a flooded north baguette pass north, east, and west. A flooded north modillion passes north, east, and west. A flooded north mutule passes east, south, and west. High water lights the hull and lights the north dock.",
+		"The dry line stands on the modillion. The hull stays dark.",
+		90,
+		0
 	)
 
 
