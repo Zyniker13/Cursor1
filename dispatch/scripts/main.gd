@@ -588,6 +588,8 @@ func _building_mark_name(building: int) -> String:
 			return "BuildingSixtyFiveMark"
 		66:
 			return "BuildingSixtySixMark"
+		67:
+			return "BuildingSixtySevenMark"
 		_:
 			return "Building%dMark" % building
 
@@ -740,7 +742,7 @@ func _sync_facing() -> void:
 			_facing.text = "Facing   counterclockwise"
 		elif _selected == "slide":
 			_facing.text = "Facing   with the parcel"
-		elif _selected == "bin" or _selected == "return" or _selected == "pause" or _selected == "shunt" or _selected == "bias" or _selected == "vault" or _selected == "sling" or _selected == "cant" or _selected == "balk" or _selected == "loft" or _selected == "keel" or _selected == "sheer" or _selected == "strake" or _selected == "wale" or _selected == "garboard" or _selected == "stealer" or _selected == "rabbet" or _selected == "futtock" or _selected == "keelson" or _selected == "stemson" or _selected == "apron" or _selected == "deadwood" or _selected == "gripe" or _selected == "forefoot" or _selected == "knighthead" or _selected == "hawse" or _selected == "breasthook" or _selected == "cathead" or _selected == "gammon" or _selected == "bobstay" or _selected == "bumpkin" or _selected == "dolphin" or _selected == "martingale" or _selected == "jibboom" or _selected == "whisker" or _selected == "cranse" or _selected == "bees" or _selected == "sprit" or _selected == "bumkin" or _selected == "vangs" or _selected == "clew" or _selected == "sheet" or _selected == "tack" or _selected == "cleat" or _selected == "belay" or _selected == "bitt" or _selected == "bollard" or _selected == "samson" or _selected == "kevel" or _selected == "norman" or _selected == "range" or _selected == "cavil" or _selected == "fairlead" or _selected == "pawl" or _selected == "snubber" or _selected == "becket" or _selected == "shackle" or _selected == "deadeye":
+		elif _selected == "bin" or _selected == "return" or _selected == "pause" or _selected == "shunt" or _selected == "bias" or _selected == "vault" or _selected == "sling" or _selected == "cant" or _selected == "balk" or _selected == "loft" or _selected == "keel" or _selected == "sheer" or _selected == "strake" or _selected == "wale" or _selected == "garboard" or _selected == "stealer" or _selected == "rabbet" or _selected == "futtock" or _selected == "keelson" or _selected == "stemson" or _selected == "apron" or _selected == "deadwood" or _selected == "gripe" or _selected == "forefoot" or _selected == "knighthead" or _selected == "hawse" or _selected == "breasthook" or _selected == "cathead" or _selected == "gammon" or _selected == "bobstay" or _selected == "bumpkin" or _selected == "dolphin" or _selected == "martingale" or _selected == "jibboom" or _selected == "whisker" or _selected == "cranse" or _selected == "bees" or _selected == "sprit" or _selected == "bumkin" or _selected == "vangs" or _selected == "clew" or _selected == "sheet" or _selected == "tack" or _selected == "cleat" or _selected == "belay" or _selected == "bitt" or _selected == "bollard" or _selected == "samson" or _selected == "kevel" or _selected == "norman" or _selected == "range" or _selected == "cavil" or _selected == "fairlead" or _selected == "pawl" or _selected == "snubber" or _selected == "becket" or _selected == "shackle" or _selected == "deadeye" or _selected == "thimble":
 			_facing.text = "Facing   none"
 		else:
 			_facing.text = "Facing   %s" % Sim.DIR_NAMES[_ghost_dir]
@@ -1133,6 +1135,8 @@ func _draw_block(block: Dictionary, alpha: float) -> void:
 		_shackle_mark(rect, ink)
 	elif typ == "deadeye":
 		_deadeye_mark(rect, ink)
+	elif typ == "thimble":
+		_thimble_mark(rect, ink)
 	elif typ == "slide":
 		_slide_mark(rect, ink)
 	elif typ == "bin":
@@ -1460,6 +1464,16 @@ func _stealer_mark(rect: Rect2, color: Color) -> void:
 		var back := tip + Vector2(span * 0.16, 0.0)
 		draw_line(back + Vector2(0.0, -span * 0.14), tip, color, 2.5)
 		draw_line(back + Vector2(0.0, span * 0.14), tip, color, 2.5)
+
+
+func _thimble_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 45:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.014, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
 
 
 func _deadeye_mark(rect: Rect2, color: Color) -> void:
@@ -2099,6 +2113,8 @@ func _tool_color(tool: String) -> Color:
 			return Color("#8a5a4a")
 		"deadeye":
 			return Color("#8a6a5a")
+		"thimble":
+			return Color("#6a5a4a")
 		"slide":
 			return Color("#d06b86")
 		"bin":
@@ -2263,6 +2279,8 @@ func _tool_tip(tool: String) -> String:
 			return "Waits one tick, then jumps a parcel forty-three cells forward. The forty-two cells in front are not entered, and the parcel keeps the facing it arrived with."
 		"deadeye":
 			return "Waits one tick, then jumps a parcel forty-four cells forward. The forty-three cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"thimble":
+			return "Waits one tick, then jumps a parcel forty-five cells forward. The forty-four cells in front are not entered, and the parcel keeps the facing it arrived with."
 		"slide":
 			return "Moves a parcel two cells in its facing and does not rotate it. The cell between can be a brick, a belt, or another parcel."
 		"bin":
