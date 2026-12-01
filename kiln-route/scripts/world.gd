@@ -1001,8 +1001,9 @@ func _can_take(machine: Machine, mat: int, arrival: int) -> bool:
 		or machine.kind == Rules.Kind.WELDING
 		or machine.kind == Rules.Kind.BRAZING
 		or machine.kind == Rules.Kind.SOLDERING
+		or machine.kind == Rules.Kind.TEMPERING
 	):
-		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, a straightpeen, a raising, a planishing, an embossing, a fluting, a chasing, a sinking, an upsetting, a drawing, a scarfing, a shouldering, a riveting, a welding, a brazing, or a soldering may already be holding.
+		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, a straightpeen, a raising, a planishing, an embossing, a fluting, a chasing, a sinking, an upsetting, a drawing, a scarfing, a shouldering, a riveting, a welding, a brazing, a soldering, or a tempering may already be holding.
 		return false
 	if machine.kind == Rules.Kind.BRIDGE:
 		if arrival == machine.dir:
@@ -1178,6 +1179,8 @@ func _accept(dest: Vector2i, mat: int, arrival: int) -> bool:
 		return _accept_brazing(dest, machine, mat, arrival)
 	if machine.kind == Rules.Kind.SOLDERING:
 		return _accept_soldering(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.TEMPERING:
+		return _accept_tempering(dest, machine, mat, arrival)
 	if not _can_take(machine, mat, arrival):
 		return false
 	if _holder(machine.kind):
@@ -4331,6 +4334,66 @@ func _accept_soldering(pos: Vector2i, machine: Machine, mat: int, arrival: int) 
 			if not behind_sent and _source_only(behind_next):
 				behind_sent = _accept(behind_next + Rules.vec(behind_dir), mat, behind_dir)
 	if not forward_sent or not behind_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## behind and the arrival moves one cell forward, if both cells can take
+## them. Behind is opposite the facing. Forward is the facing. The
+## tempering is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly behind
+## is only a source, the waiter steps through it, and when the next cell
+## behind is also only a source the waiter steps through that into the
+## cell beyond. When the cell directly forward is only a source, the
+## arrival steps through it, and when the next cell forward is also only a
+## source the arrival steps through that into the cell beyond. A breast
+## steps one behind source and one forward source and does not take the
+## second source on either path. A sett steps the waiter through one
+## behind source and does not step the arrival. A soldering steps the
+## waiter through two forward sources and the arrival through two behind
+## sources. A brazing steps the waiter through two right sources and the
+## arrival through two left sources. A welding steps the waiter through
+## two left sources and the arrival through two right sources. The ore
+## enters only through the behind sources. A lone item never leaves.
+func _accept_tempering(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var behind_dir := Rules.opposite(machine.dir)
+	var forward_dir := machine.dir
+	var mark := _checkpoint()
+	machine.pairing = true
+	var behind_pos := pos + Rules.vec(behind_dir)
+	var behind_sent: bool = _accept(behind_pos, machine.hold, behind_dir)
+	if not behind_sent and _source_only(behind_pos):
+		var behind_next := behind_pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_next, machine.hold, behind_dir)
+		if not behind_sent and _source_only(behind_next):
+			behind_sent = _accept(behind_next + Rules.vec(behind_dir), machine.hold, behind_dir)
+	var forward_sent := false
+	if behind_sent:
+		var forward_pos := pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_pos, mat, forward_dir)
+		if not forward_sent and _source_only(forward_pos):
+			var forward_next := forward_pos + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_next, mat, forward_dir)
+			if not forward_sent and _source_only(forward_next):
+				forward_sent = _accept(forward_next + Rules.vec(forward_dir), mat, forward_dir)
+	if not behind_sent or not forward_sent:
 		_restore(mark)
 		return false
 	machine.pairing = false

@@ -265,6 +265,7 @@ func _kind_for_key(code: int) -> int:
 		KEY_F30: Rules.Kind.WELDING,
 		KEY_F31: Rules.Kind.BRAZING,
 		KEY_F32: Rules.Kind.SOLDERING,
+		KEY_F33: Rules.Kind.TEMPERING,
 	}
 	if not map.has(code):
 		return -1
@@ -489,6 +490,7 @@ func _kind_order() -> Array:
 		Rules.Kind.WELDING,
 		Rules.Kind.BRAZING,
 		Rules.Kind.SOLDERING,
+		Rules.Kind.TEMPERING,
 	]
 
 
@@ -516,7 +518,7 @@ func _counts_now() -> Dictionary:
 
 
 func _layout() -> Dictionary:
-	var size := Vector2(1869, 720)
+	var size := Vector2(1894, 720)
 	if is_inside_tree():
 		var view := get_viewport_rect().size
 		if view.x >= 100.0 and view.y >= 100.0:
@@ -625,6 +627,11 @@ func _layout() -> Dictionary:
 	# in size 6, so a six-row board stays at 15 px and the tray still meets the board.
 	# F32 is the soldering key. The footer stays the F31 line at 1821 px, so the window
 	# stays 1869 wide and each tab stays 174.9 px.
+	# The seventy-sixth wing opens row 61. The strip starts at 13, two pixels under the
+	# 10 px title baseline, and the gap under the strip stays 8. The instruction line stays
+	# 8 px in size 6 over the panel margin so a six-row board stays at 15 px and the tray
+	# still meets the board. F33 makes the footer 1846 px, so the window is 1894 wide and
+	# each tab is 177.4 px.
 	# Shorter tabs give that row back so the rule text keeps its space.
 	var per_row := 8
 	var tab_h := 30.0
@@ -686,7 +693,7 @@ func _layout() -> Dictionary:
 	var rows := 1
 	if not rooms.is_empty():
 		rows = ceili(float(rooms.size()) / float(per_row))
-	var tab_y := 21.0 if rooms.size() > 584 else (29.0 if rooms.size() > 576 else (37.0 if rooms.size() > 568 else (45.0 if rooms.size() > 560 else 48.0)))
+	var tab_y := 13.0 if rooms.size() > 600 else (21.0 if rooms.size() > 584 else (29.0 if rooms.size() > 576 else (37.0 if rooms.size() > 568 else (45.0 if rooms.size() > 560 else 48.0))))
 	var tab_gap := 8.0
 	var tabs: Array = []
 	var tab_w := (size.x - 48.0 - tab_gap * float(per_row - 1)) / float(per_row)
@@ -775,14 +782,15 @@ func _draw() -> void:
 	var size: Vector2 = lay.size
 	draw_rect(Rect2(Vector2.ZERO, size), COL_BG)
 	var title_y := 0.0 if rooms.size() > 576 else (6.0 if rooms.size() > 568 else 14.0)
-	var title_size := 18 if rooms.size() > 584 else (26 if rooms.size() > 576 else 28)
-	var wing_y := 3.0 if rooms.size() > 584 else (11.0 if rooms.size() > 576 else (18.0 if rooms.size() > 568 else 26.0))
-	var minute_y := 10.0 if rooms.size() > 584 else (18.0 if rooms.size() > 576 else 26.0)
+	var title_size := 10 if rooms.size() > 600 else (18 if rooms.size() > 584 else (26 if rooms.size() > 576 else 28))
+	var wing_y := 0.0 if rooms.size() > 600 else (3.0 if rooms.size() > 584 else (11.0 if rooms.size() > 576 else (18.0 if rooms.size() > 568 else 26.0)))
+	var minute_y := 0.0 if rooms.size() > 600 else (10.0 if rooms.size() > 584 else (18.0 if rooms.size() > 576 else 26.0))
+	var head_size := 10 if rooms.size() > 600 else 15
 	_text(Vector2(24, title_y), "KILN ROUTE", title_size, COL_TEXT)
-	_text(Vector2(236, wing_y), "seventy-five wings" if rooms.size() > 592 else ("seventy-four wings" if rooms.size() > 584 else ("seventy-three wings" if rooms.size() > 576 else ("seventy-two wings" if rooms.size() > 568 else "seventy-one wings"))), 15, COL_DIM)
+	_text(Vector2(236, wing_y), "seventy-six wings" if rooms.size() > 600 else ("seventy-five wings" if rooms.size() > 592 else ("seventy-four wings" if rooms.size() > 584 else ("seventy-three wings" if rooms.size() > 576 else ("seventy-two wings" if rooms.size() > 568 else "seventy-one wings")))), head_size, COL_DIM)
 	var minute := "minute  %d / %d" % [_shown_tick(), Rules.SIM_TICKS]
-	var minute_w := font.get_string_size(minute, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-	_text(Vector2(size.x - 24 - minute_w, minute_y), minute, 15, COL_DIM)
+	var minute_w := font.get_string_size(minute, HORIZONTAL_ALIGNMENT_LEFT, -1, head_size).x
+	_text(Vector2(size.x - 24 - minute_w, minute_y), minute, head_size, COL_DIM)
 	_draw_tabs(lay)
 	if rooms.size() <= 536:
 		_text_in(lay.blurb, _room().blurb, 16, COL_TEXT, HORIZONTAL_ALIGNMENT_LEFT)
@@ -792,7 +800,7 @@ func _draw() -> void:
 	_draw_grid(lay)
 	_draw_side(lay)
 	_draw_tray(lay)
-	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
+	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
 
 
 func _draw_tabs(lay: Dictionary) -> void:
@@ -1836,6 +1844,17 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var hip_sb := center + solder_behind_v * body.size.x * 0.1
 		draw_line(hip_sf, hip_sf + solder_forward_v * body.size.x * 0.36, solder_ink, solder_thick)
 		draw_line(hip_sb, hip_sb + solder_behind_v * body.size.x * 0.36, solder_ink, solder_thick)
+	elif kind == Rules.Kind.TEMPERING:
+		# Entry is from ahead. The waiter leaves behind and can step through two sources.
+		# The arrival leaves forward and can step through two sources.
+		var temper_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var temper_forward_v := Vector2(Rules.vec(dir))
+		var temper_ink := Color("c6b07a", 0.95 * alpha)
+		var temper_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_tb := center + temper_behind_v * body.size.x * 0.1
+		var hip_tf := center + temper_forward_v * body.size.x * 0.1
+		draw_line(hip_tb, hip_tb + temper_behind_v * body.size.x * 0.36, temper_ink, temper_thick)
+		draw_line(hip_tf, hip_tf + temper_forward_v * body.size.x * 0.36, temper_ink, temper_thick)
 	elif kind == Rules.Kind.GRATE:
 		var along := Vector2(Rules.vec(dir))
 		var across := Vector2(Rules.vec(Rules.right(dir)))
@@ -1855,7 +1874,7 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 	var forward := light
 	if kind == Rules.Kind.GRATE:
 		forward = Color("d7dee6")
-	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING and kind != Rules.Kind.FLUTING and kind != Rules.Kind.CHASING and kind != Rules.Kind.SINKING and kind != Rules.Kind.UPSETTING and kind != Rules.Kind.DRAWING and kind != Rules.Kind.SCARFING and kind != Rules.Kind.SHOULDERING and kind != Rules.Kind.RIVETING and kind != Rules.Kind.WELDING and kind != Rules.Kind.BRAZING and kind != Rules.Kind.SOLDERING:
+	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING and kind != Rules.Kind.FLUTING and kind != Rules.Kind.CHASING and kind != Rules.Kind.SINKING and kind != Rules.Kind.UPSETTING and kind != Rules.Kind.DRAWING and kind != Rules.Kind.SCARFING and kind != Rules.Kind.SHOULDERING and kind != Rules.Kind.RIVETING and kind != Rules.Kind.WELDING and kind != Rules.Kind.BRAZING and kind != Rules.Kind.SOLDERING and kind != Rules.Kind.TEMPERING:
 		_arrow(front, dir, body.size.x * 0.2, body.size.x * 0.12, Color(forward.r, forward.g, forward.b, forward_alpha))
 	if kind == Rules.Kind.HOOK:
 		var turn := Rules.left(dir)
@@ -2330,6 +2349,14 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var solder_behind_side := center + Vector2(Rules.vec(solder_behind_turn)) * body.size.x * 0.28
 		_arrow(solder_forward_side, solder_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(solder_mark.r, solder_mark.g, solder_mark.b, alpha))
 		_arrow(solder_behind_side, solder_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(solder_mark.r, solder_mark.g, solder_mark.b, alpha))
+	elif kind == Rules.Kind.TEMPERING:
+		var temper_mark := Color("c6b07a")
+		var temper_behind_turn := Rules.opposite(dir)
+		var temper_forward_turn := dir
+		var temper_behind_side := center + Vector2(Rules.vec(temper_behind_turn)) * body.size.x * 0.28
+		var temper_forward_side := center + Vector2(Rules.vec(temper_forward_turn)) * body.size.x * 0.28
+		_arrow(temper_behind_side, temper_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(temper_mark.r, temper_mark.g, temper_mark.b, alpha))
+		_arrow(temper_forward_side, temper_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(temper_mark.r, temper_mark.g, temper_mark.b, alpha))
 	elif kind == Rules.Kind.DROP:
 		var turn := Rules.right(dir)
 		var side := center + Vector2(Rules.vec(turn)) * body.size.x * 0.2
@@ -2615,6 +2642,8 @@ func _key_label(kind: int) -> String:
 		return "F31"
 	if kind == Rules.Kind.SOLDERING:
 		return "F32"
+	if kind == Rules.Kind.TEMPERING:
+		return "F33"
 	return str(kind + 1)
 
 
@@ -2758,6 +2787,9 @@ func _tray_count_line(kind: int, count: int) -> String:
 		return "%d ahead" % count
 	# The soldering count reads "ahead" so room 593 shows "1 ahead" beside Soldering and its key.
 	if kind == Rules.Kind.SOLDERING:
+		return "%d ahead" % count
+	# The tempering count reads "ahead" so room 601 shows "1 ahead" beside Tempering and its key.
+	if kind == Rules.Kind.TEMPERING:
 		return "%d ahead" % count
 	return "%d left" % count
 
@@ -2923,6 +2955,8 @@ func _kind_color(kind: int) -> Color:
 		return Color("502818")
 	if kind == Rules.Kind.SOLDERING:
 		return Color("1a3038")
+	if kind == Rules.Kind.TEMPERING:
+		return Color("2a2618")
 	return Color("c792ef")
 
 
