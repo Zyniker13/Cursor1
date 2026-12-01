@@ -2466,6 +2466,7 @@ const SHIFT_ENVOY := 46
 const SHIFT_FINALE := 47
 const SHIFT_EPODE := 48
 const SHIFT_RECESSIONAL := 50
+const SHIFT_GLORIA := 77
 const SHIFT_KYRIE := 76
 const SHIFT_AGNUS := 75
 const SHIFT_BENEDICTUS := 74
@@ -4866,6 +4867,54 @@ const FINALE_BELL := [
 
 
 
+const GLORIA_BELL := [
+	{
+		"id": "borgny_haugland",
+		"name": "Borgny Haugland",
+		"form_name": "Etching Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 44 or 47.",
+		"rule": "drop_if_etching_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "torunn_berglund",
+		"name": "Torunn Berglund",
+		"form_name": "Cyma Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell twenty-nine places before it is filled. Every cell on the form has no cell twenty-nine places before it, so none of them double.",
+		"rule": "double_cyma_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "halldis_solvang",
+		"name": "Halldis Solvang",
+		"form_name": "Prong Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly twenty-seven side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, or twenty-six side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_prong_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "gudrun_helle",
+		"name": "Gudrun Helle",
+		"form_name": "Cyma Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell twenty-nine places before it is empty. Every cell on the form has no cell twenty-nine places before it, so none of them double.",
+		"rule": "double_cyma_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
 const KYRIE_BELL := [
 	{
 		"id": "tordis_skoglund",
@@ -6346,6 +6395,8 @@ static func _canonical_shift(shift_index: int) -> int:
 		return SHIFT_TITLEPAGE
 	if shift_index == SHIFT_COPYRIGHT:
 		return SHIFT_COPYRIGHT
+	if shift_index == SHIFT_GLORIA:
+		return SHIFT_GLORIA
 	if shift_index == SHIFT_KYRIE:
 		return SHIFT_KYRIE
 	if shift_index == SHIFT_AGNUS:
@@ -6461,6 +6512,8 @@ static func new_run(seed_value: int, shift_index: int = SHIFT_FIRST) -> NightSta
 	state.next_iid = 0
 	for card_id in STARTING_DECK:
 		_add_library_card(state, String(card_id))
+	if state.shift == SHIFT_GLORIA:
+		_log(state, "The gloria bell begins. Seed %d." % state.seed)
 	if state.shift == SHIFT_KYRIE:
 		_log(state, "The kyrie bell begins. Seed %d." % state.seed)
 	if state.shift == SHIFT_AGNUS:
@@ -6655,6 +6708,8 @@ static func restart_encounter(state: NightState) -> void:
 
 
 static func shift_label(state: NightState) -> String:
+	if state.shift == SHIFT_GLORIA:
+		return "Gloria bell"
 	if state.shift == SHIFT_KYRIE:
 		return "Kyrie bell"
 	if state.shift == SHIFT_AGNUS:
@@ -6825,6 +6880,8 @@ static func traveler(state: NightState) -> Dictionary:
 
 
 static func _roster(state: NightState) -> Array:
+	if state.shift == SHIFT_GLORIA:
+		return GLORIA_BELL
 	if state.shift == SHIFT_KYRIE:
 		return KYRIE_BELL
 	if state.shift == SHIFT_AGNUS:
@@ -7459,6 +7516,12 @@ static func stamp_progress(state: NightState, card_id: String, row: int, col: in
 		return amount * 2
 	if rule == "yield_stake_pay" and _stake_pay(state, row, col):
 		return amount + 2
+	if rule == "double_cyma_fill" and _cyma_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_prong_pay" and _prong_pay(state, row, col):
+		return amount + 2
+	if rule == "double_cyma_blank" and _cyma_blank(state, row, col):
+		return amount * 2
 	if rule == "double_bead_fill" and _bead_fill(state, row, col):
 		return amount * 2
 	if rule == "yield_chaton_pay" and _chaton_pay(state, row, col):
@@ -7760,6 +7823,8 @@ static func patience_loss(state: NightState) -> int:
 		elif rule == "drop_if_gauge_count" and _is_gauge_count(_stamp_count(state)):
 			loss = 2
 		elif rule == "drop_if_latch_count" and _is_latch_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_etching_count" and _is_etching_count(_stamp_count(state)):
 			loss = 2
 		elif rule == "drop_if_crayon_count" and _is_crayon_count(_stamp_count(state)):
 			loss = 2
@@ -8284,6 +8349,12 @@ static func _resolve_stamp(state: NightState, row: int, col: int, hush: bool) ->
 				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and five side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "double_nick_blank" and _nick_blank(state, row, col) and amount > raw:
 				_log(state, "%s on the %s, %s grants %d. The empty cell seven places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_cyma_fill" and _cyma_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell twenty-nine places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_prong_pay" and _prong_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and twenty-seven side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_cyma_blank" and _cyma_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell twenty-nine places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "double_bead_fill" and _bead_fill(state, row, col) and amount > raw:
 				_log(state, "%s on the %s, %s grants %d. The filled cell twenty-eight places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "yield_chaton_pay" and _chaton_pay(state, row, col) and amount > raw:
@@ -8778,6 +8849,56 @@ static func _wedge_pay(state: NightState, row: int, col: int) -> bool:
 	if state.form[row][col] == null:
 		return false
 	return _diagonal_count(state, row, col) == 2
+
+
+static func _is_etching_count(count: int) -> bool:
+	return count == 44 or count == 47
+
+
+static func _cyma_fill(state: NightState, row: int, col: int) -> bool:
+	return _twenty_nine_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _prong_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 27 and _diagonal_count(state, row, col) == 4
+
+
+static func _cyma_blank(state: NightState, row: int, col: int) -> bool:
+	return _twenty_nine_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _twenty_nine_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 29
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _twenty_nine_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 29
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
 
 
 static func _is_crayon_count(count: int) -> bool:
@@ -11080,6 +11201,8 @@ static func _apply_result(state: NightState, result: Dictionary) -> void:
 		state.encounters_cleared += 1
 		if state.traveler_index >= _roster(state).size() - 1:
 			state.phase = "victory"
+			if state.shift == SHIFT_GLORIA:
+				_log(state, "The queue is empty. The gloria bell is clear.")
 			if state.shift == SHIFT_KYRIE:
 				_log(state, "The queue is empty. The kyrie bell is clear.")
 			if state.shift == SHIFT_AGNUS:

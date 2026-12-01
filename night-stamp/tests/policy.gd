@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_etching_count":
+		var etching_filled = 0
+		for etching_row in 3:
+			for etching_col in 3:
+				if state.form[etching_row][etching_col] != null:
+					etching_filled += 1
+		var etching_next = etching_filled + 1
+		if etching_next == 44 or etching_next == 47:
+			guess -= 4
+		elif etching_filled == 44 or etching_filled == 47:
+			guess += 5
+	if rule == "double_cyma_fill":
+		var cyma_before_row = row
+		var cyma_before_col = col - 29
+		while cyma_before_col < 0:
+			cyma_before_row -= 1
+			cyma_before_col += 3
+		var cyma_after_row = row
+		var cyma_after_col = col + 1
+		while cyma_after_col > 2:
+			cyma_after_row += 1
+			cyma_after_col -= 3
+		var cyma_before_filled = cyma_before_row >= 0 and state.form[cyma_before_row][cyma_before_col] != null
+		var cyma_after_filled = cyma_after_row <= 2 and state.form[cyma_after_row][cyma_after_col] != null
+		if cyma_before_filled and cyma_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_prong_pay":
+		var prong_sides = 0
+		var prong_corners = 0
+		for prong_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var prong_side_row = row + prong_side.x
+			var prong_side_col = col + prong_side.y
+			if prong_side_row < 0 or prong_side_col < 0 or prong_side_row > 2 or prong_side_col > 2:
+				continue
+			if state.form[prong_side_row][prong_side_col] != null:
+				prong_sides += 1
+		for prong_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var prong_corner_row = row + prong_corner.x
+			var prong_corner_col = col + prong_corner.y
+			if prong_corner_row < 0 or prong_corner_col < 0 or prong_corner_row > 2 or prong_corner_col > 2:
+				continue
+			if state.form[prong_corner_row][prong_corner_col] != null:
+				prong_corners += 1
+		if prong_sides == 27 and prong_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_cyma_blank":
+		var cymab_before_row = row
+		var cymab_before_col = col - 29
+		while cymab_before_col < 0:
+			cymab_before_row -= 1
+			cymab_before_col += 3
+		var cymab_after_row = row
+		var cymab_after_col = col + 1
+		while cymab_after_col > 2:
+			cymab_after_row += 1
+			cymab_after_col -= 3
+		var cymab_before_empty = cymab_before_row >= 0 and state.form[cymab_before_row][cymab_before_col] == null
+		var cymab_after_empty = cymab_after_row <= 2 and state.form[cymab_after_row][cymab_after_col] == null
+		if cymab_before_empty and cymab_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_crayon_count":
 		var crayon_filled = 0
 		for crayon_row in 3:
