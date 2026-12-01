@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_echoppe_count":
+		var echoppe_filled = 0
+		for echoppe_row in 3:
+			for echoppe_col in 3:
+				if state.form[echoppe_row][echoppe_col] != null:
+					echoppe_filled += 1
+		var echoppe_next = echoppe_filled + 1
+		if echoppe_next == 70 or echoppe_next == 73:
+			guess -= 4
+		elif echoppe_filled == 70 or echoppe_filled == 73:
+			guess += 5
+	if rule == "double_cill_fill":
+		var cill_before_row = row
+		var cill_before_col = col - 37
+		while cill_before_col < 0:
+			cill_before_row -= 1
+			cill_before_col += 3
+		var cill_after_row = row
+		var cill_after_col = col + 1
+		while cill_after_col > 2:
+			cill_after_row += 1
+			cill_after_col -= 3
+		var cill_before_filled = cill_before_row >= 0 and state.form[cill_before_row][cill_before_col] != null
+		var cill_after_filled = cill_after_row <= 2 and state.form[cill_after_row][cill_after_col] != null
+		if cill_before_filled and cill_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_tiffany_pay":
+		var tiffany_sides = 0
+		var tiffany_corners = 0
+		for tiffany_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var tiffany_side_row = row + tiffany_side.x
+			var tiffany_side_col = col + tiffany_side.y
+			if tiffany_side_row < 0 or tiffany_side_col < 0 or tiffany_side_row > 2 or tiffany_side_col > 2:
+				continue
+			if state.form[tiffany_side_row][tiffany_side_col] != null:
+				tiffany_sides += 1
+		for tiffany_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var tiffany_corner_row = row + tiffany_corner.x
+			var tiffany_corner_col = col + tiffany_corner.y
+			if tiffany_corner_row < 0 or tiffany_corner_col < 0 or tiffany_corner_row > 2 or tiffany_corner_col > 2:
+				continue
+			if state.form[tiffany_corner_row][tiffany_corner_col] != null:
+				tiffany_corners += 1
+		if tiffany_sides == 35 and tiffany_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_cill_blank":
+		var cillb_before_row = row
+		var cillb_before_col = col - 37
+		while cillb_before_col < 0:
+			cillb_before_row -= 1
+			cillb_before_col += 3
+		var cillb_after_row = row
+		var cillb_after_col = col + 1
+		while cillb_after_col > 2:
+			cillb_after_row += 1
+			cillb_after_col -= 3
+		var cillb_before_empty = cillb_before_row >= 0 and state.form[cillb_before_row][cillb_before_col] == null
+		var cillb_after_empty = cillb_after_row <= 2 and state.form[cillb_after_row][cillb_after_col] == null
+		if cillb_before_empty and cillb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_needle_count":
 		var needle_filled = 0
 		for needle_row in 3:
