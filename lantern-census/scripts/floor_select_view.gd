@@ -71,7 +71,8 @@ const CATACOMB_AWNING := Color(0.52, 0.28, 0.22)
 const MAUSOLEUM_AWNING := Color(0.62, 0.60, 0.66)
 const TUMULUS_AWNING := Color(0.50, 0.40, 0.22)
 const BARROW_AWNING := Color(0.34, 0.46, 0.26)
-const WINDOW_W := 4652.0
+const DOLMEN_AWNING := Color(0.42, 0.46, 0.54)
+const WINDOW_W := 4728.0
 
 var notice_label: Label
 var purse_label: Label
@@ -299,6 +300,8 @@ func _awning_for(floor_id: String) -> Color:
 		return TUMULUS_AWNING
 	if floor_id == "barrow":
 		return BARROW_AWNING
+	if floor_id == "dolmen":
+		return DOLMEN_AWNING
 	return CHART_AWNING
 
 
