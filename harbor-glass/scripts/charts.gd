@@ -17,7 +17,7 @@ class_name ChartBook
 # The Corona holds eight more. The Bead holds eight more. The Quirk holds eight more.
 # The Cyma holds eight more. The Fascia holds eight more. The Soffit holds eight more.
 # The Drip holds eight more. The Beak holds eight more. The Hood holds eight more.
-# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds eight more. The Modillion holds eight more. The Triglyph holds eight more. The Acroterion holds eight more. The Antefix holds the last eight.
+# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds eight more. The Modillion holds eight more. The Triglyph holds eight more. The Acroterion holds eight more. The Antefix holds eight more. The Metope holds the last eight.
 # Piece rotations are degrees. Mirrors and panes use 0 or 90 (the other two
 # facings repeat). Prisms use 0, 90, 180, and 270. A stain uses 0 for red and
 # 90 for blue, and that number is a color, not a facing. A vane uses 0, 90,
@@ -743,6 +743,7 @@ const MODILLION := "The Modillion"
 const TRIGLYPH := "The Triglyph"
 const ACROTERION := "The Acroterion"
 const ANTEFIX := "The Antefix"
+const METOPE := "The Metope"
 
 static func all() -> Array:
 	var book: Array = []
@@ -813,6 +814,7 @@ static func all() -> Array:
 	book.append_array(triglyph())
 	book.append_array(acroterion())
 	book.append_array(antefix())
+	book.append_array(metope())
 	return book
 
 
@@ -1082,6 +1084,10 @@ static func acroterion() -> Array:
 
 static func antefix() -> Array:
 	return [chart_527(), chart_528(), chart_529(), chart_530(), chart_531(), chart_532(), chart_533(), chart_534()]
+
+
+static func metope() -> Array:
+	return [chart_535(), chart_536(), chart_537(), chart_538(), chart_539(), chart_540(), chart_541(), chart_542()]
 
 static func chart_1() -> Dictionary:
 	# One mirror. "/" sends the eastbound beam north into the dock.
@@ -17182,6 +17188,152 @@ static func chart_534() -> Dictionary:
 		"The Antefix Line",
 		"Leave the tide below the antefix. While it is dry, east and west pass, and north and south stop. While it is flooded, only west passes. No unused dry set remains, and no unused flooded set remains. No molding already owns that pair. It is the next pair after the acroterion, and it is not the triglyph pair, and it is not the modillion pair. A dry lintel passes every heading and stays shut under water. A flooded listel passes north and east. A flooded north cymatium passes north and east. A dry cill passes only north and south. A dry mullion passes only north and south. A dry reed stops every heading. A flooded reed passes every heading. A dry fascia passes north, south, and west. A dry beak passes north, south, and west. A dry ovolo passes east, south, and west. A dry hood passes east, south, and west. A dry threshold passes only south. A dry baguette stops every heading. A flooded north threshold passes north, east, and west. A flooded north baguette passes north, east, and west. A dry transom already passes east and west. A flooded drip already passes only west. High water lights the hull.",
 		"The dry line stands on the antefix. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func _metope(id: String, name: String, x: int, y: int, start_rot: int, sol_rot: int) -> Dictionary:
+	return {
+		"id": id,
+		"name": name,
+		"kind": "metope",
+		"movable": false,
+		"sockets": [{"id": "a", "x": x, "y": y}],
+		"start_socket": "a",
+		"start_rot": start_rot,
+		"solution_socket": "a",
+		"solution_rot": sol_rot,
+	}
+
+
+static func _metope_chart(id: String, title: String, teach: String, win: String, start_rot: int, sol_rot: int) -> Dictionary:
+	# Only one dry facing clears. High water lights the hull, so a flooded
+	# turn does not clear.
+	var turn := posmod(int(sol_rot / 90.0), 4)
+	var lanterns: Array = [
+		_lantern("Ls", 4, 1, "S", "red"),
+		_lantern("Ln", 4, 7, "N", "white"),
+		_lantern("Le", 0, 4, "E", "blue"),
+		_lantern("Lw", 6, 4, "W", "red"),
+		_lantern("Lh", 7, 1, "S", "white"),
+	]
+	return {
+		"id": id,
+		"title": title,
+		"harbor": METOPE,
+		"win": win,
+		"teach": teach,
+		"cols": 9,
+		"rows": 8,
+		"tide_phases": [0, 4],
+		"start_tide_index": 0,
+		"solution_tide_index": 0,
+		"obstacles": [],
+		"lanterns": lanterns,
+		"docks": [
+			_dock("Nd", 4, 3, "white", true, turn != 0),
+			_dock("Kb", 3, 1, "blue", false, true),
+			_dock("Ks", 4, 5, "red", true, turn != 2),
+			_dock("Ke", 5, 4, "blue", true, turn != 1),
+			_dock("Kw", 2, 4, "red", true, turn != 3),
+		],
+		"boats": [
+			_boat("Hb", 8, 3),
+		],
+		"fixtures": [
+			_fixture("Ma", "tide_mirror", 7, 4, 90),
+			_fixture("Mb", "tide_mirror", 8, 4, 0),
+		],
+		"pieces": [
+			_metope("O", "Metope", 4, 4, start_rot, sol_rot),
+		],
+	}
+
+
+static func chart_535() -> Dictionary:
+	return _metope_chart(
+		"535",
+		"The Dry Metope",
+		"Leave the tide below the metope. While it is dry, only north passes. While it is flooded, only south passes. No molding already owns that pair. It is the next pair after the antefix. A dry casement passes only north. A dry cyma passes only north. A dry impost passes only north. A dry gutta passes only north. A flooded throat passes only south. A flooded rebate passes only south. A dry transom passes east and west. A dry lintel passes every heading. High water passes only south and lights the hull.",
+		"The dry metope leaves the east, south, and west docks dark. North passes. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_536() -> Dictionary:
+	return _metope_chart(
+		"536",
+		"The Turned Metope",
+		"Turn the metope once. Only east passes. The north, south, and west docks stay dark. Under water, only west passes.",
+		"The turned metope leaves the north, south, and west docks dark. East passes. The hull stays dark.",
+		0,
+		90
+	)
+
+
+static func chart_537() -> Dictionary:
+	return _metope_chart(
+		"537",
+		"The Spare Casement",
+		"Leave the tide below the metope. A dry casement already passes only north. A flooded casement stops every heading, so the north dock stays dark.",
+		"The dry metope leaves the east, south, and west docks dark. North passes. The hull stays dark.",
+		180,
+		0
+	)
+
+
+static func chart_538() -> Dictionary:
+	return _metope_chart(
+		"538",
+		"The Pale Throat",
+		"Leave the tide below the metope. A flooded throat passes only south. A dry throat passes north, east, and west, so the south dock stays dark.",
+		"The dry metope leaves the north, east, and west docks dark. South passes. The hull stays dark.",
+		90,
+		180
+	)
+
+
+static func chart_539() -> Dictionary:
+	return _metope_chart(
+		"539",
+		"The Quiet Rebate",
+		"Leave the tide below the metope. A flooded rebate passes only south. A dry rebate stops every heading, so the south dock stays dark.",
+		"The dry metope leaves the north, east, and south docks dark. West passes. The hull stays dark.",
+		0,
+		270
+	)
+
+
+static func chart_540() -> Dictionary:
+	return _metope_chart(
+		"540",
+		"The Far Cyma",
+		"Leave the tide below the metope. A dry cyma passes only north. A dry impost passes only north. A dry gutta passes only north. A flooded north gutta passes east and west. A dry corona passes east and west. A dry larmier passes east and west. A dry architrave passes east and west.",
+		"The dry metope leaves the east, south, and west docks dark. North passes. The hull stays dark.",
+		270,
+		0
+	)
+
+
+static func chart_541() -> Dictionary:
+	return _metope_chart(
+		"541",
+		"The Dim Gutta",
+		"Leave the tide below the metope. A dry drip passes north, east, and south. A flooded drip passes only west. A dry beak passes north, south, and west. A flooded north beak passes only east. A dry hood passes east, south, and west. A flooded north hood passes only north. A dry fascia passes north, south, and west. A dry ovolo passes east, south, and west.",
+		"The dry metope leaves the north, south, and west docks dark. East passes. The hull stays dark.",
+		270,
+		90
+	)
+
+
+static func chart_542() -> Dictionary:
+	return _metope_chart(
+		"542",
+		"The Metope Line",
+		"Leave the tide below the metope. While it is dry, only north passes. While it is flooded, only south passes. No unused dry set remains, and no unused flooded set remains. No molding already owns that pair. It is the next pair after the antefix, and it is not the acroterion pair, the triglyph pair, or the modillion pair. A dry transom passes east and west. A dry corona passes east and west. A dry larmier passes east and west. A dry architrave passes east and west. A dry drip passes north, east, and south. A flooded drip passes only west. A dry beak passes north, south, and west. A flooded north beak passes only east. A dry hood passes east, south, and west. A flooded north hood passes only north. A dry lintel passes every heading and stays shut under water. A flooded listel passes north and east. A flooded north cymatium passes north and east. A dry cill passes only north and south. A dry mullion passes only north and south. A dry reed stops every heading. A flooded reed passes every heading. A dry fascia passes north, south, and west. A dry ovolo passes east, south, and west. A dry threshold passes only south. A dry baguette stops every heading. A flooded north threshold passes north, east, and west. A flooded north baguette passes north, east, and west. A dry casement already passes only north. A flooded throat already passes only south. High water lights the hull.",
+		"The dry line stands on the metope. The hull stays dark.",
 		90,
 		0
 	)
