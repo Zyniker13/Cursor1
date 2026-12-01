@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_bullsticker_count":
+		var bullsticker_filled = 0
+		for bullsticker_row in 3:
+			for bullsticker_col in 3:
+				if state.form[bullsticker_row][bullsticker_col] != null:
+					bullsticker_filled += 1
+		var bullsticker_next = bullsticker_filled + 1
+		if bullsticker_next == 102 or bullsticker_next == 105:
+			guess -= 4
+		elif bullsticker_filled == 102 or bullsticker_filled == 105:
+			guess += 5
+	if rule == "double_listel_fill":
+		var listel_before_row = row
+		var listel_before_col = col - 45
+		while listel_before_col < 0:
+			listel_before_row -= 1
+			listel_before_col += 3
+		var listel_after_row = row
+		var listel_after_col = col + 1
+		while listel_after_col > 2:
+			listel_after_row += 1
+			listel_after_col -= 3
+		var listel_before_filled = listel_before_row >= 0 and state.form[listel_before_row][listel_before_col] != null
+		var listel_after_filled = listel_after_row <= 2 and state.form[listel_after_row][listel_after_col] != null
+		if listel_before_filled and listel_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_martini_pay":
+		var martini_sides = 0
+		var martini_corners = 0
+		for martini_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var martini_side_row = row + martini_side.x
+			var martini_side_col = col + martini_side.y
+			if martini_side_row < 0 or martini_side_col < 0 or martini_side_row > 2 or martini_side_col > 2:
+				continue
+			if state.form[martini_side_row][martini_side_col] != null:
+				martini_sides += 1
+		for martini_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var martini_corner_row = row + martini_corner.x
+			var martini_corner_col = col + martini_corner.y
+			if martini_corner_row < 0 or martini_corner_col < 0 or martini_corner_row > 2 or martini_corner_col > 2:
+				continue
+			if state.form[martini_corner_row][martini_corner_col] != null:
+				martini_corners += 1
+		if martini_sides == 43 and martini_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_listel_blank":
+		var listelb_before_row = row
+		var listelb_before_col = col - 45
+		while listelb_before_col < 0:
+			listelb_before_row -= 1
+			listelb_before_col += 3
+		var listelb_after_row = row
+		var listelb_after_col = col + 1
+		while listelb_after_col > 2:
+			listelb_after_row += 1
+			listelb_after_col -= 3
+		var listelb_before_empty = listelb_before_row >= 0 and state.form[listelb_before_row][listelb_before_col] == null
+		var listelb_after_empty = listelb_after_row <= 2 and state.form[listelb_after_row][listelb_after_col] == null
+		if listelb_before_empty and listelb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_knife_count":
 		var knife_filled = 0
 		for knife_row in 3:
