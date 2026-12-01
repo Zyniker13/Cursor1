@@ -10,7 +10,7 @@ Playable slices, Godot 4. Steam packaging comes later.
 - [Lantern Census](lantern-census/) — a fifty-six-floor map survey through the Cubiculum
 - [Lowball](lowball/) — a sixty-six-week thirty-three-club circle through Siltfen Sandpipers
 - [Casework](casework/) — a seventy-five-case deduction board through the pelta
-- [Lampblack](lampblack/) — turn-based museum stealth through the dimity
+- [Lampblack](lampblack/) — turn-based museum stealth through the osnaburg
 - [Kiln Route](kiln-route/) — a four-hundred-and-seventy-two-room foundry puzzle through the sethammer
 
 ```bash
