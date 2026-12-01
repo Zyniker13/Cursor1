@@ -101,6 +101,7 @@ func _boot() -> void:
 	_check("a finished cist census returns to the floor select", _cist_return())
 	_check("a finished kistvaen census returns to the floor select", _kistvaen_return())
 	_check("a finished peristalith census returns to the floor select", _peristalith_return())
+	_check("a finished gallerygrave census returns to the floor select", _gallerygrave_return())
 	_print_summary()
 	quit(0 if _failed == 0 else 1)
 
@@ -249,6 +250,7 @@ func _run() -> int:
 	_check("cist layout, ring, and oil", _cist_layout())
 	_check("kistvaen layout, ring, and oil", _kistvaen_layout())
 	_check("peristalith layout, ring, and oil", _peristalith_layout())
+	_check("gallerygrave layout, ring, and oil", _gallerygrave_layout())
 	_check("loculus census accepts the true sheet and rejects a wrong one", _loculus_census())
 	_check("arcosolium census accepts the true sheet and rejects a wrong one", _arcosolium_census())
 	_check("cubiculum census accepts the true sheet and rejects a wrong one", _cubiculum_census())
@@ -266,6 +268,7 @@ func _run() -> int:
 	_check("cist census accepts the true sheet and rejects a wrong one", _cist_census())
 	_check("kistvaen census accepts the true sheet and rejects a wrong one", _kistvaen_census())
 	_check("peristalith census accepts the true sheet and rejects a wrong one", _peristalith_census())
+	_check("gallerygrave census accepts the true sheet and rejects a wrong one", _gallerygrave_census())
 	if _failed > 0:
 		return 1
 	return 0
@@ -611,10 +614,10 @@ func _cistern_layout() -> String:
 	if Rules.SMALL_FLASK_OIL != 24 or Rules.LARGE_FLASK_OIL != 120 or Rules.LARGE_FLASK_COST != 40:
 		return "flask sizes changed"
 	var listed: Array = Rules.floors()
-	if listed.size() != 70:
-		return "expected the cellar, the cistern, the cloister, the crypt, the ossuary, the reliquary, the undercroft, the well house, the scriptorium, the binding, the chart room, the bell loft, the clock room, the font, the apse, the choir, the rood, the crossing, the transept, the ambulatory, the chevet, the retrochoir, the lady chapel, the feretory, the chantry, the sacristy, the pyx chamber, the aumbry, the piscina, the sedilia, the credence, the reredos, the predella, the dossal, the retable, the tester, the riddel, the frontal, the pall, the herse, the catafalque, the bier, the cerecloth, the hearse, the shroud, the pyre, the cenotaph, the winding, the charnel, the sepulchre, the vault, the cairn, the columbarium, the loculus, the arcosolium, the cubiculum, the hypogeum, the catacomb, the mausoleum, the tumulus, the barrow, the dolmen, the cromlech, the menhir, the trilithon, the monolith, the orthostat, the cist, the kistvaen, and the peristalith, found %d" % listed.size()
-	if str(listed[0].id) != "cellar" or str(listed[1].id) != "cistern" or str(listed[2].id) != "cloister" or str(listed[3].id) != "crypt" or str(listed[4].id) != "ossuary" or str(listed[5].id) != "reliquary" or str(listed[6].id) != "undercroft" or str(listed[7].id) != "wellhouse" or str(listed[8].id) != "scriptorium" or str(listed[9].id) != "binding" or str(listed[10].id) != "chartroom" or str(listed[11].id) != "bellloft" or str(listed[12].id) != "clockroom" or str(listed[13].id) != "font" or str(listed[14].id) != "apse" or str(listed[15].id) != "choir" or str(listed[16].id) != "rood" or str(listed[17].id) != "crossing" or str(listed[18].id) != "transept" or str(listed[19].id) != "ambulatory" or str(listed[20].id) != "chevet" or str(listed[21].id) != "retrochoir" or str(listed[22].id) != "ladychapel" or str(listed[23].id) != "feretory" or str(listed[24].id) != "chantry" or str(listed[25].id) != "sacristy" or str(listed[26].id) != "pyx" or str(listed[27].id) != "aumbry" or str(listed[28].id) != "piscina" or str(listed[29].id) != "sedilia" or str(listed[30].id) != "credence" or str(listed[31].id) != "reredos" or str(listed[32].id) != "predella" or str(listed[33].id) != "dossal" or str(listed[34].id) != "retable" or str(listed[35].id) != "tester" or str(listed[36].id) != "riddel" or str(listed[37].id) != "frontal" or str(listed[38].id) != "pall" or str(listed[39].id) != "herse" or str(listed[40].id) != "catafalque" or str(listed[41].id) != "bier" or str(listed[42].id) != "cerecloth" or str(listed[43].id) != "hearse" or str(listed[44].id) != "shroud" or str(listed[45].id) != "pyre" or str(listed[46].id) != "cenotaph" or str(listed[47].id) != "winding" or str(listed[48].id) != "charnel" or str(listed[49].id) != "sepulchre" or str(listed[50].id) != "vault" or str(listed[51].id) != "cairn" or str(listed[52].id) != "columbarium" or str(listed[53].id) != "loculus" or str(listed[54].id) != "arcosolium" or str(listed[55].id) != "cubiculum" or str(listed[56].id) != "hypogeum" or str(listed[57].id) != "catacomb" or str(listed[58].id) != "mausoleum" or str(listed[59].id) != "tumulus" or str(listed[60].id) != "barrow" or str(listed[61].id) != "dolmen" or str(listed[62].id) != "cromlech" or str(listed[63].id) != "menhir" or str(listed[64].id) != "trilithon" or str(listed[65].id) != "monolith" or str(listed[66].id) != "orthostat" or str(listed[67].id) != "cist" or str(listed[68].id) != "kistvaen" or str(listed[69].id) != "peristalith":
-		return "floor order is not cellar, cistern, cloister, crypt, ossuary, reliquary, undercroft, well house, scriptorium, binding, chart room, bell loft, clock room, font, apse, choir, rood, crossing, transept, ambulatory, chevet, retrochoir, lady chapel, then feretory, then chantry, then sacristy, then pyx, then aumbry, then piscina, then sedilia, then credence, then reredos, then predella, then dossal, then retable, then tester, then riddel, then frontal, then pall, then herse, then catafalque, then bier, then cerecloth, then hearse, then shroud, then pyre, then cenotaph, then winding, then charnel, then sepulchre, then vault, then cairn, then columbarium, then loculus, then arcosolium, then cubiculum, then hypogeum, then catacomb, then mausoleum, then tumulus, then barrow, then dolmen, then cromlech, then menhir, then trilithon, then monolith, then orthostat, then cist, then kistvaen, then peristalith"
+	if listed.size() != 71:
+		return "expected the cellar, the cistern, the cloister, the crypt, the ossuary, the reliquary, the undercroft, the well house, the scriptorium, the binding, the chart room, the bell loft, the clock room, the font, the apse, the choir, the rood, the crossing, the transept, the ambulatory, the chevet, the retrochoir, the lady chapel, the feretory, the chantry, the sacristy, the pyx chamber, the aumbry, the piscina, the sedilia, the credence, the reredos, the predella, the dossal, the retable, the tester, the riddel, the frontal, the pall, the herse, the catafalque, the bier, the cerecloth, the hearse, the shroud, the pyre, the cenotaph, the winding, the charnel, the sepulchre, the vault, the cairn, the columbarium, the loculus, the arcosolium, the cubiculum, the hypogeum, the catacomb, the mausoleum, the tumulus, the barrow, the dolmen, the cromlech, the menhir, the trilithon, the monolith, the orthostat, the cist, the kistvaen, the peristalith, and the gallerygrave, found %d" % listed.size()
+	if str(listed[0].id) != "cellar" or str(listed[1].id) != "cistern" or str(listed[2].id) != "cloister" or str(listed[3].id) != "crypt" or str(listed[4].id) != "ossuary" or str(listed[5].id) != "reliquary" or str(listed[6].id) != "undercroft" or str(listed[7].id) != "wellhouse" or str(listed[8].id) != "scriptorium" or str(listed[9].id) != "binding" or str(listed[10].id) != "chartroom" or str(listed[11].id) != "bellloft" or str(listed[12].id) != "clockroom" or str(listed[13].id) != "font" or str(listed[14].id) != "apse" or str(listed[15].id) != "choir" or str(listed[16].id) != "rood" or str(listed[17].id) != "crossing" or str(listed[18].id) != "transept" or str(listed[19].id) != "ambulatory" or str(listed[20].id) != "chevet" or str(listed[21].id) != "retrochoir" or str(listed[22].id) != "ladychapel" or str(listed[23].id) != "feretory" or str(listed[24].id) != "chantry" or str(listed[25].id) != "sacristy" or str(listed[26].id) != "pyx" or str(listed[27].id) != "aumbry" or str(listed[28].id) != "piscina" or str(listed[29].id) != "sedilia" or str(listed[30].id) != "credence" or str(listed[31].id) != "reredos" or str(listed[32].id) != "predella" or str(listed[33].id) != "dossal" or str(listed[34].id) != "retable" or str(listed[35].id) != "tester" or str(listed[36].id) != "riddel" or str(listed[37].id) != "frontal" or str(listed[38].id) != "pall" or str(listed[39].id) != "herse" or str(listed[40].id) != "catafalque" or str(listed[41].id) != "bier" or str(listed[42].id) != "cerecloth" or str(listed[43].id) != "hearse" or str(listed[44].id) != "shroud" or str(listed[45].id) != "pyre" or str(listed[46].id) != "cenotaph" or str(listed[47].id) != "winding" or str(listed[48].id) != "charnel" or str(listed[49].id) != "sepulchre" or str(listed[50].id) != "vault" or str(listed[51].id) != "cairn" or str(listed[52].id) != "columbarium" or str(listed[53].id) != "loculus" or str(listed[54].id) != "arcosolium" or str(listed[55].id) != "cubiculum" or str(listed[56].id) != "hypogeum" or str(listed[57].id) != "catacomb" or str(listed[58].id) != "mausoleum" or str(listed[59].id) != "tumulus" or str(listed[60].id) != "barrow" or str(listed[61].id) != "dolmen" or str(listed[62].id) != "cromlech" or str(listed[63].id) != "menhir" or str(listed[64].id) != "trilithon" or str(listed[65].id) != "monolith" or str(listed[66].id) != "orthostat" or str(listed[67].id) != "cist" or str(listed[68].id) != "kistvaen" or str(listed[69].id) != "peristalith" or str(listed[70].id) != "gallerygrave":
+		return "floor order is not cellar, cistern, cloister, crypt, ossuary, reliquary, undercroft, well house, scriptorium, binding, chart room, bell loft, clock room, font, apse, choir, rood, crossing, transept, ambulatory, chevet, retrochoir, lady chapel, then feretory, then chantry, then sacristy, then pyx, then aumbry, then piscina, then sedilia, then credence, then reredos, then predella, then dossal, then retable, then tester, then riddel, then frontal, then pall, then herse, then catafalque, then bier, then cerecloth, then hearse, then shroud, then pyre, then cenotaph, then winding, then charnel, then sepulchre, then vault, then cairn, then columbarium, then loculus, then arcosolium, then cubiculum, then hypogeum, then catacomb, then mausoleum, then tumulus, then barrow, then dolmen, then cromlech, then menhir, then trilithon, then monolith, then orthostat, then cist, then kistvaen, then peristalith, then gallerygrave"
 	if Rules.default_floor().id != "cellar":
 		return "the default floor is no longer the cellar"
 	var floor = Rules.floor_named("cistern")
@@ -5772,6 +5775,7 @@ func _clockroom_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -5843,6 +5847,7 @@ func _clockroom_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -6083,7 +6088,7 @@ func _font_layout() -> String:
 			return "the font copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the font reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the font reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the font reuses the %s ring" % other.id
@@ -6378,6 +6383,7 @@ func _font_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -6449,6 +6455,7 @@ func _font_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -6692,7 +6699,7 @@ func _apse_layout() -> String:
 			return "the apse copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the apse reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the apse reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the apse reuses the %s ring" % other.id
@@ -6996,6 +7003,7 @@ func _apse_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -7067,6 +7075,7 @@ func _apse_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -7124,9 +7133,9 @@ func _apse_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	game._on_descend_floor("apse")
 	if game.descent.state == null or game.descent.state.floor.id != "apse":
 		game.free()
@@ -7320,7 +7329,7 @@ func _choir_layout() -> String:
 			return "the choir copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the choir reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the choir reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the choir reuses the %s ring" % other.id
@@ -7640,6 +7649,7 @@ func _choir_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -7711,6 +7721,7 @@ func _choir_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -7768,9 +7779,9 @@ func _choir_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	game._on_descend_floor("choir")
 	if game.descent.state == null or game.descent.state.floor.id != "choir":
 		game.free()
@@ -7976,7 +7987,7 @@ func _rood_layout() -> String:
 			return "the rood copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the rood reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the rood reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the rood reuses the %s ring" % other.id
@@ -8300,6 +8311,7 @@ func _rood_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -8371,6 +8383,7 @@ func _rood_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -8428,9 +8441,9 @@ func _rood_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	game._on_descend_floor("rood")
 	if game.descent.state == null or game.descent.state.floor.id != "rood":
 		game.free()
@@ -8642,7 +8655,7 @@ func _crossing_layout() -> String:
 			return "the crossing copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the crossing reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the crossing reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the crossing reuses the %s ring" % other.id
@@ -8968,6 +8981,7 @@ func _crossing_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -9039,6 +9053,7 @@ func _crossing_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -9096,9 +9111,9 @@ func _crossing_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	game._on_descend_floor("crossing")
 	if game.descent.state == null or game.descent.state.floor.id != "crossing":
 		game.free()
@@ -9322,7 +9337,7 @@ func _transept_layout() -> String:
 			return "the transept copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the transept reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the transept reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the transept reuses the %s ring" % other.id
@@ -9669,6 +9684,7 @@ func _transept_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -9740,6 +9756,7 @@ func _transept_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -9803,9 +9820,9 @@ func _transept_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var cross_card: Control = game.floor_select._record["crossing"].get_parent()
 	var tran_card: Control = game.floor_select._record["transept"].get_parent()
 	var cross_rect := Rect2(cross_card.position, cross_card.size)
@@ -10058,7 +10075,7 @@ func _ambulatory_layout() -> String:
 			return "the ambulatory copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the ambulatory reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the ambulatory reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the ambulatory reuses the %s ring" % other.id
@@ -10369,6 +10386,7 @@ func _ambulatory_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -10441,6 +10459,7 @@ func _ambulatory_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -10504,9 +10523,9 @@ func _ambulatory_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var tran_card: Control = game.floor_select._record["transept"].get_parent()
 	var amb_card: Control = game.floor_select._record["ambulatory"].get_parent()
 	var tran_rect := Rect2(tran_card.position, tran_card.size)
@@ -10783,7 +10802,7 @@ func _chevet_layout() -> String:
 			return "the chevet copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the chevet reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the chevet reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the chevet reuses the %s ring" % other.id
@@ -11102,6 +11121,7 @@ func _chevet_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -11173,6 +11193,7 @@ func _chevet_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -11236,9 +11257,9 @@ func _chevet_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var amb_card: Control = game.floor_select._record["ambulatory"].get_parent()
 	var che_card: Control = game.floor_select._record["chevet"].get_parent()
 	var amb_rect := Rect2(amb_card.position, amb_card.size)
@@ -11529,7 +11550,7 @@ func _retrochoir_layout() -> String:
 			return "the retrochoir copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the retrochoir reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the retrochoir reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the retrochoir reuses the %s ring" % other.id
@@ -11867,6 +11888,7 @@ func _retrochoir_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -11938,6 +11960,7 @@ func _retrochoir_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -11977,7 +12000,7 @@ func _retrochoir_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -12003,9 +12026,9 @@ func _retrochoir_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var che_card: Control = game.floor_select._record["chevet"].get_parent()
 	var ret_card: Control = game.floor_select._record["retrochoir"].get_parent()
 	var che_rect := Rect2(che_card.position, che_card.size)
@@ -12313,7 +12336,7 @@ func _ladychapel_layout() -> String:
 			return "the lady chapel copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the lady chapel reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the lady chapel reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the lady chapel reuses the %s ring" % other.id
@@ -12692,6 +12715,7 @@ func _ladychapel_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -12763,6 +12787,7 @@ func _ladychapel_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -12802,7 +12827,7 @@ func _ladychapel_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -12828,9 +12853,9 @@ func _ladychapel_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var ret_card: Control = game.floor_select._record["retrochoir"].get_parent()
 	var lady_card: Control = game.floor_select._record["ladychapel"].get_parent()
 	var ret_rect := Rect2(ret_card.position, ret_card.size)
@@ -13167,9 +13192,9 @@ func _feretory_layout() -> String:
 			return "the feretory copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the feretory reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the feretory reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the feretory reuses the %s ring" % other.id
 	for y in range(1, 12):
 		if not Rules.is_walkable(Vector2i(1, y), floor):
@@ -13511,6 +13536,7 @@ func _feretory_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -13582,6 +13608,7 @@ func _feretory_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -13621,7 +13648,7 @@ func _feretory_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -13647,9 +13674,9 @@ func _feretory_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var lady_card: Control = game.floor_select._record["ladychapel"].get_parent()
 	var fer_card: Control = game.floor_select._record["feretory"].get_parent()
 	var lady_rect := Rect2(lady_card.position, lady_card.size)
@@ -13965,9 +13992,9 @@ func _chantry_layout() -> String:
 			return "the chantry copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the chantry reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the chantry reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the chantry reuses the %s ring" % other.id
 	for y in range(1, 12):
 		if not Rules.is_walkable(Vector2i(1, y), floor):
@@ -14269,6 +14296,7 @@ func _chantry_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -14340,6 +14368,7 @@ func _chantry_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -14379,7 +14408,7 @@ func _chantry_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -14405,9 +14434,9 @@ func _chantry_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var fer_card: Control = game.floor_select._record["feretory"].get_parent()
 	var chantry_card: Control = game.floor_select._record["chantry"].get_parent()
 	var fer_rect := Rect2(fer_card.position, fer_card.size)
@@ -14752,9 +14781,9 @@ func _sacristy_layout() -> String:
 			return "the sacristy copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the sacristy reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the sacristy reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the sacristy reuses the %s ring" % other.id
 	for y in range(1, 12):
 		if not Rules.is_walkable(Vector2i(1, y), floor):
@@ -15086,6 +15115,7 @@ func _sacristy_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -15157,6 +15187,7 @@ func _sacristy_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -15196,7 +15227,7 @@ func _sacristy_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -15222,9 +15253,9 @@ func _sacristy_return() -> String:
 		if game.floor_select.status_for(other.id) != "Census open":
 			game.free()
 			return "the %s card did not open" % other.title
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var chantry_card: Control = game.floor_select._record["chantry"].get_parent()
 	var sacristy_card: Control = game.floor_select._record["sacristy"].get_parent()
 	var chantry_rect := Rect2(chantry_card.position, chantry_card.size)
@@ -15546,9 +15577,9 @@ func _pyx_layout() -> String:
 			return "the pyx copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the pyx reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the pyx reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the pyx reuses the %s ring" % other.id
 	var path: Array = Rules.shortest_path_cells(floor)
 	var sacristy_path: Array = Rules.shortest_path_cells(sacristy)
@@ -15788,6 +15819,7 @@ func _pyx_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -15859,6 +15891,7 @@ func _pyx_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -15896,7 +15929,7 @@ func _pyx_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -15909,9 +15942,9 @@ func _pyx_return() -> String:
 	if Rules.floor_named("pyx").title != "The Pyx Chamber":
 		game.free()
 		return "floor select does not name the Pyx Chamber"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var sacristy_card: Control = game.floor_select._record["sacristy"].get_parent()
 	var pyx_card: Control = game.floor_select._record["pyx"].get_parent()
 	var sacristy_rect := Rect2(sacristy_card.position, sacristy_card.size)
@@ -16117,9 +16150,9 @@ func _aumbry_layout() -> String:
 			return "the aumbry copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the aumbry reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the aumbry reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the aumbry reuses the %s ring" % other.id
 	var path: Array = Rules.shortest_path_cells(floor)
 	var pyx_path: Array = Rules.shortest_path_cells(pyx)
@@ -16348,6 +16381,7 @@ func _aumbry_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -16419,6 +16453,7 @@ func _aumbry_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -16456,7 +16491,7 @@ func _aumbry_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -16469,9 +16504,9 @@ func _aumbry_return() -> String:
 	if Rules.floor_named("aumbry").title != "The Aumbry":
 		game.free()
 		return "floor select does not name the Aumbry"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var pyx_card: Control = game.floor_select._record["pyx"].get_parent()
 	var aumbry_card: Control = game.floor_select._record["aumbry"].get_parent()
 	var pyx_rect := Rect2(pyx_card.position, pyx_card.size)
@@ -16691,9 +16726,9 @@ func _piscina_layout() -> String:
 			return "the piscina copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the piscina reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the piscina reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the piscina reuses the %s ring" % other.id
 	var path: Array = Rules.shortest_path_cells(floor)
 	var aumbry_path: Array = Rules.shortest_path_cells(aumbry)
@@ -16954,6 +16989,7 @@ func _piscina_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -17025,6 +17061,7 @@ func _piscina_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -17062,7 +17099,7 @@ func _piscina_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -17075,9 +17112,9 @@ func _piscina_return() -> String:
 	if Rules.floor_named("piscina").title != "The Piscina":
 		game.free()
 		return "floor select does not name the Piscina"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var aumbry_card: Control = game.floor_select._record["aumbry"].get_parent()
 	var piscina_card: Control = game.floor_select._record["piscina"].get_parent()
 	var aumbry_rect := Rect2(aumbry_card.position, aumbry_card.size)
@@ -17289,9 +17326,9 @@ func _sedilia_layout() -> String:
 			return "the sedilia copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the sedilia reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the sedilia reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the sedilia reuses the %s ring" % other.id
 	var path: Array = Rules.shortest_path_cells(floor)
 	var piscina_path: Array = Rules.shortest_path_cells(piscina)
@@ -17590,6 +17627,7 @@ func _sedilia_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -17661,6 +17699,7 @@ func _sedilia_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -17698,7 +17737,7 @@ func _sedilia_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -17711,9 +17750,9 @@ func _sedilia_return() -> String:
 	if Rules.floor_named("sedilia").title != "The Sedilia":
 		game.free()
 		return "floor select does not name the Sedilia"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var piscina_card: Control = game.floor_select._record["piscina"].get_parent()
 	var sedilia_card: Control = game.floor_select._record["sedilia"].get_parent()
 	var piscina_rect := Rect2(piscina_card.position, piscina_card.size)
@@ -17925,9 +17964,9 @@ func _credence_layout() -> String:
 			return "the credence copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the credence reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the credence reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the credence reuses the %s ring" % other.id
 	var path: Array = Rules.shortest_path_cells(floor)
 	var sedilia_path: Array = Rules.shortest_path_cells(sedilia)
@@ -18217,6 +18256,7 @@ func _credence_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -18288,6 +18328,7 @@ func _credence_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -18325,7 +18366,7 @@ func _credence_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -18338,9 +18379,9 @@ func _credence_return() -> String:
 	if Rules.floor_named("credence").title != "The Credence":
 		game.free()
 		return "floor select does not name the Credence"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var sedilia_card: Control = game.floor_select._record["sedilia"].get_parent()
 	var credence_card: Control = game.floor_select._record["credence"].get_parent()
 	var sedilia_rect := Rect2(sedilia_card.position, sedilia_card.size)
@@ -18519,9 +18560,9 @@ func _reredos_layout() -> String:
 			return "the reredos copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the reredos reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the reredos reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the reredos reuses the %s ring" % other.id
 	var path: Array = Rules.shortest_path_cells(floor)
 	var credence_path: Array = Rules.shortest_path_cells(credence)
@@ -18804,6 +18845,7 @@ func _reredos_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -18875,6 +18917,7 @@ func _reredos_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -18912,7 +18955,7 @@ func _reredos_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -18925,9 +18968,9 @@ func _reredos_return() -> String:
 	if Rules.floor_named("reredos").title != "The Reredos":
 		game.free()
 		return "floor select does not name the Reredos"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var credence_card: Control = game.floor_select._record["credence"].get_parent()
 	var reredos_card: Control = game.floor_select._record["reredos"].get_parent()
 	var credence_rect := Rect2(credence_card.position, credence_card.size)
@@ -19096,7 +19139,7 @@ func _predella_layout() -> String:
 			return "the predella copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the predella reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the predella reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the predella reuses the %s ring" % other.id
@@ -19336,6 +19379,7 @@ func _predella_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -19407,6 +19451,7 @@ func _predella_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -19444,7 +19489,7 @@ func _predella_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -19457,9 +19502,9 @@ func _predella_return() -> String:
 	if Rules.floor_named("predella").title != "The Predella":
 		game.free()
 		return "floor select does not name the Predella"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var reredos_card: Control = game.floor_select._record["reredos"].get_parent()
 	var predella_card: Control = game.floor_select._record["predella"].get_parent()
 	var reredos_rect := Rect2(reredos_card.position, reredos_card.size)
@@ -19636,9 +19681,9 @@ func _dossal_layout() -> String:
 			return "the dossal copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the dossal reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the dossal reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the dossal reuses the %s ring" % other.id
 	var path: Array = Rules.shortest_path_cells(floor)
 	var predella_path: Array = Rules.shortest_path_cells(predella)
@@ -19904,6 +19949,7 @@ func _dossal_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -19976,6 +20022,7 @@ func _dossal_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -20013,7 +20060,7 @@ func _dossal_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -20026,9 +20073,9 @@ func _dossal_return() -> String:
 	if Rules.floor_named("dossal").title != "The Dossal":
 		game.free()
 		return "floor select does not name the Dossal"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var predella_card: Control = game.floor_select._record["predella"].get_parent()
 	var dossal_card: Control = game.floor_select._record["dossal"].get_parent()
 	var predella_rect := Rect2(predella_card.position, predella_card.size)
@@ -20206,9 +20253,9 @@ func _retable_layout() -> String:
 			return "the retable copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the retable reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the retable reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "dossal" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "dossal" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the retable reuses the %s ring" % other.id
 	var path: Array = Rules.shortest_path_cells(floor)
 	var dossal_path: Array = Rules.shortest_path_cells(dossal)
@@ -20460,6 +20507,7 @@ func _retable_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -20532,6 +20580,7 @@ func _retable_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -20569,7 +20618,7 @@ func _retable_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -20582,9 +20631,9 @@ func _retable_return() -> String:
 	if Rules.floor_named("retable").title != "The Retable":
 		game.free()
 		return "floor select does not name the Retable"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var dossal_card: Control = game.floor_select._record["dossal"].get_parent()
 	var retable_card: Control = game.floor_select._record["retable"].get_parent()
 	var dossal_rect := Rect2(dossal_card.position, dossal_card.size)
@@ -20763,9 +20812,9 @@ func _tester_layout() -> String:
 			return "the tester copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the tester reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the tester reuses the %s warden cell" % other.id
-		if _ring_key(floor) == _ring_key(other) and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if _ring_key(floor) == _ring_key(other) and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the tester reuses the %s ring" % other.id
 	var path: Array = Rules.shortest_path_cells(floor)
 	var retable_path: Array = Rules.shortest_path_cells(retable)
@@ -21020,6 +21069,7 @@ func _tester_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -21092,6 +21142,7 @@ func _tester_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -21129,7 +21180,7 @@ func _tester_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -21142,9 +21193,9 @@ func _tester_return() -> String:
 	if Rules.floor_named("tester").title != "The Tester":
 		game.free()
 		return "floor select does not name the Tester"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var retable_card: Control = game.floor_select._record["retable"].get_parent()
 	var tester_card: Control = game.floor_select._record["tester"].get_parent()
 	var retable_rect := Rect2(retable_card.position, retable_card.size)
@@ -21324,7 +21375,7 @@ func _riddel_layout() -> String:
 			return "the riddel copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the riddel reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the riddel reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other) and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester":
 			return "the riddel reuses the %s ring" % other.id
@@ -21584,6 +21635,7 @@ func _riddel_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -21656,6 +21708,7 @@ func _riddel_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -21693,7 +21746,7 @@ func _riddel_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -21706,9 +21759,9 @@ func _riddel_return() -> String:
 	if Rules.floor_named("riddel").title != "The Riddel":
 		game.free()
 		return "floor select does not name the Riddel"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var tester_card: Control = game.floor_select._record["tester"].get_parent()
 	var riddel_card: Control = game.floor_select._record["riddel"].get_parent()
 	var tester_rect := Rect2(tester_card.position, tester_card.size)
@@ -21891,7 +21944,7 @@ func _frontal_layout() -> String:
 			return "the frontal copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the frontal reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the frontal reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the frontal reuses the %s ring" % other.id
@@ -22161,6 +22214,7 @@ func _frontal_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -22232,6 +22286,7 @@ func _frontal_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -22269,7 +22324,7 @@ func _frontal_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -22282,9 +22337,9 @@ func _frontal_return() -> String:
 	if Rules.floor_named("frontal").title != "The Frontal":
 		game.free()
 		return "floor select does not name the Frontal"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var riddel_card: Control = game.floor_select._record["riddel"].get_parent()
 	var frontal_card: Control = game.floor_select._record["frontal"].get_parent()
 	var riddel_rect := Rect2(riddel_card.position, riddel_card.size)
@@ -22459,7 +22514,7 @@ func _pall_layout() -> String:
 			return "the pall copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the pall reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the pall reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the pall reuses the %s ring" % other.id
@@ -22673,6 +22728,7 @@ func _pall_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -22744,6 +22800,7 @@ func _pall_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -22781,7 +22838,7 @@ func _pall_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -22794,9 +22851,9 @@ func _pall_return() -> String:
 	if Rules.floor_named("pall").title != "The Pall":
 		game.free()
 		return "floor select does not name the Pall"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var frontal_card: Control = game.floor_select._record["frontal"].get_parent()
 	var pall_card: Control = game.floor_select._record["pall"].get_parent()
 	var frontal_rect := Rect2(frontal_card.position, frontal_card.size)
@@ -22974,7 +23031,7 @@ func _herse_layout() -> String:
 			return "the herse copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the herse reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the herse reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the herse reuses the %s ring" % other.id
@@ -23186,6 +23243,7 @@ func _herse_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -23257,6 +23315,7 @@ func _herse_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -23294,7 +23353,7 @@ func _herse_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -23307,9 +23366,9 @@ func _herse_return() -> String:
 	if Rules.floor_named("herse").title != "The Herse":
 		game.free()
 		return "floor select does not name the Herse"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var pall_card: Control = game.floor_select._record["pall"].get_parent()
 	var herse_card: Control = game.floor_select._record["herse"].get_parent()
 	var pall_rect := Rect2(pall_card.position, pall_card.size)
@@ -23488,7 +23547,7 @@ func _catafalque_layout() -> String:
 			return "the catafalque copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the catafalque reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the catafalque reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the catafalque reuses the %s ring" % other.id
@@ -23703,6 +23762,7 @@ func _catafalque_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -23774,6 +23834,7 @@ func _catafalque_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -23811,7 +23872,7 @@ func _catafalque_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -23824,9 +23885,9 @@ func _catafalque_return() -> String:
 	if Rules.floor_named("catafalque").title != "The Catafalque":
 		game.free()
 		return "floor select does not name the Catafalque"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var herse_card: Control = game.floor_select._record["herse"].get_parent()
 	var catafalque_card: Control = game.floor_select._record["catafalque"].get_parent()
 	var herse_rect := Rect2(herse_card.position, herse_card.size)
@@ -24006,7 +24067,7 @@ func _bier_layout() -> String:
 			return "the bier copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the bier reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the bier reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the bier reuses the %s ring" % other.id
@@ -24224,6 +24285,7 @@ func _bier_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -24295,6 +24357,7 @@ func _bier_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -24332,7 +24395,7 @@ func _bier_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -24345,9 +24408,9 @@ func _bier_return() -> String:
 	if Rules.floor_named("bier").title != "The Bier":
 		game.free()
 		return "floor select does not name the Bier"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var catafalque_card: Control = game.floor_select._record["catafalque"].get_parent()
 	var bier_card: Control = game.floor_select._record["bier"].get_parent()
 	var catafalque_rect := Rect2(catafalque_card.position, catafalque_card.size)
@@ -24528,7 +24591,7 @@ func _cerecloth_layout() -> String:
 			return "the cerecloth copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the cerecloth reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the cerecloth reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the cerecloth reuses the %s ring" % other.id
@@ -24749,6 +24812,7 @@ func _cerecloth_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -24820,6 +24884,7 @@ func _cerecloth_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -24857,7 +24922,7 @@ func _cerecloth_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -24870,9 +24935,9 @@ func _cerecloth_return() -> String:
 	if Rules.floor_named("cerecloth").title != "The Cerecloth":
 		game.free()
 		return "floor select does not name the Cerecloth"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var bier_card: Control = game.floor_select._record["bier"].get_parent()
 	var cerecloth_card: Control = game.floor_select._record["cerecloth"].get_parent()
 	var bier_rect := Rect2(bier_card.position, bier_card.size)
@@ -25054,7 +25119,7 @@ func _hearse_layout() -> String:
 			return "the hearse copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the hearse reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the hearse reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the hearse reuses the %s ring" % other.id
@@ -25278,6 +25343,7 @@ func _hearse_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -25349,6 +25415,7 @@ func _hearse_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -25386,7 +25453,7 @@ func _hearse_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -25399,9 +25466,9 @@ func _hearse_return() -> String:
 	if Rules.floor_named("hearse").title != "The Hearse":
 		game.free()
 		return "floor select does not name the Hearse"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var cerecloth_card: Control = game.floor_select._record["cerecloth"].get_parent()
 	var hearse_card: Control = game.floor_select._record["hearse"].get_parent()
 	var cerecloth_rect := Rect2(cerecloth_card.position, cerecloth_card.size)
@@ -25595,7 +25662,7 @@ func _shroud_layout() -> String:
 			return "the shroud copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the shroud reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the shroud reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the shroud reuses the %s ring" % other.id
@@ -25822,6 +25889,7 @@ func _shroud_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -25893,6 +25961,7 @@ func _shroud_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -25930,7 +25999,7 @@ func _shroud_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -25943,9 +26012,9 @@ func _shroud_return() -> String:
 	if Rules.floor_named("shroud").title != "The Shroud":
 		game.free()
 		return "floor select does not name the Shroud"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var hearse_card: Control = game.floor_select._record["hearse"].get_parent()
 	var shroud_card: Control = game.floor_select._record["shroud"].get_parent()
 	var hearse_rect := Rect2(hearse_card.position, hearse_card.size)
@@ -26142,7 +26211,7 @@ func _pyre_layout() -> String:
 			return "the pyre copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the pyre reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the pyre reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the pyre reuses the %s ring" % other.id
@@ -26372,6 +26441,7 @@ func _pyre_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -26443,6 +26513,7 @@ func _pyre_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -26480,7 +26551,7 @@ func _pyre_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -26493,9 +26564,9 @@ func _pyre_return() -> String:
 	if Rules.floor_named("pyre").title != "The Pyre":
 		game.free()
 		return "floor select does not name the Pyre"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var shroud_card: Control = game.floor_select._record["shroud"].get_parent()
 	var pyre_card: Control = game.floor_select._record["pyre"].get_parent()
 	var shroud_rect := Rect2(shroud_card.position, shroud_card.size)
@@ -26699,7 +26770,7 @@ func _cenotaph_layout() -> String:
 			return "the cenotaph copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the cenotaph reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the cenotaph reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the cenotaph reuses the %s ring" % other.id
@@ -26951,6 +27022,7 @@ func _cenotaph_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -27023,6 +27095,7 @@ func _cenotaph_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -27060,7 +27133,7 @@ func _cenotaph_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -27073,9 +27146,9 @@ func _cenotaph_return() -> String:
 	if Rules.floor_named("cenotaph").title != "The Cenotaph":
 		game.free()
 		return "floor select does not name the Cenotaph"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var pyre_card: Control = game.floor_select._record["pyre"].get_parent()
 	var cenotaph_card: Control = game.floor_select._record["cenotaph"].get_parent()
 	var pyre_rect := Rect2(pyre_card.position, pyre_card.size)
@@ -27284,7 +27357,7 @@ func _winding_layout() -> String:
 			return "the winding copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the winding reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the winding reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the winding reuses the %s ring" % other.id
@@ -27539,6 +27612,7 @@ func _winding_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -27611,6 +27685,7 @@ func _winding_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -27648,7 +27723,7 @@ func _winding_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -27661,9 +27736,9 @@ func _winding_return() -> String:
 	if Rules.floor_named("winding").title != "The Winding":
 		game.free()
 		return "floor select does not name the Winding"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var cenotaph_card: Control = game.floor_select._record["cenotaph"].get_parent()
 	var winding_card: Control = game.floor_select._record["winding"].get_parent()
 	var cenotaph_rect := Rect2(cenotaph_card.position, cenotaph_card.size)
@@ -27877,7 +27952,7 @@ func _charnel_layout() -> String:
 			return "the charnel copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the charnel reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the charnel reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the charnel reuses the %s ring" % other.id
@@ -28134,6 +28209,7 @@ func _charnel_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -28205,6 +28281,7 @@ func _charnel_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -28242,7 +28319,7 @@ func _charnel_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -28255,9 +28332,9 @@ func _charnel_return() -> String:
 	if Rules.floor_named("charnel").title != "The Charnel":
 		game.free()
 		return "floor select does not name the Charnel"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var winding_card: Control = game.floor_select._record["winding"].get_parent()
 	var charnel_card: Control = game.floor_select._record["charnel"].get_parent()
 	var winding_rect := Rect2(winding_card.position, winding_card.size)
@@ -28471,7 +28548,7 @@ func _sepulchre_layout() -> String:
 			return "the sepulchre copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the sepulchre reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the sepulchre reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the sepulchre reuses the %s ring" % other.id
@@ -28731,6 +28808,7 @@ func _sepulchre_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -28802,6 +28880,7 @@ func _sepulchre_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -28839,7 +28918,7 @@ func _sepulchre_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -28852,9 +28931,9 @@ func _sepulchre_return() -> String:
 	if Rules.floor_named("sepulchre").title != "The Sepulchre":
 		game.free()
 		return "floor select does not name the Sepulchre"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var charnel_card: Control = game.floor_select._record["charnel"].get_parent()
 	var sepulchre_card: Control = game.floor_select._record["sepulchre"].get_parent()
 	var charnel_rect := Rect2(charnel_card.position, charnel_card.size)
@@ -29065,7 +29144,7 @@ func _vault_layout() -> String:
 			return "the vault copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the vault reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the vault reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the vault reuses the %s ring" % other.id
@@ -29328,6 +29407,7 @@ func _vault_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -29399,6 +29479,7 @@ func _vault_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -29436,7 +29517,7 @@ func _vault_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -29449,9 +29530,9 @@ func _vault_return() -> String:
 	if Rules.floor_named("vault").title != "The Vault":
 		game.free()
 		return "floor select does not name the Vault"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var sepulchre_card: Control = game.floor_select._record["sepulchre"].get_parent()
 	var vault_card: Control = game.floor_select._record["vault"].get_parent()
 	var sepulchre_rect := Rect2(sepulchre_card.position, sepulchre_card.size)
@@ -29673,7 +29754,7 @@ func _cairn_layout() -> String:
 			return "the cairn copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the cairn reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the cairn reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the cairn reuses the %s ring" % other.id
@@ -29930,6 +30011,7 @@ func _cairn_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -30001,6 +30083,7 @@ func _cairn_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -30038,7 +30121,7 @@ func _cairn_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -30051,9 +30134,9 @@ func _cairn_return() -> String:
 	if Rules.floor_named("cairn").title != "The Cairn":
 		game.free()
 		return "floor select does not name the Cairn"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var vault_card: Control = game.floor_select._record["vault"].get_parent()
 	var cairn_card: Control = game.floor_select._record["cairn"].get_parent()
 	var vault_rect := Rect2(vault_card.position, vault_card.size)
@@ -30183,7 +30266,7 @@ func _columbarium_layout() -> String:
 		for row in other.rows:
 			if str(row).find("\\") >= 0:
 				return "glyph backslash is already used on " + str(other.id)
-			if str(row).find("|") >= 0 and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+			if str(row).find("|") >= 0 and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 				return "glyph vertical bar is already used on " + str(other.id)
 	var cairn = Rules.floor_named("cairn")
 	var vault = Rules.floor_named("vault")
@@ -30278,7 +30361,7 @@ func _columbarium_layout() -> String:
 			return "the columbarium copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the columbarium reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the columbarium reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the columbarium reuses the %s ring" % other.id
@@ -30518,6 +30601,7 @@ func _columbarium_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -30589,6 +30673,7 @@ func _columbarium_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -30626,7 +30711,7 @@ func _columbarium_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -30639,9 +30724,9 @@ func _columbarium_return() -> String:
 	if Rules.floor_named("columbarium").title != "The Columbarium":
 		game.free()
 		return "floor select does not name the Columbarium"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var cairn_card: Control = game.floor_select._record["cairn"].get_parent()
 	var card: Control = game.floor_select._record["columbarium"].get_parent()
 	var cairn_rect := Rect2(cairn_card.position, cairn_card.size)
@@ -30864,7 +30949,7 @@ func _loculus_layout() -> String:
 			return "the loculus copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the loculus reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the loculus reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the loculus reuses the %s ring" % other.id
@@ -31107,6 +31192,7 @@ func _loculus_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -31178,6 +31264,7 @@ func _loculus_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -31215,7 +31302,7 @@ func _loculus_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -31228,9 +31315,9 @@ func _loculus_return() -> String:
 	if Rules.floor_named("loculus").title != "The Loculus":
 		game.free()
 		return "floor select does not name the Loculus"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var cairn_card: Control = game.floor_select._record["columbarium"].get_parent()
 	var card: Control = game.floor_select._record["loculus"].get_parent()
 	var cairn_rect := Rect2(cairn_card.position, cairn_card.size)
@@ -31462,7 +31549,7 @@ func _arcosolium_layout() -> String:
 			return "the arcosolium copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the arcosolium reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the arcosolium reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the arcosolium reuses the %s ring" % other.id
@@ -31698,6 +31785,7 @@ func _arcosolium_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -31769,6 +31857,7 @@ func _arcosolium_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -31806,7 +31895,7 @@ func _arcosolium_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -31819,9 +31908,9 @@ func _arcosolium_return() -> String:
 	if Rules.floor_named("arcosolium").title != "The Arcosolium":
 		game.free()
 		return "floor select does not name the Arcosolium"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var cairn_card: Control = game.floor_select._record["loculus"].get_parent()
 	var card: Control = game.floor_select._record["arcosolium"].get_parent()
 	var cairn_rect := Rect2(cairn_card.position, cairn_card.size)
@@ -32060,7 +32149,7 @@ func _cubiculum_layout() -> String:
 			return "the cubiculum copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the cubiculum reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the cubiculum reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the cubiculum reuses the %s ring" % other.id
@@ -32301,6 +32390,7 @@ func _cubiculum_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -32372,6 +32462,7 @@ func _cubiculum_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 	for other in Rules.floors():
 		if other.id == floor.id:
@@ -32409,7 +32500,7 @@ func _cubiculum_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -32422,9 +32513,9 @@ func _cubiculum_return() -> String:
 	if Rules.floor_named("cubiculum").title != "The Cubiculum":
 		game.free()
 		return "floor select does not name the Cubiculum"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var cairn_card: Control = game.floor_select._record["arcosolium"].get_parent()
 	var card: Control = game.floor_select._record["cubiculum"].get_parent()
 	var cairn_rect := Rect2(cairn_card.position, cairn_card.size)
@@ -32626,7 +32717,7 @@ func _hypogeum_layout() -> String:
 			return "the hypogeum copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the hypogeum reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the hypogeum reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the hypogeum reuses the %s ring" % other.id
@@ -32843,6 +32934,7 @@ func _hypogeum_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -32914,6 +33006,7 @@ func _hypogeum_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -32952,7 +33045,7 @@ func _hypogeum_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -32965,9 +33058,9 @@ func _hypogeum_return() -> String:
 	if Rules.floor_named("hypogeum").title != "The Hypogeum":
 		game.free()
 		return "floor select does not name the Hypogeum"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["cubiculum"].get_parent()
 	var card: Control = game.floor_select._record["hypogeum"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -33192,7 +33285,7 @@ func _catacomb_layout() -> String:
 			return "the catacomb copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the catacomb reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the catacomb reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the catacomb reuses the %s ring" % other.id
@@ -33428,6 +33521,7 @@ func _catacomb_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -33499,6 +33593,7 @@ func _catacomb_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -33537,7 +33632,7 @@ func _catacomb_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -33550,9 +33645,9 @@ func _catacomb_return() -> String:
 	if Rules.floor_named("catacomb").title != "The Catacomb":
 		game.free()
 		return "floor select does not name the Catacomb"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["hypogeum"].get_parent()
 	var card: Control = game.floor_select._record["catacomb"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -33781,7 +33876,7 @@ func _mausoleum_layout() -> String:
 			return "the mausoleum copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the mausoleum reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the mausoleum reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the mausoleum reuses the %s ring" % other.id
@@ -34018,6 +34113,7 @@ func _mausoleum_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 	var expect_loop := {
 		"cellar": "East square",
@@ -34089,6 +34185,7 @@ func _mausoleum_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -34127,7 +34224,7 @@ func _mausoleum_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -34140,9 +34237,9 @@ func _mausoleum_return() -> String:
 	if Rules.floor_named("mausoleum").title != "The Mausoleum":
 		game.free()
 		return "floor select does not name the Mausoleum"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["catacomb"].get_parent()
 	var card: Control = game.floor_select._record["mausoleum"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -34378,7 +34475,7 @@ func _tumulus_layout() -> String:
 			return "the tumulus copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the tumulus reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the tumulus reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the tumulus reuses the %s ring" % other.id
@@ -34620,6 +34717,7 @@ func _tumulus_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 
 	var expect_loop := {
@@ -34692,6 +34790,7 @@ func _tumulus_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -34730,7 +34829,7 @@ func _tumulus_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -34743,9 +34842,9 @@ func _tumulus_return() -> String:
 	if Rules.floor_named("tumulus").title != "The Tumulus":
 		game.free()
 		return "floor select does not name the Tumulus"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["mausoleum"].get_parent()
 	var card: Control = game.floor_select._record["tumulus"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -34986,7 +35085,7 @@ func _barrow_layout() -> String:
 			return "the barrow copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the barrow reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the barrow reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the barrow reuses the %s ring" % other.id
@@ -35233,6 +35332,7 @@ func _barrow_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 
 	var expect_loop := {
@@ -35305,6 +35405,7 @@ func _barrow_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -35343,7 +35444,7 @@ func _barrow_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -35356,9 +35457,9 @@ func _barrow_return() -> String:
 	if Rules.floor_named("barrow").title != "The Barrow":
 		game.free()
 		return "floor select does not name the Barrow"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["tumulus"].get_parent()
 	var card: Control = game.floor_select._record["barrow"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -35612,7 +35713,7 @@ func _dolmen_layout() -> String:
 			return "the dolmen copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the dolmen reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the dolmen reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the dolmen reuses the %s ring" % other.id
@@ -35864,6 +35965,7 @@ func _dolmen_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 
 	var expect_loop := {
@@ -35936,6 +36038,7 @@ func _dolmen_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -35974,7 +36077,7 @@ func _dolmen_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -35987,9 +36090,9 @@ func _dolmen_return() -> String:
 	if Rules.floor_named("dolmen").title != "The Dolmen":
 		game.free()
 		return "floor select does not name the Dolmen"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["barrow"].get_parent()
 	var card: Control = game.floor_select._record["dolmen"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -36246,7 +36349,7 @@ func _cromlech_layout() -> String:
 			return "the cromlech copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the cromlech reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the cromlech reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the cromlech reuses the %s ring" % other.id
@@ -36503,6 +36606,7 @@ func _cromlech_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 
 	var expect_loop := {
@@ -36575,6 +36679,7 @@ func _cromlech_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -36613,7 +36718,7 @@ func _cromlech_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -36626,9 +36731,9 @@ func _cromlech_return() -> String:
 	if Rules.floor_named("cromlech").title != "The Cromlech":
 		game.free()
 		return "floor select does not name the Cromlech"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["dolmen"].get_parent()
 	var card: Control = game.floor_select._record["cromlech"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -36887,7 +36992,7 @@ func _menhir_layout() -> String:
 			return "the menhir copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the menhir reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the menhir reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the menhir reuses the %s ring" % other.id
@@ -37149,6 +37254,7 @@ func _menhir_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 
 	var expect_loop := {
@@ -37221,6 +37327,7 @@ func _menhir_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -37259,7 +37366,7 @@ func _menhir_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -37272,9 +37379,9 @@ func _menhir_return() -> String:
 	if Rules.floor_named("menhir").title != "The Menhir":
 		game.free()
 		return "floor select does not name the Menhir"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["cromlech"].get_parent()
 	var card: Control = game.floor_select._record["menhir"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -37536,7 +37643,7 @@ func _trilithon_layout() -> String:
 			return "the trilithon copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the trilithon reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the trilithon reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the trilithon reuses the %s ring" % other.id
@@ -37803,6 +37910,7 @@ func _trilithon_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 
 	var expect_loop := {
@@ -37875,6 +37983,7 @@ func _trilithon_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -37913,7 +38022,7 @@ func _trilithon_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -37926,9 +38035,9 @@ func _trilithon_return() -> String:
 	if Rules.floor_named("trilithon").title != "The Trilithon":
 		game.free()
 		return "floor select does not name the Trilithon"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["menhir"].get_parent()
 	var card: Control = game.floor_select._record["trilithon"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -38201,7 +38310,7 @@ func _monolith_layout() -> String:
 			return "the monolith copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the monolith reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the monolith reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the monolith reuses the %s ring" % other.id
@@ -38473,6 +38582,7 @@ func _monolith_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 
 	var expect_loop := {
@@ -38545,6 +38655,7 @@ func _monolith_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -38583,7 +38694,7 @@ func _monolith_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -38596,9 +38707,9 @@ func _monolith_return() -> String:
 	if Rules.floor_named("monolith").title != "The Monolith":
 		game.free()
 		return "floor select does not name the Monolith"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["trilithon"].get_parent()
 	var card: Control = game.floor_select._record["monolith"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -38874,7 +38985,7 @@ func _orthostat_layout() -> String:
 			return "the orthostat copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the orthostat reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the orthostat reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the orthostat reuses the %s ring" % other.id
@@ -39151,6 +39262,7 @@ func _orthostat_census() -> String:
 		"cist": 716,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 
 	var expect_loop := {
@@ -39223,6 +39335,7 @@ func _orthostat_census() -> String:
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -39261,7 +39374,7 @@ func _orthostat_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -39274,9 +39387,9 @@ func _orthostat_return() -> String:
 	if Rules.floor_named("orthostat").title != "The Orthostat":
 		game.free()
 		return "floor select does not name the Orthostat"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["monolith"].get_parent()
 	var card: Control = game.floor_select._record["orthostat"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -39555,7 +39668,7 @@ func _cist_layout() -> String:
 			return "the cist copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the cist reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the cist reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the cist reuses the %s ring" % other.id
@@ -39837,6 +39950,7 @@ func _cist_census() -> String:
 		"orthostat": 708,
 		"kistvaen": 724,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 
 	var expect_loop := {
@@ -39909,6 +40023,7 @@ func _cist_census() -> String:
 		"orthostat": "Orthostat ring",
 		"kistvaen": "Kistvaen ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -39947,7 +40062,7 @@ func _cist_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -39960,9 +40075,9 @@ func _cist_return() -> String:
 	if Rules.floor_named("cist").title != "The Cist":
 		game.free()
 		return "floor select does not name the Cist"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["orthostat"].get_parent()
 	var card: Control = game.floor_select._record["cist"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -40244,7 +40359,7 @@ func _kistvaen_layout() -> String:
 			return "the kistvaen copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the kistvaen reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the kistvaen reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the kistvaen reuses the %s ring" % other.id
@@ -40531,6 +40646,7 @@ func _kistvaen_census() -> String:
 		"orthostat": 708,
 		"cist": 716,
 		"peristalith": 732,
+		"gallerygrave": 740,
 	}
 
 	var expect_loop := {
@@ -40603,6 +40719,7 @@ func _kistvaen_census() -> String:
 		"orthostat": "Orthostat ring",
 		"cist": "Cist ring",
 		"peristalith": "Peristalith ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -40641,7 +40758,7 @@ func _kistvaen_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -40654,9 +40771,9 @@ func _kistvaen_return() -> String:
 	if Rules.floor_named("kistvaen").title != "The Kistvaen":
 		game.free()
 		return "floor select does not name the Kistvaen"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["cist"].get_parent()
 	var card: Control = game.floor_select._record["kistvaen"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -40941,7 +41058,7 @@ func _peristalith_layout() -> String:
 			return "the peristalith copies %s" % other.id
 		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
 			return "the peristalith reuses the %s grid" % other.id
-		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen":
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith" and str(other.id) != "gallerygrave":
 			return "the peristalith reuses the %s warden cell" % other.id
 		if _ring_key(floor) == _ring_key(other):
 			return "the peristalith reuses the %s ring" % other.id
@@ -41233,6 +41350,7 @@ func _peristalith_census() -> String:
 		"orthostat": 708,
 		"cist": 716,
 		"kistvaen": 724,
+		"gallerygrave": 740,
 	}
 
 	var expect_loop := {
@@ -41305,6 +41423,7 @@ func _peristalith_census() -> String:
 		"orthostat": "Orthostat ring",
 		"cist": "Cist ring",
 		"kistvaen": "Kistvaen ring",
+		"gallerygrave": "Gallerygrave ring",
 	}
 
 	for other in Rules.floors():
@@ -41343,7 +41462,7 @@ func _peristalith_return() -> String:
 	var select_script = load("res://scripts/floor_select_view.gd")
 	if game_script == null or select_script == null:
 		return "game or floor select did not load"
-	if float(select_script.WINDOW_W) != 5336.0:
+	if float(select_script.WINDOW_W) != 5412.0:
 		return "floor select window width is %s" % select_script.WINDOW_W
 	var game = game_script.new()
 	root.add_child(game)
@@ -41356,9 +41475,9 @@ func _peristalith_return() -> String:
 	if Rules.floor_named("peristalith").title != "The Peristalith":
 		game.free()
 		return "floor select does not name the Peristalith"
-	if Rules.floors().size() != 70:
+	if Rules.floors().size() != 71:
 		game.free()
-		return "floor select does not list seventy floors"
+		return "floor select does not list seventy-one floors"
 	var previous_card: Control = game.floor_select._record["kistvaen"].get_parent()
 	var card: Control = game.floor_select._record["peristalith"].get_parent()
 	var previous_rect := Rect2(previous_card.position, previous_card.size)
@@ -41483,6 +41602,718 @@ func _peristalith_return() -> String:
 		game.free()
 		return "the finished peristalith census also closed the kistvaen"
 	if int(game.campaign.last_bill.total) != 732 or game.campaign.purse < 732:
+		game.free()
+		return "the finished census was not paid"
+	game.free()
+	return ""
+
+func _gallerygrave_layout() -> String:
+	if Rules.CORRIDOR_VALUE != 3 or Rules.HAZARD_VALUE != 8 or Rules.LOOP_VALUE != 15:
+		return "payout rates changed"
+	var floor = Rules.floor_named("gallerygrave")
+	if floor == null:
+		return "gallerygrave floor is missing"
+	if floor.record != Rules.GALLERYGRAVE_RECORD:
+		return "gallerygrave record drifted from its constant"
+	if Rules.GALLERYGRAVE_RECORD != "Record every corridor, the seventy gallerygrave cracks, and the ring around the gallerygrave.":
+		return "the gallerygrave no longer asks for the gallerygrave cracks and the ring"
+	if Rules.width(floor) != 74 or Rules.height(floor) != 21:
+		return "gallerygrave sheet is %d by %d" % [Rules.width(floor), Rules.height(floor)]
+	var mark_count := 0
+	for row in floor.rows:
+		mark_count += str(row).count("p")
+		if str(row).find("o") >= 0 or str(row).find("n") >= 0 or str(row).find("m") >= 0 or str(row).find("l") >= 0 or str(row).find("k") >= 0 or str(row).find("j") >= 0 or str(row).find("i") >= 0 or str(row).find("h") >= 0 or str(row).find("g") >= 0 or str(row).find("f") >= 0 or str(row).find("e") >= 0 or str(row).find("d") >= 0 or str(row).find("c") >= 0 or str(row).find("b") >= 0 or str(row).find("a") >= 0 or str(row).find("`") >= 0 or str(row).find("|") >= 0 or str(row).find("/") >= 0 or str(row).find("\\") >= 0 or str(row).find("+") >= 0 or str(row).find("~") >= 0 or str(row).find("!") >= 0 or str(row).find("?") >= 0:
+			return "the gallerygrave sheet still uses an earlier glyph"
+		if str(row).substr(str(row).length() - 1, 1) != "#":
+			return "the new east column is not wall"
+	if mark_count != 84:
+		return "the gallerygrave block is not 14 by 6"
+	for other in Rules.floors():
+		if other.id == floor.id:
+			continue
+		for row in other.rows:
+			if str(row).find("p") >= 0:
+				return "glyph p is already used on " + str(other.id)
+	var peristalith = Rules.floor_named("peristalith")
+	var kistvaen = Rules.floor_named("kistvaen")
+	var cist = Rules.floor_named("cist")
+	var orthostat = Rules.floor_named("orthostat")
+	var monolith = Rules.floor_named("monolith")
+	var trilithon = Rules.floor_named("trilithon")
+	var menhir = Rules.floor_named("menhir")
+	var cromlech = Rules.floor_named("cromlech")
+	var dolmen = Rules.floor_named("dolmen")
+	var barrow = Rules.floor_named("barrow")
+	var tumulus = Rules.floor_named("tumulus")
+	var mausoleum = Rules.floor_named("mausoleum")
+	var catacomb = Rules.floor_named("catacomb")
+	var hypogeum = Rules.floor_named("hypogeum")
+	var cubiculum = Rules.floor_named("cubiculum")
+	if peristalith == null or kistvaen == null or cist == null or orthostat == null or monolith == null or trilithon == null or menhir == null or cromlech == null or dolmen == null or barrow == null or tumulus == null or mausoleum == null or catacomb == null or hypogeum == null or cubiculum == null:
+		return "an earlier floor is missing"
+	if Rules.glyph_at(Vector2i(7, 4), peristalith) != "o" or Rules.tile_at(Vector2i(7, 4), peristalith) != Rules.Tile.WALL:
+		return "o is no longer the peristalith"
+	if Rules.glyph_at(Vector2i(7, 4), kistvaen) != "n" or Rules.tile_at(Vector2i(7, 4), kistvaen) != Rules.Tile.WALL:
+		return "n is no longer the kistvaen"
+	if Rules.glyph_at(Vector2i(7, 4), cist) != "m" or Rules.tile_at(Vector2i(7, 4), cist) != Rules.Tile.WALL:
+		return "m is no longer the cist"
+	if Rules.glyph_at(Vector2i(7, 4), orthostat) != "l" or Rules.tile_at(Vector2i(7, 4), orthostat) != Rules.Tile.WALL:
+		return "l is no longer the orthostat"
+	if Rules.glyph_at(Vector2i(7, 4), monolith) != "k" or Rules.tile_at(Vector2i(7, 4), monolith) != Rules.Tile.WALL:
+		return "k is no longer the monolith"
+	if Rules.glyph_at(Vector2i(7, 4), trilithon) != "j" or Rules.tile_at(Vector2i(7, 4), trilithon) != Rules.Tile.WALL:
+		return "j is no longer the trilithon"
+	if Rules.glyph_at(Vector2i(7, 4), menhir) != "i" or Rules.tile_at(Vector2i(7, 4), menhir) != Rules.Tile.WALL:
+		return "i is no longer the menhir"
+	if Rules.glyph_at(Vector2i(7, 4), cromlech) != "h" or Rules.tile_at(Vector2i(7, 4), cromlech) != Rules.Tile.WALL:
+		return "h is no longer the cromlech"
+	if Rules.glyph_at(Vector2i(7, 4), dolmen) != "g" or Rules.tile_at(Vector2i(7, 4), dolmen) != Rules.Tile.WALL:
+		return "g is no longer the dolmen"
+	if Rules.glyph_at(Vector2i(7, 4), barrow) != "f" or Rules.tile_at(Vector2i(7, 4), barrow) != Rules.Tile.WALL:
+		return "f is no longer the barrow"
+	if Rules.glyph_at(Vector2i(7, 4), tumulus) != "e" or Rules.tile_at(Vector2i(7, 4), tumulus) != Rules.Tile.WALL:
+		return "e is no longer the tumulus"
+	if Rules.glyph_at(Vector2i(7, 4), mausoleum) != "d" or Rules.tile_at(Vector2i(7, 4), mausoleum) != Rules.Tile.WALL:
+		return "d is no longer the mausoleum"
+	if Rules.glyph_at(Vector2i(7, 4), catacomb) != "c" or Rules.tile_at(Vector2i(7, 4), catacomb) != Rules.Tile.WALL:
+		return "c is no longer the catacomb"
+	if Rules.glyph_at(Vector2i(7, 4), hypogeum) != "b" or Rules.tile_at(Vector2i(7, 4), hypogeum) != Rules.Tile.WALL:
+		return "b is no longer the hypogeum"
+	if Rules.glyph_at(Vector2i(7, 4), cubiculum) != "a" or Rules.tile_at(Vector2i(7, 4), cubiculum) != Rules.Tile.WALL:
+		return "a is no longer the cubiculum"
+	if Rules.glyph_at(Vector2i(7, 4), floor) != "p":
+		return "p is not the gallerygrave"
+	if Rules.tile_at(Vector2i(7, 4), floor) != Rules.Tile.WALL or Rules.is_walkable(Vector2i(7, 4), floor):
+		return "the gallerygrave glyph does not ink as one wall"
+	if Rules.start_pos(floor) != Vector2i(1, 1) or Rules.lift_pos(floor) != Vector2i(10, 11) or Rules.enemy_pos(floor) != Vector2i(9, 12):
+		return "start, lift, or warden moved"
+	if Rules.glyph_at(Vector2i(67, 15), floor) != "H":
+		return "the new crack is not (67,15)"
+	if Rules.glyph_at(Vector2i(66, 15), floor) != "H" or Rules.glyph_at(Vector2i(68, 15), floor) != "#":
+		return "the crack is not the wall immediately east of (66,15)"
+	if Rules.glyph_at(Vector2i(73, 15), floor) != "#":
+		return "the new east column was opened on the crack row"
+	if Rules.glyph_at(Vector2i(67, 15), peristalith) != "#" or Rules.is_walkable(Vector2i(67, 15), peristalith):
+		return "the peristalith already had the gallerygrave crack"
+	if Rules.width(peristalith) != 73:
+		return "the peristalith sheet changed width"
+	if Rules.glyph_at(Vector2i(7, 12), floor) != "#" or Rules.is_walkable(Vector2i(7, 12), floor):
+		return "(7,12) was reopened"
+	if Rules.glyph_at(Vector2i(8, 12), floor) != "#" or Rules.glyph_at(Vector2i(10, 10), floor) != "#" or Rules.glyph_at(Vector2i(10, 12), floor) != "#":
+		return "a carried closure was reopened"
+	for x in range(11, 22):
+		if Rules.glyph_at(Vector2i(x, 10), floor) != "#":
+			return "a south closure was left open at %d" % x
+	for y in range(4, 11):
+		if Rules.glyph_at(Vector2i(21, y), floor) != "#":
+			return "an east closure was left open at %d" % y
+	for x in range(12, 20):
+		if Rules.glyph_at(Vector2i(x, 11), floor) != ".":
+			return "the detour was closed at %d" % x
+	if Rules.glyph_at(Vector2i(12, 11), floor) != ".":
+		return "(12,11) was closed"
+	if Rules.glyph_at(Vector2i(22, 3), floor) != "." or Rules.glyph_at(Vector2i(23, 3), floor) != "." or Rules.glyph_at(Vector2i(24, 3), floor) != ".":
+		return "an open ring cell was closed"
+	if Rules.glyph_at(Vector2i(25, 3), floor) != "H" or Rules.glyph_at(Vector2i(25, 3), peristalith) != "H":
+		return "(25,3) is no longer the crack east of the corridor run"
+	if Rules.glyph_at(Vector2i(2, 11), floor) != "." or Rules.glyph_at(Vector2i(2, 11), peristalith) != ".":
+		return "(2,11) was not already open"
+	if Rules.glyph_at(Vector2i(3, 11), floor) != "." or Rules.glyph_at(Vector2i(3, 11), peristalith) != ".":
+		return "(3,11) was not already open"
+	if Rules.glyph_at(Vector2i(4, 11), floor) != "." or Rules.glyph_at(Vector2i(4, 11), peristalith) != ".":
+		return "(4,11) was not already open"
+	if Rules.glyph_at(Vector2i(5, 11), floor) != "." or Rules.glyph_at(Vector2i(5, 11), peristalith) != ".":
+		return "(5,11) was not already open"
+	if Rules.glyph_at(Vector2i(1, 11), floor) != "H" or Rules.glyph_at(Vector2i(1, 11), peristalith) != "H":
+		return "(1,11) was opened"
+	if Rules.glyph_at(Vector2i(6, 11), floor) != "." or Rules.glyph_at(Vector2i(11, 11), floor) != ".":
+		return "a carried opening moved"
+	if Rules.glyph_at(Vector2i(21, 11), floor) != "#" or Rules.glyph_at(Vector2i(22, 10), floor) != "#" or Rules.glyph_at(Vector2i(20, 9), floor) != "p":
+		return "a wall around the walk moved"
+	var hazards := Rules.hazard_cells(floor)
+	if hazards.size() != 70:
+		return "expected seventy gallerygrave cracks, found %d" % hazards.size()
+	if not hazards.has(Vector2i(67, 15)) or not hazards.has(Vector2i(66, 15)) or hazards.has(Vector2i(7, 12)):
+		return "the crack set drifted"
+	if Rules.corridor_cells(floor).size() != 55:
+		return "corridors %d" % Rules.corridor_cells(floor).size()
+	var kept := {}
+	for cell in Rules.corridor_cells(peristalith):
+		kept[cell] = true
+	for cell in Rules.corridor_cells(floor):
+		if not kept.has(cell):
+			return "a new corridor was opened at %s" % cell
+	for cell in kept:
+		if not Rules.is_corridor_cell(cell, floor):
+			return "a corridor was closed at %s" % cell
+	var old_hazards := {}
+	for cell in Rules.hazard_cells(peristalith):
+		old_hazards[cell] = true
+	for cell in hazards:
+		if cell != Vector2i(67, 15) and not old_hazards.has(cell):
+			return "a new crack was opened at %s" % cell
+	for cell in old_hazards:
+		if not hazards.has(cell):
+			return "a peristalith crack was closed at %s" % cell
+	var ring_err := _gallerygrave_ring(floor)
+	if ring_err != "":
+		return ring_err
+	for other in Rules.floors():
+		if other.id == floor.id:
+			continue
+		if floor.rows == other.rows:
+			return "the gallerygrave copies %s" % other.id
+		if Rules.width(floor) == Rules.width(other) and Rules.height(floor) == Rules.height(other):
+			return "the gallerygrave reuses the %s grid" % other.id
+		if Rules.enemy_pos(floor) == Rules.enemy_pos(other) and str(other.id) != "font" and str(other.id) != "apse" and str(other.id) != "choir" and str(other.id) != "rood" and str(other.id) != "crossing" and str(other.id) != "transept" and str(other.id) != "ambulatory" and str(other.id) != "chevet" and str(other.id) != "retrochoir" and str(other.id) != "ladychapel" and str(other.id) != "feretory" and str(other.id) != "chantry" and str(other.id) != "sacristy" and str(other.id) != "pyx" and str(other.id) != "aumbry" and str(other.id) != "piscina" and str(other.id) != "sedilia" and str(other.id) != "credence" and str(other.id) != "reredos" and str(other.id) != "predella" and str(other.id) != "dossal" and str(other.id) != "retable" and str(other.id) != "tester" and str(other.id) != "riddel" and str(other.id) != "frontal" and str(other.id) != "pall" and str(other.id) != "herse" and str(other.id) != "catafalque" and str(other.id) != "bier" and str(other.id) != "cerecloth" and str(other.id) != "hearse" and str(other.id) != "shroud" and str(other.id) != "pyre" and str(other.id) != "cenotaph" and str(other.id) != "winding" and str(other.id) != "charnel" and str(other.id) != "sepulchre" and str(other.id) != "vault" and str(other.id) != "cairn" and str(other.id) != "columbarium" and str(other.id) != "loculus" and str(other.id) != "arcosolium" and str(other.id) != "cubiculum" and str(other.id) != "hypogeum" and str(other.id) != "catacomb" and str(other.id) != "mausoleum" and str(other.id) != "tumulus" and str(other.id) != "barrow" and str(other.id) != "dolmen" and str(other.id) != "cromlech" and str(other.id) != "menhir" and str(other.id) != "trilithon" and str(other.id) != "monolith" and str(other.id) != "orthostat" and str(other.id) != "cist" and str(other.id) != "kistvaen" and str(other.id) != "peristalith":
+			return "the gallerygrave reuses the %s warden cell" % other.id
+		if _ring_key(floor) == _ring_key(other):
+			return "the gallerygrave reuses the %s ring" % other.id
+	var path: Array = Rules.shortest_path_cells(floor)
+	var earlier_path: Array = Rules.shortest_path_cells(peristalith)
+	if path.size() != 20 or path.size() != earlier_path.size():
+		return "the 19-step path cells changed"
+	for i in path.size():
+		if path[i] != earlier_path[i]:
+			return "the 19-step path moved at %s" % path[i]
+	if path.has(Vector2i(67, 15)) or path.has(Vector2i(7, 12)) or path.has(Vector2i(12, 11)) or path.has(Vector2i(8, 12)):
+		return "the crack or the detour is on the tour"
+	if Rules.shortest_path_steps(floor) != 19:
+		return "shortest gallerygrave path is %d, expected 19" % Rules.shortest_path_steps(floor)
+	var cover := Rules.safe_survey_steps(floor)
+	if cover != 165:
+		return "safe survey is %d, expected 165" % cover
+	var bare := Rules.Floor.new()
+	var bare_rows := PackedStringArray()
+	for i in floor.rows.size():
+		var bare_row := str(floor.rows[i])
+		if i == 15:
+			bare_row = bare_row.left(67) + "#" + bare_row.substr(68)
+		bare_rows.append(bare_row)
+	bare.rows = bare_rows
+	if Rules.glyph_at(Vector2i(67, 15), bare) != "#" or Rules.glyph_at(Vector2i(7, 12), bare) != "#" or Rules.glyph_at(Vector2i(66, 15), bare) != "H":
+		return "the sheet without the new crack was not built"
+	if Rules.safe_survey_steps(bare) != 163 or Rules.shortest_path_cells(bare) != path:
+		return "removing the new crack surveys at %d" % Rules.safe_survey_steps(bare)
+	var blocked := Rules.Floor.new()
+	var blocked_rows := PackedStringArray()
+	for i in floor.rows.size():
+		var blocked_row := str(floor.rows[i])
+		if i == 11:
+			blocked_row = blocked_row.left(7) + "#" + blocked_row.substr(8)
+		blocked_rows.append(blocked_row)
+	blocked.rows = blocked_rows
+	if Rules.glyph_at(Vector2i(7, 11), blocked) != "#" or Rules.shortest_path_steps(blocked) == 19:
+		return "closing (7,11) still leaves a 19-step path"
+	var closable: Array = []
+	for cell in Rules.corridor_cells(floor):
+		closable.append(cell)
+	for cell in Rules.hazard_cells(floor):
+		closable.append(cell)
+	for cell in closable:
+		if cell == Rules.start_pos(floor) or cell == Rules.lift_pos(floor) or cell == Vector2i(67, 15):
+			continue
+		var trial := Rules.Floor.new()
+		var trial_rows := PackedStringArray()
+		for i in floor.rows.size():
+			var trial_row := str(floor.rows[i])
+			if i == cell.y:
+				trial_row = trial_row.left(cell.x) + "#" + trial_row.substr(cell.x + 1)
+			trial_rows.append(trial_row)
+		trial.rows = trial_rows
+		if Rules.shortest_path_steps(trial) != 19:
+			continue
+		var trial_cover := Rules.safe_survey_steps(trial)
+		if trial_cover >= 0 and trial_cover < cover:
+			return "closing %s keeps 19 steps and surveys at %d" % [cell, trial_cover]
+	if Rules.safe_survey_steps(peristalith) != 163 or Rules.corridor_cells(peristalith).size() != 55 or Rules.hazard_cells(peristalith).size() != 69:
+		return "the peristalith solution changed"
+	var peristalith_bill: Dictionary = Rules.payout(Rules.accurate_sheet(peristalith), peristalith)
+	if int(peristalith_bill.total) != 732:
+		return "the peristalith payout changed"
+	if Rules.safe_survey_steps(kistvaen) != 161 or Rules.corridor_cells(kistvaen).size() != 55 or Rules.hazard_cells(kistvaen).size() != 68:
+		return "the kistvaen solution changed"
+	var kistvaen_bill: Dictionary = Rules.payout(Rules.accurate_sheet(kistvaen), kistvaen)
+	if int(kistvaen_bill.total) != 724:
+		return "the kistvaen payout changed"
+	if Rules.safe_survey_steps(cist) != 159 or Rules.corridor_cells(cist).size() != 55 or Rules.hazard_cells(cist).size() != 67:
+		return "the cist solution changed"
+	var cist_bill: Dictionary = Rules.payout(Rules.accurate_sheet(cist), cist)
+	if int(cist_bill.total) != 716:
+		return "the cist payout changed"
+	if Rules.safe_survey_steps(orthostat) != 157 or Rules.corridor_cells(orthostat).size() != 55 or Rules.hazard_cells(orthostat).size() != 66:
+		return "the orthostat solution changed"
+	var orthostat_bill: Dictionary = Rules.payout(Rules.accurate_sheet(orthostat), orthostat)
+	if int(orthostat_bill.total) != 708:
+		return "the orthostat payout changed"
+	if Rules.safe_survey_steps(monolith) != 155 or Rules.corridor_cells(monolith).size() != 55 or Rules.hazard_cells(monolith).size() != 65:
+		return "the monolith solution changed"
+	var monolith_bill: Dictionary = Rules.payout(Rules.accurate_sheet(monolith), monolith)
+	if int(monolith_bill.total) != 700:
+		return "the monolith payout changed"
+	if Rules.safe_survey_steps(trilithon) != 153 or Rules.corridor_cells(trilithon).size() != 55 or Rules.hazard_cells(trilithon).size() != 64:
+		return "the trilithon solution changed"
+	var trilithon_bill: Dictionary = Rules.payout(Rules.accurate_sheet(trilithon), trilithon)
+	if int(trilithon_bill.total) != 692:
+		return "the trilithon payout changed"
+	if Rules.safe_survey_steps(menhir) != 151 or Rules.corridor_cells(menhir).size() != 55 or Rules.hazard_cells(menhir).size() != 63:
+		return "the menhir solution changed"
+	var menhir_bill: Dictionary = Rules.payout(Rules.accurate_sheet(menhir), menhir)
+	if int(menhir_bill.total) != 684:
+		return "the menhir payout changed"
+	if Rules.safe_survey_steps(cromlech) != 149 or Rules.corridor_cells(cromlech).size() != 55 or Rules.hazard_cells(cromlech).size() != 62:
+		return "the cromlech solution changed"
+	var cromlech_bill: Dictionary = Rules.payout(Rules.accurate_sheet(cromlech), cromlech)
+	if int(cromlech_bill.total) != 676:
+		return "the cromlech payout changed"
+	if Rules.safe_survey_steps(dolmen) != 147 or Rules.corridor_cells(dolmen).size() != 55 or Rules.hazard_cells(dolmen).size() != 61:
+		return "the dolmen solution changed"
+	var dolmen_bill: Dictionary = Rules.payout(Rules.accurate_sheet(dolmen), dolmen)
+	if int(dolmen_bill.total) != 668:
+		return "the dolmen payout changed"
+	if Rules.safe_survey_steps(barrow) != 145 or Rules.corridor_cells(barrow).size() != 55 or Rules.hazard_cells(barrow).size() != 60:
+		return "the barrow solution changed"
+	var barrow_bill: Dictionary = Rules.payout(Rules.accurate_sheet(barrow), barrow)
+	if int(barrow_bill.total) != 660:
+		return "the barrow payout changed"
+	if Rules.safe_survey_steps(tumulus) != 143 or Rules.corridor_cells(tumulus).size() != 55 or Rules.hazard_cells(tumulus).size() != 59:
+		return "the tumulus solution changed"
+	var tumulus_bill: Dictionary = Rules.payout(Rules.accurate_sheet(tumulus), tumulus)
+	if int(tumulus_bill.total) != 652:
+		return "the tumulus payout changed"
+	if Rules.safe_survey_steps(mausoleum) != 141 or Rules.corridor_cells(mausoleum).size() != 55 or Rules.hazard_cells(mausoleum).size() != 58:
+		return "the mausoleum solution changed"
+	var mausoleum_bill: Dictionary = Rules.payout(Rules.accurate_sheet(mausoleum), mausoleum)
+	if int(mausoleum_bill.total) != 644:
+		return "the mausoleum payout changed"
+	if Rules.safe_survey_steps(catacomb) != 139 or Rules.corridor_cells(catacomb).size() != 55 or Rules.hazard_cells(catacomb).size() != 57:
+		return "the catacomb solution changed"
+	var catacomb_bill: Dictionary = Rules.payout(Rules.accurate_sheet(catacomb), catacomb)
+	if int(catacomb_bill.total) != 636:
+		return "the catacomb payout changed"
+	if Rules.safe_survey_steps(hypogeum) != 137 or Rules.corridor_cells(hypogeum).size() != 55 or Rules.hazard_cells(hypogeum).size() != 56:
+		return "the hypogeum solution changed"
+	var hypogeum_bill: Dictionary = Rules.payout(Rules.accurate_sheet(hypogeum), hypogeum)
+	if int(hypogeum_bill.total) != 628:
+		return "the hypogeum payout changed"
+	var bumper = Rules.new_run(Rules.SMALL_FLASK_OIL, floor)
+	bumper.pos = Vector2i(6, 4)
+	var before_oil: int = bumper.oil
+	var tap: Dictionary = Rules.step(bumper, Vector2i(1, 0))
+	if bool(tap.moved) or bumper.oil != before_oil:
+		return "bumping the gallerygrave spent oil or moved"
+	if int(bumper.marks.get(Vector2i(7, 4), Rules.Mark.NONE)) != Rules.Mark.WALL:
+		return "bumping the gallerygrave did not ink a wall"
+	if str(tap.message).find("gallerygrave") < 0:
+		return "bumping the gallerygrave did not name it"
+	var facing = Rules.new_run(Rules.SMALL_FLASK_OIL, floor)
+	facing.pos = Vector2i(1, 2)
+	facing.facing = Rules.facing_from_vector(Vector2i(0, 1))
+	if Rules.ahead_line(facing).find("gallerygrave crack") < 0:
+		return "facing a gallerygrave crack did not name it"
+	print("  gallerygrave shortest 19  survey %d  corridors %d  cracks %d" % [cover, Rules.corridor_cells(floor).size(), hazards.size()])
+	return ""
+
+
+func _gallerygrave_ring(floor) -> String:
+	var cells: Array = Rules.loop_cells(floor)
+	if cells.size() != 43:
+		return "ring size %d" % cells.size()
+	var have := {}
+	for cell in cells:
+		if have.has(cell):
+			return "duplicate ring tile %s" % cell
+		have[cell] = true
+		if cell == Vector2i(13, 10) or cell == Vector2i(14, 10) or cell == Vector2i(15, 10) or cell == Vector2i(16, 10) or cell == Vector2i(17, 10) or cell == Vector2i(18, 10) or cell == Vector2i(19, 10) or cell == Vector2i(20, 10) or cell == Vector2i(21, 10) or cell == Vector2i(21, 9) or cell == Vector2i(21, 8) or cell == Vector2i(21, 7) or cell == Vector2i(21, 6) or cell == Vector2i(21, 5) or cell == Vector2i(21, 4) or cell == Vector2i(11, 10) or cell == Vector2i(12, 10) or cell == Vector2i(20, 11) or cell == Vector2i(24, 3) or cell == Vector2i(8, 12) or cell == Vector2i(7, 12) or cell == Vector2i(25, 3) or cell == Vector2i(1, 11):
+			return "closed ring tile %s is still on the ring" % cell
+		if not Rules.is_corridor_cell(cell, floor):
+			return "ring tile %s is not a corridor" % cell
+	var open_ends := 0
+	for cell in cells:
+		var degree := 0
+		for dir in Rules.cardinals():
+			if have.has(cell + dir):
+				degree += 1
+		if cell == Vector2i(23, 3) or cell == Vector2i(19, 11) or cell == Vector2i(2, 11):
+			if degree != 1:
+				return "the open end %s has %d neighbors in the ring" % [cell, degree]
+			open_ends += 1
+		elif cell == Vector2i(6, 11):
+			if degree != 3:
+				return "the branch %s has %d neighbors in the ring" % [cell, degree]
+		elif degree != 2:
+			return "ring tile %s has %d neighbors in the ring" % [cell, degree]
+	if open_ends != 3:
+		return "the walk should keep (23,3), (19,11), and the spur at (2,11)"
+	if not have.has(Vector2i(11, 11)) or not have.has(Vector2i(12, 11)) or not have.has(Vector2i(13, 11)) or not have.has(Vector2i(14, 11)) or not have.has(Vector2i(15, 11)) or not have.has(Vector2i(16, 11)) or not have.has(Vector2i(17, 11)) or not have.has(Vector2i(18, 11)) or not have.has(Vector2i(19, 11)) or not have.has(Vector2i(6, 11)) or not have.has(Vector2i(5, 11)) or not have.has(Vector2i(4, 11)) or not have.has(Vector2i(3, 11)) or not have.has(Vector2i(2, 11)) or not have.has(Vector2i(23, 3)) or not have.has(Vector2i(22, 3)) or not have.has(Vector2i(21, 3)) or not have.has(Vector2i(6, 10)):
+		return "the ring does not keep the carried walk"
+	if have.has(Vector2i(11, 10)) or have.has(Vector2i(20, 11)) or have.has(Vector2i(24, 3)) or have.has(Vector2i(7, 12)) or have.has(Vector2i(25, 3)) or have.has(Vector2i(1, 11)):
+		return "the ring still steps on the closure, the detour, or the east crack"
+	if str(floor.loop_name) != "Gallerygrave ring":
+		return "ring name is %s" % floor.loop_name
+	var bill: Dictionary = Rules.payout(Rules.accurate_sheet(floor), floor)
+	if int(bill.loop) != 1 or int(bill.total) != 740:
+		return "the ring did not pay %s" % bill.total
+	return ""
+
+
+func _gallerygrave_census() -> String:
+	var floor = Rules.floor_named("gallerygrave")
+	var truth: Dictionary = Rules.accurate_sheet(floor)
+	if not Rules.census_accepted(truth, floor):
+		return "the true gallerygrave census was rejected"
+	var bill: Dictionary = Rules.payout(truth, floor)
+	if int(bill.corridors) != 55 or int(bill.hazards) != 70 or int(bill.loop) != 1:
+		return "true counts %s/%s loop %s" % [bill.corridors, bill.hazards, bill.loop]
+	if int(bill.total) != 740 or str(bill.loop_name) != "Gallerygrave ring":
+		return "full gallerygrave payout is %s" % bill.total
+	var crack: Vector2i = Vector2i(67, 15)
+	var missing: Dictionary = truth.duplicate()
+	missing.erase(crack)
+	if Rules.census_accepted(missing, floor):
+		return "a sheet missing a gallerygrave crack was accepted"
+	var mislabeled: Dictionary = truth.duplicate()
+	mislabeled[crack] = Rules.Mark.CORRIDOR
+	if Rules.census_accepted(mislabeled, floor):
+		return "a gallerygrave crack marked as a corridor was accepted"
+	var swapped: Dictionary = truth.duplicate()
+	swapped[crack] = Rules.Mark.WALL
+	swapped[Vector2i(7, 4)] = Rules.Mark.HAZARD
+	if Rules.census_accepted(swapped, floor):
+		return "a swapped gallerygrave sheet was accepted"
+	var short_sheet: Dictionary = truth.duplicate()
+	short_sheet.erase(Vector2i(1, 2))
+	if Rules.census_accepted(short_sheet, floor):
+		return "a short gallerygrave sheet was accepted"
+	var niche_wall: Dictionary = truth.duplicate()
+	niche_wall[Vector2i(7, 4)] = Rules.Mark.WALL
+	if not Rules.census_accepted(niche_wall, floor):
+		return "inking the gallerygrave as a wall rejected a true census"
+	niche_wall[Vector2i(7, 4)] = Rules.Mark.HAZARD
+	if Rules.census_accepted(niche_wall, floor):
+		return "calling the gallerygrave a hazard was accepted"
+	var expect_pay := {
+		"cellar": 211,
+		"cistern": 288,
+		"cloister": 242,
+		"crypt": 316,
+		"ossuary": 240,
+		"reliquary": 251,
+		"undercroft": 238,
+		"wellhouse": 225,
+		"scriptorium": 263,
+		"binding": 343,
+		"chartroom": 306,
+		"bellloft": 326,
+		"clockroom": 352,
+		"font": 354,
+		"apse": 374,
+		"choir": 394,
+		"rood": 405,
+		"crossing": 410,
+		"transept": 413,
+		"ambulatory": 376,
+		"chevet": 402,
+		"retrochoir": 392,
+		"ladychapel": 409,
+		"feretory": 426,
+		"chantry": 431,
+		"sacristy": 439,
+		"pyx": 447,
+		"aumbry": 452,
+		"piscina": 460,
+		"sedilia": 465,
+		"credence": 470,
+		"reredos": 475,
+		"predella": 480,
+		"dossal": 488,
+		"retable": 496,
+		"tester": 504,
+		"riddel": 512,
+		"frontal": 517,
+		"pall": 522,
+		"herse": 527,
+		"catafalque": 532,
+		"bier": 537,
+		"cerecloth": 542,
+		"hearse": 547,
+		"shroud": 552,
+		"pyre": 557,
+		"cenotaph": 565,
+		"winding": 573,
+		"charnel": 581,
+		"sepulchre": 589,
+		"vault": 597,
+		"cairn": 605,
+		"columbarium": 613,
+		"loculus": 618,
+		"arcosolium": 623,
+		"cubiculum": 628,
+		"hypogeum": 628,
+		"catacomb": 636,
+		"mausoleum": 644,
+		"tumulus": 652,
+		"barrow": 660,
+		"dolmen": 668,
+		"cromlech": 676,
+		"menhir": 684,
+		"trilithon": 692,
+		"monolith": 700,
+		"orthostat": 708,
+		"cist": 716,
+		"kistvaen": 724,
+		"peristalith": 732,
+	}
+
+	var expect_loop := {
+		"cellar": "East square",
+		"cistern": "Cistern ring",
+		"cloister": "Cloister walk",
+		"crypt": "Crypt ring",
+		"ossuary": "Ossuary ring",
+		"reliquary": "Reliquary ring",
+		"undercroft": "Undercroft ring",
+		"wellhouse": "Well ring",
+		"scriptorium": "Scriptorium ring",
+		"binding": "Binding ring",
+		"chartroom": "Chart room ring",
+		"bellloft": "Bell loft ring",
+		"clockroom": "Clock room ring",
+		"font": "Font ring",
+		"apse": "Apse ring",
+		"choir": "Choir ring",
+		"rood": "Rood ring",
+		"crossing": "Crossing ring",
+		"transept": "Transept ring",
+		"ambulatory": "Ambulatory ring",
+		"chevet": "Chevet ring",
+		"retrochoir": "Retrochoir ring",
+		"ladychapel": "Lady chapel ring",
+		"feretory": "Feretory ring",
+		"chantry": "Chantry ring",
+		"sacristy": "Sacristy ring",
+		"pyx": "Pyx ring",
+		"aumbry": "Aumbry ring",
+		"piscina": "Piscina ring",
+		"sedilia": "Sedilia ring",
+		"credence": "Credence ring",
+		"reredos": "Reredos ring",
+		"predella": "Predella ring",
+		"dossal": "Dossal ring",
+		"retable": "Retable ring",
+		"tester": "Tester ring",
+		"riddel": "Riddel ring",
+		"frontal": "Frontal ring",
+		"pall": "Pall ring",
+		"herse": "Herse ring",
+		"catafalque": "Catafalque ring",
+		"bier": "Bier ring",
+		"cerecloth": "Cerecloth ring",
+		"hearse": "Hearse ring",
+		"shroud": "Shroud ring",
+		"pyre": "Pyre ring",
+		"cenotaph": "Cenotaph ring",
+		"winding": "Winding ring",
+		"charnel": "Charnel ring",
+		"sepulchre": "Sepulchre ring",
+		"vault": "Vault ring",
+		"cairn": "Cairn ring",
+		"columbarium": "Columbarium ring",
+		"loculus": "Loculus ring",
+		"arcosolium": "Arcosolium ring",
+		"cubiculum": "Cubiculum ring",
+		"hypogeum": "Hypogeum ring",
+		"catacomb": "Catacomb ring",
+		"mausoleum": "Mausoleum ring",
+		"tumulus": "Tumulus ring",
+		"barrow": "Barrow ring",
+		"dolmen": "Dolmen ring",
+		"cromlech": "Cromlech ring",
+		"menhir": "Menhir ring",
+		"trilithon": "Trilithon ring",
+		"monolith": "Monolith ring",
+		"orthostat": "Orthostat ring",
+		"cist": "Cist ring",
+		"kistvaen": "Kistvaen ring",
+		"peristalith": "Peristalith ring",
+	}
+
+	for other in Rules.floors():
+		if other.id == floor.id:
+			continue
+		if Rules.census_accepted(truth, other):
+			return "the gallerygrave sheet was accepted as %s" % other.title
+		if Rules.census_accepted(Rules.accurate_sheet(other), floor):
+			return "the %s sheet was accepted as the gallerygrave" % other.title
+		if not Rules.census_accepted(Rules.accurate_sheet(other), other):
+			return "the %s true census was rejected" % other.title
+		var other_bill: Dictionary = Rules.payout(Rules.accurate_sheet(other), other)
+		if int(other_bill.total) != int(expect_pay[other.id]):
+			return "the %s payout changed to %s" % [other.title, other_bill.total]
+		if str(other_bill.loop_name) != str(expect_loop[other.id]):
+			return "the %s ring name changed" % other.title
+	var approach: Vector2i = Rules.walkable_approach(crack, floor)
+	if approach.x < 0:
+		return "gallerygrave crack has no approach"
+	var walker = Rules.new_run(Rules.SMALL_FLASK_OIL, floor)
+	walker.pos = approach
+	walker.oil = 10
+	var before: int = walker.oil
+	var stepped: Dictionary = Rules.step(walker, crack - approach)
+	if bool(stepped.hit) or walker.oil != before - Rules.MOVE_OIL:
+		return "a gallerygrave crack burned extra oil"
+	if int(walker.marks.get(crack, Rules.Mark.NONE)) != Rules.Mark.HAZARD:
+		return "a gallerygrave crack was not inked as a hazard"
+	if str(stepped.message).find("gallerygrave crack") < 0:
+		return "stepping on a gallerygrave crack did not name it"
+	return ""
+
+
+func _gallerygrave_return() -> String:
+	var game_script = load("res://scripts/game.gd")
+	var select_script = load("res://scripts/floor_select_view.gd")
+	if game_script == null or select_script == null:
+		return "game or floor select did not load"
+	if float(select_script.WINDOW_W) != 5412.0:
+		return "floor select window width is %s" % select_script.WINDOW_W
+	var game = game_script.new()
+	root.add_child(game)
+	if game.town == null or game.floor_select == null or game.descent == null:
+		game.free()
+		return "the game did not build its screens"
+	if game.floor_select.record_for("gallerygrave") != Rules.GALLERYGRAVE_RECORD:
+		game.free()
+		return "floor select does not offer the gallerygrave census"
+	if Rules.floor_named("gallerygrave").title != "The Gallerygrave":
+		game.free()
+		return "floor select does not name the Gallerygrave"
+	if Rules.floors().size() != 71:
+		game.free()
+		return "floor select does not list seventy-one floors"
+	var previous_card: Control = game.floor_select._record["peristalith"].get_parent()
+	var card: Control = game.floor_select._record["gallerygrave"].get_parent()
+	var previous_rect := Rect2(previous_card.position, previous_card.size)
+	var card_rect := Rect2(card.position, card.size)
+	if card_rect.intersects(previous_rect):
+		game.free()
+		return "the gallerygrave card covers the peristalith card"
+	if absf(card_rect.position.x - (previous_rect.position.x + previous_rect.size.x + 8.0)) > 0.5:
+		game.free()
+		return "the gallerygrave card is not immediately to the right of the peristalith"
+	var window_w: float = select_script.WINDOW_W
+	if card_rect.position.x + card_rect.size.x > window_w + 0.5:
+		game.free()
+		return "the gallerygrave card sits outside the window"
+	if card_rect.position.x < 12.0 or window_w - (card_rect.position.x + card_rect.size.x) < 11.5:
+		game.free()
+		return "the gallerygrave card has no spare at the window edge"
+	var heading: Label = card.get_child(2)
+	if heading == null or absf(heading.size.x - 60.0) > 0.5:
+		game.free()
+		return "gallerygrave heading is %s" % heading.size.x
+	var saw := {}
+	var previous: Control = null
+	for listed in Rules.floors():
+		var listed_card: Control = game.floor_select._record[listed.id].get_parent()
+		var listed_rect := Rect2(listed_card.position, listed_card.size)
+		if listed_rect.position.x < 0.0 or listed_rect.position.x + listed_rect.size.x > window_w + 0.5:
+			game.free()
+			return "the %s card sits outside the window" % listed.title
+		if listed_rect.position.y < 0.0 or listed_rect.position.y + listed_rect.size.y > 720.0:
+			game.free()
+			return "the %s card is clipped by the window height" % listed.title
+		if previous != null and listed_rect.intersects(Rect2(previous.position, previous.size)):
+			game.free()
+			return "the %s card covers another card" % listed.title
+		var listed_heading: Label = listed_card.get_child(2)
+		if listed_heading == null or listed_heading.text != listed.title:
+			game.free()
+			return "the %s card title is missing" % listed.title
+		for glyph_i in listed_heading.text.length():
+			var glyph := listed_heading.text.substr(glyph_i, 1)
+			if glyph == " ":
+				continue
+			var glyph_bounds := listed_heading.get_character_bounds(glyph_i)
+			if glyph_bounds.size.x <= 0.0 or glyph_bounds.position.y + glyph_bounds.size.y > listed_heading.size.y + 0.01 or glyph_bounds.position.x + glyph_bounds.size.x > listed_heading.size.x + 0.01:
+				game.free()
+				return "the %s title hides %s" % [listed.title, glyph]
+		saw[listed.title] = true
+		previous = listed_card
+	for title in ["The Scriptorium", "The Ambulatory", "The Chevet", "The Retrochoir", "The Lady Chapel", "The Feretory", "The Chantry", "The Sacristy", "The Pyx Chamber", "The Aumbry", "The Piscina", "The Sedilia", "The Credence", "The Reredos", "The Predella", "The Dossal", "The Retable", "The Tester", "The Riddel", "The Frontal", "The Pall", "The Herse", "The Catafalque", "The Bier", "The Cerecloth", "The Hearse", "The Shroud", "The Pyre", "The Cenotaph", "The Winding", "The Charnel", "The Sepulchre", "The Vault", "The Cairn", "The Columbarium", "The Loculus", "The Arcosolium", "The Cubiculum", "The Hypogeum", "The Catacomb", "The Mausoleum", "The Tumulus", "The Barrow", "The Dolmen", "The Cromlech", "The Menhir", "The Trilithon", "The Monolith", "The Orthostat", "The Cist", "The Kistvaen", "The Peristalith", "The Gallerygrave"]:
+		if not saw.has(title):
+			game.free()
+			return "the floor select is missing %s" % title
+	var narrow_w := (5411.0 - 24.0 - 8.0 * 70.0) / 71.0
+	var narrow_heading := narrow_w - 8.0
+	var probe := Label.new()
+	probe.add_theme_font_size_override("font_size", 9)
+	probe.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	probe.clip_text = true
+	probe.size = Vector2(narrow_heading, 44)
+	game.add_child(probe)
+	probe.text = "The Columbarium"
+	if probe.get_character_bounds(probe.text.length() - 1).size.x > 0.0:
+		probe.free()
+		game.free()
+		return "5411 already shows the last letter of The Columbarium, so 5412 is not the smallest width"
+	probe.text = "The Gallerygrave"
+	probe.size = Vector2(54, 44)
+	if probe.get_character_bounds(probe.text.length() - 1).size.x > 0.0:
+		probe.free()
+		game.free()
+		return "54 already shows the last letter of The Gallerygrave"
+	probe.size = Vector2(55, 44)
+	var mound_bounds := probe.get_character_bounds(probe.text.length() - 1)
+	if mound_bounds.size.x <= 0.0 or mound_bounds.position.x + mound_bounds.size.x > probe.size.x + 0.01:
+		probe.free()
+		game.free()
+		return "55 does not show the last letter of The Gallerygrave"
+	var carried_w := (5336.0 - 24.0 - 8.0 * 70.0) / 71.0 - 8.0
+	probe.size = Vector2(carried_w, 44)
+	probe.text = "The Peristalith"
+	var carried_bounds := probe.get_character_bounds(probe.text.length() - 1)
+	if carried_bounds.size.x <= 0.0 or carried_bounds.position.x + carried_bounds.size.x > probe.size.x + 0.01:
+		probe.free()
+		game.free()
+		return "5336 hides the last letter of The Peristalith"
+	var kistvaen_w := (5260.0 - 24.0 - 8.0 * 70.0) / 71.0 - 8.0
+	probe.size = Vector2(kistvaen_w, 44)
+	probe.text = "The Kistvaen"
+	var kistvaen_bounds := probe.get_character_bounds(probe.text.length() - 1)
+	if kistvaen_bounds.size.x <= 0.0 or kistvaen_bounds.position.x + kistvaen_bounds.size.x > probe.size.x + 0.01:
+		probe.free()
+		game.free()
+		return "5260 hides the last letter of The Kistvaen"
+	probe.free()
+	game._on_descend_floor("gallerygrave")
+	if game.descent.state == null or game.descent.state.floor.id != "gallerygrave":
+		game.free()
+		return "descend did not open the gallerygrave"
+	var state = game.descent.state
+	state.marks = Rules.accurate_sheet(state.floor)
+	var lift: Vector2i = Rules.lift_pos(state.floor)
+	var approach: Vector2i = Rules.walkable_approach(lift, state.floor)
+	state.pos = approach
+	state.oil = 5
+	var done: Dictionary = Rules.step(state, lift - approach)
+	if not bool(done.extracted) or not Rules.census_accepted(state.marks, state.floor):
+		game.free()
+		return "the finished sheet did not extract as an accepted census"
+	game.descent._open_return()
+	if game.descent.return_button.text != "Return to floor select":
+		game.free()
+		return "a finished census did not offer the floor select"
+	game._on_return(state)
+	if not game.floor_select.visible or game.town.visible or game.descent.visible:
+		game.free()
+		return "a finished census did not return to the floor select"
+	if not bool(game.campaign.completed.get("gallerygrave", false)):
+		game.free()
+		return "the finished census was not recorded"
+	if bool(game.campaign.completed.get("peristalith", false)):
+		game.free()
+		return "the finished gallerygrave census also closed the peristalith"
+	if int(game.campaign.last_bill.total) != 740 or game.campaign.purse < 740:
 		game.free()
 		return "the finished census was not paid"
 	game.free()
