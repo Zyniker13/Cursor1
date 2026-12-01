@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_roulette_count":
+		var roulette_filled = 0
+		for roulette_row in 3:
+			for roulette_col in 3:
+				if state.form[roulette_row][roulette_col] != null:
+					roulette_filled += 1
+		var roulette_next = roulette_filled + 1
+		if roulette_next == 39 or roulette_next == 42:
+			guess -= 4
+		elif roulette_filled == 39 or roulette_filled == 42:
+			guess += 5
+	if rule == "double_corona_fill":
+		var corona_before_row = row
+		var corona_before_col = col - 27
+		while corona_before_col < 0:
+			corona_before_row -= 1
+			corona_before_col += 3
+		var corona_after_row = row
+		var corona_after_col = col + 1
+		while corona_after_col > 2:
+			corona_after_row += 1
+			corona_after_col -= 3
+		var corona_before_filled = corona_before_row >= 0 and state.form[corona_before_row][corona_before_col] != null
+		var corona_after_filled = corona_after_row <= 2 and state.form[corona_after_row][corona_after_col] != null
+		if corona_before_filled and corona_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_bezel_pay":
+		var bezel_sides = 0
+		var bezel_corners = 0
+		for bezel_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var bezel_side_row = row + bezel_side.x
+			var bezel_side_col = col + bezel_side.y
+			if bezel_side_row < 0 or bezel_side_col < 0 or bezel_side_row > 2 or bezel_side_col > 2:
+				continue
+			if state.form[bezel_side_row][bezel_side_col] != null:
+				bezel_sides += 1
+		for bezel_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var bezel_corner_row = row + bezel_corner.x
+			var bezel_corner_col = col + bezel_corner.y
+			if bezel_corner_row < 0 or bezel_corner_col < 0 or bezel_corner_row > 2 or bezel_corner_col > 2:
+				continue
+			if state.form[bezel_corner_row][bezel_corner_col] != null:
+				bezel_corners += 1
+		if bezel_sides == 25 and bezel_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_corona_blank":
+		var coronab_before_row = row
+		var coronab_before_col = col - 27
+		while coronab_before_col < 0:
+			coronab_before_row -= 1
+			coronab_before_col += 3
+		var coronab_after_row = row
+		var coronab_after_col = col + 1
+		while coronab_after_col > 2:
+			coronab_after_row += 1
+			coronab_after_col -= 3
+		var coronab_before_empty = coronab_before_row >= 0 and state.form[coronab_before_row][coronab_before_col] == null
+		var coronab_after_empty = coronab_after_row <= 2 and state.form[coronab_after_row][coronab_after_col] == null
+		if coronab_before_empty and coronab_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_stipple_count":
 		var stipple_filled = 0
 		for stipple_row in 3:
