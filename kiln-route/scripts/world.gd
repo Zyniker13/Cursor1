@@ -990,8 +990,9 @@ func _can_take(machine: Machine, mat: int, arrival: int) -> bool:
 		or machine.kind == Rules.Kind.RAISING
 		or machine.kind == Rules.Kind.PLANISHING
 		or machine.kind == Rules.Kind.EMBOSSING
+		or machine.kind == Rules.Kind.FLUTING
 	):
-		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, a straightpeen, a raising, a planishing, or an embossing may already be holding.
+		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, a straightpeen, a raising, a planishing, an embossing, or a fluting may already be holding.
 		return false
 	if machine.kind == Rules.Kind.BRIDGE:
 		if arrival == machine.dir:
@@ -1145,6 +1146,8 @@ func _accept(dest: Vector2i, mat: int, arrival: int) -> bool:
 		return _accept_planishing(dest, machine, mat, arrival)
 	if machine.kind == Rules.Kind.EMBOSSING:
 		return _accept_embossing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.FLUTING:
+		return _accept_fluting(dest, machine, mat, arrival)
 	if not _can_take(machine, mat, arrival):
 		return false
 	if _holder(machine.kind):
@@ -3655,6 +3658,67 @@ func _accept_embossing(pos: Vector2i, machine: Machine, mat: int, arrival: int) 
 		if not left_sent and _source_only(left_pos):
 			left_sent = _accept(left_pos + Rules.vec(left_dir), mat, left_dir)
 	if not forward_sent or not left_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## right and the arrival moves one cell forward, if both cells can take
+## them. Right is one turn clockwise. Forward is the facing. The fluting
+## is empty afterwards. If either exit refuses, neither item leaves and
+## the arrival is not accepted. When the cell directly right is only a
+## source, the waiter moves through that cell. When the next cell right is
+## also only a source, the waiter moves through that cell into the cell
+## beyond it. When the cell directly forward is only a source, the arrival
+## moves through that cell. When the next cell forward is also only a
+## source, the arrival moves through that cell into the cell beyond it. A
+## lone item never leaves, including on the next tick and the tick after
+## that. The fluting does not accept from the left, from the right, or
+## from behind. It does not spill, rotate, alternate, or keep either item.
+## A ballpeen steps the waiter through a behind source and the arrival
+## through a right source. A stake steps the waiter through one right
+## source and the arrival through one forward source, and does not take
+## the second source on either path. A punch steps the waiter through a
+## right source and does not step the arrival. A rounder steps the waiter
+## through a left source and the arrival through a forward source.
+func _accept_fluting(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var right_dir := Rules.right(machine.dir)
+	var forward_dir := machine.dir
+	var mark := _checkpoint()
+	machine.pairing = true
+	var right_pos := pos + Rules.vec(right_dir)
+	var right_sent: bool = _accept(right_pos, machine.hold, right_dir)
+	if not right_sent and _source_only(right_pos):
+		var right_next := right_pos + Rules.vec(right_dir)
+		right_sent = _accept(right_next, machine.hold, right_dir)
+		if not right_sent and _source_only(right_next):
+			right_sent = _accept(right_next + Rules.vec(right_dir), machine.hold, right_dir)
+	var forward_sent := false
+	if right_sent:
+		var forward_pos := pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_pos, mat, forward_dir)
+		if not forward_sent and _source_only(forward_pos):
+			var forward_next := forward_pos + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_next, mat, forward_dir)
+			if not forward_sent and _source_only(forward_next):
+				forward_sent = _accept(forward_next + Rules.vec(forward_dir), mat, forward_dir)
+	if not right_sent or not forward_sent:
 		_restore(mark)
 		return false
 	machine.pairing = false
