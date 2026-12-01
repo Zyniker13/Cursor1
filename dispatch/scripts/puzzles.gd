@@ -3,7 +3,7 @@ extends RefCounted
 ## Buildings 1 through 52. Directions: 0 east, 1 south, 2 west, 3 north.
 ## `unlocks` is the single new block this puzzle introduces, or "".
 
-const INTRO: Array[String] = ["conveyor", "latch", "splitter", "painter", "counter", "filter", "primer", "bridge", "turn", "slide", "bin", "hook", "return", "pause", "chute", "shunt", "bias", "vault", "sling", "cant", "balk", "loft", "keel", "sheer", "strake", "wale", "garboard", "stealer", "rabbet", "futtock", "keelson", "stemson", "apron", "deadwood", "gripe", "forefoot", "knighthead", "hawse", "breasthook", "cathead", "gammon", "bobstay", "bumpkin", "dolphin", "martingale", "jibboom", "whisker", "cranse", "bees", "sprit", "bumkin", "vangs", "clew", "sheet", "tack", "cleat", "belay", "bitt", "bollard", "samson", "kevel", "norman", "range", "cavil", "fairlead", "pawl", "snubber", "becket"]
+const INTRO: Array[String] = ["conveyor", "latch", "splitter", "painter", "counter", "filter", "primer", "bridge", "turn", "slide", "bin", "hook", "return", "pause", "chute", "shunt", "bias", "vault", "sling", "cant", "balk", "loft", "keel", "sheer", "strake", "wale", "garboard", "stealer", "rabbet", "futtock", "keelson", "stemson", "apron", "deadwood", "gripe", "forefoot", "knighthead", "hawse", "breasthook", "cathead", "gammon", "bobstay", "bumpkin", "dolphin", "martingale", "jibboom", "whisker", "cranse", "bees", "sprit", "bumkin", "vangs", "clew", "sheet", "tack", "cleat", "belay", "bitt", "bollard", "samson", "kevel", "norman", "range", "cavil", "fairlead", "pawl", "snubber", "becket", "shackle"]
 
 
 static func all() -> Array:
@@ -9767,6 +9767,182 @@ static func all() -> Array:
 				_block("conveyor", 46, 4, 3),
 			]
 		),
+		_puzzle(
+			457, "First Shackle", "shackle",
+			"Jump forty-three cells forward, and keep the facing.",
+			"",
+			"The parcel comes in facing east. The shackle jumps it forty-three cells east and leaves it facing east. The forty-two cells in front are bricks and are not entered. The pause then steps east onto the dock. A becket lands on the last brick. A snubber lands two cells short. A pawl lands three cells short. A fairlead lands four cells short. A cavil lands five cells short. A range lands six cells short. A norman lands seven cells short. A kevel lands eight cells short. A samson lands nine cells short. A bollard lands ten cells short. A bitt lands eleven cells short. A belay lands twelve cells short. A cleat lands thirteen cells short. A tack lands fourteen cells short. A sheet lands fifteen cells short. A clew lands sixteen cells short. A vangs lands seventeen cells short. A bumkin lands eighteen cells short. A sprit lands nineteen cells short. A bees lands twenty cells short. A cranse lands twenty-one cells short. A whisker lands twenty-two cells short. A jibboom lands twenty-three cells short. A martingale lands twenty-four cells short. A dolphin lands twenty-five cells short. A bumpkin lands twenty-six cells short. A bobstay lands twenty-seven cells short. A gammon lands twenty-eight cells short. A cathead lands twenty-nine cells short. A keel jumps three cells west. A rabbet jumps one cell west.",
+			47, 3,
+			[_cell(3, 1), _cell(4, 1), _cell(5, 1), _cell(6, 1), _cell(7, 1), _cell(8, 1), _cell(9, 1), _cell(10, 1), _cell(11, 1), _cell(12, 1), _cell(13, 1), _cell(14, 1), _cell(15, 1), _cell(16, 1), _cell(17, 1), _cell(18, 1), _cell(19, 1), _cell(20, 1), _cell(21, 1), _cell(22, 1), _cell(23, 1), _cell(24, 1), _cell(25, 1), _cell(26, 1), _cell(27, 1), _cell(28, 1), _cell(29, 1), _cell(30, 1), _cell(31, 1), _cell(32, 1), _cell(33, 1), _cell(34, 1), _cell(35, 1), _cell(36, 1), _cell(37, 1), _cell(38, 1), _cell(39, 1), _cell(40, 1), _cell(41, 1), _cell(42, 1), _cell(43, 1), _cell(44, 1), _cell(2, 0), _cell(2, 2)],
+			[_source(0, 1, 0, ["gray"])],
+			{"x": 46, "y": 1},
+			[{"color": "gray"}],
+			[
+				_block("conveyor", 1, 1, 0),
+				_block("shackle", 2, 1, 0),
+				_block("pause", 45, 1, 0),
+			]
+		),
+		_puzzle(
+			458, "Let Shackle", "",
+			"Wait until the landing is free, then jump forty-three cells forward.",
+			"",
+			"Blue is standing on the landing. The shackle holds red until that cell is free, then jumps forty-three cells east and leaves red facing east. The cells in front are not entered. The pause steps east onto the dock. A becket lands one cell short. A snubber lands two cells short. A pawl lands three cells short. A fairlead lands four cells short. A cavil lands five cells short. A range lands six cells short. A norman lands seven cells short. A kevel lands eight cells short. A samson lands nine cells short. A bollard lands ten cells short. A bitt lands eleven cells short. A belay lands twelve cells short. A cleat lands thirteen cells short. A tack lands fourteen cells short. A sheet lands fifteen cells short. A clew lands sixteen cells short. A vangs lands seventeen cells short. A bumkin lands eighteen cells short. A sprit lands nineteen cells short. A bees lands twenty cells short. A cranse lands twenty-one cells short. A whisker lands twenty-two cells short. A jibboom lands twenty-three cells short. A martingale lands twenty-four cells short. A dolphin lands twenty-five cells short. A bumpkin lands twenty-six cells short. A bobstay lands twenty-seven cells short. A gammon lands twenty-eight cells short. A cathead lands twenty-nine cells short. A keel jumps three cells back. A rabbet jumps one cell back.",
+			47, 3,
+			[_cell(3, 1), _cell(4, 1), _cell(5, 1), _cell(6, 1), _cell(7, 1), _cell(8, 1), _cell(9, 1), _cell(10, 1), _cell(11, 1), _cell(12, 1), _cell(13, 1), _cell(14, 1), _cell(15, 1), _cell(16, 1), _cell(17, 1), _cell(18, 1), _cell(19, 1), _cell(20, 1), _cell(21, 1), _cell(22, 1), _cell(23, 1), _cell(24, 1), _cell(25, 1), _cell(26, 1), _cell(27, 1), _cell(28, 1), _cell(29, 1), _cell(30, 1), _cell(31, 1), _cell(32, 1), _cell(33, 1), _cell(34, 1), _cell(35, 1), _cell(36, 1), _cell(37, 1), _cell(38, 1), _cell(39, 1), _cell(40, 1), _cell(41, 1), _cell(42, 1), _cell(43, 1), _cell(44, 1)],
+			[
+				_source(0, 1, 0, ["red"]),
+				_source(44, 2, 0, ["blue"]),
+			],
+			{"x": 46, "y": 1},
+			[{"color": "blue"}, {"color": "red"}],
+			[
+				_block("conveyor", 1, 1, 0),
+				_block("shackle", 2, 1, 0),
+				_block("garboard", 45, 2, 0),
+				_block("pause", 45, 1, 0),
+			]
+		),
+		_puzzle(
+			459, "Shackle Count", "",
+			"Stamp blue 1 and red 2. The shackle's wait is what makes the counter read 2.",
+			"",
+			"The shackle waits, then jumps the east-facing parcel forty-three cells east. The pause carries that facing onto the counter after blue has been stamped 1, so red is stamped 2. The cells in front are not entered. A becket lands one cell short. A snubber lands two cells short. A pawl lands three cells short. A fairlead lands four cells short. A cavil lands five cells short. A range lands six cells short. A norman lands seven cells short. A kevel lands eight cells short. A samson lands nine cells short. A bollard lands ten cells short. A bitt lands eleven cells short. A belay lands twelve cells short. A cleat lands thirteen cells short. A tack lands fourteen cells short. A sheet lands fifteen cells short. A clew lands sixteen cells short. A vangs lands seventeen cells short. A bumkin lands eighteen cells short. A sprit lands nineteen cells short. A bees lands twenty cells short. A cranse lands twenty-one cells short. A whisker lands twenty-two cells short. A jibboom lands twenty-three cells short. A martingale lands twenty-four cells short. A dolphin lands twenty-five cells short. A bumpkin lands twenty-six cells short. A bobstay lands twenty-seven cells short. A gammon lands twenty-eight cells short. A cathead lands twenty-nine cells short. A keel jumps three cells back. A rabbet jumps one cell back.",
+			48, 4,
+			[_cell(2, 1), _cell(3, 1), _cell(4, 1), _cell(5, 1), _cell(6, 1), _cell(7, 1), _cell(8, 1), _cell(9, 1), _cell(10, 1), _cell(11, 1), _cell(12, 1), _cell(13, 1), _cell(14, 1), _cell(15, 1), _cell(16, 1), _cell(17, 1), _cell(18, 1), _cell(19, 1), _cell(20, 1), _cell(21, 1), _cell(22, 1), _cell(23, 1), _cell(24, 1), _cell(25, 1), _cell(26, 1), _cell(27, 1), _cell(28, 1), _cell(29, 1), _cell(30, 1), _cell(31, 1), _cell(32, 1), _cell(33, 1), _cell(34, 1), _cell(35, 1), _cell(36, 1), _cell(37, 1), _cell(38, 1), _cell(39, 1), _cell(40, 1), _cell(41, 1), _cell(42, 1), _cell(43, 1), _cell(1, 0), _cell(1, 2)],
+			[
+				_source(0, 1, 0, ["red"]),
+				_source(45, 3, 3, ["blue"]),
+			],
+			{"x": 47, "y": 1},
+			[{"color": "blue", "count": 1}, {"color": "red", "count": 2}],
+			[
+				_block("shackle", 1, 1, 0),
+				_block("pause", 44, 1, 0),
+				_block("conveyor", 45, 2, 3),
+				_block("counter", 45, 1, 0),
+				_block("conveyor", 46, 1, 0),
+			]
+		),
+		_puzzle(
+			460, "Forty-Three Ahead", "",
+			"Jump forty-three cells forward. The forty-two bricks in front are not entered.",
+			"",
+			"The shackle jumps forty-three cells east and leaves the parcel facing east. The pause steps east onto the dock and does not enter any of the forty-two bricks. A becket tries to land on the last brick. A snubber lands two cells short. A pawl lands three cells short. A fairlead lands four cells short. A cavil lands five cells short. A range lands six cells short. A norman lands seven cells short. A kevel lands eight cells short. A samson lands nine cells short. A bollard lands ten cells short. A bitt lands eleven cells short. A belay lands twelve cells short. A cleat lands thirteen cells short. A tack lands fourteen cells short. A sheet lands fifteen cells short. A clew lands sixteen cells short. A vangs lands seventeen cells short. A bumkin lands eighteen cells short. A sprit lands nineteen cells short. A bees lands twenty cells short. A cranse lands twenty-one cells short. A whisker lands twenty-two cells short. A jibboom lands twenty-three cells short. A martingale lands twenty-four cells short. A dolphin lands twenty-five cells short. A bumpkin lands twenty-six cells short. A bobstay lands twenty-seven cells short. A gammon lands twenty-eight cells short. A cathead lands twenty-nine cells short. A pause tries to enter the first brick. A keel jumps three cells west. A rabbet jumps one cell west.",
+			46, 3,
+			[_cell(2, 1), _cell(3, 1), _cell(4, 1), _cell(5, 1), _cell(6, 1), _cell(7, 1), _cell(8, 1), _cell(9, 1), _cell(10, 1), _cell(11, 1), _cell(12, 1), _cell(13, 1), _cell(14, 1), _cell(15, 1), _cell(16, 1), _cell(17, 1), _cell(18, 1), _cell(19, 1), _cell(20, 1), _cell(21, 1), _cell(22, 1), _cell(23, 1), _cell(24, 1), _cell(25, 1), _cell(26, 1), _cell(27, 1), _cell(28, 1), _cell(29, 1), _cell(30, 1), _cell(31, 1), _cell(32, 1), _cell(33, 1), _cell(34, 1), _cell(35, 1), _cell(36, 1), _cell(37, 1), _cell(38, 1), _cell(39, 1), _cell(40, 1), _cell(41, 1), _cell(42, 1), _cell(43, 1)],
+			[_source(0, 1, 0, ["gray"])],
+			{"x": 45, "y": 1},
+			[{"color": "gray"}],
+			[
+				_block("shackle", 1, 1, 0),
+				_block("pause", 44, 1, 0),
+			]
+		),
+		_puzzle(
+			461, "Two Shackles", "",
+			"Deliver red, then blue. Each jump is forty-three cells forward from a different facing.",
+			"",
+			"Red arrives facing east, jumps forty-three cells east, and the pause steps east onto the dock. Blue arrives facing south, jumps forty-three cells south, and the pause steps south onto the dock. Each jump keeps the arrival facing and skips the forty-two cells in front. A becket lands one cell short. A snubber lands two cells short. A pawl lands three cells short. A fairlead lands four cells short. A cavil lands five cells short. A range lands six cells short. A norman lands seven cells short. A kevel lands eight cells short. A samson lands nine cells short. A bollard lands ten cells short. A bitt lands eleven cells short. A belay lands twelve cells short. A cleat lands thirteen cells short. A tack lands fourteen cells short. A sheet lands fifteen cells short. A clew lands sixteen cells short. A vangs lands seventeen cells short. A bumkin lands eighteen cells short. A sprit lands nineteen cells short. A bees lands twenty cells short. A cranse lands twenty-one cells short. A whisker lands twenty-two cells short. A jibboom lands twenty-three cells short. A martingale lands twenty-four cells short. A dolphin lands twenty-five cells short. A bumpkin lands twenty-six cells short. A bobstay lands twenty-seven cells short. A gammon lands twenty-eight cells short. A cathead lands twenty-nine cells short. A keel jumps three cells back. A rabbet jumps one cell back.",
+			46, 47,
+			[_cell(2, 46), _cell(3, 46), _cell(4, 46), _cell(5, 46), _cell(6, 46), _cell(7, 46), _cell(8, 46), _cell(9, 46), _cell(10, 46), _cell(11, 46), _cell(12, 46), _cell(13, 46), _cell(14, 46), _cell(15, 46), _cell(16, 46), _cell(17, 46), _cell(18, 46), _cell(19, 46), _cell(20, 46), _cell(21, 46), _cell(22, 46), _cell(23, 46), _cell(24, 46), _cell(25, 46), _cell(26, 46), _cell(27, 46), _cell(28, 46), _cell(29, 46), _cell(30, 46), _cell(31, 46), _cell(32, 46), _cell(33, 46), _cell(34, 46), _cell(35, 46), _cell(36, 46), _cell(37, 46), _cell(38, 46), _cell(39, 46), _cell(40, 46), _cell(41, 46), _cell(42, 46), _cell(43, 46), _cell(1, 45)],
+			[
+				_source(0, 46, 0, ["red"]),
+				_source(45, 0, 1, ["blue"]),
+			],
+			{"x": 45, "y": 46},
+			[{"color": "red"}, {"color": "blue"}],
+			[
+				_block("shackle", 1, 46, 0),
+				_block("pause", 44, 46, 0),
+				_block("pause", 45, 1, 0),
+				_block("shackle", 45, 2, 0),
+				_block("pause", 45, 45, 0),
+			]
+		),
+		_puzzle(
+			462, "Second Shackle", "",
+			"Jump forty-three cells forward, hook, then jump forty-three cells forward on the new facing.",
+			"",
+			"The first shackle jumps the east-facing parcel forty-three cells east and leaves it facing east. The hook sends it north onto the second shackle. That shackle jumps forty-three cells north, still facing north, onto the dock. One shackle cannot do both jumps. A becket lands one cell short. A snubber lands two cells short. A pawl lands three cells short. A fairlead lands four cells short. A cavil lands five cells short. A range lands six cells short. A norman lands seven cells short. A kevel lands eight cells short. A samson lands nine cells short. A bollard lands ten cells short. A bitt lands eleven cells short. A belay lands twelve cells short. A cleat lands thirteen cells short. A tack lands fourteen cells short. A sheet lands fifteen cells short. A clew lands sixteen cells short. A vangs lands seventeen cells short. A bumkin lands eighteen cells short. A sprit lands nineteen cells short. A bees lands twenty cells short. A cranse lands twenty-one cells short. A whisker lands twenty-two cells short. A jibboom lands twenty-three cells short. A martingale lands twenty-four cells short. A dolphin lands twenty-five cells short. A bumpkin lands twenty-six cells short. A bobstay lands twenty-seven cells short. A gammon lands twenty-eight cells short. A cathead lands twenty-nine cells short. A keel jumps three cells back. A rabbet jumps one cell back. A turn faces south.",
+			45, 45,
+			[_cell(2, 44), _cell(3, 44), _cell(4, 44), _cell(5, 44), _cell(6, 44), _cell(7, 44), _cell(8, 44), _cell(9, 44), _cell(10, 44), _cell(11, 44), _cell(12, 44), _cell(13, 44), _cell(14, 44), _cell(15, 44), _cell(16, 44), _cell(17, 44), _cell(18, 44), _cell(19, 44), _cell(20, 44), _cell(21, 44), _cell(22, 44), _cell(23, 44), _cell(24, 44), _cell(25, 44), _cell(26, 44), _cell(27, 44), _cell(28, 44), _cell(29, 44), _cell(30, 44), _cell(31, 44), _cell(32, 44), _cell(33, 44), _cell(34, 44), _cell(35, 44), _cell(36, 44), _cell(37, 44), _cell(38, 44), _cell(39, 44), _cell(40, 44), _cell(41, 44), _cell(42, 44), _cell(43, 44), _cell(44, 42), _cell(44, 41), _cell(44, 40), _cell(44, 39), _cell(44, 38), _cell(44, 37), _cell(44, 36), _cell(44, 35), _cell(44, 34), _cell(44, 33), _cell(44, 32), _cell(44, 31), _cell(44, 30), _cell(44, 29), _cell(44, 28), _cell(44, 27), _cell(44, 26), _cell(44, 25), _cell(44, 24), _cell(44, 23), _cell(44, 22), _cell(44, 21), _cell(44, 20), _cell(44, 19), _cell(44, 18), _cell(44, 17), _cell(44, 16), _cell(44, 15), _cell(44, 14), _cell(44, 13), _cell(44, 12), _cell(44, 11), _cell(44, 10), _cell(44, 9), _cell(44, 8), _cell(44, 7), _cell(44, 6), _cell(44, 5), _cell(44, 4), _cell(44, 3), _cell(44, 2), _cell(44, 1)],
+			[_source(0, 44, 0, ["gray"])],
+			{"x": 44, "y": 0},
+			[{"color": "gray"}],
+			[
+				_block("shackle", 1, 44, 0),
+				_block("hook", 44, 44, 0),
+				_block("shackle", 44, 43, 0),
+			]
+		),
+		_puzzle(
+			463, "Night Shackle", "",
+			"Deliver red 1, yellow 2, and blue 3.",
+			"",
+			"Red takes the filter. The shackle jumps it forty-three cells east and leaves it facing east. The pause carries that facing onto the counter for stamp 1. The forty-two cells in front are not entered. Gray takes the long belt and is primed yellow. Blue keeps its color. A becket lands one cell short. A snubber lands two cells short. A pawl lands three cells short. A fairlead lands four cells short. A cavil lands five cells short. A range lands six cells short. A norman lands seven cells short. A kevel lands eight cells short. A samson lands nine cells short. A bollard lands ten cells short. A bitt lands eleven cells short. A belay lands twelve cells short. A cleat lands thirteen cells short. A tack lands fourteen cells short. A sheet lands fifteen cells short. A clew lands sixteen cells short. A vangs lands seventeen cells short. A bumkin lands eighteen cells short. A sprit lands nineteen cells short. A bees lands twenty cells short. A cranse lands twenty-one cells short. A whisker lands twenty-two cells short. A jibboom lands twenty-three cells short. A martingale lands twenty-four cells short. A dolphin lands twenty-five cells short. A bumpkin lands twenty-six cells short. A bobstay lands twenty-seven cells short. A gammon lands twenty-eight cells short. A cathead lands twenty-nine cells short. A keel jumps three cells back. A rabbet jumps one cell back.",
+			49, 6,
+			[_cell(4, 3), _cell(5, 3), _cell(6, 3), _cell(7, 3), _cell(8, 3), _cell(9, 3), _cell(10, 3), _cell(11, 3), _cell(12, 3), _cell(13, 3), _cell(14, 3), _cell(15, 3), _cell(16, 3), _cell(17, 3), _cell(18, 3), _cell(19, 3), _cell(20, 3), _cell(21, 3), _cell(22, 3), _cell(23, 3), _cell(24, 3), _cell(25, 3), _cell(26, 3), _cell(27, 3), _cell(28, 3), _cell(29, 3), _cell(30, 3), _cell(31, 3), _cell(32, 3), _cell(33, 3), _cell(34, 3), _cell(35, 3), _cell(36, 3), _cell(37, 3), _cell(38, 3), _cell(39, 3), _cell(40, 3), _cell(41, 3), _cell(42, 3), _cell(43, 3), _cell(44, 3), _cell(45, 3)],
+			[_source(0, 3, 0, ["gray", "blue", "red"])],
+			{"x": 48, "y": 3},
+			[{"color": "red", "count": 1}, {"color": "yellow", "count": 2}, {"color": "blue", "count": 3}],
+			[
+				_block("filter", 1, 3, 0, "red"),
+				_block("conveyor", 2, 3, 0),
+				_block("shackle", 3, 3, 0),
+				_block("pause", 46, 3, 0),
+				_block("counter", 47, 3, 0),
+				_block("pause", 1, 4, 0),
+				_block("primer", 1, 5, 0, "yellow"),
+				_block("conveyor", 2, 5, 0),
+				_block("conveyor", 3, 5, 0),
+				_block("conveyor", 4, 5, 0),
+				_block("conveyor", 5, 5, 0),
+				_block("conveyor", 6, 5, 0),
+				_block("conveyor", 7, 5, 0),
+				_block("conveyor", 8, 5, 0),
+				_block("conveyor", 9, 5, 0),
+				_block("conveyor", 10, 5, 0),
+				_block("conveyor", 11, 5, 0),
+				_block("conveyor", 12, 5, 0),
+				_block("conveyor", 13, 5, 0),
+				_block("conveyor", 14, 5, 0),
+				_block("conveyor", 15, 5, 0),
+				_block("conveyor", 16, 5, 0),
+				_block("conveyor", 17, 5, 0),
+				_block("conveyor", 18, 5, 0),
+				_block("conveyor", 19, 5, 0),
+				_block("conveyor", 20, 5, 0),
+				_block("conveyor", 21, 5, 0),
+				_block("conveyor", 22, 5, 0),
+				_block("conveyor", 23, 5, 0),
+				_block("conveyor", 24, 5, 0),
+				_block("conveyor", 25, 5, 0),
+				_block("conveyor", 26, 5, 0),
+				_block("conveyor", 27, 5, 0),
+				_block("conveyor", 28, 5, 0),
+				_block("conveyor", 29, 5, 0),
+				_block("conveyor", 30, 5, 0),
+				_block("conveyor", 31, 5, 0),
+				_block("conveyor", 32, 5, 0),
+				_block("conveyor", 33, 5, 0),
+				_block("conveyor", 34, 5, 0),
+				_block("conveyor", 35, 5, 0),
+				_block("conveyor", 36, 5, 0),
+				_block("conveyor", 37, 5, 0),
+				_block("conveyor", 38, 5, 0),
+				_block("conveyor", 39, 5, 0),
+				_block("conveyor", 40, 5, 0),
+				_block("conveyor", 41, 5, 0),
+				_block("conveyor", 42, 5, 0),
+				_block("conveyor", 43, 5, 0),
+				_block("conveyor", 44, 5, 0),
+				_block("conveyor", 45, 5, 0),
+				_block("conveyor", 46, 5, 0),
+				_block("conveyor", 47, 5, 3),
+				_block("conveyor", 47, 4, 3),
+			]
+		),
 	]
 
 
@@ -9796,7 +9972,7 @@ static func _puzzle(id: int, title: String, unlocks: String, brief: String, how_
 		"dock": dock,
 		"order": order,
 		"reference": reference,
-		"building": 64 if id >= 450 else 63 if id >= 443 else 62 if id >= 436 else 61 if id >= 429 else 60 if id >= 422 else 59 if id >= 415 else 58 if id >= 408 else 57 if id >= 401 else 56 if id >= 394 else 55 if id >= 387 else 54 if id >= 380 else 53 if id >= 373 else 52 if id >= 366 else 51 if id >= 359 else 50 if id >= 352 else 49 if id >= 345 else 48 if id >= 338 else 47 if id >= 331 else 46 if id >= 324 else 45 if id >= 317 else 44 if id >= 310 else 43 if id >= 303 else 42 if id >= 296 else 41 if id >= 289 else 40 if id >= 282 else 39 if id >= 275 else 38 if id >= 268 else 37 if id >= 261 else 36 if id >= 254 else 35 if id >= 247 else 34 if id >= 240 else 33 if id >= 233 else 32 if id >= 226 else 31 if id >= 219 else 30 if id >= 212 else 29 if id >= 205 else 28 if id >= 198 else 27 if id >= 191 else 26 if id >= 184 else 25 if id >= 177 else 24 if id >= 170 else 23 if id >= 163 else 22 if id >= 156 else 21 if id >= 149 else 20 if id >= 142 else 19 if id >= 135 else 18 if id >= 128 else 17 if id >= 121 else 16 if id >= 114 else 15 if id >= 107 else 14 if id >= 100 else 13 if id >= 93 else 12 if id >= 86 else 11 if id >= 79 else 10 if id >= 72 else 9 if id >= 65 else 8 if id >= 58 else 7 if id >= 51 else 6 if id >= 44 else 5 if id >= 37 else 4 if id >= 30 else 3 if id >= 23 else 2 if id >= 16 else 1,
+		"building": 65 if id >= 457 else 64 if id >= 450 else 63 if id >= 443 else 62 if id >= 436 else 61 if id >= 429 else 60 if id >= 422 else 59 if id >= 415 else 58 if id >= 408 else 57 if id >= 401 else 56 if id >= 394 else 55 if id >= 387 else 54 if id >= 380 else 53 if id >= 373 else 52 if id >= 366 else 51 if id >= 359 else 50 if id >= 352 else 49 if id >= 345 else 48 if id >= 338 else 47 if id >= 331 else 46 if id >= 324 else 45 if id >= 317 else 44 if id >= 310 else 43 if id >= 303 else 42 if id >= 296 else 41 if id >= 289 else 40 if id >= 282 else 39 if id >= 275 else 38 if id >= 268 else 37 if id >= 261 else 36 if id >= 254 else 35 if id >= 247 else 34 if id >= 240 else 33 if id >= 233 else 32 if id >= 226 else 31 if id >= 219 else 30 if id >= 212 else 29 if id >= 205 else 28 if id >= 198 else 27 if id >= 191 else 26 if id >= 184 else 25 if id >= 177 else 24 if id >= 170 else 23 if id >= 163 else 22 if id >= 156 else 21 if id >= 149 else 20 if id >= 142 else 19 if id >= 135 else 18 if id >= 128 else 17 if id >= 121 else 16 if id >= 114 else 15 if id >= 107 else 14 if id >= 100 else 13 if id >= 93 else 12 if id >= 86 else 11 if id >= 79 else 10 if id >= 72 else 9 if id >= 65 else 8 if id >= 58 else 7 if id >= 51 else 6 if id >= 44 else 5 if id >= 37 else 4 if id >= 30 else 3 if id >= 23 else 2 if id >= 16 else 1,
 	}
 
 
