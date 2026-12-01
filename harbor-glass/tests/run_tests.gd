@@ -144,6 +144,8 @@ func _run() -> void:
 	test_apophyge_book()
 	test_plinth_rule()
 	test_plinth_book()
+	test_mutule_rule()
+	test_mutule_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -351,7 +353,8 @@ func test_charts() -> void:
 	check(Charts.regula().size() == 8, "regula adds eight charts")
 	check(Charts.apophyge().size() == 8, "apophyge adds eight charts")
 	check(Charts.plinth().size() == 8, "plinth adds eight charts")
-	check(book.size() == 494, "four hundred ninety-four charts")
+	check(Charts.mutule().size() == 8, "mutule adds eight charts")
+	check(book.size() == 502, "five hundred two charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -473,6 +476,8 @@ func test_charts() -> void:
 	check(str(book[485]["id"]) == "486" and str(book[485]["title"]) == "The Apophyge Line", "chart 486 stays the apophyge capstone")
 	check(str(book[486]["title"]) == "The Dry Plinth", "chart 487 opens the plinth")
 	check(str(book[493]["id"]) == "494" and str(book[493]["title"]) == "The Plinth Line", "chart 494 stays the plinth capstone")
+	check(str(book[494]["title"]) == "The Dry Mutule", "chart 495 opens the mutule")
+	check(str(book[501]["id"]) == "502" and str(book[501]["title"]) == "The Mutule Line", "chart 502 stays the mutule capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -14907,6 +14912,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.apophyge_passes(rot, dir)
 		"plinth":
 			return Tracer.plinth_passes(rot, dir)
+		"mutule":
+			return Tracer.mutule_passes(rot, dir)
 		_:
 			return false
 
@@ -15272,6 +15279,126 @@ func _expect_plinth_same(chart: Dictionary, piece_id: String, kind: String, rot:
 
 
 func _expect_plinth_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func test_mutule_rule() -> void:
+	check(Tracer.mutule_passes(0, "S") and Tracer.mutule_passes(0, "E") and not Tracer.mutule_passes(0, "N") and not Tracer.mutule_passes(0, "W"), "a dry north mutule passes south and east")
+	check(Tracer.mutule_passes(90, "S") and Tracer.mutule_passes(90, "W") and not Tracer.mutule_passes(90, "N") and not Tracer.mutule_passes(90, "E"), "one click faces the dry mutule east and only south and west pass")
+	check(not (Tracer.mutule_passes(180, "S") and Tracer.mutule_passes(180, "E")), "a dry south mutule does not pass the north pair")
+	check(Tracer.mutule_flood_passes(0, "E") and Tracer.mutule_flood_passes(0, "S") and Tracer.mutule_flood_passes(0, "W") and not Tracer.mutule_flood_passes(0, "N"), "a flooded north mutule passes east, south, and west")
+	check(Tracer.mutule_flood_passes(90, "N") and Tracer.mutule_flood_passes(90, "S") and Tracer.mutule_flood_passes(90, "W") and not Tracer.mutule_flood_passes(90, "E"), "one click faces the flooded mutule east and only north, south, and west pass")
+	check(Tracer.mutule_flood_passes(180, "N") and Tracer.mutule_flood_passes(180, "E") and Tracer.mutule_flood_passes(180, "W") and not Tracer.mutule_flood_passes(180, "S"), "a flooded south mutule passes north, east, and west")
+	var flood_differs := false
+	var dry_share := false
+	var flood_share := false
+	for dir in ["N", "E", "S", "W"]:
+		if Tracer.mutule_passes(0, dir) != Tracer.mutule_flood_passes(0, dir):
+			flood_differs = true
+		if Tracer.mutule_passes(0, dir) != Tracer.mutule_passes(180, dir):
+			dry_share = true
+		if Tracer.mutule_flood_passes(0, dir) != Tracer.mutule_flood_passes(180, dir):
+			flood_share = true
+	check(flood_differs, "the flooded mutule set is not the dry set")
+	check(dry_share, "opposite dry mutule facings do not share that set")
+	check(flood_share, "opposite flooded mutule facings do not share that set")
+	check(not (Tracer.mutule_flood_passes(0, "E") and Tracer.mutule_flood_passes(0, "W") and not Tracer.mutule_flood_passes(0, "S")), "a flooded north mutule is not the two perpendiculars")
+	check(not (Tracer.mutule_flood_passes(0, "N") and Tracer.mutule_flood_passes(0, "S") and not Tracer.mutule_flood_passes(0, "E")), "a flooded north mutule is not a flooded north plinth")
+	check(not (Tracer.mutule_flood_passes(0, "S") and Tracer.mutule_flood_passes(0, "W") and not Tracer.mutule_flood_passes(0, "E")), "a flooded north mutule is not a flooded north apophyge")
+	check(not (Tracer.mutule_flood_passes(0, "N") and Tracer.mutule_flood_passes(0, "W") and not Tracer.mutule_flood_passes(0, "S")), "a flooded north mutule is not a flooded north regula")
+	check(not (Tracer.mutule_flood_passes(0, "N") and Tracer.mutule_flood_passes(0, "E") and not Tracer.mutule_flood_passes(0, "S")), "a flooded north mutule is not a flooded north cymatium")
+	check(not (Tracer.mutule_flood_passes(0, "S") and Tracer.mutule_flood_passes(0, "E") and not Tracer.mutule_flood_passes(0, "W")), "a flooded north mutule is not a flooded north staff")
+	check(Tracer.gutta_flood_passes(0, "E") and Tracer.gutta_flood_passes(0, "W") and not Tracer.gutta_flood_passes(0, "N") and not Tracer.gutta_flood_passes(0, "S") and not Tracer.gutta_passes(0, "E"), "a flooded gutta still passes east and west and stays shut on that pair while dry")
+	check(Tracer.cill_flood_passes(0, "E") and Tracer.cill_flood_passes(0, "W") and not Tracer.cill_flood_passes(0, "N"), "a flooded cill still passes east and west")
+	check(not Tracer.archivolt_passes(0, "E") and Tracer.archivolt_flood_passes(0, "E") and Tracer.archivolt_flood_passes(0, "W") and not Tracer.archivolt_flood_passes(0, "S"), "a flooded archivolt still passes east and west and stays shut while dry")
+	check(not Tracer.roll_passes(0, "S") and Tracer.roll_flood_passes(0, "E") and Tracer.roll_flood_passes(0, "S") and Tracer.roll_flood_passes(0, "W") and not Tracer.roll_flood_passes(0, "N"), "a flooded roll still passes east, south, and west and stays shut while dry")
+	check(Tracer.impost_flood_passes(0, "E") and Tracer.impost_flood_passes(0, "S") and Tracer.impost_flood_passes(0, "W") and not Tracer.impost_flood_passes(0, "N"), "a flooded impost still passes east, south, and west")
+	check(Tracer.plinth_passes(0, "S") and Tracer.apophyge_passes(0, "E") and Tracer.regula_passes(0, "S") and Tracer.cymatium_passes(0, "E") and Tracer.torus_passes(0, "S") and not Tracer.plinth_passes(0, "N"), "a dry torus, a dry cymatium, a dry regula, a dry apophyge, and a dry plinth still pass the same south and east")
+
+
+func test_mutule_book() -> void:
+	var book := Charts.mutule()
+	check(book.size() == 8, "the mutule book has eight charts")
+	var titles := ["The Dry Mutule", "The Turned Mutule", "The Late Dentil", "The Lone Gutta", "The Resting Roll", "The Blank Thumb", "The Faint Reed", "The Mutule Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.MUTULE, "chart %s belongs to the mutule" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		_expect_mutule_misses(chart)
+		_expect_mutule_rotations(chart)
+	check(str(book[0]["teach"]).to_lower().contains("torus") and str(book[0]["teach"]).to_lower().contains("cymatium") and str(book[0]["teach"]).to_lower().contains("regula") and str(book[0]["teach"]).to_lower().contains("apophyge") and str(book[0]["teach"]).to_lower().contains("plinth"), "chart 495 names the torus, the cymatium, the regula, the apophyge, and the plinth")
+	check(str(book[0]["teach"]).to_lower().contains("no straight dry set"), "chart 495 says no straight dry set remains")
+	check(str(book[0]["teach"]).to_lower().contains("gutta") and str(book[0]["teach"]).to_lower().contains("roll"), "chart 495 names the gutta and the roll")
+	check(str(book[2]["teach"]).to_lower().contains("dentil"), "chart 497 names the dentil")
+	check(str(book[3]["teach"]).to_lower().contains("gutta"), "chart 498 names the gutta")
+	check(str(book[4]["teach"]).to_lower().contains("roll"), "chart 499 names the roll")
+	check(str(book[5]["teach"]).to_lower().contains("thumb"), "chart 500 names the thumb")
+	check(str(book[6]["teach"]).to_lower().contains("reed"), "chart 501 names the reed")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("torus") and line_teach.contains("cymatium") and line_teach.contains("regula") and line_teach.contains("apophyge") and line_teach.contains("plinth") and line_teach.contains("dentil") and line_teach.contains("staff") and line_teach.contains("billet") and line_teach.contains("reglet") and line_teach.contains("baguette") and line_teach.contains("necking") and line_teach.contains("listel") and line_teach.contains("annulet") and line_teach.contains("echinus") and line_teach.contains("rebate") and line_teach.contains("abacus") and line_teach.contains("throat") and line_teach.contains("gutta") and line_teach.contains("roll"), "chart 502 names the earlier dry docks and the gutta and the roll")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the mutule line keeps the hull dark")
+	var flood: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	flood["tide_index"] = 1
+	var flood_trace: Dictionary = Tracer.trace(line, flood)
+	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the mutule hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_mutule_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	for rot in [0, 90, 180, 270]:
+		if rot == sol_rot:
+			_expect_mutule_same(chart, "O", "mutule", rot, "chart %s mutule rotation %d is the dry solution" % [str(chart["id"]), rot])
+		else:
+			_expect_mutule_miss(chart, "O", "mutule", rot, "chart %s mutule rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_mutule_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _mutule_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_mutule_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_mutule_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 9, "chart %s shares its dry docks with nine earlier rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _mutule_same_dry(kind: String, rot: int, mutule_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.mutule_passes(mutule_rot, dir):
+			return false
+	return true
+
+
+func _expect_mutule_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_mutule_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
 	var copy: Dictionary = chart.duplicate(true)
 	_retarget(copy, piece_id, kind, rot)
 	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
@@ -17444,8 +17571,52 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "487", "Plinth returns to The Dry Plinth")
 	check(_chart_row_fits(main.plinth_grid, main._side), "the plinth chart row fits in the window")
+	plinth_rect = main.plinth_book_button.get_global_rect()
+	var mutule_rect: Rect2 = main.mutule_book_button.get_global_rect()
+	var mutule_side: Rect2 = main._side.get_global_rect()
+	if not mutule_side.grow(1.0).encloses(mutule_rect):
+		var mutule_scroll: ScrollContainer = main._side.get_child(0)
+		mutule_scroll.scroll_vertical += int(mutule_rect.end.y - mutule_side.end.y + 4)
+		await process_frame
+		mutule_rect = main.mutule_book_button.get_global_rect()
+		plinth_rect = main.plinth_book_button.get_global_rect()
+	check(mutule_side.grow(1.0).encloses(mutule_rect), "the mutule book button sits inside the side panel")
+	check(not mutule_rect.intersects(plinth_rect), "the mutule book button stays off the plinth")
+	check(mutule_rect.size.x + 0.5 >= main.mutule_book_button.get_minimum_size().x, "the mutule label has room")
+	check(plinth_rect.size.x + 0.5 >= main.plinth_book_button.get_minimum_size().x, "the plinth label still has room beside the mutule")
+	main.unlocked[494] = false
+	main._refresh_chrome()
+	check(main.mutule_book_button.disabled, "the mutule stays locked until the plinth line is held")
+	main.unlocked[493] = true
+	check(main.select_chart(493), "chart 494 opens when unlocked")
+	check(main.mutule_book_button.disabled, "opening the plinth line does not unlock the mutule")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[494], "holding the plinth line opens the mutule")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "495", "next chart from the plinth line enters The Dry Mutule")
+	check(main.mutule_grid.visible and not main.plinth_grid.visible and not main.apophyge_grid.visible, "the mutule grid opens with The Dry Mutule")
+	check(str(main.harbor_label.text) == Charts.MUTULE, "the harbor name follows the mutule")
+	check(str(main.tide_readout.text).to_lower().contains("mutule"), "chart 495 names the mutule in the water readout")
+	var mutule_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 495 starts facing east")
+	_click_cell(main, mutule_cell.x, mutule_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the mutule from east to south")
+	var mutule_status := str(main.status_label.text).to_lower()
+	check(mutule_status.contains("opposite") and mutule_status.contains("next clockwise") and mutule_status.contains("except the facing"), "the mutule says the opposite and the next clockwise heading pass while dry, and every heading except the facing passes under water")
+	_click_cell(main, mutule_cell.x, mutule_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the mutule west")
+	_click_cell(main, mutule_cell.x, mutule_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the mutule north")
+	_click_cell(main, mutule_cell.x, mutule_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the east facing")
+	main._on_book_pressed(62)
+	await process_frame
+	check(str(main.chart["id"]) == "495", "Mutule returns to The Dry Mutule")
+	check(_chart_row_fits(main.mutule_grid, main._side), "the mutule chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -17564,8 +17735,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# A regula has four facings. Dry, the opposite and the next clockwise heading pass. Flooded, the facing and the next counterclockwise heading pass. Opposite facings do not share either set. No straight dry set is still unused.
 	# An apophyge has four facings. Dry, the opposite and the next clockwise heading pass. Flooded, the opposite and the next counterclockwise heading pass. Opposite facings do not share either set. No straight dry set is still unused.
 	# A plinth has four facings. Dry, the opposite and the next clockwise heading pass. Flooded, the facing and the opposite pass. Opposite flooded facings share that set. No straight dry set is still unused. A flooded staff already passes south and east.
+	# A mutule has four facings. Dry, the opposite and the next clockwise heading pass. Flooded, every heading except the facing passes. Opposite facings do not share either set. No straight dry set is still unused. No straight flooded set is still unused. A flooded gutta already passes east and west.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]

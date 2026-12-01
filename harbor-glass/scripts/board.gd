@@ -343,6 +343,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_apophyge(at, rot)
 		"plinth":
 			_draw_plinth(at, rot)
+		"mutule":
+			_draw_mutule(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2549,6 +2551,36 @@ func _plinth_block(center: Vector2, dir: String, mark: Color) -> void:
 	var span := cell * 0.1
 	var at := center + outward * cell * 0.2 - Vector2(span, span)
 	draw_rect(Rect2(at, Vector2(span * 2.0, span * 2.0)), mark, false, 2.0)
+
+func _draw_mutule(at: Vector2i, rot: int) -> void:
+	# A solid bracket on each open heading. Dry, one on the opposite and one
+	# on the clockwise side. Flooded, one on every heading except the facing.
+	var center := _center(at)
+	var facing := Tracer.mutule_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	if flooded:
+		for turn in [1, 2, -1]:
+			_mutule_block(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	_mutule_block(center, Tracer.rotate_dir(facing, 2), mark)
+	_mutule_block(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _mutule_block(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	var span := cell * 0.08
+	var at := center + outward * cell * 0.22 - Vector2(span, span)
+	draw_rect(Rect2(at, Vector2(span * 2.0, span * 2.0)), mark, true)
+	draw_line(center + outward * cell * 0.08, center + outward * cell * 0.2, mark, 2.0)
 
 func _scotia_post(center: Vector2, dir: String, sx: float, sy: float, reach: float, thick: float, pocket: float) -> Rect2:
 	if dir == "N" or dir == "S":
