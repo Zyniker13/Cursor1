@@ -17,7 +17,7 @@ class_name ChartBook
 # The Corona holds eight more. The Bead holds eight more. The Quirk holds eight more.
 # The Cyma holds eight more. The Fascia holds eight more. The Soffit holds eight more.
 # The Drip holds eight more. The Beak holds eight more. The Hood holds eight more.
-# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds eight more. The Modillion holds the last eight.
+# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds eight more. The Modillion holds eight more. The Triglyph holds the last eight.
 # Piece rotations are degrees. Mirrors and panes use 0 or 90 (the other two
 # facings repeat). Prisms use 0, 90, 180, and 270. A stain uses 0 for red and
 # 90 for blue, and that number is a color, not a facing. A vane uses 0, 90,
@@ -658,6 +658,18 @@ class_name ChartBook
 # west. A flooded north mutule passes east, south, and west, which this water
 # is not. A dry roll and a dry impost stop every heading or only one, so both
 # miss these charts.
+# A triglyph has a facing. Rotation changes it the same way: 0 north, 90 east,
+# 180 south, 270 west. While its row is dry, the facing and the opposite pass
+# straight through, and that pass costs no bounce. A dry north triglyph passes
+# north and south, and stops east and west. One click faces east and only east
+# and west pass. A dry south triglyph passes the same north and south. Opposite
+# dry facings share that pair. While that row is flooded, every heading passes
+# straight through. A flooded north triglyph passes north, east, south, and
+# west. Every heading except the clockwise one is already a dry molding, and
+# no unused dry set remains. A dry modillion passes east, south, and west, so
+# it misses north and south. Every heading except the counterclockwise one is
+# already flooded water, and no unused flooded set remains. A flooded reed
+# passes every heading and stays shut while dry.
 # See BeamTracer.
 #
 # Every chart starts away from its solution: a wrong rotation, a wrong socket,
@@ -728,6 +740,7 @@ const APOPHYGE := "The Apophyge"
 const PLINTH := "The Plinth"
 const MUTULE := "The Mutule"
 const MODILLION := "The Modillion"
+const TRIGLYPH := "The Triglyph"
 
 static func all() -> Array:
 	var book: Array = []
@@ -795,6 +808,7 @@ static func all() -> Array:
 	book.append_array(plinth())
 	book.append_array(mutule())
 	book.append_array(modillion())
+	book.append_array(triglyph())
 	return book
 
 
@@ -1052,6 +1066,10 @@ static func mutule() -> Array:
 
 static func modillion() -> Array:
 	return [chart_503(), chart_504(), chart_505(), chart_506(), chart_507(), chart_508(), chart_509(), chart_510()]
+
+
+static func triglyph() -> Array:
+	return [chart_511(), chart_512(), chart_513(), chart_514(), chart_515(), chart_516(), chart_517(), chart_518()]
 
 static func chart_1() -> Dictionary:
 	# One mirror. "/" sends the eastbound beam north into the dock.
@@ -16715,6 +16733,152 @@ static func chart_510() -> Dictionary:
 		"The Modillion Line",
 		"Leave the tide below the modillion. While it is dry, east, south, and west pass, and north stops. No unused three-heading dry set remains, and no unused single heading remains, and no unused set of all four remains. A dry ovolo and a dry hood pass this same east, south, and west. A dry cavetto, a dry throat, a dry echinus, and a dry annulet pass it while facing south. A dry fascia and a dry beak pass it while facing west. A dry soffit and a dry drip pass it while facing east. A dry mutule passes only south and east. A dry plinth passes only south and east. A dry apophyge passes only south and east. A dry regula passes only south and east. A dry cymatium passes only south and east. A dry torus passes only south and east. A dry astragal passes south and west on one facing. A dry scotia passes north and west on one facing. A dry ogee passes north and east on one facing. A dry dentil passes south and west. A dry staff stops every heading. A dry gutta passes only north. A flooded north gutta passes east and west. A flooded north cill passes east and west. A flooded north archivolt passes east and west. A dry roll stops every heading. A flooded north roll passes east, south, and west. A dry impost passes only north. A flooded north impost passes east, south, and west. No unused flooded set that is not a straight pair remains. A flooded north threshold and a flooded north baguette pass north, east, and west. A flooded north modillion passes north, east, and west. A flooded north mutule passes east, south, and west. High water lights the hull and lights the north dock.",
 		"The dry line stands on the modillion. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func _triglyph(id: String, name: String, x: int, y: int, start_rot: int, sol_rot: int) -> Dictionary:
+	return {
+		"id": id,
+		"name": name,
+		"kind": "triglyph",
+		"movable": false,
+		"sockets": [{"id": "a", "x": x, "y": y}],
+		"start_socket": "a",
+		"start_rot": start_rot,
+		"solution_socket": "a",
+		"solution_rot": sol_rot,
+	}
+
+
+static func _triglyph_chart(id: String, title: String, teach: String, win: String, start_rot: int, sol_rot: int) -> Dictionary:
+	# The hull path is on every chart. High water lights the hull, so a flooded
+	# turn does not clear even when its open docks match a dry facing.
+	var north_south := posmod(int(sol_rot), 180) == 0
+	var lanterns: Array = [
+		_lantern("Ls", 4, 1, "S", "red"),
+		_lantern("Ln", 4, 7, "N", "white"),
+		_lantern("Le", 0, 4, "E", "blue"),
+		_lantern("Lw", 6, 4, "W", "red"),
+		_lantern("Lh", 7, 1, "S", "white"),
+	]
+	return {
+		"id": id,
+		"title": title,
+		"harbor": TRIGLYPH,
+		"win": win,
+		"teach": teach,
+		"cols": 9,
+		"rows": 8,
+		"tide_phases": [0, 4],
+		"start_tide_index": 0,
+		"solution_tide_index": 0,
+		"obstacles": [],
+		"lanterns": lanterns,
+		"docks": [
+			_dock("Nd", 4, 3, "white", true, not north_south),
+			_dock("Kb", 3, 1, "blue", false, true),
+			_dock("Ks", 4, 5, "red", true, not north_south),
+			_dock("Ke", 5, 4, "blue", true, north_south),
+			_dock("Kw", 2, 4, "red", true, north_south),
+		],
+		"boats": [
+			_boat("Hb", 8, 3),
+		],
+		"fixtures": [
+			_fixture("Ma", "tide_mirror", 7, 4, 90),
+			_fixture("Mb", "tide_mirror", 8, 4, 0),
+		],
+		"pieces": [
+			_triglyph("O", "Triglyph", 4, 4, start_rot, sol_rot),
+		],
+	}
+
+
+static func chart_511() -> Dictionary:
+	return _triglyph_chart(
+		"511",
+		"The Dry Triglyph",
+		"Leave the tide below the triglyph. While it is dry, north and south pass, and east and west stop. Every heading except the clockwise one is already used. No unused dry set remains. A dry fascia passes north, south, and west. A dry modillion passes east, south, and west, so the east dock lights and the north dock stays dark. A dry ovolo passes east, south, and west. A dry hood passes east, south, and west. A dry cill passes north and south. A dry mullion passes north and south. High water passes every heading and lights the hull.",
+		"The dry triglyph leaves the east and west docks dark. North and south pass. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_512() -> Dictionary:
+	return _triglyph_chart(
+		"512",
+		"The Turned Triglyph",
+		"Turn the triglyph once. East and west pass. The north and south docks stay dark. A dry corona passes east and west. A dry transom passes east and west. A dry larmier passes east and west while it faces north.",
+		"The turned triglyph leaves the north and south docks dark. East and west pass. The hull stays dark.",
+		0,
+		90
+	)
+
+
+static func chart_513() -> Dictionary:
+	return _triglyph_chart(
+		"513",
+		"The Spare Dentil",
+		"Leave the tide below the triglyph. A dry dentil passes south and west, so the west dock lights and the north dock stays dark. A dry mutule passes only south and east. A dry plinth passes only south and east.",
+		"The dry triglyph leaves the east and west docks dark. North and south pass. The hull stays dark.",
+		270,
+		0
+	)
+
+
+static func chart_514() -> Dictionary:
+	return _triglyph_chart(
+		"514",
+		"The Quiet Gutta",
+		"Leave the tide below the triglyph. A dry gutta passes only north. A flooded north gutta passes east and west. A dry threshold passes only south. A flooded north threshold passes north, east, and west.",
+		"The dry triglyph leaves the east and west docks dark. North and south pass. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_515() -> Dictionary:
+	return _triglyph_chart(
+		"515",
+		"The Low Roll",
+		"Leave the tide below the triglyph. A dry roll stops every heading, so the north and south docks stay dark. A flooded north roll passes east, south, and west. A dry impost passes only north. A flooded north impost passes east, south, and west.",
+		"The dry triglyph leaves the east and west docks dark. North and south pass. The hull stays dark.",
+		270,
+		0
+	)
+
+
+static func chart_516() -> Dictionary:
+	return _triglyph_chart(
+		"516",
+		"The Pale Thumb",
+		"Leave the tide below the triglyph. A dry thumb stops every heading, so the north and south docks stay dark. A flooded north thumb passes south and west. A dry apophyge passes only south and east. A flooded north apophyge passes south and west. A dry regula passes only south and east. A flooded north regula passes north and west.",
+		"The dry triglyph leaves the east and west docks dark. North and south pass. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_517() -> Dictionary:
+	return _triglyph_chart(
+		"517",
+		"The Dim Reed",
+		"Leave the tide below the triglyph. A dry reed stops every heading, so the north and south docks stay dark. A flooded reed passes every heading. A dry baguette stops every heading. A flooded north baguette passes north, east, and west. A dry cymatium passes only south and east. A flooded north cymatium passes north and east.",
+		"The dry triglyph leaves the east and west docks dark. North and south pass. The hull stays dark.",
+		270,
+		0
+	)
+
+
+static func chart_518() -> Dictionary:
+	return _triglyph_chart(
+		"518",
+		"The Triglyph Line",
+		"Leave the tide below the triglyph. While it is dry, north and south pass, and east and west stop. No unused dry set remains, and no unused flooded set remains. Every heading except the clockwise one is already used. A dry fascia and a dry beak pass north, south, and west. A dry modillion, a dry ovolo, and a dry hood pass east, south, and west. A dry mutule passes only south and east. A dry plinth passes only south and east. A dry apophyge passes only south and east. A dry regula passes only south and east. A dry cymatium passes only south and east. A dry threshold passes only south. A dry baguette stops every heading. A dry cill passes north and south. A dry mullion passes north and south. A dry jamb passes north and south while it faces north. A dry corona passes north and south while it faces east. A dry larmier passes north and south while it faces east. A dry architrave passes north and south while it faces east. A flooded reed passes every heading and stays shut while dry. A flooded north modillion passes north, east, and west. A flooded north mutule passes east, south, and west. A flooded north threshold passes north, east, and west. A flooded north baguette passes north, east, and west. A flooded north plinth passes north and south. A flooded north hood passes only north. High water passes every heading and lights the hull.",
+		"The dry line stands on the triglyph. The hull stays dark.",
 		90,
 		0
 	)

@@ -347,6 +347,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_mutule(at, rot)
 		"modillion":
 			_draw_modillion(at, rot)
+		"triglyph":
+			_draw_triglyph(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2619,6 +2621,44 @@ func _modillion_scroll(center: Vector2, dir: String, mark: Color) -> void:
 	draw_line(heel, tip, mark, 2.0)
 	draw_arc(tip, cell * 0.07, 0.0, PI, 8, mark, 2.0)
 	draw_line(heel, heel + side * cell * 0.1, mark, 2.0)
+
+func _draw_triglyph(at: Vector2i, rot: int) -> void:
+	# Three glyphs along the facing. Dry marks sit on the facing and the
+	# opposite. Flooded marks sit on every heading.
+	var center := _center(at)
+	var facing := Tracer.triglyph_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var along := Vector2.UP
+	var across := Vector2.RIGHT
+	if facing == "E" or facing == "W":
+		along = Vector2.RIGHT
+		across = Vector2.DOWN
+	for slot in [-1, 0, 1]:
+		var glyph: Vector2 = center + across * cell * 0.12 * float(slot) - along * cell * 0.16
+		var size := Vector2(cell * 0.05, cell * 0.32)
+		if facing == "E" or facing == "W":
+			size = Vector2(cell * 0.32, cell * 0.05)
+		draw_rect(Rect2(glyph - size * 0.5, size), mark, false, 2.0)
+	if flooded:
+		for turn in [0, 1, 2, -1]:
+			_triglyph_tick(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	_triglyph_tick(center, facing, mark)
+	_triglyph_tick(center, Tracer.rotate_dir(facing, 2), mark)
+
+func _triglyph_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.2, center + outward * cell * 0.3, mark, 2.0)
 
 func _scotia_post(center: Vector2, dir: String, sx: float, sy: float, reach: float, thick: float, pocket: float) -> Rect2:
 	if dir == "N" or dir == "S":

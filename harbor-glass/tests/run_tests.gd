@@ -148,6 +148,8 @@ func _run() -> void:
 	test_mutule_book()
 	test_modillion_rule()
 	test_modillion_book()
+	test_triglyph_rule()
+	test_triglyph_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -357,7 +359,8 @@ func test_charts() -> void:
 	check(Charts.plinth().size() == 8, "plinth adds eight charts")
 	check(Charts.mutule().size() == 8, "mutule adds eight charts")
 	check(Charts.modillion().size() == 8, "modillion adds eight charts")
-	check(book.size() == 510, "five hundred ten charts")
+	check(Charts.triglyph().size() == 8, "triglyph adds eight charts")
+	check(book.size() == 518, "five hundred eighteen charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -483,6 +486,8 @@ func test_charts() -> void:
 	check(str(book[501]["id"]) == "502" and str(book[501]["title"]) == "The Mutule Line", "chart 502 stays the mutule capstone")
 	check(str(book[502]["title"]) == "The Dry Modillion", "chart 503 opens the modillion")
 	check(str(book[509]["id"]) == "510" and str(book[509]["title"]) == "The Modillion Line", "chart 510 stays the modillion capstone")
+	check(str(book[510]["title"]) == "The Dry Triglyph", "chart 511 opens the triglyph")
+	check(str(book[517]["id"]) == "518" and str(book[517]["title"]) == "The Triglyph Line", "chart 518 stays the triglyph capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -579,6 +584,8 @@ func test_charts() -> void:
 			_check_larmier_axis_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "cill"):
 			_check_cill_axis_clears(chart, clears, solved)
+		elif _chart_has_kind(chart, "triglyph"):
+			_check_triglyph_axis_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "architrave"):
 			_check_architrave_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "archivolt"):
@@ -12018,6 +12025,37 @@ func _check_cill_axis_clears(chart: Dictionary, clears: Array, solved: Dictionar
 	check(authored, "chart %s authored solution is one open-axis facing" % id)
 
 
+func _check_triglyph_axis_clears(chart: Dictionary, clears: Array, solved: Dictionary) -> void:
+	var id := str(chart["id"])
+	var triglyphs := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "triglyph":
+			triglyphs += 1
+	var expected := 1
+	for _i in triglyphs:
+		expected *= 2
+	check(clears.size() == expected, "chart %s clears on each facing of the open axis (found %d)" % [id, clears.size()])
+	var authored := false
+	for raw_clear in clears:
+		var clearing: Dictionary = raw_clear
+		if _same_solution(chart, clearing, solved):
+			authored = true
+		check(int(clearing["tide_index"]) == int(solved["tide_index"]), "chart %s clear stays on the solved tide" % id)
+		for raw in chart["pieces"]:
+			var piece: Dictionary = raw
+			var pid := str(piece["id"])
+			var got: Dictionary = clearing["pieces"][pid]
+			var want: Dictionary = solved["pieces"][pid]
+			check(str(got["socket"]) == str(want["socket"]), "chart %s clear keeps %s on its socket" % [id, pid])
+			if str(piece["kind"]) == "triglyph":
+				check(posmod(int(got["rot"]), 180) == posmod(int(want["rot"]), 180), "chart %s clear keeps %s on its axis" % [id, pid])
+			else:
+				var kind := str(piece["kind"])
+				check(Tracer.norm_rot(kind, int(got["rot"])) == Tracer.norm_rot(kind, int(want["rot"])), "chart %s clear keeps %s" % [id, pid])
+	check(authored, "chart %s authored solution is one open-axis facing" % id)
+
+
 func test_cill_rule() -> void:
 	check(Tracer.norm_rot("cill", 0) == 0 and Tracer.norm_rot("cill", 90) == 90 and Tracer.norm_rot("cill", 180) == 180 and Tracer.norm_rot("cill", 270) == 270, "a cill keeps each quarter turn")
 	check(Tracer.turn_rot("cill", 0) == 90 and Tracer.turn_rot("cill", 270) == 0, "clicking a cill walks the facing")
@@ -14921,6 +14959,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.mutule_passes(rot, dir)
 		"modillion":
 			return Tracer.modillion_passes(rot, dir)
+		"triglyph":
+			return Tracer.triglyph_passes(rot, dir)
 		_:
 			return false
 
@@ -15354,6 +15394,127 @@ func test_mutule_book() -> void:
 	var flood_trace: Dictionary = Tracer.trace(line, flood)
 	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the mutule hull and does not clear")
 	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func test_triglyph_rule() -> void:
+	check(Tracer.triglyph_passes(0, "N") and Tracer.triglyph_passes(0, "S") and not Tracer.triglyph_passes(0, "E") and not Tracer.triglyph_passes(0, "W"), "a dry north triglyph passes north and south and stops east and west")
+	check(Tracer.triglyph_passes(180, "N") and Tracer.triglyph_passes(180, "S") and not Tracer.triglyph_passes(180, "E") and not Tracer.triglyph_passes(180, "W"), "a dry south triglyph shares north and south")
+	check(Tracer.triglyph_passes(90, "E") and Tracer.triglyph_passes(90, "W") and not Tracer.triglyph_passes(90, "N") and not Tracer.triglyph_passes(90, "S"), "one click faces the dry triglyph east and only east and west pass")
+	check(Tracer.triglyph_flood_passes(0, "N") and Tracer.triglyph_flood_passes(0, "E") and Tracer.triglyph_flood_passes(0, "S") and Tracer.triglyph_flood_passes(0, "W"), "a flooded north triglyph passes every heading")
+	check(Tracer.triglyph_flood_passes(90, "N") and Tracer.triglyph_flood_passes(90, "E") and Tracer.triglyph_flood_passes(90, "S") and Tracer.triglyph_flood_passes(90, "W"), "a flooded east triglyph still passes every heading")
+	check(Tracer.fascia_passes(0, "N") and Tracer.fascia_passes(0, "S") and Tracer.fascia_passes(0, "W") and not Tracer.fascia_passes(0, "E"), "a dry fascia already passes every heading except the clockwise one")
+	check(Tracer.beak_passes(0, "N") and Tracer.beak_passes(0, "S") and Tracer.beak_passes(0, "W") and not Tracer.beak_passes(0, "E"), "a dry beak already passes every heading except the clockwise one")
+	check(Tracer.modillion_passes(90, "N") and Tracer.modillion_passes(90, "S") and Tracer.modillion_passes(90, "W") and not Tracer.modillion_passes(90, "E"), "a dry modillion facing east already passes north, south, and west")
+	check(Tracer.modillion_passes(0, "E") and Tracer.modillion_passes(0, "S") and Tracer.modillion_passes(0, "W") and not Tracer.modillion_passes(0, "N") and not Tracer.modillion_passes(0, "N"), "a dry north modillion still passes east, south, and west")
+	check(not Tracer.modillion_passes(0, "N") and not Tracer.ovolo_passes(0, "N") and not Tracer.hood_passes(0, "N"), "a dry north modillion, ovolo, and hood stop north and miss north and south")
+	check(Tracer.ovolo_passes(0, "E") and Tracer.hood_passes(0, "E") and Tracer.ovolo_passes(0, "W") and not Tracer.hood_passes(0, "N"), "a dry north ovolo and a dry north hood still pass east and west")
+	check(Tracer.mutule_passes(0, "S") and Tracer.mutule_passes(0, "E") and not Tracer.mutule_passes(0, "N"), "a dry mutule still passes only south and east")
+	check(Tracer.plinth_passes(0, "S") and Tracer.plinth_passes(0, "E") and not Tracer.plinth_passes(0, "N"), "a dry plinth still passes only south and east")
+	check(Tracer.apophyge_passes(0, "S") and Tracer.apophyge_passes(0, "E") and not Tracer.apophyge_passes(0, "N"), "a dry apophyge still passes only south and east")
+	check(Tracer.regula_passes(0, "S") and Tracer.regula_passes(0, "E") and not Tracer.regula_passes(0, "N"), "a dry regula still passes only south and east")
+	check(Tracer.cymatium_passes(0, "S") and Tracer.cymatium_passes(0, "E") and not Tracer.cymatium_passes(0, "N"), "a dry cymatium still passes only south and east")
+	check(Tracer.threshold_passes(0, "S") and not Tracer.threshold_passes(0, "N") and not Tracer.threshold_passes(0, "E"), "a dry threshold still passes only south")
+	check(not Tracer.baguette_passes(0, "N") and not Tracer.baguette_passes(0, "E") and not Tracer.baguette_passes(0, "S") and not Tracer.baguette_passes(0, "W"), "a dry baguette still stops every heading")
+	check(Tracer.cill_passes(0, "N") and Tracer.cill_passes(0, "S") and not Tracer.cill_passes(0, "E"), "a dry cill already passes north and south")
+	check(Tracer.reglet_flood_passes(0, "N") and Tracer.reglet_flood_passes(0, "E") and Tracer.reglet_flood_passes(0, "S") and not Tracer.reglet_flood_passes(0, "W"), "a flooded reglet already passes every heading except the counterclockwise one")
+	check(not (Tracer.modillion_flood_passes(0, "N") and Tracer.modillion_flood_passes(0, "E") and Tracer.modillion_flood_passes(0, "W") and Tracer.modillion_flood_passes(0, "S")), "a flooded north modillion does not pass every heading")
+	check(Tracer.modillion_flood_passes(0, "N") and Tracer.modillion_flood_passes(0, "E") and Tracer.modillion_flood_passes(0, "W") and not Tracer.modillion_flood_passes(0, "S"), "a flooded north modillion still passes north, east, and west")
+	check(Tracer.threshold_flood_passes(0, "N") and Tracer.threshold_flood_passes(0, "E") and Tracer.threshold_flood_passes(0, "W") and not Tracer.threshold_flood_passes(0, "S"), "a flooded threshold still passes north, east, and west")
+	check(Tracer.baguette_flood_passes(0, "N") and Tracer.baguette_flood_passes(0, "E") and Tracer.baguette_flood_passes(0, "W") and not Tracer.baguette_flood_passes(0, "S"), "a flooded baguette still passes north, east, and west")
+	check(Tracer.mutule_flood_passes(0, "E") and Tracer.mutule_flood_passes(0, "S") and Tracer.mutule_flood_passes(0, "W") and not Tracer.mutule_flood_passes(0, "N"), "a flooded mutule still passes east, south, and west")
+	check(Tracer.plinth_flood_passes(0, "N") and Tracer.plinth_flood_passes(0, "S") and not Tracer.plinth_flood_passes(0, "E"), "a flooded plinth still passes north and south")
+	check(Tracer.apophyge_flood_passes(0, "S") and Tracer.apophyge_flood_passes(0, "W") and not Tracer.apophyge_flood_passes(0, "N"), "a flooded apophyge still passes south and west")
+	check(Tracer.regula_flood_passes(0, "N") and Tracer.regula_flood_passes(0, "W") and not Tracer.regula_flood_passes(0, "E"), "a flooded regula still passes north and west")
+	check(Tracer.cymatium_flood_passes(0, "N") and Tracer.cymatium_flood_passes(0, "E") and not Tracer.cymatium_flood_passes(0, "S"), "a flooded cymatium still passes north and east")
+	check(Tracer.hood_flood_passes(0, "N") and not Tracer.hood_flood_passes(0, "E") and not Tracer.hood_flood_passes(0, "S") and not Tracer.hood_flood_passes(0, "W"), "a flooded hood still passes only north")
+	check(not Tracer.ovolo_passes(0, "N") and not Tracer.reed_passes(0, "N") and Tracer.reed_flood_passes(0, "N") and Tracer.reed_flood_passes(0, "E") and Tracer.reed_flood_passes(0, "S") and Tracer.reed_flood_passes(0, "W"), "a flooded reed already passes every heading and stays shut while dry")
+
+
+func test_triglyph_book() -> void:
+	var book := Charts.triglyph()
+	check(book.size() == 8, "the triglyph book has eight charts")
+	var titles := ["The Dry Triglyph", "The Turned Triglyph", "The Spare Dentil", "The Quiet Gutta", "The Low Roll", "The Pale Thumb", "The Dim Reed", "The Triglyph Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.TRIGLYPH, "chart %s belongs to the triglyph" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		_expect_triglyph_misses(chart)
+		_expect_triglyph_rotations(chart)
+	var dry_teach := str(book[0]["teach"]).to_lower()
+	check(dry_teach.contains("modillion") and dry_teach.contains("ovolo") and dry_teach.contains("hood") and dry_teach.contains("fascia"), "chart 511 names the modillion, the ovolo, the hood, and the fascia")
+	check(dry_teach.contains("no unused dry"), "chart 511 says no unused dry set remains")
+	check(str(book[2]["teach"]).to_lower().contains("dentil"), "chart 513 names the dentil")
+	check(str(book[3]["teach"]).to_lower().contains("gutta"), "chart 514 names the gutta")
+	check(str(book[4]["teach"]).to_lower().contains("roll"), "chart 515 names the roll")
+	check(str(book[5]["teach"]).to_lower().contains("thumb"), "chart 516 names the thumb")
+	check(str(book[6]["teach"]).to_lower().contains("reed"), "chart 517 names the reed")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("modillion") and line_teach.contains("mutule") and line_teach.contains("plinth") and line_teach.contains("apophyge") and line_teach.contains("regula") and line_teach.contains("cymatium") and line_teach.contains("ovolo") and line_teach.contains("hood") and line_teach.contains("threshold") and line_teach.contains("baguette"), "chart 518 names the moldings that miss")
+	check(line_teach.contains("no unused dry") and line_teach.contains("no unused flooded"), "chart 518 says no unused dry set and no unused flooded set remain")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the triglyph line keeps the hull dark")
+	var flood: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	flood["tide_index"] = 1
+	var flood_trace: Dictionary = Tracer.trace(line, flood)
+	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the triglyph hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_triglyph_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	for rot in [0, 90, 180, 270]:
+		if posmod(rot, 180) == posmod(sol_rot, 180):
+			_expect_triglyph_same(chart, "O", "triglyph", rot, "chart %s triglyph rotation %d shares the dry axis" % [str(chart["id"]), rot])
+		else:
+			_expect_triglyph_miss(chart, "O", "triglyph", rot, "chart %s triglyph rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_triglyph_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth", "mutule", "modillion"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _triglyph_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_triglyph_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_triglyph_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 14, "chart %s shares its dry docks with fourteen earlier rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _triglyph_same_dry(kind: String, rot: int, triglyph_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.triglyph_passes(triglyph_rot, dir):
+			return false
+	return true
+
+
+func _expect_triglyph_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_triglyph_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
 
 
 func test_modillion_rule() -> void:
@@ -17797,8 +17958,52 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "503", "Modillion returns to The Dry Modillion")
 	check(_chart_row_fits(main.modillion_grid, main._side), "the modillion chart row fits in the window")
+	var modillion_rect_again: Rect2 = main.modillion_book_button.get_global_rect()
+	var triglyph_rect: Rect2 = main.triglyph_book_button.get_global_rect()
+	var triglyph_side: Rect2 = main._side.get_global_rect()
+	if not triglyph_side.grow(1.0).encloses(triglyph_rect):
+		var triglyph_scroll: ScrollContainer = main._side.get_child(0)
+		triglyph_scroll.scroll_vertical += int(triglyph_rect.end.y - triglyph_side.end.y + 4)
+		await process_frame
+		triglyph_rect = main.triglyph_book_button.get_global_rect()
+		modillion_rect_again = main.modillion_book_button.get_global_rect()
+	check(triglyph_side.grow(1.0).encloses(triglyph_rect), "the triglyph book button sits inside the side panel")
+	check(not triglyph_rect.intersects(modillion_rect_again), "the triglyph book button stays off the modillion")
+	check(triglyph_rect.size.x + 0.5 >= main.triglyph_book_button.get_minimum_size().x, "the triglyph label has room")
+	check(modillion_rect_again.size.x + 0.5 >= main.modillion_book_button.get_minimum_size().x, "the modillion label still has room beside the triglyph")
+	main.unlocked[510] = false
+	main._refresh_chrome()
+	check(main.triglyph_book_button.disabled, "the triglyph stays locked until the modillion line is held")
+	main.unlocked[509] = true
+	check(main.select_chart(509), "chart 510 opens when unlocked")
+	check(main.triglyph_book_button.disabled, "opening the modillion line does not unlock the triglyph")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[510], "holding the modillion line opens the triglyph")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "511", "next chart from the modillion line enters The Dry Triglyph")
+	check(main.triglyph_grid.visible and not main.modillion_grid.visible and not main.mutule_grid.visible, "the triglyph grid opens with The Dry Triglyph")
+	check(str(main.harbor_label.text) == Charts.TRIGLYPH, "the harbor name follows the triglyph")
+	check(str(main.tide_readout.text).to_lower().contains("triglyph"), "chart 511 names the triglyph in the water readout")
+	var triglyph_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 511 starts facing east")
+	_click_cell(main, triglyph_cell.x, triglyph_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the triglyph from east to south")
+	var triglyph_status := str(main.status_label.text).to_lower()
+	check(triglyph_status.contains("facing and the opposite") and triglyph_status.contains("every heading passes"), "the triglyph says the facing and the opposite pass while dry, and every heading passes under water")
+	_click_cell(main, triglyph_cell.x, triglyph_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the triglyph west")
+	_click_cell(main, triglyph_cell.x, triglyph_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the triglyph north")
+	_click_cell(main, triglyph_cell.x, triglyph_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the east facing")
+	main._on_book_pressed(64)
+	await process_frame
+	check(str(main.chart["id"]) == "511", "Triglyph returns to The Dry Triglyph")
+	check(_chart_row_fits(main.triglyph_grid, main._side), "the triglyph chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -17919,8 +18124,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# A plinth has four facings. Dry, the opposite and the next clockwise heading pass. Flooded, the facing and the opposite pass. Opposite flooded facings share that set. No straight dry set is still unused. A flooded staff already passes south and east.
 	# A mutule has four facings. Dry, the opposite and the next clockwise heading pass. Flooded, every heading except the facing passes. Opposite facings do not share either set. No straight dry set is still unused. No straight flooded set is still unused. A flooded gutta already passes east and west.
 	# A modillion has four facings. Dry, every heading except the facing passes. Flooded, every heading except the opposite passes. Opposite facings do not share either set. No unused three-heading, single-heading, or four-heading dry set remains. No unused flooded set that is not a straight pair remains.
+	# A triglyph has four facings. Dry, the facing and the opposite pass, so opposite facings share that pair. Flooded, every heading passes. No unused dry set remains, and no unused flooded set remains.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
