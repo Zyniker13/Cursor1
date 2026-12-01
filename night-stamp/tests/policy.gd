@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_onglette_count":
+		var onglette_filled = 0
+		for onglette_row in 3:
+			for onglette_col in 3:
+				if state.form[onglette_row][onglette_col] != null:
+					onglette_filled += 1
+		var onglette_next = onglette_filled + 1
+		if onglette_next == 82 or onglette_next == 85:
+			guess -= 4
+		elif onglette_filled == 82 or onglette_filled == 85:
+			guess += 5
+	if rule == "double_architrave_fill":
+		var architrave_before_row = row
+		var architrave_before_col = col - 40
+		while architrave_before_col < 0:
+			architrave_before_row -= 1
+			architrave_before_col += 3
+		var architrave_after_row = row
+		var architrave_after_col = col + 1
+		while architrave_after_col > 2:
+			architrave_after_row += 1
+			architrave_after_col -= 3
+		var architrave_before_filled = architrave_before_row >= 0 and state.form[architrave_before_row][architrave_before_col] != null
+		var architrave_after_filled = architrave_after_row <= 2 and state.form[architrave_after_row][architrave_after_col] != null
+		if architrave_before_filled and architrave_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_cathedral_pay":
+		var cathedral_sides = 0
+		var cathedral_corners = 0
+		for cathedral_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var cathedral_side_row = row + cathedral_side.x
+			var cathedral_side_col = col + cathedral_side.y
+			if cathedral_side_row < 0 or cathedral_side_col < 0 or cathedral_side_row > 2 or cathedral_side_col > 2:
+				continue
+			if state.form[cathedral_side_row][cathedral_side_col] != null:
+				cathedral_sides += 1
+		for cathedral_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var cathedral_corner_row = row + cathedral_corner.x
+			var cathedral_corner_col = col + cathedral_corner.y
+			if cathedral_corner_row < 0 or cathedral_corner_col < 0 or cathedral_corner_row > 2 or cathedral_corner_col > 2:
+				continue
+			if state.form[cathedral_corner_row][cathedral_corner_col] != null:
+				cathedral_corners += 1
+		if cathedral_sides == 38 and cathedral_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_architrave_blank":
+		var architraveb_before_row = row
+		var architraveb_before_col = col - 40
+		while architraveb_before_col < 0:
+			architraveb_before_row -= 1
+			architraveb_before_col += 3
+		var architraveb_after_row = row
+		var architraveb_after_col = col + 1
+		while architraveb_after_col > 2:
+			architraveb_after_row += 1
+			architraveb_after_col -= 3
+		var architraveb_before_empty = architraveb_before_row >= 0 and state.form[architraveb_before_row][architraveb_before_col] == null
+		var architraveb_after_empty = architraveb_after_row <= 2 and state.form[architraveb_after_row][architraveb_after_col] == null
+		if architraveb_before_empty and architraveb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_mattoir_count":
 		var mattoir_filled = 0
 		for mattoir_row in 3:
