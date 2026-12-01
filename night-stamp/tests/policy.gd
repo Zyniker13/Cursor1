@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_mattoir_count":
+		var mattoir_filled = 0
+		for mattoir_row in 3:
+			for mattoir_col in 3:
+				if state.form[mattoir_row][mattoir_col] != null:
+					mattoir_filled += 1
+		var mattoir_next = mattoir_filled + 1
+		if mattoir_next == 78 or mattoir_next == 81:
+			guess -= 4
+		elif mattoir_filled == 78 or mattoir_filled == 81:
+			guess += 5
+	if rule == "double_impost_fill":
+		var impost_before_row = row
+		var impost_before_col = col - 39
+		while impost_before_col < 0:
+			impost_before_row -= 1
+			impost_before_col += 3
+		var impost_after_row = row
+		var impost_after_col = col + 1
+		while impost_after_col > 2:
+			impost_after_row += 1
+			impost_after_col -= 3
+		var impost_before_filled = impost_before_row >= 0 and state.form[impost_before_row][impost_before_col] != null
+		var impost_after_filled = impost_after_row <= 2 and state.form[impost_after_row][impost_after_col] != null
+		if impost_before_filled and impost_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_tension_pay":
+		var tension_sides = 0
+		var tension_corners = 0
+		for tension_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var tension_side_row = row + tension_side.x
+			var tension_side_col = col + tension_side.y
+			if tension_side_row < 0 or tension_side_col < 0 or tension_side_row > 2 or tension_side_col > 2:
+				continue
+			if state.form[tension_side_row][tension_side_col] != null:
+				tension_sides += 1
+		for tension_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var tension_corner_row = row + tension_corner.x
+			var tension_corner_col = col + tension_corner.y
+			if tension_corner_row < 0 or tension_corner_col < 0 or tension_corner_row > 2 or tension_corner_col > 2:
+				continue
+			if state.form[tension_corner_row][tension_corner_col] != null:
+				tension_corners += 1
+		if tension_sides == 37 and tension_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_impost_blank":
+		var impostb_before_row = row
+		var impostb_before_col = col - 39
+		while impostb_before_col < 0:
+			impostb_before_row -= 1
+			impostb_before_col += 3
+		var impostb_after_row = row
+		var impostb_after_col = col + 1
+		while impostb_after_col > 2:
+			impostb_after_row += 1
+			impostb_after_col -= 3
+		var impostb_before_empty = impostb_before_row >= 0 and state.form[impostb_before_row][impostb_before_col] == null
+		var impostb_after_empty = impostb_after_row <= 2 and state.form[impostb_after_row][impostb_after_col] == null
+		if impostb_before_empty and impostb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_lozenge_count":
 		var lozenge_filled = 0
 		for lozenge_row in 3:
