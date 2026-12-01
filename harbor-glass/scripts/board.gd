@@ -351,6 +351,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_triglyph(at, rot)
 		"acroterion":
 			_draw_acroterion(at, rot)
+		"antefix":
+			_draw_antefix(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2669,6 +2671,35 @@ func _draw_acroterion(at: Vector2i, rot: int) -> void:
 		return
 	for turn in [0, 1, 2, -1]:
 		_acroterion_tick(center, Tracer.rotate_dir(facing, turn), mark)
+
+func _draw_antefix(at: Vector2i, rot: int) -> void:
+	# An upright eaves tile. Dry marks sit on the two perpendicular headings.
+	# A flooded mark sits on the counterclockwise heading.
+	var center := _center(at)
+	var facing := Tracer.antefix_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var tile := Rect2(center + Vector2(-cell * 0.12, -cell * 0.08), Vector2(cell * 0.24, cell * 0.28))
+	draw_rect(tile, mark, false, 2.0)
+	draw_arc(center + Vector2(0, -cell * 0.08), cell * 0.12, PI, TAU, 8, mark, 2.0)
+	if flooded:
+		_antefix_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_antefix_tick(center, Tracer.rotate_dir(facing, 1), mark)
+	_antefix_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _antefix_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.2, center + outward * cell * 0.3, mark, 2.0)
 
 func _acroterion_tick(center: Vector2, dir: String, mark: Color) -> void:
 	var outward := Vector2.DOWN
