@@ -73,12 +73,12 @@ func _build_hud() -> void:
 	layer.add_child(bottom_panel)
 
 	controls_label = Label.new()
-	controls_label.text = "Arrows move Alt+Shift+F1–F6 oriel Alt+Shift+1–6 veil Meta+F19–F24 jean Meta+Ctrl+F19–F24 linsey Meta+Alt+F19–F24 huck Meta+Shift+F19–F24 dimity Meta+Ctrl+Alt+F19–F24 osnaburg Meta+Ctrl+Shift+F19–F24 nainsook Meta+Alt+Shift+F19–F24 longcloth Meta+Ctrl+Alt+Shift+F19–F24 organdy Ctrl+Alt+Shift+F19–F24 tarlatan F19–F24 percale Shift+F19–F24 batiste\nAlt+1–6 south F1–F6 attic F7–F12 cellar Keypad 1–6 galleryShift+F1–F6 courtAlt+F1–F6 naveCtrl+F1–F6 cloisterCtrl+Shift+F1–F6 porchAlt+Shift+F19–F24 chambray Ctrl+F19–F24 seersucker\nCtrl+Alt+1–6 shade Ctrl+Shift+1–6 screen Ctrl+Alt+Shift+1–6 glaze Ctrl+Alt+Shift+F1–F6 mica Meta+Ctrl+Alt+Shift+F1–F6 baize Meta+Ctrl+Alt+Shift+1–6 scrim Meta+Ctrl+Alt+1–6 gauze\nMeta+Alt+1–6 voileMeta+Alt+Shift+1–6 lawnMeta+Shift+1–6 muslinMeta+Alt+Shift+F1–F6 hollandMeta+F13–18buckramMeta+Ctrl+F13–18tickingMeta+Alt+F13–18denimMeta+Shift+F13–18canvasMeta+Ctrl+Alt+F13–18drillMeta+Ctrl+Shift+F13–18twillMeta+Alt+Shift+F13–18duckMeta+Ctrl+Alt+Shift+F13–18nankeenAlt+F19–F24broadclothCtrl+Shift+F19–F24 gingham"
-	controls_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	controls_label.text = "Arrows move Alt+Shift+F1–F6 oriel Alt+Shift+1–6 veil Meta+F19–F24 jean Meta+Ctrl+F19–F24 linsey Meta+Alt+F19–F24 huck Meta+Shift+F19–F24 dimity Meta+Ctrl+Alt+F19–F24 osnaburg Meta+Ctrl+Shift+F19–F24 nainsook Meta+Alt+Shift+F19–F24 longcloth Meta+Ctrl+Alt+Shift+F19–F24 organdy Ctrl+Alt+Shift+F19–F24 tarlatan F19–F24 percale Shift+F19–F24 batisteAlt+1–6 south F1–F6 attic F7–F12 cellar Keypad 1–6 galleryShift+F1–F6 courtAlt+F1–F6 naveCtrl+F1–F6 cloisterCtrl+Shift+F1–F6 porchAlt+Shift+F19–F24 chambray Ctrl+F19–F24 seersuckerCtrl+Alt+1–6 shade Ctrl+Shift+1–6 screen Ctrl+Alt+Shift+1–6 glaze Ctrl+Alt+Shift+F1–F6 mica Meta+Ctrl+Alt+Shift+F1–F6 baize Meta+Ctrl+Alt+Shift+1–6 scrim Meta+Ctrl+Alt+1–6 gauzeMeta+Alt+1–6 voileMeta+Alt+Shift+1–6 lawnMeta+Shift+1–6 muslinMeta+Alt+Shift+F1–F6 hollandMeta+F13–18buckramMeta+Ctrl+F13–18tickingMeta+Alt+F13–18denimMeta+Shift+F13–18canvasMeta+Ctrl+Alt+F13–18drillMeta+Ctrl+Shift+F13–18twillMeta+Alt+Shift+F13–18duckMeta+Ctrl+Alt+Shift+F13–18nankeenAlt+F19–F24broadclothCtrl+Shift+F19–F24 ginghamCtrl+Alt+F19–F24 shirting"
+	controls_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	controls_label.add_theme_font_size_override("font_size", 14)
 	controls_label.add_theme_color_override("font_color", MUTED)
-	controls_label.position = Vector2(20, 4)
-	controls_label.size = Vector2(1240, 120)
+	controls_label.position = Vector2(10, 4)
+	controls_label.size = Vector2(1260, 120)
 	bottom_panel.add_child(controls_label)
 
 	var row_y := 126.0
@@ -118,7 +118,7 @@ func _build_hud() -> void:
 		row_y += 36.0
 
 	legend_label = Label.new()
-	legend_label.text = "Gold diamond — lamplight, you cannot walk it. Red diamond — a guard is watching. Arrow — that guard's next step. Brass disc — a plate. Step on it in the dark and the nearest guard is called. Iron cup — a bell. Step on it in the dark and every guard who can reach it is called. Iron bars — a grate. It stays dark, you may enter it, and a guard cannot. Stone sill — a lamp lights it, light stops there, and a guard cannot enter or see through it. Pale sheet — a pane. Light and sight pass through it, and neither you nor a guard can step on it. Dark cloth — a curtain. A lamp lights it, light passes, sight stops, and a guard can step on it. Dark louver — a shade. It stays dark, light stops, sight stops, you may step on it, and a guard cannot. Pale lattice — a screen. A lamp lights it, light passes, sight stops, you may step on it, and a guard cannot. Ivory sheet, bright cross — a glaze. A lamp lights it, light passes, sight passes while it is lit, you may step on it, and a guard cannot. Pale gray sheet, dark ring — a mica. It stays dark, light passes, sight passes, you may step on it, and a guard cannot. Deep green cloth, pale hem — a baize. It stays dark, light stops, sight passes, you may step on it, and a guard cannot. Pale gold cloth, dark thread — a scrim. A lamp lights it, light stops, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale cloth, open stitches — a gauze. A lamp lights it, a second lamp's light passes, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale sheer, broken slant — a voile. Green field, short blades — a lawn. Cream cloth, loose threads — a muslin. Pale cloth, a fine cross weave — a cambric. Warm linen, a fine rib — a holland. Stiff linen, a close rib — a buckram. Close stripes — a ticking. Sight stops and a guard can enter. Blue twill — a denim. Unbleached cloth — a canvas. Khaki twill — a drill. Pale herringbone — a twill. Oatmeal cloth — a duck. Yellow cloth — a nankeen. Faded blue — a jean. Mixed wool — a linsey. Honeycomb — a huck. Raised cord — a dimity. Coarse fleck — an osnaburg. Soft dimple — a nainsook. Fine plain — a longcloth. Crisp sheer — an organdy. Stiff net — a tarlatan. Smooth sheen — a percale. Soft plain — a batiste. Firm plain — a broadcloth. Crossed weave — a chambray. Puckered stripe — a seersucker. Checked cloth — a gingham."
+	legend_label.text = "Gold diamond — lamplight, you cannot walk it. Red diamond — a guard is watching. Arrow — that guard's next step. Brass disc — a plate. Step on it in the dark and the nearest guard is called. Iron cup — a bell. Step on it in the dark and every guard who can reach it is called. Iron bars — a grate. It stays dark, you may enter it, and a guard cannot. Stone sill — a lamp lights it, light stops there, and a guard cannot enter or see through it. Pale sheet — a pane. Light and sight pass through it, and neither you nor a guard can step on it. Dark cloth — a curtain. A lamp lights it, light passes, sight stops, and a guard can step on it. Dark louver — a shade. It stays dark, light stops, sight stops, you may step on it, and a guard cannot. Pale lattice — a screen. A lamp lights it, light passes, sight stops, you may step on it, and a guard cannot. Ivory sheet, bright cross — a glaze. A lamp lights it, light passes, sight passes while it is lit, you may step on it, and a guard cannot. Pale gray sheet, dark ring — a mica. It stays dark, light passes, sight passes, you may step on it, and a guard cannot. Deep green cloth, pale hem — a baize. It stays dark, light stops, sight passes, you may step on it, and a guard cannot. Pale gold cloth, dark thread — a scrim. A lamp lights it, light stops, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale cloth, open stitches — a gauze. A lamp lights it, a second lamp's light passes, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale sheer, broken slant — a voile. Green field, short blades — a lawn. Cream cloth, loose threads — a muslin. Pale cloth, a fine cross weave — a cambric. Warm linen, a fine rib — a holland. Stiff linen, a close rib — a buckram. Close stripes — a ticking. Blue twill — a denim. Unbleached cloth — a canvas. Khaki twill — a drill. Pale herringbone — a twill. Oatmeal cloth — a duck. Yellow cloth — a nankeen. Faded blue — a jean. Mixed wool — a linsey. Honeycomb — a huck. Raised cord — a dimity. Coarse fleck — an osnaburg. Soft dimple — a nainsook. Fine plain — a longcloth. Crisp sheer — an organdy. Stiff net — a tarlatan. Smooth sheen — a percale. Soft plain — a batiste. Firm plain — a broadcloth. Crossed weave — a chambray. Puckered stripe — a seersucker. Checked cloth — a gingham. Even weave — a shirting."
 	legend_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	legend_label.position = Vector2(20, row_y + 2.0)
 	legend_label.size = Vector2(1240, 260)
@@ -168,7 +168,7 @@ func _layout() -> void:
 	bottom_panel.position = Vector2(0, view.y - bottom_h)
 	bottom_panel.size = Vector2(view.x, bottom_h)
 	if controls_label:
-		controls_label.size = Vector2(maxf(200.0, view.x - 40.0), 120)
+		controls_label.size = Vector2(maxf(200.0, view.x - 20.0), 120)
 	if legend_label:
 		legend_label.size = Vector2(maxf(200.0, view.x - 40.0), 260)
 	if status_label:
@@ -446,6 +446,12 @@ func _puzzle_index_for_key(event: InputEventKey) -> int:
 	var gingham := _gingham_index(event)
 	if gingham >= 0:
 		return 284 + gingham
+	# Ctrl+Alt+F19–F24 without Meta and Shift is the shirting.
+	# Ctrl+Shift+F19–F24 without Meta and Alt stays the gingham.
+	# Ctrl+Alt+1–6 stays the shade.
+	var shirting := _shirting_index(event)
+	if shirting >= 0:
+		return 290 + shirting
 	var cellar := _cellar_index(event)
 	if cellar >= 0:
 		return 32 + cellar
@@ -861,6 +867,17 @@ func _seersucker_index(event: InputEventKey) -> int:
 	return int(key) - int(KEY_F19)
 
 
+func _shirting_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.shift_pressed or not event.ctrl_pressed or not event.alt_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
+
+
 func _gingham_index(event: InputEventKey) -> int:
 	if event.meta_pressed or event.alt_pressed or not event.ctrl_pressed or not event.shift_pressed:
 		return -1
@@ -1255,6 +1272,8 @@ func _draw_tile(state: Dictionary, x: int, y: int, lit: Dictionary, watched: Dic
 		_draw_seersucker_cloth(inset, lit.has(cell))
 	if kind == Rules.Tile.GINGHAM:
 		_draw_gingham_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.SHIRTING:
+		_draw_shirting_cloth(inset, lit.has(cell))
 	if kind == Rules.Tile.SILL:
 		_draw_sill(inset)
 	if kind == Rules.Tile.CURTAIN:
@@ -1348,6 +1367,8 @@ func _draw_tile(state: Dictionary, x: int, y: int, lit: Dictionary, watched: Dic
 		_draw_seersucker_puckers(inset, lit.has(cell))
 	if kind == Rules.Tile.GINGHAM:
 		_draw_gingham_check(inset, lit.has(cell))
+	if kind == Rules.Tile.SHIRTING:
+		_draw_shirting_weave(inset, lit.has(cell))
 	if hover == cell:
 		draw_rect(inset, Color(1, 1, 1, 0.08), false, 2.0)
 
@@ -1532,6 +1553,25 @@ func _draw_seersucker_puckers(inset: Rect2, burning: bool) -> void:
 	var x1 := inset.position.x + inset.size.x * 0.84
 	draw_line(Vector2(x0, y0), Vector2(x1, y0), ink, thick)
 	draw_line(Vector2(x0, y1), Vector2(x1, y1), ink, thick)
+
+
+func _draw_shirting_cloth(inset: Rect2, burning: bool) -> void:
+	# Even shirting. The step lights it. The leaving step lights it.
+	draw_rect(inset, Color("f4efe6") if burning else Color("2a241c"))
+
+
+func _draw_shirting_weave(inset: Rect2, burning: bool) -> void:
+	# Three fine threads, not a gingham check and not a seersucker pucker.
+	var ink := Color("7d6844") if burning else Color("16120c")
+	var thick := maxf(1.0, inset.size.x * 0.05)
+	var top := inset.position.y + inset.size.y * 0.22
+	var bottom := inset.position.y + inset.size.y * 0.78
+	var x0 := inset.position.x + inset.size.x * 0.30
+	var x1 := inset.position.x + inset.size.x * 0.50
+	var x2 := inset.position.x + inset.size.x * 0.70
+	draw_line(Vector2(x0, top), Vector2(x0, bottom), ink, thick)
+	draw_line(Vector2(x1, top), Vector2(x1, bottom), ink, thick)
+	draw_line(Vector2(x2, top), Vector2(x2, bottom), ink, thick)
 
 
 func _draw_gingham_cloth(inset: Rect2, burning: bool) -> void:
