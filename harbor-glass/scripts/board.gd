@@ -369,6 +369,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_trochilus(at, rot)
 		"talon":
 			_draw_talon(at, rot)
+		"bellcast":
+			_draw_bellcast(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2703,6 +2705,35 @@ func _draw_antefix(at: Vector2i, rot: int) -> void:
 		return
 	_antefix_tick(center, Tracer.rotate_dir(facing, 1), mark)
 	_antefix_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_bellcast(at: Vector2i, rot: int) -> void:
+	# A flare. Dry marks sit on the facing and the next counterclockwise
+	# heading. The flooded mark sits only on the clockwise heading.
+	var center := _center(at)
+	var facing := Tracer.bellcast_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.18, cell * -0.06), center + Vector2(cell * -0.08, cell * 0.1), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.08, cell * 0.1), center + Vector2(cell * 0.08, cell * 0.1), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.08, cell * 0.1), center + Vector2(cell * 0.18, cell * -0.06), mark, 2.0)
+	if flooded:
+		_bellcast_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		return
+	_bellcast_tick(center, facing, mark)
+	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _bellcast_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.34, mark, 2.0)
 
 func _draw_talon(at: Vector2i, rot: int) -> void:
 	# A rising hook. Dry marks sit on the facing and the next counterclockwise
