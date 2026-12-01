@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Forty-two wings of the closed museum. Each solution is a list of actions the rules
+## Forty-three wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -141,6 +141,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 242
 	elif wing == "Tarlatan Wing":
 		wing_number = number - 248
+	elif wing == "Percale Wing":
+		wing_number = number - 254
 	return {
 		"number": number,
 		"wing": wing,
@@ -212,6 +214,7 @@ static func _all() -> Array:
 	puzzles.append_array(_longcloth_wing())
 	puzzles.append_array(_organdy_wing())
 	puzzles.append_array(_tarlatan_wing())
+	puzzles.append_array(_percale_wing())
 	return puzzles
 
 
@@ -4895,5 +4898,118 @@ static func _tarlatan_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Tarlatan Wing"
+		),
+	]
+
+static func _percale_wing() -> Array:
+	return [
+		_puzzle(
+			255,
+			"The Dark Percale",
+			"This room is about the rule that the percale starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G?.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
+		),
+		_puzzle(
+			256,
+			"The Hidden Percale",
+			"This room is about the rule that the guard does not see a lit tile through the dark percale.",
+			PackedStringArray([
+				"#########",
+				"#G?.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..?....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
+		),
+		_puzzle(
+			257,
+			"The Passed Sheen",
+			"This room is about the rule that a second lamp's light passes through the dark percale.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G?.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
+		),
+		_puzzle(
+			258,
+			"The Open Percale",
+			"This room is about the rule that a guard can enter the dark percale.",
+			PackedStringArray([
+				"##########",
+				"#G?.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
+		),
+		_puzzle(
+			259,
+			"The Refused Step",
+			"This room is about the rule that the early step onto the dark percale fails and the percale stays dark.",
+			PackedStringArray([
+				"#########",
+				"#G?.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
+		),
+		_puzzle(
+			260,
+			"The Last Percale",
+			"This room is about the rule that the leaving step succeeds and the percale lights.",
+			PackedStringArray([
+				"#########",
+				"#G?.....#",
+				"#..#....#",
+				"#.?GS...#",
+				"#X......#",
+				"#.?.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
 		),
 	]
