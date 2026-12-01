@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_mezzotint_count":
+		var mezzotint_filled = 0
+		for mezzotint_row in 3:
+			for mezzotint_col in 3:
+				if state.form[mezzotint_row][mezzotint_col] != null:
+					mezzotint_filled += 1
+		var mezzotint_next = mezzotint_filled + 1
+		if mezzotint_next == 33 or mezzotint_next == 36:
+			guess -= 4
+		elif mezzotint_filled == 33 or mezzotint_filled == 36:
+			guess += 5
+	if rule == "double_splay_fill":
+		var splay_before_row = row
+		var splay_before_col = col - 24
+		while splay_before_col < 0:
+			splay_before_row -= 1
+			splay_before_col += 3
+		var splay_after_row = row
+		var splay_after_col = col + 1
+		while splay_after_col > 2:
+			splay_after_row += 1
+			splay_after_col -= 3
+		var splay_before_filled = splay_before_row >= 0 and state.form[splay_before_row][splay_before_col] != null
+		var splay_after_filled = splay_after_row <= 2 and state.form[splay_after_row][splay_after_col] != null
+		if splay_before_filled and splay_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_thimble_pay":
+		var thimble_sides = 0
+		var thimble_corners = 0
+		for thimble_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var thimble_side_row = row + thimble_side.x
+			var thimble_side_col = col + thimble_side.y
+			if thimble_side_row < 0 or thimble_side_col < 0 or thimble_side_row > 2 or thimble_side_col > 2:
+				continue
+			if state.form[thimble_side_row][thimble_side_col] != null:
+				thimble_sides += 1
+		for thimble_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var thimble_corner_row = row + thimble_corner.x
+			var thimble_corner_col = col + thimble_corner.y
+			if thimble_corner_row < 0 or thimble_corner_col < 0 or thimble_corner_row > 2 or thimble_corner_col > 2:
+				continue
+			if state.form[thimble_corner_row][thimble_corner_col] != null:
+				thimble_corners += 1
+		if thimble_sides == 22 and thimble_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_splay_blank":
+		var splayb_before_row = row
+		var splayb_before_col = col - 24
+		while splayb_before_col < 0:
+			splayb_before_row -= 1
+			splayb_before_col += 3
+		var splayb_after_row = row
+		var splayb_after_col = col + 1
+		while splayb_after_col > 2:
+			splayb_after_row += 1
+			splayb_after_col -= 3
+		var splayb_before_empty = splayb_before_row >= 0 and state.form[splayb_before_row][splayb_before_col] == null
+		var splayb_after_empty = splayb_after_row <= 2 and state.form[splayb_after_row][splayb_after_col] == null
+		if splayb_before_empty and splayb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_drypoint_count":
 		var drypoint_filled = 0
 		for drypoint_row in 3:

@@ -73,7 +73,7 @@ func _build_hud() -> void:
 	layer.add_child(bottom_panel)
 
 	controls_label = Label.new()
-	controls_label.text = "Arrows move F lamp Wait U undo R restart click Alt+Shift+F1–F6 oriel Alt+Shift+1–6 veil Meta+F19–F24 jean Meta+Ctrl+F19–F24 linsey Meta+Alt+F19–F24 huck Meta+Shift+F19–F24 dimity\n1–8 east   Shift+1–6 west   Ctrl+1–6 north   Alt+1–6 south   F1–F6 attic   F7–F12 cellar   Keypad 1–6 gallery Shift+F1–F6 court Alt+F1–F6 nave Ctrl+F1–F6 cloister Ctrl+Shift+F1–F6 porch\nCtrl+Alt+1–6 shade Ctrl+Shift+1–6 screen Ctrl+Alt+Shift+1–6 glaze Ctrl+Alt+Shift+F1–F6 mica Meta+Ctrl+Alt+Shift+F1–F6 baize Meta+Ctrl+Alt+Shift+1–6 scrim Meta+Ctrl+Alt+1–6 gauze Meta+Alt+1–6 voile Meta+Alt+Shift+1–6 lawn Meta+Shift+1–6 muslin Meta+1–6 cambric Meta+Alt+Shift+F1–F6 holland Meta+F13–F18 buckram Meta+Ctrl+F13–F18 ticking Meta+Alt+F13–F18 denim Meta+Shift+F13–F18 canvas Meta+Ctrl+Alt+F13–F18 drill Meta+Ctrl+Shift+F13–F18 twill Meta+Alt+Shift+F13–F18 duck Meta+Ctrl+Alt+Shift+F13–F18 nankeen"
+	controls_label.text = "Arrows move Alt+Shift+F1–F6 oriel Alt+Shift+1–6 veil Meta+F19–F24 jean Meta+Ctrl+F19–F24 linsey Meta+Alt+F19–F24 huck Meta+Shift+F19–F24 dimity Meta+Ctrl+Alt+F19–F24 osnaburg\n1–8 east   Shift+1–6 west   Ctrl+1–6 north   Alt+1–6 south   F1–F6 attic   F7–F12 cellar   Keypad 1–6 gallery Shift+F1–F6 court Alt+F1–F6 nave Ctrl+F1–F6 cloister Ctrl+Shift+F1–F6 porch\nCtrl+Alt+1–6 shade Ctrl+Shift+1–6 screen Ctrl+Alt+Shift+1–6 glaze Ctrl+Alt+Shift+F1–F6 mica Meta+Ctrl+Alt+Shift+F1–F6 baize Meta+Ctrl+Alt+Shift+1–6 scrim Meta+Ctrl+Alt+1–6 gauze Meta+Alt+1–6 voile Meta+Alt+Shift+1–6 lawn Meta+Shift+1–6 muslin Meta+1–6 cambric Meta+Alt+Shift+F1–F6 holland Meta+F13–F18 buckram Meta+Ctrl+F13–F18 ticking Meta+Alt+F13–F18 denim Meta+Shift+F13–F18 canvas Meta+Ctrl+Alt+F13–F18 drill Meta+Ctrl+Shift+F13–F18 twill Meta+Alt+Shift+F13–F18 duck Meta+Ctrl+Alt+Shift+F13–F18 nankeen"
 	controls_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	controls_label.add_theme_font_size_override("font_size", 14)
 	controls_label.add_theme_color_override("font_color", MUTED)
@@ -118,7 +118,7 @@ func _build_hud() -> void:
 		row_y += 36.0
 
 	legend_label = Label.new()
-	legend_label.text = "Gold diamond — lamplight, you cannot walk it.    Red diamond — a guard is watching.    Arrow — that guard's next step.    Brass disc — a plate. Step on it in the dark and the nearest guard is called.    Iron cup — a bell. Step on it in the dark and every guard who can reach it is called.    Iron bars — a grate. It stays dark, you may enter it, and a guard cannot.    Stone sill — a lamp lights it, light stops there, and a guard cannot enter or see through it.    Pale sheet — a pane. Light and sight pass through it, and neither you nor a guard can step on it.    Dark cloth — a curtain. A lamp lights it, light passes, sight stops, and a guard can step on it.    Dark louver — a shade. It stays dark, light stops, sight stops, you may step on it, and a guard cannot.    Pale lattice — a screen. A lamp lights it, light passes, sight stops, you may step on it, and a guard cannot.    Ivory sheet, bright cross — a glaze. A lamp lights it, light passes, sight passes while it is lit, you may step on it, and a guard cannot.    Pale gray sheet, dark ring — a mica. It stays dark, light passes, sight passes, you may step on it, and a guard cannot.    Deep green cloth, pale hem — a baize. It stays dark, light stops, sight passes, you may step on it, and a guard cannot.    Pale gold cloth, dark thread — a scrim. A lamp lights it, light stops, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot.    Pale cloth, open stitches — a gauze. A lamp lights it, a second lamp's light passes, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot.    Pale sheer, broken slant — a voile. A lamp lights it and a guard cannot.    Green field, short blades — a lawn. A lamp lights it and a guard cannot.    Cream cloth, loose threads — a muslin.    Pale cloth, a fine cross weave — a cambric. The early step succeeds and a guard can enter.    Warm linen, a fine rib — a holland. The early step succeeds and a guard can enter.    Stiff linen, a close rib — a buckram. The early step fails and a guard can enter.    Close stripes — a ticking. Sight stops and a guard can enter.    Blue twill — a denim.    Unbleached cloth — a canvas.    Khaki twill — a drill.    Pale herringbone — a twill.    Oatmeal cloth — a duck.    Yellow cloth — a nankeen.    Faded blue — a jean.    Mixed wool — a linsey.    Honeycomb — a huck.    Raised cord — a dimity."
+	legend_label.text = "Gold diamond — lamplight, you cannot walk it.    Red diamond — a guard is watching.    Arrow — that guard's next step.    Brass disc — a plate. Step on it in the dark and the nearest guard is called.    Iron cup — a bell. Step on it in the dark and every guard who can reach it is called.    Iron bars — a grate. It stays dark, you may enter it, and a guard cannot.    Stone sill — a lamp lights it, light stops there, and a guard cannot enter or see through it.    Pale sheet — a pane. Light and sight pass through it, and neither you nor a guard can step on it.    Dark cloth — a curtain. A lamp lights it, light passes, sight stops, and a guard can step on it.    Dark louver — a shade. It stays dark, light stops, sight stops, you may step on it, and a guard cannot.    Pale lattice — a screen. A lamp lights it, light passes, sight stops, you may step on it, and a guard cannot.    Ivory sheet, bright cross — a glaze. A lamp lights it, light passes, sight passes while it is lit, you may step on it, and a guard cannot.    Pale gray sheet, dark ring — a mica. It stays dark, light passes, sight passes, you may step on it, and a guard cannot.    Deep green cloth, pale hem — a baize. It stays dark, light stops, sight passes, you may step on it, and a guard cannot.    Pale gold cloth, dark thread — a scrim. A lamp lights it, light stops, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot.    Pale cloth, open stitches — a gauze. A lamp lights it, a second lamp's light passes, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot.    Pale sheer, broken slant — a voile. A lamp lights it and a guard cannot.    Green field, short blades — a lawn. A lamp lights it and a guard cannot.    Cream cloth, loose threads — a muslin.    Pale cloth, a fine cross weave — a cambric. The early step succeeds and a guard can enter.    Warm linen, a fine rib — a holland. The early step succeeds and a guard can enter.    Stiff linen, a close rib — a buckram. The early step fails and a guard can enter.    Close stripes — a ticking. Sight stops and a guard can enter.    Blue twill — a denim.    Unbleached cloth — a canvas.    Khaki twill — a drill.    Pale herringbone — a twill.    Oatmeal cloth — a duck.    Yellow cloth — a nankeen.    Faded blue — a jean.    Mixed wool — a linsey.    Honeycomb — a huck.    Raised cord — a dimity.    Coarse fleck — an osnaburg."
 	legend_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	legend_label.position = Vector2(20, row_y + 2.0)
 	legend_label.size = Vector2(1240, 260)
@@ -389,6 +389,10 @@ func _puzzle_index_for_key(event: InputEventKey) -> int:
 	var dimity := _dimity_index(event)
 	if dimity >= 0:
 		return 218 + dimity
+	# Meta+Ctrl+Alt+F19–F24 without Shift is the osnaburg.
+	var osnaburg := _osnaburg_index(event)
+	if osnaburg >= 0:
+		return 224 + osnaburg
 	var cellar := _cellar_index(event)
 	if cellar >= 0:
 		return 32 + cellar
@@ -697,6 +701,16 @@ func _dimity_index(event: InputEventKey) -> int:
 		return -1
 	return int(key) - int(KEY_F19)
 
+
+func _osnaburg_index(event: InputEventKey) -> int:
+	if not event.meta_pressed or not event.ctrl_pressed or not event.alt_pressed or event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
 
 func _huck_index(event: InputEventKey) -> int:
 	if not event.meta_pressed or event.ctrl_pressed or not event.alt_pressed or event.shift_pressed:
@@ -1059,6 +1073,8 @@ func _draw_tile(state: Dictionary, x: int, y: int, lit: Dictionary, watched: Dic
 		_draw_huck_cloth(inset, lit.has(cell))
 	if kind == Rules.Tile.DIMITY:
 		_draw_dimity_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.OSNABURG:
+		_draw_osnaburg_cloth(inset, lit.has(cell))
 	if kind == Rules.Tile.SILL:
 		_draw_sill(inset)
 	if kind == Rules.Tile.CURTAIN:
@@ -1130,6 +1146,8 @@ func _draw_tile(state: Dictionary, x: int, y: int, lit: Dictionary, watched: Dic
 		_draw_huck_comb(inset, lit.has(cell))
 	if kind == Rules.Tile.DIMITY:
 		_draw_dimity_cord(inset, lit.has(cell))
+	if kind == Rules.Tile.OSNABURG:
+		_draw_osnaburg_fleck(inset, lit.has(cell))
 	if hover == cell:
 		draw_rect(inset, Color(1, 1, 1, 0.08), false, 2.0)
 
@@ -1172,6 +1190,20 @@ func _draw_dimity_cord(inset: Rect2, burning: bool) -> void:
 		var x := inset.position.x + inset.size.x * (0.34 + i * 0.32)
 		draw_line(Vector2(x, inset.position.y + inset.size.y * 0.14), Vector2(x, inset.position.y + inset.size.y * 0.86), ink, thick)
 
+
+func _draw_osnaburg_cloth(inset: Rect2, burning: bool) -> void:
+	# Coarse flecked osnaburg. The step leaves it dark, and the leave puts it dark.
+	draw_rect(inset, Color("d2c3a6") if burning else Color("3f3830"))
+
+
+func _draw_osnaburg_fleck(inset: Rect2, burning: bool) -> void:
+	# Short coarse flecks, not dimity's cords and not nankeen's slubs.
+	var ink := Color("8a7358") if burning else Color("1c1612")
+	var spots: Array[Vector2] = [Vector2(0.28, 0.32), Vector2(0.62, 0.28), Vector2(0.42, 0.58), Vector2(0.74, 0.66), Vector2(0.22, 0.74)]
+	var fleck := Vector2(maxf(2.0, tile * 0.06), maxf(2.0, tile * 0.045))
+	for spot in spots:
+		var p := inset.position + Vector2(inset.size.x * spot.x, inset.size.y * spot.y)
+		draw_rect(Rect2(p, fleck), ink)
 
 func _draw_huck_cloth(inset: Rect2, burning: bool) -> void:
 	# Honeycomb huck. The early step fails, and the player stays on the dark cloth.
