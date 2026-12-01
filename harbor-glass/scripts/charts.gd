@@ -17,7 +17,7 @@ class_name ChartBook
 # The Corona holds eight more. The Bead holds eight more. The Quirk holds eight more.
 # The Cyma holds eight more. The Fascia holds eight more. The Soffit holds eight more.
 # The Drip holds eight more. The Beak holds eight more. The Hood holds eight more.
-# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds eight more. The Modillion holds eight more. The Triglyph holds eight more. The Acroterion holds eight more. The Antefix holds eight more. The Metope holds eight more. The Antepagment holds eight more. The Diazoma holds the last eight.
+# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds eight more. The Modillion holds eight more. The Triglyph holds eight more. The Acroterion holds eight more. The Antefix holds eight more. The Metope holds eight more. The Antepagment holds eight more. The Diazoma holds eight more. The Sima holds the last eight.
 # Piece rotations are degrees. Mirrors and panes use 0 or 90 (the other two
 # facings repeat). Prisms use 0, 90, 180, and 270. A stain uses 0 for red and
 # 90 for blue, and that number is a color, not a facing. A vane uses 0, 90,
@@ -746,6 +746,7 @@ const ANTEFIX := "The Antefix"
 const METOPE := "The Metope"
 const ANTEPAGMENT := "The Antepagment"
 const DIAZOMA := "The Diazoma"
+const SIMA := "The Sima"
 
 static func all() -> Array:
 	var book: Array = []
@@ -819,6 +820,7 @@ static func all() -> Array:
 	book.append_array(metope())
 	book.append_array(antepagment())
 	book.append_array(diazoma())
+	book.append_array(sima())
 	return book
 
 
@@ -1100,6 +1102,10 @@ static func antepagment() -> Array:
 
 static func diazoma() -> Array:
 	return [chart_551(), chart_552(), chart_553(), chart_554(), chart_555(), chart_556(), chart_557(), chart_558()]
+
+
+static func sima() -> Array:
+	return [chart_559(), chart_560(), chart_561(), chart_562(), chart_563(), chart_564(), chart_565(), chart_566()]
 
 static func chart_1() -> Dictionary:
 	# One mirror. "/" sends the eastbound beam north into the dock.
@@ -17640,6 +17646,153 @@ static func chart_558() -> Dictionary:
 		"The Diazoma Line",
 		"Leave the tide below the diazoma. While it is dry, north and east pass. While it is flooded, north, east, and south pass and west stops. No unused dry set remains, and no unused flooded set remains. No molding already owns that pair. It is the next pair after the antepagment, and it is not the metope pair, the antefix pair, the acroterion pair, the triglyph pair, or the modillion pair. A dry astragal passes north and east and stays shut under water, so it misses north, east, and south under water. A dry scotia passes north and west. A dry torus passes south and east. A dry ogee passes south and west. A dry dentil passes south and west. A dry necking stops every heading. A flooded necking passes north and west. A dry regula passes south and east. A flooded regula passes north and west. A dry listel stops every heading. A flooded listel passes north and east. A dry staff stops every heading. A flooded staff passes south and east. A dry thumb stops every heading. A flooded thumb passes south and west. A dry cymatium passes south and east. A flooded cymatium passes north and east. A dry apophyge passes south and east. A flooded apophyge passes south and west. A dry acroterion passes every heading. A flooded acroterion passes north and east. A dry casement passes only north. A dry cyma passes only north. A dry impost passes only north. A flooded impost passes east, south, and west. A dry gutta passes only north. A flooded gutta passes east and west. A dry fillet passes only south. A dry bead passes only east. A dry quirk passes only west. A dry throat passes north, east, and west. A flooded throat passes only south. A dry rebate stops every heading. A flooded rebate passes only south. A dry transom passes east and west. A dry corona passes east and west. A dry larmier passes east and west. A flooded larmier passes north and south. A dry architrave passes east and west. A flooded architrave passes only north. A dry drip passes north, east, and south. A flooded drip passes only west. A dry beak passes north, south, and west. A flooded beak passes only east. A dry hood passes east, south, and west. A flooded hood passes only north. A dry lintel passes every heading and stays shut under water. A dry cill passes north and south. A flooded cill passes east and west. A dry mullion passes north and south. A dry reed stops every heading. A flooded reed passes every heading. A dry fascia passes north, south, and west. A dry ovolo passes east, south, and west. A dry threshold passes only south. A flooded threshold passes north, east, and west. A dry baguette stops every heading. A flooded baguette passes north, east, and west. A flooded reglet already passes north, east, and south. A dry soffit already passes north, east, and south. High water lights the hull.",
 		"The dry line stands on the diazoma. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func _sima(id: String, name: String, x: int, y: int, start_rot: int, sol_rot: int) -> Dictionary:
+	return {
+		"id": id,
+		"name": name,
+		"kind": "sima",
+		"movable": false,
+		"sockets": [{"id": "a", "x": x, "y": y}],
+		"start_socket": "a",
+		"start_rot": start_rot,
+		"solution_socket": "a",
+		"solution_rot": sol_rot,
+	}
+
+
+static func _sima_chart(id: String, title: String, teach: String, win: String, start_rot: int, sol_rot: int) -> Dictionary:
+	# Only one dry facing clears. High water opens a keep-dark dock and lights
+	# the hull, so a flooded turn does not clear.
+	var turn := posmod(int(sol_rot / 90.0), 4)
+	var clockwise := posmod(turn + 1, 4)
+	var lanterns: Array = [
+		_lantern("Ls", 4, 1, "S", "red"),
+		_lantern("Ln", 4, 7, "N", "white"),
+		_lantern("Le", 0, 4, "E", "blue"),
+		_lantern("Lw", 6, 4, "W", "red"),
+		_lantern("Lh", 7, 1, "S", "white"),
+	]
+	return {
+		"id": id,
+		"title": title,
+		"harbor": SIMA,
+		"win": win,
+		"teach": teach,
+		"cols": 9,
+		"rows": 8,
+		"tide_phases": [0, 4],
+		"start_tide_index": 0,
+		"solution_tide_index": 0,
+		"obstacles": [],
+		"lanterns": lanterns,
+		"docks": [
+			_dock("Nd", 4, 3, "white", true, turn != 0 and clockwise != 0),
+			_dock("Kb", 3, 1, "blue", false, true),
+			_dock("Ks", 4, 5, "red", true, turn != 2 and clockwise != 2),
+			_dock("Ke", 5, 4, "blue", true, turn != 1 and clockwise != 1),
+			_dock("Kw", 2, 4, "red", true, turn != 3 and clockwise != 3),
+		],
+		"boats": [
+			_boat("Hb", 8, 3),
+		],
+		"fixtures": [
+			_fixture("Ma", "tide_mirror", 7, 4, 90),
+			_fixture("Mb", "tide_mirror", 8, 4, 0),
+		],
+		"pieces": [
+			_sima("O", "Sima", 4, 4, start_rot, sol_rot),
+		],
+	}
+
+
+static func chart_559() -> Dictionary:
+	return _sima_chart(
+		"559",
+		"The Dry Sima",
+		"Leave the tide below the sima. While it is dry, north and east pass. While it is flooded, north, south, and west pass and east stops. No molding already owns that pair. It is the next pair after the diazoma. A dry astragal passes north and east. A dry antepagment passes north and east. A dry diazoma passes north and east. A flooded billet passes north, south, and west. High water stops east and lights the hull.",
+		"The dry sima leaves the south and west docks dark. North and east pass. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_560() -> Dictionary:
+	return _sima_chart(
+		"560",
+		"The Turned Sima",
+		"Turn the sima once. East and south pass. The north and west docks stay dark. Under water, north, east, and west pass and south stops.",
+		"The turned sima leaves the north and west docks dark. East and south pass. The hull stays dark.",
+		0,
+		90
+	)
+
+
+static func chart_561() -> Dictionary:
+	return _sima_chart(
+		"561",
+		"The Astragal Shelf",
+		"Leave the tide below the sima. A dry astragal already passes north and east. A flooded astragal stops every heading, so the north and east docks stay dark.",
+		"The dry sima leaves the south and west docks dark. North and east pass. The hull stays dark.",
+		180,
+		0
+	)
+
+
+static func chart_562() -> Dictionary:
+	return _sima_chart(
+		"562",
+		"The Pale Billet",
+		"Leave the tide below the sima. A flooded billet passes north, south, and west. A dry billet stops every heading, so the north, south, and west docks stay dark.",
+		"The dry sima leaves the north and east docks dark. South and west pass. The hull stays dark.",
+		90,
+		180
+	)
+
+
+static func chart_563() -> Dictionary:
+	return _sima_chart(
+		"563",
+		"The Quiet Roll",
+		"Leave the tide below the sima. A flooded roll passes east, south, and west. A dry roll stops every heading, so the east, south, and west docks stay dark.",
+		"The dry sima leaves the east and south docks dark. North and west pass. The hull stays dark.",
+		0,
+		270
+	)
+
+
+static func chart_564() -> Dictionary:
+	return _sima_chart(
+		"564",
+		"The Far Mutule",
+		"Leave the tide below the sima. A dry mutule facing west passes north and east. A dry north mutule passes south and east. A flooded mutule facing east passes north, south, and west. A dry diazoma passes north and east.",
+		"The dry sima leaves the south and west docks dark. North and east pass. The hull stays dark.",
+		270,
+		0
+	)
+
+
+static func chart_565() -> Dictionary:
+	return _sima_chart(
+		"565",
+		"The Dim Modillion",
+		"Leave the tide below the sima. A dry modillion passes east, south, and west. North stops, so the north dock stays dark. A flooded modillion facing west passes north, south, and west.",
+		"The dry sima leaves the north and west docks dark. East and south pass. The hull stays dark.",
+		270,
+		90
+	)
+
+
+static func chart_566() -> Dictionary:
+	return _sima_chart(
+		"566",
+		"The Sima Line",
+		"Leave the tide below the sima. While it is dry, north and east pass. While it is flooded, north, south, and west pass and east stops. No unused dry set remains, and no unused flooded set remains. No molding already owns that pair. It is the next pair after the diazoma, and it is not the antepagment pair, the metope pair, the antefix pair, the acroterion pair, the triglyph pair, or the modillion pair. A dry astragal passes north and east and stays shut under water. A dry antepagment passes north and east. A flooded antepagment passes north and west. A dry diazoma passes north and east. A flooded diazoma passes north, east, and south. A dry scotia passes north and west. A dry torus passes south and east. A dry ogee passes south and west. A dry dentil passes south and west. A dry necking stops every heading. A flooded necking passes north and west. A dry regula passes south and east. A flooded regula passes north and west. A dry listel stops every heading. A flooded listel passes north and east. A dry staff stops every heading. A flooded staff passes south and east. A dry thumb stops every heading. A flooded thumb passes south and west. A dry cymatium passes south and east. A flooded cymatium passes north and east. A dry apophyge passes south and east. A flooded apophyge passes south and west. A dry acroterion passes every heading. A flooded acroterion passes north and east. A dry casement passes only north. A dry cyma passes only north. A dry impost passes only north. A flooded impost passes east, south, and west. A dry gutta passes only north. A flooded gutta passes east and west. A dry fillet passes only south. A dry bead passes only east. A dry quirk passes only west. A dry throat passes north, east, and west. A flooded throat passes only south. A dry rebate stops every heading. A flooded rebate passes only south. A dry transom passes east and west. A dry corona passes east and west. A dry larmier passes east and west. A flooded larmier passes north and south. A dry architrave passes east and west. A flooded architrave passes only north. A dry drip passes north, east, and south. A flooded drip passes only west. A dry beak passes north, south, and west. A flooded beak passes only east. A dry hood passes east, south, and west. A flooded hood passes only north. A dry lintel passes every heading and stays shut under water. A dry cill passes north and south. A flooded cill passes east and west. A dry mullion passes north and south. A dry reed stops every heading. A flooded reed passes every heading. A dry fascia passes north, south, and west. A dry ovolo passes east, south, and west. A dry threshold passes only south. A flooded threshold passes north, east, and west. A dry baguette stops every heading. A flooded baguette passes north, east, and west. A dry reglet stops every heading. A flooded reglet passes north, east, and south. A dry soffit passes north, east, and south. A dry billet stops every heading. A flooded billet passes north, south, and west. A dry roll stops every heading. A flooded roll passes east, south, and west. A dry mutule passes south and east. A flooded mutule passes east, south, and west. A dry modillion passes east, south, and west. A flooded modillion passes north, east, and west. High water lights the hull.",
+		"The dry line stands on the sima. The hull stays dark.",
 		90,
 		0
 	)
