@@ -174,6 +174,8 @@ func _run() -> void:
 	test_bellcast_book()
 	test_bolection_rule()
 	test_bolection_book()
+	test_nosing_rule()
+	test_nosing_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -396,7 +398,8 @@ func test_charts() -> void:
 	check(Charts.talon().size() == 8, "talon adds eight charts")
 	check(Charts.bellcast().size() == 8, "bellcast adds eight charts")
 	check(Charts.bolection().size() == 8, "bolection adds eight charts")
-	check(book.size() == 614, "six hundred fourteen charts")
+	check(Charts.nosing().size() == 8, "nosing adds eight charts")
+	check(book.size() == 622, "six hundred twenty-two charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -548,6 +551,8 @@ func test_charts() -> void:
 	check(str(book[605]["id"]) == "606" and str(book[605]["title"]) == "The Bellcast Line", "chart 606 stays the bellcast capstone")
 	check(str(book[606]["title"]) == "The Dry Bolection", "chart 607 opens the bolection")
 	check(str(book[613]["id"]) == "614" and str(book[613]["title"]) == "The Bolection Line", "chart 614 stays the bolection capstone")
+	check(str(book[614]["title"]) == "The Dry Nosing", "chart 615 opens the nosing")
+	check(str(book[621]["id"]) == "622" and str(book[621]["title"]) == "The Nosing Line", "chart 622 stays the nosing capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -15095,6 +15100,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.bellcast_passes(rot, dir)
 		"bolection":
 			return Tracer.bolection_passes(rot, dir)
+		"nosing":
+			return Tracer.nosing_passes(rot, dir)
 		_:
 			return false
 
@@ -17742,6 +17749,235 @@ func _expect_bolection_same(chart: Dictionary, piece_id: String, kind: String, r
 
 
 func _expect_bolection_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func test_nosing_rule() -> void:
+	check(Tracer.nosing_passes(0, "N") and Tracer.nosing_passes(0, "W") and not Tracer.nosing_passes(0, "S") and not Tracer.nosing_passes(0, "E"), "a dry north nosing passes north and west and stops south and east")
+	check(Tracer.nosing_passes(90, "N") and Tracer.nosing_passes(90, "E") and not Tracer.nosing_passes(90, "S") and not Tracer.nosing_passes(90, "W"), "one click faces the dry nosing east and only north and east pass")
+	check(Tracer.nosing_flood_passes(0, "S") and not Tracer.nosing_flood_passes(0, "N") and not Tracer.nosing_flood_passes(0, "E") and not Tracer.nosing_flood_passes(0, "W"), "a flooded north nosing passes south and stops north, east, and west")
+	check(Tracer.nosing_flood_passes(90, "W") and not Tracer.nosing_flood_passes(90, "N") and not Tracer.nosing_flood_passes(90, "E") and not Tracer.nosing_flood_passes(90, "S"), "one click faces the flooded nosing east and only west passes")
+	check(not (Tracer.nosing_passes(180, "N") and Tracer.nosing_passes(180, "W")), "a dry south nosing does not pass the north pair")
+	check(Tracer.scotia_passes(0, "N") and Tracer.scotia_passes(0, "W") and not Tracer.scotia_passes(0, "E"), "a dry scotia already passes north and west")
+	check(Tracer.talon_passes(0, "N") and Tracer.talon_passes(0, "W") and Tracer.talon_flood_passes(0, "W") and not Tracer.nosing_flood_passes(0, "W"), "a dry talon already passes north and west and its water is not this water")
+	check(Tracer.bellcast_passes(0, "N") and Tracer.bellcast_passes(0, "W") and Tracer.bellcast_flood_passes(0, "E") and not Tracer.nosing_flood_passes(0, "E"), "the pair is not the bellcast pair")
+	check(Tracer.bolection_passes(0, "N") and Tracer.bolection_passes(0, "W") and Tracer.bolection_flood_passes(0, "N") and not Tracer.nosing_flood_passes(0, "N") and Tracer.nosing_flood_passes(0, "S"), "the pair is not the bolection pair")
+	check(Tracer.throat_flood_passes(0, "S") and not Tracer.throat_flood_passes(0, "N") and Tracer.throat_passes(0, "N") and not Tracer.throat_passes(0, "S"), "a flooded throat already passes only south")
+	check(Tracer.rebate_flood_passes(0, "S") and not Tracer.rebate_flood_passes(0, "N") and not Tracer.rebate_passes(0, "S"), "a flooded rebate already passes only south")
+	check(Tracer.metope_flood_passes(0, "S") and not Tracer.metope_flood_passes(0, "N") and Tracer.metope_passes(0, "N") and not Tracer.metope_passes(0, "W"), "a flooded metope already passes only south")
+	check(Tracer.talon_flood_passes(0, "W") and not Tracer.nosing_flood_passes(0, "W"), "the pair is not the talon pair")
+	check(Tracer.trochilus_passes(0, "E") and not Tracer.nosing_passes(0, "E") and Tracer.trochilus_flood_passes(0, "W") and not Tracer.nosing_flood_passes(0, "W"), "the pair is not the trochilus pair")
+	check(Tracer.girdle_flood_passes(0, "E") and not Tracer.nosing_flood_passes(0, "E"), "the pair is not the girdle pair")
+	check(Tracer.chamfer_flood_passes(0, "E") and not Tracer.nosing_flood_passes(0, "E"), "the pair is not the chamfer pair")
+	check(Tracer.sima_flood_passes(0, "W") and not Tracer.nosing_flood_passes(0, "W"), "the pair is not the sima pair")
+	check(Tracer.diazoma_flood_passes(0, "N") and not Tracer.nosing_flood_passes(0, "N"), "the pair is not the diazoma pair")
+	check(Tracer.antepagment_passes(0, "E") and not Tracer.nosing_passes(0, "E") and not Tracer.antepagment_flood_passes(0, "S") and Tracer.nosing_flood_passes(0, "S"), "the pair is not the antepagment pair")
+	check(not Tracer.metope_passes(0, "W") and Tracer.nosing_passes(0, "W") and Tracer.metope_flood_passes(0, "S") and Tracer.nosing_flood_passes(0, "S"), "the pair is not the metope pair")
+	check(Tracer.antefix_passes(0, "E") and not Tracer.nosing_passes(0, "E") and Tracer.antefix_flood_passes(0, "W") and not Tracer.nosing_flood_passes(0, "W"), "the pair is not the antefix pair")
+	check(Tracer.acroterion_flood_passes(0, "N") and not Tracer.nosing_flood_passes(0, "N"), "the pair is not the acroterion pair")
+	check(not Tracer.triglyph_passes(0, "W") and Tracer.nosing_passes(0, "W") and Tracer.triglyph_flood_passes(0, "E") and not Tracer.nosing_flood_passes(0, "E"), "the pair is not the triglyph pair")
+	check(not Tracer.modillion_passes(0, "N") and Tracer.nosing_passes(0, "N") and not Tracer.modillion_flood_passes(0, "S") and Tracer.nosing_flood_passes(0, "S"), "the pair is not the modillion pair")
+	for kind in ["astragal", "antepagment", "diazoma", "sima", "chamfer", "girdle", "trochilus", "thumb", "apophyge", "staff", "reed", "triglyph", "billet", "torus", "ogee", "dentil", "necking", "regula", "listel", "cymatium", "acroterion", "casement", "cyma", "impost", "gutta", "fillet", "bead", "quirk", "throat", "rebate", "transom", "corona", "larmier", "lintel", "cill", "mullion", "fascia", "ovolo", "threshold", "baguette", "reglet", "soffit", "roll", "mutule", "modillion", "drip", "annulet", "antefix"]:
+		var dry_same := _nosing_mask_same(str(kind), 0, true)
+		var flood_same := _nosing_mask_same(str(kind), 0, false)
+		check(not (dry_same and flood_same), "a north %s misses the nosing pair" % str(kind))
+		if str(kind) == "throat" or str(kind) == "rebate":
+			check(not dry_same and flood_same, "a north %s shares the flooded mask and misses the dry mask" % str(kind))
+		else:
+			check(not dry_same and not flood_same, "a north %s misses both nosing masks" % str(kind))
+	check(_nosing_mask_same("scotia", 0, true) and not _nosing_mask_same("scotia", 0, false), "a north scotia shares the dry mask and misses the flooded mask")
+	check(_nosing_mask_same("talon", 0, true) and not _nosing_mask_same("talon", 0, false), "a north talon shares the dry mask and misses the flooded mask")
+	check(_nosing_mask_same("bellcast", 0, true) and not _nosing_mask_same("bellcast", 0, false), "a north bellcast shares the dry mask and misses the flooded mask")
+	check(_nosing_mask_same("bolection", 0, true) and not _nosing_mask_same("bolection", 0, false), "a north bolection shares the dry mask and misses the flooded mask")
+	check(not _nosing_mask_same("hood", 0, true) and not _nosing_mask_same("hood", 0, false), "a north hood misses both nosing masks")
+	check(not _nosing_mask_same("architrave", 0, true) and not _nosing_mask_same("architrave", 0, false), "a north architrave misses both nosing masks")
+	check(not _nosing_mask_same("abacus", 0, true) and not _nosing_mask_same("abacus", 0, false), "a north abacus misses both nosing masks")
+	check(not _nosing_mask_same("beak", 0, true) and not _nosing_mask_same("beak", 0, false), "a north beak misses both nosing masks")
+	check(not _nosing_mask_same("echinus", 0, true) and not _nosing_mask_same("echinus", 0, false), "a north echinus misses both nosing masks")
+	check(not _nosing_mask_same("metope", 0, true) and _nosing_mask_same("metope", 0, false), "a north metope shares the flooded mask and misses the dry mask")
+
+
+func test_nosing_book() -> void:
+	var book := Charts.nosing()
+	check(book.size() == 8, "the nosing book has eight charts")
+	var titles := ["The Dry Nosing", "The Turned Nosing", "The South Throat", "The Open Rebate", "The Far Throat", "The Held Rebate", "The West Throat", "The Nosing Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.NOSING, "chart %s belongs to the nosing" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		check(int(chart["start_tide_index"]) == 0, "chart %s opens while dry" % str(chart["id"]))
+		_expect_nosing_misses(chart)
+		_expect_nosing_rotations(chart)
+	var dry_teach := str(book[0]["teach"]).to_lower()
+	check(dry_teach.contains("scotia") and dry_teach.contains("talon") and dry_teach.contains("bellcast") and dry_teach.contains("bolection") and dry_teach.contains("throat") and dry_teach.contains("rebate") and dry_teach.contains("metope"), "chart 615 names the moldings that already pass each mask")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("scotia") and line_teach.contains("drip") and line_teach.contains("annulet") and line_teach.contains("antefix") and line_teach.contains("astragal") and line_teach.contains("antepagment") and line_teach.contains("diazoma") and line_teach.contains("sima") and line_teach.contains("chamfer") and line_teach.contains("girdle") and line_teach.contains("trochilus") and line_teach.contains("thumb") and line_teach.contains("apophyge") and line_teach.contains("staff") and line_teach.contains("reed") and line_teach.contains("triglyph") and line_teach.contains("billet") and line_teach.contains("torus") and line_teach.contains("ogee") and line_teach.contains("dentil") and line_teach.contains("necking") and line_teach.contains("regula") and line_teach.contains("listel") and line_teach.contains("cymatium") and line_teach.contains("acroterion") and line_teach.contains("casement") and line_teach.contains("cyma") and line_teach.contains("impost") and line_teach.contains("gutta") and line_teach.contains("fillet") and line_teach.contains("bead") and line_teach.contains("quirk") and line_teach.contains("throat") and line_teach.contains("rebate") and line_teach.contains("transom") and line_teach.contains("corona") and line_teach.contains("larmier") and line_teach.contains("lintel") and line_teach.contains("cill") and line_teach.contains("mullion") and line_teach.contains("fascia") and line_teach.contains("ovolo") and line_teach.contains("threshold") and line_teach.contains("baguette") and line_teach.contains("reglet") and line_teach.contains("soffit") and line_teach.contains("roll") and line_teach.contains("mutule") and line_teach.contains("modillion") and line_teach.contains("talon") and line_teach.contains("bellcast") and line_teach.contains("bolection") and line_teach.contains("hood") and line_teach.contains("architrave") and line_teach.contains("abacus") and line_teach.contains("beak") and line_teach.contains("echinus") and line_teach.contains("metope"), "chart 622 names the moldings that miss")
+	check(line_teach.contains("bolection pair") and line_teach.contains("bellcast pair") and line_teach.contains("talon pair"), "chart 622 names the pairs it does not reuse")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the nosing line keeps the hull dark")
+	var flood: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	flood["tide_index"] = 1
+	var flood_trace: Dictionary = Tracer.trace(line, flood)
+	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the nosing hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_nosing_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	var start_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+			start_rot = int(piece["start_rot"])
+	check(start_rot != sol_rot, "chart %s starts off the facing that clears" % str(chart["id"]))
+	for rot in [0, 90, 180, 270]:
+		if rot == sol_rot:
+			_expect_nosing_same(chart, "O", "nosing", rot, "chart %s nosing rotation %d clears" % [str(chart["id"]), rot])
+		else:
+			_expect_nosing_miss(chart, "O", "nosing", rot, "chart %s nosing rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_nosing_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth", "mutule", "modillion", "triglyph", "acroterion", "antefix", "metope", "antepagment", "diazoma", "sima", "chamfer", "girdle", "trochilus", "talon", "bellcast", "bolection"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _nosing_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_nosing_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_nosing_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 19, "chart %s shares its dry docks with nineteen earlier rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _nosing_same_dry(kind: String, rot: int, nosing_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.nosing_passes(nosing_rot, dir):
+			return false
+	return true
+
+
+func _nosing_mask_same(kind: String, rot: int, dry: bool) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		var theirs := _kind_dry_passes(kind, rot, dir) if dry else _nosing_flood_of(kind, rot, dir)
+		var ours := Tracer.nosing_passes(0, dir) if dry else Tracer.nosing_flood_passes(0, dir)
+		if theirs != ours:
+			return false
+	return true
+
+
+func _nosing_flood_of(kind: String, rot: int, dir: String) -> bool:
+	match kind:
+		"necking":
+			return Tracer.necking_flood_passes(rot, dir)
+		"regula":
+			return Tracer.regula_flood_passes(rot, dir)
+		"listel":
+			return Tracer.listel_flood_passes(rot, dir)
+		"staff":
+			return Tracer.staff_flood_passes(rot, dir)
+		"thumb":
+			return Tracer.thumb_flood_passes(rot, dir)
+		"cymatium":
+			return Tracer.cymatium_flood_passes(rot, dir)
+		"apophyge":
+			return Tracer.apophyge_flood_passes(rot, dir)
+		"acroterion":
+			return Tracer.acroterion_flood_passes(rot, dir)
+		"impost":
+			return Tracer.impost_flood_passes(rot, dir)
+		"gutta":
+			return Tracer.gutta_flood_passes(rot, dir)
+		"dentil":
+			return Tracer.dentil_flood_passes(rot, dir)
+		"throat":
+			return Tracer.throat_flood_passes(rot, dir)
+		"rebate":
+			return Tracer.rebate_flood_passes(rot, dir)
+		"larmier":
+			return Tracer.larmier_flood_passes(rot, dir)
+		"architrave":
+			return Tracer.architrave_flood_passes(rot, dir)
+		"drip":
+			return Tracer.drip_flood_passes(rot, dir)
+		"beak":
+			return Tracer.beak_flood_passes(rot, dir)
+		"hood":
+			return Tracer.hood_flood_passes(rot, dir)
+		"cill":
+			return Tracer.cill_flood_passes(rot, dir)
+		"reed":
+			return Tracer.reed_flood_passes(rot, dir)
+		"threshold":
+			return Tracer.threshold_flood_passes(rot, dir)
+		"baguette":
+			return Tracer.baguette_flood_passes(rot, dir)
+		"reglet":
+			return Tracer.reglet_flood_passes(rot, dir)
+		"billet":
+			return Tracer.billet_flood_passes(rot, dir)
+		"roll":
+			return Tracer.roll_flood_passes(rot, dir)
+		"mutule":
+			return Tracer.mutule_flood_passes(rot, dir)
+		"modillion":
+			return Tracer.modillion_flood_passes(rot, dir)
+		"antepagment":
+			return Tracer.antepagment_flood_passes(rot, dir)
+		"diazoma":
+			return Tracer.diazoma_flood_passes(rot, dir)
+		"sima":
+			return Tracer.sima_flood_passes(rot, dir)
+		"triglyph":
+			return Tracer.triglyph_flood_passes(rot, dir)
+		"chamfer":
+			return Tracer.chamfer_flood_passes(rot, dir)
+		"girdle":
+			return Tracer.girdle_flood_passes(rot, dir)
+		"trochilus":
+			return Tracer.trochilus_flood_passes(rot, dir)
+		"talon":
+			return Tracer.talon_flood_passes(rot, dir)
+		"bellcast":
+			return Tracer.bellcast_flood_passes(rot, dir)
+		"bolection":
+			return Tracer.bolection_flood_passes(rot, dir)
+		"annulet":
+			return Tracer.annulet_flood_passes(rot, dir)
+		"antefix":
+			return Tracer.antefix_flood_passes(rot, dir)
+		"echinus":
+			return Tracer.echinus_flood_passes(rot, dir)
+		"abacus":
+			return Tracer.abacus_flood_passes(rot, dir)
+		"metope":
+			return Tracer.metope_flood_passes(rot, dir)
+		_:
+			return false
+
+
+func _expect_nosing_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_nosing_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
 	var copy: Dictionary = chart.duplicate(true)
 	_retarget(copy, piece_id, kind, rot)
 	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
@@ -20782,8 +21018,56 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "607", "Bolection returns to The Dry Bolection")
 	check(_chart_row_fits(main.bolection_grid, main._side), "the bolection chart row fits in the window")
+	var nosing_rect: Rect2 = main.nosing_book_button.get_global_rect()
+	var bolection_nosing_rect: Rect2 = main.bolection_book_button.get_global_rect()
+	var nosing_side: Rect2 = main._side.get_global_rect()
+	if not nosing_side.grow(1.0).encloses(nosing_rect):
+		var nosing_scroll: ScrollContainer = main._side.get_child(0)
+		if nosing_rect.position.y < nosing_side.position.y:
+			nosing_scroll.scroll_vertical -= int(nosing_side.position.y - nosing_rect.position.y + 4)
+		else:
+			nosing_scroll.scroll_vertical += int(nosing_rect.end.y - nosing_side.end.y + 4)
+		await process_frame
+		nosing_rect = main.nosing_book_button.get_global_rect()
+		bolection_nosing_rect = main.bolection_book_button.get_global_rect()
+	check(nosing_side.grow(1.0).encloses(nosing_rect), "the nosing book button sits inside the side panel")
+	check(not nosing_rect.intersects(bolection_nosing_rect), "the nosing book button stays off the bolection")
+	check(nosing_rect.size.x + 0.5 >= main.nosing_book_button.get_minimum_size().x, "the nosing label has room")
+	check(bolection_nosing_rect.size.x + 0.5 >= main.bolection_book_button.get_minimum_size().x, "the bolection label still has room beside the nosing")
+	main.unlocked[614] = false
+	main._refresh_chrome()
+	check(main.nosing_book_button.disabled, "the nosing stays locked until the bolection line is held")
+	main.unlocked[613] = true
+	check(main.select_chart(613), "chart 614 opens when unlocked")
+	check(main.nosing_book_button.disabled, "opening the bolection line does not unlock the nosing")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[614], "holding the bolection line opens the nosing")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "615", "next chart from the bolection line enters The Dry Nosing")
+	check(main.nosing_grid.visible and not main.bolection_grid.visible and not main.bellcast_grid.visible, "the nosing grid opens with The Dry Nosing")
+	check(str(main.harbor_label.text) == Charts.NOSING, "the harbor name follows the nosing")
+	check(str(main.tide_readout.text).to_lower().contains("nosing"), "chart 615 names the nosing in the water readout")
+	var nosing_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 615 starts facing east")
+	check(int(main.state["tide_index"]) == 0, "chart 615 opens while dry")
+	_click_cell(main, nosing_cell.x, nosing_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the nosing from east to south")
+	var nosing_status := str(main.status_label.text).to_lower()
+	check(nosing_status.contains("counterclockwise") and nosing_status.contains("only the opposite") and not nosing_status.contains("every heading") and not nosing_status.contains("only the facing") and not nosing_status.contains("only the next clockwise"), "the nosing says the facing and the next counterclockwise heading pass while dry, and only the opposite heading passes under water")
+	_click_cell(main, nosing_cell.x, nosing_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the nosing west")
+	_click_cell(main, nosing_cell.x, nosing_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the nosing north")
+	_click_cell(main, nosing_cell.x, nosing_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the east facing")
+	main._on_book_pressed(77)
+	await process_frame
+	check(str(main.chart["id"]) == "615", "Nosing returns to The Dry Nosing")
+	check(_chart_row_fits(main.nosing_grid, main._side), "the nosing chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -20917,8 +21201,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# A talon has four facings. Dry, the facing and the next counterclockwise heading pass. Flooded, only the next counterclockwise heading passes. Opposite facings do not share either set. No molding owns both masks.
 	# A bellcast has four facings. Dry, the facing and the next counterclockwise heading pass. Flooded, only the next clockwise heading passes. Opposite facings do not share either set. No molding owns both masks.
 	# A bolection has four facings. Dry, the facing and the next counterclockwise heading pass. Flooded, only the facing passes. Opposite facings do not share either set. No molding owns both masks.
+	# A nosing has four facings. Dry, the facing and the next counterclockwise heading pass. Flooded, only the opposite heading passes. Opposite facings do not share either set. No molding owns both masks.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
