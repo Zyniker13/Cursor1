@@ -324,6 +324,10 @@ func _run() -> void:
 	_test_drawing_refuses_left_right_and_behind()
 	_test_drawing_blocked_does_not_spill()
 	_test_wing69_lessons()
+	_test_scarfing_splits_forward_and_right()
+	_test_scarfing_refuses_left_right_and_behind()
+	_test_scarfing_blocked_does_not_spill()
+	_test_wing70_lessons()
 	_test_game_object()
 
 
@@ -1178,7 +1182,7 @@ func _arm_lane(pattern: Array) -> Dictionary:
 
 func _test_rooms() -> void:
 	var catalog := Rooms.all()
-	check(catalog.size() == 552, "sixty-nine wings have 552 rooms")
+	check(catalog.size() == 560, "seventy wings have 560 rooms")
 	check(catalog[0].name == "Haul" and catalog[7].name == "Two Orders", "rooms 1 through 8 stay the first wing")
 	check(catalog[8].name == "Straight" and catalog[15].name == "Balance", "rooms 9 through 16 are the second wing")
 	check(catalog[16].name == "Span" and catalog[23].name == "Ledger", "rooms 17 through 24 are the third wing")
@@ -1248,6 +1252,7 @@ func _test_rooms() -> void:
 	check(catalog[528].name == "Sinking Step" and catalog[535].name == "Sinking Hold", "rooms 529 through 536 are the sixty-seventh wing")
 	check(catalog[536].name == "Upsetting Step" and catalog[543].name == "Upsetting Hold", "rooms 537 through 544 are the sixty-eighth wing")
 	check(catalog[544].name == "Drawing Step" and catalog[551].name == "Drawing Hold", "rooms 545 through 552 are the sixty-ninth wing")
+	check(catalog[552].name == "Scarfing Step" and catalog[559].name == "Scarfing Hold", "rooms 553 through 560 are the seventieth wing")
 	for index in catalog.size():
 		var bridge_count := int(catalog[index].budget.get(Rules.Kind.BRIDGE, 0))
 		var grate_count := int(catalog[index].budget.get(Rules.Kind.GRATE, 0))
@@ -1316,6 +1321,9 @@ func _test_rooms() -> void:
 		var sinking_count := int(catalog[index].budget.get(Rules.Kind.SINKING, 0))
 		var upsetting_count := int(catalog[index].budget.get(Rules.Kind.UPSETTING, 0))
 		var drawing_count := int(catalog[index].budget.get(Rules.Kind.DRAWING, 0))
+		var scarfing_count := int(catalog[index].budget.get(Rules.Kind.SCARFING, 0))
+		if index < 552:
+			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
 		if index < 544:
 			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
 		if index < 536:
@@ -3630,8 +3638,76 @@ func _test_rooms() -> void:
 			check(drop_count == 0, "room %d does not use the drop" % (index + 1))
 			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
 			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
-		else:
+		elif index < 552:
 			check(drawing_count >= 1, "room %d depends on the drawing" % (index + 1))
+			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
+			check(upsetting_count == 0, "room %d does not use the upsetting" % (index + 1))
+			check(sinking_count == 0, "room %d does not use the sinking" % (index + 1))
+			check(chasing_count == 0, "room %d does not use the chasing" % (index + 1))
+			check(fluting_count == 0, "room %d does not use the fluting" % (index + 1))
+			check(embossing_count == 0, "room %d does not use the embossing" % (index + 1))
+			check(planishing_count == 0, "room %d does not use the planishing" % (index + 1))
+			check(raising_count == 0, "room %d does not use the raising" % (index + 1))
+			check(straightpeen_count == 0, "room %d does not use the straightpeen" % (index + 1))
+			check(ballpeen_count == 0, "room %d does not use the ballpeen" % (index + 1))
+			check(sethammer_count == 0, "room %d does not use the sethammer" % (index + 1))
+			check(crosspeen_count == 0, "room %d does not use the crosspeen" % (index + 1))
+			check(header_count == 0, "room %d does not use the header" % (index + 1))
+			check(rounder_count == 0, "room %d does not use the rounder" % (index + 1))
+			check(creaser_count == 0, "room %d does not use the creaser" % (index + 1))
+			check(stake_count == 0, "room %d does not use the stake" % (index + 1))
+			check(mandrel_count == 0, "room %d does not use the mandrel" % (index + 1))
+			check(pritchel_count == 0, "room %d does not use the pritchel" % (index + 1))
+			check(bick_count == 0, "room %d does not use the bick" % (index + 1))
+			check(sledge_count == 0, "room %d does not use the sledge" % (index + 1))
+			check(anvil_count == 0, "room %d does not use the anvil" % (index + 1))
+			check(snap_count == 0, "room %d does not use the snap" % (index + 1))
+			check(bolster_count == 0, "room %d does not use the bolster" % (index + 1))
+			check(sett_count == 0, "room %d does not use the sett" % (index + 1))
+			check(punch_count == 0, "room %d does not use the punch" % (index + 1))
+			check(drift_count == 0, "room %d does not use the drift" % (index + 1))
+			check(flatter_count == 0, "room %d does not use the flatter" % (index + 1))
+			check(swage_count == 0, "room %d does not use the swage" % (index + 1))
+			check(fuller_count == 0, "room %d does not use the fuller" % (index + 1))
+			check(hardie_count == 0, "room %d does not use the hardie" % (index + 1))
+			check(breast_count == 0, "room %d does not use the breast" % (index + 1))
+			check(gauge_count == 0, "room %d does not use the gauge" % (index + 1))
+			check(trashboard_count == 0, "room %d does not use the trashboard" % (index + 1))
+			check(bridle_count == 0, "room %d does not use the bridle" % (index + 1))
+			check(jointer_count == 0, "room %d does not use the jointer" % (index + 1))
+			check(wrest_count == 0, "room %d does not use the wrest" % (index + 1))
+			check(throat_count == 0, "room %d does not use the throat" % (index + 1))
+			check(point_count == 0, "room %d does not use the point" % (index + 1))
+			check(shin_count == 0, "room %d does not use the shin" % (index + 1))
+			check(frog_count == 0, "room %d does not use the frog" % (index + 1))
+			check(sole_count == 0, "room %d does not use the sole" % (index + 1))
+			check(hake_count == 0, "room %d does not use the hake" % (index + 1))
+			check(beam_count == 0, "room %d does not use the beam" % (index + 1))
+			check(clevis_count == 0, "room %d does not use the clevis" % (index + 1))
+			check(stilt_count == 0, "room %d does not use the stilt" % (index + 1))
+			check(heel_count == 0, "room %d does not use the heel" % (index + 1))
+			check(slade_count == 0, "room %d does not use the slade" % (index + 1))
+			check(landside_count == 0, "room %d does not use the landside" % (index + 1))
+			check(moldboard_count == 0, "room %d does not use the moldboard" % (index + 1))
+			check(coulter_count == 0, "room %d does not use the coulter" % (index + 1))
+			check(share_count == 0, "room %d does not use the share" % (index + 1))
+			check(prong_count == 0, "room %d does not use the prong" % (index + 1))
+			check(fork_count == 0, "room %d does not use the fork" % (index + 1))
+			check(harrow_count == 0, "room %d does not use the harrow" % (index + 1))
+			check(hoe_count == 0, "room %d does not use the hoe" % (index + 1))
+			check(rake_count == 0, "room %d does not use the rake" % (index + 1))
+			check(shed_count == 0, "room %d does not use the shed" % (index + 1))
+			check(slip_count == 0, "room %d does not use the slip" % (index + 1))
+			check(pass_count == 0, "room %d does not use the pass" % (index + 1))
+			check(twin_count == 0, "room %d does not use the twin" % (index + 1))
+			check(dwell_count == 0, "room %d does not use the dwell" % (index + 1))
+			check(lift_count == 0, "room %d does not use the lift" % (index + 1))
+			check(drop_count == 0, "room %d does not use the drop" % (index + 1))
+			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
+			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
+		else:
+			check(scarfing_count >= 1, "room %d depends on the scarfing" % (index + 1))
+			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
 			check(upsetting_count == 0, "room %d does not use the upsetting" % (index + 1))
 			check(sinking_count == 0, "room %d does not use the sinking" % (index + 1))
 			check(chasing_count == 0, "room %d does not use the chasing" % (index + 1))
@@ -7259,6 +7335,20 @@ func _test_game_object() -> void:
 	check(main._kind_for_key(KEY_F21) == Rules.Kind.EMBOSSING, "F21 stays the embossing beside the drawing")
 	check(main._kind_for_key(KEY_F20) == Rules.Kind.PLANISHING, "F20 stays the planishing beside the drawing")
 	check(main._kind_for_key(KEY_F) == -1, "F stays a control beside the drawing")
+	check(main._kind_for_key(KEY_F27) == Rules.Kind.SCARFING, "F27 selects the scarfing")
+	check(main._key_label(Rules.Kind.SCARFING) == "F27", "scarfing key is F27")
+	check(Rules.KIND_NAME[Rules.Kind.SCARFING] == "Scarfing", "the tray labels the scarfing")
+	check(main._tray_count_line(Rules.Kind.SCARFING, 1) == "1 ahead", "the scarfing count reads 1 ahead")
+	check(main._key_label(Rules.Kind.SCARFING) != "F26", "scarfing does not take the drawing key")
+	check(main._key_label(Rules.Kind.SCARFING) != "F25", "scarfing does not take the upsetting key")
+	check(main._kind_for_key(KEY_F26) == Rules.Kind.DRAWING, "F26 stays the drawing beside the scarfing")
+	check(main._kind_for_key(KEY_F25) == Rules.Kind.UPSETTING, "F25 stays the upsetting beside the scarfing")
+	check(main._kind_for_key(KEY_F24) == Rules.Kind.SINKING, "F24 stays the sinking beside the scarfing")
+	check(main._kind_for_key(KEY_F23) == Rules.Kind.CHASING, "F23 stays the chasing beside the scarfing")
+	check(main._kind_for_key(KEY_F22) == Rules.Kind.FLUTING, "F22 stays the fluting beside the scarfing")
+	check(main._kind_for_key(KEY_F21) == Rules.Kind.EMBOSSING, "F21 stays the embossing beside the scarfing")
+	check(main._kind_for_key(KEY_F20) == Rules.Kind.PLANISHING, "F20 stays the planishing beside the scarfing")
+	check(main._kind_for_key(KEY_F) == -1, "F stays a control beside the scarfing")
 	check(main._kind_for_key(KEY_COMMA) == Rules.Kind.TWIN, "comma stays on the twin beside the pass")
 	check(main._kind_for_key(KEY_MINUS) == Rules.Kind.ARM, "minus stays on the arm beside the pass")
 	check(main._kind_for_key(KEY_EQUAL) == Rules.Kind.DROP, "equals stays on the drop beside the pass")
@@ -7343,6 +7433,7 @@ func _test_game_object() -> void:
 	check(not main.is_unlocked(529), "room 529 stays locked until room 528 is cleared")
 	check(not main.is_unlocked(537), "room 537 stays locked until room 536 is cleared")
 	check(not main.is_unlocked(545), "room 545 stays locked until room 544 is cleared")
+	check(not main.is_unlocked(553), "room 553 stays locked until room 552 is cleared")
 	check(not main.testing_select(8), "locked room 9 cannot be selected")
 	check(main.testing_select(0), "room 1 can be selected")
 	var before: int = main.testing_tray(Rules.Kind.BELT)
@@ -7618,7 +7709,11 @@ func _test_game_object() -> void:
 			check(not main.is_unlocked(546), "room 546 stays locked until room 545 is cleared")
 		if index == 551:
 			check(main.is_unlocked(552), "clearing room 551 unlocks room 552")
-			check(not main.is_unlocked(553), "there is no room 553")
+			check(main.is_unlocked(553), "clearing room 552 unlocks room 553")
+			check(not main.is_unlocked(554), "room 554 stays locked until room 553 is cleared")
+		if index == 559:
+			check(main.is_unlocked(560), "clearing room 559 unlocks room 560")
+			check(not main.is_unlocked(561), "there is no room 561")
 	check(main.is_unlocked(72), "clearing room 71 unlocks room 72")
 	check(main.is_unlocked(80), "clearing room 79 unlocks room 80")
 	check(main.is_unlocked(88), "clearing room 87 unlocks room 88")
@@ -7734,8 +7829,10 @@ func _test_game_object() -> void:
 	check(main.is_unlocked(544), "clearing room 543 unlocks room 544")
 	check(main.is_unlocked(545), "clearing room 544 unlocks room 545")
 	check(main.is_unlocked(552), "clearing room 551 unlocks room 552")
-	check(not main.is_unlocked(553), "there is no room 553 to unlock")
-	check(not main.testing_select(552), "room select rejects an unknown room")
+	check(main.is_unlocked(553), "clearing room 552 unlocks room 553")
+	check(main.is_unlocked(560), "clearing room 559 unlocks room 560")
+	check(not main.is_unlocked(561), "there is no room 561 to unlock")
+	check(not main.testing_select(560), "room select rejects an unknown room")
 	_check_window(main)
 	main.queue_free()
 
@@ -8442,7 +8539,7 @@ func _check_window(main) -> void:
 	check(main.testing_select(103), "select the shed side bin to measure the window")
 	var shed_lay: Dictionary = main._layout()
 	var size: Vector2 = shed_lay.size
-	check(size.x == 1743.0 and size.y == 720.0, "the window is 1743 by 720 (%s)" % size)
+	check(size.x == 1768.0 and size.y == 720.0, "the window is 1768 by 720 (%s)" % size)
 	_check_tray_fits(shed_lay, "shed side bin")
 	var shed_tab: Rect2 = shed_lay.tabs[103]
 	check(shed_tab.position.y + shed_tab.size.y < (shed_lay.play as Rect2).position.y, "the shed room tab stays above the board")
@@ -9498,6 +9595,29 @@ func _check_window(main) -> void:
 	var draw_held_tab: Rect2 = draw_held_lay.tabs[551]
 	check(draw_held_tab.position.y + draw_held_tab.size.y < (draw_held_lay.play as Rect2).position.y, "the drawing hold tab stays above the board")
 	check(draw_tab.position.y + draw_tab.size.y < (draw_held_lay.play as Rect2).position.y, "the drawing step tab stays above the board beside the drawing hold")
+	check(main.testing_select(552), "select scarfing step to measure the scarfing window")
+	var scarf_lay: Dictionary = main._layout()
+	_check_tray_fits(scarf_lay, "scarfing step")
+	var scarf_tab: Rect2 = scarf_lay.tabs[552]
+	check(scarf_tab.position.y + scarf_tab.size.y < (scarf_lay.play as Rect2).position.y, "the scarfing room tab stays above the board")
+	check(draw_tab.position.y + draw_tab.size.y < (scarf_lay.play as Rect2).position.y, "the drawing step tab stays above the board beside the scarfing")
+	check(absf(scarf_tab.size.y - 7.0) < 0.01, "the scarfing tab is 7 px tall (%s)" % scarf_tab.size.y)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 56, "the seventieth wing fills eight seats on row 56 and the strip stays 56 rows")
+	check(main.testing_pickup(2, 2), "pickup returns the room 553 scarfing")
+	check(main.testing_tray(Rules.Kind.SCARFING) == 1, "room 553 tray holds one scarfing")
+	check(Rules.KIND_NAME[Rules.Kind.SCARFING] == "Scarfing", "room 553 tray labels the scarfing")
+	check(main._tray_count_line(Rules.Kind.SCARFING, 1) == "1 ahead", "room 553 tray shows 1 ahead")
+	check(main._key_label(Rules.Kind.SCARFING) == "F27", "room 553 tray shows the scarfing key")
+	check(main.testing_select(553), "select still scarfing to measure a six-row board")
+	var scarf_still_lay: Dictionary = main._layout()
+	_check_tray_fits(scarf_still_lay, "scarfing still")
+	check(float(scarf_still_lay.cell) >= 15.0, "a six-row cell stays at least 15 px beside the scarfing (%s)" % scarf_still_lay.cell)
+	check(main.testing_select(559), "select the scarfing hold to measure the window")
+	var scarf_held_lay: Dictionary = main._layout()
+	_check_tray_fits(scarf_held_lay, "scarfing held")
+	var scarf_held_tab: Rect2 = scarf_held_lay.tabs[559]
+	check(scarf_held_tab.position.y + scarf_held_tab.size.y < (scarf_held_lay.play as Rect2).position.y, "the scarfing hold tab stays above the board")
+	check(scarf_tab.position.y + scarf_tab.size.y < (scarf_held_lay.play as Rect2).position.y, "the scarfing step tab stays above the board beside the scarfing hold")
 	check(main.testing_select(472), "select ballpeen step again before the ballpeen pickup")
 	check(main.testing_pickup(3, 2), "pickup returns the room 473 ballpeen")
 	check(main.testing_tray(Rules.Kind.BALLPEEN) == 1, "room 473 tray holds one ballpeen")
@@ -9514,13 +9634,19 @@ func _check_window(main) -> void:
 	var ballpeen_held_tab: Rect2 = ballpeen_held_lay.tabs[479]
 	check(ballpeen_held_tab.position.y + ballpeen_held_tab.size.y < (ballpeen_held_lay.play as Rect2).position.y, "the ballpeen hold tab stays above the board")
 	check(ballpeen_tab.position.y + ballpeen_tab.size.y < (ballpeen_held_lay.play as Rect2).position.y, "the ballpeen step tab stays above the board beside the ballpeen hold")
-	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var footer_size: Vector2 = main.font.get_string_size(footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
 	var footer_w := footer_size.x
 	check(footer_w <= size.x - 48.0, "the footer fits the window (%s px)" % footer_w)
+	var drawing_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var drawing_footer_w: float = main.font.get_string_size(drawing_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+	check(drawing_footer_w <= 1743.0 - 48.0, "the drawing footer still fits in 1743 (%s px)" % drawing_footer_w)
+	var upsetting_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var upsetting_footer_w: float = main.font.get_string_size(upsetting_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+	check(upsetting_footer_w <= 1718.0 - 48.0, "the upsetting footer still fits in 1718 (%s px)" % upsetting_footer_w)
 	check(footer_w > 600.0, "the footer stays readable (%s px)" % footer_w)
 	var tab_w: float = shed_lay.tabs[0].size.x
-	check(absf(tab_w - 162.3) < 0.01, "the room tab is 162.3 px wide (%s)" % tab_w)
+	check(absf(tab_w - 164.8) < 0.01, "the room tab is 164.8 px wide (%s)" % tab_w)
 	var worst := ""
 	var worst_w := 0.0
 	for room in Rooms.all():
@@ -9594,6 +9720,7 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 	var saw_sinking := false
 	var saw_upsetting := false
 	var saw_drawing := false
+	var saw_scarfing := false
 	for slot in lay.tray:
 		var rect: Rect2 = slot.rect
 		check(rect.position.x >= 0.0 and rect.position.y >= play.position.y + play.size.y, "%s tray stays below the board" % label)
@@ -9712,6 +9839,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 			saw_upsetting = true
 		if int(slot.kind) == Rules.Kind.DRAWING:
 			saw_drawing = true
+		if int(slot.kind) == Rules.Kind.SCARFING:
+			saw_scarfing = true
 	if label.begins_with("shed"):
 		check(saw_shed, "the shed tray slot is on the shed room")
 	elif label.begins_with("hoe"):
@@ -9784,6 +9913,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 		check(saw_straightpeen, "the straightpeen tray slot is on the straightpeen room")
 	elif label.begins_with("raising"):
 		check(saw_raising, "the raising tray slot is on the raising room")
+	elif label.begins_with("scarfing"):
+		check(saw_scarfing, "the scarfing tray slot is on the scarfing room")
 	elif label.begins_with("drawing"):
 		check(saw_drawing, "the drawing tray slot is on the drawing room")
 	elif label.begins_with("upsetting"):
@@ -26348,3 +26479,241 @@ func _test_wing69_lessons() -> void:
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.DRAWING, Rules.Kind.PRITCHEL)).quota_ok, "drawing hold's pritchel misses because the ore goes right into the wall")
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.DRAWING, Rules.Kind.SINKING)).quota_ok, "drawing hold's sinking misses because the plate goes forward into the wall")
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.DRAWING, Rules.Kind.UPSETTING)).quota_ok, "drawing hold's upsetting misses because the ore goes forward into the wall")
+
+
+func _test_scarfing_splits_forward_and_right() -> void:
+	var open := {
+		"id": 0, "name": "open scarfing", "blurb": "", "rule": "", "w": 6, "h": 5,
+		"sources": [Rooms.source(3, 2, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(2, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(1, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(4, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var sent := World.simulate(open, [Rooms.piece(Rules.Kind.SCARFING, 2, 2, Rules.Dir.EAST)], 8)
+	var creaser := World.simulate(open, [Rooms.piece(Rules.Kind.CREASER, 2, 2, Rules.Dir.EAST)], 8)
+	var anvil := World.simulate(open, [Rooms.piece(Rules.Kind.ANVIL, 2, 2, Rules.Dir.EAST)], 8)
+	check(_trace(sent) == "5:4,2:0|5:2,3:1", "an open scarfing sends the waiter forward and the arrival right, got %s" % _trace(sent))
+	check(_trace(creaser) == "5:4,2:0|5:2,3:1", "an open creaser shares the forward and right lane and does not take a second source")
+	check(_trace(anvil) == "5:4,2:0|5:2,3:1", "an open anvil shares the forward and right lane and does not step the arrival through a source")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.DRAWING, 2, 2, Rules.Dir.EAST)], 8)) == "5:2,1:0|5:1,2:1", "an open drawing keeps the left and behind lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.UPSETTING, 2, 2, Rules.Dir.EAST)], 8)) == "5:4,2:0|5:2,1:1", "an open upsetting sends the waiter forward and the arrival left")
+	var step := {
+		"id": 0, "name": "scarfing step lane", "blurb": "", "rule": "", "w": 7, "h": 7,
+		"sources": [
+			Rooms.source(4, 3, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(5, 3, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(3, 4, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(3, 5, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(6, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 6, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var stepped := World.simulate(step, [Rooms.piece(Rules.Kind.SCARFING, 3, 3, Rules.Dir.EAST)], 8)
+	var again := World.simulate(step, [Rooms.piece(Rules.Kind.SCARFING, 3, 3, Rules.Dir.EAST)], 16)
+	var held_crease := World.simulate(step, [Rooms.piece(Rules.Kind.CREASER, 3, 3, Rules.Dir.EAST)], 8)
+	var held_anvil := World.simulate(step, [Rooms.piece(Rules.Kind.ANVIL, 3, 3, Rules.Dir.EAST)], 8)
+	var held_draw := World.simulate(step, [Rooms.piece(Rules.Kind.DRAWING, 3, 3, Rules.Dir.EAST)], 8)
+	var held_upset := World.simulate(step, [Rooms.piece(Rules.Kind.UPSETTING, 3, 3, Rules.Dir.EAST)], 8)
+	var sunk := World.simulate(step, [Rooms.piece(Rules.Kind.SINKING, 3, 3, Rules.Dir.EAST)], 8)
+	var fluted := World.simulate(step, [Rooms.piece(Rules.Kind.FLUTING, 3, 3, Rules.Dir.EAST)], 8)
+	check(_trace(stepped) == "5:6,3:0|5:3,6:1", "a scarfing steps the waiter through two forward sources and the arrival through two right sources, got %s" % _trace(stepped))
+	check(_trace(again) == "5:6,3:0|5:3,6:1|13:6,3:0|13:3,6:1", "the next scarfing pair repeats the forward and right split, got %s" % _trace(again))
+	check(_trace(held_crease).is_empty() and held_crease.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(held_crease.world.sources[0].pending) == Rules.Mat.INGOT, "a creaser holds because it does not step through the second source")
+	check(_trace(held_anvil).is_empty() and held_anvil.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(held_anvil.world.sources[0].pending) == Rules.Mat.INGOT, "an anvil holds because it does not step the arrival through a second source")
+	check(_trace(held_draw).is_empty() and held_draw.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(held_draw.world.sources[0].pending) == Rules.Mat.INGOT, "a drawing holds because its left exit is not the scarfing lane")
+	check(_trace(held_upset).is_empty() and held_upset.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(held_upset.world.sources[0].pending) == Rules.Mat.INGOT, "an upsetting holds because its left exit is not the scarfing lane")
+	check(_trace(sunk).is_empty() and sunk.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(sunk.world.sources[0].pending) == Rules.Mat.INGOT, "a sinking holds because its left exit is not the scarfing lane")
+	check(_trace(fluted) == "5:3,6:0|5:6,3:1", "a fluting sends the ore right and the plate forward, got %s" % _trace(fluted))
+	var south := {
+		"id": 0, "name": "south scarfing", "blurb": "", "rule": "", "w": 6, "h": 6,
+		"sources": [Rooms.source(2, 3, Rules.Dir.NORTH, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(2, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(1, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var turned := World.simulate(south, [Rooms.piece(Rules.Kind.SCARFING, 2, 2, Rules.Dir.SOUTH)], 8)
+	check(_trace(turned) == "5:2,4:0|5:1,2:1", "a south scarfing still sends the waiter forward and the arrival right, got %s" % _trace(turned))
+	var lone := {
+		"id": 0, "name": "lone", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.ORE], 4)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var waiting := World.simulate(lone, [Rooms.piece(Rules.Kind.SCARFING, 1, 1, Rules.Dir.EAST)], 3)
+	check(waiting.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and waiting.trace.is_empty(), "one ore stays in the scarfing")
+	var same := {
+		"id": 0, "name": "same", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.ORE], 1)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var refused := World.simulate(same, [Rooms.piece(Rules.Kind.SCARFING, 1, 1, Rules.Dir.EAST)], 6)
+	check(refused.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and int(refused.world.sources[0].pending) == Rules.Mat.ORE, "the same material does not release a scarfing")
+
+
+func _test_scarfing_refuses_left_right_and_behind() -> void:
+	var left_side := {
+		"id": 0, "name": "scarfing left", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 0, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(2, 1, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.SCARFING, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.PLATE, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.EAST)], 4)
+	var board_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.SCARFING, 1, 1, Rules.Dir.EAST)], 4)
+	check(int(belt_left.counts[Rules.Mat.PLATE]) >= 1, "a belt takes a plate from the left of the scarfing cell, got %s" % _trace(belt_left))
+	check(int(board_left.counts[Rules.Mat.PLATE]) == 0 and int(board_left.world.sources[0].pending) == Rules.Mat.PLATE, "a scarfing refuses that same plate from the left")
+	var right_side := {
+		"id": 0, "name": "scarfing right", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 2, Rules.Dir.NORTH, [Rules.Mat.INGOT], 1)],
+		"sinks": [Rooms.sink(2, 1, [Rules.Mat.INGOT])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.SCARFING, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.INGOT, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.EAST)], 4)
+	var board_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.SCARFING, 1, 1, Rules.Dir.EAST)], 4)
+	check(int(belt_right.counts[Rules.Mat.INGOT]) >= 1, "a belt takes an ingot from the right of the scarfing cell, got %s" % _trace(belt_right))
+	check(int(board_right.counts[Rules.Mat.INGOT]) == 0 and int(board_right.world.sources[0].pending) == Rules.Mat.INGOT, "a scarfing refuses that same ingot from the right")
+	var behind_lane := {
+		"id": 0, "name": "scarfing behind refuse", "blurb": "", "rule": "", "w": 3, "h": 1,
+		"sources": [Rooms.source(0, 0, Rules.Dir.EAST, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(2, 0, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.SCARFING, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.PLATE, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt := World.simulate(behind_lane, [Rooms.piece(Rules.Kind.BELT, 1, 0, Rules.Dir.EAST)], 4)
+	var board_behind := World.simulate(behind_lane, [Rooms.piece(Rules.Kind.SCARFING, 1, 0, Rules.Dir.EAST)], 4)
+	check(int(belt.counts[Rules.Mat.PLATE]) >= 1, "a belt takes a plate from behind the scarfing cell, got %s" % _trace(belt))
+	check(int(board_behind.counts[Rules.Mat.PLATE]) == 0 and int(board_behind.world.sources[0].pending) == Rules.Mat.PLATE, "a scarfing refuses that same plate from behind")
+
+
+func _test_scarfing_blocked_does_not_spill() -> void:
+	var forward_bin := {
+		"id": 0, "name": "second forward plate bin", "blurb": "", "rule": "", "w": 7, "h": 6,
+		"sources": [
+			Rooms.source(4, 3, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(5, 3, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(6, 3, [Rules.Mat.PLATE]),
+			Rooms.sink(3, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var blocked := World.simulate(forward_bin, [Rooms.piece(Rules.Kind.SCARFING, 3, 3, Rules.Dir.EAST)], 8)
+	var spilled := World.simulate(forward_bin, [Rooms.piece(Rules.Kind.DRAWING, 3, 3, Rules.Dir.EAST)], 8)
+	check(_trace(blocked).is_empty() and blocked.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(blocked.world.sources[0].pending) == Rules.Mat.INGOT, "a blocked second forward exit leaves both items in place")
+	check(_trace(spilled) == "5:3,2:0|5:2,3:1", "a drawing spills the pair the scarfing holds, got %s" % _trace(spilled))
+
+
+func _test_wing70_lessons() -> void:
+	var wrong_kinds := [
+		Rules.Kind.BELT, Rules.Kind.DWELL, Rules.Kind.TWIN, Rules.Kind.PASS, Rules.Kind.SLIP,
+		Rules.Kind.SHED, Rules.Kind.HOOK, Rules.Kind.RAKE, Rules.Kind.HOE, Rules.Kind.HARROW,
+		Rules.Kind.FLATTER, Rules.Kind.PUNCH, Rules.Kind.THROAT, Rules.Kind.FULLER, Rules.Kind.DRIFT,
+		Rules.Kind.SWAGE, Rules.Kind.HARDIE, Rules.Kind.GAUGE, Rules.Kind.TRASHBOARD, Rules.Kind.BRIDLE,
+		Rules.Kind.JOINTER, Rules.Kind.WREST, Rules.Kind.SHIN, Rules.Kind.FROG, Rules.Kind.SOLE,
+		Rules.Kind.HAKE, Rules.Kind.BEAM, Rules.Kind.CLEVIS, Rules.Kind.STILT, Rules.Kind.HEEL,
+		Rules.Kind.SLADE, Rules.Kind.LANDSIDE, Rules.Kind.MOLDBOARD, Rules.Kind.COULTER, Rules.Kind.SHARE,
+		Rules.Kind.FORK, Rules.Kind.PRONG, Rules.Kind.SETT, Rules.Kind.BOLSTER, Rules.Kind.SNAP,
+		Rules.Kind.ANVIL, Rules.Kind.SLEDGE, Rules.Kind.BREAST, Rules.Kind.BICK, Rules.Kind.PRITCHEL,
+		Rules.Kind.MANDREL, Rules.Kind.STAKE, Rules.Kind.CREASER, Rules.Kind.ROUNDER, Rules.Kind.HEADER,
+		Rules.Kind.CROSSPEEN, Rules.Kind.SETHAMMER, Rules.Kind.BALLPEEN, Rules.Kind.STRAIGHTPEEN,
+		Rules.Kind.RAISING, Rules.Kind.PLANISHING, Rules.Kind.EMBOSSING, Rules.Kind.FLUTING,
+		Rules.Kind.CHASING, Rules.Kind.SINKING, Rules.Kind.UPSETTING, Rules.Kind.DRAWING,
+	]
+	for index in range(552, 560):
+		var room: Dictionary = Rooms.all()[index]
+		var solved: Dictionary = World.simulate(room, room.solution)
+		check(solved.quota_ok and solved.error == "", "room %d scarfing clears (%s)" % [room.id, solved.text])
+		for kind in wrong_kinds:
+			var missed: Dictionary = World.simulate(room, _swap_kind(room.solution, Rules.Kind.SCARFING, kind))
+			check(not missed.quota_ok, "%s misses room %d (%s)" % [Rules.KIND_NAME[kind], room.id, missed.text])
+	var still: Dictionary = Rooms.all()[553]
+	var belt_still: Dictionary = World.simulate(still, _swap_kind(still.solution, Rules.Kind.SCARFING, Rules.Kind.BELT), 2)
+	check(belt_still.world.machines[Vector2i(6, 2)].hold < 0 and int(belt_still.world.sources[0].pending) == Rules.Mat.ORE, "still scarfing's belt leaves the first ore on the source")
+	var seat: Dictionary = Rooms.all()[554]
+	var parked := []
+	for piece in seat.solution:
+		if int(piece.kind) != Rules.Kind.SCARFING:
+			parked.append(piece)
+	parked.append(Rooms.piece(Rules.Kind.SCARFING, 6, 5, Rules.Dir.EAST))
+	var left: Dictionary = World.simulate(seat, parked)
+	check(not left.quota_ok, "leaving the seat scarfing parked misses (%s)" % left.text)
+	var gate: Dictionary = Rooms.all()[555]
+	var gate_run: Dictionary = World.simulate(gate, gate.solution)
+	check(int(gate_run.counts[Rules.Mat.INGOT]) == 59 and int(gate_run.counts[Rules.Mat.PLATE]) == 60, "scarfing gate is the one-tick pair (%s)" % gate_run.text)
+	var two: Dictionary = Rooms.all()[556]
+	var one := []
+	for piece in two.solution:
+		if int(piece.x) < 7:
+			one.append(piece)
+	var lane: Dictionary = World.simulate(two, one)
+	check(int(lane.counts[Rules.Mat.INGOT]) == 59 and int(lane.counts[Rules.Mat.PLATE]) == 60 and not lane.success, "one scarfing lane is half of two scarfings (%s)" % lane.text)
+	var scrap: Dictionary = Rooms.all()[557]
+	var scrap_run: Dictionary = World.simulate(scrap, scrap.solution)
+	check(int(scrap_run.discarded) > 0 and int(scrap_run.counts[Rules.Mat.INGOT]) == 29 and int(scrap_run.counts[Rules.Mat.PLATE]) == 30, "scarfing scrap discards the extra stream (%s)" % scrap_run.text)
+	var bin: Dictionary = Rooms.all()[558]
+	var lower := []
+	for piece in bin.solution:
+		if int(piece.x) != 2 or int(piece.y) != 2:
+			lower.append(piece)
+	var stream: Dictionary = World.simulate(bin, lower)
+	check(int(stream.counts[Rules.Mat.INGOT]) == 0 and int(stream.counts[Rules.Mat.PLATE]) == 30 and not stream.success, "the lower stream is not the scarfing bin quota (%s)" % stream.text)
+	var pressed: Dictionary = World.simulate(bin, [
+		Rooms.piece(Rules.Kind.SCARFING, 2, 2, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.KILN, 5, 2, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.BELT, 6, 2, Rules.Dir.SOUTH),
+		Rooms.piece(Rules.Kind.BELT, 7, 2, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.BELT, 6, 3, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.PRESS, 5, 3, Rules.Dir.WEST),
+	])
+	check(int(pressed.counts[Rules.Mat.INGOT]) == 0 and int(pressed.counts[Rules.Mat.PLATE]) == 118 and not pressed.success, "pressing every ingot misses the scarfing bin (%s)" % pressed.text)
+	var held_room: Dictionary = Rooms.all()[559]
+	var waiting: Dictionary = World.simulate(held_room, held_room.solution, 2)
+	var leaving: Dictionary = World.simulate(held_room, held_room.solution, 3)
+	var finished: Dictionary = World.simulate(held_room, held_room.solution)
+	var belt_early: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.BELT), 2)
+	check(waiting.world.machines[Vector2i(2, 2)].hold == Rules.Mat.ORE and waiting.trace.is_empty(), "scarfing hold keeps the first ore through the empty tick")
+	check(leaving.world.machines[Vector2i(2, 2)].hold < 0 and _trace(leaving) == "3:2,5:2", "scarfing hold leaves on the arrival tick and the cell is empty, got %s" % _trace(leaving))
+	check(belt_early.world.machines[Vector2i(6, 2)].hold < 0 and int(belt_early.world.sources[0].pending) == Rules.Mat.ORE, "a belt refuses the ahead arrival, so the first ore stays on the source")
+	check(int(finished.counts[Rules.Mat.INGOT]) == 29 and int(finished.counts[Rules.Mat.PLATE]) == 30, "scarfing hold feeds the kiln and the plate bin (%s)" % finished.text)
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.CHASING)).quota_ok, "scarfing hold's chasing misses because the ore steps off the board")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.BALLPEEN)).quota_ok, "scarfing hold's ballpeen misses because the ore does not step through the second behind source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.FLUTING)).quota_ok, "scarfing hold's fluting misses because the ore goes right onto the plate bin")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.ROUNDER)).quota_ok, "scarfing hold's rounder misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.STAKE)).quota_ok, "scarfing hold's stake misses because the ore does not step through the second right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.EMBOSSING)).quota_ok, "scarfing hold's embossing misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.PLANISHING)).quota_ok, "scarfing hold's planishing misses because the ore does not step through the second right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.RAISING)).quota_ok, "scarfing hold's raising misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.HARDIE)).quota_ok, "scarfing hold's hardie misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.STRAIGHTPEEN)).quota_ok, "scarfing hold's straightpeen misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.SETHAMMER)).quota_ok, "scarfing hold's sethammer misses because the ore does not step through the second behind source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.BREAST)).quota_ok, "scarfing hold's breast misses because the ore does not step through the second behind source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.CROSSPEEN)).quota_ok, "scarfing hold's crosspeen misses because the ore does not step through the second right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.HEADER)).quota_ok, "scarfing hold's header misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.CREASER)).quota_ok, "scarfing hold's creaser misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.ANVIL)).quota_ok, "scarfing hold's anvil misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.PUNCH)).quota_ok, "scarfing hold's punch misses because the ore does not step through the second right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.MANDREL)).quota_ok, "scarfing hold's mandrel misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.PRITCHEL)).quota_ok, "scarfing hold's pritchel misses because the ore does not step through the second right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.SINKING)).quota_ok, "scarfing hold's sinking misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.UPSETTING)).quota_ok, "scarfing hold's upsetting misses because the plate goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SCARFING, Rules.Kind.DRAWING)).quota_ok, "scarfing hold's drawing misses because the ore goes left into the wall")
