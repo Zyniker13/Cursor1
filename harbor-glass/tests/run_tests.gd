@@ -140,6 +140,8 @@ func _run() -> void:
 	test_cymatium_book()
 	test_regula_rule()
 	test_regula_book()
+	test_apophyge_rule()
+	test_apophyge_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -345,7 +347,8 @@ func test_charts() -> void:
 	check(Charts.dentil().size() == 8, "dentil adds eight charts")
 	check(Charts.cymatium().size() == 8, "cymatium adds eight charts")
 	check(Charts.regula().size() == 8, "regula adds eight charts")
-	check(book.size() == 478, "four hundred seventy-eight charts")
+	check(Charts.apophyge().size() == 8, "apophyge adds eight charts")
+	check(book.size() == 486, "four hundred eighty-six charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -463,6 +466,8 @@ func test_charts() -> void:
 	check(str(book[469]["id"]) == "470" and str(book[469]["title"]) == "The Cymatium Line", "chart 470 stays the cymatium capstone")
 	check(str(book[470]["title"]) == "The Dry Regula", "chart 471 opens the regula")
 	check(str(book[477]["id"]) == "478" and str(book[477]["title"]) == "The Regula Line", "chart 478 stays the regula capstone")
+	check(str(book[478]["title"]) == "The Dry Apophyge", "chart 479 opens the apophyge")
+	check(str(book[485]["id"]) == "486" and str(book[485]["title"]) == "The Apophyge Line", "chart 486 stays the apophyge capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -14893,6 +14898,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.cymatium_passes(rot, dir)
 		"regula":
 			return Tracer.regula_passes(rot, dir)
+		"apophyge":
+			return Tracer.apophyge_passes(rot, dir)
 		_:
 			return false
 
@@ -15030,6 +15037,119 @@ func _expect_reed_misses(chart: Dictionary) -> void:
 
 
 func _expect_reed_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func test_apophyge_rule() -> void:
+	check(Tracer.apophyge_passes(0, "S") and Tracer.apophyge_passes(0, "E") and not Tracer.apophyge_passes(0, "N") and not Tracer.apophyge_passes(0, "W"), "a dry north apophyge passes south and east")
+	check(Tracer.apophyge_passes(90, "S") and Tracer.apophyge_passes(90, "W") and not Tracer.apophyge_passes(90, "N") and not Tracer.apophyge_passes(90, "E"), "one click faces the dry apophyge east and only south and west pass")
+	check(not (Tracer.apophyge_passes(180, "S") and Tracer.apophyge_passes(180, "E")), "a dry south apophyge does not pass the north pair")
+	check(Tracer.apophyge_flood_passes(0, "S") and Tracer.apophyge_flood_passes(0, "W") and not Tracer.apophyge_flood_passes(0, "N") and not Tracer.apophyge_flood_passes(0, "E"), "a flooded north apophyge passes south and west")
+	check(Tracer.apophyge_flood_passes(90, "W") and Tracer.apophyge_flood_passes(90, "N") and not Tracer.apophyge_flood_passes(90, "E") and not Tracer.apophyge_flood_passes(90, "S"), "one click faces the flooded apophyge east and only west and north pass")
+	check(Tracer.apophyge_flood_passes(180, "N") and Tracer.apophyge_flood_passes(180, "E") and not Tracer.apophyge_flood_passes(180, "S") and not Tracer.apophyge_flood_passes(180, "W"), "a flooded south apophyge passes north and east")
+	var flood_differs := false
+	var dry_share := false
+	var flood_share := false
+	for dir in ["N", "E", "S", "W"]:
+		if Tracer.apophyge_passes(0, dir) != Tracer.apophyge_flood_passes(0, dir):
+			flood_differs = true
+		if Tracer.apophyge_passes(0, dir) != Tracer.apophyge_passes(180, dir):
+			dry_share = true
+		if Tracer.apophyge_flood_passes(0, dir) != Tracer.apophyge_flood_passes(180, dir):
+			flood_share = true
+	check(flood_differs, "the flooded apophyge set is not the dry set")
+	check(dry_share, "opposite dry apophyge facings do not share that set")
+	check(flood_share, "opposite flooded apophyge facings do not share that set")
+	check(not (Tracer.apophyge_flood_passes(0, "N") and Tracer.apophyge_flood_passes(0, "W") and not Tracer.apophyge_flood_passes(0, "S")), "a flooded north apophyge is not a flooded north regula")
+	check(Tracer.regula_passes(0, "S") and Tracer.regula_passes(0, "E") and Tracer.cymatium_passes(0, "S") and Tracer.torus_passes(0, "S") and not Tracer.regula_passes(0, "N"), "a dry torus, a dry cymatium, and a dry regula still pass the same south and east")
+	check(Tracer.regula_flood_passes(0, "N") and Tracer.regula_flood_passes(0, "W") and not Tracer.regula_flood_passes(0, "S"), "a flooded regula still passes north and west")
+	check(not Tracer.thumb_passes(0, "S") and Tracer.thumb_flood_passes(0, "S") and Tracer.thumb_flood_passes(0, "W") and not Tracer.thumb_flood_passes(0, "N"), "a flooded thumb still passes south and west and stays shut while dry")
+	check(Tracer.dentil_passes(0, "S") and Tracer.dentil_passes(0, "W") and not Tracer.dentil_passes(0, "E"), "a dry north dentil still passes south and west")
+	check(Tracer.ogee_passes(0, "S") and Tracer.ogee_passes(0, "W") and not Tracer.ogee_passes(0, "E"), "a dry north ogee still passes south and west")
+
+
+func test_apophyge_book() -> void:
+	var book := Charts.apophyge()
+	check(book.size() == 8, "the apophyge book has eight charts")
+	var titles := ["The Dry Apophyge", "The Turned Apophyge", "The West Dentil", "The North Gutta", "The Stopped Roll", "The Dark Thumb", "The Halted Reed", "The Apophyge Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.APOPHYGE, "chart %s belongs to the apophyge" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		_expect_apophyge_misses(chart)
+		_expect_apophyge_rotations(chart)
+	check(str(book[0]["teach"]).to_lower().contains("torus") and str(book[0]["teach"]).to_lower().contains("cymatium") and str(book[0]["teach"]).to_lower().contains("regula"), "chart 479 names the torus, the cymatium, and the regula")
+	check(str(book[0]["teach"]).to_lower().contains("no straight dry set"), "chart 479 says no straight dry set remains")
+	check(str(book[2]["teach"]).to_lower().contains("dentil"), "chart 481 names the dentil")
+	check(str(book[3]["teach"]).to_lower().contains("gutta"), "chart 482 names the gutta")
+	check(str(book[4]["teach"]).to_lower().contains("roll"), "chart 483 names the roll")
+	check(str(book[5]["teach"]).to_lower().contains("thumb"), "chart 484 names the thumb")
+	check(str(book[6]["teach"]).to_lower().contains("reed"), "chart 485 names the reed")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("torus") and line_teach.contains("cymatium") and line_teach.contains("regula") and line_teach.contains("dentil") and line_teach.contains("staff") and line_teach.contains("billet") and line_teach.contains("reglet") and line_teach.contains("baguette") and line_teach.contains("necking") and line_teach.contains("listel") and line_teach.contains("annulet") and line_teach.contains("echinus") and line_teach.contains("rebate") and line_teach.contains("abacus") and line_teach.contains("throat"), "chart 486 names the torus, the cymatium, the regula, the dentil, the staff, the billet, the reglet, the baguette, the necking, the listel, the annulet, the echinus, the rebate, the abacus, and the throat")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the apophyge line keeps the hull dark")
+	var flood: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	flood["tide_index"] = 1
+	var flood_trace: Dictionary = Tracer.trace(line, flood)
+	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the apophyge hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_apophyge_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	for rot in [0, 90, 180, 270]:
+		if rot == sol_rot:
+			_expect_apophyge_same(chart, "O", "apophyge", rot, "chart %s apophyge rotation %d is the dry solution" % [str(chart["id"]), rot])
+		else:
+			_expect_apophyge_miss(chart, "O", "apophyge", rot, "chart %s apophyge rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_apophyge_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _apophyge_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_apophyge_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_apophyge_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 7, "chart %s shares its dry docks with seven earlier rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _apophyge_same_dry(kind: String, rot: int, apophyge_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.apophyge_passes(apophyge_rot, dir):
+			return false
+	return true
+
+
+func _expect_apophyge_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_apophyge_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
 	var copy: Dictionary = chart.duplicate(true)
 	_retarget(copy, piece_id, kind, rot)
 	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
@@ -17120,8 +17240,46 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "471", "Regula returns to The Dry Regula")
 	check(_chart_row_fits(main.regula_grid, main._side), "the regula chart row fits in the window")
+	regula_rect = main.regula_book_button.get_global_rect()
+	var apophyge_rect: Rect2 = main.apophyge_book_button.get_global_rect()
+	var apophyge_side: Rect2 = main._side.get_global_rect()
+	check(apophyge_side.grow(1.0).encloses(apophyge_rect), "the apophyge book button sits inside the side panel")
+	check(not apophyge_rect.intersects(regula_rect), "the apophyge book button stays off the regula")
+	check(apophyge_rect.size.x + 0.5 >= main.apophyge_book_button.get_minimum_size().x, "the apophyge label has room")
+	check(regula_rect.size.x + 0.5 >= main.regula_book_button.get_minimum_size().x, "the regula label still has room beside the apophyge")
+	main.unlocked[478] = false
+	main._refresh_chrome()
+	check(main.apophyge_book_button.disabled, "the apophyge stays locked until the regula line is held")
+	main.unlocked[477] = true
+	check(main.select_chart(477), "chart 478 opens when unlocked")
+	check(main.apophyge_book_button.disabled, "opening the regula line does not unlock the apophyge")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[478], "holding the regula line opens the apophyge")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "479", "next chart from the regula line enters The Dry Apophyge")
+	check(main.apophyge_grid.visible and not main.regula_grid.visible and not main.cymatium_grid.visible, "the apophyge grid opens with The Dry Apophyge")
+	check(str(main.harbor_label.text) == Charts.APOPHYGE, "the harbor name follows the apophyge")
+	check(str(main.tide_readout.text).to_lower().contains("apophyge"), "chart 479 names the apophyge in the water readout")
+	var apophyge_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 479 starts facing east")
+	_click_cell(main, apophyge_cell.x, apophyge_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the apophyge from east to south")
+	var apophyge_status := str(main.status_label.text).to_lower()
+	check(apophyge_status.contains("opposite") and apophyge_status.contains("next clockwise") and apophyge_status.contains("counterclockwise"), "the apophyge says the opposite and the next clockwise heading pass while dry, and the counterclockwise heading passes under water")
+	_click_cell(main, apophyge_cell.x, apophyge_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the apophyge west")
+	_click_cell(main, apophyge_cell.x, apophyge_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the apophyge north")
+	_click_cell(main, apophyge_cell.x, apophyge_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the east facing")
+	main._on_book_pressed(60)
+	await process_frame
+	check(str(main.chart["id"]) == "479", "Apophyge returns to The Dry Apophyge")
+	check(_chart_row_fits(main.apophyge_grid, main._side), "the apophyge chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -17238,8 +17396,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# A dentil has four facings. Dry, the opposite and the counterclockwise heading pass. Flooded, the facing and the opposite pass.
 	# A cymatium has four facings. Dry, the opposite and the next clockwise heading pass. Flooded, the facing and the next clockwise heading pass. Opposite facings do not share either set.
 	# A regula has four facings. Dry, the opposite and the next clockwise heading pass. Flooded, the facing and the next counterclockwise heading pass. Opposite facings do not share either set. No straight dry set is still unused.
+	# An apophyge has four facings. Dry, the opposite and the next clockwise heading pass. Flooded, the opposite and the next counterclockwise heading pass. Opposite facings do not share either set. No straight dry set is still unused.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]

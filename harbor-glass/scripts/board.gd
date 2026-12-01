@@ -339,6 +339,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_cymatium(at, rot)
 		"regula":
 			_draw_regula(at, rot)
+		"apophyge":
+			_draw_apophyge(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2481,6 +2483,40 @@ func _regula_band(center: Vector2, dir: String, mark: Color) -> void:
 	var at := center + outward * cell * 0.16
 	var span := cell * 0.16
 	draw_line(at - side * span, at + side * span, mark, 4.0)
+
+func _draw_apophyge(at: Vector2i, rot: int) -> void:
+	# A concave curve on each open heading. Dry, one curve on the opposite and
+	# one on the clockwise side. Flooded, a curve on the opposite and one on
+	# the counterclockwise side.
+	var center := _center(at)
+	var facing := Tracer.apophyge_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	if flooded:
+		_apophyge_curve(center, Tracer.rotate_dir(facing, 2), mark)
+		_apophyge_curve(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_apophyge_curve(center, Tracer.rotate_dir(facing, 2), mark)
+	_apophyge_curve(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _apophyge_curve(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	var angle := PI * 0.5
+	match dir:
+		"N":
+			outward = Vector2.UP
+			angle = -PI * 0.5
+		"E":
+			outward = Vector2.RIGHT
+			angle = 0.0
+		"S":
+			outward = Vector2.DOWN
+			angle = PI * 0.5
+		_:
+			outward = Vector2.LEFT
+			angle = PI
+	var at := center + outward * cell * 0.18
+	draw_arc(at, cell * 0.12, angle - 0.7, angle + 0.7, 8, mark, 2.0)
 
 func _scotia_post(center: Vector2, dir: String, sx: float, sy: float, reach: float, thick: float, pocket: float) -> Rect2:
 	if dir == "N" or dir == "S":
