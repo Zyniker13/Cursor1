@@ -7,7 +7,7 @@ Playable slices, Godot 4. Steam packaging comes later.
 - [Dispatch](dispatch/) — a parcel-routing puzzle through the fairlead
 - [Night Stamp](night-stamp/) — a border-desk deckbuilder through the communion bell
 - [Orchard Surge](orchard-surge/) — a dark-orchard wave game through night 71
-- [Lantern Census](lantern-census/) — a fifty-six-floor map survey through the Cubiculum
+- [Lantern Census](lantern-census/) — a fifty-seven-floor map survey through the Hypogeum
 - [Lowball](lowball/) — a sixty-six-week thirty-three-club circle through Siltfen Sandpipers
 - [Casework](casework/) — a seventy-five-case deduction board through the pelta
 - [Lampblack](lampblack/) — turn-based museum stealth through the osnaburg
