@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Forty-seven wings of the closed museum. Each solution is a list of actions the rules
+## Forty-eight wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -151,6 +151,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 272
 	elif wing == "Seersucker Wing":
 		wing_number = number - 278
+	elif wing == "Gingham Wing":
+		wing_number = number - 284
 	return {
 		"number": number,
 		"wing": wing,
@@ -227,6 +229,7 @@ static func _all() -> Array:
 	puzzles.append_array(_broadcloth_wing())
 	puzzles.append_array(_chambray_wing())
 	puzzles.append_array(_seersucker_wing())
+	puzzles.append_array(_gingham_wing())
 	return puzzles
 
 
@@ -5475,5 +5478,118 @@ static func _seersucker_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Seersucker Wing"
+		),
+	]
+
+static func _gingham_wing() -> Array:
+	return [
+		_puzzle(
+			285,
+			"The Dark Gingham",
+			"This room is about the rule that the gingham starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G{.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
+		),
+		_puzzle(
+			286,
+			"The Hidden Gingham",
+			"This room is about the rule that the guard does not see a lit tile through the dark gingham.",
+			PackedStringArray([
+				"#########",
+				"#G{.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..{....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
+		),
+		_puzzle(
+			287,
+			"The Passed Square",
+			"This room is about the rule that a second lamp's light passes through the dark gingham.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G{.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
+		),
+		_puzzle(
+			288,
+			"The Open Gingham",
+			"This room is about the rule that a guard can enter the dark gingham.",
+			PackedStringArray([
+				"##########",
+				"#G{.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
+		),
+		_puzzle(
+			289,
+			"The Checked Step",
+			"This room is about the rule that the early step onto the dark gingham succeeds and the gingham stays dark.",
+			PackedStringArray([
+				"#########",
+				"#G{.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
+		),
+		_puzzle(
+			290,
+			"The Last Gingham",
+			"This room is about the rule that the leaving step succeeds and the gingham lights.",
+			PackedStringArray([
+				"#########",
+				"#G{.....#",
+				"#..#....#",
+				"#.{GS...#",
+				"#X......#",
+				"#.{.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
 		),
 	]
