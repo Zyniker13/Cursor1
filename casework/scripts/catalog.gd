@@ -97,8 +97,9 @@ const Foilage = preload("res://scripts/foilage.gd")
 const Mouchette = preload("res://scripts/mouchette.gd")
 const Soufflet = preload("res://scripts/soufflet.gd")
 const Dagger = preload("res://scripts/dagger.gd")
+const Vesica = preload("res://scripts/vesica.gd")
 
-const CASES: Array = [SpareKey, RehearsalScore, GiltStamp, FerryBell, WeatherSlate, LoomShuttle, HiveSmoker, GlassPontil, PressProof, AssayCup, KilnChalk, TideLedger, NightBell, SaltMark, WickTrim, GlassAnneal, OrchardGraft, DyeVat, TarKettle, CorkPress, NetLoft, CaskHoop, LinenFold, Dovetail, Mortise, Rebate, Housing, Tenon, Bridle, Dado, Spline, Mitre, Lap, Scarf, Finger, Haunch, Dowel, Tongue, Quirk, Chamfer, Scotia, Cyma, Cavetto, Reed, Annulet, Hood, Listel, Abacus, Girdle, Reglet, Gutta, Mutule, Modillion, Taenia, Apophyge, Trochilus, Talon, Bellcast, Metope, Triglyph, Regula, Bowtell, Cable, Chevron, Volute, Helix, Guilloche, Fret, Meander, Interlace, Diaper, Knotwork, Strapwork, Basketwork, Pelta, Rinceau, Palmette, Patera, Rosette, Roundel, Boss, Medallion, Cartouche, Quatrefoil, Cinquefoil, Sexfoil, Heptfoil, Octofoil, Multifoil, Polyfoil, Nonfoil, Unifoil, Foilwork, Foilage, Mouchette, Soufflet, Dagger]
+const CASES: Array = [SpareKey, RehearsalScore, GiltStamp, FerryBell, WeatherSlate, LoomShuttle, HiveSmoker, GlassPontil, PressProof, AssayCup, KilnChalk, TideLedger, NightBell, SaltMark, WickTrim, GlassAnneal, OrchardGraft, DyeVat, TarKettle, CorkPress, NetLoft, CaskHoop, LinenFold, Dovetail, Mortise, Rebate, Housing, Tenon, Bridle, Dado, Spline, Mitre, Lap, Scarf, Finger, Haunch, Dowel, Tongue, Quirk, Chamfer, Scotia, Cyma, Cavetto, Reed, Annulet, Hood, Listel, Abacus, Girdle, Reglet, Gutta, Mutule, Modillion, Taenia, Apophyge, Trochilus, Talon, Bellcast, Metope, Triglyph, Regula, Bowtell, Cable, Chevron, Volute, Helix, Guilloche, Fret, Meander, Interlace, Diaper, Knotwork, Strapwork, Basketwork, Pelta, Rinceau, Palmette, Patera, Rosette, Roundel, Boss, Medallion, Cartouche, Quatrefoil, Cinquefoil, Sexfoil, Heptfoil, Octofoil, Multifoil, Polyfoil, Nonfoil, Unifoil, Foilwork, Foilage, Mouchette, Soufflet, Dagger, Vesica]
 
 
 static func all() -> Array:
