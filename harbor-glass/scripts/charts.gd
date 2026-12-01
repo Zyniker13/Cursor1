@@ -17,7 +17,7 @@ class_name ChartBook
 # The Corona holds eight more. The Bead holds eight more. The Quirk holds eight more.
 # The Cyma holds eight more. The Fascia holds eight more. The Soffit holds eight more.
 # The Drip holds eight more. The Beak holds eight more. The Hood holds eight more.
-# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds eight more. The Modillion holds eight more. The Triglyph holds the last eight.
+# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds eight more. The Modillion holds eight more. The Triglyph holds eight more. The Acroterion holds the last eight.
 # Piece rotations are degrees. Mirrors and panes use 0 or 90 (the other two
 # facings repeat). Prisms use 0, 90, 180, and 270. A stain uses 0 for red and
 # 90 for blue, and that number is a color, not a facing. A vane uses 0, 90,
@@ -741,6 +741,7 @@ const PLINTH := "The Plinth"
 const MUTULE := "The Mutule"
 const MODILLION := "The Modillion"
 const TRIGLYPH := "The Triglyph"
+const ACROTERION := "The Acroterion"
 
 static func all() -> Array:
 	var book: Array = []
@@ -809,6 +810,7 @@ static func all() -> Array:
 	book.append_array(mutule())
 	book.append_array(modillion())
 	book.append_array(triglyph())
+	book.append_array(acroterion())
 	return book
 
 
@@ -1070,6 +1072,10 @@ static func modillion() -> Array:
 
 static func triglyph() -> Array:
 	return [chart_511(), chart_512(), chart_513(), chart_514(), chart_515(), chart_516(), chart_517(), chart_518()]
+
+
+static func acroterion() -> Array:
+	return [chart_519(), chart_520(), chart_521(), chart_522(), chart_523(), chart_524(), chart_525(), chart_526()]
 
 static func chart_1() -> Dictionary:
 	# One mirror. "/" sends the eastbound beam north into the dock.
@@ -16879,6 +16885,151 @@ static func chart_518() -> Dictionary:
 		"The Triglyph Line",
 		"Leave the tide below the triglyph. While it is dry, north and south pass, and east and west stop. No unused dry set remains, and no unused flooded set remains. Every heading except the clockwise one is already used. A dry fascia and a dry beak pass north, south, and west. A dry modillion, a dry ovolo, and a dry hood pass east, south, and west. A dry mutule passes only south and east. A dry plinth passes only south and east. A dry apophyge passes only south and east. A dry regula passes only south and east. A dry cymatium passes only south and east. A dry threshold passes only south. A dry baguette stops every heading. A dry cill passes north and south. A dry mullion passes north and south. A dry jamb passes north and south while it faces north. A dry corona passes north and south while it faces east. A dry larmier passes north and south while it faces east. A dry architrave passes north and south while it faces east. A flooded reed passes every heading and stays shut while dry. A flooded north modillion passes north, east, and west. A flooded north mutule passes east, south, and west. A flooded north threshold passes north, east, and west. A flooded north baguette passes north, east, and west. A flooded north plinth passes north and south. A flooded north hood passes only north. High water passes every heading and lights the hull.",
 		"The dry line stands on the triglyph. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func _acroterion(id: String, name: String, x: int, y: int, start_rot: int, sol_rot: int) -> Dictionary:
+	return {
+		"id": id,
+		"name": name,
+		"kind": "acroterion",
+		"movable": false,
+		"sockets": [{"id": "a", "x": x, "y": y}],
+		"start_socket": "a",
+		"start_rot": start_rot,
+		"solution_socket": "a",
+		"solution_rot": sol_rot,
+	}
+
+
+static func _acroterion_chart(id: String, title: String, teach: String, win: String, start_rot: int, sol_rot: int) -> Dictionary:
+	# Every dry facing passes every heading, so the chart opens under water.
+	# High water lights the hull and leaves the south and west docks dark.
+	var lanterns: Array = [
+		_lantern("Ls", 4, 1, "S", "red"),
+		_lantern("Ln", 4, 7, "N", "white"),
+		_lantern("Le", 0, 4, "E", "blue"),
+		_lantern("Lw", 6, 4, "W", "red"),
+		_lantern("Lh", 7, 1, "S", "white"),
+	]
+	return {
+		"id": id,
+		"title": title,
+		"harbor": ACROTERION,
+		"win": win,
+		"teach": teach,
+		"cols": 9,
+		"rows": 8,
+		"tide_phases": [0, 4],
+		"start_tide_index": 1,
+		"solution_tide_index": 0,
+		"obstacles": [],
+		"lanterns": lanterns,
+		"docks": [
+			_dock("Nd", 4, 3, "white", true, false),
+			_dock("Kb", 3, 1, "blue", false, true),
+			_dock("Ks", 4, 5, "red", true, false),
+			_dock("Ke", 5, 4, "blue", true, false),
+			_dock("Kw", 2, 4, "red", true, false),
+		],
+		"boats": [
+			_boat("Hb", 8, 3),
+		],
+		"fixtures": [
+			_fixture("Ma", "tide_mirror", 7, 4, 90),
+			_fixture("Mb", "tide_mirror", 8, 4, 0),
+		],
+		"pieces": [
+			_acroterion("O", "Acroterion", 4, 4, start_rot, sol_rot),
+		],
+	}
+
+
+static func chart_519() -> Dictionary:
+	return _acroterion_chart(
+		"519",
+		"The Dry Acroterion",
+		"Lower the tide. While it is dry, every heading passes. While it is flooded, north and east pass, and south and west stop. No molding already owns that pair. A dry lintel passes every heading and stays shut under water. A flooded listel passes north and east and stays shut while dry. A dry cill passes only north and south. A dry mullion passes only north and south. A dry reed stops every heading. A flooded reed passes every heading. High water passes only north and east and lights the hull.",
+		"The dry acroterion lights every dock. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_520() -> Dictionary:
+	return _acroterion_chart(
+		"520",
+		"The Turned Acroterion",
+		"Lower the tide. A quarter turn still passes every heading while the acroterion is dry. Under water, east and south pass, and north and west stop.",
+		"The turned acroterion still lights every dock once the tide falls. The hull stays dark.",
+		0,
+		90
+	)
+
+
+static func chart_521() -> Dictionary:
+	return _acroterion_chart(
+		"521",
+		"The Spare Lintel",
+		"Lower the tide. A dry lintel already passes every heading. A flooded lintel stops every heading, so the north and east docks stay dark.",
+		"The dry acroterion lights every dock. The hull stays dark.",
+		270,
+		0
+	)
+
+
+static func chart_522() -> Dictionary:
+	return _acroterion_chart(
+		"522",
+		"The Pale Listel",
+		"Lower the tide. A flooded listel passes north and east. A dry listel stops every heading, so the south and west docks stay dark.",
+		"The dry acroterion lights every dock. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_523() -> Dictionary:
+	return _acroterion_chart(
+		"523",
+		"The Quiet Cymatium",
+		"Lower the tide. A flooded north cymatium passes north and east. A dry cymatium passes only south and east, so the north and west docks stay dark.",
+		"The dry acroterion lights every dock. The hull stays dark.",
+		270,
+		0
+	)
+
+
+static func chart_524() -> Dictionary:
+	return _acroterion_chart(
+		"524",
+		"The Far Astragal",
+		"Lower the tide. A dry astragal passes only north and east, so the south and west docks stay dark. A flooded astragal stops every heading.",
+		"The dry acroterion lights every dock. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_525() -> Dictionary:
+	return _acroterion_chart(
+		"525",
+		"The Dim Cill",
+		"Lower the tide. A dry cill passes only north and south, so the east and west docks stay dark. A flooded north cill passes only east and west. A dry fascia passes north, south, and west. A dry beak passes north, south, and west. A dry ovolo passes east, south, and west. A dry hood passes east, south, and west.",
+		"The dry acroterion lights every dock. The hull stays dark.",
+		270,
+		0
+	)
+
+
+static func chart_526() -> Dictionary:
+	return _acroterion_chart(
+		"526",
+		"The Acroterion Line",
+		"Lower the tide. While it is dry, every heading passes. While it is flooded, north and east pass, and south and west stop. No unused dry set remains, and no unused flooded set remains. No molding already owns that pair. It is not the triglyph pair, and it is not the modillion pair. A dry lintel passes every heading and stays shut under water. A flooded listel passes north and east. A flooded north cymatium passes north and east. A dry cill passes only north and south. A dry mullion passes only north and south. A dry reed stops every heading. A flooded reed passes every heading. A dry fascia passes north, south, and west. A dry beak passes north, south, and west. A dry ovolo passes east, south, and west. A dry hood passes east, south, and west. A dry threshold passes only south. A dry baguette stops every heading. A flooded north threshold passes north, east, and west. A flooded north baguette passes north, east, and west. High water lights the hull.",
+		"The dry line stands on the acroterion. The hull stays dark.",
 		90,
 		0
 	)

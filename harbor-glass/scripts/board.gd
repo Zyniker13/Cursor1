@@ -349,6 +349,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_modillion(at, rot)
 		"triglyph":
 			_draw_triglyph(at, rot)
+		"acroterion":
+			_draw_acroterion(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2646,6 +2648,40 @@ func _draw_triglyph(at: Vector2i, rot: int) -> void:
 		return
 	_triglyph_tick(center, facing, mark)
 	_triglyph_tick(center, Tracer.rotate_dir(facing, 2), mark)
+
+func _draw_acroterion(at: Vector2i, rot: int) -> void:
+	# A pediment finial. Dry marks sit on every heading. Flooded marks sit on
+	# the facing and the next clockwise heading.
+	var center := _center(at)
+	var facing := Tracer.acroterion_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var peak := center + Vector2(0, -cell * 0.22)
+	var left := center + Vector2(-cell * 0.22, cell * 0.08)
+	var right := center + Vector2(cell * 0.22, cell * 0.08)
+	draw_line(left, peak, mark, 2.0)
+	draw_line(peak, right, mark, 2.0)
+	draw_line(left, right, mark, 2.0)
+	draw_line(peak, peak + Vector2(0, -cell * 0.1), mark, 2.0)
+	if flooded:
+		_acroterion_tick(center, facing, mark)
+		_acroterion_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		return
+	for turn in [0, 1, 2, -1]:
+		_acroterion_tick(center, Tracer.rotate_dir(facing, turn), mark)
+
+func _acroterion_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.2, center + outward * cell * 0.3, mark, 2.0)
 
 func _triglyph_tick(center: Vector2, dir: String, mark: Color) -> void:
 	var outward := Vector2.DOWN

@@ -150,6 +150,8 @@ func _run() -> void:
 	test_modillion_book()
 	test_triglyph_rule()
 	test_triglyph_book()
+	test_acroterion_rule()
+	test_acroterion_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -360,7 +362,8 @@ func test_charts() -> void:
 	check(Charts.mutule().size() == 8, "mutule adds eight charts")
 	check(Charts.modillion().size() == 8, "modillion adds eight charts")
 	check(Charts.triglyph().size() == 8, "triglyph adds eight charts")
-	check(book.size() == 518, "five hundred eighteen charts")
+	check(Charts.acroterion().size() == 8, "acroterion adds eight charts")
+	check(book.size() == 526, "five hundred twenty-six charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -488,6 +491,8 @@ func test_charts() -> void:
 	check(str(book[509]["id"]) == "510" and str(book[509]["title"]) == "The Modillion Line", "chart 510 stays the modillion capstone")
 	check(str(book[510]["title"]) == "The Dry Triglyph", "chart 511 opens the triglyph")
 	check(str(book[517]["id"]) == "518" and str(book[517]["title"]) == "The Triglyph Line", "chart 518 stays the triglyph capstone")
+	check(str(book[518]["title"]) == "The Dry Acroterion", "chart 519 opens the acroterion")
+	check(str(book[525]["id"]) == "526" and str(book[525]["title"]) == "The Acroterion Line", "chart 526 stays the acroterion capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -586,6 +591,8 @@ func test_charts() -> void:
 			_check_cill_axis_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "triglyph"):
 			_check_triglyph_axis_clears(chart, clears, solved)
+		elif _chart_has_kind(chart, "acroterion"):
+			_check_acroterion_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "architrave"):
 			_check_architrave_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "archivolt"):
@@ -12056,6 +12063,21 @@ func _check_triglyph_axis_clears(chart: Dictionary, clears: Array, solved: Dicti
 	check(authored, "chart %s authored solution is one open-axis facing" % id)
 
 
+func _check_acroterion_clears(chart: Dictionary, clears: Array, solved: Dictionary) -> void:
+	var id := str(chart["id"])
+	check(clears.size() == 4, "chart %s clears on every dry facing (found %d)" % [id, clears.size()])
+	var facings := {}
+	var authored := false
+	for raw_clear in clears:
+		var clearing: Dictionary = raw_clear
+		check(int(clearing["tide_index"]) == 0, "chart %s clear stays at low water" % id)
+		facings[int(clearing["pieces"]["O"]["rot"])] = true
+		if _same_solution(chart, clearing, solved):
+			authored = true
+	check(facings.has(0) and facings.has(90) and facings.has(180) and facings.has(270), "chart %s every dry facing clears" % id)
+	check(authored, "chart %s authored solution is one dry facing" % id)
+
+
 func test_cill_rule() -> void:
 	check(Tracer.norm_rot("cill", 0) == 0 and Tracer.norm_rot("cill", 90) == 90 and Tracer.norm_rot("cill", 180) == 180 and Tracer.norm_rot("cill", 270) == 270, "a cill keeps each quarter turn")
 	check(Tracer.turn_rot("cill", 0) == 90 and Tracer.turn_rot("cill", 270) == 0, "clicking a cill walks the facing")
@@ -14961,6 +14983,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.modillion_passes(rot, dir)
 		"triglyph":
 			return Tracer.triglyph_passes(rot, dir)
+		"acroterion":
+			return Tracer.acroterion_passes(rot, dir)
 		_:
 			return false
 
@@ -15512,6 +15536,113 @@ func _expect_triglyph_same(chart: Dictionary, piece_id: String, kind: String, ro
 
 
 func _expect_triglyph_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func test_acroterion_rule() -> void:
+	check(Tracer.acroterion_passes(0, "N") and Tracer.acroterion_passes(0, "E") and Tracer.acroterion_passes(0, "S") and Tracer.acroterion_passes(0, "W"), "a dry north acroterion passes north, east, south, and west")
+	check(Tracer.acroterion_passes(90, "N") and Tracer.acroterion_passes(90, "E") and Tracer.acroterion_passes(90, "S") and Tracer.acroterion_passes(90, "W"), "a dry east acroterion still passes every heading")
+	check(Tracer.acroterion_flood_passes(0, "N") and Tracer.acroterion_flood_passes(0, "E") and not Tracer.acroterion_flood_passes(0, "S") and not Tracer.acroterion_flood_passes(0, "W"), "a flooded north acroterion passes north and east and stops south and west")
+	check(Tracer.acroterion_flood_passes(90, "E") and Tracer.acroterion_flood_passes(90, "S") and not Tracer.acroterion_flood_passes(90, "N") and not Tracer.acroterion_flood_passes(90, "W"), "one click faces the flooded acroterion east and only east and south pass")
+	check(_kind_dry_passes("lintel", 0, "N") and _kind_dry_passes("lintel", 0, "E") and _kind_dry_passes("lintel", 0, "S") and _kind_dry_passes("lintel", 0, "W"), "a dry lintel already passes every heading")
+	check(not Tracer.listel_passes(0, "N") and Tracer.listel_flood_passes(0, "N") and Tracer.listel_flood_passes(0, "E") and not Tracer.listel_flood_passes(0, "S"), "a flooded listel already passes north and east and stays shut while dry")
+	check(Tracer.cymatium_flood_passes(0, "N") and Tracer.cymatium_flood_passes(0, "E") and not Tracer.cymatium_flood_passes(0, "S") and Tracer.cymatium_passes(0, "S") and Tracer.cymatium_passes(0, "E") and not Tracer.cymatium_passes(0, "N"), "a flooded cymatium already passes north and east while its dry mask is south and east")
+	check(Tracer.acroterion_passes(0, "E") and not Tracer.triglyph_passes(0, "E"), "a dry acroterion passes the heading a dry triglyph stops")
+	check(Tracer.triglyph_flood_passes(0, "S") and Tracer.triglyph_flood_passes(0, "W") and not Tracer.acroterion_flood_passes(0, "S") and not Tracer.acroterion_flood_passes(0, "W"), "the flooded mask is not the triglyph water")
+	check(Tracer.acroterion_passes(0, "N") and not Tracer.modillion_passes(0, "N"), "a dry acroterion passes the heading a dry modillion stops")
+	check(Tracer.modillion_flood_passes(0, "W") and not Tracer.acroterion_flood_passes(0, "W"), "the flooded mask is not the modillion water")
+	check(Tracer.cill_passes(0, "N") and Tracer.cill_passes(0, "S") and not Tracer.cill_passes(0, "E") and not Tracer.cill_passes(0, "W"), "a dry cill misses every heading")
+	check(not (Tracer.cill_flood_passes(0, "N") and Tracer.cill_flood_passes(0, "E") and not Tracer.cill_flood_passes(0, "S") and not Tracer.cill_flood_passes(0, "W")), "a flooded cill misses north and east")
+	check(_kind_dry_passes("mullion", 0, "N") and _kind_dry_passes("mullion", 0, "S") and not _kind_dry_passes("mullion", 0, "E"), "a dry mullion misses every heading")
+	check(not Tracer.reed_passes(0, "N") and not Tracer.reed_passes(0, "E") and not Tracer.reed_passes(0, "S") and not Tracer.reed_passes(0, "W"), "a dry reed misses every heading")
+	check(Tracer.reed_flood_passes(0, "S") and Tracer.reed_flood_passes(0, "W"), "a flooded reed passes more than north and east")
+	check(Tracer.fascia_passes(0, "N") and Tracer.fascia_passes(0, "S") and Tracer.fascia_passes(0, "W") and not Tracer.fascia_passes(0, "E"), "a dry fascia misses every heading")
+	check(Tracer.beak_passes(0, "N") and Tracer.beak_passes(0, "S") and Tracer.beak_passes(0, "W") and not Tracer.beak_passes(0, "E"), "a dry beak misses every heading")
+	check(not Tracer.beak_flood_passes(0, "N") and Tracer.beak_flood_passes(0, "E") and not Tracer.beak_flood_passes(0, "S"), "a flooded beak misses north and east")
+	check(not Tracer.ovolo_passes(0, "N") and Tracer.ovolo_passes(0, "E") and Tracer.ovolo_passes(0, "S") and Tracer.ovolo_passes(0, "W"), "a dry ovolo misses every heading")
+	check(not Tracer.hood_passes(0, "N") and Tracer.hood_flood_passes(0, "N") and not Tracer.hood_flood_passes(0, "E"), "a dry hood misses every heading and a flooded hood misses north and east")
+	check(Tracer.threshold_passes(0, "S") and not Tracer.threshold_passes(0, "N") and not Tracer.threshold_passes(0, "E"), "a dry threshold misses every heading")
+	check(Tracer.threshold_flood_passes(0, "W") and not Tracer.threshold_flood_passes(0, "S"), "a flooded threshold misses north and east")
+	check(not Tracer.baguette_passes(0, "N") and not Tracer.baguette_passes(0, "E"), "a dry baguette misses every heading")
+	check(Tracer.baguette_flood_passes(0, "W") and not Tracer.baguette_flood_passes(0, "S"), "a flooded baguette misses north and east")
+
+
+func test_acroterion_book() -> void:
+	var book := Charts.acroterion()
+	check(book.size() == 8, "the acroterion book has eight charts")
+	var titles := ["The Dry Acroterion", "The Turned Acroterion", "The Spare Lintel", "The Pale Listel", "The Quiet Cymatium", "The Far Astragal", "The Dim Cill", "The Acroterion Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.ACROTERION, "chart %s belongs to the acroterion" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		check(int(chart["start_tide_index"]) == 1, "chart %s opens under water" % str(chart["id"]))
+		_expect_acroterion_misses(chart)
+		_expect_acroterion_rotations(chart)
+	var dry_teach := str(book[0]["teach"]).to_lower()
+	check(dry_teach.contains("lintel") and dry_teach.contains("listel") and dry_teach.contains("cill") and dry_teach.contains("mullion") and dry_teach.contains("reed"), "chart 519 names the lintel, the listel, the cill, the mullion, and the reed")
+	check(str(book[2]["teach"]).to_lower().contains("lintel"), "chart 521 names the lintel")
+	check(str(book[3]["teach"]).to_lower().contains("listel"), "chart 522 names the listel")
+	check(str(book[4]["teach"]).to_lower().contains("cymatium"), "chart 523 names the cymatium")
+	check(str(book[5]["teach"]).to_lower().contains("astragal"), "chart 524 names the astragal")
+	check(str(book[6]["teach"]).to_lower().contains("cill") and str(book[6]["teach"]).to_lower().contains("fascia") and str(book[6]["teach"]).to_lower().contains("hood"), "chart 525 names the cill, the fascia, and the hood")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("cill") and line_teach.contains("mullion") and line_teach.contains("reed") and line_teach.contains("fascia") and line_teach.contains("beak") and line_teach.contains("ovolo") and line_teach.contains("hood") and line_teach.contains("threshold") and line_teach.contains("baguette"), "chart 526 names the moldings that miss")
+	check(line_teach.contains("triglyph") and line_teach.contains("modillion"), "chart 526 names the pairs it does not reuse")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the acroterion line keeps the hull dark")
+	var flood: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	flood["tide_index"] = 1
+	var flood_trace: Dictionary = Tracer.trace(line, flood)
+	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the acroterion hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_acroterion_rotations(chart: Dictionary) -> void:
+	for rot in [0, 90, 180, 270]:
+		_expect_acroterion_same(chart, "O", "acroterion", rot, "chart %s acroterion rotation %d still passes every dry heading" % [str(chart["id"]), rot])
+
+
+func _expect_acroterion_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth", "mutule", "modillion", "triglyph"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _acroterion_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_acroterion_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_acroterion_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 4, "chart %s shares its dry docks with four earlier rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _acroterion_same_dry(kind: String, rot: int, acroterion_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.acroterion_passes(acroterion_rot, dir):
+			return false
+	return true
+
+
+func _expect_acroterion_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_acroterion_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
 	var copy: Dictionary = chart.duplicate(true)
 	_retarget(copy, piece_id, kind, rot)
 	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
@@ -18003,7 +18134,53 @@ func test_smoke() -> void:
 	check(str(main.chart["id"]) == "511", "Triglyph returns to The Dry Triglyph")
 	check(_chart_row_fits(main.triglyph_grid, main._side), "the triglyph chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible, "the weir book still opens")
+	var acroterion_rect: Rect2 = main.acroterion_book_button.get_global_rect()
+	var triglyph_rect_again: Rect2 = main.triglyph_book_button.get_global_rect()
+	var acroterion_side: Rect2 = main._side.get_global_rect()
+	if not acroterion_side.grow(1.0).encloses(acroterion_rect):
+		var acroterion_scroll: ScrollContainer = main._side.get_child(0)
+		acroterion_scroll.scroll_vertical += int(acroterion_rect.end.y - acroterion_side.end.y + 4)
+		await process_frame
+		acroterion_rect = main.acroterion_book_button.get_global_rect()
+		triglyph_rect_again = main.triglyph_book_button.get_global_rect()
+	check(acroterion_side.grow(1.0).encloses(acroterion_rect), "the acroterion book button sits inside the side panel")
+	check(not acroterion_rect.intersects(triglyph_rect_again), "the acroterion book button stays off the triglyph")
+	check(acroterion_rect.size.x + 0.5 >= main.acroterion_book_button.get_minimum_size().x, "the acroterion label has room")
+	check(triglyph_rect_again.size.x + 0.5 >= main.triglyph_book_button.get_minimum_size().x, "the triglyph label still has room beside the acroterion")
+	main.unlocked[518] = false
+	main._refresh_chrome()
+	check(main.acroterion_book_button.disabled, "the acroterion stays locked until the triglyph line is held")
+	main.unlocked[517] = true
+	check(main.select_chart(517), "chart 518 opens when unlocked")
+	check(main.acroterion_book_button.disabled, "opening the triglyph line does not unlock the acroterion")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[518], "holding the triglyph line opens the acroterion")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "519", "next chart from the triglyph line enters The Dry Acroterion")
+	check(main.acroterion_grid.visible and not main.triglyph_grid.visible and not main.modillion_grid.visible, "the acroterion grid opens with The Dry Acroterion")
+	check(str(main.harbor_label.text) == Charts.ACROTERION, "the harbor name follows the acroterion")
+	check(str(main.tide_readout.text).to_lower().contains("acroterion"), "chart 519 names the acroterion in the water readout")
+	var acroterion_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 519 starts facing east")
+	check(int(main.state["tide_index"]) == 1, "chart 519 opens under water")
+	_click_cell(main, acroterion_cell.x, acroterion_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the acroterion from east to south")
+	var acroterion_status := str(main.status_label.text).to_lower()
+	check(acroterion_status.contains("every heading passes") and acroterion_status.contains("next clockwise"), "the acroterion says every heading passes while dry, and the facing and the next clockwise heading pass under water")
+	_click_cell(main, acroterion_cell.x, acroterion_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the acroterion west")
+	_click_cell(main, acroterion_cell.x, acroterion_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the acroterion north")
+	_click_cell(main, acroterion_cell.x, acroterion_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the east facing")
+	main._on_book_pressed(65)
+	await process_frame
+	check(str(main.chart["id"]) == "519", "Acroterion returns to The Dry Acroterion")
+	check(_chart_row_fits(main.acroterion_grid, main._side), "the acroterion chart row fits in the window")
+	main._on_book_pressed(13)
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -18125,8 +18302,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# A mutule has four facings. Dry, the opposite and the next clockwise heading pass. Flooded, every heading except the facing passes. Opposite facings do not share either set. No straight dry set is still unused. No straight flooded set is still unused. A flooded gutta already passes east and west.
 	# A modillion has four facings. Dry, every heading except the facing passes. Flooded, every heading except the opposite passes. Opposite facings do not share either set. No unused three-heading, single-heading, or four-heading dry set remains. No unused flooded set that is not a straight pair remains.
 	# A triglyph has four facings. Dry, the facing and the opposite pass, so opposite facings share that pair. Flooded, every heading passes. No unused dry set remains, and no unused flooded set remains.
+	# An acroterion has four facings. Dry, every heading passes, so every facing shares that set. Flooded, the facing and the next clockwise heading pass. Opposite flooded facings do not share that pair. No molding owns both masks.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
