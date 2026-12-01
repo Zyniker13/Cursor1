@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_needle_count":
+		var needle_filled = 0
+		for needle_row in 3:
+			for needle_col in 3:
+				if state.form[needle_row][needle_col] != null:
+					needle_filled += 1
+		var needle_next = needle_filled + 1
+		if needle_next == 66 or needle_next == 69:
+			guess -= 4
+		elif needle_filled == 66 or needle_filled == 69:
+			guess += 5
+	if rule == "double_larmier_fill":
+		var larmier_before_row = row
+		var larmier_before_col = col - 36
+		while larmier_before_col < 0:
+			larmier_before_row -= 1
+			larmier_before_col += 3
+		var larmier_after_row = row
+		var larmier_after_col = col + 1
+		while larmier_after_col > 2:
+			larmier_after_row += 1
+			larmier_after_col -= 3
+		var larmier_before_filled = larmier_before_row >= 0 and state.form[larmier_before_row][larmier_before_col] != null
+		var larmier_after_filled = larmier_after_row <= 2 and state.form[larmier_after_row][larmier_after_col] != null
+		if larmier_before_filled and larmier_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_basket_pay":
+		var basket_sides = 0
+		var basket_corners = 0
+		for basket_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var basket_side_row = row + basket_side.x
+			var basket_side_col = col + basket_side.y
+			if basket_side_row < 0 or basket_side_col < 0 or basket_side_row > 2 or basket_side_col > 2:
+				continue
+			if state.form[basket_side_row][basket_side_col] != null:
+				basket_sides += 1
+		for basket_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var basket_corner_row = row + basket_corner.x
+			var basket_corner_col = col + basket_corner.y
+			if basket_corner_row < 0 or basket_corner_col < 0 or basket_corner_row > 2 or basket_corner_col > 2:
+				continue
+			if state.form[basket_corner_row][basket_corner_col] != null:
+				basket_corners += 1
+		if basket_sides == 34 and basket_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_larmier_blank":
+		var larmierb_before_row = row
+		var larmierb_before_col = col - 36
+		while larmierb_before_col < 0:
+			larmierb_before_row -= 1
+			larmierb_before_col += 3
+		var larmierb_after_row = row
+		var larmierb_after_col = col + 1
+		while larmierb_after_col > 2:
+			larmierb_after_row += 1
+			larmierb_after_col -= 3
+		var larmierb_before_empty = larmierb_before_row >= 0 and state.form[larmierb_before_row][larmierb_before_col] == null
+		var larmierb_after_empty = larmierb_after_row <= 2 and state.form[larmierb_after_row][larmierb_after_col] == null
+		if larmierb_before_empty and larmierb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_scraper_count":
 		var scraper_filled = 0
 		for scraper_row in 3:
