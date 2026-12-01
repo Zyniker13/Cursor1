@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_lining_count":
+		var lining_filled = 0
+		for lining_row in 3:
+			for lining_col in 3:
+				if state.form[lining_row][lining_col] != null:
+					lining_filled += 1
+		var lining_next = lining_filled + 1
+		if lining_next == 90 or lining_next == 93:
+			guess -= 4
+		elif lining_filled == 90 or lining_filled == 93:
+			guess += 5
+	if rule == "double_abacus_fill":
+		var abacus_before_row = row
+		var abacus_before_col = col - 42
+		while abacus_before_col < 0:
+			abacus_before_row -= 1
+			abacus_before_col += 3
+		var abacus_after_row = row
+		var abacus_after_col = col + 1
+		while abacus_after_col > 2:
+			abacus_after_row += 1
+			abacus_after_col -= 3
+		var abacus_before_filled = abacus_before_row >= 0 and state.form[abacus_before_row][abacus_before_col] != null
+		var abacus_after_filled = abacus_after_row <= 2 and state.form[abacus_after_row][abacus_after_col] != null
+		if abacus_before_filled and abacus_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_gypsy_pay":
+		var gypsy_sides = 0
+		var gypsy_corners = 0
+		for gypsy_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var gypsy_side_row = row + gypsy_side.x
+			var gypsy_side_col = col + gypsy_side.y
+			if gypsy_side_row < 0 or gypsy_side_col < 0 or gypsy_side_row > 2 or gypsy_side_col > 2:
+				continue
+			if state.form[gypsy_side_row][gypsy_side_col] != null:
+				gypsy_sides += 1
+		for gypsy_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var gypsy_corner_row = row + gypsy_corner.x
+			var gypsy_corner_col = col + gypsy_corner.y
+			if gypsy_corner_row < 0 or gypsy_corner_col < 0 or gypsy_corner_row > 2 or gypsy_corner_col > 2:
+				continue
+			if state.form[gypsy_corner_row][gypsy_corner_col] != null:
+				gypsy_corners += 1
+		if gypsy_sides == 40 and gypsy_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_abacus_blank":
+		var abacusb_before_row = row
+		var abacusb_before_col = col - 42
+		while abacusb_before_col < 0:
+			abacusb_before_row -= 1
+			abacusb_before_col += 3
+		var abacusb_after_row = row
+		var abacusb_after_col = col + 1
+		while abacusb_after_col > 2:
+			abacusb_after_row += 1
+			abacusb_after_col -= 3
+		var abacusb_before_empty = abacusb_before_row >= 0 and state.form[abacusb_before_row][abacusb_before_col] == null
+		var abacusb_after_empty = abacusb_after_row <= 2 and state.form[abacusb_after_row][abacusb_after_col] == null
+		if abacusb_before_empty and abacusb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_spitsticker_count":
 		var spitsticker_filled = 0
 		for spitsticker_row in 3:
