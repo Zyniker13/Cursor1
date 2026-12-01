@@ -337,6 +337,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_dentil(at, rot)
 		"cymatium":
 			_draw_cymatium(at, rot)
+		"regula":
+			_draw_regula(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2444,6 +2446,41 @@ func _cymatium_wave(center: Vector2, dir: String, mark: Color) -> void:
 	])
 	for i in pts.size() - 1:
 		draw_line(pts[i], pts[i + 1], mark, 2.0)
+
+func _draw_regula(at: Vector2i, rot: int) -> void:
+	# A flat band on each open heading. Dry, one band on the opposite and one
+	# on the clockwise side. Flooded, a band on the facing and one on the
+	# counterclockwise side.
+	var center := _center(at)
+	var facing := Tracer.regula_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	if flooded:
+		_regula_band(center, facing, mark)
+		_regula_band(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_regula_band(center, Tracer.rotate_dir(facing, 2), mark)
+	_regula_band(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _regula_band(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	var side := Vector2.RIGHT
+	match dir:
+		"N":
+			outward = Vector2.UP
+			side = Vector2.RIGHT
+		"E":
+			outward = Vector2.RIGHT
+			side = Vector2.DOWN
+		"S":
+			outward = Vector2.DOWN
+			side = Vector2.RIGHT
+		_:
+			outward = Vector2.LEFT
+			side = Vector2.DOWN
+	var at := center + outward * cell * 0.16
+	var span := cell * 0.16
+	draw_line(at - side * span, at + side * span, mark, 4.0)
 
 func _scotia_post(center: Vector2, dir: String, sx: float, sy: float, reach: float, thick: float, pocket: float) -> Rect2:
 	if dir == "N" or dir == "S":

@@ -17,7 +17,7 @@ class_name ChartBook
 # The Corona holds eight more. The Bead holds eight more. The Quirk holds eight more.
 # The Cyma holds eight more. The Fascia holds eight more. The Soffit holds eight more.
 # The Drip holds eight more. The Beak holds eight more. The Hood holds eight more.
-# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds the last eight.
+# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds the last eight.
 # Piece rotations are degrees. Mirrors and panes use 0 or 90 (the other two
 # facings repeat). Prisms use 0, 90, 180, and 270. A stain uses 0 for red and
 # 90 for blue, and that number is a color, not a facing. A vane uses 0, 90,
@@ -577,6 +577,22 @@ class_name ChartBook
 # south and west. A dry north gutta passes only north. A flooded north listel
 # passes north and east and stays shut while dry. A flooded north staff passes
 # south and east and stays shut while dry.
+# A regula has a facing. Rotation changes it the same way: 0 north, 90 east,
+# 180 south, 270 west. While its row is dry, the opposite and the next
+# clockwise heading pass straight through, and that pass costs no bounce. A
+# dry north regula passes south and east, and stops north and west. One
+# click faces east and only south and west pass. Opposite dry facings do not
+# share that set. While that row is flooded, the facing and the next
+# counterclockwise heading pass straight through. A flooded north regula
+# passes north and west, and stops south and east. One click faces east and
+# only east and north pass. A flooded south regula passes south and east.
+# Opposite flooded facings do not share that set. No straight dry set is
+# still unused, so this chapter keeps the torus pair and changes the water.
+# A dry torus passes this same south and east and stays shut under water. A
+# dry cymatium passes this same south and east, and under water it passes
+# north and east. A dry north dentil passes south and west. A dry north gutta
+# passes only north. A flooded north necking passes north and west and stays
+# shut while dry. A dry scotia passes north and west and stays shut under water.
 # See BeamTracer.
 #
 # Every chart starts away from its solution: a wrong rotation, a wrong socket,
@@ -642,6 +658,7 @@ const ROLL := "The Roll"
 const GUTTA := "The Gutta"
 const DENTIL := "The Dentil"
 const CYMATIUM := "The Cymatium"
+const REGULA := "The Regula"
 
 static func all() -> Array:
 	var book: Array = []
@@ -704,6 +721,7 @@ static func all() -> Array:
 	book.append_array(gutta())
 	book.append_array(dentil())
 	book.append_array(cymatium())
+	book.append_array(regula())
 	return book
 
 
@@ -941,6 +959,10 @@ static func dentil() -> Array:
 
 static func cymatium() -> Array:
 	return [chart_463(), chart_464(), chart_465(), chart_466(), chart_467(), chart_468(), chart_469(), chart_470()]
+
+
+static func regula() -> Array:
+	return [chart_471(), chart_472(), chart_473(), chart_474(), chart_475(), chart_476(), chart_477(), chart_478()]
 
 static func chart_1() -> Dictionary:
 	# One mirror. "/" sends the eastbound beam north into the dock.
@@ -15845,6 +15867,159 @@ static func chart_470() -> Dictionary:
 		"The Cymatium Line",
 		"Leave the tide below the cymatium. While it is dry, south and east pass, and north and west stop. A dry torus passes this same south and east and stays shut under water. A dry dentil passes south and west, so the west dock lights and the east dock stays dark. A dry staff stops every heading, so the south and east docks stay dark. A dry billet stops every heading, so the south and east docks stay dark. A dry reglet stops every heading, so the south and east docks stay dark. A dry baguette stops every heading, so the south and east docks stay dark. A dry necking stops every heading, so the south and east docks stay dark. A dry listel stops every heading, so the south and east docks stay dark. A dry annulet passes north, east, and west, so the north and west keeps light and the south dock stays dark. A dry echinus passes north, east, and west, so the north and west keeps light and the south dock stays dark. A dry rebate stops every heading, so the south and east docks stay dark. A dry abacus stops every heading, so the south and east docks stay dark. A dry throat passes north, east, and west, so the north and west keeps light and the south dock stays dark. A dry gutta passes only north. High water lights the hull and leaves those docks dark.",
 		"The dry line stands on the cymatium. The hull stays dark.",
+		90,
+		0,
+		true
+	)
+
+
+static func _regula(id: String, name: String, x: int, y: int, start_rot: int, sol_rot: int) -> Dictionary:
+	return {
+		"id": id,
+		"name": name,
+		"kind": "regula",
+		"movable": false,
+		"sockets": [{"id": "a", "x": x, "y": y}],
+		"start_socket": "a",
+		"start_rot": start_rot,
+		"solution_socket": "a",
+		"solution_rot": sol_rot,
+	}
+
+
+static func _regula_chart(id: String, title: String, teach: String, win: String, start_rot: int, sol_rot: int, south_east: bool) -> Dictionary:
+	# The hull path is on every chart. A flooded turn can open the docks a
+	# dry facing opened, and high water lights the hull so that turn does not clear.
+	var lanterns: Array = [
+		_lantern("Ls", 4, 1, "S", "red"),
+		_lantern("Ln", 4, 7, "N", "white"),
+		_lantern("Le", 0, 4, "E", "blue"),
+		_lantern("Lw", 6, 4, "W", "red"),
+		_lantern("Lh", 7, 1, "S", "white"),
+	]
+	return {
+		"id": id,
+		"title": title,
+		"harbor": REGULA,
+		"win": win,
+		"teach": teach,
+		"cols": 9,
+		"rows": 8,
+		"tide_phases": [0, 4],
+		"start_tide_index": 0,
+		"solution_tide_index": 0,
+		"obstacles": [],
+		"lanterns": lanterns,
+		"docks": [
+			_dock("Nd", 4, 3, "white", true, true),
+			_dock("Kb", 3, 1, "blue", false, true),
+			_dock("Ks", 4, 5, "red", true, false),
+			_dock("Ke", 5, 4, "blue", true, not south_east),
+			_dock("Kw", 2, 4, "red", true, south_east),
+		],
+		"boats": [
+			_boat("Hb", 8, 3),
+		],
+		"fixtures": [
+			_fixture("Ma", "tide_mirror", 7, 4, 90),
+			_fixture("Mb", "tide_mirror", 8, 4, 0),
+		],
+		"pieces": [
+			_regula("O", "Regula", 4, 4, start_rot, sol_rot),
+		],
+	}
+
+
+static func chart_471() -> Dictionary:
+	return _regula_chart(
+		"471",
+		"The Dry Regula",
+		"While the regula is dry, the opposite and the next clockwise heading pass. A dry north regula passes south and east, and stops north and west. One click faces east and only south and west pass. Opposite dry facings do not share that set. No straight dry set is still unused. A dry torus and a dry cymatium pass this same south and east. The torus stays shut under water. A flooded cymatium passes north and east. A flooded north regula passes north and west. High water lights the hull.",
+		"South and east pass. North and west stay dark. The hull stays dark.",
+		90,
+		0,
+		true
+	)
+
+
+static func chart_472() -> Dictionary:
+	return _regula_chart(
+		"472",
+		"The Turned Regula",
+		"One click from north faces the regula east, and only south and west pass. A dry north regula passes south and east, so that facing lights the east dock and leaves the west dock dark.",
+		"South and west pass. The east dock stays dark.",
+		0,
+		90,
+		false
+	)
+
+
+static func chart_473() -> Dictionary:
+	return _regula_chart(
+		"473",
+		"The Dentil Pair",
+		"A dry north dentil passes south and west, so the west dock lights and the east dock stays dark. A dry north regula passes south and east.",
+		"South and east pass. The dry dentil misses that set.",
+		180,
+		0,
+		true
+	)
+
+
+static func chart_474() -> Dictionary:
+	return _regula_chart(
+		"474",
+		"The Gutta Face",
+		"A dry north gutta passes only north, so the north dock lights and the south dock stays dark. A flooded north gutta passes east and west.",
+		"South and east pass. The dry gutta misses that set.",
+		270,
+		0,
+		true
+	)
+
+
+static func chart_475() -> Dictionary:
+	return _regula_chart(
+		"475",
+		"The Roll Stop",
+		"A dry roll stops every heading, so the south and east docks stay dark. A flooded north roll passes south, east, and west.",
+		"South and east pass. The dry roll misses that set.",
+		90,
+		0,
+		true
+	)
+
+
+static func chart_476() -> Dictionary:
+	return _regula_chart(
+		"476",
+		"The Thumb Stop",
+		"A dry thumb stops every heading, so the south and east docks stay dark. A flooded north thumb passes south and west.",
+		"South and east pass. The dry thumb misses that set.",
+		180,
+		0,
+		true
+	)
+
+
+static func chart_477() -> Dictionary:
+	return _regula_chart(
+		"477",
+		"The Reed Halt",
+		"A dry reed stops every heading, so the south and east docks stay dark. A flooded reed passes every heading.",
+		"South and east pass. The dry reed misses that set.",
+		270,
+		0,
+		true
+	)
+
+
+static func chart_478() -> Dictionary:
+	return _regula_chart(
+		"478",
+		"The Regula Line",
+		"Leave the tide below the regula. While it is dry, south and east pass, and north and west stop. No straight dry set is still unused. A dry torus passes this same south and east and stays shut under water. A dry cymatium passes this same south and east, and under water it passes north and east. A dry dentil passes south and west, so the west dock lights and the east dock stays dark. A dry staff stops every heading, so the south and east docks stay dark. A dry billet stops every heading, so the south and east docks stay dark. A dry reglet stops every heading, so the south and east docks stay dark. A dry baguette stops every heading, so the south and east docks stay dark. A dry necking stops every heading, so the south and east docks stay dark. A dry listel stops every heading, so the south and east docks stay dark. A dry annulet passes north, east, and west, so the north and west keeps light and the south dock stays dark. A dry echinus passes north, east, and west, so the north and west keeps light and the south dock stays dark. A dry rebate stops every heading, so the south and east docks stay dark. A dry abacus stops every heading, so the south and east docks stay dark. A dry throat passes north, east, and west, so the north and west keeps light and the south dock stays dark. A dry gutta passes only north. A flooded north necking passes north and west and stays shut while dry. High water lights the hull and leaves those docks dark.",
+		"The dry line stands on the regula. The hull stays dark.",
 		90,
 		0,
 		true
