@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_rocker_count":
+		var rocker_filled = 0
+		for rocker_row in 3:
+			for rocker_col in 3:
+				if state.form[rocker_row][rocker_col] != null:
+					rocker_filled += 1
+		var rocker_next = rocker_filled + 1
+		if rocker_next == 54 or rocker_next == 57:
+			guess -= 4
+		elif rocker_filled == 54 or rocker_filled == 57:
+			guess += 5
+	if rule == "double_beak_fill":
+		var beak_before_row = row
+		var beak_before_col = col - 33
+		while beak_before_col < 0:
+			beak_before_row -= 1
+			beak_before_col += 3
+		var beak_after_row = row
+		var beak_after_col = col + 1
+		while beak_after_col > 2:
+			beak_after_row += 1
+			beak_after_col -= 3
+		var beak_before_filled = beak_before_row >= 0 and state.form[beak_before_row][beak_before_col] != null
+		var beak_after_filled = beak_after_row <= 2 and state.form[beak_after_row][beak_after_col] != null
+		if beak_before_filled and beak_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_millegrain_pay":
+		var millegrain_sides = 0
+		var millegrain_corners = 0
+		for millegrain_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var millegrain_side_row = row + millegrain_side.x
+			var millegrain_side_col = col + millegrain_side.y
+			if millegrain_side_row < 0 or millegrain_side_col < 0 or millegrain_side_row > 2 or millegrain_side_col > 2:
+				continue
+			if state.form[millegrain_side_row][millegrain_side_col] != null:
+				millegrain_sides += 1
+		for millegrain_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var millegrain_corner_row = row + millegrain_corner.x
+			var millegrain_corner_col = col + millegrain_corner.y
+			if millegrain_corner_row < 0 or millegrain_corner_col < 0 or millegrain_corner_row > 2 or millegrain_corner_col > 2:
+				continue
+			if state.form[millegrain_corner_row][millegrain_corner_col] != null:
+				millegrain_corners += 1
+		if millegrain_sides == 31 and millegrain_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_beak_blank":
+		var beakb_before_row = row
+		var beakb_before_col = col - 33
+		while beakb_before_col < 0:
+			beakb_before_row -= 1
+			beakb_before_col += 3
+		var beakb_after_row = row
+		var beakb_after_col = col + 1
+		while beakb_after_col > 2:
+			beakb_after_row += 1
+			beakb_after_col -= 3
+		var beakb_before_empty = beakb_before_row >= 0 and state.form[beakb_before_row][beakb_before_col] == null
+		var beakb_after_empty = beakb_after_row <= 2 and state.form[beakb_after_row][beakb_after_col] == null
+		if beakb_before_empty and beakb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_sugarlift_count":
 		var sugarlift_filled = 0
 		for sugarlift_row in 3:
