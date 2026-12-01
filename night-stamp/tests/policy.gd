@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_softground_count":
+		var softground_filled = 0
+		for softground_row in 3:
+			for softground_col in 3:
+				if state.form[softground_row][softground_col] != null:
+					softground_filled += 1
+		var softground_next = softground_filled + 1
+		if softground_next == 45 or softground_next == 48:
+			guess -= 4
+		elif softground_filled == 45 or softground_filled == 48:
+			guess += 5
+	if rule == "double_fascia_fill":
+		var fascia_before_row = row
+		var fascia_before_col = col - 30
+		while fascia_before_col < 0:
+			fascia_before_row -= 1
+			fascia_before_col += 3
+		var fascia_after_row = row
+		var fascia_after_col = col + 1
+		while fascia_after_col > 2:
+			fascia_after_row += 1
+			fascia_after_col -= 3
+		var fascia_before_filled = fascia_before_row >= 0 and state.form[fascia_before_row][fascia_before_col] != null
+		var fascia_after_filled = fascia_after_row <= 2 and state.form[fascia_after_row][fascia_after_col] != null
+		if fascia_before_filled and fascia_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_claw_pay":
+		var claw_sides = 0
+		var claw_corners = 0
+		for claw_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var claw_side_row = row + claw_side.x
+			var claw_side_col = col + claw_side.y
+			if claw_side_row < 0 or claw_side_col < 0 or claw_side_row > 2 or claw_side_col > 2:
+				continue
+			if state.form[claw_side_row][claw_side_col] != null:
+				claw_sides += 1
+		for claw_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var claw_corner_row = row + claw_corner.x
+			var claw_corner_col = col + claw_corner.y
+			if claw_corner_row < 0 or claw_corner_col < 0 or claw_corner_row > 2 or claw_corner_col > 2:
+				continue
+			if state.form[claw_corner_row][claw_corner_col] != null:
+				claw_corners += 1
+		if claw_sides == 28 and claw_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_fascia_blank":
+		var fasciab_before_row = row
+		var fasciab_before_col = col - 30
+		while fasciab_before_col < 0:
+			fasciab_before_row -= 1
+			fasciab_before_col += 3
+		var fasciab_after_row = row
+		var fasciab_after_col = col + 1
+		while fasciab_after_col > 2:
+			fasciab_after_row += 1
+			fasciab_after_col -= 3
+		var fasciab_before_empty = fasciab_before_row >= 0 and state.form[fasciab_before_row][fasciab_before_col] == null
+		var fasciab_after_empty = fasciab_after_row <= 2 and state.form[fasciab_after_row][fasciab_after_col] == null
+		if fasciab_before_empty and fasciab_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_etching_count":
 		var etching_filled = 0
 		for etching_row in 3:
