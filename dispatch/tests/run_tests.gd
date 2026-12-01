@@ -142,6 +142,8 @@ func _run() -> void:
 	_building_sixty()
 	_fairlead_rules()
 	_building_sixty_one()
+	_pawl_rules()
+	_building_sixty_two()
 	_ui_uses_simulated_par()
 	if _failures.is_empty():
 		print("ALL TESTS PASSED")
@@ -17395,10 +17397,10 @@ func _fairlead_rules() -> void:
 func _building_sixty_one() -> void:
 	print("building 61")
 	var puzzles := Puzzles.all()
-	_check(puzzles.size() == 435, "building 61 adds routes 429 through 435")
+	_check(puzzles.size() >= 435, "building 61 adds routes 429 through 435")
 	_check(int(puzzles[427]["id"]) == 428, "route 428 is the last route before the fairlead")
 	_check(int(puzzles[428]["id"]) == 429, "the fairlead begins at route 429")
-	_check(Puzzles.INTRO.size() == 65 and Puzzles.INTRO[64] == "fairlead", "the fairlead is the block building 61 teaches")
+	_check(Puzzles.INTRO.size() >= 65 and Puzzles.INTRO[64] == "fairlead", "the fairlead is the block building 61 teaches")
 	_check(not Puzzles.unlocked_at(427).has("fairlead"), "the fairlead stays locked through route 428")
 	_check(Puzzles.unlocked_at(428).has("fairlead"), "route 429 unlocks the fairlead")
 	_check(Puzzles.unlocked_at(434).size() == 65, "building 61 ends with every block")
@@ -17417,6 +17419,8 @@ func _building_sixty_one() -> void:
 			_check(int(puzzle.get("building", 1)) < 61, "route %d stays out of building 61" % id)
 			if id >= 422:
 				_check(int(puzzle.get("building", 1)) == 60, "route %d stays in building 60" % id)
+			continue
+		if id > 435:
 			continue
 		_check(int(puzzle.get("building", 1)) == 61, "route %d is building 61" % id)
 		var result: Dictionary = Sim.run(puzzle, puzzle["reference"])
@@ -17534,6 +17538,414 @@ func _building_sixty_one() -> void:
 	_check(not bool(Sim.run(_by_id(435), _swap(_by_id(435), "counter", "conveyor"))["success"]), "route 435 fails without the counter")
 
 
+func _pawl_rules() -> void:
+	print("pawl")
+	var hop := {
+		"width": 42, "height": 3, "walls": [],
+		"sources": [{"x": 0, "y": 1, "dir": 0, "parcels": [{"color": "gray"}]}],
+		"dock": {"x": 41, "y": 1},
+		"order": [{"color": "gray"}],
+	}
+	var graph := [{"type": "pawl", "x": 1, "y": 1, "dir": 0}]
+	var sent: Dictionary = Sim.run(hop, graph)
+	_check(bool(sent["success"]), "a pawl jumps forty cells forward and delivers")
+	_check(int(sent["cycles"]) == 3 and int(sent["blocks"]) == 1, "the pawl waits a tick and delivers on tick 3")
+	var born := _frame(sent, 1)
+	var waited := _frame(sent, 2)
+	_check(not born.is_empty() and _at(born, 1, 1) and _dir_at(born, 1, 1) == 0, "the parcel arrives facing east")
+	_check(not waited.is_empty() and _at(waited, 1, 1) and _dir_at(waited, 1, 1) == 0 and not _at(waited, 41, 1), "the pawl does not move the parcel on that tick")
+	_check(_count_at(waited, 1, 1) == 0 and _color_at(waited, 1, 1) == "gray", "a pawl does not stamp or paint")
+	var tinted: Dictionary = Sim.run(hop, [{"type": "pawl", "x": 1, "y": 1, "dir": 0, "color": "red"}])
+	_check(bool(tinted["success"]) and str(tinted["delivered"][0]["color"]) == "gray" and int(tinted["delivered"][0]["count"]) == 0, "a color on a pawl is ignored")
+	for dir in range(4):
+		var spun: Array = graph.duplicate(true)
+		spun[0]["dir"] = dir
+		var spun_run: Dictionary = Sim.run(hop, spun)
+		_check(bool(spun_run["success"]) and int(spun_run["cycles"]) == 3, "rotating a pawl does not change the jump")
+	var over_bin: Dictionary = Sim.run(hop, [
+		{"type": "pawl", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 2, "y": 1, "dir": 0},
+		{"type": "bin", "x": 3, "y": 1, "dir": 0},
+		{"type": "bin", "x": 4, "y": 1, "dir": 0},
+		{"type": "bin", "x": 5, "y": 1, "dir": 0},
+		{"type": "bin", "x": 6, "y": 1, "dir": 0},
+		{"type": "bin", "x": 7, "y": 1, "dir": 0},
+		{"type": "bin", "x": 8, "y": 1, "dir": 0},
+		{"type": "bin", "x": 9, "y": 1, "dir": 0},
+		{"type": "bin", "x": 10, "y": 1, "dir": 0},
+		{"type": "bin", "x": 11, "y": 1, "dir": 0},
+		{"type": "bin", "x": 12, "y": 1, "dir": 0},
+		{"type": "bin", "x": 13, "y": 1, "dir": 0},
+		{"type": "bin", "x": 14, "y": 1, "dir": 0},
+		{"type": "bin", "x": 15, "y": 1, "dir": 0},
+		{"type": "bin", "x": 16, "y": 1, "dir": 0},
+		{"type": "bin", "x": 17, "y": 1, "dir": 0},
+		{"type": "bin", "x": 18, "y": 1, "dir": 0},
+		{"type": "bin", "x": 19, "y": 1, "dir": 0},
+		{"type": "bin", "x": 20, "y": 1, "dir": 0},
+		{"type": "bin", "x": 21, "y": 1, "dir": 0},
+		{"type": "bin", "x": 22, "y": 1, "dir": 0},
+		{"type": "bin", "x": 23, "y": 1, "dir": 0},
+		{"type": "bin", "x": 24, "y": 1, "dir": 0},
+		{"type": "bin", "x": 25, "y": 1, "dir": 0},
+		{"type": "bin", "x": 26, "y": 1, "dir": 0},
+		{"type": "bin", "x": 27, "y": 1, "dir": 0},
+		{"type": "bin", "x": 28, "y": 1, "dir": 0},
+		{"type": "bin", "x": 29, "y": 1, "dir": 0},
+		{"type": "bin", "x": 30, "y": 1, "dir": 0},
+		{"type": "bin", "x": 31, "y": 1, "dir": 0},
+		{"type": "bin", "x": 32, "y": 1, "dir": 0},
+		{"type": "bin", "x": 33, "y": 1, "dir": 0},
+		{"type": "bin", "x": 34, "y": 1, "dir": 0},
+		{"type": "bin", "x": 35, "y": 1, "dir": 0},
+		{"type": "bin", "x": 36, "y": 1, "dir": 0},
+		{"type": "bin", "x": 37, "y": 1, "dir": 0},
+		{"type": "bin", "x": 38, "y": 1, "dir": 0},
+		{"type": "bin", "x": 39, "y": 1, "dir": 0},
+		{"type": "bin", "x": 40, "y": 1, "dir": 0},
+	])
+	_check(bool(over_bin["success"]) and int(over_bin["cycles"]) == 3, "bins in the skipped cells do not stop the pawl")
+	var skipped := false
+	for frame in over_bin["frames"]:
+		if _at(frame, 2, 1) or _at(frame, 3, 1) or _at(frame, 4, 1) or _at(frame, 5, 1) or _at(frame, 6, 1) or _at(frame, 7, 1) or _at(frame, 8, 1) or _at(frame, 9, 1) or _at(frame, 10, 1) or _at(frame, 11, 1) or _at(frame, 12, 1) or _at(frame, 13, 1) or _at(frame, 14, 1) or _at(frame, 15, 1) or _at(frame, 16, 1) or _at(frame, 17, 1) or _at(frame, 18, 1) or _at(frame, 19, 1) or _at(frame, 20, 1) or _at(frame, 21, 1) or _at(frame, 22, 1) or _at(frame, 23, 1) or _at(frame, 24, 1) or _at(frame, 25, 1) or _at(frame, 26, 1) or _at(frame, 27, 1) or _at(frame, 28, 1) or _at(frame, 29, 1) or _at(frame, 30, 1) or _at(frame, 31, 1) or _at(frame, 32, 1) or _at(frame, 33, 1) or _at(frame, 34, 1) or _at(frame, 35, 1) or _at(frame, 36, 1) or _at(frame, 37, 1) or _at(frame, 38, 1) or _at(frame, 39, 1) or _at(frame, 40, 1):
+			skipped = true
+	_check(not skipped, "the pawl does not enter any of the thirty-nine cells in front")
+	var short_fairlead: Dictionary = Sim.run(hop, [
+		{"type": "fairlead", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 40, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_fairlead["success"]) and _at(_frame(short_fairlead, 3), 40, 1) and _dir_at(_frame(short_fairlead, 3), 40, 1) == 0, "a fairlead lands one cell short of a pawl")
+	var short_cavil: Dictionary = Sim.run(hop, [
+		{"type": "cavil", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 39, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_cavil["success"]) and _at(_frame(short_cavil, 3), 39, 1) and _dir_at(_frame(short_cavil, 3), 39, 1) == 0, "a cavil lands two cells short of a pawl")
+	var short_range: Dictionary = Sim.run(hop, [
+		{"type": "range", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 38, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_range["success"]) and _at(_frame(short_range, 3), 38, 1) and _dir_at(_frame(short_range, 3), 38, 1) == 0, "a range lands three cells short of a pawl")
+	var short_norman: Dictionary = Sim.run(hop, [
+		{"type": "norman", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 37, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_norman["success"]) and _at(_frame(short_norman, 3), 37, 1) and _dir_at(_frame(short_norman, 3), 37, 1) == 0, "a norman lands four cells short of a pawl")
+	var short_kevel: Dictionary = Sim.run(hop, [
+		{"type": "kevel", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 36, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_kevel["success"]) and _at(_frame(short_kevel, 3), 36, 1) and _dir_at(_frame(short_kevel, 3), 36, 1) == 0, "a kevel lands five cells short of a pawl")
+	var short_samson: Dictionary = Sim.run(hop, [
+		{"type": "samson", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 35, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_samson["success"]) and _at(_frame(short_samson, 3), 35, 1) and _dir_at(_frame(short_samson, 3), 35, 1) == 0, "a samson lands six cells short of a pawl")
+	var short_bollard: Dictionary = Sim.run(hop, [
+		{"type": "bollard", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 34, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_bollard["success"]) and _at(_frame(short_bollard, 3), 34, 1) and _dir_at(_frame(short_bollard, 3), 34, 1) == 0, "a bollard lands seven cells short of a pawl")
+	var short_bitt: Dictionary = Sim.run(hop, [
+		{"type": "bitt", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 33, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_bitt["success"]) and _at(_frame(short_bitt, 3), 33, 1) and _dir_at(_frame(short_bitt, 3), 33, 1) == 0, "a bitt lands eight cells short of a pawl")
+	var short_belay: Dictionary = Sim.run(hop, [
+		{"type": "belay", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 32, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_belay["success"]) and _at(_frame(short_belay, 3), 32, 1) and _dir_at(_frame(short_belay, 3), 32, 1) == 0, "a belay lands nine cells short of a pawl")
+	var short_cleat: Dictionary = Sim.run(hop, [
+		{"type": "cleat", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 31, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_cleat["success"]) and _at(_frame(short_cleat, 3), 31, 1) and _dir_at(_frame(short_cleat, 3), 31, 1) == 0, "a cleat lands ten cells short of a pawl")
+	var short_tack: Dictionary = Sim.run(hop, [
+		{"type": "tack", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 30, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_tack["success"]) and _at(_frame(short_tack, 3), 30, 1) and _dir_at(_frame(short_tack, 3), 30, 1) == 0, "a tack lands eleven cells short of a pawl")
+	var short_sheet: Dictionary = Sim.run(hop, [
+		{"type": "sheet", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 29, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_sheet["success"]) and _at(_frame(short_sheet, 3), 29, 1) and _dir_at(_frame(short_sheet, 3), 29, 1) == 0, "a sheet lands twelve cells short of a pawl")
+	var short_clew: Dictionary = Sim.run(hop, [
+		{"type": "clew", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 28, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_clew["success"]) and _at(_frame(short_clew, 3), 28, 1) and _dir_at(_frame(short_clew, 3), 28, 1) == 0, "a clew lands thirteen cells short of a pawl")
+	var short_vangs: Dictionary = Sim.run(hop, [
+		{"type": "vangs", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 27, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_vangs["success"]) and _at(_frame(short_vangs, 3), 27, 1) and _dir_at(_frame(short_vangs, 3), 27, 1) == 0, "a vangs lands fourteen cells short of a pawl")
+	var short_bumkin: Dictionary = Sim.run(hop, [
+		{"type": "bumkin", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 26, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_bumkin["success"]) and _at(_frame(short_bumkin, 3), 26, 1) and _dir_at(_frame(short_bumkin, 3), 26, 1) == 0, "a bumkin lands fifteen cells short of a pawl")
+	var short_sprit: Dictionary = Sim.run(hop, [
+		{"type": "sprit", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 25, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_sprit["success"]) and _at(_frame(short_sprit, 3), 25, 1) and _dir_at(_frame(short_sprit, 3), 25, 1) == 0, "a sprit lands sixteen cells short of a pawl")
+	var short_bees: Dictionary = Sim.run(hop, [
+		{"type": "bees", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 24, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_bees["success"]) and _at(_frame(short_bees, 3), 24, 1) and _dir_at(_frame(short_bees, 3), 24, 1) == 0, "a bees lands seventeen cells short of a pawl")
+	var short_cranse: Dictionary = Sim.run(hop, [
+		{"type": "cranse", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 23, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_cranse["success"]) and _at(_frame(short_cranse, 3), 23, 1) and _dir_at(_frame(short_cranse, 3), 23, 1) == 0, "a cranse lands eighteen cells short of a pawl")
+	var short_whisker: Dictionary = Sim.run(hop, [
+		{"type": "whisker", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 22, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_whisker["success"]) and _at(_frame(short_whisker, 3), 22, 1) and _dir_at(_frame(short_whisker, 3), 22, 1) == 0, "a whisker lands nineteen cells short of a pawl")
+	var short_jibboom: Dictionary = Sim.run(hop, [
+		{"type": "jibboom", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 21, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_jibboom["success"]) and _at(_frame(short_jibboom, 3), 21, 1) and _dir_at(_frame(short_jibboom, 3), 21, 1) == 0, "a jibboom lands twenty cells short of a pawl")
+	var short_martingale: Dictionary = Sim.run(hop, [
+		{"type": "martingale", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 20, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_martingale["success"]) and _at(_frame(short_martingale, 3), 20, 1) and _dir_at(_frame(short_martingale, 3), 20, 1) == 0, "a martingale lands twenty-one cells short of a pawl")
+	var short_dolphin: Dictionary = Sim.run(hop, [
+		{"type": "dolphin", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 19, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_dolphin["success"]) and _at(_frame(short_dolphin, 3), 19, 1) and _dir_at(_frame(short_dolphin, 3), 19, 1) == 0, "a dolphin lands twenty-two cells short of a pawl")
+	var short_bumpkin: Dictionary = Sim.run(hop, [
+		{"type": "bumpkin", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 18, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_bumpkin["success"]) and _at(_frame(short_bumpkin, 3), 18, 1) and _dir_at(_frame(short_bumpkin, 3), 18, 1) == 0, "a bumpkin lands twenty-three cells short of a pawl")
+	var short_bobstay: Dictionary = Sim.run(hop, [
+		{"type": "bobstay", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 17, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_bobstay["success"]) and _at(_frame(short_bobstay, 3), 17, 1) and _dir_at(_frame(short_bobstay, 3), 17, 1) == 0, "a bobstay lands twenty-four cells short of a pawl")
+	var short_gammon: Dictionary = Sim.run(hop, [
+		{"type": "gammon", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 16, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_gammon["success"]) and _at(_frame(short_gammon, 3), 16, 1) and _dir_at(_frame(short_gammon, 3), 16, 1) == 0, "a gammon lands twenty-five cells short of a pawl")
+	var short_cathead: Dictionary = Sim.run(hop, [
+		{"type": "cathead", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 15, "y": 1, "dir": 0},
+	])
+	_check(not bool(short_cathead["success"]) and _at(_frame(short_cathead, 3), 15, 1) and _dir_at(_frame(short_cathead, 3), 15, 1) == 0, "a cathead lands twenty-six cells short of a pawl")
+	var keeled: Dictionary = Sim.run(hop, [{"type": "keel", "x": 1, "y": 1, "dir": 0}])
+	_check(not bool(keeled["success"]) and str(keeled["reason"]) == "stuck", "a keel jumps three cells back and misses the forward jump")
+	var rabbeted: Dictionary = Sim.run(hop, [{"type": "rabbet", "x": 1, "y": 1, "dir": 0}])
+	_check(not bool(rabbeted["success"]) and str(rabbeted["reason"]) == "stuck", "a rabbet jumps one cell back and misses the forward jump")
+	var jumps := [
+		{"name": "east", "src": Vector2i(0, 4), "arrival": 0, "block": Vector2i(1, 4), "land": Vector2i(41, 4), "dock": Vector2i(42, 4), "size": Vector2i(43, 6)},
+		{"name": "south", "src": Vector2i(1, 0), "arrival": 1, "block": Vector2i(1, 1), "land": Vector2i(1, 41), "dock": Vector2i(1, 42), "size": Vector2i(3, 43)},
+		{"name": "west", "src": Vector2i(42, 1), "arrival": 2, "block": Vector2i(41, 1), "land": Vector2i(1, 1), "dock": Vector2i(0, 1), "size": Vector2i(43, 3)},
+		{"name": "north", "src": Vector2i(2, 42), "arrival": 3, "block": Vector2i(2, 41), "land": Vector2i(2, 1), "dock": Vector2i(2, 0), "size": Vector2i(3, 43)},
+	]
+	for spec in jumps:
+		var src_at: Vector2i = spec["src"]
+		var block_at: Vector2i = spec["block"]
+		var land_at: Vector2i = spec["land"]
+		var dock_at: Vector2i = spec["dock"]
+		var size_at: Vector2i = spec["size"]
+		var arrival := int(spec["arrival"])
+		var strip := {
+			"width": size_at.x, "height": size_at.y, "walls": [],
+			"sources": [{"x": src_at.x, "y": src_at.y, "dir": arrival, "parcels": [{"color": "gray"}]}],
+			"dock": {"x": dock_at.x, "y": dock_at.y},
+			"order": [{"color": "gray"}],
+		}
+		var blocks := [
+			{"type": "pawl", "x": block_at.x, "y": block_at.y, "dir": 0},
+			{"type": "pause", "x": land_at.x, "y": land_at.y, "dir": 0},
+		]
+		var side_run: Dictionary = Sim.run(strip, blocks)
+		var moved := _frame(side_run, 3)
+		_check(bool(side_run["success"]) and int(side_run["cycles"]) == 5, "a %s parcel jumps forty cells forward and the pause follows the old facing" % str(spec["name"]))
+		_check(not moved.is_empty() and _at(moved, land_at.x, land_at.y) and _dir_at(moved, land_at.x, land_at.y) == arrival, "a %s parcel still faces %s after the forty-cell jump" % [str(spec["name"]), str(spec["name"])])
+	var held_board := {
+		"width": 43, "height": 6, "walls": [{"x": 42, "y": 4}],
+		"sources": [
+			{"x": 0, "y": 4, "dir": 0, "parcels": [{"color": "gray"}]},
+			{"x": 40, "y": 4, "dir": 0, "parcels": [{"color": "blue"}]},
+		],
+		"dock": {"x": 42, "y": 5},
+		"order": [{"color": "gray"}],
+	}
+	var waiting: Dictionary = Sim.run(held_board, [
+		{"type": "pawl", "x": 1, "y": 4, "dir": 0},
+		{"type": "pause", "x": 41, "y": 4, "dir": 0},
+	])
+	_check(not bool(waiting["success"]) and str(waiting["reason"]) == "tick_cap", "a pawl keeps waiting while its landing stays blocked")
+	_check(_at(_frame(waiting, 3), 1, 4) and _dir_at(_frame(waiting, 3), 1, 4) == 0 and _color_at(_frame(waiting, 5), 41, 4) == "blue", "the pawl keeps the arrival facing while the other parcel stays")
+	var gap := {
+		"width": 43, "height": 6, "walls": [],
+		"sources": [
+			{"x": 0, "y": 4, "dir": 0, "parcels": [{"color": "gray"}]},
+			{"x": 39, "y": 4, "dir": 0, "parcels": [{"color": "blue"}]},
+		],
+		"dock": {"x": 42, "y": 4},
+		"order": [{"color": "blue"}, {"color": "gray"}],
+	}
+	var followed: Dictionary = Sim.run(gap, [
+		{"type": "pawl", "x": 1, "y": 4, "dir": 0},
+		{"type": "conveyor", "x": 40, "y": 4, "dir": 0},
+		{"type": "pause", "x": 41, "y": 4, "dir": 0},
+	])
+	_check(bool(followed["success"]) and int(followed["cycles"]) == 6, "a pawl can land in a cell another parcel is leaving")
+	var into := _frame(followed, 4)
+	_check(not into.is_empty() and _color_at(into, 41, 4) == "gray" and _dir_at(into, 41, 4) == 0 and into.get("delivered", []).size() == 1, "the jump lands in the cell the other parcel left and still faces east")
+
+
+func _building_sixty_two() -> void:
+	print("building 62")
+	var puzzles := Puzzles.all()
+	_check(puzzles.size() == 442, "building 62 adds routes 436 through 442")
+	_check(int(puzzles[434]["id"]) == 435, "route 435 is the last route before the pawl")
+	_check(int(puzzles[435]["id"]) == 436, "the pawl begins at route 436")
+	_check(Puzzles.INTRO.size() == 66 and Puzzles.INTRO[65] == "pawl", "the pawl is the block building 62 teaches")
+	_check(not Puzzles.unlocked_at(434).has("pawl"), "the pawl stays locked through route 435")
+	_check(Puzzles.unlocked_at(435).has("pawl"), "route 436 unlocks the pawl")
+	_check(Puzzles.unlocked_at(441).size() == 66, "building 62 ends with every block")
+	var pars := {
+		436: [6, 3],
+		437: [7, 4],
+		438: [7, 5],
+		439: [5, 2],
+		440: [7, 5],
+		441: [7, 3],
+		442: [52, 51],
+	}
+	for puzzle in puzzles:
+		var id := int(puzzle["id"])
+		if id <= 435:
+			_check(int(puzzle.get("building", 1)) < 62, "route %d stays out of building 62" % id)
+			if id >= 429:
+				_check(int(puzzle.get("building", 1)) == 61, "route %d stays in building 61" % id)
+			continue
+		_check(int(puzzle.get("building", 1)) == 62, "route %d is building 62" % id)
+		var result: Dictionary = Sim.run(puzzle, puzzle["reference"])
+		var par: Dictionary = Scoring.compute_par(puzzle)
+		_check(bool(result["success"]), "route %d reference delivers" % id)
+		_check(int(result["cycles"]) == int(par["cycles"]), "route %d reference meets par cycles" % id)
+		_check(int(result["blocks"]) == int(par["blocks"]), "route %d reference meets par blocks" % id)
+		_check(int(result["blocks"]) == puzzle["reference"].size(), "route %d plays the reference block count" % id)
+		var locked: Array = pars[id]
+		_check(int(par["cycles"]) == int(locked[0]) and int(par["blocks"]) == int(locked[1]), "route %d par is %d cycles and %d blocks" % [id, int(locked[0]), int(locked[1])])
+		if id == 436:
+			_check(str(puzzle.get("unlocks", "")) == "pawl", "route 436 teaches the pawl")
+		else:
+			_check(str(puzzle.get("unlocks", "")) == "", "route %d adds no further block" % id)
+		var uses_pawl := false
+		for block in puzzle["reference"]:
+			if str(block["type"]) == "pawl":
+				uses_pawl = true
+		_check(uses_pawl, "route %d reference uses the pawl" % id)
+		if not bool(result["success"]):
+			_dump(result)
+		print("    par route %d  cycles %d  blocks %d" % [id, int(par["cycles"]), int(par["blocks"])])
+
+	for id in [436, 437, 438, 439, 440, 441, 442]:
+		for dir in range(4):
+			var spun: Array = _by_id(id)["reference"].duplicate(true)
+			for block in spun:
+				if str(block["type"]) == "pawl":
+					block["dir"] = dir
+			var spun_run: Dictionary = Sim.run(_by_id(id), spun)
+			_check(bool(spun_run["success"]) and int(spun_run["cycles"]) == int(pars[id][0]), "route %d ignores which way the pawl block is rotated" % id)
+		for kind in ["fairlead", "cavil", "range", "norman", "kevel", "samson", "bollard", "bitt", "belay", "cleat", "tack", "sheet", "clew", "vangs", "bumkin", "sprit", "bees", "cranse", "whisker", "jibboom", "martingale", "dolphin", "bumpkin", "bobstay", "gammon", "cathead", "breasthook", "hawse", "knighthead", "forefoot", "gripe", "deadwood", "apron", "stemson", "keelson", "futtock", "loft", "vault", "keel", "rabbet", "balk", "return", "turn", "hook", "pause", "conveyor", "slide", "garboard", "stealer", "bias", "cant", "strake", "wale", "shunt", "sheer", "sling", "bridge", "chute"]:
+			var swapped: Dictionary = Sim.run(_by_id(id), _swap(_by_id(id), "pawl", kind))
+			_check(not bool(swapped["success"]), "route %d fails if the pawl is a %s" % [id, kind])
+		var omitted: Array = []
+		for block in _by_id(id)["reference"]:
+			if str(block["type"]) != "pawl":
+				omitted.append(block)
+		_check(not bool(Sim.run(_by_id(id), omitted)["success"]), "route %d fails if the pawl is missing" % id)
+
+	var lesson: Dictionary = Sim.run(_by_id(436), _by_id(436)["reference"])
+	_check(_at(_frame(lesson, 2), 2, 1) and _dir_at(_frame(lesson, 2), 2, 1) == 0, "route 436 starts the parcel facing east on the pawl")
+	_check(_at(_frame(lesson, 3), 2, 1) and _dir_at(_frame(lesson, 3), 2, 1) == 0, "route 436 keeps the parcel facing east without moving it")
+	_check(_at(_frame(lesson, 4), 42, 1) and _dir_at(_frame(lesson, 4), 42, 1) == 0, "route 436 jumps forty cells east and still faces east")
+	var lesson_entered := false
+	for frame in lesson["frames"]:
+		if _at(frame, 3, 1) or _at(frame, 4, 1) or _at(frame, 5, 1) or _at(frame, 6, 1) or _at(frame, 7, 1) or _at(frame, 8, 1) or _at(frame, 9, 1) or _at(frame, 10, 1) or _at(frame, 11, 1) or _at(frame, 12, 1) or _at(frame, 13, 1) or _at(frame, 14, 1) or _at(frame, 15, 1) or _at(frame, 16, 1) or _at(frame, 17, 1) or _at(frame, 18, 1) or _at(frame, 19, 1) or _at(frame, 20, 1) or _at(frame, 21, 1) or _at(frame, 22, 1) or _at(frame, 23, 1) or _at(frame, 24, 1) or _at(frame, 25, 1) or _at(frame, 26, 1) or _at(frame, 27, 1) or _at(frame, 28, 1) or _at(frame, 29, 1) or _at(frame, 30, 1) or _at(frame, 31, 1) or _at(frame, 32, 1) or _at(frame, 33, 1) or _at(frame, 34, 1) or _at(frame, 35, 1) or _at(frame, 36, 1) or _at(frame, 37, 1) or _at(frame, 38, 1) or _at(frame, 39, 1) or _at(frame, 40, 1) or _at(frame, 41, 1):
+			lesson_entered = true
+	_check(not lesson_entered, "route 436 does not enter the cells in front")
+	_check(str(Sim.run(_by_id(436), _swap(_by_id(436), "pawl", "fairlead"))["reason"]) == "stuck", "route 436's fairlead lands on the last brick")
+	_check(str(Sim.run(_by_id(436), _swap(_by_id(436), "pawl", "cavil"))["reason"]) == "stuck", "route 436's cavil lands two cells short")
+
+	var let_pawl: Dictionary = Sim.run(_by_id(437), _by_id(437)["reference"])
+	_check(_color_at(_frame(let_pawl, 4), 2, 1) == "red" and _dir_at(_frame(let_pawl, 4), 2, 1) == 0 and _color_at(_frame(let_pawl, 4), 42, 1) == "blue", "route 437 holds red while blue stands on the landing")
+	_check(_color_at(_frame(let_pawl, 5), 42, 1) == "red" and _dir_at(_frame(let_pawl, 5), 42, 1) == 0 and _frame(let_pawl, 5).get("delivered", []).size() == 1, "route 437 jumps once the landing is free and still faces east")
+
+	var counted: Dictionary = Sim.run(_by_id(438), _by_id(438)["reference"])
+	_check(str(counted["delivered"][0]["color"]) == "blue" and int(counted["delivered"][0]["count"]) == 1, "route 438 delivers blue count 1")
+	_check(str(counted["delivered"][1]["color"]) == "red" and int(counted["delivered"][1]["count"]) == 2, "route 438 delivers red count 2")
+	_check(_color_at(_frame(counted, 3), 41, 1) == "red" and _dir_at(_frame(counted, 3), 41, 1) == 0, "route 438 jumps forty cells east and still faces east")
+	_check(_color_at(_frame(counted, 6), 43, 1) == "red" and _count_at(_frame(counted, 6), 43, 1) == 2, "route 438's counter stamps 2")
+
+	var clear: Dictionary = Sim.run(_by_id(439), _by_id(439)["reference"])
+	_check(_at(_frame(clear, 2), 1, 1) and _dir_at(_frame(clear, 2), 1, 1) == 0, "route 439 waits facing east")
+	_check(_at(_frame(clear, 3), 41, 1) and _dir_at(_frame(clear, 3), 41, 1) == 0, "route 439 lands forty cells east and still faces east")
+	var brick_entered := false
+	for frame in clear["frames"]:
+		if _at(frame, 2, 1) or _at(frame, 3, 1) or _at(frame, 4, 1) or _at(frame, 5, 1) or _at(frame, 6, 1) or _at(frame, 7, 1) or _at(frame, 8, 1) or _at(frame, 9, 1) or _at(frame, 10, 1) or _at(frame, 11, 1) or _at(frame, 12, 1) or _at(frame, 13, 1) or _at(frame, 14, 1) or _at(frame, 15, 1) or _at(frame, 16, 1) or _at(frame, 17, 1) or _at(frame, 18, 1) or _at(frame, 19, 1) or _at(frame, 20, 1) or _at(frame, 21, 1) or _at(frame, 22, 1) or _at(frame, 23, 1) or _at(frame, 24, 1) or _at(frame, 25, 1) or _at(frame, 26, 1) or _at(frame, 27, 1) or _at(frame, 28, 1) or _at(frame, 29, 1) or _at(frame, 30, 1) or _at(frame, 31, 1) or _at(frame, 32, 1) or _at(frame, 33, 1) or _at(frame, 34, 1) or _at(frame, 35, 1) or _at(frame, 36, 1) or _at(frame, 37, 1) or _at(frame, 38, 1) or _at(frame, 39, 1) or _at(frame, 40, 1):
+			brick_entered = true
+	_check(not brick_entered, "route 439 does not enter any brick")
+	_check(str(Sim.run(_by_id(439), _swap(_by_id(439), "pawl", "fairlead"))["reason"]) == "stuck", "route 439's fairlead tries to land on the last brick")
+	_check(str(Sim.run(_by_id(439), _swap(_by_id(439), "pawl", "pause"))["reason"]) == "stuck", "route 439's pause tries to enter the first brick")
+
+	var paired: Dictionary = Sim.run(_by_id(440), _by_id(440)["reference"])
+	_check(_color_at(_frame(paired, 2), 1, 43) == "red" and _dir_at(_frame(paired, 2), 1, 43) == 0, "route 440 holds the east-facing parcel")
+	_check(_color_at(_frame(paired, 4), 42, 2) == "blue" and _dir_at(_frame(paired, 4), 42, 2) == 1, "route 440 holds the south-facing parcel")
+	_check(_frame(paired, 5).get("delivered", []).size() == 1 and str(_frame(paired, 5)["delivered"][0]["color"]) == "red", "route 440 delivers the east-facing parcel first")
+	_check(int(paired["cycles"]) == 7, "route 440 delivers the south-facing parcel second")
+	for cell in [Vector2i(1, 43), Vector2i(42, 2)]:
+		for kind in ["fairlead", "cavil", "range"]:
+			var one: Dictionary = Sim.run(_by_id(440), _swap_cell(_by_id(440), cell.x, cell.y, kind))
+			_check(not bool(one["success"]), "route 440 misses the dock if the pawl at %d,%d is a %s" % [cell.x, cell.y, kind])
+
+	var second: Dictionary = Sim.run(_by_id(441), _by_id(441)["reference"])
+	_check(_at(_frame(second, 2), 1, 41) and _dir_at(_frame(second, 2), 1, 41) == 0, "route 441 waits on the first pawl facing east")
+	_check(_at(_frame(second, 3), 41, 41) and _dir_at(_frame(second, 3), 41, 41) == 0, "route 441 jumps forty cells forward and still faces east")
+	_check(_at(_frame(second, 5), 41, 40) and _dir_at(_frame(second, 5), 41, 40) == 3, "route 441 reaches the second pawl facing north")
+	_check(_at(_frame(second, 6), 41, 40) and _dir_at(_frame(second, 6), 41, 40) == 3, "route 441 waits on the second pawl facing north")
+	_check(int(second["cycles"]) == 7, "route 441 jumps forty cells forward on the new facing")
+	_check(not bool(Sim.run(_by_id(441), _omit_cell(_by_id(441), 1, 41))["success"]), "route 441 fails without the first pawl")
+	_check(not bool(Sim.run(_by_id(441), _omit_cell(_by_id(441), 41, 40))["success"]), "route 441 fails without the second pawl")
+	for cell in [Vector2i(1, 41), Vector2i(41, 40)]:
+		for kind in ["fairlead", "cavil", "range"]:
+			var missed: Dictionary = Sim.run(_by_id(441), _swap_cell(_by_id(441), cell.x, cell.y, kind))
+			_check(not bool(missed["success"]), "route 441 misses the dock if the pawl at %d,%d is a %s" % [cell.x, cell.y, kind])
+
+	var night: Dictionary = Sim.run(_by_id(442), _by_id(442)["reference"])
+	_check(int(night["cycles"]) < 250, "route 442 finishes before tick 250")
+	_check(str(night["delivered"][0]["color"]) == "red" and int(night["delivered"][0]["count"]) == 1, "route 442 stamps red 1")
+	_check(str(night["delivered"][1]["color"]) == "yellow" and int(night["delivered"][1]["count"]) == 2, "route 442 stamps yellow 2")
+	_check(str(night["delivered"][2]["color"]) == "blue" and int(night["delivered"][2]["count"]) == 3, "route 442 stamps blue 3")
+	_check(_color_at(_frame(night, 6), 3, 3) == "red" and _dir_at(_frame(night, 6), 3, 3) == 0, "route 442 holds red facing east")
+	_check(_color_at(_frame(night, 8), 43, 3) == "red" and _dir_at(_frame(night, 8), 43, 3) == 0, "route 442 jumps red forty cells east and leaves it facing east")
+	_check(_color_at(_frame(night, 10), 44, 3) == "red" and _dir_at(_frame(night, 10), 44, 3) == 0 and _count_at(_frame(night, 10), 44, 3) == 0, "route 442 reaches the counter still facing east")
+	var night_entered := false
+	for frame in night["frames"]:
+		if _color_at(frame, 4, 3) == "red" or _color_at(frame, 5, 3) == "red" or _color_at(frame, 6, 3) == "red" or _color_at(frame, 7, 3) == "red" or _color_at(frame, 8, 3) == "red" or _color_at(frame, 9, 3) == "red" or _color_at(frame, 10, 3) == "red" or _color_at(frame, 11, 3) == "red" or _color_at(frame, 12, 3) == "red" or _color_at(frame, 13, 3) == "red" or _color_at(frame, 14, 3) == "red" or _color_at(frame, 15, 3) == "red" or _color_at(frame, 16, 3) == "red" or _color_at(frame, 17, 3) == "red" or _color_at(frame, 18, 3) == "red" or _color_at(frame, 19, 3) == "red" or _color_at(frame, 20, 3) == "red" or _color_at(frame, 21, 3) == "red" or _color_at(frame, 22, 3) == "red" or _color_at(frame, 23, 3) == "red" or _color_at(frame, 24, 3) == "red" or _color_at(frame, 25, 3) == "red" or _color_at(frame, 26, 3) == "red" or _color_at(frame, 27, 3) == "red" or _color_at(frame, 28, 3) == "red" or _color_at(frame, 29, 3) == "red" or _color_at(frame, 30, 3) == "red" or _color_at(frame, 31, 3) == "red" or _color_at(frame, 32, 3) == "red" or _color_at(frame, 33, 3) == "red" or _color_at(frame, 34, 3) == "red" or _color_at(frame, 35, 3) == "red" or _color_at(frame, 36, 3) == "red" or _color_at(frame, 37, 3) == "red" or _color_at(frame, 38, 3) == "red" or _color_at(frame, 39, 3) == "red" or _color_at(frame, 40, 3) == "red" or _color_at(frame, 41, 3) == "red" or _color_at(frame, 42, 3) == "red":
+			night_entered = true
+	_check(not night_entered, "route 442 does not enter the cells in front")
+	_check(not bool(Sim.run(_by_id(442), _swap(_by_id(442), "pawl", "fairlead"))["success"]), "route 442's fairlead misses the pause")
+	_check(not bool(Sim.run(_by_id(442), _swap(_by_id(442), "pawl", "cavil"))["success"]), "route 442's cavil misses the pause")
+	_check(not bool(Sim.run(_by_id(442), _swap(_by_id(442), "pawl", "range"))["success"]), "route 442's range misses the pause")
+	_check(not bool(Sim.run(_by_id(442), _swap(_by_id(442), "primer", "painter"))["success"]), "route 442 fails if blue is painted yellow")
+	_check(not bool(Sim.run(_by_id(442), _swap(_by_id(442), "filter", "conveyor"))["success"]), "route 442 fails if red is not pulled ahead")
+	_check(not bool(Sim.run(_by_id(442), _swap(_by_id(442), "counter", "conveyor"))["success"]), "route 442 fails without the counter")
+
 func _ui_uses_simulated_par() -> void:
 	print("scoreboard ui")
 	var scene := load("res://scenes/main.tscn")
@@ -17562,12 +17974,12 @@ func _ui_uses_simulated_par() -> void:
 				routes += 1
 		if row.get_child_count() > 1:
 			width += float(row.get_theme_constant("separation")) * float(row.get_child_count() - 1)
-	_check(routes == 435, "all 435 routes are on the board")
+	_check(routes == 442, "all 442 routes are on the board")
 	print("    route row width ", width)
-	_check(width == 10444.0, "the route row minimum width is 10444 (%s)" % width)
-	_check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 10484, "the window is 10484 wide")
+	_check(width == 10620.0, "the route row minimum width is 10620 (%s)" % width)
+	_check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 10660, "the window is 10660 wide")
 	_check(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window is 720 tall")
-	_check(width + 40.0 == 10484.0, "the window keeps 20 pixels of spare on each side of the route row")
+	_check(width + 40.0 == 10660.0, "the window keeps 20 pixels of spare on each side of the route row")
 	_check(node.find_child("BuildingTwelveMark", true, false) != null, "building 12's mark stays on the route row")
 	_check(node.find_child("BuildingThirteenMark", true, false) != null, "the route row marks building 13")
 	node.select_puzzle(15)
@@ -21076,6 +21488,69 @@ func _ui_uses_simulated_par() -> void:
 				saw_cavil = true
 	_check(saw_fairlead, "route 435 still offers the fairlead")
 	_check(saw_cavil, "route 435 still offers the cavil")
+	node.select_puzzle(434)
+	var saw_pawl := false
+	if tools != null:
+		for child in tools.get_children():
+			if child.is_queued_for_deletion():
+				continue
+			if str(child.text).begins_with("Pawl"):
+				saw_pawl = true
+	_check(not saw_pawl, "route 435 keeps the pawl locked")
+	node.select_puzzle(435)
+	_check(building != null and building.text == "BUILDING 62", "route 436 opens building 62")
+	_check(node.find_child("BuildingSixtyTwoMark", true, false) != null, "the route row marks building 62")
+	_check(node.find_child("BuildingSixtyOneMark", true, false) != null, "building 61's mark stays beside building 62")
+	tools = node.find_child("ToolBox", true, false)
+	saw_pawl = false
+	saw_fairlead = false
+	var pawl_button: Button = null
+	var fairlead_again: Button = null
+	if tools != null:
+		for child in tools.get_children():
+			if child.is_queued_for_deletion():
+				continue
+			if str(child.text).begins_with("Pawl"):
+				saw_pawl = true
+				pawl_button = child
+			if str(child.text).begins_with("Fairlead"):
+				saw_fairlead = true
+				fairlead_again = child
+	_check(saw_pawl, "route 436 offers the pawl")
+	_check(saw_fairlead, "route 436 still offers the fairlead")
+	if pawl_button != null:
+		_check(str(pawl_button.tooltip_text).begins_with("Waits one tick, then jumps a parcel forty cells forward"), "the pawl tooltip describes the forty-cell jump")
+		_check(str(pawl_button.text).begins_with("Pawl"), "the pawl button reads Pawl")
+		_check(node._tool_color("pawl") == Color("#6a4a3a"), "the pawl is #6a4a3a")
+		_check(node._tool_color("fairlead") == Color("#4a3a6a"), "the fairlead stays #4a3a6a")
+		_check(node._tool_color("cavil") == Color("#3a6a4a"), "the cavil stays #3a6a4a")
+		var pawl_rect: Rect2 = pawl_button.get_global_rect()
+		var pawl_view: Rect2 = node.get_viewport().get_visible_rect()
+		_check(pawl_rect.position.x >= pawl_view.position.x and pawl_rect.position.y >= pawl_view.position.y and pawl_rect.end.x <= pawl_view.end.x and pawl_rect.end.y <= pawl_view.end.y, "the pawl button is fully on screen")
+	if fairlead_again != null:
+		var fairlead_again_rect: Rect2 = fairlead_again.get_global_rect()
+		var fairlead_again_view: Rect2 = node.get_viewport().get_visible_rect()
+		_check(fairlead_again_rect.position.x >= fairlead_again_view.position.x and fairlead_again_rect.position.y >= fairlead_again_view.position.y and fairlead_again_rect.end.x <= fairlead_again_view.end.x and fairlead_again_rect.end.y <= fairlead_again_view.end.y, "the fairlead button stays fully on screen")
+	var pawl_mark: Control = node.find_child("BuildingSixtyTwoMark", true, false)
+	if pawl_mark != null:
+		var pawl_mark_rect: Rect2 = pawl_mark.get_global_rect()
+		var pawl_mark_view: Rect2 = node.get_viewport().get_visible_rect()
+		_check(pawl_mark_rect.size.x > 1.0 and pawl_mark_rect.position.x >= pawl_mark_view.position.x and pawl_mark_rect.end.x <= pawl_mark_view.end.x and pawl_mark_rect.position.y >= pawl_mark_view.position.y and pawl_mark_rect.end.y <= pawl_mark_view.end.y, "the building 62 mark is fully on screen")
+	node.select_puzzle(441)
+	_check(building != null and building.text == "BUILDING 62", "route 442 stays in building 62")
+	tools = node.find_child("ToolBox", true, false)
+	saw_pawl = false
+	saw_fairlead = false
+	if tools != null:
+		for child in tools.get_children():
+			if child.is_queued_for_deletion():
+				continue
+			if str(child.text).begins_with("Pawl"):
+				saw_pawl = true
+			if str(child.text).begins_with("Fairlead"):
+				saw_fairlead = true
+	_check(saw_pawl, "route 442 still offers the pawl")
+	_check(saw_fairlead, "route 442 still offers the fairlead")
 	node.select_puzzle(0)
 	node._unhandled_input(_key_press(KEY_8))
 	_check(int(node.get_puzzle()["id"]) == 8, "key 8 still selects route 8")
