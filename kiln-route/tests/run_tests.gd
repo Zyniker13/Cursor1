@@ -344,6 +344,10 @@ func _run() -> void:
 	_test_brazing_refuses_left_right_and_behind()
 	_test_brazing_blocked_does_not_spill()
 	_test_wing74_lessons()
+	_test_soldering_splits_forward_and_behind()
+	_test_soldering_refuses_left_right_and_behind()
+	_test_soldering_blocked_does_not_spill()
+	_test_wing75_lessons()
 	_test_game_object()
 
 
@@ -1198,7 +1202,7 @@ func _arm_lane(pattern: Array) -> Dictionary:
 
 func _test_rooms() -> void:
 	var catalog := Rooms.all()
-	check(catalog.size() == 592, "seventy-four wings have 592 rooms")
+	check(catalog.size() == 600, "seventy-five wings have 600 rooms")
 	check(catalog[0].name == "Haul" and catalog[7].name == "Two Orders", "rooms 1 through 8 stay the first wing")
 	check(catalog[8].name == "Straight" and catalog[15].name == "Balance", "rooms 9 through 16 are the second wing")
 	check(catalog[16].name == "Span" and catalog[23].name == "Ledger", "rooms 17 through 24 are the third wing")
@@ -1273,6 +1277,7 @@ func _test_rooms() -> void:
 	check(catalog[568].name == "Riveting Step" and catalog[575].name == "Riveting Hold", "rooms 569 through 576 are the seventy-second wing")
 	check(catalog[576].name == "Welding Step" and catalog[583].name == "Welding Hold", "rooms 577 through 584 are the seventy-third wing")
 	check(catalog[584].name == "Brazing Step" and catalog[591].name == "Brazing Hold", "rooms 585 through 592 are the seventy-fourth wing")
+	check(catalog[592].name == "Soldering Step" and catalog[599].name == "Soldering Hold", "rooms 593 through 600 are the seventy-fifth wing")
 	for index in catalog.size():
 		var bridge_count := int(catalog[index].budget.get(Rules.Kind.BRIDGE, 0))
 		var grate_count := int(catalog[index].budget.get(Rules.Kind.GRATE, 0))
@@ -1346,6 +1351,9 @@ func _test_rooms() -> void:
 		var riveting_count := int(catalog[index].budget.get(Rules.Kind.RIVETING, 0))
 		var welding_count := int(catalog[index].budget.get(Rules.Kind.WELDING, 0))
 		var brazing_count := int(catalog[index].budget.get(Rules.Kind.BRAZING, 0))
+		var soldering_count := int(catalog[index].budget.get(Rules.Kind.SOLDERING, 0))
+		if index < 592:
+			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 		if index < 584:
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
 		if index < 576:
@@ -3743,6 +3751,7 @@ func _test_rooms() -> void:
 			check(riveting_count == 0, "room %d does not use the riveting" % (index + 1))
 			check(welding_count == 0, "room %d does not use the welding" % (index + 1))
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
+			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
 			check(upsetting_count == 0, "room %d does not use the upsetting" % (index + 1))
 			check(sinking_count == 0, "room %d does not use the sinking" % (index + 1))
@@ -3813,6 +3822,7 @@ func _test_rooms() -> void:
 			check(riveting_count == 0, "room %d does not use the riveting" % (index + 1))
 			check(welding_count == 0, "room %d does not use the welding" % (index + 1))
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
+			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
 			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
 			check(upsetting_count == 0, "room %d does not use the upsetting" % (index + 1))
@@ -3883,6 +3893,7 @@ func _test_rooms() -> void:
 			check(riveting_count >= 1, "room %d depends on the riveting" % (index + 1))
 			check(welding_count == 0, "room %d does not use the welding" % (index + 1))
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
+			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 			check(shouldering_count == 0, "room %d does not use the shouldering" % (index + 1))
 			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
 			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
@@ -3953,6 +3964,79 @@ func _test_rooms() -> void:
 		elif index < 584:
 			check(welding_count >= 1, "room %d depends on the welding" % (index + 1))
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
+			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
+			check(riveting_count == 0, "room %d does not use the riveting" % (index + 1))
+			check(shouldering_count == 0, "room %d does not use the shouldering" % (index + 1))
+			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
+			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
+			check(upsetting_count == 0, "room %d does not use the upsetting" % (index + 1))
+			check(sinking_count == 0, "room %d does not use the sinking" % (index + 1))
+			check(chasing_count == 0, "room %d does not use the chasing" % (index + 1))
+			check(fluting_count == 0, "room %d does not use the fluting" % (index + 1))
+			check(embossing_count == 0, "room %d does not use the embossing" % (index + 1))
+			check(planishing_count == 0, "room %d does not use the planishing" % (index + 1))
+			check(raising_count == 0, "room %d does not use the raising" % (index + 1))
+			check(straightpeen_count == 0, "room %d does not use the straightpeen" % (index + 1))
+			check(ballpeen_count == 0, "room %d does not use the ballpeen" % (index + 1))
+			check(sethammer_count == 0, "room %d does not use the sethammer" % (index + 1))
+			check(crosspeen_count == 0, "room %d does not use the crosspeen" % (index + 1))
+			check(header_count == 0, "room %d does not use the header" % (index + 1))
+			check(rounder_count == 0, "room %d does not use the rounder" % (index + 1))
+			check(creaser_count == 0, "room %d does not use the creaser" % (index + 1))
+			check(stake_count == 0, "room %d does not use the stake" % (index + 1))
+			check(mandrel_count == 0, "room %d does not use the mandrel" % (index + 1))
+			check(pritchel_count == 0, "room %d does not use the pritchel" % (index + 1))
+			check(bick_count == 0, "room %d does not use the bick" % (index + 1))
+			check(sledge_count == 0, "room %d does not use the sledge" % (index + 1))
+			check(anvil_count == 0, "room %d does not use the anvil" % (index + 1))
+			check(snap_count == 0, "room %d does not use the snap" % (index + 1))
+			check(bolster_count == 0, "room %d does not use the bolster" % (index + 1))
+			check(sett_count == 0, "room %d does not use the sett" % (index + 1))
+			check(punch_count == 0, "room %d does not use the punch" % (index + 1))
+			check(drift_count == 0, "room %d does not use the drift" % (index + 1))
+			check(flatter_count == 0, "room %d does not use the flatter" % (index + 1))
+			check(swage_count == 0, "room %d does not use the swage" % (index + 1))
+			check(fuller_count == 0, "room %d does not use the fuller" % (index + 1))
+			check(hardie_count == 0, "room %d does not use the hardie" % (index + 1))
+			check(breast_count == 0, "room %d does not use the breast" % (index + 1))
+			check(gauge_count == 0, "room %d does not use the gauge" % (index + 1))
+			check(trashboard_count == 0, "room %d does not use the trashboard" % (index + 1))
+			check(bridle_count == 0, "room %d does not use the bridle" % (index + 1))
+			check(jointer_count == 0, "room %d does not use the jointer" % (index + 1))
+			check(wrest_count == 0, "room %d does not use the wrest" % (index + 1))
+			check(throat_count == 0, "room %d does not use the throat" % (index + 1))
+			check(point_count == 0, "room %d does not use the point" % (index + 1))
+			check(shin_count == 0, "room %d does not use the shin" % (index + 1))
+			check(frog_count == 0, "room %d does not use the frog" % (index + 1))
+			check(sole_count == 0, "room %d does not use the sole" % (index + 1))
+			check(hake_count == 0, "room %d does not use the hake" % (index + 1))
+			check(beam_count == 0, "room %d does not use the beam" % (index + 1))
+			check(clevis_count == 0, "room %d does not use the clevis" % (index + 1))
+			check(stilt_count == 0, "room %d does not use the stilt" % (index + 1))
+			check(heel_count == 0, "room %d does not use the heel" % (index + 1))
+			check(slade_count == 0, "room %d does not use the slade" % (index + 1))
+			check(landside_count == 0, "room %d does not use the landside" % (index + 1))
+			check(moldboard_count == 0, "room %d does not use the moldboard" % (index + 1))
+			check(coulter_count == 0, "room %d does not use the coulter" % (index + 1))
+			check(share_count == 0, "room %d does not use the share" % (index + 1))
+			check(prong_count == 0, "room %d does not use the prong" % (index + 1))
+			check(fork_count == 0, "room %d does not use the fork" % (index + 1))
+			check(harrow_count == 0, "room %d does not use the harrow" % (index + 1))
+			check(hoe_count == 0, "room %d does not use the hoe" % (index + 1))
+			check(rake_count == 0, "room %d does not use the rake" % (index + 1))
+			check(shed_count == 0, "room %d does not use the shed" % (index + 1))
+			check(slip_count == 0, "room %d does not use the slip" % (index + 1))
+			check(pass_count == 0, "room %d does not use the pass" % (index + 1))
+			check(twin_count == 0, "room %d does not use the twin" % (index + 1))
+			check(dwell_count == 0, "room %d does not use the dwell" % (index + 1))
+			check(lift_count == 0, "room %d does not use the lift" % (index + 1))
+			check(drop_count == 0, "room %d does not use the drop" % (index + 1))
+			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
+			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
+		elif index < 592:
+			check(brazing_count >= 1, "room %d depends on the brazing" % (index + 1))
+			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
+			check(welding_count == 0, "room %d does not use the welding" % (index + 1))
 			check(riveting_count == 0, "room %d does not use the riveting" % (index + 1))
 			check(shouldering_count == 0, "room %d does not use the shouldering" % (index + 1))
 			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
@@ -4022,7 +4106,8 @@ func _test_rooms() -> void:
 			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
 			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
 		else:
-			check(brazing_count >= 1, "room %d depends on the brazing" % (index + 1))
+			check(soldering_count >= 1, "room %d depends on the soldering" % (index + 1))
+			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
 			check(welding_count == 0, "room %d does not use the welding" % (index + 1))
 			check(riveting_count == 0, "room %d does not use the riveting" % (index + 1))
 			check(shouldering_count == 0, "room %d does not use the shouldering" % (index + 1))
@@ -7731,7 +7816,25 @@ func _test_game_object() -> void:
 	check(main._kind_for_key(KEY_F22) == Rules.Kind.FLUTING, "F22 stays the fluting beside the brazing")
 	check(main._kind_for_key(KEY_F21) == Rules.Kind.EMBOSSING, "F21 stays the embossing beside the brazing")
 	check(main._kind_for_key(KEY_F20) == Rules.Kind.PLANISHING, "F20 stays the planishing beside the brazing")
-	check(main._kind_for_key(KEY_F) == -1, "F stays a control beside the brazing")
+	check(main._kind_for_key(KEY_F32) == Rules.Kind.SOLDERING, "F32 selects the soldering")
+	check(main._key_label(Rules.Kind.SOLDERING) == "F32", "soldering key is F32")
+	check(Rules.KIND_NAME[Rules.Kind.SOLDERING] == "Soldering", "the tray labels the soldering")
+	check(main._tray_count_line(Rules.Kind.SOLDERING, 1) == "1 ahead", "the soldering count reads 1 ahead")
+	check(main._key_label(Rules.Kind.SOLDERING) != "F31", "soldering does not take the brazing key")
+	check(main._key_label(Rules.Kind.SOLDERING) != "F30", "soldering does not take the welding key")
+	check(main._kind_for_key(KEY_F31) == Rules.Kind.BRAZING, "F31 stays the brazing beside the soldering")
+	check(main._kind_for_key(KEY_F30) == Rules.Kind.WELDING, "F30 stays the welding beside the soldering")
+	check(main._kind_for_key(KEY_F29) == Rules.Kind.RIVETING, "F29 stays the riveting beside the soldering")
+	check(main._kind_for_key(KEY_F28) == Rules.Kind.SHOULDERING, "F28 stays the shouldering beside the soldering")
+	check(main._kind_for_key(KEY_F27) == Rules.Kind.SCARFING, "F27 stays the scarfing beside the soldering")
+	check(main._kind_for_key(KEY_F26) == Rules.Kind.DRAWING, "F26 stays the drawing beside the soldering")
+	check(main._kind_for_key(KEY_F25) == Rules.Kind.UPSETTING, "F25 stays the upsetting beside the soldering")
+	check(main._kind_for_key(KEY_F24) == Rules.Kind.SINKING, "F24 stays the sinking beside the soldering")
+	check(main._kind_for_key(KEY_F23) == Rules.Kind.CHASING, "F23 stays the chasing beside the soldering")
+	check(main._kind_for_key(KEY_F22) == Rules.Kind.FLUTING, "F22 stays the fluting beside the soldering")
+	check(main._kind_for_key(KEY_F21) == Rules.Kind.EMBOSSING, "F21 stays the embossing beside the soldering")
+	check(main._kind_for_key(KEY_F20) == Rules.Kind.PLANISHING, "F20 stays the planishing beside the soldering")
+	check(main._kind_for_key(KEY_F) == -1, "F stays a control beside the soldering")
 	check(main._kind_for_key(KEY_COMMA) == Rules.Kind.TWIN, "comma stays on the twin beside the pass")
 	check(main._kind_for_key(KEY_MINUS) == Rules.Kind.ARM, "minus stays on the arm beside the pass")
 	check(main._kind_for_key(KEY_EQUAL) == Rules.Kind.DROP, "equals stays on the drop beside the pass")
@@ -7821,6 +7924,7 @@ func _test_game_object() -> void:
 	check(not main.is_unlocked(569), "room 569 stays locked until room 568 is cleared")
 	check(not main.is_unlocked(577), "room 577 stays locked until room 576 is cleared")
 	check(not main.is_unlocked(585), "room 585 stays locked until room 584 is cleared")
+	check(not main.is_unlocked(593), "room 593 stays locked until room 592 is cleared")
 	check(not main.testing_select(8), "locked room 9 cannot be selected")
 	check(main.testing_select(0), "room 1 can be selected")
 	var before: int = main.testing_tray(Rules.Kind.BELT)
@@ -8116,7 +8220,11 @@ func _test_game_object() -> void:
 			check(not main.is_unlocked(586), "room 586 stays locked until room 585 is cleared")
 		if index == 591:
 			check(main.is_unlocked(592), "clearing room 591 unlocks room 592")
-			check(not main.is_unlocked(593), "there is no room 593")
+			check(main.is_unlocked(593), "clearing room 592 unlocks room 593")
+			check(not main.is_unlocked(594), "room 594 stays locked until room 593 is cleared")
+		if index == 599:
+			check(main.is_unlocked(600), "clearing room 599 unlocks room 600")
+			check(not main.is_unlocked(601), "there is no room 601")
 	check(main.is_unlocked(72), "clearing room 71 unlocks room 72")
 	check(main.is_unlocked(80), "clearing room 79 unlocks room 80")
 	check(main.is_unlocked(88), "clearing room 87 unlocks room 88")
@@ -8242,8 +8350,10 @@ func _test_game_object() -> void:
 	check(main.is_unlocked(584), "clearing room 583 unlocks room 584")
 	check(main.is_unlocked(585), "clearing room 584 unlocks room 585")
 	check(main.is_unlocked(592), "clearing room 591 unlocks room 592")
-	check(not main.is_unlocked(593), "there is no room 593 to unlock")
-	check(not main.testing_select(592), "room select rejects an unknown room")
+	check(main.is_unlocked(593), "clearing room 592 unlocks room 593")
+	check(main.is_unlocked(600), "clearing room 599 unlocks room 600")
+	check(not main.is_unlocked(601), "there is no room 601 to unlock")
+	check(not main.testing_select(600), "room select rejects an unknown room")
 	_check_window(main)
 	main.queue_free()
 
@@ -10121,6 +10231,29 @@ func _check_window(main) -> void:
 	var braze_held_tab: Rect2 = braze_held_lay.tabs[591]
 	check(braze_held_tab.position.y + braze_held_tab.size.y < (braze_held_lay.play as Rect2).position.y, "the brazing hold tab stays above the board")
 	check(braze_tab.position.y + braze_tab.size.y < (braze_held_lay.play as Rect2).position.y, "the brazing step tab stays above the board beside the brazing hold")
+	check(main.testing_select(592), "select soldering step to measure the soldering window")
+	var solder_lay: Dictionary = main._layout()
+	_check_tray_fits(solder_lay, "soldering step")
+	var solder_tab: Rect2 = solder_lay.tabs[592]
+	check(solder_tab.position.y + solder_tab.size.y < (solder_lay.play as Rect2).position.y, "the soldering room tab stays above the board")
+	check(braze_tab.position.y + braze_tab.size.y < (solder_lay.play as Rect2).position.y, "the brazing step tab stays above the board beside the soldering")
+	check(absf(solder_tab.size.y - 7.0) < 0.01, "the soldering tab is 7 px tall (%s)" % solder_tab.size.y)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 60, "the seventy-fifth wing fills the eight seats on row 60")
+	check(main.testing_pickup(3, 2), "pickup returns the room 593 soldering")
+	check(main.testing_tray(Rules.Kind.SOLDERING) == 1, "room 593 tray holds one soldering")
+	check(Rules.KIND_NAME[Rules.Kind.SOLDERING] == "Soldering", "room 593 tray labels the soldering")
+	check(main._tray_count_line(Rules.Kind.SOLDERING, 1) == "1 ahead", "room 593 tray shows 1 ahead")
+	check(main._key_label(Rules.Kind.SOLDERING) == "F32", "room 593 tray shows the soldering key")
+	check(main.testing_select(593), "select still soldering to measure a six-row board")
+	var solder_still_lay: Dictionary = main._layout()
+	_check_tray_fits(solder_still_lay, "soldering still")
+	check(float(solder_still_lay.cell) >= 15.0, "a six-row cell stays at least 15 px beside the soldering (%s)" % solder_still_lay.cell)
+	check(main.testing_select(599), "select the soldering hold to measure the window")
+	var solder_held_lay: Dictionary = main._layout()
+	_check_tray_fits(solder_held_lay, "soldering held")
+	var solder_held_tab: Rect2 = solder_held_lay.tabs[599]
+	check(solder_held_tab.position.y + solder_held_tab.size.y < (solder_held_lay.play as Rect2).position.y, "the soldering hold tab stays above the board")
+	check(solder_tab.position.y + solder_tab.size.y < (solder_held_lay.play as Rect2).position.y, "the soldering step tab stays above the board beside the soldering hold")
 	check(main.testing_select(472), "select ballpeen step again before the ballpeen pickup")
 	check(main.testing_pickup(3, 2), "pickup returns the room 473 ballpeen")
 	check(main.testing_tray(Rules.Kind.BALLPEEN) == 1, "room 473 tray holds one ballpeen")
@@ -10159,6 +10292,9 @@ func _check_window(main) -> void:
 	var welding_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var welding_footer_w: float = main.font.get_string_size(welding_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 	check(welding_footer_w <= 1844.0 - 48.0, "the welding footer still fits in 1844 (%s px)" % welding_footer_w)
+	var brazing_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var brazing_footer_w: float = main.font.get_string_size(brazing_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+	check(brazing_footer_w <= 1869.0 - 48.0, "the brazing footer still fits in 1869 (%s px)" % brazing_footer_w)
 	check(footer_w > 600.0, "the footer stays readable (%s px)" % footer_w)
 	var tab_w: float = shed_lay.tabs[0].size.x
 	check(absf(tab_w - 174.9) < 0.01, "the room tab is 174.9 px wide (%s)" % tab_w)
@@ -10240,6 +10376,7 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 	var saw_riveting := false
 	var saw_welding := false
 	var saw_brazing := false
+	var saw_soldering := false
 	for slot in lay.tray:
 		var rect: Rect2 = slot.rect
 		check(rect.position.x >= 0.0 and rect.position.y >= play.position.y + play.size.y, "%s tray stays below the board" % label)
@@ -10368,6 +10505,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 			saw_welding = true
 		if int(slot.kind) == Rules.Kind.BRAZING:
 			saw_brazing = true
+		if int(slot.kind) == Rules.Kind.SOLDERING:
+			saw_soldering = true
 	if label.begins_with("shed"):
 		check(saw_shed, "the shed tray slot is on the shed room")
 	elif label.begins_with("hoe"):
@@ -10440,6 +10579,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 		check(saw_straightpeen, "the straightpeen tray slot is on the straightpeen room")
 	elif label.begins_with("raising"):
 		check(saw_raising, "the raising tray slot is on the raising room")
+	elif label.begins_with("soldering"):
+		check(saw_soldering, "the soldering tray slot is on the soldering room")
 	elif label.begins_with("brazing"):
 		check(saw_brazing, "the brazing tray slot is on the brazing room")
 	elif label.begins_with("welding"):
@@ -28215,4 +28356,260 @@ func _test_wing74_lessons() -> void:
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BRAZING, Rules.Kind.WELDING)).quota_ok, "brazing hold's welding misses because the ore goes left onto the plate bin")
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BRAZING, Rules.Kind.SNAP)).quota_ok, "brazing hold's snap misses because the ore does not step through the second right source")
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.BRAZING, Rules.Kind.BICK)).quota_ok, "brazing hold's bick misses because the ore goes behind into the wall")
+
+
+
+func _test_soldering_splits_forward_and_behind() -> void:
+	var open := {
+		"id": 0, "name": "open soldering", "blurb": "", "rule": "", "w": 7, "h": 7,
+		"sources": [Rooms.source(4, 3, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(5, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(6, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(1, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var sent := World.simulate(open, [Rooms.piece(Rules.Kind.SOLDERING, 3, 3, Rules.Dir.EAST)], 8)
+	var straightpeen := World.simulate(open, [Rooms.piece(Rules.Kind.STRAIGHTPEEN, 3, 3, Rules.Dir.EAST)], 8)
+	var gauge := World.simulate(open, [Rooms.piece(Rules.Kind.GAUGE, 3, 3, Rules.Dir.EAST)], 8)
+	check(_trace(sent) == "5:5,3:0|5:2,3:1", "an open soldering sends the waiter forward and the arrival behind, got %s" % _trace(sent))
+	check(_trace(straightpeen) == "5:5,3:0|5:2,3:1", "an open straightpeen shares the forward and behind lane and does not take a second source")
+	check(_trace(gauge) == "5:5,3:0|5:2,3:1", "an open gauge shares the forward and behind lane and does not step the arrival through a source")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.BRAZING, 3, 3, Rules.Dir.EAST)], 8)) == "5:3,4:0|5:3,2:1", "an open brazing keeps the right and left lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.WELDING, 3, 3, Rules.Dir.EAST)], 8)) == "5:3,2:0|5:3,4:1", "an open welding keeps the left and right lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.HEADER, 3, 3, Rules.Dir.EAST)], 8)) == "5:3,2:0|5:3,4:1", "an open header keeps the left and right lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.CROSSPEEN, 3, 3, Rules.Dir.EAST)], 8)) == "5:3,4:0|5:3,2:1", "an open crosspeen keeps the right and left lane")
+	var step := {
+		"id": 0, "name": "soldering step lane", "blurb": "", "rule": "", "w": 7, "h": 7,
+		"sources": [
+			Rooms.source(4, 3, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(5, 3, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(2, 3, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(1, 3, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(6, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(0, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var stepped := World.simulate(step, [Rooms.piece(Rules.Kind.SOLDERING, 3, 3, Rules.Dir.EAST)], 8)
+	var again := World.simulate(step, [Rooms.piece(Rules.Kind.SOLDERING, 3, 3, Rules.Dir.EAST)], 16)
+	var held_straight := World.simulate(step, [Rooms.piece(Rules.Kind.STRAIGHTPEEN, 3, 3, Rules.Dir.EAST)], 8)
+	var held_gauge := World.simulate(step, [Rooms.piece(Rules.Kind.GAUGE, 3, 3, Rules.Dir.EAST)], 8)
+	var held_header := World.simulate(step, [Rooms.piece(Rules.Kind.HEADER, 3, 3, Rules.Dir.EAST)], 8)
+	var held_mandrel := World.simulate(step, [Rooms.piece(Rules.Kind.MANDREL, 3, 3, Rules.Dir.EAST)], 8)
+	var held_cross := World.simulate(step, [Rooms.piece(Rules.Kind.CROSSPEEN, 3, 3, Rules.Dir.EAST)], 8)
+	var held_pritchel := World.simulate(step, [Rooms.piece(Rules.Kind.PRITCHEL, 3, 3, Rules.Dir.EAST)], 8)
+	var brazed := World.simulate(step, [Rooms.piece(Rules.Kind.BRAZING, 3, 3, Rules.Dir.EAST)], 8)
+	var welded := World.simulate(step, [Rooms.piece(Rules.Kind.WELDING, 3, 3, Rules.Dir.EAST)], 8)
+	check(_trace(stepped) == "5:6,3:0|5:0,3:1", "a soldering steps the waiter through two forward sources and the arrival through two behind sources, got %s" % _trace(stepped))
+	check(_trace(again) == "5:6,3:0|5:0,3:1|13:6,3:0|13:0,3:1", "the next soldering pair repeats the forward and behind split, got %s" % _trace(again))
+	check(_trace(held_straight).is_empty() and held_straight.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(held_straight.world.sources[0].pending) == Rules.Mat.INGOT, "a straightpeen holds because it does not step through the second source")
+	check(_trace(held_gauge).is_empty() and held_gauge.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(held_gauge.world.sources[0].pending) == Rules.Mat.INGOT, "a gauge holds because it does not step the arrival through a source")
+	check(_trace(held_header).is_empty() and held_header.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(held_header.world.sources[0].pending) == Rules.Mat.INGOT, "a header holds because its left exit is not the soldering lane")
+	check(_trace(held_mandrel).is_empty() and held_mandrel.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(held_mandrel.world.sources[0].pending) == Rules.Mat.INGOT, "a mandrel holds because its left exit is not the soldering lane")
+	check(_trace(held_cross).is_empty() and held_cross.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(held_cross.world.sources[0].pending) == Rules.Mat.INGOT, "a crosspeen holds because its right exit is not the soldering lane")
+	check(_trace(held_pritchel).is_empty() and held_pritchel.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(held_pritchel.world.sources[0].pending) == Rules.Mat.INGOT, "a pritchel holds because its right exit is not the soldering lane")
+	check(_trace(brazed).is_empty() and brazed.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE, "a brazing keeps the right and left lane")
+	check(_trace(welded).is_empty() and welded.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE, "a welding keeps the left and right lane")
+	var north := {
+		"id": 0, "name": "north soldering", "blurb": "", "rule": "", "w": 6, "h": 6,
+		"sources": [Rooms.source(3, 1, Rules.Dir.SOUTH, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(3, 0, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(4, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var turned := World.simulate(north, [Rooms.piece(Rules.Kind.SOLDERING, 3, 2, Rules.Dir.NORTH)], 8)
+	check(_trace(turned) == "5:3,0:0|5:3,3:1", "a north soldering still sends the waiter forward and the arrival behind, got %s" % _trace(turned))
+	check(_trace(World.simulate(north, [Rooms.piece(Rules.Kind.BRAZING, 3, 2, Rules.Dir.NORTH)], 8)) == "5:4,2:0|5:2,2:1", "a north brazing keeps the right and left lane")
+	check(_trace(World.simulate(north, [Rooms.piece(Rules.Kind.WELDING, 3, 2, Rules.Dir.NORTH)], 8)) == "5:2,2:0|5:4,2:1", "a north welding keeps the left and right lane")
+	var lone := {
+		"id": 0, "name": "lone", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.ORE], 4)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var waiting := World.simulate(lone, [Rooms.piece(Rules.Kind.SOLDERING, 1, 1, Rules.Dir.EAST)], 3)
+	check(waiting.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and waiting.trace.is_empty(), "one ore stays in the soldering")
+	var same := {
+		"id": 0, "name": "same", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.ORE], 1)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var refused := World.simulate(same, [Rooms.piece(Rules.Kind.SOLDERING, 1, 1, Rules.Dir.EAST)], 6)
+	check(refused.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and int(refused.world.sources[0].pending) == Rules.Mat.ORE, "the same material does not release a soldering")
+
+func _test_soldering_refuses_left_right_and_behind() -> void:
+	var left_side := {
+		"id": 0, "name": "soldering left", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 0, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(2, 1, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.SOLDERING, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.PLATE, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.EAST)], 4)
+	var board_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.SOLDERING, 1, 1, Rules.Dir.EAST)], 4)
+	check(int(belt_left.counts[Rules.Mat.PLATE]) >= 1, "a belt takes a plate from the left of the soldering cell, got %s" % _trace(belt_left))
+	check(int(board_left.counts[Rules.Mat.PLATE]) == 0 and int(board_left.world.sources[0].pending) == Rules.Mat.PLATE, "a soldering refuses that same plate from the left")
+	var right_side := {
+		"id": 0, "name": "soldering right", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 2, Rules.Dir.NORTH, [Rules.Mat.INGOT], 1)],
+		"sinks": [Rooms.sink(2, 1, [Rules.Mat.INGOT])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.SOLDERING, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.INGOT, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.EAST)], 4)
+	var board_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.SOLDERING, 1, 1, Rules.Dir.EAST)], 4)
+	check(int(belt_right.counts[Rules.Mat.INGOT]) >= 1, "a belt takes an ingot from the right of the soldering cell, got %s" % _trace(belt_right))
+	check(int(board_right.counts[Rules.Mat.INGOT]) == 0 and int(board_right.world.sources[0].pending) == Rules.Mat.INGOT, "a soldering refuses that same ingot from the right")
+	var behind_lane := {
+		"id": 0, "name": "soldering behind refuse", "blurb": "", "rule": "", "w": 3, "h": 1,
+		"sources": [Rooms.source(0, 0, Rules.Dir.EAST, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(2, 0, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.SOLDERING, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.PLATE, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt := World.simulate(behind_lane, [Rooms.piece(Rules.Kind.BELT, 1, 0, Rules.Dir.EAST)], 4)
+	var board_behind := World.simulate(behind_lane, [Rooms.piece(Rules.Kind.SOLDERING, 1, 0, Rules.Dir.EAST)], 4)
+	check(int(belt.counts[Rules.Mat.PLATE]) >= 1, "a belt takes a plate from behind the soldering cell, got %s" % _trace(belt))
+	check(int(board_behind.counts[Rules.Mat.PLATE]) == 0 and int(board_behind.world.sources[0].pending) == Rules.Mat.PLATE, "a soldering refuses that same plate from behind")
+
+func _test_soldering_blocked_does_not_spill() -> void:
+	var forward_bin := {
+		"id": 0, "name": "second forward plate bin", "blurb": "", "rule": "", "w": 7, "h": 7,
+		"sources": [
+			Rooms.source(4, 3, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(5, 3, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(6, 3, [Rules.Mat.PLATE]),
+			Rooms.sink(3, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var blocked := World.simulate(forward_bin, [Rooms.piece(Rules.Kind.SOLDERING, 3, 3, Rules.Dir.EAST)], 8)
+	var spilled := World.simulate(forward_bin, [Rooms.piece(Rules.Kind.WELDING, 3, 3, Rules.Dir.EAST)], 8)
+	check(_trace(blocked).is_empty() and blocked.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(blocked.world.sources[0].pending) == Rules.Mat.INGOT, "a blocked second forward exit leaves both items in place")
+	check(_trace(spilled) == "5:3,2:0|5:3,4:1", "a welding spills the pair the soldering holds, got %s" % _trace(spilled))
+
+func _test_wing75_lessons() -> void:
+	var wrong_kinds := [
+		Rules.Kind.BELT, Rules.Kind.DWELL, Rules.Kind.TWIN, Rules.Kind.PASS, Rules.Kind.SLIP,
+		Rules.Kind.SHED, Rules.Kind.HOOK, Rules.Kind.RAKE, Rules.Kind.HOE, Rules.Kind.HARROW,
+		Rules.Kind.FLATTER, Rules.Kind.PUNCH, Rules.Kind.THROAT, Rules.Kind.FULLER, Rules.Kind.DRIFT,
+		Rules.Kind.SWAGE, Rules.Kind.HARDIE, Rules.Kind.GAUGE, Rules.Kind.TRASHBOARD, Rules.Kind.BRIDLE,
+		Rules.Kind.JOINTER, Rules.Kind.WREST, Rules.Kind.SHIN, Rules.Kind.FROG, Rules.Kind.SOLE,
+		Rules.Kind.HAKE, Rules.Kind.BEAM, Rules.Kind.CLEVIS, Rules.Kind.STILT, Rules.Kind.HEEL,
+		Rules.Kind.SLADE, Rules.Kind.LANDSIDE, Rules.Kind.MOLDBOARD, Rules.Kind.COULTER, Rules.Kind.SHARE,
+		Rules.Kind.FORK, Rules.Kind.PRONG, Rules.Kind.SETT, Rules.Kind.BOLSTER, Rules.Kind.SNAP,
+		Rules.Kind.ANVIL, Rules.Kind.SLEDGE, Rules.Kind.BREAST, Rules.Kind.BICK, Rules.Kind.PRITCHEL,
+		Rules.Kind.MANDREL, Rules.Kind.STAKE, Rules.Kind.CREASER, Rules.Kind.ROUNDER, Rules.Kind.HEADER,
+		Rules.Kind.CROSSPEEN, Rules.Kind.SETHAMMER, Rules.Kind.BALLPEEN, Rules.Kind.STRAIGHTPEEN,
+		Rules.Kind.RAISING, Rules.Kind.PLANISHING, Rules.Kind.EMBOSSING, Rules.Kind.FLUTING,
+		Rules.Kind.CHASING, Rules.Kind.SINKING, Rules.Kind.UPSETTING, Rules.Kind.DRAWING,
+		Rules.Kind.SCARFING, Rules.Kind.SHOULDERING, Rules.Kind.RIVETING, Rules.Kind.WELDING,
+		Rules.Kind.BRAZING,
+	]
+	for index in range(592, 600):
+		var room: Dictionary = Rooms.all()[index]
+		var solved: Dictionary = World.simulate(room, room.solution)
+		check(solved.quota_ok and solved.error == "", "room %d soldering clears (%s)" % [room.id, solved.text])
+		for kind in wrong_kinds:
+			var missed: Dictionary = World.simulate(room, _swap_kind(room.solution, Rules.Kind.SOLDERING, kind))
+			check(not missed.quota_ok, "%s misses room %d (%s)" % [Rules.KIND_NAME[kind], room.id, missed.text])
+	var still: Dictionary = Rooms.all()[593]
+	var belt_still: Dictionary = World.simulate(still, _swap_kind(still.solution, Rules.Kind.SOLDERING, Rules.Kind.BELT), 2)
+	check(belt_still.world.machines[Vector2i(7, 2)].hold < 0 and int(belt_still.world.sources[0].pending) == Rules.Mat.ORE, "still soldering's belt leaves the first ore on the source")
+	var seat: Dictionary = Rooms.all()[594]
+	var parked := []
+	for piece in seat.solution:
+		if int(piece.kind) != Rules.Kind.SOLDERING:
+			parked.append(piece)
+	parked.append(Rooms.piece(Rules.Kind.SOLDERING, 7, 5, Rules.Dir.EAST))
+	var left: Dictionary = World.simulate(seat, parked)
+	check(not left.quota_ok, "leaving the seat soldering parked misses (%s)" % left.text)
+	var gate: Dictionary = Rooms.all()[595]
+	var gate_run: Dictionary = World.simulate(gate, gate.solution)
+	check(int(gate_run.counts[Rules.Mat.INGOT]) == 59 and int(gate_run.counts[Rules.Mat.PLATE]) == 60, "soldering gate is the one-tick pair (%s)" % gate_run.text)
+	var two: Dictionary = Rooms.all()[596]
+	var one := []
+	for piece in two.solution:
+		if int(piece.x) < 9:
+			one.append(piece)
+	var lane: Dictionary = World.simulate(two, one)
+	check(int(lane.counts[Rules.Mat.INGOT]) == 59 and int(lane.counts[Rules.Mat.PLATE]) == 60 and not lane.success, "one soldering lane is half of two solderings (%s)" % lane.text)
+	var scrap: Dictionary = Rooms.all()[597]
+	var scrap_run: Dictionary = World.simulate(scrap, scrap.solution)
+	check(int(scrap_run.discarded) > 0 and int(scrap_run.counts[Rules.Mat.INGOT]) == 29 and int(scrap_run.counts[Rules.Mat.PLATE]) == 30, "soldering scrap discards the extra stream (%s)" % scrap_run.text)
+	var bin: Dictionary = Rooms.all()[598]
+	var lower := []
+	for piece in bin.solution:
+		if int(piece.x) != 3 or int(piece.y) != 2:
+			lower.append(piece)
+	var stream: Dictionary = World.simulate(bin, lower)
+	check(int(stream.counts[Rules.Mat.INGOT]) == 0 and int(stream.counts[Rules.Mat.PLATE]) == 30 and not stream.success, "the lower stream is not the soldering bin quota (%s)" % stream.text)
+	var pressed: Dictionary = World.simulate(bin, [
+		Rooms.piece(Rules.Kind.SOLDERING, 3, 2, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.KILN, 6, 2, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.BELT, 7, 2, Rules.Dir.SOUTH),
+		Rooms.piece(Rules.Kind.BELT, 8, 2, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.BELT, 7, 3, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.PRESS, 6, 3, Rules.Dir.WEST),
+	])
+	check(int(pressed.counts[Rules.Mat.INGOT]) == 0 and int(pressed.counts[Rules.Mat.PLATE]) == 118 and not pressed.success, "pressing every ingot misses the soldering bin (%s)" % pressed.text)
+	var held_room: Dictionary = Rooms.all()[599]
+	var waiting: Dictionary = World.simulate(held_room, held_room.solution, 2)
+	var leaving: Dictionary = World.simulate(held_room, held_room.solution, 3)
+	var finished: Dictionary = World.simulate(held_room, held_room.solution)
+	var belt_early: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.BELT), 2)
+	check(waiting.world.machines[Vector2i(3, 2)].hold == Rules.Mat.ORE and waiting.trace.is_empty(), "soldering hold keeps the first ore through the empty tick")
+	check(leaving.world.machines[Vector2i(3, 2)].hold < 0 and _trace(leaving) == "3:0,2:2", "soldering hold leaves on the arrival tick and the cell is empty, got %s" % _trace(leaving))
+	check(belt_early.world.machines[Vector2i(7, 2)].hold < 0 and int(belt_early.world.sources[0].pending) == Rules.Mat.ORE, "a belt refuses the ahead arrival, so the first ore stays on the source")
+	check(int(finished.counts[Rules.Mat.INGOT]) == 29 and int(finished.counts[Rules.Mat.PLATE]) == 30, "soldering hold feeds the kiln and the plate bin (%s)" % finished.text)
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.CHASING)).quota_ok, "soldering hold's chasing misses because the ore goes behind onto the plate bin")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.BALLPEEN)).quota_ok, "soldering hold's ballpeen misses because the ore does not step through the second behind source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.FLUTING)).quota_ok, "soldering hold's fluting misses because the ore goes right into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.ROUNDER)).quota_ok, "soldering hold's rounder misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.STAKE)).quota_ok, "soldering hold's stake misses because the ore goes right into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.EMBOSSING)).quota_ok, "soldering hold's embossing misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.PLANISHING)).quota_ok, "soldering hold's planishing misses because the ore goes right into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.RAISING)).quota_ok, "soldering hold's raising misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.HARDIE)).quota_ok, "soldering hold's hardie misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.STRAIGHTPEEN)).quota_ok, "soldering hold's straightpeen misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.GAUGE)).quota_ok, "soldering hold's gauge misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.SETHAMMER)).quota_ok, "soldering hold's sethammer misses because the ore does not step through the second behind source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.BREAST)).quota_ok, "soldering hold's breast misses because the ore does not step through the second behind source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.CROSSPEEN)).quota_ok, "soldering hold's crosspeen misses because the ore goes right into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.HEADER)).quota_ok, "soldering hold's header misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.CREASER)).quota_ok, "soldering hold's creaser misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.ANVIL)).quota_ok, "soldering hold's anvil misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.PUNCH)).quota_ok, "soldering hold's punch misses because the ore goes right into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.MANDREL)).quota_ok, "soldering hold's mandrel misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.PRITCHEL)).quota_ok, "soldering hold's pritchel misses because the ore goes right into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.SINKING)).quota_ok, "soldering hold's sinking misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.UPSETTING)).quota_ok, "soldering hold's upsetting misses because the plate goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.SCARFING)).quota_ok, "soldering hold's scarfing misses because the plate goes right into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.DRAWING)).quota_ok, "soldering hold's drawing misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.SHOULDERING)).quota_ok, "soldering hold's shouldering misses because the ore goes right into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.RIVETING)).quota_ok, "soldering hold's riveting misses because the ore goes behind onto the plate bin")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.WELDING)).quota_ok, "soldering hold's welding misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.BRAZING)).quota_ok, "soldering hold's brazing misses because the ore goes right into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.SNAP)).quota_ok, "soldering hold's snap misses because the ore goes right into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.SOLDERING, Rules.Kind.BICK)).quota_ok, "soldering hold's bick misses because the ore does not step through the second behind source")
 
