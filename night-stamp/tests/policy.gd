@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_sugarlift_count":
+		var sugarlift_filled = 0
+		for sugarlift_row in 3:
+			for sugarlift_col in 3:
+				if state.form[sugarlift_row][sugarlift_col] != null:
+					sugarlift_filled += 1
+		var sugarlift_next = sugarlift_filled + 1
+		if sugarlift_next == 50 or sugarlift_next == 53:
+			guess -= 4
+		elif sugarlift_filled == 50 or sugarlift_filled == 53:
+			guess += 5
+	if rule == "double_drip_fill":
+		var drip_before_row = row
+		var drip_before_col = col - 32
+		while drip_before_col < 0:
+			drip_before_row -= 1
+			drip_before_col += 3
+		var drip_after_row = row
+		var drip_after_col = col + 1
+		while drip_after_col > 2:
+			drip_after_row += 1
+			drip_after_col -= 3
+		var drip_before_filled = drip_before_row >= 0 and state.form[drip_before_row][drip_before_col] != null
+		var drip_after_filled = drip_after_row <= 2 and state.form[drip_after_row][drip_after_col] != null
+		if drip_before_filled and drip_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_gallery_pay":
+		var gallery_sides = 0
+		var gallery_corners = 0
+		for gallery_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var gallery_side_row = row + gallery_side.x
+			var gallery_side_col = col + gallery_side.y
+			if gallery_side_row < 0 or gallery_side_col < 0 or gallery_side_row > 2 or gallery_side_col > 2:
+				continue
+			if state.form[gallery_side_row][gallery_side_col] != null:
+				gallery_sides += 1
+		for gallery_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var gallery_corner_row = row + gallery_corner.x
+			var gallery_corner_col = col + gallery_corner.y
+			if gallery_corner_row < 0 or gallery_corner_col < 0 or gallery_corner_row > 2 or gallery_corner_col > 2:
+				continue
+			if state.form[gallery_corner_row][gallery_corner_col] != null:
+				gallery_corners += 1
+		if gallery_sides == 30 and gallery_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_drip_blank":
+		var dripb_before_row = row
+		var dripb_before_col = col - 32
+		while dripb_before_col < 0:
+			dripb_before_row -= 1
+			dripb_before_col += 3
+		var dripb_after_row = row
+		var dripb_after_col = col + 1
+		while dripb_after_col > 2:
+			dripb_after_row += 1
+			dripb_after_col -= 3
+		var dripb_before_empty = dripb_before_row >= 0 and state.form[dripb_before_row][dripb_before_col] == null
+		var dripb_after_empty = dripb_after_row <= 2 and state.form[dripb_after_row][dripb_after_col] == null
+		if dripb_before_empty and dripb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_spitbite_count":
 		var spitbite_filled = 0
 		for spitbite_row in 3:
