@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_lozenge_count":
+		var lozenge_filled = 0
+		for lozenge_row in 3:
+			for lozenge_col in 3:
+				if state.form[lozenge_row][lozenge_col] != null:
+					lozenge_filled += 1
+		var lozenge_next = lozenge_filled + 1
+		if lozenge_next == 74 or lozenge_next == 77:
+			guess -= 4
+		elif lozenge_filled == 74 or lozenge_filled == 77:
+			guess += 5
+	if rule == "double_threshold_fill":
+		var threshold_before_row = row
+		var threshold_before_col = col - 38
+		while threshold_before_col < 0:
+			threshold_before_row -= 1
+			threshold_before_col += 3
+		var threshold_after_row = row
+		var threshold_after_col = col + 1
+		while threshold_after_col > 2:
+			threshold_after_row += 1
+			threshold_after_col -= 3
+		var threshold_before_filled = threshold_before_row >= 0 and state.form[threshold_before_row][threshold_before_col] != null
+		var threshold_after_filled = threshold_after_row <= 2 and state.form[threshold_after_row][threshold_after_col] != null
+		if threshold_before_filled and threshold_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_cluster_pay":
+		var cluster_sides = 0
+		var cluster_corners = 0
+		for cluster_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var cluster_side_row = row + cluster_side.x
+			var cluster_side_col = col + cluster_side.y
+			if cluster_side_row < 0 or cluster_side_col < 0 or cluster_side_row > 2 or cluster_side_col > 2:
+				continue
+			if state.form[cluster_side_row][cluster_side_col] != null:
+				cluster_sides += 1
+		for cluster_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var cluster_corner_row = row + cluster_corner.x
+			var cluster_corner_col = col + cluster_corner.y
+			if cluster_corner_row < 0 or cluster_corner_col < 0 or cluster_corner_row > 2 or cluster_corner_col > 2:
+				continue
+			if state.form[cluster_corner_row][cluster_corner_col] != null:
+				cluster_corners += 1
+		if cluster_sides == 36 and cluster_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_threshold_blank":
+		var thresholdb_before_row = row
+		var thresholdb_before_col = col - 38
+		while thresholdb_before_col < 0:
+			thresholdb_before_row -= 1
+			thresholdb_before_col += 3
+		var thresholdb_after_row = row
+		var thresholdb_after_col = col + 1
+		while thresholdb_after_col > 2:
+			thresholdb_after_row += 1
+			thresholdb_after_col -= 3
+		var thresholdb_before_empty = thresholdb_before_row >= 0 and state.form[thresholdb_before_row][thresholdb_before_col] == null
+		var thresholdb_after_empty = thresholdb_after_row <= 2 and state.form[thresholdb_after_row][thresholdb_after_col] == null
+		if thresholdb_before_empty and thresholdb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_echoppe_count":
 		var echoppe_filled = 0
 		for echoppe_row in 3:
