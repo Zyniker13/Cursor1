@@ -91,8 +91,9 @@ const Octofoil = preload("res://scripts/octofoil.gd")
 const Multifoil = preload("res://scripts/multifoil.gd")
 const Polyfoil = preload("res://scripts/polyfoil.gd")
 const Nonfoil = preload("res://scripts/nonfoil.gd")
+const Unifoil = preload("res://scripts/unifoil.gd")
 
-const CASES: Array = [SpareKey, RehearsalScore, GiltStamp, FerryBell, WeatherSlate, LoomShuttle, HiveSmoker, GlassPontil, PressProof, AssayCup, KilnChalk, TideLedger, NightBell, SaltMark, WickTrim, GlassAnneal, OrchardGraft, DyeVat, TarKettle, CorkPress, NetLoft, CaskHoop, LinenFold, Dovetail, Mortise, Rebate, Housing, Tenon, Bridle, Dado, Spline, Mitre, Lap, Scarf, Finger, Haunch, Dowel, Tongue, Quirk, Chamfer, Scotia, Cyma, Cavetto, Reed, Annulet, Hood, Listel, Abacus, Girdle, Reglet, Gutta, Mutule, Modillion, Taenia, Apophyge, Trochilus, Talon, Bellcast, Metope, Triglyph, Regula, Bowtell, Cable, Chevron, Volute, Helix, Guilloche, Fret, Meander, Interlace, Diaper, Knotwork, Strapwork, Basketwork, Pelta, Rinceau, Palmette, Patera, Rosette, Roundel, Boss, Medallion, Cartouche, Quatrefoil, Cinquefoil, Sexfoil, Heptfoil, Octofoil, Multifoil, Polyfoil, Nonfoil]
+const CASES: Array = [SpareKey, RehearsalScore, GiltStamp, FerryBell, WeatherSlate, LoomShuttle, HiveSmoker, GlassPontil, PressProof, AssayCup, KilnChalk, TideLedger, NightBell, SaltMark, WickTrim, GlassAnneal, OrchardGraft, DyeVat, TarKettle, CorkPress, NetLoft, CaskHoop, LinenFold, Dovetail, Mortise, Rebate, Housing, Tenon, Bridle, Dado, Spline, Mitre, Lap, Scarf, Finger, Haunch, Dowel, Tongue, Quirk, Chamfer, Scotia, Cyma, Cavetto, Reed, Annulet, Hood, Listel, Abacus, Girdle, Reglet, Gutta, Mutule, Modillion, Taenia, Apophyge, Trochilus, Talon, Bellcast, Metope, Triglyph, Regula, Bowtell, Cable, Chevron, Volute, Helix, Guilloche, Fret, Meander, Interlace, Diaper, Knotwork, Strapwork, Basketwork, Pelta, Rinceau, Palmette, Patera, Rosette, Roundel, Boss, Medallion, Cartouche, Quatrefoil, Cinquefoil, Sexfoil, Heptfoil, Octofoil, Multifoil, Polyfoil, Nonfoil, Unifoil]
 
 
 static func all() -> Array:
