@@ -304,6 +304,17 @@ extends RefCounted
 ## (19,11) stays open and stays off the ring. (25,3) is a crack, so the ring
 ## cannot step east of (24,3). (6,11) stays the branch. (66,15) stays wall.
 ## The survey stays 161 oil because no legal close lowers it.
+## The peristalith keeps that walk. (66,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (66,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 163 oil. Closing (7,11) surveys at 161
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (19,11) was already open east of (18,11), so the paid ring includes it.
+## (20,11) stays wall and stays off the ring. (25,3) is a crack, so the ring
+## cannot step east of (24,3). (6,11) stays the branch. (67,15) stays wall.
+## The survey stays 163 oil because no legal close lowers it.
 ## A census is accepted only when every corridor and hazard is marked truly
 ## and no tile is marked as something it is not.
 
@@ -317,7 +328,7 @@ const HAZARD_VALUE := 8
 const LOOP_VALUE := 15
 
 const TOWN_LINE := "Arrows turn and step, Q and E strafe, M marks the tile you face, and Space waits out the warden's swing."
-const RATE_CARD := "A true corridor pays 3. A true hazard pays 8. The cellar's east square, the cistern ring, the cloister walk, the crypt ring, the ossuary ring, the reliquary ring, the undercroft ring, the well ring, the scriptorium ring, the binding ring, the chart room ring, the bell loft ring, the clock room ring, the font ring, the apse ring, the choir ring, the rood ring, the crossing ring, the transept ring, the ambulatory ring, the chevet ring, the retrochoir ring, the lady chapel ring, the feretory ring, the chantry ring, the sacristy ring, the pyx ring, the aumbry ring, the piscina ring, the sedilia ring, the credence ring, the reredos ring, the predella ring, the dossal ring, the retable ring, the tester ring, the riddel ring, the frontal ring, the pall ring, the herse ring, the catafalque ring, the bier ring, the cerecloth ring, the hearse ring, the shroud ring, the pyre ring, the cenotaph ring, the winding ring, the charnel ring, the sepulchre ring, the vault ring, the cairn ring, the columbarium ring, the loculus ring, the arcosolium ring, the cubiculum ring, the hypogeum ring, the catacomb ring, the mausoleum ring, the tumulus ring, the barrow ring, the dolmen ring, the cromlech ring, the menhir ring, the trilithon ring, the monolith ring, the orthostat ring, the cist ring, and the kistvaen ring each pay 15 only when every tile of that ring is marked corridor. A false mark pays nothing."
+const RATE_CARD := "A true corridor pays 3. A true hazard pays 8. The cellar's east square, the cistern ring, the cloister walk, the crypt ring, the ossuary ring, the reliquary ring, the undercroft ring, the well ring, the scriptorium ring, the binding ring, the chart room ring, the bell loft ring, the clock room ring, the font ring, the apse ring, the choir ring, the rood ring, the crossing ring, the transept ring, the ambulatory ring, the chevet ring, the retrochoir ring, the lady chapel ring, the feretory ring, the chantry ring, the sacristy ring, the pyx ring, the aumbry ring, the piscina ring, the sedilia ring, the credence ring, the reredos ring, the predella ring, the dossal ring, the retable ring, the tester ring, the riddel ring, the frontal ring, the pall ring, the herse ring, the catafalque ring, the bier ring, the cerecloth ring, the hearse ring, the shroud ring, the pyre ring, the cenotaph ring, the winding ring, the charnel ring, the sepulchre ring, the vault ring, the cairn ring, the columbarium ring, the loculus ring, the arcosolium ring, the cubiculum ring, the hypogeum ring, the catacomb ring, the mausoleum ring, the tumulus ring, the barrow ring, the dolmen ring, the cromlech ring, the menhir ring, the trilithon ring, the monolith ring, the orthostat ring, the cist ring, the kistvaen ring, and the peristalith ring each pay 15 only when every tile of that ring is marked corridor. A false mark pays nothing."
 
 const CELLAR_RECORD := "Record every corridor, both hazard cracks, and the east square."
 const CISTERN_RECORD := "Record every corridor, the three seep cracks, and the cistern ring around the pit."
@@ -381,6 +392,7 @@ const MAUSOLEUM_RECORD := "Record every corridor, the fifty-eight mausoleum crac
 const TUMULUS_RECORD := "Record every corridor, the fifty-nine tumulus cracks, and the ring around the tumulus."
 const BARROW_RECORD := "Record every corridor, the sixty barrow cracks, and the ring around the barrow."
 const DOLMEN_RECORD := "Record every corridor, the sixty-one dolmen cracks, and the ring around the dolmen."
+const PERISTALITH_RECORD := "Record every corridor, the sixty-nine peristalith cracks, and the ring around the peristalith."
 const KISTVAEN_RECORD := "Record every corridor, the sixty-eight kistvaen cracks, and the ring around the kistvaen."
 const CIST_RECORD := "Record every corridor, the sixty-seven cist cracks, and the ring around the cist."
 const ORTHOSTAT_RECORD := "Record every corridor, the sixty-six orthostat cracks, and the ring around the orthostat."
@@ -2396,6 +2408,29 @@ const DOLMEN_ROWS: PackedStringArray = [
 ]
 
 
+const PERISTALITH_ROWS: PackedStringArray = [
+	"#########################################################################",
+	"#S#######################################################################",
+	"#.#######################################################################",
+	"#H####...................H###############################################",
+	"#.####.oooooooooooooo####H###############################################",
+	"#H####.oooooooooooooo####H###############################################",
+	"#.####.oooooooooooooo####H###############################################",
+	"#H####.oooooooooooooo####H###############################################",
+	"#.####.oooooooooooooo####H###############################################",
+	"#H####.oooooooooooooo####H###############################################",
+	"#.####.##################H###############################################",
+	"#H........L.........#####H###############################################",
+	"#########E#########H.....H###############################################",
+	"#########################H###############################################",
+	"#########################H###############################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#######################################",
+	"#########################################################################",
+	"#########################################################################",
+	"#########################################################################",
+	"#########################################################################"
+]
 const KISTVAEN_ROWS: PackedStringArray = [
 	"########################################################################",
 	"#S######################################################################",
@@ -2605,7 +2640,7 @@ static var _floor_list: Array = []
 
 static func floors() -> Array:
 	if _floor_list.is_empty():
-		_floor_list = [_make_cellar(), _make_cistern(), _make_cloister(), _make_crypt(), _make_ossuary(), _make_reliquary(), _make_undercroft(), _make_wellhouse(), _make_scriptorium(), _make_binding(), _make_chartroom(), _make_bellloft(), _make_clockroom(), _make_font(), _make_apse(), _make_choir(), _make_rood(), _make_crossing(), _make_transept(), _make_ambulatory(), _make_chevet(), _make_retrochoir(), _make_ladychapel(), _make_feretory(), _make_chantry(), _make_sacristy(), _make_pyx(), _make_aumbry(), _make_piscina(), _make_sedilia(), _make_credence(), _make_reredos(), _make_predella(), _make_dossal(), _make_retable(), _make_tester(), _make_riddel(), _make_frontal(), _make_pall(), _make_herse(), _make_catafalque(), _make_bier(), _make_cerecloth(), _make_hearse(), _make_shroud(), _make_pyre(), _make_cenotaph(), _make_winding(), _make_charnel(), _make_sepulchre(), _make_vault(), _make_cairn(), _make_columbarium(), _make_loculus(), _make_arcosolium(), _make_cubiculum(), _make_hypogeum(), _make_catacomb(), _make_mausoleum(), _make_tumulus(), _make_barrow(), _make_dolmen(), _make_cromlech(), _make_menhir(), _make_trilithon(), _make_monolith(), _make_orthostat(), _make_cist(), _make_kistvaen()]
+		_floor_list = [_make_cellar(), _make_cistern(), _make_cloister(), _make_crypt(), _make_ossuary(), _make_reliquary(), _make_undercroft(), _make_wellhouse(), _make_scriptorium(), _make_binding(), _make_chartroom(), _make_bellloft(), _make_clockroom(), _make_font(), _make_apse(), _make_choir(), _make_rood(), _make_crossing(), _make_transept(), _make_ambulatory(), _make_chevet(), _make_retrochoir(), _make_ladychapel(), _make_feretory(), _make_chantry(), _make_sacristy(), _make_pyx(), _make_aumbry(), _make_piscina(), _make_sedilia(), _make_credence(), _make_reredos(), _make_predella(), _make_dossal(), _make_retable(), _make_tester(), _make_riddel(), _make_frontal(), _make_pall(), _make_herse(), _make_catafalque(), _make_bier(), _make_cerecloth(), _make_hearse(), _make_shroud(), _make_pyre(), _make_cenotaph(), _make_winding(), _make_charnel(), _make_sepulchre(), _make_vault(), _make_cairn(), _make_columbarium(), _make_loculus(), _make_arcosolium(), _make_cubiculum(), _make_hypogeum(), _make_catacomb(), _make_mausoleum(), _make_tumulus(), _make_barrow(), _make_dolmen(), _make_cromlech(), _make_menhir(), _make_trilithon(), _make_monolith(), _make_orthostat(), _make_cist(), _make_kistvaen(), _make_peristalith()]
 	return _floor_list
 
 
@@ -4031,6 +4066,44 @@ static func _make_dolmen() -> Floor:
 	floor.record = DOLMEN_RECORD
 	return floor
 
+static func _make_peristalith() -> Floor:
+	var floor := Floor.new()
+	floor.id = "peristalith"
+	floor.title = "The Peristalith"
+	floor.rows = PERISTALITH_ROWS
+	floor.loop_name = "Peristalith ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = PERISTALITH_RECORD
+	return floor
+
+
 static func _make_kistvaen() -> Floor:
 	var floor := Floor.new()
 	floor.id = "kistvaen"
@@ -4778,6 +4851,8 @@ static func ahead_line(state: RunState) -> String:
 				return "Ahead: the cist. It inks as a wall."
 			if glyph_at(n, plan) == "n":
 				return "Ahead: the kistvaen. It inks as a wall."
+			if glyph_at(n, plan) == "o":
+				return "Ahead: the peristalith. It inks as a wall."
 			return "Ahead: wall."
 		Tile.HAZARD:
 			if plan != null and plan.id == "cistern":
@@ -4916,6 +4991,8 @@ static func ahead_line(state: RunState) -> String:
 				return "Ahead: a cist crack. Stepping inks it and costs no extra oil."
 			if plan != null and plan.id == "kistvaen":
 				return "Ahead: a kistvaen crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "peristalith":
+				return "Ahead: a peristalith crack. Stepping inks it and costs no extra oil."
 			return "Ahead: a hazard crack. Stepping inks it and costs no extra oil."
 		Tile.LIFT:
 			return "Ahead: the lift. Stepping on carries the sheet out."
@@ -5125,6 +5202,8 @@ static func step(state: RunState, dir: Vector2i) -> Dictionary:
 				return _pack(state, false, false, false, 0, true, "You tap the cist and ink it if the square was blank.")
 			if glyph_at(target, plan) == "n":
 				return _pack(state, false, false, false, 0, true, "You tap the kistvaen and ink it if the square was blank.")
+			if glyph_at(target, plan) == "o":
+				return _pack(state, false, false, false, 0, true, "You tap the peristalith and ink it if the square was blank.")
 			return _pack(state, false, false, false, 0, true, "You tap a wall and ink it if the square was blank.")
 		if target == enemy_pos(plan):
 			return _pack(state, false, false, false, 0, true, "The warden occupies that tile.")
@@ -5282,6 +5361,8 @@ static func step(state: RunState, dir: Vector2i) -> Dictionary:
 			message = "You cross a cist crack. It is inked if the square was blank."
 		elif plan != null and plan.id == "kistvaen":
 			message = "You cross a kistvaen crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "peristalith":
+			message = "You cross a peristalith crack. It is inked if the square was blank."
 		else:
 			message = "You cross a hazard crack. It is inked if the square was blank."
 	return _pack(state, true, true, hit, MOVE_OIL + (HIT_OIL if hit else 0), false, message)
