@@ -136,6 +136,8 @@ func _run() -> void:
 	test_gutta_book()
 	test_dentil_rule()
 	test_dentil_book()
+	test_cymatium_rule()
+	test_cymatium_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -339,7 +341,8 @@ func test_charts() -> void:
 	check(Charts.roll().size() == 8, "roll adds eight charts")
 	check(Charts.gutta().size() == 8, "gutta adds eight charts")
 	check(Charts.dentil().size() == 8, "dentil adds eight charts")
-	check(book.size() == 462, "four hundred sixty-two charts")
+	check(Charts.cymatium().size() == 8, "cymatium adds eight charts")
+	check(book.size() == 470, "four hundred seventy charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -453,6 +456,8 @@ func test_charts() -> void:
 	check(str(book[453]["id"]) == "454" and str(book[453]["title"]) == "The Gutta Line", "chart 454 stays the gutta capstone")
 	check(str(book[454]["title"]) == "The Dry Dentil", "chart 455 opens the dentil")
 	check(str(book[461]["id"]) == "462" and str(book[461]["title"]) == "The Dentil Line", "chart 462 stays the dentil capstone")
+	check(str(book[462]["title"]) == "The Dry Cymatium", "chart 463 opens the cymatium")
+	check(str(book[469]["id"]) == "470" and str(book[469]["title"]) == "The Cymatium Line", "chart 470 stays the cymatium capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -14707,6 +14712,194 @@ func _expect_dentil_miss(chart: Dictionary, piece_id: String, kind: String, rot:
 	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
 
 
+func test_cymatium_rule() -> void:
+	check(Tracer.cymatium_passes(0, "S") and Tracer.cymatium_passes(0, "E") and not Tracer.cymatium_passes(0, "N") and not Tracer.cymatium_passes(0, "W"), "a dry north cymatium passes south and east")
+	check(Tracer.cymatium_passes(90, "S") and Tracer.cymatium_passes(90, "W") and not Tracer.cymatium_passes(90, "N") and not Tracer.cymatium_passes(90, "E"), "one click faces the dry cymatium east and only south and west pass")
+	check(not (Tracer.cymatium_passes(180, "S") and Tracer.cymatium_passes(180, "E")), "a dry south cymatium does not pass the north pair")
+	check(Tracer.cymatium_flood_passes(0, "N") and Tracer.cymatium_flood_passes(0, "E") and not Tracer.cymatium_flood_passes(0, "S") and not Tracer.cymatium_flood_passes(0, "W"), "a flooded north cymatium passes north and east")
+	check(Tracer.cymatium_flood_passes(90, "E") and Tracer.cymatium_flood_passes(90, "S") and not Tracer.cymatium_flood_passes(90, "N") and not Tracer.cymatium_flood_passes(90, "W"), "one click faces the flooded cymatium east and only east and south pass")
+	check(Tracer.cymatium_flood_passes(180, "S") and Tracer.cymatium_flood_passes(180, "W") and not Tracer.cymatium_flood_passes(180, "N") and not Tracer.cymatium_flood_passes(180, "E"), "a flooded south cymatium passes south and west")
+	var flood_differs := false
+	var dry_share := false
+	for dir in ["N", "E", "S", "W"]:
+		if Tracer.cymatium_passes(0, dir) != Tracer.cymatium_flood_passes(0, dir):
+			flood_differs = true
+		if Tracer.cymatium_passes(0, dir) != Tracer.cymatium_passes(180, dir):
+			dry_share = true
+	check(flood_differs, "the flooded cymatium set is not the dry set")
+	check(dry_share, "opposite dry cymatium facings do not share that set")
+	check(Tracer.torus_passes(0, "S") and Tracer.torus_passes(0, "E") and not Tracer.torus_passes(0, "N") and not Tracer.torus_passes(0, "W"), "a dry torus still passes the same south and east")
+	check(Tracer.dentil_passes(0, "S") and Tracer.dentil_passes(0, "W") and not Tracer.dentil_passes(0, "E"), "a dry north dentil still passes south and west")
+	check(Tracer.gutta_passes(0, "N") and not Tracer.gutta_passes(0, "S") and Tracer.gutta_flood_passes(0, "E") and Tracer.gutta_flood_passes(0, "W") and not Tracer.gutta_flood_passes(0, "N"), "a dry north gutta still passes only north, and a flooded gutta passes east and west")
+	check(not Tracer.roll_passes(0, "S") and Tracer.roll_flood_passes(0, "S") and Tracer.roll_flood_passes(0, "E") and Tracer.roll_flood_passes(0, "W") and not Tracer.roll_flood_passes(0, "N"), "a dry roll still stops, and a flooded roll passes south, east, and west")
+	check(not Tracer.thumb_passes(0, "S") and Tracer.thumb_flood_passes(0, "S") and Tracer.thumb_flood_passes(0, "W") and not Tracer.thumb_flood_passes(0, "N"), "a dry thumb still stops, and a flooded thumb passes south and west")
+	check(not Tracer.reed_passes(0, "S") and Tracer.reed_flood_passes(0, "N") and Tracer.reed_flood_passes(0, "E") and Tracer.reed_flood_passes(0, "S") and Tracer.reed_flood_passes(0, "W"), "a dry reed still stops, and a flooded reed passes every heading")
+	check(not Tracer.listel_passes(0, "N") and Tracer.listel_flood_passes(0, "N") and Tracer.listel_flood_passes(0, "E"), "a dry listel still stops, and a flooded listel passes north and east")
+	check(not Tracer.staff_passes(0, "S") and Tracer.staff_flood_passes(0, "S") and Tracer.staff_flood_passes(0, "E"), "a dry staff still stops, and a flooded staff passes south and east")
+
+
+func test_cymatium_book() -> void:
+	var book := Charts.cymatium()
+	check(book.size() == 8, "the cymatium book has eight charts")
+	var titles := ["The Dry Cymatium", "The Turned Cymatium", "The Dentil Miss", "The Gutta Miss", "The Roll Miss", "The Thumb Miss", "The Reed Miss", "The Cymatium Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.CYMATIUM, "chart %s belongs to the cymatium" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		_expect_cymatium_misses(chart)
+	check(str(book[0]["teach"]).to_lower().contains("torus"), "chart 463 names the torus")
+	check(str(book[2]["teach"]).to_lower().contains("dentil"), "chart 465 names the dentil")
+	check(str(book[3]["teach"]).to_lower().contains("gutta"), "chart 466 names the gutta")
+	check(str(book[4]["teach"]).to_lower().contains("roll"), "chart 467 names the roll")
+	check(str(book[5]["teach"]).to_lower().contains("thumb"), "chart 468 names the thumb")
+	check(str(book[6]["teach"]).to_lower().contains("reed"), "chart 469 names the reed")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("torus") and line_teach.contains("dentil") and line_teach.contains("staff") and line_teach.contains("billet") and line_teach.contains("reglet") and line_teach.contains("baguette") and line_teach.contains("necking") and line_teach.contains("listel") and line_teach.contains("annulet") and line_teach.contains("echinus") and line_teach.contains("rebate") and line_teach.contains("abacus") and line_teach.contains("throat"), "chart 470 names the torus, the dentil, the staff, the billet, the reglet, the baguette, the necking, the listel, the annulet, the echinus, the rebate, the abacus, and the throat")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the cymatium line keeps the hull dark")
+	var flood: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	flood["tide_index"] = 1
+	var flood_trace: Dictionary = Tracer.trace(line, flood)
+	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the cymatium hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_cymatium_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _cymatium_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					_expect_cymatium_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_cymatium_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 5, "chart %s shares its dry set with five earlier rotations" % str(chart["id"]))
+
+
+func _cymatium_same_dry(kind: String, rot: int, cymatium_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.cymatium_passes(cymatium_rot, dir):
+			return false
+	return true
+
+
+func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
+	match kind:
+		"lintel":
+			return true
+		"mullion":
+			return dir == "N" or dir == "S"
+		"transom":
+			return dir == "E" or dir == "W"
+		"casement":
+			return dir == Tracer.casement_facing(rot)
+		"jamb":
+			return Tracer.jamb_passes(rot, dir)
+		"astragal":
+			return Tracer.astragal_passes(rot, dir)
+		"scotia":
+			return Tracer.scotia_passes(rot, dir)
+		"torus":
+			return Tracer.torus_passes(rot, dir)
+		"ogee":
+			return Tracer.ogee_passes(rot, dir)
+		"ovolo":
+			return Tracer.ovolo_passes(rot, dir)
+		"cavetto":
+			return Tracer.cavetto_passes(rot, dir)
+		"fillet":
+			return Tracer.fillet_passes(rot, dir)
+		"corona":
+			return Tracer.corona_passes(rot, dir)
+		"bead":
+			return Tracer.bead_passes(rot, dir)
+		"quirk":
+			return Tracer.quirk_passes(rot, dir)
+		"cyma":
+			return Tracer.cyma_passes(rot, dir)
+		"fascia":
+			return Tracer.fascia_passes(rot, dir)
+		"soffit":
+			return Tracer.soffit_passes(rot, dir)
+		"drip":
+			return Tracer.drip_passes(rot, dir)
+		"beak":
+			return Tracer.beak_passes(rot, dir)
+		"hood":
+			return Tracer.hood_passes(rot, dir)
+		"throat":
+			return Tracer.throat_passes(rot, dir)
+		"larmier":
+			return Tracer.larmier_passes(rot, dir)
+		"cill":
+			return Tracer.cill_passes(rot, dir)
+		"threshold":
+			return Tracer.threshold_passes(rot, dir)
+		"impost":
+			return Tracer.impost_passes(rot, dir)
+		"architrave":
+			return Tracer.architrave_passes(rot, dir)
+		"archivolt":
+			return Tracer.archivolt_passes(rot, dir)
+		"abacus":
+			return Tracer.abacus_passes(rot, dir)
+		"rebate":
+			return Tracer.rebate_passes(rot, dir)
+		"echinus":
+			return Tracer.echinus_passes(rot, dir)
+		"annulet":
+			return Tracer.annulet_passes(rot, dir)
+		"listel":
+			return Tracer.listel_passes(rot, dir)
+		"necking":
+			return Tracer.necking_passes(rot, dir)
+		"taenia":
+			return Tracer.taenia_passes(rot, dir)
+		"baguette":
+			return Tracer.baguette_passes(rot, dir)
+		"reglet":
+			return Tracer.reglet_passes(rot, dir)
+		"billet":
+			return Tracer.billet_passes(rot, dir)
+		"reed":
+			return Tracer.reed_passes(rot, dir)
+		"staff":
+			return Tracer.staff_passes(rot, dir)
+		"thumb":
+			return Tracer.thumb_passes(rot, dir)
+		"roll":
+			return Tracer.roll_passes(rot, dir)
+		"gutta":
+			return Tracer.gutta_passes(rot, dir)
+		"dentil":
+			return Tracer.dentil_passes(rot, dir)
+		_:
+			return false
+
+
+func _expect_cymatium_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_cymatium_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
 func _expect_reed_misses(chart: Dictionary) -> void:
 	var kinds: Array = ["listel", "necking", "taenia", "baguette", "reglet", "billet", "annulet", "echinus", "rebate", "abacus", "throat", "impost", "threshold", "ovolo", "fascia", "soffit", "lintel", "hood", "archivolt", "cill", "larmier", "scotia", "architrave", "beak", "drip"]
 	for raw in chart["pieces"]:
@@ -16732,8 +16925,46 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "455", "Dentil returns to The Dry Dentil")
 	check(_chart_row_fits(main.dentil_grid, main._side), "the dentil chart row fits in the window")
+	dentil_rect = main.dentil_book_button.get_global_rect()
+	var cymatium_rect: Rect2 = main.cymatium_book_button.get_global_rect()
+	var cymatium_side: Rect2 = main._side.get_global_rect()
+	check(cymatium_side.grow(1.0).encloses(cymatium_rect), "the cymatium book button sits inside the side panel")
+	check(not cymatium_rect.intersects(dentil_rect), "the cymatium book button stays off the dentil")
+	check(cymatium_rect.size.x + 0.5 >= main.cymatium_book_button.get_minimum_size().x, "the cymatium label has room")
+	check(dentil_rect.size.x + 0.5 >= main.dentil_book_button.get_minimum_size().x, "the dentil label still has room beside the cymatium")
+	main.unlocked[462] = false
+	main._refresh_chrome()
+	check(main.cymatium_book_button.disabled, "the cymatium stays locked until the dentil line is held")
+	main.unlocked[461] = true
+	check(main.select_chart(461), "chart 462 opens when unlocked")
+	check(main.cymatium_book_button.disabled, "opening the dentil line does not unlock the cymatium")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[462], "holding the dentil line opens the cymatium")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "463", "next chart from the dentil line enters The Dry Cymatium")
+	check(main.cymatium_grid.visible and not main.dentil_grid.visible and not main.gutta_grid.visible, "the cymatium grid opens with The Dry Cymatium")
+	check(str(main.harbor_label.text) == Charts.CYMATIUM, "the harbor name follows the cymatium")
+	check(str(main.tide_readout.text).to_lower().contains("cymatium"), "chart 463 names the cymatium in the water readout")
+	var cymatium_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 463 starts facing east")
+	_click_cell(main, cymatium_cell.x, cymatium_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the cymatium from east to south")
+	var cymatium_status := str(main.status_label.text).to_lower()
+	check(cymatium_status.contains("opposite") and cymatium_status.contains("next clockwise") and cymatium_status.contains("facing"), "the cymatium says the opposite and the next clockwise heading pass while dry, and the facing passes under water")
+	_click_cell(main, cymatium_cell.x, cymatium_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the cymatium west")
+	_click_cell(main, cymatium_cell.x, cymatium_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the cymatium north")
+	_click_cell(main, cymatium_cell.x, cymatium_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the east facing")
+	main._on_book_pressed(58)
+	await process_frame
+	check(str(main.chart["id"]) == "463", "Cymatium returns to The Dry Cymatium")
+	check(_chart_row_fits(main.cymatium_grid, main._side), "the cymatium chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -16848,8 +17079,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# A roll has four facings. Dry, every heading stops. Flooded, every heading except the facing passes. Opposite facings do not share that set.
 	# A gutta has four facings. Dry, only the facing passes. Flooded, the two perpendicular headings pass, so opposite facings share that set.
 	# A dentil has four facings. Dry, the opposite and the counterclockwise heading pass. Flooded, the facing and the opposite pass.
+	# A cymatium has four facings. Dry, the opposite and the next clockwise heading pass. Flooded, the facing and the next clockwise heading pass. Opposite facings do not share either set.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
