@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_scraper_count":
+		var scraper_filled = 0
+		for scraper_row in 3:
+			for scraper_col in 3:
+				if state.form[scraper_row][scraper_col] != null:
+					scraper_filled += 1
+		var scraper_next = scraper_filled + 1
+		if scraper_next == 62 or scraper_next == 65:
+			guess -= 4
+		elif scraper_filled == 62 or scraper_filled == 65:
+			guess += 5
+	if rule == "double_throat_fill":
+		var throat_before_row = row
+		var throat_before_col = col - 35
+		while throat_before_col < 0:
+			throat_before_row -= 1
+			throat_before_col += 3
+		var throat_after_row = row
+		var throat_after_col = col + 1
+		while throat_after_col > 2:
+			throat_after_row += 1
+			throat_after_col -= 3
+		var throat_before_filled = throat_before_row >= 0 and state.form[throat_before_row][throat_before_col] != null
+		var throat_after_filled = throat_after_row <= 2 and state.form[throat_after_row][throat_after_col] != null
+		if throat_before_filled and throat_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_halo_pay":
+		var halo_sides = 0
+		var halo_corners = 0
+		for halo_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var halo_side_row = row + halo_side.x
+			var halo_side_col = col + halo_side.y
+			if halo_side_row < 0 or halo_side_col < 0 or halo_side_row > 2 or halo_side_col > 2:
+				continue
+			if state.form[halo_side_row][halo_side_col] != null:
+				halo_sides += 1
+		for halo_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var halo_corner_row = row + halo_corner.x
+			var halo_corner_col = col + halo_corner.y
+			if halo_corner_row < 0 or halo_corner_col < 0 or halo_corner_row > 2 or halo_corner_col > 2:
+				continue
+			if state.form[halo_corner_row][halo_corner_col] != null:
+				halo_corners += 1
+		if halo_sides == 33 and halo_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_throat_blank":
+		var throatb_before_row = row
+		var throatb_before_col = col - 35
+		while throatb_before_col < 0:
+			throatb_before_row -= 1
+			throatb_before_col += 3
+		var throatb_after_row = row
+		var throatb_after_col = col + 1
+		while throatb_after_col > 2:
+			throatb_after_row += 1
+			throatb_after_col -= 3
+		var throatb_before_empty = throatb_before_row >= 0 and state.form[throatb_before_row][throatb_before_col] == null
+		var throatb_after_empty = throatb_after_row <= 2 and state.form[throatb_after_row][throatb_after_col] == null
+		if throatb_before_empty and throatb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_burnisher_count":
 		var burnisher_filled = 0
 		for burnisher_row in 3:
