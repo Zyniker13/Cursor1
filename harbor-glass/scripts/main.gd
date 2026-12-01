@@ -109,6 +109,7 @@ var dentil_grid: GridContainer
 var cymatium_grid: GridContainer
 var regula_grid: GridContainer
 var apophyge_grid: GridContainer
+var plinth_grid: GridContainer
 var quay_book_button: Button
 var reach_book_button: Button
 var basin_book_button: Button
@@ -170,8 +171,9 @@ var dentil_book_button: Button
 var cymatium_book_button: Button
 var regula_book_button: Button
 var apophyge_book_button: Button
+var plinth_book_button: Button
 var harbor_label: Label
-var _book_place: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+var _book_place: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 var tide_clock: TideClock
 var _side: Panel
 
@@ -313,6 +315,9 @@ func _build_ui() -> void:
 	var book_row_ab := HBoxContainer.new()
 	book_row_ab.add_theme_constant_override("separation", 6)
 	book_col.add_child(book_row_ab)
+	var book_row_ac := HBoxContainer.new()
+	book_row_ac.add_theme_constant_override("separation", 6)
+	book_col.add_child(book_row_ac)
 	quay_book_button = _button("Quay")
 	quay_book_button.tooltip_text = Charts.HARBOR
 	quay_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -618,7 +623,12 @@ func _build_ui() -> void:
 	apophyge_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	apophyge_book_button.pressed.connect(_on_book_pressed.bind(60))
 	book_row_ab.add_child(apophyge_book_button)
-	for book_button in [quay_book_button, reach_book_button, basin_book_button, paint_book_button, west_book_button, meet_book_button, tide_book_button, shutter_book_button, stain_book_button, vane_book_button, well_book_button, siphon_book_button, sluice_book_button, weir_book_button, lintel_book_button, mullion_book_button, transom_book_button, casement_book_button, jamb_book_button, astragal_book_button, scotia_book_button, torus_book_button, ogee_book_button, ovolo_book_button, cavetto_book_button, fillet_book_button, corona_book_button, bead_book_button, quirk_book_button, cyma_book_button, fascia_book_button, soffit_book_button, drip_book_button, beak_book_button, hood_book_button, throat_book_button, larmier_book_button, cill_book_button, threshold_book_button, impost_book_button, architrave_book_button, archivolt_book_button, abacus_book_button, rebate_book_button, echinus_book_button, annulet_book_button, listel_book_button, necking_book_button, taenia_book_button, baguette_book_button, reglet_book_button, billet_book_button, reed_book_button, staff_book_button, thumb_book_button, roll_book_button, gutta_book_button, dentil_book_button, cymatium_book_button, regula_book_button, apophyge_book_button]:
+	plinth_book_button = _button("Plinth")
+	plinth_book_button.tooltip_text = Charts.PLINTH
+	plinth_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	plinth_book_button.pressed.connect(_on_book_pressed.bind(61))
+	book_row_ac.add_child(plinth_book_button)
+	for book_button in [quay_book_button, reach_book_button, basin_book_button, paint_book_button, west_book_button, meet_book_button, tide_book_button, shutter_book_button, stain_book_button, vane_book_button, well_book_button, siphon_book_button, sluice_book_button, weir_book_button, lintel_book_button, mullion_book_button, transom_book_button, casement_book_button, jamb_book_button, astragal_book_button, scotia_book_button, torus_book_button, ogee_book_button, ovolo_book_button, cavetto_book_button, fillet_book_button, corona_book_button, bead_book_button, quirk_book_button, cyma_book_button, fascia_book_button, soffit_book_button, drip_book_button, beak_book_button, hood_book_button, throat_book_button, larmier_book_button, cill_book_button, threshold_book_button, impost_book_button, architrave_book_button, archivolt_book_button, abacus_book_button, rebate_book_button, echinus_book_button, annulet_book_button, listel_book_button, necking_book_button, taenia_book_button, baguette_book_button, reglet_book_button, billet_book_button, reed_book_button, staff_book_button, thumb_book_button, roll_book_button, gutta_book_button, dentil_book_button, cymatium_book_button, regula_book_button, apophyge_book_button, plinth_book_button]:
 		book_button.add_theme_font_size_override("font_size", 13)
 
 	quay_grid = _chart_grid()
@@ -803,6 +813,9 @@ func _build_ui() -> void:
 	apophyge_grid = _chart_grid()
 	apophyge_grid.visible = false
 	box.add_child(apophyge_grid)
+	plinth_grid = _chart_grid()
+	plinth_grid.visible = false
+	box.add_child(plinth_grid)
 	var bounds: Array = _book_bounds()
 	for i in charts.size():
 		var button := _button("Chart %d" % (i + 1))
@@ -929,8 +942,10 @@ func _build_ui() -> void:
 			cymatium_grid.add_child(button)
 		elif i < int(bounds[60]):
 			regula_grid.add_child(button)
-		else:
+		elif i < int(bounds[61]):
 			apophyge_grid.add_child(button)
+		else:
+			plinth_grid.add_child(button)
 		chart_buttons.append(button)
 
 	title_label = _label("", 20, Palette.TEXT)
@@ -976,7 +991,7 @@ func _build_ui() -> void:
 	status_label.custom_minimum_size = Vector2(340, 0)
 	box.add_child(status_label)
 
-	var legend := _label("Warm beam, red, and blue. A lamp may already burn one color. One mirror can take two lamps. A tide mirror reflects only while its row is flooded, and lets the beam pass while that row is dry. A shutter stops a beam while its row is dry, and lets the beam pass straight through while that row is flooded. A stain recolors a beam to its own color and lets it pass straight through, on a dry row and under water. A vane turns a beam into its facing, and a head-on beam stops. Water shuts a vane the way it shuts a mirror. A well stops a beam while its row is dry. While that row is flooded, the beam leaves north and keeps its color. A well does not turn. A siphon stops a beam while its row is dry. While that row is flooded, the beam leaves north and swaps red with blue. White stays white. A siphon does not turn. A sluice stops a beam while its row is dry. While that row is flooded, the beam leaves along the sluice's facing and keeps its color. A weir stops a beam while its row is dry. While that row is flooded, the beam leaves along the weir's facing and swaps red with blue. White stays white. A lintel lets a beam pass straight through while its row is dry, and stops the beam while that row is flooded. A lintel does not turn. A mullion lets a north-south beam pass straight through while its row is dry, and an east-west beam stops before it enters. A flooded mullion stops every beam. A mullion does not turn. A transom lets an east-west beam pass straight through while its row is dry, and a north-south beam stops before it enters. A flooded transom stops every beam. A transom does not turn. A casement lets a beam pass straight through while its row is dry, but only in the direction it faces. Every other direction stops before the cell. A flooded casement stops every beam. The casement turns. A jamb passes both directions of the axis it faces while its row is dry, and the other axis stops before the cell. North and south open the north-south axis. East and west open the east-west axis. A flooded jamb stops every beam. The jamb turns. An astragal passes the direction it faces and the next clockwise direction while its row is dry. The other two directions stop before the cell. A flooded astragal stops every beam. The astragal turns. A scotia passes the direction it faces and the next counterclockwise direction while its row is dry. The other two directions stop before the cell. A flooded scotia stops every beam. The scotia turns. A torus passes the direction opposite its facing and the next clockwise direction while its row is dry. The other two directions stop before the cell. A flooded torus stops every beam. The torus turns. An ogee passes the direction opposite its facing and the next counterclockwise direction while its row is dry. The other two directions stop before the cell. A flooded ogee stops every beam. The ogee turns. An ovolo passes every direction except the one it faces while its row is dry. That facing stops before the cell. A flooded ovolo stops every beam. The ovolo turns. A cavetto passes every direction except the opposite of its facing while its row is dry. That opposite direction stops before the cell. A flooded cavetto stops every beam. The cavetto turns. A fillet passes only the opposite of its facing while its row is dry. The facing and both sides stop before the cell. A flooded fillet stops every beam. The fillet turns. A corona passes the two directions perpendicular to its facing while its row is dry. The facing and the opposite stop before the cell. A flooded corona stops every beam. The corona turns. A bead passes only the next clockwise direction while its row is dry. The other three directions stop before the cell. A flooded bead stops every beam. The bead turns. A quirk passes only the next counterclockwise direction while its row is dry. The other three directions stop before the cell. A flooded quirk stops every beam. The quirk turns. A cyma passes only its facing while its row is dry. The other three directions stop before the cell. A flooded cyma stops every beam. The cyma turns. A fascia passes every direction except the next clockwise one while its row is dry. That clockwise direction stops before the cell. A flooded fascia stops every beam. The fascia turns. A soffit passes every direction except the next counterclockwise one while its row is dry. That counterclockwise direction stops before the cell. A flooded soffit stops every beam. The soffit turns. A dry drip passes every direction except the next counterclockwise one. A flooded drip passes only that stopped direction, and the other three stop at the waterline. The drip turns. A dry beak passes every direction except the next clockwise one. A flooded beak passes only that stopped direction, and the other three stop at the waterline. The beak turns. A dry hood passes every direction except its facing. A flooded hood passes only that facing, and the other three stop at the waterline. The hood turns. A dry throat passes every direction except the opposite of its facing. A flooded throat passes only that opposite, and the other three stop at the waterline. The throat turns. A dry larmier passes the two directions perpendicular to its facing. A flooded larmier passes only the facing and the opposite, and the other two stop at the waterline. The larmier turns. The cill turns. While it is dry, a cill passes its facing and the opposite. While it is flooded, only the two perpendicular directions pass. A threshold turns. While it is dry, only the opposite of its facing passes. While it is flooded, every direction except that opposite passes. An impost turns. While it is dry, only its facing passes. While it is flooded, every direction except that facing passes. An architrave turns. While it is dry, the two perpendicular directions pass. While it is flooded, only the facing passes. An archivolt turns. While it is dry, every heading stops. While it is flooded, the two perpendicular directions pass. An abacus turns. While it is dry, every heading stops. While it is flooded, only the facing passes. A rebate turns. While it is dry, every heading stops. While it is flooded, only the opposite of its facing passes. An echinus turns. While it is dry, every heading except the opposite passes. While it is flooded, only the next clockwise heading passes. An annulet turns. While it is dry, every heading except the opposite passes. While it is flooded, only the next counterclockwise heading passes. A listel turns. While it is dry, every heading stops. While it is flooded, the facing and the next clockwise heading pass. A necking turns. While it is dry, every heading stops. While it is flooded, the facing and the next counterclockwise heading pass. A taenia turns. While it is dry, every heading stops. While it is flooded, the facing and the opposite pass. A baguette turns. While it is dry, every heading stops. While it is flooded, every heading except the opposite passes. A reglet turns. While it is dry, every heading stops. While it is flooded, every heading except the next counterclockwise one passes. A billet turns. While it is dry, every heading stops. While it is flooded, every heading except the next clockwise one passes. A reed turns. While it is dry, every heading stops. While it is flooded, every heading passes. A staff turns. While it is dry, every heading stops. While it is flooded, the opposite and the next clockwise heading pass. A thumb turns. While it is dry, every heading stops. While it is flooded, the opposite and the next counterclockwise heading pass. A roll turns. While it is dry, every heading stops. While it is flooded, every heading except the facing passes. A gutta turns. While it is dry, only the facing passes. While it is flooded, the two perpendicular headings pass. A dentil turns. While it is dry, the opposite and the counterclockwise heading pass. While it is flooded, the facing and the opposite pass. A cymatium turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the next clockwise heading pass. A regula turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the next counterclockwise heading pass. An apophyge turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the opposite and the next counterclockwise heading pass. Docks take only their marked color. Hulls stay dark. Water shuts the other glass it covers.", 13, Palette.MUTED)
+	var legend := _label("Warm beam, red, and blue. A lamp may already burn one color. One mirror can take two lamps. A tide mirror reflects only while its row is flooded, and lets the beam pass while that row is dry. A shutter stops a beam while its row is dry, and lets the beam pass straight through while that row is flooded. A stain recolors a beam to its own color and lets it pass straight through, on a dry row and under water. A vane turns a beam into its facing, and a head-on beam stops. Water shuts a vane the way it shuts a mirror. A well stops a beam while its row is dry. While that row is flooded, the beam leaves north and keeps its color. A well does not turn. A siphon stops a beam while its row is dry. While that row is flooded, the beam leaves north and swaps red with blue. White stays white. A siphon does not turn. A sluice stops a beam while its row is dry. While that row is flooded, the beam leaves along the sluice's facing and keeps its color. A weir stops a beam while its row is dry. While that row is flooded, the beam leaves along the weir's facing and swaps red with blue. White stays white. A lintel lets a beam pass straight through while its row is dry, and stops the beam while that row is flooded. A lintel does not turn. A mullion lets a north-south beam pass straight through while its row is dry, and an east-west beam stops before it enters. A flooded mullion stops every beam. A mullion does not turn. A transom lets an east-west beam pass straight through while its row is dry, and a north-south beam stops before it enters. A flooded transom stops every beam. A transom does not turn. A casement lets a beam pass straight through while its row is dry, but only in the direction it faces. Every other direction stops before the cell. A flooded casement stops every beam. The casement turns. A jamb passes both directions of the axis it faces while its row is dry, and the other axis stops before the cell. North and south open the north-south axis. East and west open the east-west axis. A flooded jamb stops every beam. The jamb turns. An astragal passes the direction it faces and the next clockwise direction while its row is dry. The other two directions stop before the cell. A flooded astragal stops every beam. The astragal turns. A scotia passes the direction it faces and the next counterclockwise direction while its row is dry. The other two directions stop before the cell. A flooded scotia stops every beam. The scotia turns. A torus passes the direction opposite its facing and the next clockwise direction while its row is dry. The other two directions stop before the cell. A flooded torus stops every beam. The torus turns. An ogee passes the direction opposite its facing and the next counterclockwise direction while its row is dry. The other two directions stop before the cell. A flooded ogee stops every beam. The ogee turns. An ovolo passes every direction except the one it faces while its row is dry. That facing stops before the cell. A flooded ovolo stops every beam. The ovolo turns. A cavetto passes every direction except the opposite of its facing while its row is dry. That opposite direction stops before the cell. A flooded cavetto stops every beam. The cavetto turns. A fillet passes only the opposite of its facing while its row is dry. The facing and both sides stop before the cell. A flooded fillet stops every beam. The fillet turns. A corona passes the two directions perpendicular to its facing while its row is dry. The facing and the opposite stop before the cell. A flooded corona stops every beam. The corona turns. A bead passes only the next clockwise direction while its row is dry. The other three directions stop before the cell. A flooded bead stops every beam. The bead turns. A quirk passes only the next counterclockwise direction while its row is dry. The other three directions stop before the cell. A flooded quirk stops every beam. The quirk turns. A cyma passes only its facing while its row is dry. The other three directions stop before the cell. A flooded cyma stops every beam. The cyma turns. A fascia passes every direction except the next clockwise one while its row is dry. That clockwise direction stops before the cell. A flooded fascia stops every beam. The fascia turns. A soffit passes every direction except the next counterclockwise one while its row is dry. That counterclockwise direction stops before the cell. A flooded soffit stops every beam. The soffit turns. A dry drip passes every direction except the next counterclockwise one. A flooded drip passes only that stopped direction, and the other three stop at the waterline. The drip turns. A dry beak passes every direction except the next clockwise one. A flooded beak passes only that stopped direction, and the other three stop at the waterline. The beak turns. A dry hood passes every direction except its facing. A flooded hood passes only that facing, and the other three stop at the waterline. The hood turns. A dry throat passes every direction except the opposite of its facing. A flooded throat passes only that opposite, and the other three stop at the waterline. The throat turns. A dry larmier passes the two directions perpendicular to its facing. A flooded larmier passes only the facing and the opposite, and the other two stop at the waterline. The larmier turns. The cill turns. While it is dry, a cill passes its facing and the opposite. While it is flooded, only the two perpendicular directions pass. A threshold turns. While it is dry, only the opposite of its facing passes. While it is flooded, every direction except that opposite passes. An impost turns. While it is dry, only its facing passes. While it is flooded, every direction except that facing passes. An architrave turns. While it is dry, the two perpendicular directions pass. While it is flooded, only the facing passes. An archivolt turns. While it is dry, every heading stops. While it is flooded, the two perpendicular directions pass. An abacus turns. While it is dry, every heading stops. While it is flooded, only the facing passes. A rebate turns. While it is dry, every heading stops. While it is flooded, only the opposite of its facing passes. An echinus turns. While it is dry, every heading except the opposite passes. While it is flooded, only the next clockwise heading passes. An annulet turns. While it is dry, every heading except the opposite passes. While it is flooded, only the next counterclockwise heading passes. A listel turns. While it is dry, every heading stops. While it is flooded, the facing and the next clockwise heading pass. A necking turns. While it is dry, every heading stops. While it is flooded, the facing and the next counterclockwise heading pass. A taenia turns. While it is dry, every heading stops. While it is flooded, the facing and the opposite pass. A baguette turns. While it is dry, every heading stops. While it is flooded, every heading except the opposite passes. A reglet turns. While it is dry, every heading stops. While it is flooded, every heading except the next counterclockwise one passes. A billet turns. While it is dry, every heading stops. While it is flooded, every heading except the next clockwise one passes. A reed turns. While it is dry, every heading stops. While it is flooded, every heading passes. A staff turns. While it is dry, every heading stops. While it is flooded, the opposite and the next clockwise heading pass. A thumb turns. While it is dry, every heading stops. While it is flooded, the opposite and the next counterclockwise heading pass. A roll turns. While it is dry, every heading stops. While it is flooded, every heading except the facing passes. A gutta turns. While it is dry, only the facing passes. While it is flooded, the two perpendicular headings pass. A dentil turns. While it is dry, the opposite and the counterclockwise heading pass. While it is flooded, the facing and the opposite pass. A cymatium turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the next clockwise heading pass. A regula turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the next counterclockwise heading pass. An apophyge turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the opposite and the next counterclockwise heading pass. A plinth turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the opposite pass. Docks take only their marked color. Hulls stay dark. Water shuts the other glass it covers.", 13, Palette.MUTED)
 	legend.custom_minimum_size = Vector2(360, 0)
 	box.add_child(legend)
 	var keys := _label("Arrows or Tab select. R turns. M moves a loose piece. Space locks. H hints. T raises tide, Shift+T lowers it. Backspace restarts.", 12, Palette.MUTED)
@@ -1445,6 +1460,13 @@ func rotate_selected() -> void:
 		_clear_hint_if_resolved()
 		_refresh()
 		return
+	if str(piece["kind"]) == "plinth":
+		var plinth_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("plinth", plinth_rot)
+		status_label.text = "The plinth turns clockwise. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the opposite pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
 	var cur := int(state["pieces"][selected_id]["rot"])
 	state["pieces"][selected_id]["rot"] = Tracer.turn_rot(str(piece["kind"]), cur)
 	_clear_hint_if_resolved()
@@ -1709,6 +1731,8 @@ func _refresh_chrome() -> void:
 		water += " A dry regula passes its opposite and the next clockwise heading. A flooded regula passes its facing and the next counterclockwise heading."
 	if _has_apophyge():
 		water += " A dry apophyge passes its opposite and the next clockwise heading. A flooded apophyge passes its opposite and the next counterclockwise heading."
+	if _has_plinth():
+		water += " A dry plinth passes its opposite and the next clockwise heading. A flooded plinth passes its facing and the opposite."
 	tide_readout.text = "%s. %s" % [phase, water]
 	var phases: Array = chart["tide_phases"]
 	var multi := phases.size() > 1
@@ -1797,6 +1821,7 @@ func _refresh_chrome() -> void:
 	cymatium_grid.visible = book == 58
 	regula_grid.visible = book == 59
 	apophyge_grid.visible = book == 60
+	plinth_grid.visible = book == 61
 	reach_book_button.disabled = not unlocked[int(bounds[1])]
 	basin_book_button.disabled = not unlocked[int(bounds[2])]
 	paint_book_button.disabled = not unlocked[int(bounds[3])]
@@ -1857,6 +1882,7 @@ func _refresh_chrome() -> void:
 	cymatium_book_button.disabled = not unlocked[int(bounds[58])]
 	regula_book_button.disabled = not unlocked[int(bounds[59])]
 	apophyge_book_button.disabled = not unlocked[int(bounds[60])]
+	plinth_book_button.disabled = not unlocked[int(bounds[61])]
 	_paint_button(quay_book_button, book == 0)
 	_paint_button(reach_book_button, book == 1)
 	_paint_button(basin_book_button, book == 2)
@@ -1918,6 +1944,7 @@ func _refresh_chrome() -> void:
 	_paint_button(cymatium_book_button, book == 58)
 	_paint_button(regula_book_button, book == 59)
 	_paint_button(apophyge_book_button, book == 60)
+	_paint_button(plinth_book_button, book == 61)
 
 func _show_win() -> void:
 	win_body.text = str(chart["win"])
@@ -2009,11 +2036,14 @@ func _book_bounds() -> Array:
 	var dentil := gutta + Charts.dentil().size()
 	var cymatium := dentil + Charts.cymatium().size()
 	var regula := cymatium + Charts.regula().size()
-	return [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, regula, charts.size()]
+	var apophyge := regula + Charts.apophyge().size()
+	return [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, regula, apophyge, charts.size()]
 
 
 func _book_of(index: int) -> int:
 	var bounds: Array = _book_bounds()
+	if index >= int(bounds[61]):
+		return 61
 	if index >= int(bounds[60]):
 		return 60
 	if index >= int(bounds[59]):
@@ -2262,8 +2292,10 @@ func _on_book_pressed(book: int) -> void:
 			status_label.text = "The cymatium is still locked."
 		elif book == 59:
 			status_label.text = "The regula is still locked."
-		else:
+		elif book == 60:
 			status_label.text = "The apophyge is still locked."
+		else:
+			status_label.text = "The plinth is still locked."
 		return
 	_book_place[here] = chart_index
 	var last := int(bounds[book + 1])
@@ -2577,6 +2609,17 @@ func _has_apophyge() -> bool:
 	for raw in chart["fixtures"]:
 		var fix: Dictionary = raw
 		if str(fix["kind"]) == "apophyge":
+			return true
+	return false
+
+func _has_plinth() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "plinth":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "plinth":
 			return true
 	return false
 

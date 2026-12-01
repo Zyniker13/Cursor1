@@ -341,6 +341,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_regula(at, rot)
 		"apophyge":
 			_draw_apophyge(at, rot)
+		"plinth":
+			_draw_plinth(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2517,6 +2519,36 @@ func _apophyge_curve(center: Vector2, dir: String, mark: Color) -> void:
 			angle = PI
 	var at := center + outward * cell * 0.18
 	draw_arc(at, cell * 0.12, angle - 0.7, angle + 0.7, 8, mark, 2.0)
+
+func _draw_plinth(at: Vector2i, rot: int) -> void:
+	# A square block on each open heading. Dry, one block on the opposite and
+	# one on the clockwise side. Flooded, a block on the facing and one on the
+	# opposite.
+	var center := _center(at)
+	var facing := Tracer.plinth_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	if flooded:
+		_plinth_block(center, facing, mark)
+		_plinth_block(center, Tracer.rotate_dir(facing, 2), mark)
+		return
+	_plinth_block(center, Tracer.rotate_dir(facing, 2), mark)
+	_plinth_block(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _plinth_block(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	var span := cell * 0.1
+	var at := center + outward * cell * 0.2 - Vector2(span, span)
+	draw_rect(Rect2(at, Vector2(span * 2.0, span * 2.0)), mark, false, 2.0)
 
 func _scotia_post(center: Vector2, dir: String, sx: float, sy: float, reach: float, thick: float, pocket: float) -> Rect2:
 	if dir == "N" or dir == "S":
