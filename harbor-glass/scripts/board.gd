@@ -361,6 +361,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_diazoma(at, rot)
 		"sima":
 			_draw_sima(at, rot)
+		"chamfer":
+			_draw_chamfer(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2695,6 +2697,35 @@ func _draw_antefix(at: Vector2i, rot: int) -> void:
 		return
 	_antefix_tick(center, Tracer.rotate_dir(facing, 1), mark)
 	_antefix_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_chamfer(at: Vector2i, rot: int) -> void:
+	# A beveled edge. Dry marks sit on the facing and the next clockwise heading.
+	# Flooded marks sit on every heading.
+	var center := _center(at)
+	var facing := Tracer.chamfer_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.22, cell * 0.16), center + Vector2(cell * 0.22, cell * -0.16), mark, 2.0)
+	if flooded:
+		for step in [0, 1, 2, -1]:
+			var turn := int(step)
+			_chamfer_tick(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	_chamfer_tick(center, facing, mark)
+	_chamfer_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _chamfer_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.34, mark, 2.0)
 
 func _draw_sima(at: Vector2i, rot: int) -> void:
 	# A gutter lip. Dry marks sit on the facing and the next clockwise heading.

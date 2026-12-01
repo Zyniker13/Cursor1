@@ -162,6 +162,8 @@ func _run() -> void:
 	test_diazoma_book()
 	test_sima_rule()
 	test_sima_book()
+	test_chamfer_rule()
+	test_chamfer_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -378,7 +380,8 @@ func test_charts() -> void:
 	check(Charts.antepagment().size() == 8, "antepagment adds eight charts")
 	check(Charts.diazoma().size() == 8, "diazoma adds eight charts")
 	check(Charts.sima().size() == 8, "sima adds eight charts")
-	check(book.size() == 566, "five hundred sixty-six charts")
+	check(Charts.chamfer().size() == 8, "chamfer adds eight charts")
+	check(book.size() == 574, "five hundred seventy-four charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -518,6 +521,8 @@ func test_charts() -> void:
 	check(str(book[557]["id"]) == "558" and str(book[557]["title"]) == "The Diazoma Line", "chart 558 stays the diazoma capstone")
 	check(str(book[558]["title"]) == "The Dry Sima", "chart 559 opens the sima")
 	check(str(book[565]["id"]) == "566" and str(book[565]["title"]) == "The Sima Line", "chart 566 stays the sima capstone")
+	check(str(book[566]["title"]) == "The Dry Chamfer", "chart 567 opens the chamfer")
+	check(str(book[573]["id"]) == "574" and str(book[573]["title"]) == "The Chamfer Line", "chart 574 stays the chamfer capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -15053,6 +15058,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.diazoma_passes(rot, dir)
 		"sima":
 			return Tracer.sima_passes(rot, dir)
+		"chamfer":
+			return Tracer.chamfer_passes(rot, dir)
 		_:
 			return false
 
@@ -16479,6 +16486,194 @@ func _expect_sima_same(chart: Dictionary, piece_id: String, kind: String, rot: i
 
 
 func _expect_sima_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func test_chamfer_rule() -> void:
+	check(Tracer.chamfer_passes(0, "N") and Tracer.chamfer_passes(0, "E") and not Tracer.chamfer_passes(0, "S") and not Tracer.chamfer_passes(0, "W"), "a dry north chamfer passes north and east and stops south and west")
+	check(Tracer.chamfer_passes(90, "E") and Tracer.chamfer_passes(90, "S") and not Tracer.chamfer_passes(90, "N") and not Tracer.chamfer_passes(90, "W"), "one click faces the dry chamfer east and only east and south pass")
+	check(Tracer.chamfer_flood_passes(0, "N") and Tracer.chamfer_flood_passes(0, "E") and Tracer.chamfer_flood_passes(0, "S") and Tracer.chamfer_flood_passes(0, "W"), "a flooded north chamfer passes north, east, south, and west")
+	check(Tracer.chamfer_flood_passes(90, "N") and Tracer.chamfer_flood_passes(90, "E") and Tracer.chamfer_flood_passes(90, "S") and Tracer.chamfer_flood_passes(90, "W"), "one click faces the flooded chamfer east and every heading still passes")
+	check(Tracer.astragal_passes(0, "N") and Tracer.astragal_passes(0, "E") and not Tracer.astragal_passes(0, "S") and not Tracer.astragal_passes(0, "W"), "a dry astragal already passes north and east")
+	check(Tracer.antepagment_passes(0, "N") and Tracer.antepagment_passes(0, "E") and not Tracer.antepagment_passes(0, "S") and not Tracer.antepagment_passes(0, "W"), "a dry antepagment already passes north and east")
+	check(Tracer.diazoma_passes(0, "N") and Tracer.diazoma_passes(0, "E") and not Tracer.diazoma_passes(0, "S") and not Tracer.diazoma_passes(0, "W"), "a dry diazoma already passes north and east")
+	check(Tracer.sima_passes(0, "N") and Tracer.sima_passes(0, "E") and not Tracer.sima_passes(0, "S") and not Tracer.sima_passes(0, "W"), "a dry sima already passes north and east")
+	check(Tracer.reed_flood_passes(0, "N") and Tracer.reed_flood_passes(0, "E") and Tracer.reed_flood_passes(0, "S") and Tracer.reed_flood_passes(0, "W") and not Tracer.reed_passes(0, "N"), "a flooded reed already passes every heading and stays shut while dry")
+	check(Tracer.sima_flood_passes(0, "N") and Tracer.sima_flood_passes(0, "S") and Tracer.sima_flood_passes(0, "W") and not Tracer.sima_flood_passes(0, "E") and Tracer.chamfer_flood_passes(0, "E"), "the pair is not the sima pair")
+	check(Tracer.diazoma_flood_passes(0, "N") and Tracer.diazoma_flood_passes(0, "E") and Tracer.diazoma_flood_passes(0, "S") and not Tracer.diazoma_flood_passes(0, "W") and Tracer.chamfer_flood_passes(0, "W"), "the pair is not the diazoma pair")
+	check(Tracer.antepagment_flood_passes(0, "N") and Tracer.antepagment_flood_passes(0, "W") and not Tracer.antepagment_flood_passes(0, "S"), "the pair is not the antepagment pair")
+	check(Tracer.metope_passes(0, "N") and not Tracer.metope_passes(0, "E") and Tracer.metope_flood_passes(0, "S"), "the pair is not the metope pair")
+	check(Tracer.antefix_passes(0, "E") and Tracer.antefix_passes(0, "W") and not Tracer.antefix_passes(0, "N") and Tracer.antefix_flood_passes(0, "W") and not Tracer.antefix_flood_passes(0, "E"), "the pair is not the antefix pair")
+	check(Tracer.acroterion_passes(0, "S") and Tracer.acroterion_flood_passes(0, "N") and Tracer.acroterion_flood_passes(0, "E") and not Tracer.acroterion_flood_passes(0, "S"), "the pair is not the acroterion pair")
+	check(Tracer.triglyph_passes(0, "N") and Tracer.triglyph_passes(0, "S") and not Tracer.triglyph_passes(0, "E") and Tracer.triglyph_flood_passes(0, "N") and Tracer.triglyph_flood_passes(0, "E"), "the pair is not the triglyph pair")
+	check(not Tracer.modillion_passes(0, "N") and Tracer.modillion_passes(0, "E") and Tracer.modillion_flood_passes(0, "N") and not Tracer.modillion_flood_passes(0, "S"), "the pair is not the modillion pair")
+	for kind in ["astragal", "antepagment", "diazoma", "billet", "scotia", "torus", "ogee", "dentil", "necking", "regula", "listel", "staff", "thumb", "cymatium", "apophyge", "acroterion", "casement", "cyma", "impost", "gutta", "fillet", "bead", "quirk", "throat", "rebate", "transom", "corona", "larmier", "architrave", "drip", "beak", "hood", "lintel", "cill", "mullion", "reed", "fascia", "ovolo", "threshold", "baguette", "reglet", "soffit", "roll", "mutule", "modillion"]:
+		var dry_same := _chamfer_mask_same(str(kind), 0, true)
+		var flood_same := _chamfer_mask_same(str(kind), 0, false)
+		check(not (dry_same and flood_same), "a north %s misses the chamfer pair" % str(kind))
+		if str(kind) == "astragal" or str(kind) == "antepagment" or str(kind) == "diazoma":
+			check(dry_same and not flood_same, "a north %s shares the dry mask and misses the flooded mask" % str(kind))
+		elif str(kind) == "reed":
+			check(not dry_same and flood_same, "a north reed shares the flooded mask and misses the dry mask")
+		else:
+			check(not dry_same and not flood_same, "a north %s misses both chamfer masks" % str(kind))
+
+
+func test_chamfer_book() -> void:
+	var book := Charts.chamfer()
+	check(book.size() == 8, "the chamfer book has eight charts")
+	var titles := ["The Dry Chamfer", "The Turned Chamfer", "The Astragal Bevel", "The Pale Reed", "The Quiet Sima", "The Far Sima", "The Open Reed", "The Chamfer Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.CHAMFER, "chart %s belongs to the chamfer" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		check(int(chart["start_tide_index"]) == 0, "chart %s opens while dry" % str(chart["id"]))
+		_expect_chamfer_misses(chart)
+		_expect_chamfer_rotations(chart)
+	var dry_teach := str(book[0]["teach"]).to_lower()
+	check(dry_teach.contains("astragal") and dry_teach.contains("antepagment") and dry_teach.contains("diazoma") and dry_teach.contains("sima") and dry_teach.contains("reed"), "chart 567 names the moldings that already pass each mask")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("astragal") and line_teach.contains("antepagment") and line_teach.contains("diazoma") and line_teach.contains("sima") and line_teach.contains("billet") and line_teach.contains("scotia") and line_teach.contains("torus") and line_teach.contains("ogee") and line_teach.contains("dentil") and line_teach.contains("necking") and line_teach.contains("regula") and line_teach.contains("listel") and line_teach.contains("staff") and line_teach.contains("thumb") and line_teach.contains("cymatium") and line_teach.contains("apophyge") and line_teach.contains("acroterion") and line_teach.contains("casement") and line_teach.contains("cyma") and line_teach.contains("impost") and line_teach.contains("gutta") and line_teach.contains("fillet") and line_teach.contains("bead") and line_teach.contains("quirk") and line_teach.contains("throat") and line_teach.contains("rebate") and line_teach.contains("transom") and line_teach.contains("corona") and line_teach.contains("larmier") and line_teach.contains("architrave") and line_teach.contains("drip") and line_teach.contains("beak") and line_teach.contains("hood") and line_teach.contains("lintel") and line_teach.contains("cill") and line_teach.contains("mullion") and line_teach.contains("reed") and line_teach.contains("fascia") and line_teach.contains("ovolo") and line_teach.contains("threshold") and line_teach.contains("baguette") and line_teach.contains("reglet") and line_teach.contains("soffit") and line_teach.contains("roll") and line_teach.contains("mutule") and line_teach.contains("modillion"), "chart 574 names the moldings that miss")
+	check(line_teach.contains("sima") and line_teach.contains("diazoma") and line_teach.contains("antepagment") and line_teach.contains("metope") and line_teach.contains("antefix") and line_teach.contains("acroterion") and line_teach.contains("triglyph") and line_teach.contains("modillion"), "chart 574 names the pairs it does not reuse")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the chamfer line keeps the hull dark")
+	var flood: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	flood["tide_index"] = 1
+	var flood_trace: Dictionary = Tracer.trace(line, flood)
+	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the chamfer hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_chamfer_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	var start_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+			start_rot = int(piece["start_rot"])
+	check(start_rot != sol_rot, "chart %s starts off the facing that clears" % str(chart["id"]))
+	for rot in [0, 90, 180, 270]:
+		if rot == sol_rot:
+			_expect_chamfer_same(chart, "O", "chamfer", rot, "chart %s chamfer rotation %d clears" % [str(chart["id"]), rot])
+		else:
+			_expect_chamfer_miss(chart, "O", "chamfer", rot, "chart %s chamfer rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_chamfer_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth", "mutule", "modillion", "triglyph", "acroterion", "antefix", "metope", "antepagment", "diazoma", "sima"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _chamfer_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_chamfer_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_chamfer_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 13, "chart %s shares its dry docks with thirteen earlier rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _chamfer_same_dry(kind: String, rot: int, chamfer_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.chamfer_passes(chamfer_rot, dir):
+			return false
+	return true
+
+
+func _chamfer_mask_same(kind: String, rot: int, dry: bool) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		var theirs := _kind_dry_passes(kind, rot, dir) if dry else _chamfer_flood_of(kind, rot, dir)
+		var ours := Tracer.chamfer_passes(0, dir) if dry else Tracer.chamfer_flood_passes(0, dir)
+		if theirs != ours:
+			return false
+	return true
+
+
+func _chamfer_flood_of(kind: String, rot: int, dir: String) -> bool:
+	match kind:
+		"necking":
+			return Tracer.necking_flood_passes(rot, dir)
+		"regula":
+			return Tracer.regula_flood_passes(rot, dir)
+		"listel":
+			return Tracer.listel_flood_passes(rot, dir)
+		"staff":
+			return Tracer.staff_flood_passes(rot, dir)
+		"thumb":
+			return Tracer.thumb_flood_passes(rot, dir)
+		"cymatium":
+			return Tracer.cymatium_flood_passes(rot, dir)
+		"apophyge":
+			return Tracer.apophyge_flood_passes(rot, dir)
+		"acroterion":
+			return Tracer.acroterion_flood_passes(rot, dir)
+		"impost":
+			return Tracer.impost_flood_passes(rot, dir)
+		"gutta":
+			return Tracer.gutta_flood_passes(rot, dir)
+		"dentil":
+			return Tracer.dentil_flood_passes(rot, dir)
+		"throat":
+			return Tracer.throat_flood_passes(rot, dir)
+		"rebate":
+			return Tracer.rebate_flood_passes(rot, dir)
+		"larmier":
+			return Tracer.larmier_flood_passes(rot, dir)
+		"architrave":
+			return Tracer.architrave_flood_passes(rot, dir)
+		"drip":
+			return Tracer.drip_flood_passes(rot, dir)
+		"beak":
+			return Tracer.beak_flood_passes(rot, dir)
+		"hood":
+			return Tracer.hood_flood_passes(rot, dir)
+		"cill":
+			return Tracer.cill_flood_passes(rot, dir)
+		"reed":
+			return Tracer.reed_flood_passes(rot, dir)
+		"threshold":
+			return Tracer.threshold_flood_passes(rot, dir)
+		"baguette":
+			return Tracer.baguette_flood_passes(rot, dir)
+		"reglet":
+			return Tracer.reglet_flood_passes(rot, dir)
+		"billet":
+			return Tracer.billet_flood_passes(rot, dir)
+		"roll":
+			return Tracer.roll_flood_passes(rot, dir)
+		"mutule":
+			return Tracer.mutule_flood_passes(rot, dir)
+		"modillion":
+			return Tracer.modillion_flood_passes(rot, dir)
+		"antepagment":
+			return Tracer.antepagment_flood_passes(rot, dir)
+		"diazoma":
+			return Tracer.diazoma_flood_passes(rot, dir)
+		_:
+			return false
+
+
+func _expect_chamfer_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_chamfer_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
 	var copy: Dictionary = chart.duplicate(true)
 	_retarget(copy, piece_id, kind, rot)
 	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
@@ -19240,8 +19435,53 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "559", "Sima returns to The Dry Sima")
 	check(_chart_row_fits(main.sima_grid, main._side), "the sima chart row fits in the window")
+	var chamfer_rect: Rect2 = main.chamfer_book_button.get_global_rect()
+	var sima_rect_again: Rect2 = main.sima_book_button.get_global_rect()
+	var chamfer_side: Rect2 = main._side.get_global_rect()
+	if not chamfer_side.grow(1.0).encloses(chamfer_rect):
+		var chamfer_scroll: ScrollContainer = main._side.get_child(0)
+		chamfer_scroll.scroll_vertical += int(chamfer_rect.end.y - chamfer_side.end.y + 4)
+		await process_frame
+		chamfer_rect = main.chamfer_book_button.get_global_rect()
+		sima_rect_again = main.sima_book_button.get_global_rect()
+	check(chamfer_side.grow(1.0).encloses(chamfer_rect), "the chamfer book button sits inside the side panel")
+	check(not chamfer_rect.intersects(sima_rect_again), "the chamfer book button stays off the sima")
+	check(chamfer_rect.size.x + 0.5 >= main.chamfer_book_button.get_minimum_size().x, "the chamfer label has room")
+	check(sima_rect_again.size.x + 0.5 >= main.sima_book_button.get_minimum_size().x, "the sima label still has room beside the chamfer")
+	main.unlocked[566] = false
+	main._refresh_chrome()
+	check(main.chamfer_book_button.disabled, "the chamfer stays locked until the sima line is held")
+	main.unlocked[565] = true
+	check(main.select_chart(565), "chart 566 opens when unlocked")
+	check(main.chamfer_book_button.disabled, "opening the sima line does not unlock the chamfer")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[566], "holding the sima line opens the chamfer")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "567", "next chart from the sima line enters The Dry Chamfer")
+	check(main.chamfer_grid.visible and not main.sima_grid.visible and not main.diazoma_grid.visible, "the chamfer grid opens with The Dry Chamfer")
+	check(str(main.harbor_label.text) == Charts.CHAMFER, "the harbor name follows the chamfer")
+	check(str(main.tide_readout.text).to_lower().contains("chamfer"), "chart 567 names the chamfer in the water readout")
+	var chamfer_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 567 starts facing east")
+	check(int(main.state["tide_index"]) == 0, "chart 567 opens while dry")
+	_click_cell(main, chamfer_cell.x, chamfer_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the chamfer from east to south")
+	var chamfer_status := str(main.status_label.text).to_lower()
+	check(chamfer_status.contains("next clockwise") and chamfer_status.contains("every heading") and not chamfer_status.contains("except the clockwise"), "the chamfer says the facing and the next clockwise heading pass while dry, and every heading passes under water")
+	_click_cell(main, chamfer_cell.x, chamfer_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the chamfer west")
+	_click_cell(main, chamfer_cell.x, chamfer_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the chamfer north")
+	_click_cell(main, chamfer_cell.x, chamfer_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the east facing")
+	main._on_book_pressed(71)
+	await process_frame
+	check(str(main.chart["id"]) == "567", "Chamfer returns to The Dry Chamfer")
+	check(_chart_row_fits(main.chamfer_grid, main._side), "the chamfer chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -19369,8 +19609,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# An antepagment has four facings. Dry, the facing and the next clockwise heading pass. Flooded, the facing and the next counterclockwise heading pass. Opposite facings do not share either pair. No molding owns both masks.
 	# A diazoma has four facings. Dry, the facing and the next clockwise heading pass. Flooded, every heading except the next counterclockwise one passes. Opposite facings do not share either set. No molding owns both masks.
 	# A sima has four facings. Dry, the facing and the next clockwise heading pass. Flooded, every heading except the next clockwise one passes. Opposite facings do not share either set. No molding owns both masks.
+	# A chamfer has four facings. Dry, the facing and the next clockwise heading pass. Flooded, every heading passes. Opposite dry facings do not share that pair. No molding owns both masks.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
