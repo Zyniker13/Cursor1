@@ -54,6 +54,7 @@ extends RefCounted
 ## Wing 60 is rooms 473-480.
 ## Wing 61 is rooms 481-488.
 ## Wing 62 is rooms 489-496.
+## Wing 63 is rooms 497-504.
 ## The dwell is taught before a later room depends on it.
 ## The twin is taught before a later room depends on it.
 ## The pass is taught before a later room depends on it.
@@ -99,7 +100,7 @@ extends RefCounted
 ## The bick is taught before a later room depends on it.
 ## The pritchel is taught before a later room depends on it.
 ## The mandrel is taught before a later room depends on it.
-## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising are taught before a later room depends on them.
+## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing are taught before a later room depends on them.
 ## Each solution is a full layout, not a delta from the initial pieces.
 ## Quotas are minimums inside SIM_TICKS.
 
@@ -114,6 +115,8 @@ const STRAIGHTPEEN_HOLD_MISS := "A ballpeen would send the ore behind onto the p
 const RAISING_MISS := "A straightpeen sends the ore forward into the wall. A ballpeen sends the ore behind onto the plate bin. A sethammer sends the ore behind onto the plate bin. A crosspeen sends the ore right into the wall. A header sends the plate right into the wall, so the ore does not stay in the kiln. A rounder does not step the ore through the left source. A creaser sends the ore forward into the wall. An anvil sends the ore forward into the wall. A stake sends the ore right into the wall. A punch sends the ore right into the wall. A mandrel does not step the ore through the left source. A pritchel sends the ore right into the wall. A bick sends the ore behind onto the plate bin. A sledge sends the ore behind onto the plate bin. A breast sends the ore behind onto the plate bin. A bolster does not step the plate through the behind source, so the ore does not stay in the kiln."
 const RAISING_HOLD_MISS := "A straightpeen would send the ore forward into the wall. A ballpeen would send the ore behind onto the plate bin. A sethammer would send the ore behind onto the plate bin. A crosspeen would send the ore right into the wall. A header would send the plate right into the wall, so the ore would not stay in the kiln. A rounder would not step the ore through the left source. A creaser would send the ore forward into the wall. An anvil would send the ore forward into the wall. A stake would send the ore right into the wall. A punch would send the ore right into the wall. A mandrel would not step the ore through the left source. A pritchel would send the ore right into the wall. A bick would send the ore behind onto the plate bin. A sledge would send the ore behind onto the plate bin. A breast would send the ore behind onto the plate bin. A bolster would not step the plate through the behind source, so the ore would not stay in the kiln. A lone item never leaves."
 
+const PLANISHING_MISS := "A raising sends the ore left into the wall. A straightpeen sends the ore forward into the wall. A ballpeen sends the ore behind onto the plate bin. A sethammer sends the ore behind onto the plate bin. A crosspeen sends the plate left into the wall, so the ore does not stay in the kiln. A header sends the ore left into the wall. A rounder sends the ore left into the wall. A creaser sends the ore forward into the wall. An anvil sends the ore forward into the wall. A stake sends the plate forward into the wall, so the ore does not stay in the kiln. A punch does not step the plate through the ahead source, so the ore does not stay in the kiln. A mandrel sends the ore left into the wall. A pritchel sends the plate left into the wall, so the ore does not stay in the kiln. A bick sends the ore behind onto the plate bin. A sledge sends the ore behind onto the plate bin. A breast sends the ore behind onto the plate bin. A snap does not step the plate through the behind source, so the ore does not stay in the kiln."
+const PLANISHING_HOLD_MISS := "A raising would send the ore left into the wall. A straightpeen would send the ore forward into the wall. A ballpeen would send the ore behind onto the plate bin. A sethammer would send the ore behind onto the plate bin. A crosspeen would send the plate left into the wall, so the ore would not stay in the kiln. A header would send the ore left into the wall. A rounder would send the ore left into the wall. A creaser would send the ore forward into the wall. An anvil would send the ore forward into the wall. A stake would send the plate forward into the wall, so the ore would not stay in the kiln. A punch would not step the plate through the ahead source, so the ore would not stay in the kiln. A mandrel would send the ore left into the wall. A pritchel would send the plate left into the wall, so the ore would not stay in the kiln. A bick would send the ore behind onto the plate bin. A sledge would send the ore behind onto the plate bin. A breast would send the ore behind onto the plate bin. A snap would not step the plate through the behind source, so the ore would not stay in the kiln. A lone item never leaves."
 static func all() -> Array:
 	return [
 		haul(),
@@ -612,6 +615,14 @@ static func all() -> Array:
 		raising_scrap(),
 		raising_bin(),
 		raising_hold(),
+		planishing_step(),
+		still_planishing(),
+		seat_planishing(),
+		planishing_gate(),
+		two_planishings(),
+		planishing_scrap(),
+		planishing_bin(),
+		planishing_hold(),
 	]
 
 
@@ -18689,6 +18700,302 @@ static func raising_hold() -> Dictionary:
 		"initial": [],
 		"solution": [
 			piece(rules.Kind.RAISING, 3, 2, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func planishing_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 497,
+		"name": "Planishing Step",
+		"blurb": "The first item arrives from ahead and leaves right, through a source, into a kiln. The plate leaves behind, through a source.",
+		"rule": "The first item is ore. It arrives from ahead and leaves right. The cell directly right is only a source, so the ore steps through into the kiln. The plate leaves behind and steps through a source onto the plate bin. A snap steps the ore through the right source and does not step the plate through the behind source. " + PLANISHING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 6,
+		"h": 6,
+		"sources": [
+			source(4, 2, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 2, [rules.Mat.PLATE]),
+			sink(3, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(5, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.PLANISHING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PLANISHING, 3, 2, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func still_planishing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 498,
+		"name": "Still Planishing",
+		"blurb": "The tray has one belt, on the crossing. The planishing faces east. The first item arrives from ahead and leaves right, and the later item leaves behind.",
+		"rule": "The tray has one belt, on the crossing. The planishing faces east and takes the pair from ahead. The ore leaves right, through a source, into the kiln, and the plate leaves behind through a source onto the plate bin. The belt turns the ingot off that lane. A filter scraps a side stream. A snap does not step the plate through the behind source. " + PLANISHING_MISS + " A belt on the planishing cell refuses an arrival from ahead.",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(4, 2, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(0, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(4, 5, [rules.Mat.INGOT]),
+			sink(1, 2, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 4)],
+		"walls": [cell(5, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.PLANISHING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PLANISHING, 3, 2, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 4, rules.Dir.NORTH),
+		],
+	}
+
+
+static func seat_planishing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 499,
+		"name": "Seat Planishing",
+		"blurb": "The planishing starts off the lane. Seat it where the ore arrives from ahead and leaves right.",
+		"rule": "The planishing starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves right, through a source, into the kiln, and the plate leaves behind through a source. Leaving it parked misses. A snap does not step the plate. " + PLANISHING_MISS + "",
+		"w": 6,
+		"h": 6,
+		"sources": [
+			source(4, 2, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 2, [rules.Mat.PLATE]),
+			sink(3, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(5, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.PLANISHING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [
+			piece(rules.Kind.PLANISHING, 5, 0, rules.Dir.EAST),
+		],
+		"solution": [
+			piece(rules.Kind.PLANISHING, 3, 2, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func planishing_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 500,
+		"name": "Planishing Gate",
+		"blurb": "A wall closes the side. The ore still leaves right, through a source, into the kiln, and the plate leaves behind.",
+		"rule": "A wall closes the side. The first item arrives from ahead and leaves right. The cell directly right is only a source, so the ore steps through into the kiln. The plate leaves behind and steps through a source. A snap does not step the plate. " + PLANISHING_MISS + "",
+		"w": 6,
+		"h": 6,
+		"sources": [
+			source(4, 2, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 2, [rules.Mat.PLATE]),
+			sink(3, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(5, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.PLANISHING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 59, rules.Mat.PLATE, 60]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PLANISHING, 3, 2, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func two_planishings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 501,
+		"name": "Two Planishings",
+		"blurb": "Two planishings take two lanes from ahead. Each ore leaves right, through a source, and each plate leaves behind.",
+		"rule": "Two planishings take two lanes from ahead. Each first item leaves right and steps through a source into its kiln. Each plate leaves behind and steps through a source onto its plate bin. One lane is half. A snap does not step the plate. " + PLANISHING_MISS + "",
+		"w": 10,
+		"h": 6,
+		"sources": [
+			source(3, 2, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(2, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(1, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(8, 2, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(7, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(0, 2, [rules.Mat.PLATE]),
+			sink(5, 2, [rules.Mat.PLATE]),
+			sink(2, 5, [rules.Mat.INGOT]),
+			sink(7, 5, [rules.Mat.INGOT]),
+		],
+		"chutes": [],
+		"walls": [cell(4, 2), cell(2, 1), cell(9, 2), cell(7, 1)],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.PLANISHING, 2,
+		]),
+		"quota": kv([rules.Mat.INGOT, 118, rules.Mat.PLATE, 120]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PLANISHING, 2, 2, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 2, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.PLANISHING, 7, 2, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 7, 4, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func planishing_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 502,
+		"name": "Planishing Scrap",
+		"blurb": "The ore leaves right, away from the scrap, and the plate leaves behind.",
+		"rule": "The first item arrives from ahead and leaves right, through a source, into the kiln, away from the scrap. The plate leaves behind through a source onto the plate bin. A filter throws its own stream east into the chute. A snap does not step the plate. " + PLANISHING_MISS + "",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(4, 2, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(0, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(4, 5, [rules.Mat.INGOT]),
+			sink(1, 2, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 4)],
+		"walls": [cell(5, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.PLANISHING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PLANISHING, 3, 2, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 4, rules.Dir.NORTH),
+		],
+	}
+
+
+static func planishing_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 503,
+		"name": "Planishing Bin",
+		"blurb": "The ore leaves right, through a source, into the split, and the plate leaves behind. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves right. The cell directly right is only a source, so the ore steps through into the kiln. The plate leaves behind through a source onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. A snap does not step the plate. " + PLANISHING_MISS + "",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(4, 2, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(0, 6, rules.Dir.EAST, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(4, 6, [rules.Mat.INGOT]),
+			sink(1, 2, [rules.Mat.PLATE]),
+			sink(0, 5, [rules.Mat.PLATE]),
+			sink(2, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(5, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.BELT, 3,
+			rules.Kind.PLANISHING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 104]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PLANISHING, 3, 2, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
+			piece(rules.Kind.SPLITTER, 3, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 3, 6, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 2, 5, rules.Dir.WEST),
+			piece(rules.Kind.PRESS, 1, 5, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 1, 6, rules.Dir.EAST),
+		],
+	}
+
+
+static func planishing_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 504,
+		"name": "Planishing Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter right and arrival behind, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter right through a source and the arrival behind through a source, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + PLANISHING_HOLD_MISS + "",
+		"w": 7,
+		"h": 6,
+		"sources": [
+			source(4, 2, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(4, 5, [rules.Mat.INGOT]),
+			sink(1, 2, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(5, 2), cell(3, 1)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.PLANISHING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PLANISHING, 3, 2, rules.Dir.EAST),
 			piece(rules.Kind.BELT, 3, 5, rules.Dir.EAST),
 			piece(rules.Kind.KILN, 3, 4, rules.Dir.SOUTH),
 		],
