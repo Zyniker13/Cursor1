@@ -62,9 +62,9 @@ const HURT_TICKS := 12
 const PEST_HP := 12
 const PEST_SPEED := 42.0
 const PEST_RADIUS := 11.0
-const START_SEEDS := 38
+const START_SEEDS := 39
 const PLANT_TICKS := 240
-const WAVE_COUNT := 77
+const WAVE_COUNT := 79
 const START_CELL := Vector2i(7, 5)
 const PROJECTILE_RADIUS := 4.0
 const PROJECTILE_LIFE := 75
@@ -134,6 +134,9 @@ const PROJECTILE_LIFE := 75
 # Nights 76 and 77 bring canker moths. Night 76 is canker alone. Night 77 sends canker together with every Wort lock. The moth count stays 16; canker is a lock on every one of those moths.
 # shroud_every / rind_every / pitch_every / frost_every / web_every / glass_every / scale_every / mail_every / hide_every / dusk_every / veil_every / pall_every / gloom_every / murk_every / dread_every / woe_every / blight_every / rot_every / mildew_every / rust_every / scab_every / spot_every / scald_every / blister_every / char_every / scorch_every / sear_every / singe_every / brand_every / scathe_every / cauter_every / blain_every / scurf_every / smut_every / bunt_every / ergot_every / canker_every 0: none. 1: every spawn. N: every Nth spawn, the Nth included.
 # Nights 1–75 omit canker_every; a missing key spawns no canker. Night 72 stays Bran and carries no canker. Night 73 stays Trub, keeps bunt, and carries no canker. Night 74 stays Grist and carries no canker. Night 75 stays Wort, keeps ergot, and carries no canker. Night 37 stays named Canker and carries no canker lock. Night 41 stays named Ergot and carries no ergot lock.
+# Nights 78 and 79 bring wilt moths. Night 78 is wilt alone. Night 79 sends wilt together with every Sparge lock. The moth count stays 16; wilt is a lock on every one of those moths.
+# wilt_every 0: none. 1: every spawn. N: every Nth spawn, the Nth included. A missing wilt_every spawns no wilt.
+# Nights 1–77 omit wilt_every; a missing key spawns no wilt. Night 72 stays Bran and carries no wilt. Night 73 stays Trub and carries no wilt. Night 74 stays Grist and carries no wilt. Night 75 stays Wort and carries no wilt. Night 76 stays Mash and carries no wilt. Night 77 stays Sparge, keeps canker, and carries no wilt. Night 37 stays named Canker and carries no canker lock.
 const WAVES := [
 	{"count": 8, "interval": 72, "shroud_every": 0, "rind_every": 0, "pitch_every": 0, "frost_every": 0, "web_every": 0, "glass_every": 0, "scale_every": 0, "mail_every": 0, "hide_every": 0, "name": ""},
 	{"count": 12, "interval": 66, "shroud_every": 0, "rind_every": 0, "pitch_every": 0, "frost_every": 0, "web_every": 0, "glass_every": 0, "scale_every": 0, "mail_every": 0, "hide_every": 0, "name": ""},
@@ -206,12 +209,14 @@ const WAVES := [
 	{"count": 16, "interval": 60, "shroud_every": 2, "rind_every": 1, "pitch_every": 1, "frost_every": 1, "web_every": 1, "glass_every": 1, "scale_every": 1, "mail_every": 1, "hide_every": 1, "dusk_every": 1, "veil_every": 1, "pall_every": 1, "gloom_every": 1, "murk_every": 1, "dread_every": 1, "woe_every": 1, "blight_every": 1, "rot_every": 1, "mildew_every": 1, "rust_every": 1, "scab_every": 1, "spot_every": 1, "scald_every": 1, "blister_every": 1, "char_every": 1, "scorch_every": 1, "sear_every": 1, "singe_every": 1, "brand_every": 1, "scathe_every": 1, "cauter_every": 1, "blain_every": 1, "scurf_every": 1, "smut_every": 0, "name": "Draff"},
 	{"count": 10, "interval": 180, "shroud_every": 0, "rind_every": 0, "pitch_every": 0, "frost_every": 0, "web_every": 0, "glass_every": 0, "scale_every": 0, "mail_every": 0, "hide_every": 0, "dusk_every": 0, "veil_every": 0, "pall_every": 0, "gloom_every": 0, "murk_every": 0, "dread_every": 0, "woe_every": 0, "blight_every": 0, "rot_every": 0, "mildew_every": 0, "rust_every": 0, "scab_every": 0, "spot_every": 0, "scald_every": 0, "blister_every": 0, "char_every": 0, "scorch_every": 0, "sear_every": 0, "singe_every": 0, "brand_every": 0, "scathe_every": 0, "cauter_every": 0, "blain_every": 0, "scurf_every": 0, "smut_every": 1, "bunt_every": 0, "name": "Husk"},
 	{"count": 16, "interval": 60, "shroud_every": 2, "rind_every": 1, "pitch_every": 1, "frost_every": 1, "web_every": 1, "glass_every": 1, "scale_every": 1, "mail_every": 1, "hide_every": 1, "dusk_every": 1, "veil_every": 1, "pall_every": 1, "gloom_every": 1, "murk_every": 1, "dread_every": 1, "woe_every": 1, "blight_every": 1, "rot_every": 1, "mildew_every": 1, "rust_every": 1, "scab_every": 1, "spot_every": 1, "scald_every": 1, "blister_every": 1, "char_every": 1, "scorch_every": 1, "sear_every": 1, "singe_every": 1, "brand_every": 1, "scathe_every": 1, "cauter_every": 1, "blain_every": 1, "scurf_every": 1, "smut_every": 1, "bunt_every": 0, "name": "Marc"},
-	{"count": 10, "interval": 186, "shroud_every": 0, "rind_every": 0, "pitch_every": 0, "frost_every": 0, "web_every": 0, "glass_every": 0, "scale_every": 0, "mail_every": 0, "hide_every": 0, "dusk_every": 0, "veil_every": 0, "pall_every": 0, "gloom_every": 0, "murk_every": 0, "dread_every": 0, "woe_every": 0, "blight_every": 0, "rot_every": 0, "mildew_every": 0, "rust_every": 0, "scab_every": 0, "spot_every": 0, "scald_every": 0, "blister_every": 0, "char_every": 0, "scorch_every": 0, "sear_every": 0, "singe_every": 0, "brand_every": 0, "scathe_every": 0, "cauter_every": 0, "blain_every": 0, "scurf_every": 0, "smut_every": 0, "bunt_every": 1, "ergot_every": 0, "canker_every": 0, "name": "Bran"},
-	{"count": 16, "interval": 60, "shroud_every": 2, "rind_every": 1, "pitch_every": 1, "frost_every": 1, "web_every": 1, "glass_every": 1, "scale_every": 1, "mail_every": 1, "hide_every": 1, "dusk_every": 1, "veil_every": 1, "pall_every": 1, "gloom_every": 1, "murk_every": 1, "dread_every": 1, "woe_every": 1, "blight_every": 1, "rot_every": 1, "mildew_every": 1, "rust_every": 1, "scab_every": 1, "spot_every": 1, "scald_every": 1, "blister_every": 1, "char_every": 1, "scorch_every": 1, "sear_every": 1, "singe_every": 1, "brand_every": 1, "scathe_every": 1, "cauter_every": 1, "blain_every": 1, "scurf_every": 1, "smut_every": 1, "bunt_every": 1, "ergot_every": 0, "canker_every": 0, "name": "Trub"},
-	{"count": 10, "interval": 192, "shroud_every": 0, "rind_every": 0, "pitch_every": 0, "frost_every": 0, "web_every": 0, "glass_every": 0, "scale_every": 0, "mail_every": 0, "hide_every": 0, "dusk_every": 0, "veil_every": 0, "pall_every": 0, "gloom_every": 0, "murk_every": 0, "dread_every": 0, "woe_every": 0, "blight_every": 0, "rot_every": 0, "mildew_every": 0, "rust_every": 0, "scab_every": 0, "spot_every": 0, "scald_every": 0, "blister_every": 0, "char_every": 0, "scorch_every": 0, "sear_every": 0, "singe_every": 0, "brand_every": 0, "scathe_every": 0, "cauter_every": 0, "blain_every": 0, "scurf_every": 0, "smut_every": 0, "bunt_every": 0, "ergot_every": 1, "canker_every": 0, "name": "Grist"},
-	{"count": 16, "interval": 60, "shroud_every": 2, "rind_every": 1, "pitch_every": 1, "frost_every": 1, "web_every": 1, "glass_every": 1, "scale_every": 1, "mail_every": 1, "hide_every": 1, "dusk_every": 1, "veil_every": 1, "pall_every": 1, "gloom_every": 1, "murk_every": 1, "dread_every": 1, "woe_every": 1, "blight_every": 1, "rot_every": 1, "mildew_every": 1, "rust_every": 1, "scab_every": 1, "spot_every": 1, "scald_every": 1, "blister_every": 1, "char_every": 1, "scorch_every": 1, "sear_every": 1, "singe_every": 1, "brand_every": 1, "scathe_every": 1, "cauter_every": 1, "blain_every": 1, "scurf_every": 1, "smut_every": 1, "bunt_every": 1, "ergot_every": 1, "canker_every": 0, "name": "Wort"},
-	{"count": 10, "interval": 198, "shroud_every": 0, "rind_every": 0, "pitch_every": 0, "frost_every": 0, "web_every": 0, "glass_every": 0, "scale_every": 0, "mail_every": 0, "hide_every": 0, "dusk_every": 0, "veil_every": 0, "pall_every": 0, "gloom_every": 0, "murk_every": 0, "dread_every": 0, "woe_every": 0, "blight_every": 0, "rot_every": 0, "mildew_every": 0, "rust_every": 0, "scab_every": 0, "spot_every": 0, "scald_every": 0, "blister_every": 0, "char_every": 0, "scorch_every": 0, "sear_every": 0, "singe_every": 0, "brand_every": 0, "scathe_every": 0, "cauter_every": 0, "blain_every": 0, "scurf_every": 0, "smut_every": 0, "bunt_every": 0, "ergot_every": 0, "canker_every": 1, "name": "Mash"},
-	{"count": 16, "interval": 60, "shroud_every": 2, "rind_every": 1, "pitch_every": 1, "frost_every": 1, "web_every": 1, "glass_every": 1, "scale_every": 1, "mail_every": 1, "hide_every": 1, "dusk_every": 1, "veil_every": 1, "pall_every": 1, "gloom_every": 1, "murk_every": 1, "dread_every": 1, "woe_every": 1, "blight_every": 1, "rot_every": 1, "mildew_every": 1, "rust_every": 1, "scab_every": 1, "spot_every": 1, "scald_every": 1, "blister_every": 1, "char_every": 1, "scorch_every": 1, "sear_every": 1, "singe_every": 1, "brand_every": 1, "scathe_every": 1, "cauter_every": 1, "blain_every": 1, "scurf_every": 1, "smut_every": 1, "bunt_every": 1, "ergot_every": 1, "canker_every": 1, "name": "Sparge"},
+	{"count": 10, "interval": 186, "shroud_every": 0, "rind_every": 0, "pitch_every": 0, "frost_every": 0, "web_every": 0, "glass_every": 0, "scale_every": 0, "mail_every": 0, "hide_every": 0, "dusk_every": 0, "veil_every": 0, "pall_every": 0, "gloom_every": 0, "murk_every": 0, "dread_every": 0, "woe_every": 0, "blight_every": 0, "rot_every": 0, "mildew_every": 0, "rust_every": 0, "scab_every": 0, "spot_every": 0, "scald_every": 0, "blister_every": 0, "char_every": 0, "scorch_every": 0, "sear_every": 0, "singe_every": 0, "brand_every": 0, "scathe_every": 0, "cauter_every": 0, "blain_every": 0, "scurf_every": 0, "smut_every": 0, "bunt_every": 1, "ergot_every": 0, "canker_every": 0, "wilt_every": 0, "name": "Bran"},
+	{"count": 16, "interval": 60, "shroud_every": 2, "rind_every": 1, "pitch_every": 1, "frost_every": 1, "web_every": 1, "glass_every": 1, "scale_every": 1, "mail_every": 1, "hide_every": 1, "dusk_every": 1, "veil_every": 1, "pall_every": 1, "gloom_every": 1, "murk_every": 1, "dread_every": 1, "woe_every": 1, "blight_every": 1, "rot_every": 1, "mildew_every": 1, "rust_every": 1, "scab_every": 1, "spot_every": 1, "scald_every": 1, "blister_every": 1, "char_every": 1, "scorch_every": 1, "sear_every": 1, "singe_every": 1, "brand_every": 1, "scathe_every": 1, "cauter_every": 1, "blain_every": 1, "scurf_every": 1, "smut_every": 1, "bunt_every": 1, "ergot_every": 0, "canker_every": 0, "wilt_every": 0, "name": "Trub"},
+	{"count": 10, "interval": 192, "shroud_every": 0, "rind_every": 0, "pitch_every": 0, "frost_every": 0, "web_every": 0, "glass_every": 0, "scale_every": 0, "mail_every": 0, "hide_every": 0, "dusk_every": 0, "veil_every": 0, "pall_every": 0, "gloom_every": 0, "murk_every": 0, "dread_every": 0, "woe_every": 0, "blight_every": 0, "rot_every": 0, "mildew_every": 0, "rust_every": 0, "scab_every": 0, "spot_every": 0, "scald_every": 0, "blister_every": 0, "char_every": 0, "scorch_every": 0, "sear_every": 0, "singe_every": 0, "brand_every": 0, "scathe_every": 0, "cauter_every": 0, "blain_every": 0, "scurf_every": 0, "smut_every": 0, "bunt_every": 0, "ergot_every": 1, "canker_every": 0, "wilt_every": 0, "name": "Grist"},
+	{"count": 16, "interval": 60, "shroud_every": 2, "rind_every": 1, "pitch_every": 1, "frost_every": 1, "web_every": 1, "glass_every": 1, "scale_every": 1, "mail_every": 1, "hide_every": 1, "dusk_every": 1, "veil_every": 1, "pall_every": 1, "gloom_every": 1, "murk_every": 1, "dread_every": 1, "woe_every": 1, "blight_every": 1, "rot_every": 1, "mildew_every": 1, "rust_every": 1, "scab_every": 1, "spot_every": 1, "scald_every": 1, "blister_every": 1, "char_every": 1, "scorch_every": 1, "sear_every": 1, "singe_every": 1, "brand_every": 1, "scathe_every": 1, "cauter_every": 1, "blain_every": 1, "scurf_every": 1, "smut_every": 1, "bunt_every": 1, "ergot_every": 1, "canker_every": 0, "wilt_every": 0, "name": "Wort"},
+	{"count": 10, "interval": 198, "shroud_every": 0, "rind_every": 0, "pitch_every": 0, "frost_every": 0, "web_every": 0, "glass_every": 0, "scale_every": 0, "mail_every": 0, "hide_every": 0, "dusk_every": 0, "veil_every": 0, "pall_every": 0, "gloom_every": 0, "murk_every": 0, "dread_every": 0, "woe_every": 0, "blight_every": 0, "rot_every": 0, "mildew_every": 0, "rust_every": 0, "scab_every": 0, "spot_every": 0, "scald_every": 0, "blister_every": 0, "char_every": 0, "scorch_every": 0, "sear_every": 0, "singe_every": 0, "brand_every": 0, "scathe_every": 0, "cauter_every": 0, "blain_every": 0, "scurf_every": 0, "smut_every": 0, "bunt_every": 0, "ergot_every": 0, "canker_every": 1, "wilt_every": 0, "name": "Mash"},
+	{"count": 16, "interval": 60, "shroud_every": 2, "rind_every": 1, "pitch_every": 1, "frost_every": 1, "web_every": 1, "glass_every": 1, "scale_every": 1, "mail_every": 1, "hide_every": 1, "dusk_every": 1, "veil_every": 1, "pall_every": 1, "gloom_every": 1, "murk_every": 1, "dread_every": 1, "woe_every": 1, "blight_every": 1, "rot_every": 1, "mildew_every": 1, "rust_every": 1, "scab_every": 1, "spot_every": 1, "scald_every": 1, "blister_every": 1, "char_every": 1, "scorch_every": 1, "sear_every": 1, "singe_every": 1, "brand_every": 1, "scathe_every": 1, "cauter_every": 1, "blain_every": 1, "scurf_every": 1, "smut_every": 1, "bunt_every": 1, "ergot_every": 1, "canker_every": 1, "wilt_every": 0, "name": "Sparge"},
+	{"count": 10, "interval": 204, "shroud_every": 0, "rind_every": 0, "pitch_every": 0, "frost_every": 0, "web_every": 0, "glass_every": 0, "scale_every": 0, "mail_every": 0, "hide_every": 0, "dusk_every": 0, "veil_every": 0, "pall_every": 0, "gloom_every": 0, "murk_every": 0, "dread_every": 0, "woe_every": 0, "blight_every": 0, "rot_every": 0, "mildew_every": 0, "rust_every": 0, "scab_every": 0, "spot_every": 0, "scald_every": 0, "blister_every": 0, "char_every": 0, "scorch_every": 0, "sear_every": 0, "singe_every": 0, "brand_every": 0, "scathe_every": 0, "cauter_every": 0, "blain_every": 0, "scurf_every": 0, "smut_every": 0, "bunt_every": 0, "ergot_every": 0, "canker_every": 0, "wilt_every": 1, "name": "Boil"},
+	{"count": 16, "interval": 60, "shroud_every": 2, "rind_every": 1, "pitch_every": 1, "frost_every": 1, "web_every": 1, "glass_every": 1, "scale_every": 1, "mail_every": 1, "hide_every": 1, "dusk_every": 1, "veil_every": 1, "pall_every": 1, "gloom_every": 1, "murk_every": 1, "dread_every": 1, "woe_every": 1, "blight_every": 1, "rot_every": 1, "mildew_every": 1, "rust_every": 1, "scab_every": 1, "spot_every": 1, "scald_every": 1, "blister_every": 1, "char_every": 1, "scorch_every": 1, "sear_every": 1, "singe_every": 1, "brand_every": 1, "scathe_every": 1, "cauter_every": 1, "blain_every": 1, "scurf_every": 1, "smut_every": 1, "bunt_every": 1, "ergot_every": 1, "canker_every": 1, "wilt_every": 1, "name": "Hop"},
 ]
 
 
@@ -273,6 +278,7 @@ class Plant:
 	var cinctures_bunt: bool = false
 	var vimpas_ergot: bool = false
 	var sudariums_canker: bool = false
+	var fanons_wilt: bool = false
 	var casts_light: bool = true
 
 
@@ -319,6 +325,7 @@ class Pest:
 	var bunted: bool = false
 	var ergoted: bool = false
 	var cankered: bool = false
+	var wilted: bool = false
 	var speed: float = 0.0
 	var slow_factor: float = 1.0
 	var slow_ticks: int = 0
@@ -426,6 +433,8 @@ var ergots_spawned: int = 0
 var ergots_killed: int = 0
 var cankers_spawned: int = 0
 var cankers_killed: int = 0
+var wilts_spawned: int = 0
+var wilts_killed: int = 0
 var plants: Array = []
 var pests: Array = []
 var projectiles: Array = []
@@ -616,6 +625,8 @@ func tile_vimpas_ergot(tx: int, ty: int) -> bool:
 	return _tile_in_light(tx, ty, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true)
 func tile_sudariums_canker(tx: int, ty: int) -> bool:
 	return _tile_in_light(tx, ty, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true)
+func tile_fanons_wilt(tx: int, ty: int) -> bool:
+	return _tile_in_light(tx, ty, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true)
 
 
 
@@ -624,7 +635,7 @@ func tile_sudariums_canker(tx: int, ty: int) -> bool:
 
 
 
-func _tile_in_light(tx: int, ty: int, shroud_only: bool, rind_only: bool, pitch_only: bool, frost_only: bool, web_only: bool, glass_only: bool, scale_only: bool, mail_only: bool, hide_only: bool, dusk_only: bool, veil_only: bool = false, pall_only: bool = false, gloom_only: bool = false, murk_only: bool = false, dread_only: bool = false, woe_only: bool = false, blight_only: bool = false, rot_only: bool = false, mildew_only: bool = false, rust_only: bool = false, scab_only: bool = false, spot_only: bool = false, scald_only: bool = false, blister_only: bool = false, char_only: bool = false, scorch_only: bool = false, sear_only: bool = false, singe_only: bool = false, brand_only: bool = false, scathe_only: bool = false, cauter_only: bool = false, blain_only: bool = false, scurf_only: bool = false, smut_only: bool = false, bunt_only: bool = false, ergot_only: bool = false, canker_only: bool = false) -> bool:
+func _tile_in_light(tx: int, ty: int, shroud_only: bool, rind_only: bool, pitch_only: bool, frost_only: bool, web_only: bool, glass_only: bool, scale_only: bool, mail_only: bool, hide_only: bool, dusk_only: bool, veil_only: bool = false, pall_only: bool = false, gloom_only: bool = false, murk_only: bool = false, dread_only: bool = false, woe_only: bool = false, blight_only: bool = false, rot_only: bool = false, mildew_only: bool = false, rust_only: bool = false, scab_only: bool = false, spot_only: bool = false, scald_only: bool = false, blister_only: bool = false, char_only: bool = false, scorch_only: bool = false, sear_only: bool = false, singe_only: bool = false, brand_only: bool = false, scathe_only: bool = false, cauter_only: bool = false, blain_only: bool = false, scurf_only: bool = false, smut_only: bool = false, bunt_only: bool = false, ergot_only: bool = false, canker_only: bool = false, wilt_only: bool = false) -> bool:
 	if tx < 0 or ty < 0 or tx >= MAP_W or ty >= MAP_H:
 		return false
 	var rect_min := Vector2(float(tx) * TILE, float(ty) * TILE)
@@ -707,7 +718,9 @@ func _tile_in_light(tx: int, ty: int, shroud_only: bool, rind_only: bool, pitch_
 			continue
 		if canker_only and not grown.sudariums_canker:
 			continue
-		var special := shroud_only or rind_only or pitch_only or frost_only or web_only or glass_only or scale_only or mail_only or hide_only or dusk_only or veil_only or pall_only or gloom_only or murk_only or dread_only or woe_only or blight_only or rot_only or mildew_only or rust_only or scab_only or spot_only or scald_only or blister_only or char_only or scorch_only or sear_only or singe_only or brand_only or scathe_only or cauter_only or blain_only or scurf_only or smut_only or bunt_only or ergot_only or canker_only
+		if wilt_only and not grown.fanons_wilt:
+			continue
+		var special := shroud_only or rind_only or pitch_only or frost_only or web_only or glass_only or scale_only or mail_only or hide_only or dusk_only or veil_only or pall_only or gloom_only or murk_only or dread_only or woe_only or blight_only or rot_only or mildew_only or rust_only or scab_only or spot_only or scald_only or blister_only or char_only or scorch_only or sear_only or singe_only or brand_only or scathe_only or cauter_only or blain_only or scurf_only or smut_only or bunt_only or ergot_only or canker_only or wilt_only
 		if not special and not grown.casts_light:
 			continue
 		var source: Vector2 = grown.pos
@@ -785,7 +798,7 @@ func _night_suffix(index: int) -> String:
 
 
 ## Shared entry for wave spawns and the visibility test. Does not alter damage or health.
-func spawn_pest(pos: Vector2, shrouded: bool = false, rinded: bool = false, pitched: bool = false, frosted: bool = false, webbed: bool = false, glassed: bool = false, scaled: bool = false, mailed: bool = false, hided: bool = false, dusked: bool = false, veiled: bool = false, palled: bool = false, gloomed: bool = false, murked: bool = false, dreaded: bool = false, woed: bool = false, blighted: bool = false, rotted: bool = false, mildewed: bool = false, rusted: bool = false, scabbed: bool = false, spotted: bool = false, scalded: bool = false, blistered: bool = false, charred: bool = false, scorched: bool = false, seared: bool = false, singed: bool = false, branded: bool = false, scathed: bool = false, cautered: bool = false, blained: bool = false, scurfed: bool = false, smutted: bool = false, bunted: bool = false, ergoted: bool = false, cankered: bool = false):
+func spawn_pest(pos: Vector2, shrouded: bool = false, rinded: bool = false, pitched: bool = false, frosted: bool = false, webbed: bool = false, glassed: bool = false, scaled: bool = false, mailed: bool = false, hided: bool = false, dusked: bool = false, veiled: bool = false, palled: bool = false, gloomed: bool = false, murked: bool = false, dreaded: bool = false, woed: bool = false, blighted: bool = false, rotted: bool = false, mildewed: bool = false, rusted: bool = false, scabbed: bool = false, spotted: bool = false, scalded: bool = false, blistered: bool = false, charred: bool = false, scorched: bool = false, seared: bool = false, singed: bool = false, branded: bool = false, scathed: bool = false, cautered: bool = false, blained: bool = false, scurfed: bool = false, smutted: bool = false, bunted: bool = false, ergoted: bool = false, cankered: bool = false, wilted: bool = false):
 	var pest := Pest.new()
 	pest.id = _next_pest_id
 	_next_pest_id += 1
@@ -832,6 +845,7 @@ func spawn_pest(pos: Vector2, shrouded: bool = false, rinded: bool = false, pitc
 	pest.bunted = bunted
 	pest.ergoted = ergoted
 	pest.cankered = cankered
+	pest.wilted = wilted
 	if shrouded:
 		shrouds_spawned += 1
 	if rinded:
@@ -906,6 +920,8 @@ func spawn_pest(pos: Vector2, shrouded: bool = false, rinded: bool = false, pitc
 		ergots_spawned += 1
 	if cankered:
 		cankers_spawned += 1
+	if wilted:
+		wilts_spawned += 1
 	_apply_visibility(pest)
 	pests.append(pest)
 	return pest
@@ -994,6 +1010,7 @@ func _try_plant(cmd: Command) -> void:
 	plant.cinctures_bunt = bool(stats["cinctures_bunt"])
 	plant.vimpas_ergot = bool(stats["vimpas_ergot"])
 	plant.sudariums_canker = bool(stats["sudariums_canker"])
+	plant.fanons_wilt = bool(stats["fanons_wilt"])
 	plant.casts_light = bool(stats["casts_light"])
 	plants.append(plant)
 	seeds -= 1
@@ -1066,6 +1083,7 @@ func _wave_spawns() -> void:
 	var bunt_every := int(spec.get("bunt_every", 0))
 	var ergot_every := int(spec.get("ergot_every", 0))
 	var canker_every := int(spec.get("canker_every", 0))
+	var wilt_every := int(spec.get("wilt_every", 0))
 	var index := int(spec["count"]) - spawns_left
 	var shrouded := shroud_every > 0 and index % shroud_every == shroud_every - 1
 	var rinded := rind_every > 0 and index % rind_every == rind_every - 1
@@ -1104,7 +1122,8 @@ func _wave_spawns() -> void:
 	var bunted := bunt_every > 0 and index % bunt_every == bunt_every - 1
 	var ergoted := ergot_every > 0 and index % ergot_every == ergot_every - 1
 	var cankered := canker_every > 0 and index % canker_every == canker_every - 1
-	spawn_pest(tile_center(cell.x, cell.y), shrouded, rinded, pitched, frosted, webbed, glassed, scaled, mailed, hided, dusked, veiled, palled, gloomed, murked, dreaded, woed, blighted, rotted, mildewed, rusted, scabbed, spotted, scalded, blistered, charred, scorched, seared, singed, branded, scathed, cautered, blained, scurfed, smutted, bunted, ergoted, cankered)
+	var wilted := wilt_every > 0 and index % wilt_every == wilt_every - 1
+	spawn_pest(tile_center(cell.x, cell.y), shrouded, rinded, pitched, frosted, webbed, glassed, scaled, mailed, hided, dusked, veiled, palled, gloomed, murked, dreaded, woed, blighted, rotted, mildewed, rusted, scabbed, spotted, scalded, blistered, charred, scorched, seared, singed, branded, scathed, cautered, blained, scurfed, smutted, bunted, ergoted, cankered, wilted)
 	spawns_left -= 1
 	spawn_wait = spawn_interval
 
@@ -1139,7 +1158,7 @@ func _apply_visibility(pest: Pest) -> void:
 		pest.hidden = true
 		return
 	var cell := cell_of(pest.pos)
-	if pest.shrouded or pest.rinded or pest.pitched or pest.frosted or pest.webbed or pest.glassed or pest.scaled or pest.mailed or pest.hided or pest.dusked or pest.veiled or pest.palled or pest.gloomed or pest.murked or pest.dreaded or pest.woed or pest.blighted or pest.rotted or pest.mildewed or pest.rusted or pest.scabbed or pest.spotted or pest.scalded or pest.blistered or pest.charred or pest.scorched or pest.seared or pest.singed or pest.branded or pest.scathed or pest.cautered or pest.blained or pest.scurfed or pest.smutted or pest.bunted or pest.ergoted or pest.cankered:
+	if pest.shrouded or pest.rinded or pest.pitched or pest.frosted or pest.webbed or pest.glassed or pest.scaled or pest.mailed or pest.hided or pest.dusked or pest.veiled or pest.palled or pest.gloomed or pest.murked or pest.dreaded or pest.woed or pest.blighted or pest.rotted or pest.mildewed or pest.rusted or pest.scabbed or pest.spotted or pest.scalded or pest.blistered or pest.charred or pest.scorched or pest.seared or pest.singed or pest.branded or pest.scathed or pest.cautered or pest.blained or pest.scurfed or pest.smutted or pest.bunted or pest.ergoted or pest.cankered or pest.wilted:
 		var open := true
 		if pest.shrouded:
 			open = open and tile_burns_shroud(cell.x, cell.y)
@@ -1215,6 +1234,8 @@ func _apply_visibility(pest: Pest) -> void:
 			open = open and tile_vimpas_ergot(cell.x, cell.y)
 		if pest.cankered:
 			open = open and tile_sudariums_canker(cell.x, cell.y)
+		if pest.wilted:
+			open = open and tile_fanons_wilt(cell.x, cell.y)
 		pest.hidden = not open
 	else:
 		pest.hidden = not tile_lit(cell.x, cell.y)
@@ -1472,6 +1493,13 @@ func _ergot_up(pest: Pest) -> bool:
 	return not tile_vimpas_ergot(cell.x, cell.y)
 
 
+func _wilt_up(pest: Pest) -> bool:
+	if not pest.wilted:
+		return false
+	var cell := cell_of(pest.pos)
+	return not tile_fanons_wilt(cell.x, cell.y)
+
+
 func _canker_up(pest: Pest) -> bool:
 	if not pest.cankered:
 		return false
@@ -1564,7 +1592,7 @@ func _impact(shot: Projectile, target: Pest) -> void:
 
 
 func _damage_pest(pest: Pest, shot: Projectile) -> void:
-	if _shroud_up(pest) or _rind_up(pest) or _pitch_up(pest) or _frost_up(pest) or _web_up(pest) or _glass_up(pest) or _scale_up(pest) or _mail_up(pest) or _hide_up(pest) or _dusk_up(pest) or _veil_up(pest) or _pall_up(pest) or _gloom_up(pest) or _murk_up(pest) or _dread_up(pest) or _woe_up(pest) or _blight_up(pest) or _rot_up(pest) or _mildew_up(pest) or _rust_up(pest) or _scab_up(pest) or _spot_up(pest) or _scald_up(pest) or _blister_up(pest) or _char_up(pest) or _scorch_up(pest) or _sear_up(pest) or _singe_up(pest) or _brand_up(pest) or _scathe_up(pest) or _cauter_up(pest) or _blain_up(pest) or _scurf_up(pest) or _smut_up(pest) or _bunt_up(pest) or _ergot_up(pest) or _canker_up(pest):
+	if _shroud_up(pest) or _rind_up(pest) or _pitch_up(pest) or _frost_up(pest) or _web_up(pest) or _glass_up(pest) or _scale_up(pest) or _mail_up(pest) or _hide_up(pest) or _dusk_up(pest) or _veil_up(pest) or _pall_up(pest) or _gloom_up(pest) or _murk_up(pest) or _dread_up(pest) or _woe_up(pest) or _blight_up(pest) or _rot_up(pest) or _mildew_up(pest) or _rust_up(pest) or _scab_up(pest) or _spot_up(pest) or _scald_up(pest) or _blister_up(pest) or _char_up(pest) or _scorch_up(pest) or _sear_up(pest) or _singe_up(pest) or _brand_up(pest) or _scathe_up(pest) or _cauter_up(pest) or _blain_up(pest) or _scurf_up(pest) or _smut_up(pest) or _bunt_up(pest) or _ergot_up(pest) or _canker_up(pest) or _wilt_up(pest):
 		return
 	pest.hp -= shot.damage
 	if shot.slow_ticks > 0:
@@ -1655,6 +1683,8 @@ func _damage_pest(pest: Pest, shot: Projectile) -> void:
 			ergots_killed += 1
 		if pest.cankered:
 			cankers_killed += 1
+		if pest.wilted:
+			wilts_killed += 1
 		events.append({
 			"type": "died",
 			"x": pest.pos.x,
