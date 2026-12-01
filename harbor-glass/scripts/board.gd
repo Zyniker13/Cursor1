@@ -381,6 +381,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_splay(at, rot)
 		"reveal":
 			_draw_reveal(at, rot)
+		"arris":
+			_draw_arris(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2731,6 +2733,37 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_arris(at: Vector2i, rot: int) -> void:
+	# A sharp edge. Dry marks sit on the facing and the next counterclockwise
+	# heading. Flooded marks sit on every heading except the facing.
+	var center := _center(at)
+	var facing := Tracer.arris_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.16, cell * -0.04), center + Vector2(cell * 0.02, cell * -0.04), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.02, cell * -0.04), center + Vector2(cell * 0.02, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.08, cell * 0.08), center + Vector2(cell * 0.10, cell * 0.08), mark, 2.0)
+	if flooded:
+		_arris_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_arris_tick(center, Tracer.rotate_dir(facing, 2), mark)
+		_arris_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_arris_tick(center, facing, mark)
+	_arris_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _arris_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.28, center + outward * cell * 0.4, mark, 2.0)
 
 func _draw_reveal(at: Vector2i, rot: int) -> void:
 	# A slit in the edge. Dry marks sit on the facing and the next
