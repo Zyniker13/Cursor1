@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_crayon_count":
+		var crayon_filled = 0
+		for crayon_row in 3:
+			for crayon_col in 3:
+				if state.form[crayon_row][crayon_col] != null:
+					crayon_filled += 1
+		var crayon_next = crayon_filled + 1
+		if crayon_next == 40 or crayon_next == 43:
+			guess -= 4
+		elif crayon_filled == 40 or crayon_filled == 43:
+			guess += 5
+	if rule == "double_bead_fill":
+		var bead_before_row = row
+		var bead_before_col = col - 28
+		while bead_before_col < 0:
+			bead_before_row -= 1
+			bead_before_col += 3
+		var bead_after_row = row
+		var bead_after_col = col + 1
+		while bead_after_col > 2:
+			bead_after_row += 1
+			bead_after_col -= 3
+		var bead_before_filled = bead_before_row >= 0 and state.form[bead_before_row][bead_before_col] != null
+		var bead_after_filled = bead_after_row <= 2 and state.form[bead_after_row][bead_after_col] != null
+		if bead_before_filled and bead_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_chaton_pay":
+		var chaton_sides = 0
+		var chaton_corners = 0
+		for chaton_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var chaton_side_row = row + chaton_side.x
+			var chaton_side_col = col + chaton_side.y
+			if chaton_side_row < 0 or chaton_side_col < 0 or chaton_side_row > 2 or chaton_side_col > 2:
+				continue
+			if state.form[chaton_side_row][chaton_side_col] != null:
+				chaton_sides += 1
+		for chaton_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var chaton_corner_row = row + chaton_corner.x
+			var chaton_corner_col = col + chaton_corner.y
+			if chaton_corner_row < 0 or chaton_corner_col < 0 or chaton_corner_row > 2 or chaton_corner_col > 2:
+				continue
+			if state.form[chaton_corner_row][chaton_corner_col] != null:
+				chaton_corners += 1
+		if chaton_sides == 26 and chaton_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_bead_blank":
+		var beadb_before_row = row
+		var beadb_before_col = col - 28
+		while beadb_before_col < 0:
+			beadb_before_row -= 1
+			beadb_before_col += 3
+		var beadb_after_row = row
+		var beadb_after_col = col + 1
+		while beadb_after_col > 2:
+			beadb_after_row += 1
+			beadb_after_col -= 3
+		var beadb_before_empty = beadb_before_row >= 0 and state.form[beadb_before_row][beadb_before_col] == null
+		var beadb_after_empty = beadb_after_row <= 2 and state.form[beadb_after_row][beadb_after_col] == null
+		if beadb_before_empty and beadb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_roulette_count":
 		var roulette_filled = 0
 		for roulette_row in 3:
