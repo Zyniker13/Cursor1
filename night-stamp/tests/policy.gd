@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_spitsticker_count":
+		var spitsticker_filled = 0
+		for spitsticker_row in 3:
+			for spitsticker_col in 3:
+				if state.form[spitsticker_row][spitsticker_col] != null:
+					spitsticker_filled += 1
+		var spitsticker_next = spitsticker_filled + 1
+		if spitsticker_next == 86 or spitsticker_next == 89:
+			guess -= 4
+		elif spitsticker_filled == 86 or spitsticker_filled == 89:
+			guess += 5
+	if rule == "double_archivolt_fill":
+		var archivolt_before_row = row
+		var archivolt_before_col = col - 41
+		while archivolt_before_col < 0:
+			archivolt_before_row -= 1
+			archivolt_before_col += 3
+		var archivolt_after_row = row
+		var archivolt_after_col = col + 1
+		while archivolt_after_col > 2:
+			archivolt_after_row += 1
+			archivolt_after_col -= 3
+		var archivolt_before_filled = archivolt_before_row >= 0 and state.form[archivolt_before_row][archivolt_before_col] != null
+		var archivolt_after_filled = archivolt_after_row <= 2 and state.form[archivolt_after_row][archivolt_after_col] != null
+		if archivolt_before_filled and archivolt_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_solitaire_pay":
+		var solitaire_sides = 0
+		var solitaire_corners = 0
+		for solitaire_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var solitaire_side_row = row + solitaire_side.x
+			var solitaire_side_col = col + solitaire_side.y
+			if solitaire_side_row < 0 or solitaire_side_col < 0 or solitaire_side_row > 2 or solitaire_side_col > 2:
+				continue
+			if state.form[solitaire_side_row][solitaire_side_col] != null:
+				solitaire_sides += 1
+		for solitaire_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var solitaire_corner_row = row + solitaire_corner.x
+			var solitaire_corner_col = col + solitaire_corner.y
+			if solitaire_corner_row < 0 or solitaire_corner_col < 0 or solitaire_corner_row > 2 or solitaire_corner_col > 2:
+				continue
+			if state.form[solitaire_corner_row][solitaire_corner_col] != null:
+				solitaire_corners += 1
+		if solitaire_sides == 39 and solitaire_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_archivolt_blank":
+		var archivoltb_before_row = row
+		var archivoltb_before_col = col - 41
+		while archivoltb_before_col < 0:
+			archivoltb_before_row -= 1
+			archivoltb_before_col += 3
+		var archivoltb_after_row = row
+		var archivoltb_after_col = col + 1
+		while archivoltb_after_col > 2:
+			archivoltb_after_row += 1
+			archivoltb_after_col -= 3
+		var archivoltb_before_empty = archivoltb_before_row >= 0 and state.form[archivoltb_before_row][archivoltb_before_col] == null
+		var archivoltb_after_empty = archivoltb_after_row <= 2 and state.form[archivoltb_after_row][archivoltb_after_col] == null
+		if archivoltb_before_empty and archivoltb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_onglette_count":
 		var onglette_filled = 0
 		for onglette_row in 3:
