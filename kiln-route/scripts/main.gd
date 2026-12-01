@@ -253,6 +253,7 @@ func _kind_for_key(code: int) -> int:
 		KEY_F18: Rules.Kind.STRAIGHTPEEN,
 		KEY_F19: Rules.Kind.RAISING,
 		KEY_F20: Rules.Kind.PLANISHING,
+		KEY_F21: Rules.Kind.EMBOSSING,
 	}
 	if not map.has(code):
 		return -1
@@ -465,6 +466,7 @@ func _kind_order() -> Array:
 		Rules.Kind.STRAIGHTPEEN,
 		Rules.Kind.RAISING,
 		Rules.Kind.PLANISHING,
+		Rules.Kind.EMBOSSING,
 	]
 
 
@@ -492,7 +494,7 @@ func _counts_now() -> Dictionary:
 
 
 func _layout() -> Dictionary:
-	var size := Vector2(1592, 720)
+	var size := Vector2(1617, 720)
 	if is_inside_tree():
 		var view := get_viewport_rect().size
 		if view.x >= 100.0 and view.y >= 100.0:
@@ -553,6 +555,8 @@ func _layout() -> Dictionary:
 	# F19 makes the footer 1519 px, so the window is 1567 wide and each tab is 144.7 px.
 	# The sixty-third wing adds a fifty-first row. The layout reserve drops to 133 so a six-row board stays at 15 px.
 	# F20 makes the footer 1544 px, so the window is 1592 wide and each tab is 147.2 px.
+	# The sixty-fourth wing adds a fifty-second row. The layout reserve drops to 125 so a six-row board stays at 15 px.
+	# F21 makes the footer 1569 px, so the window is 1617 wide and each tab is 149.7 px.
 	# Shorter tabs give that row back so the rule text keeps its space.
 	var per_row := 8
 	var tab_h := 30.0
@@ -625,7 +629,9 @@ func _layout() -> Dictionary:
 	var tabs_bottom := tab_y + float(rows) * tab_h + float(maxi(rows - 1, 0)) * row_gap
 	var top := tabs_bottom + 42.0
 	var footer := 156.0
-	if rooms.size() > 496:
+	if rooms.size() > 504:
+		footer = 125.0
+	elif rooms.size() > 496:
 		footer = 133.0
 	elif rooms.size() > 488:
 		footer = 141.0
@@ -688,7 +694,7 @@ func _draw() -> void:
 	var size: Vector2 = lay.size
 	draw_rect(Rect2(Vector2.ZERO, size), COL_BG)
 	_text(Vector2(24, 14), "KILN ROUTE", 28, COL_TEXT)
-	_text(Vector2(236, 26), "sixty-three wings", 15, COL_DIM)
+	_text(Vector2(236, 26), "sixty-four wings", 15, COL_DIM)
 	var minute := "minute  %d / %d" % [_shown_tick(), Rules.SIM_TICKS]
 	var minute_w := font.get_string_size(minute, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 	_text(Vector2(size.x - 24 - minute_w, 26), minute, 15, COL_DIM)
@@ -698,7 +704,7 @@ func _draw() -> void:
 	_draw_grid(lay)
 	_draw_side(lay)
 	_draw_tray(lay)
-	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
+	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
 
 
 func _draw_tabs(lay: Dictionary) -> void:
@@ -1610,6 +1616,17 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var hip_b := center + behind_v * body.size.x * 0.1
 		draw_line(hip_r, hip_r + right_v * body.size.x * 0.36, ink, thick)
 		draw_line(hip_b, hip_b + behind_v * body.size.x * 0.36, ink, thick)
+	elif kind == Rules.Kind.EMBOSSING:
+		# Entry is from ahead. The waiter leaves forward and can step through a source.
+		# The arrival leaves left and can step through a source.
+		var forward_v := Vector2(Rules.vec(dir))
+		var left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var ink := Color("e8b0d8", 0.95 * alpha)
+		var thick := maxf(2.0, body.size.x * 0.07)
+		var hip_f := center + forward_v * body.size.x * 0.1
+		var hip_l := center + left_v * body.size.x * 0.1
+		draw_line(hip_f, hip_f + forward_v * body.size.x * 0.36, ink, thick)
+		draw_line(hip_l, hip_l + left_v * body.size.x * 0.36, ink, thick)
 	elif kind == Rules.Kind.GRATE:
 		var along := Vector2(Rules.vec(dir))
 		var across := Vector2(Rules.vec(Rules.right(dir)))
@@ -1629,7 +1646,7 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 	var forward := light
 	if kind == Rules.Kind.GRATE:
 		forward = Color("d7dee6")
-	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING:
+	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING:
 		_arrow(front, dir, body.size.x * 0.2, body.size.x * 0.12, Color(forward.r, forward.g, forward.b, forward_alpha))
 	if kind == Rules.Kind.HOOK:
 		var turn := Rules.left(dir)
@@ -2008,6 +2025,14 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var behind_side := center + Vector2(Rules.vec(behind_turn)) * body.size.x * 0.28
 		_arrow(right_side, right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(planish_mark.r, planish_mark.g, planish_mark.b, alpha))
 		_arrow(behind_side, behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(planish_mark.r, planish_mark.g, planish_mark.b, alpha))
+	elif kind == Rules.Kind.EMBOSSING:
+		var emboss_mark := Color("e8b0d8")
+		var forward_turn := dir
+		var left_turn := Rules.left(dir)
+		var forward_side := center + Vector2(Rules.vec(forward_turn)) * body.size.x * 0.28
+		var left_side := center + Vector2(Rules.vec(left_turn)) * body.size.x * 0.28
+		_arrow(forward_side, forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(emboss_mark.r, emboss_mark.g, emboss_mark.b, alpha))
+		_arrow(left_side, left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(emboss_mark.r, emboss_mark.g, emboss_mark.b, alpha))
 	elif kind == Rules.Kind.DROP:
 		var turn := Rules.right(dir)
 		var side := center + Vector2(Rules.vec(turn)) * body.size.x * 0.2
@@ -2269,6 +2294,8 @@ func _key_label(kind: int) -> String:
 		return "F19"
 	if kind == Rules.Kind.PLANISHING:
 		return "F20"
+	if kind == Rules.Kind.EMBOSSING:
+		return "F21"
 	return str(kind + 1)
 
 
@@ -2385,6 +2412,8 @@ func _tray_count_line(kind: int, count: int) -> String:
 	if kind == Rules.Kind.RAISING:
 		return "%d ahead" % count
 	if kind == Rules.Kind.PLANISHING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.EMBOSSING:
 		return "%d ahead" % count
 	return "%d left" % count
 
@@ -2526,6 +2555,8 @@ func _kind_color(kind: int) -> Color:
 		return Color("245878")
 	if kind == Rules.Kind.PLANISHING:
 		return Color("6a4820")
+	if kind == Rules.Kind.EMBOSSING:
+		return Color("6a3858")
 	return Color("c792ef")
 
 
