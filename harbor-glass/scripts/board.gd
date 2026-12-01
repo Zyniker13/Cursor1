@@ -355,6 +355,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_antefix(at, rot)
 		"metope":
 			_draw_metope(at, rot)
+		"antepagment":
+			_draw_antepagment(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2689,6 +2691,37 @@ func _draw_antefix(at: Vector2i, rot: int) -> void:
 		return
 	_antefix_tick(center, Tracer.rotate_dir(facing, 1), mark)
 	_antefix_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_antepagment(at: Vector2i, rot: int) -> void:
+	# A tall casing. Dry marks sit on the facing and the next clockwise
+	# heading. Flooded marks sit on the facing and the next counterclockwise
+	# heading.
+	var center := _center(at)
+	var facing := Tracer.antepagment_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var panel := Rect2(center - Vector2(cell * 0.1, cell * 0.22), Vector2(cell * 0.2, cell * 0.44))
+	draw_rect(panel, mark, false, 2.0)
+	draw_line(panel.position + Vector2(cell * 0.1, cell * 0.08), panel.position + Vector2(cell * 0.1, cell * 0.36), mark, 2.0)
+	if flooded:
+		_antepagment_tick(center, facing, mark)
+		_antepagment_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_antepagment_tick(center, facing, mark)
+	_antepagment_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _antepagment_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.34, mark, 2.0)
 
 func _draw_metope(at: Vector2i, rot: int) -> void:
 	# A square panel. A dry mark sits on the facing. A flooded mark sits on
