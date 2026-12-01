@@ -59,6 +59,7 @@ extends RefCounted
 ## Wing 65 is rooms 513-520.
 ## Wing 66 is rooms 521-528.
 ## Wing 67 is rooms 529-536.
+## Wing 68 is rooms 537-544.
 ## The dwell is taught before a later room depends on it.
 ## The twin is taught before a later room depends on it.
 ## The pass is taught before a later room depends on it.
@@ -104,7 +105,7 @@ extends RefCounted
 ## The bick is taught before a later room depends on it.
 ## The pritchel is taught before a later room depends on it.
 ## The mandrel is taught before a later room depends on it.
-## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking are taught before a later room depends on them.
+## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking, and the upsetting are taught before a later room depends on them.
 ## Each solution is a full layout, not a delta from the initial pieces.
 ## Quotas are minimums inside SIM_TICKS.
 
@@ -129,6 +130,8 @@ const CHASING_MISS := "A fluting sends the ore right onto the plate bin, so the 
 const CHASING_HOLD_MISS := "A fluting would send the ore right onto the plate bin, so the ore would not stay in the kiln. A stake would not step the ore through the second right source. A ballpeen would not step the ore through the second behind source. A rounder would send the ore left into the wall. An embossing would send the plate left into the wall, so the ore would not stay in the kiln. A planishing would not step the ore through the second right source. A raising would send the ore left into the wall. A hardie would send the plate left into the wall, so the ore would not stay in the kiln. A straightpeen would send the ore forward off the board, so the ore would not stay in the kiln. A sethammer would send the plate left into the wall, so the ore would not stay in the kiln. A breast would not step the ore through the second behind source. A crosspeen would send the plate left into the wall, so the ore would not stay in the kiln. A header would send the ore left into the wall. A creaser would send the ore forward off the board, so the ore would not stay in the kiln. An anvil would not step the plate through the right source, so the ore would not stay in the kiln. A punch would not step the ore through the second right source. A mandrel would send the ore left into the wall. A pritchel would send the plate left into the wall, so the ore would not stay in the kiln. A lone item never leaves."
 const SINKING_MISS := "A chasing sends the plate right into the wall, so the ore does not stay in the kiln. A ballpeen does not step the ore through the second behind source. A fluting sends the ore right into the wall, so the ore does not stay in the kiln. A rounder does not step the ore through the second left source. A stake sends the ore right into the wall. An embossing does not step the ore through the second forward source. A planishing sends the ore right into the wall. A raising does not step the ore through the second left source. A hardie does not step the plate through the left source, so the ore does not stay in the kiln. A straightpeen does not step the ore through the second forward source. A sethammer does not step the ore through the second behind source. A breast does not step the ore through the second behind source. A crosspeen sends the ore right into the wall. A header sends the plate right into the wall, so the ore does not stay in the kiln. A creaser sends the plate right into the wall, so the ore does not stay in the kiln. An anvil sends the plate right into the wall, so the ore does not stay in the kiln. A punch sends the ore right into the wall. A mandrel sends the plate right into the wall, so the ore does not stay in the kiln. A pritchel sends the ore right into the wall."
 const SINKING_HOLD_MISS := "A chasing would send the plate right into the wall, so the ore would not stay in the kiln. A ballpeen would not step the ore through the second behind source. A fluting would send the ore right into the wall, so the ore would not stay in the kiln. A rounder would not step the ore through the second left source. A stake would send the ore right into the wall. An embossing would not step the ore through the second forward source. A planishing would send the ore right into the wall. A raising would not step the ore through the second left source. A hardie would not step the plate through the left source, so the ore would not stay in the kiln. A straightpeen would not step the ore through the second forward source. A sethammer would not step the ore through the second behind source. A breast would not step the ore through the second behind source. A crosspeen would send the ore right into the wall. A header would send the plate right into the wall, so the ore would not stay in the kiln. A creaser would send the plate right into the wall, so the ore would not stay in the kiln. An anvil would send the plate right into the wall, so the ore would not stay in the kiln. A punch would send the ore right into the wall. A mandrel would send the plate right into the wall, so the ore would not stay in the kiln. A pritchel would send the ore right into the wall. A lone item never leaves."
+const UPSETTING_MISS := "A chasing sends the plate right into the wall, so the ore does not stay in the kiln. A ballpeen does not step the ore through the second behind source. A fluting sends the ore right into the wall, so the ore does not stay in the kiln. A rounder does not step the ore through the second left source. A stake sends the ore right into the wall. An embossing does not step the ore through the second forward source. A planishing sends the ore right into the wall. A raising does not step the ore through the second left source. A hardie does not step the ore through the second forward source. A straightpeen does not step the ore through the second forward source. A sethammer does not step the ore through the second behind source. A breast does not step the ore through the second behind source. A crosspeen sends the ore right into the wall. A header does not step the ore through the second left source. A creaser does not step the ore through the second forward source. An anvil does not step the ore through the second forward source. A punch sends the ore right into the wall. A mandrel does not step the ore through the second left source. A pritchel sends the ore right into the wall. A sinking sends the ore left onto the plate bin, so the ore does not stay in the kiln."
+const UPSETTING_HOLD_MISS := "A chasing would send the plate right into the wall, so the ore would not stay in the kiln. A ballpeen would not step the ore through the second behind source. A fluting would send the ore right into the wall, so the ore would not stay in the kiln. A rounder would not step the ore through the second left source. A stake would send the ore right into the wall. An embossing would not step the ore through the second forward source. A planishing would send the ore right into the wall. A raising would not step the ore through the second left source. A hardie would not step the ore through the second forward source. A straightpeen would not step the ore through the second forward source. A sethammer would not step the ore through the second behind source. A breast would not step the ore through the second behind source. A crosspeen would send the ore right into the wall. A header would not step the ore through the second left source. A creaser would not step the ore through the second forward source. An anvil would not step the ore through the second forward source. A punch would send the ore right into the wall. A mandrel would not step the ore through the second left source. A pritchel would send the ore right into the wall. A sinking would send the ore left onto the plate bin, so the ore would not stay in the kiln. A lone item never leaves."
 static func all() -> Array:
 	return [
 		haul(),
@@ -667,6 +670,14 @@ static func all() -> Array:
 		sinking_scrap(),
 		sinking_bin(),
 		sinking_hold(),
+		upsetting_step(),
+		still_upsetting(),
+		seat_upsetting(),
+		upsetting_gate(),
+		two_upsettings(),
+		upsetting_scrap(),
+		upsetting_bin(),
+		upsetting_hold(),
 	]
 
 
@@ -20264,5 +20275,326 @@ static func sinking_hold() -> Dictionary:
 			piece(rules.Kind.SINKING, 2, 2, rules.Dir.SOUTH),
 			piece(rules.Kind.BELT, 6, 2, rules.Dir.EAST),
 			piece(rules.Kind.KILN, 5, 2, rules.Dir.EAST),
+		],
+	}
+
+static func upsetting_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 537,
+		"name": "Upsetting Step",
+		"blurb": "The first item arrives from ahead and leaves forward, through two sources, into a kiln. The plate leaves left, through two sources.",
+		"rule": "The first item is ore. It arrives from ahead and leaves forward. Two cells directly forward are only sources, so the ore steps through both into the kiln. The plate leaves left and steps through two sources onto the plate bin. An embossing steps through one source on each path and does not take the second. A sinking sends the ore left onto the plate bin. " + UPSETTING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 7,
+		"h": 6,
+		"sources": [
+			source(3, 3, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(4, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(6, 3, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(2, 4)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.UPSETTING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.UPSETTING, 2, 3, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 5, 3, rules.Dir.EAST),
+		],
+	}
+
+
+static func still_upsetting() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 538,
+		"name": "Still Upsetting",
+		"blurb": "The tray has one belt, on the crossing. The upsetting faces east. The first item arrives from ahead and leaves forward, and the later item leaves left.",
+		"rule": "The tray has one belt, on the crossing. The upsetting faces east and takes the pair from ahead. The ore leaves forward, through two sources, into the kiln, and the plate leaves left through two sources onto the plate bin. The belt carries the ingot off that lane. A filter scraps a side stream. An embossing does not step through the second source. A sinking sends the ore left onto the plate bin. " + UPSETTING_MISS + " A belt on the upsetting cell refuses an arrival from ahead.",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(3, 3, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(4, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(7, 3, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 4)],
+		"walls": [cell(2, 4)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.UPSETTING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.UPSETTING, 2, 3, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 5, 3, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 6, 3, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 4, rules.Dir.NORTH),
+		],
+	}
+
+
+static func seat_upsetting() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 539,
+		"name": "Seat Upsetting",
+		"blurb": "The upsetting starts off the lane. Seat it where the ore arrives from ahead and leaves forward.",
+		"rule": "The upsetting starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves forward, through two sources, into the kiln, and the plate leaves left through two sources. Leaving it parked misses. An embossing does not step through the second source. A sinking sends the ore left onto the plate bin. " + UPSETTING_MISS + "",
+		"w": 7,
+		"h": 6,
+		"sources": [
+			source(3, 3, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(4, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(6, 3, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(2, 4)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.UPSETTING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [
+			piece(rules.Kind.UPSETTING, 6, 5, rules.Dir.EAST),
+		],
+		"solution": [
+			piece(rules.Kind.UPSETTING, 2, 3, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 5, 3, rules.Dir.EAST),
+		],
+	}
+
+
+static func upsetting_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 540,
+		"name": "Upsetting Gate",
+		"blurb": "A wall closes the side. The ore still leaves forward, through two sources, into the kiln, and the plate leaves left.",
+		"rule": "A wall closes the side. The first item arrives from ahead and leaves forward. Two cells directly forward are only sources, so the ore steps through both into the kiln. The plate leaves left and steps through two sources. An embossing does not step through the second source. A sinking sends the ore left onto the plate bin. " + UPSETTING_MISS + "",
+		"w": 7,
+		"h": 6,
+		"sources": [
+			source(3, 3, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(4, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(6, 3, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(2, 4)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.UPSETTING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 59, rules.Mat.PLATE, 60]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.UPSETTING, 2, 3, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 5, 3, rules.Dir.EAST),
+		],
+	}
+
+
+static func two_upsettings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 541,
+		"name": "Two Upsettings",
+		"blurb": "Two upsettings take two lanes from ahead. Each ore leaves forward, through two sources, and each plate leaves left.",
+		"rule": "Two upsettings take two lanes from ahead. Each first item leaves forward and steps through two sources into its kiln. Each plate leaves left and steps through two sources onto its plate bin. One lane is half. An embossing does not step through the second source. A sinking sends the ore left onto the plate bin. " + UPSETTING_MISS + "",
+		"w": 15,
+		"h": 6,
+		"sources": [
+			source(3, 3, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(4, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(11, 3, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(12, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(10, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(10, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(9, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(8, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(6, 3, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+			sink(14, 3, [rules.Mat.INGOT]),
+			sink(10, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(2, 4), cell(10, 4)],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.UPSETTING, 2,
+		]),
+		"quota": kv([rules.Mat.INGOT, 118, rules.Mat.PLATE, 120]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.UPSETTING, 2, 3, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 5, 3, rules.Dir.EAST),
+			piece(rules.Kind.UPSETTING, 10, 3, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 13, 3, rules.Dir.EAST),
+		],
+	}
+
+
+static func upsetting_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 542,
+		"name": "Upsetting Scrap",
+		"blurb": "The ore leaves forward, away from the scrap, and the plate leaves left.",
+		"rule": "The first item arrives from ahead and leaves forward, through two sources, into the kiln, away from the scrap. The plate leaves left through two sources onto the plate bin. A filter throws its own stream east into the chute. An embossing does not step through the second source. A sinking sends the ore left onto the plate bin. " + UPSETTING_MISS + "",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(3, 3, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(4, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(7, 3, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 4)],
+		"walls": [cell(2, 4)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.UPSETTING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.UPSETTING, 2, 3, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 5, 3, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 6, 3, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 4, rules.Dir.NORTH),
+		],
+	}
+
+
+static func upsetting_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 543,
+		"name": "Upsetting Bin",
+		"blurb": "The ore leaves forward, through two sources, into the split, and the plate leaves left. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves forward. Two cells directly forward are only sources, so the ore steps through both into the kiln. The plate leaves left through two sources onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. An embossing does not step through the second source. A sinking sends the ore left onto the plate bin. " + UPSETTING_MISS + "",
+		"w": 9,
+		"h": 7,
+		"sources": [
+			source(3, 3, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(4, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 6, rules.Dir.EAST, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(8, 3, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+			sink(4, 4, [rules.Mat.PLATE]),
+			sink(1, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(2, 4)],
+		"budget": kv([
+			rules.Kind.BELT, 2,
+			rules.Kind.UPSETTING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 104]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.UPSETTING, 2, 3, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 5, 3, rules.Dir.EAST),
+			piece(rules.Kind.SPLITTER, 6, 3, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 7, 3, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 6, 4, rules.Dir.WEST),
+			piece(rules.Kind.PRESS, 5, 4, rules.Dir.WEST),
+		],
+	}
+
+
+static func upsetting_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 544,
+		"name": "Upsetting Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter forward and arrival left, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter forward through two sources and the arrival left through two sources, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + UPSETTING_HOLD_MISS + "",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(3, 3, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(4, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(7, 3, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(2, 4)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.UPSETTING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.UPSETTING, 2, 3, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 6, 3, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 5, 3, rules.Dir.EAST),
 		],
 	}
