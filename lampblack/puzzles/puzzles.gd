@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Forty-three wings of the closed museum. Each solution is a list of actions the rules
+## Forty-four wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -143,6 +143,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 248
 	elif wing == "Percale Wing":
 		wing_number = number - 254
+	elif wing == "Batiste Wing":
+		wing_number = number - 260
 	return {
 		"number": number,
 		"wing": wing,
@@ -215,6 +217,7 @@ static func _all() -> Array:
 	puzzles.append_array(_organdy_wing())
 	puzzles.append_array(_tarlatan_wing())
 	puzzles.append_array(_percale_wing())
+	puzzles.append_array(_batiste_wing())
 	return puzzles
 
 
@@ -5011,5 +5014,118 @@ static func _percale_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Percale Wing"
+		),
+	]
+
+static func _batiste_wing() -> Array:
+	return [
+		_puzzle(
+			261,
+			"The Dark Batiste",
+			"This room is about the rule that the batiste starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G`.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
+		),
+		_puzzle(
+			262,
+			"The Hidden Batiste",
+			"This room is about the rule that the guard does not see a lit tile through the dark batiste.",
+			PackedStringArray([
+				"#########",
+				"#G`.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..`....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
+		),
+		_puzzle(
+			263,
+			"The Passed Gloss",
+			"This room is about the rule that a second lamp's light passes through the dark batiste.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G`.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
+		),
+		_puzzle(
+			264,
+			"The Open Batiste",
+			"This room is about the rule that a guard can enter the dark batiste.",
+			PackedStringArray([
+				"##########",
+				"#G`.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
+		),
+		_puzzle(
+			265,
+			"The Flash Step",
+			"This room is about the rule that the early step onto the dark batiste fails and the batiste lights.",
+			PackedStringArray([
+				"#########",
+				"#G`.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
+		),
+		_puzzle(
+			266,
+			"The Last Batiste",
+			"This room is about the rule that the leaving step fails and the batiste goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G`.....#",
+				"#..#....#",
+				"#.`GS...#",
+				"#X......#",
+				"#.`.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
 		),
 	]
