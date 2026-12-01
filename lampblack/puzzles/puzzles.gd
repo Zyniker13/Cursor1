@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Forty-six wings of the closed museum. Each solution is a list of actions the rules
+## Forty-seven wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -149,6 +149,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 266
 	elif wing == "Chambray Wing":
 		wing_number = number - 272
+	elif wing == "Seersucker Wing":
+		wing_number = number - 278
 	return {
 		"number": number,
 		"wing": wing,
@@ -224,6 +226,7 @@ static func _all() -> Array:
 	puzzles.append_array(_batiste_wing())
 	puzzles.append_array(_broadcloth_wing())
 	puzzles.append_array(_chambray_wing())
+	puzzles.append_array(_seersucker_wing())
 	return puzzles
 
 
@@ -5359,5 +5362,118 @@ static func _chambray_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Chambray Wing"
+		),
+	]
+
+static func _seersucker_wing() -> Array:
+	return [
+		_puzzle(
+			279,
+			"The Dark Seersucker",
+			"This room is about the rule that the seersucker starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G/.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
+		),
+		_puzzle(
+			280,
+			"The Hidden Seersucker",
+			"This room is about the rule that the guard does not see a lit tile through the dark seersucker.",
+			PackedStringArray([
+				"#########",
+				"#G/.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#../....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
+		),
+		_puzzle(
+			281,
+			"The Passed Pucker",
+			"This room is about the rule that a second lamp's light passes through the dark seersucker.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G/.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
+		),
+		_puzzle(
+			282,
+			"The Open Seersucker",
+			"This room is about the rule that a guard can enter the dark seersucker.",
+			PackedStringArray([
+				"##########",
+				"#G/.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
+		),
+		_puzzle(
+			283,
+			"The Puckered Step",
+			"This room is about the rule that the early step onto the dark seersucker fails and the seersucker lights.",
+			PackedStringArray([
+				"#########",
+				"#G/.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
+		),
+		_puzzle(
+			284,
+			"The Last Seersucker",
+			"This room is about the rule that the leaving step succeeds and the seersucker lights.",
+			PackedStringArray([
+				"#########",
+				"#G/.....#",
+				"#..#....#",
+				"#./GS...#",
+				"#X......#",
+				"#./.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
 		),
 	]
