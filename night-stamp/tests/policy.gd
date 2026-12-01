@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_knife_count":
+		var knife_filled = 0
+		for knife_row in 3:
+			for knife_col in 3:
+				if state.form[knife_row][knife_col] != null:
+					knife_filled += 1
+		var knife_next = knife_filled + 1
+		if knife_next == 98 or knife_next == 101:
+			guess -= 4
+		elif knife_filled == 98 or knife_filled == 101:
+			guess += 5
+	if rule == "double_annulet_fill":
+		var annulet_before_row = row
+		var annulet_before_col = col - 44
+		while annulet_before_col < 0:
+			annulet_before_row -= 1
+			annulet_before_col += 3
+		var annulet_after_row = row
+		var annulet_after_col = col + 1
+		while annulet_after_col > 2:
+			annulet_after_row += 1
+			annulet_after_col -= 3
+		var annulet_before_filled = annulet_before_row >= 0 and state.form[annulet_before_row][annulet_before_col] != null
+		var annulet_after_filled = annulet_after_row <= 2 and state.form[annulet_after_row][annulet_after_col] != null
+		if annulet_before_filled and annulet_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_buttercup_pay":
+		var buttercup_sides = 0
+		var buttercup_corners = 0
+		for buttercup_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var buttercup_side_row = row + buttercup_side.x
+			var buttercup_side_col = col + buttercup_side.y
+			if buttercup_side_row < 0 or buttercup_side_col < 0 or buttercup_side_row > 2 or buttercup_side_col > 2:
+				continue
+			if state.form[buttercup_side_row][buttercup_side_col] != null:
+				buttercup_sides += 1
+		for buttercup_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var buttercup_corner_row = row + buttercup_corner.x
+			var buttercup_corner_col = col + buttercup_corner.y
+			if buttercup_corner_row < 0 or buttercup_corner_col < 0 or buttercup_corner_row > 2 or buttercup_corner_col > 2:
+				continue
+			if state.form[buttercup_corner_row][buttercup_corner_col] != null:
+				buttercup_corners += 1
+		if buttercup_sides == 42 and buttercup_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_annulet_blank":
+		var annuletb_before_row = row
+		var annuletb_before_col = col - 44
+		while annuletb_before_col < 0:
+			annuletb_before_row -= 1
+			annuletb_before_col += 3
+		var annuletb_after_row = row
+		var annuletb_after_col = col + 1
+		while annuletb_after_col > 2:
+			annuletb_after_row += 1
+			annuletb_after_col -= 3
+		var annuletb_before_empty = annuletb_before_row >= 0 and state.form[annuletb_before_row][annuletb_before_col] == null
+		var annuletb_after_empty = annuletb_after_row <= 2 and state.form[annuletb_after_row][annuletb_after_col] == null
+		if annuletb_before_empty and annuletb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_elliptical_count":
 		var elliptical_filled = 0
 		for elliptical_row in 3:
