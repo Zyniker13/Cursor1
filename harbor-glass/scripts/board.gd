@@ -371,6 +371,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_talon(at, rot)
 		"bellcast":
 			_draw_bellcast(at, rot)
+		"bolection":
+			_draw_bolection(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2721,6 +2723,37 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_bolection(at: Vector2i, rot: int) -> void:
+	# A raised step. Dry marks sit on the facing and the next counterclockwise
+	# heading. The flooded mark sits only on the facing.
+	var center := _center(at)
+	var facing := Tracer.bolection_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.18, cell * 0.08), center + Vector2(cell * -0.06, cell * 0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.06, cell * 0.08), center + Vector2(cell * -0.06, cell * -0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.06, cell * -0.08), center + Vector2(cell * 0.08, cell * -0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.08, cell * -0.08), center + Vector2(cell * 0.08, cell * 0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.08, cell * 0.08), center + Vector2(cell * 0.18, cell * 0.08), mark, 2.0)
+	if flooded:
+		_bolection_tick(center, facing, mark)
+		return
+	_bolection_tick(center, facing, mark)
+	_bolection_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _bolection_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.22, center + outward * cell * 0.34, mark, 2.0)
 
 func _bellcast_tick(center: Vector2, dir: String, mark: Color) -> void:
 	var outward := Vector2.DOWN
