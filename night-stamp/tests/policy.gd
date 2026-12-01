@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_spitbite_count":
+		var spitbite_filled = 0
+		for spitbite_row in 3:
+			for spitbite_col in 3:
+				if state.form[spitbite_row][spitbite_col] != null:
+					spitbite_filled += 1
+		var spitbite_next = spitbite_filled + 1
+		if spitbite_next == 46 or spitbite_next == 49:
+			guess -= 4
+		elif spitbite_filled == 46 or spitbite_filled == 49:
+			guess += 5
+	if rule == "double_soffit_fill":
+		var soffit_before_row = row
+		var soffit_before_col = col - 31
+		while soffit_before_col < 0:
+			soffit_before_row -= 1
+			soffit_before_col += 3
+		var soffit_after_row = row
+		var soffit_after_col = col + 1
+		while soffit_after_col > 2:
+			soffit_after_row += 1
+			soffit_after_col -= 3
+		var soffit_before_filled = soffit_before_row >= 0 and state.form[soffit_before_row][soffit_before_col] != null
+		var soffit_after_filled = soffit_after_row <= 2 and state.form[soffit_after_row][soffit_after_col] != null
+		if soffit_before_filled and soffit_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_bail_pay":
+		var bail_sides = 0
+		var bail_corners = 0
+		for bail_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var bail_side_row = row + bail_side.x
+			var bail_side_col = col + bail_side.y
+			if bail_side_row < 0 or bail_side_col < 0 or bail_side_row > 2 or bail_side_col > 2:
+				continue
+			if state.form[bail_side_row][bail_side_col] != null:
+				bail_sides += 1
+		for bail_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var bail_corner_row = row + bail_corner.x
+			var bail_corner_col = col + bail_corner.y
+			if bail_corner_row < 0 or bail_corner_col < 0 or bail_corner_row > 2 or bail_corner_col > 2:
+				continue
+			if state.form[bail_corner_row][bail_corner_col] != null:
+				bail_corners += 1
+		if bail_sides == 29 and bail_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_soffit_blank":
+		var soffitb_before_row = row
+		var soffitb_before_col = col - 31
+		while soffitb_before_col < 0:
+			soffitb_before_row -= 1
+			soffitb_before_col += 3
+		var soffitb_after_row = row
+		var soffitb_after_col = col + 1
+		while soffitb_after_col > 2:
+			soffitb_after_row += 1
+			soffitb_after_col -= 3
+		var soffitb_before_empty = soffitb_before_row >= 0 and state.form[soffitb_before_row][soffitb_before_col] == null
+		var soffitb_after_empty = soffitb_after_row <= 2 and state.form[soffitb_after_row][soffitb_after_col] == null
+		if soffitb_before_empty and soffitb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_softground_count":
 		var softground_filled = 0
 		for softground_row in 3:
