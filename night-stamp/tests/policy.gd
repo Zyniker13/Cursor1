@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_florentine_count":
+		var florentine_filled = 0
+		for florentine_row in 3:
+			for florentine_col in 3:
+				if state.form[florentine_row][florentine_col] != null:
+					florentine_filled += 1
+		var florentine_next = florentine_filled + 1
+		if florentine_next == 106 or florentine_next == 109:
+			guess -= 4
+		elif florentine_filled == 106 or florentine_filled == 109:
+			guess += 5
+	if rule == "double_necking_fill":
+		var necking_before_row = row
+		var necking_before_col = col - 46
+		while necking_before_col < 0:
+			necking_before_row -= 1
+			necking_before_col += 3
+		var necking_after_row = row
+		var necking_after_col = col + 1
+		while necking_after_col > 2:
+			necking_after_row += 1
+			necking_after_col -= 3
+		var necking_before_filled = necking_before_row >= 0 and state.form[necking_before_row][necking_before_col] != null
+		var necking_after_filled = necking_after_row <= 2 and state.form[necking_after_row][necking_after_col] != null
+		if necking_before_filled and necking_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_fishtail_pay":
+		var fishtail_sides = 0
+		var fishtail_corners = 0
+		for fishtail_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var fishtail_side_row = row + fishtail_side.x
+			var fishtail_side_col = col + fishtail_side.y
+			if fishtail_side_row < 0 or fishtail_side_col < 0 or fishtail_side_row > 2 or fishtail_side_col > 2:
+				continue
+			if state.form[fishtail_side_row][fishtail_side_col] != null:
+				fishtail_sides += 1
+		for fishtail_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var fishtail_corner_row = row + fishtail_corner.x
+			var fishtail_corner_col = col + fishtail_corner.y
+			if fishtail_corner_row < 0 or fishtail_corner_col < 0 or fishtail_corner_row > 2 or fishtail_corner_col > 2:
+				continue
+			if state.form[fishtail_corner_row][fishtail_corner_col] != null:
+				fishtail_corners += 1
+		if fishtail_sides == 44 and fishtail_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_necking_blank":
+		var neckingb_before_row = row
+		var neckingb_before_col = col - 46
+		while neckingb_before_col < 0:
+			neckingb_before_row -= 1
+			neckingb_before_col += 3
+		var neckingb_after_row = row
+		var neckingb_after_col = col + 1
+		while neckingb_after_col > 2:
+			neckingb_after_row += 1
+			neckingb_after_col -= 3
+		var neckingb_before_empty = neckingb_before_row >= 0 and state.form[neckingb_before_row][neckingb_before_col] == null
+		var neckingb_after_empty = neckingb_after_row <= 2 and state.form[neckingb_after_row][neckingb_after_col] == null
+		if neckingb_before_empty and neckingb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_bullsticker_count":
 		var bullsticker_filled = 0
 		for bullsticker_row in 3:

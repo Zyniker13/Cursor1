@@ -2466,6 +2466,7 @@ const SHIFT_ENVOY := 46
 const SHIFT_FINALE := 47
 const SHIFT_EPODE := 48
 const SHIFT_RECESSIONAL := 50
+const SHIFT_ADORAMUS := 94
 const SHIFT_HOMINIBUS := 93
 const SHIFT_TERRA := 92
 const SHIFT_SUNT := 91
@@ -4883,6 +4884,54 @@ const FINALE_BELL := [
 
 
 
+const ADORAMUS_BELL := [
+	{
+		"id": "eldrid_fimland",
+		"name": "Eldrid Fimland",
+		"form_name": "Florentine Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 106 or 109.",
+		"rule": "drop_if_florentine_count",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 38,
+		"patience": 5,
+	},
+	{
+		"id": "haldis_hustad",
+		"name": "Haldis Hustad",
+		"form_name": "Necking Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell forty-six places before it is filled. Every cell on the form has no cell forty-six places before it, so none of them double.",
+		"rule": "double_necking_fill",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 39,
+		"patience": 5,
+	},
+	{
+		"id": "kristiane_lote",
+		"name": "Kristiane Lote",
+		"form_name": "Fishtail Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly forty-four side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, or forty-three side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_fishtail_pay",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 40,
+		"patience": 5,
+	},
+	{
+		"id": "alvhild_skage",
+		"name": "Alvhild Skage",
+		"form_name": "Necking Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell forty-six places before it is empty. Every cell on the form has no cell forty-six places before it, so none of them double.",
+		"rule": "double_necking_blank",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 41,
+		"patience": 5,
+	},
+]
+
+
 const HOMINIBUS_BELL := [
 	{
 		"id": "otelie_ulleland",
@@ -7179,6 +7228,8 @@ static func _canonical_shift(shift_index: int) -> int:
 		return SHIFT_TITLEPAGE
 	if shift_index == SHIFT_COPYRIGHT:
 		return SHIFT_COPYRIGHT
+	if shift_index == SHIFT_ADORAMUS:
+		return SHIFT_ADORAMUS
 	if shift_index == SHIFT_HOMINIBUS:
 		return SHIFT_HOMINIBUS
 	if shift_index == SHIFT_TERRA:
@@ -7328,6 +7379,8 @@ static func new_run(seed_value: int, shift_index: int = SHIFT_FIRST) -> NightSta
 	state.next_iid = 0
 	for card_id in STARTING_DECK:
 		_add_library_card(state, String(card_id))
+	if state.shift == SHIFT_ADORAMUS:
+		_log(state, "The adoramus bell begins. Seed %d." % state.seed)
 	if state.shift == SHIFT_HOMINIBUS:
 		_log(state, "The hominibus bell begins. Seed %d." % state.seed)
 	if state.shift == SHIFT_TERRA:
@@ -7556,6 +7609,8 @@ static func restart_encounter(state: NightState) -> void:
 
 
 static func shift_label(state: NightState) -> String:
+	if state.shift == SHIFT_ADORAMUS:
+		return "Adoramus bell"
 	if state.shift == SHIFT_HOMINIBUS:
 		return "Hominibus bell"
 	if state.shift == SHIFT_TERRA:
@@ -7760,6 +7815,8 @@ static func traveler(state: NightState) -> Dictionary:
 
 
 static func _roster(state: NightState) -> Array:
+	if state.shift == SHIFT_ADORAMUS:
+		return ADORAMUS_BELL
 	if state.shift == SHIFT_HOMINIBUS:
 		return HOMINIBUS_BELL
 	if state.shift == SHIFT_TERRA:
@@ -8428,6 +8485,12 @@ static func stamp_progress(state: NightState, card_id: String, row: int, col: in
 		return amount * 2
 	if rule == "yield_stake_pay" and _stake_pay(state, row, col):
 		return amount + 2
+	if rule == "double_necking_fill" and _necking_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_fishtail_pay" and _fishtail_pay(state, row, col):
+		return amount + 2
+	if rule == "double_necking_blank" and _necking_blank(state, row, col):
+		return amount * 2
 	if rule == "double_listel_fill" and _listel_fill(state, row, col):
 		return amount * 2
 	if rule == "yield_martini_pay" and _martini_pay(state, row, col):
@@ -8831,6 +8894,8 @@ static func patience_loss(state: NightState) -> int:
 		elif rule == "drop_if_gauge_count" and _is_gauge_count(_stamp_count(state)):
 			loss = 2
 		elif rule == "drop_if_latch_count" and _is_latch_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_florentine_count" and _is_florentine_count(_stamp_count(state)):
 			loss = 2
 		elif rule == "drop_if_bullsticker_count" and _is_bullsticker_count(_stamp_count(state)):
 			loss = 2
@@ -9389,6 +9454,12 @@ static func _resolve_stamp(state: NightState, row: int, col: int, hush: bool) ->
 				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and five side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "double_nick_blank" and _nick_blank(state, row, col) and amount > raw:
 				_log(state, "%s on the %s, %s grants %d. The empty cell seven places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_necking_fill" and _necking_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell forty-six places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_fishtail_pay" and _fishtail_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and forty-four side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_necking_blank" and _necking_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell forty-six places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "double_listel_fill" and _listel_fill(state, row, col) and amount > raw:
 				_log(state, "%s on the %s, %s grants %d. The filled cell forty-five places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "yield_martini_pay" and _martini_pay(state, row, col) and amount > raw:
@@ -9985,6 +10056,56 @@ static func _wedge_pay(state: NightState, row: int, col: int) -> bool:
 	if state.form[row][col] == null:
 		return false
 	return _diagonal_count(state, row, col) == 2
+
+
+static func _is_florentine_count(count: int) -> bool:
+	return count == 106 or count == 109
+
+
+static func _necking_fill(state: NightState, row: int, col: int) -> bool:
+	return _forty_six_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _fishtail_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 44 and _diagonal_count(state, row, col) == 4
+
+
+static func _necking_blank(state: NightState, row: int, col: int) -> bool:
+	return _forty_six_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _forty_six_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 46
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _forty_six_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 46
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
 
 
 static func _is_bullsticker_count(count: int) -> bool:
@@ -13137,6 +13258,8 @@ static func _apply_result(state: NightState, result: Dictionary) -> void:
 		state.encounters_cleared += 1
 		if state.traveler_index >= _roster(state).size() - 1:
 			state.phase = "victory"
+			if state.shift == SHIFT_ADORAMUS:
+				_log(state, "The queue is empty. The adoramus bell is clear.")
 			if state.shift == SHIFT_HOMINIBUS:
 				_log(state, "The queue is empty. The hominibus bell is clear.")
 			if state.shift == SHIFT_TERRA:
