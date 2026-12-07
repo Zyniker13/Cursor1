@@ -527,7 +527,11 @@ static func norm_rot(kind: String, rot: int) -> int:
 	# Dry, the facing and the next counterclockwise heading pass. Flooded,
 	# every heading except the next counterclockwise heading passes. Opposite
 	# facings do not share either set.
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband":
+	# A nogging uses the same four facings, turned so rot zero faces east.
+	# Dry, the facing and the next counterclockwise heading pass. Flooded,
+	# every heading except the next counterclockwise heading passes. Opposite
+	# facings do not share either set.
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging":
 		return posmod(rot, 360)
 	# A shutter has no facing. Dry stops the beam; flooded water lets it pass.
 	# A well has no facing either. Dry stops the beam; flooded water sends it north.
@@ -2099,6 +2103,30 @@ static func backband_flood_passes(rot: int, dir: String) -> bool:
 	var facing := backband_facing(rot)
 	return dir != rotate_dir(facing, -1)
 
+static func nogging_facing(rot: int) -> String:
+	# Rot zero faces east. 90 south, 180 west, 270 north.
+	return rotate_dir("E", posmod(int(norm_rot("nogging", rot) / 90.0), 4))
+
+static func nogging_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# east nogging passes east and north and stops south and west. One click
+	# faces it south and only south and east pass. A dry astragal, a dry
+	# antepagment, a dry diazoma, a dry sima, a dry chamfer, a dry girdle, and
+	# a dry trochilus already pass east and north. This is the backband rule
+	# with the facing turned from south to east.
+	var facing := nogging_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func nogging_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the next counterclockwise one passes.
+	# A flooded east nogging passes east, south, and west and stops north. One
+	# click faces it south and north, south, and west pass while east stops.
+	# A flooded impost, a flooded roll, a flooded arris, and a flooded mutule
+	# already pass east, south, and west. An east-facing backband passes this
+	# same set.
+	var facing := nogging_facing(rot)
+	return dir != rotate_dir(facing, -1)
+
 static func sluice_facing(rot: int) -> String:
 	# 0 north, 90 east, 180 south, 270 west. The exit follows this facing.
 	return rotate_dir("N", posmod(int(rot / 90.0), 4))
@@ -2303,7 +2331,7 @@ static func _cast(
 		if flooded and not _flood_carries(occupants, cell):
 			# A flooded drip is not a full carrier. Only the dry-stopped
 			# direction enters. The other three stop at the waterline.
-			if not _flooded_drip_passes(occupants, cell, dir) and not _flooded_beak_passes(occupants, cell, dir) and not _flooded_hood_passes(occupants, cell, dir) and not _flooded_throat_passes(occupants, cell, dir) and not _flooded_larmier_passes(occupants, cell, dir) and not _flooded_cill_passes(occupants, cell, dir) and not _flooded_threshold_passes(occupants, cell, dir) and not _flooded_impost_passes(occupants, cell, dir) and not _flooded_architrave_passes(occupants, cell, dir) and not _flooded_archivolt_passes(occupants, cell, dir) and not _flooded_abacus_passes(occupants, cell, dir) and not _flooded_rebate_passes(occupants, cell, dir) and not _flooded_echinus_passes(occupants, cell, dir) and not _flooded_annulet_passes(occupants, cell, dir) and not _flooded_listel_passes(occupants, cell, dir) and not _flooded_necking_passes(occupants, cell, dir) and not _flooded_taenia_passes(occupants, cell, dir) and not _flooded_baguette_passes(occupants, cell, dir) and not _flooded_reglet_passes(occupants, cell, dir) and not _flooded_billet_passes(occupants, cell, dir) and not _flooded_reed_passes(occupants, cell, dir) and not _flooded_staff_passes(occupants, cell, dir) and not _flooded_thumb_passes(occupants, cell, dir) and not _flooded_roll_passes(occupants, cell, dir) and not _flooded_gutta_passes(occupants, cell, dir) and not _flooded_dentil_passes(occupants, cell, dir) and not _flooded_cymatium_passes(occupants, cell, dir) and not _flooded_regula_passes(occupants, cell, dir) and not _flooded_apophyge_passes(occupants, cell, dir) and not _flooded_plinth_passes(occupants, cell, dir) and not _flooded_mutule_passes(occupants, cell, dir) and not _flooded_modillion_passes(occupants, cell, dir) and not _flooded_triglyph_passes(occupants, cell, dir) and not _flooded_acroterion_passes(occupants, cell, dir) and not _flooded_antefix_passes(occupants, cell, dir) and not _flooded_metope_passes(occupants, cell, dir) and not _flooded_antepagment_passes(occupants, cell, dir) and not _flooded_diazoma_passes(occupants, cell, dir) and not _flooded_sima_passes(occupants, cell, dir) and not _flooded_chamfer_passes(occupants, cell, dir) and not _flooded_girdle_passes(occupants, cell, dir) and not _flooded_trochilus_passes(occupants, cell, dir) and not _flooded_talon_passes(occupants, cell, dir) and not _flooded_bellcast_passes(occupants, cell, dir) and not _flooded_bolection_passes(occupants, cell, dir) and not _flooded_nosing_passes(occupants, cell, dir) and not _flooded_embrasure_passes(occupants, cell, dir) and not _flooded_splay_passes(occupants, cell, dir) and not _flooded_reveal_passes(occupants, cell, dir) and not _flooded_arris_passes(occupants, cell, dir) and not _flooded_ingo_passes(occupants, cell, dir) and not _flooded_scontion_passes(occupants, cell, dir) and not _flooded_scoinson_passes(occupants, cell, dir) and not _flooded_lining_passes(occupants, cell, dir) and not _flooded_backband_passes(occupants, cell, dir):
+			if not _flooded_drip_passes(occupants, cell, dir) and not _flooded_beak_passes(occupants, cell, dir) and not _flooded_hood_passes(occupants, cell, dir) and not _flooded_throat_passes(occupants, cell, dir) and not _flooded_larmier_passes(occupants, cell, dir) and not _flooded_cill_passes(occupants, cell, dir) and not _flooded_threshold_passes(occupants, cell, dir) and not _flooded_impost_passes(occupants, cell, dir) and not _flooded_architrave_passes(occupants, cell, dir) and not _flooded_archivolt_passes(occupants, cell, dir) and not _flooded_abacus_passes(occupants, cell, dir) and not _flooded_rebate_passes(occupants, cell, dir) and not _flooded_echinus_passes(occupants, cell, dir) and not _flooded_annulet_passes(occupants, cell, dir) and not _flooded_listel_passes(occupants, cell, dir) and not _flooded_necking_passes(occupants, cell, dir) and not _flooded_taenia_passes(occupants, cell, dir) and not _flooded_baguette_passes(occupants, cell, dir) and not _flooded_reglet_passes(occupants, cell, dir) and not _flooded_billet_passes(occupants, cell, dir) and not _flooded_reed_passes(occupants, cell, dir) and not _flooded_staff_passes(occupants, cell, dir) and not _flooded_thumb_passes(occupants, cell, dir) and not _flooded_roll_passes(occupants, cell, dir) and not _flooded_gutta_passes(occupants, cell, dir) and not _flooded_dentil_passes(occupants, cell, dir) and not _flooded_cymatium_passes(occupants, cell, dir) and not _flooded_regula_passes(occupants, cell, dir) and not _flooded_apophyge_passes(occupants, cell, dir) and not _flooded_plinth_passes(occupants, cell, dir) and not _flooded_mutule_passes(occupants, cell, dir) and not _flooded_modillion_passes(occupants, cell, dir) and not _flooded_triglyph_passes(occupants, cell, dir) and not _flooded_acroterion_passes(occupants, cell, dir) and not _flooded_antefix_passes(occupants, cell, dir) and not _flooded_metope_passes(occupants, cell, dir) and not _flooded_antepagment_passes(occupants, cell, dir) and not _flooded_diazoma_passes(occupants, cell, dir) and not _flooded_sima_passes(occupants, cell, dir) and not _flooded_chamfer_passes(occupants, cell, dir) and not _flooded_girdle_passes(occupants, cell, dir) and not _flooded_trochilus_passes(occupants, cell, dir) and not _flooded_talon_passes(occupants, cell, dir) and not _flooded_bellcast_passes(occupants, cell, dir) and not _flooded_bolection_passes(occupants, cell, dir) and not _flooded_nosing_passes(occupants, cell, dir) and not _flooded_embrasure_passes(occupants, cell, dir) and not _flooded_splay_passes(occupants, cell, dir) and not _flooded_reveal_passes(occupants, cell, dir) and not _flooded_arris_passes(occupants, cell, dir) and not _flooded_ingo_passes(occupants, cell, dir) and not _flooded_scontion_passes(occupants, cell, dir) and not _flooded_scoinson_passes(occupants, cell, dir) and not _flooded_lining_passes(occupants, cell, dir) and not _flooded_backband_passes(occupants, cell, dir) and not _flooded_nogging_passes(occupants, cell, dir):
 				segments.append(_boundary_seg(prev, cell, color))
 				return
 		# A dry mullion passes north and south. East and west stop on the edge
@@ -2726,6 +2754,12 @@ static func _cast(
 		# flooded backband already passed the waterline gate when any heading
 		# except the next counterclockwise one is the one being traced.
 		if not flooded and _dry_backband_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry nogging stops the opposite and the clockwise heading. A flooded
+		# nogging already passed the waterline gate when any heading except the
+		# next counterclockwise one is the one being traced.
+		if not flooded and _dry_nogging_blocks(occupants, cell, dir):
 			segments.append(_boundary_seg(prev, cell, color))
 			return
 		segments.append(_center_seg(prev, cell, color))
@@ -3381,6 +3415,14 @@ static func _cast(
 			# Dry, the facing and the next counterclockwise heading pass
 			# straight. Flooded, every heading except the next counterclockwise
 			# heading passes straight. Rot zero faces south. Same direction,
+			# same color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "nogging":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, every heading except the next counterclockwise
+			# heading passes straight. Rot zero faces east. Same direction,
 			# same color, no bounce, no turn, no recolor, no split.
 			prev = cell
 			cell = cell + VEC[dir]
@@ -4108,6 +4150,20 @@ static func _dry_antefix_blocks(occupants: Dictionary, cell: Vector2i, dir: Stri
 	if str(occupants[cell]["kind"]) != "antefix":
 		return false
 	return not antefix_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_nogging_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "nogging":
+		return false
+	return not nogging_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_nogging_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "nogging":
+		return false
+	return nogging_flood_passes(int(occupants[cell]["rot"]), dir)
 
 static func _dry_backband_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
 	if not occupants.has(cell):
