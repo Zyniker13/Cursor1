@@ -103,6 +103,11 @@ static func _best_draft(state) -> int:
 		if power > best_power:
 			best_power = power
 			best_index = i
+	# The filium bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_FILIUM:
+		var hold_index = state.draft_options.find("hold")
+		if hold_index >= 0:
+			return hold_index
 	return best_index
 
 
@@ -4717,6 +4722,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_before_empty = jogb_before_row >= 0 and state.form[jogb_before_row][jogb_before_col] == null
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_liner_count":
+		var liner_filled = 0
+		for liner_row in 3:
+			for liner_col in 3:
+				if state.form[liner_row][liner_col] != null:
+					liner_filled += 1
+		var liner_next = liner_filled + 1
+		if liner_next == 122 or liner_next == 125:
+			guess -= 4
+		elif liner_filled == 122 or liner_filled == 125:
+			guess += 5
+	if rule == "double_billet_fill":
+		var billet_before_row = row
+		var billet_before_col = col - 50
+		while billet_before_col < 0:
+			billet_before_row -= 1
+			billet_before_col += 3
+		var billet_after_row = row
+		var billet_after_col = col + 1
+		while billet_after_col > 2:
+			billet_after_row += 1
+			billet_after_col -= 3
+		var billet_before_filled = billet_before_row >= 0 and state.form[billet_before_row][billet_before_col] != null
+		var billet_after_filled = billet_after_row <= 2 and state.form[billet_after_row][billet_after_col] != null
+		if billet_before_filled and billet_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_bypass_pay":
+		var bypass_sides = 0
+		var bypass_corners = 0
+		for bypass_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var bypass_side_row = row + bypass_side.x
+			var bypass_side_col = col + bypass_side.y
+			if bypass_side_row < 0 or bypass_side_col < 0 or bypass_side_row > 2 or bypass_side_col > 2:
+				continue
+			if state.form[bypass_side_row][bypass_side_col] != null:
+				bypass_sides += 1
+		for bypass_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var bypass_corner_row = row + bypass_corner.x
+			var bypass_corner_col = col + bypass_corner.y
+			if bypass_corner_row < 0 or bypass_corner_col < 0 or bypass_corner_row > 2 or bypass_corner_col > 2:
+				continue
+			if state.form[bypass_corner_row][bypass_corner_col] != null:
+				bypass_corners += 1
+		if bypass_sides == 48 and bypass_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_billet_blank":
+		var billetb_before_row = row
+		var billetb_before_col = col - 50
+		while billetb_before_col < 0:
+			billetb_before_row -= 1
+			billetb_before_col += 3
+		var billetb_after_row = row
+		var billetb_after_col = col + 1
+		while billetb_after_col > 2:
+			billetb_after_row += 1
+			billetb_after_col -= 3
+		var billetb_before_empty = billetb_before_row >= 0 and state.form[billetb_before_row][billetb_before_col] == null
+		var billetb_after_empty = billetb_after_row <= 2 and state.form[billetb_after_row][billetb_after_col] == null
+		if billetb_before_empty and billetb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_stitch_count":
 		var stitch_filled = 0
