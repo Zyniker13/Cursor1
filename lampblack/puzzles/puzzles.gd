@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Fifty-two wings of the closed museum. Each solution is a list of actions the rules
+## Fifty-three wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -161,6 +161,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 302
 	elif wing == "Sateen Wing":
 		wing_number = number - 308
+	elif wing == "Faille Wing":
+		wing_number = number - 314
 	return {
 		"number": number,
 		"wing": wing,
@@ -242,6 +244,7 @@ static func _all() -> Array:
 	puzzles.append_array(_zephyr_wing())
 	puzzles.append_array(_poplin_wing())
 	puzzles.append_array(_sateen_wing())
+	puzzles.append_array(_faille_wing())
 	return puzzles
 
 
@@ -6055,5 +6058,118 @@ static func _sateen_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Sateen Wing"
+		),
+	]
+
+static func _faille_wing() -> Array:
+	return [
+		_puzzle(
+			315,
+			"The Dark Faille",
+			"This room is about the rule that the faille starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G_.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
+		),
+		_puzzle(
+			316,
+			"The Hidden Faille",
+			"This room is about the rule that the guard does not see a lit tile through the dark faille.",
+			PackedStringArray([
+				"#########",
+				"#G_.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#.._....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
+		),
+		_puzzle(
+			317,
+			"The Passed Ridge",
+			"This room is about the rule that a second lamp's light passes through the dark faille.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G_.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
+		),
+		_puzzle(
+			318,
+			"The Open Faille",
+			"This room is about the rule that a guard can enter the dark faille.",
+			PackedStringArray([
+				"##########",
+				"#G_.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
+		),
+		_puzzle(
+			319,
+			"The Ridged Step",
+			"This room is about the rule that the early step onto the dark faille succeeds and the faille lights.",
+			PackedStringArray([
+				"#########",
+				"#G_.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
+		),
+		_puzzle(
+			320,
+			"The Last Faille",
+			"This room is about the rule that the leaving step fails, a dark faille stays dark, and a lit faille goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G_.....#",
+				"#..#....#",
+				"#._GS...#",
+				"#X......#",
+				"#._.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
 		),
 	]
