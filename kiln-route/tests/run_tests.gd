@@ -8,6 +8,7 @@ const World = preload("res://scripts/world.gd")
 const Rooms = preload("res://scripts/rooms.gd")
 const Planner = preload("res://scripts/planner.gd")
 const KEY_F36 := 4194367
+const KEY_F37 := 4194368
 
 var passed := 0
 var failed := 0
@@ -365,6 +366,10 @@ func _run() -> void:
 	_test_quenching_refuses_left_right_and_behind()
 	_test_quenching_blocked_does_not_spill()
 	_test_wing79_lessons()
+	_test_carburizing_splits_forward_and_left()
+	_test_carburizing_refuses_left_right_and_behind()
+	_test_carburizing_blocked_does_not_spill()
+	_test_wing80_lessons()
 	_test_game_object()
 
 
@@ -1219,7 +1224,7 @@ func _arm_lane(pattern: Array) -> Dictionary:
 
 func _test_rooms() -> void:
 	var catalog := Rooms.all()
-	check(catalog.size() == 632, "seventy-nine wings have 632 rooms")
+	check(catalog.size() == 640, "eighty wings have 640 rooms")
 	check(catalog[0].name == "Haul" and catalog[7].name == "Two Orders", "rooms 1 through 8 stay the first wing")
 	check(catalog[8].name == "Straight" and catalog[15].name == "Balance", "rooms 9 through 16 are the second wing")
 	check(catalog[16].name == "Span" and catalog[23].name == "Ledger", "rooms 17 through 24 are the third wing")
@@ -1299,6 +1304,7 @@ func _test_rooms() -> void:
 	check(catalog[608].name == "Annealing Step" and catalog[615].name == "Annealing Hold", "rooms 609 through 616 are the seventy-seventh wing")
 	check(catalog[616].name == "Normalizing Step" and catalog[623].name == "Normalizing Hold", "rooms 617 through 624 are the seventy-eighth wing")
 	check(catalog[624].name == "Quenching Step" and catalog[631].name == "Quenching Hold", "rooms 625 through 632 are the seventy-ninth wing")
+	check(catalog[632].name == "Carburizing Step" and catalog[639].name == "Carburizing Hold", "rooms 633 through 640 are the eightieth wing")
 	for index in catalog.size():
 		var bridge_count := int(catalog[index].budget.get(Rules.Kind.BRIDGE, 0))
 		var grate_count := int(catalog[index].budget.get(Rules.Kind.GRATE, 0))
@@ -1377,6 +1383,9 @@ func _test_rooms() -> void:
 		var annealing_count := int(catalog[index].budget.get(Rules.Kind.ANNEALING, 0))
 		var normalizing_count := int(catalog[index].budget.get(Rules.Kind.NORMALIZING, 0))
 		var quenching_count := int(catalog[index].budget.get(Rules.Kind.QUENCHING, 0))
+		var carburizing_count := int(catalog[index].budget.get(Rules.Kind.CARBURIZING, 0))
+		if index < 632:
+			check(carburizing_count == 0, "room %d does not use the carburizing" % (index + 1))
 		if index < 624:
 			check(quenching_count == 0, "room %d does not use the quenching" % (index + 1))
 		if index < 616:
@@ -4387,6 +4396,84 @@ func _test_rooms() -> void:
 		elif index < 624:
 			check(normalizing_count >= 1, "room %d depends on the normalizing" % (index + 1))
 			check(quenching_count == 0, "room %d does not use the quenching" % (index + 1))
+			check(carburizing_count == 0, "room %d does not use the carburizing" % (index + 1))
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
+			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
+			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
+			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
+			check(welding_count == 0, "room %d does not use the welding" % (index + 1))
+			check(riveting_count == 0, "room %d does not use the riveting" % (index + 1))
+			check(shouldering_count == 0, "room %d does not use the shouldering" % (index + 1))
+			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
+			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
+			check(upsetting_count == 0, "room %d does not use the upsetting" % (index + 1))
+			check(sinking_count == 0, "room %d does not use the sinking" % (index + 1))
+			check(chasing_count == 0, "room %d does not use the chasing" % (index + 1))
+			check(fluting_count == 0, "room %d does not use the fluting" % (index + 1))
+			check(embossing_count == 0, "room %d does not use the embossing" % (index + 1))
+			check(planishing_count == 0, "room %d does not use the planishing" % (index + 1))
+			check(raising_count == 0, "room %d does not use the raising" % (index + 1))
+			check(straightpeen_count == 0, "room %d does not use the straightpeen" % (index + 1))
+			check(ballpeen_count == 0, "room %d does not use the ballpeen" % (index + 1))
+			check(sethammer_count == 0, "room %d does not use the sethammer" % (index + 1))
+			check(crosspeen_count == 0, "room %d does not use the crosspeen" % (index + 1))
+			check(header_count == 0, "room %d does not use the header" % (index + 1))
+			check(rounder_count == 0, "room %d does not use the rounder" % (index + 1))
+			check(creaser_count == 0, "room %d does not use the creaser" % (index + 1))
+			check(stake_count == 0, "room %d does not use the stake" % (index + 1))
+			check(mandrel_count == 0, "room %d does not use the mandrel" % (index + 1))
+			check(pritchel_count == 0, "room %d does not use the pritchel" % (index + 1))
+			check(bick_count == 0, "room %d does not use the bick" % (index + 1))
+			check(sledge_count == 0, "room %d does not use the sledge" % (index + 1))
+			check(anvil_count == 0, "room %d does not use the anvil" % (index + 1))
+			check(snap_count == 0, "room %d does not use the snap" % (index + 1))
+			check(bolster_count == 0, "room %d does not use the bolster" % (index + 1))
+			check(sett_count == 0, "room %d does not use the sett" % (index + 1))
+			check(punch_count == 0, "room %d does not use the punch" % (index + 1))
+			check(drift_count == 0, "room %d does not use the drift" % (index + 1))
+			check(flatter_count == 0, "room %d does not use the flatter" % (index + 1))
+			check(swage_count == 0, "room %d does not use the swage" % (index + 1))
+			check(fuller_count == 0, "room %d does not use the fuller" % (index + 1))
+			check(hardie_count == 0, "room %d does not use the hardie" % (index + 1))
+			check(breast_count == 0, "room %d does not use the breast" % (index + 1))
+			check(gauge_count == 0, "room %d does not use the gauge" % (index + 1))
+			check(trashboard_count == 0, "room %d does not use the trashboard" % (index + 1))
+			check(bridle_count == 0, "room %d does not use the bridle" % (index + 1))
+			check(jointer_count == 0, "room %d does not use the jointer" % (index + 1))
+			check(wrest_count == 0, "room %d does not use the wrest" % (index + 1))
+			check(throat_count == 0, "room %d does not use the throat" % (index + 1))
+			check(point_count == 0, "room %d does not use the point" % (index + 1))
+			check(shin_count == 0, "room %d does not use the shin" % (index + 1))
+			check(frog_count == 0, "room %d does not use the frog" % (index + 1))
+			check(sole_count == 0, "room %d does not use the sole" % (index + 1))
+			check(hake_count == 0, "room %d does not use the hake" % (index + 1))
+			check(beam_count == 0, "room %d does not use the beam" % (index + 1))
+			check(clevis_count == 0, "room %d does not use the clevis" % (index + 1))
+			check(stilt_count == 0, "room %d does not use the stilt" % (index + 1))
+			check(heel_count == 0, "room %d does not use the heel" % (index + 1))
+			check(slade_count == 0, "room %d does not use the slade" % (index + 1))
+			check(landside_count == 0, "room %d does not use the landside" % (index + 1))
+			check(moldboard_count == 0, "room %d does not use the moldboard" % (index + 1))
+			check(coulter_count == 0, "room %d does not use the coulter" % (index + 1))
+			check(share_count == 0, "room %d does not use the share" % (index + 1))
+			check(prong_count == 0, "room %d does not use the prong" % (index + 1))
+			check(fork_count == 0, "room %d does not use the fork" % (index + 1))
+			check(harrow_count == 0, "room %d does not use the harrow" % (index + 1))
+			check(hoe_count == 0, "room %d does not use the hoe" % (index + 1))
+			check(rake_count == 0, "room %d does not use the rake" % (index + 1))
+			check(shed_count == 0, "room %d does not use the shed" % (index + 1))
+			check(slip_count == 0, "room %d does not use the slip" % (index + 1))
+			check(pass_count == 0, "room %d does not use the pass" % (index + 1))
+			check(twin_count == 0, "room %d does not use the twin" % (index + 1))
+			check(dwell_count == 0, "room %d does not use the dwell" % (index + 1))
+			check(lift_count == 0, "room %d does not use the lift" % (index + 1))
+			check(drop_count == 0, "room %d does not use the drop" % (index + 1))
+			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
+			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
+		elif index < 632:
+			check(quenching_count >= 1, "room %d depends on the quenching" % (index + 1))
+			check(carburizing_count == 0, "room %d does not use the carburizing" % (index + 1))
+			check(normalizing_count == 0, "room %d does not use the normalizing" % (index + 1))
 			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
 			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
 			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
@@ -4461,7 +4548,8 @@ func _test_rooms() -> void:
 			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
 			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
 		else:
-			check(quenching_count >= 1, "room %d depends on the quenching" % (index + 1))
+			check(carburizing_count >= 1, "room %d depends on the carburizing" % (index + 1))
+			check(quenching_count == 0, "room %d does not use the quenching" % (index + 1))
 			check(normalizing_count == 0, "room %d does not use the normalizing" % (index + 1))
 			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
 			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
@@ -8275,7 +8363,15 @@ func _test_game_object() -> void:
 	check(main._kind_for_key(KEY_F22) == Rules.Kind.FLUTING, "F22 stays the fluting beside the quenching")
 	check(main._kind_for_key(KEY_F21) == Rules.Kind.EMBOSSING, "F21 stays the embossing beside the quenching")
 	check(main._kind_for_key(KEY_F20) == Rules.Kind.PLANISHING, "F20 stays the planishing beside the quenching")
-	check(main._kind_for_key(KEY_F) == -1, "F stays a control beside the quenching")
+	check(main._kind_for_key(KEY_F37) == Rules.Kind.CARBURIZING, "F37 selects the carburizing")
+	check(main._key_label(Rules.Kind.CARBURIZING) == "F37", "carburizing key is F37")
+	check(Rules.KIND_NAME[Rules.Kind.CARBURIZING] == "Carburizing", "the tray labels the carburizing")
+	check(main._tray_count_line(Rules.Kind.CARBURIZING, 1) == "1 ahead", "the carburizing count reads 1 ahead")
+	check(main._key_label(Rules.Kind.CARBURIZING) != "F36", "carburizing does not take the quenching key")
+	check(main._key_label(Rules.Kind.CARBURIZING) != "F35", "carburizing does not take the normalizing key")
+	check(main._kind_for_key(KEY_F36) == Rules.Kind.QUENCHING, "F36 stays the quenching beside the carburizing")
+	check(main._kind_for_key(KEY_F35) == Rules.Kind.NORMALIZING, "F35 stays the normalizing beside the carburizing")
+	check(main._kind_for_key(KEY_F) == -1, "F stays a control beside the carburizing")
 	check(main._kind_for_key(KEY_COMMA) == Rules.Kind.TWIN, "comma stays on the twin beside the pass")
 	check(main._kind_for_key(KEY_MINUS) == Rules.Kind.ARM, "minus stays on the arm beside the pass")
 	check(main._kind_for_key(KEY_EQUAL) == Rules.Kind.DROP, "equals stays on the drop beside the pass")
@@ -8370,6 +8466,7 @@ func _test_game_object() -> void:
 	check(not main.is_unlocked(609), "room 609 stays locked until room 608 is cleared")
 	check(not main.is_unlocked(617), "room 617 stays locked until room 616 is cleared")
 	check(not main.is_unlocked(625), "room 625 stays locked until room 624 is cleared")
+	check(not main.is_unlocked(633), "room 633 stays locked until room 632 is cleared")
 	check(not main.testing_select(8), "locked room 9 cannot be selected")
 	check(main.testing_select(0), "room 1 can be selected")
 	var before: int = main.testing_tray(Rules.Kind.BELT)
@@ -8685,7 +8782,11 @@ func _test_game_object() -> void:
 			check(not main.is_unlocked(626), "room 626 stays locked until room 625 is cleared")
 		if index == 631:
 			check(main.is_unlocked(632), "clearing room 631 unlocks room 632")
-			check(not main.is_unlocked(633), "there is no room 633")
+			check(main.is_unlocked(633), "clearing room 632 unlocks room 633")
+			check(not main.is_unlocked(634), "room 634 stays locked until room 633 is cleared")
+		if index == 639:
+			check(main.is_unlocked(640), "clearing room 639 unlocks room 640")
+			check(not main.is_unlocked(641), "there is no room 641")
 	check(main.is_unlocked(72), "clearing room 71 unlocks room 72")
 	check(main.is_unlocked(80), "clearing room 79 unlocks room 80")
 	check(main.is_unlocked(88), "clearing room 87 unlocks room 88")
@@ -8821,8 +8922,10 @@ func _test_game_object() -> void:
 	check(main.is_unlocked(624), "clearing room 623 unlocks room 624")
 	check(main.is_unlocked(625), "clearing room 624 unlocks room 625")
 	check(main.is_unlocked(632), "clearing room 631 unlocks room 632")
-	check(not main.is_unlocked(633), "there is no room 633 to unlock")
-	check(not main.testing_select(632), "room select rejects an unknown room")
+	check(main.is_unlocked(633), "clearing room 632 unlocks room 633")
+	check(main.is_unlocked(640), "clearing room 639 unlocks room 640")
+	check(not main.is_unlocked(641), "there is no room 641 to unlock")
+	check(not main.testing_select(640), "room select rejects an unknown room")
 	_check_window(main)
 	main.queue_free()
 
@@ -9529,7 +9632,7 @@ func _check_window(main) -> void:
 	check(main.testing_select(103), "select the shed side bin to measure the window")
 	var shed_lay: Dictionary = main._layout()
 	var size: Vector2 = shed_lay.size
-	check(size.x == 1969.0 and size.y == 720.0, "the window is 1969 by 720 (%s)" % size)
+	check(size.x == 1995.0 and size.y == 720.0, "the window is 1995 by 720 (%s)" % size)
 	_check_tray_fits(shed_lay, "shed side bin")
 	var shed_tab: Rect2 = shed_lay.tabs[103]
 	check(shed_tab.position.y + shed_tab.size.y < (shed_lay.play as Rect2).position.y, "the shed room tab stays above the board")
@@ -10815,6 +10918,29 @@ func _check_window(main) -> void:
 	var quench_held_tab: Rect2 = quench_held_lay.tabs[631]
 	check(quench_held_tab.position.y + quench_held_tab.size.y < (quench_held_lay.play as Rect2).position.y, "the quenching hold tab stays above the board")
 	check(quench_tab.position.y + quench_tab.size.y < (quench_held_lay.play as Rect2).position.y, "the quenching step tab stays above the board beside the quenching hold")
+	check(main.testing_select(632), "select carburizing step to measure the carburizing window")
+	var carb_lay: Dictionary = main._layout()
+	_check_tray_fits(carb_lay, "carburizing step")
+	var carb_tab: Rect2 = carb_lay.tabs[632]
+	check(carb_tab.position.y + carb_tab.size.y < (carb_lay.play as Rect2).position.y, "the carburizing room tab stays above the board")
+	check(quench_tab.position.y + quench_tab.size.y < (carb_lay.play as Rect2).position.y, "the quenching step tab stays above the board beside the carburizing")
+	check(absf(carb_tab.size.y - 7.0) < 0.01, "the carburizing tab is 7 px tall (%s)" % carb_tab.size.y)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 64, "the eightieth wing fills row 64 and leaves zero seats")
+	check(main.testing_pickup(6, 1), "pickup returns the room 633 carburizing")
+	check(main.testing_tray(Rules.Kind.CARBURIZING) == 1, "room 633 tray holds one carburizing")
+	check(Rules.KIND_NAME[Rules.Kind.CARBURIZING] == "Carburizing", "room 633 tray labels the carburizing")
+	check(main._tray_count_line(Rules.Kind.CARBURIZING, 1) == "1 ahead", "room 633 tray shows 1 ahead")
+	check(main._key_label(Rules.Kind.CARBURIZING) == "F37", "room 633 tray shows the carburizing key")
+	check(main.testing_select(633), "select still carburizing to measure a six-row board")
+	var carb_still_lay: Dictionary = main._layout()
+	_check_tray_fits(carb_still_lay, "carburizing still")
+	check(float(carb_still_lay.cell) >= 15.0, "a six-row cell stays at least 15 px beside the carburizing (%s)" % carb_still_lay.cell)
+	check(main.testing_select(639), "select the carburizing hold to measure the window")
+	var carb_held_lay: Dictionary = main._layout()
+	_check_tray_fits(carb_held_lay, "carburizing held")
+	var carb_held_tab: Rect2 = carb_held_lay.tabs[639]
+	check(carb_held_tab.position.y + carb_held_tab.size.y < (carb_held_lay.play as Rect2).position.y, "the carburizing hold tab stays above the board")
+	check(carb_tab.position.y + carb_tab.size.y < (carb_held_lay.play as Rect2).position.y, "the carburizing step tab stays above the board beside the carburizing hold")
 	check(main.testing_select(472), "select ballpeen step again before the ballpeen pickup")
 	check(main.testing_pickup(3, 2), "pickup returns the room 473 ballpeen")
 	check(main.testing_tray(Rules.Kind.BALLPEEN) == 1, "room 473 tray holds one ballpeen")
@@ -10831,7 +10957,7 @@ func _check_window(main) -> void:
 	var ballpeen_held_tab: Rect2 = ballpeen_held_lay.tabs[479]
 	check(ballpeen_held_tab.position.y + ballpeen_held_tab.size.y < (ballpeen_held_lay.play as Rect2).position.y, "the ballpeen hold tab stays above the board")
 	check(ballpeen_tab.position.y + ballpeen_tab.size.y < (ballpeen_held_lay.play as Rect2).position.y, "the ballpeen step tab stays above the board beside the ballpeen hold")
-	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var footer_size: Vector2 = main.font.get_string_size(footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
 	var footer_w := footer_size.x
 	check(footer_w <= size.x - 48.0, "the footer fits the window (%s px)" % footer_w)
@@ -10868,9 +10994,12 @@ func _check_window(main) -> void:
 	var normalizing_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var normalizing_footer_w: float = main.font.get_string_size(normalizing_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 	check(normalizing_footer_w <= 1944.0 - 48.0, "the normalizing footer still fits in 1944 (%s px)" % normalizing_footer_w)
+	var quenching_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var quenching_footer_w: float = main.font.get_string_size(quenching_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+	check(quenching_footer_w <= 1969.0 - 48.0, "the quenching footer still fits in 1969 (%s px)" % quenching_footer_w)
 	check(footer_w > 600.0, "the footer stays readable (%s px)" % footer_w)
 	var tab_w: float = shed_lay.tabs[0].size.x
-	check(absf(tab_w - 184.9) < 0.01, "the room tab is 184.9 px wide (%s)" % tab_w)
+	check(absf(tab_w - 187.5) < 0.01, "the room tab is 187.5 px wide (%s)" % tab_w)
 	var worst := ""
 	var worst_w := 0.0
 	for room in Rooms.all():
@@ -10881,6 +11010,8 @@ func _check_window(main) -> void:
 			worst_w = width
 			worst = label
 	check(worst_w <= tab_w, "the room strip fits %s (%s px in %s)" % [worst, worst_w, tab_w])
+	check(worst == "486  Straightpeen Scrap", "the widest label is still 486 Straightpeen Scrap (%s)" % worst)
+	check(absf(worst_w - 115.0) < 0.01, "the widest label is still 115 px (%s)" % worst_w)
 
 
 func _check_tray_fits(lay: Dictionary, label: String) -> void:
@@ -10953,6 +11084,7 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 	var saw_tempering := false
 	var saw_annealing := false
 	var saw_quenching := false
+	var saw_carburizing := false
 	var saw_normalizing := false
 	for slot in lay.tray:
 		var rect: Rect2 = slot.rect
@@ -11088,6 +11220,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 			saw_tempering = true
 		if int(slot.kind) == Rules.Kind.ANNEALING:
 			saw_annealing = true
+		if int(slot.kind) == Rules.Kind.CARBURIZING:
+			saw_carburizing = true
 		if int(slot.kind) == Rules.Kind.QUENCHING:
 			saw_quenching = true
 		if int(slot.kind) == Rules.Kind.NORMALIZING:
@@ -11164,6 +11298,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 		check(saw_straightpeen, "the straightpeen tray slot is on the straightpeen room")
 	elif label.begins_with("raising"):
 		check(saw_raising, "the raising tray slot is on the raising room")
+	elif label.begins_with("carburizing"):
+		check(saw_carburizing, "the carburizing tray slot is on the carburizing room")
 	elif label.begins_with("quenching"):
 		check(saw_quenching, "the quenching tray slot is on the quenching room")
 	elif label.begins_with("normalizing"):
@@ -30285,3 +30421,259 @@ func _test_wing79_lessons() -> void:
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.QUENCHING, Rules.Kind.ANNEALING)).quota_ok, "quenching hold's annealing misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.QUENCHING, Rules.Kind.NORMALIZING)).quota_ok, "quenching hold's normalizing misses because it sends the ore behind onto the plate bin, so the ore does not stay in the kiln")
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.QUENCHING, Rules.Kind.SETT)).quota_ok, "quenching hold's sett misses because it does not step the ore through the second behind source, so the ore does not reach the plate bin")
+
+func _test_carburizing_splits_forward_and_left() -> void:
+	var open := {
+		"id": 0, "name": "open carburizing", "blurb": "", "rule": "", "w": 8, "h": 8,
+		"sources": [Rooms.source(4, 2, Rules.Dir.EAST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(4, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(6, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(5, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(5, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(5, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var sent := World.simulate(open, [Rooms.piece(Rules.Kind.CARBURIZING, 5, 2, Rules.Dir.WEST)], 8)
+	var upsetting := World.simulate(open, [Rooms.piece(Rules.Kind.UPSETTING, 5, 2, Rules.Dir.WEST)], 8)
+	var embossing := World.simulate(open, [Rooms.piece(Rules.Kind.EMBOSSING, 5, 2, Rules.Dir.WEST)], 8)
+	var hardie := World.simulate(open, [Rooms.piece(Rules.Kind.HARDIE, 5, 2, Rules.Dir.WEST)], 8)
+	check(_trace(sent) == "5:4,2:0|5:5,3:1", "an open carburizing sends the waiter forward and the arrival left, got %s" % _trace(sent))
+	check(_trace(upsetting) == "5:4,2:0|5:5,3:1", "an open upsetting shares the forward and left lane and does not take a third source")
+	check(_trace(embossing) == "5:4,2:0|5:5,3:1", "an open embossing shares the forward and left lane and does not take a second source")
+	check(_trace(hardie) == "5:4,2:0|5:5,3:1", "an open hardie shares the forward and left lane and does not step the arrival through a source")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.CHASING, 5, 2, Rules.Dir.WEST)], 8)) == "5:6,2:0|5:5,1:1", "an open chasing keeps the behind and right lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.QUENCHING, 5, 2, Rules.Dir.WEST)], 8)) == "5:5,3:0|5:6,2:1", "an open quenching keeps the left and behind lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.NORMALIZING, 5, 2, Rules.Dir.WEST)], 8)) == "5:6,2:0|5:5,1:1", "an open normalizing keeps the behind and right lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.ANNEALING, 5, 2, Rules.Dir.WEST)], 8)) == "5:5,1:0|5:4,2:1", "an open annealing keeps the right and forward lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.TEMPERING, 5, 2, Rules.Dir.WEST)], 8)) == "5:6,2:0|5:4,2:1", "an open tempering keeps the behind and forward lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.SOLDERING, 5, 2, Rules.Dir.WEST)], 8)) == "5:4,2:0|5:6,2:1", "an open soldering keeps the forward and behind lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.WELDING, 5, 2, Rules.Dir.WEST)], 8)) == "5:5,3:0|5:5,1:1", "an open welding keeps the left and right lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.BRAZING, 5, 2, Rules.Dir.WEST)], 8)) == "5:5,1:0|5:5,3:1", "an open brazing keeps the right and left lane")
+	var step := {
+		"id": 0, "name": "carburizing step lane", "blurb": "", "rule": "", "w": 8, "h": 8,
+		"sources": [
+			Rooms.source(5, 2, Rules.Dir.EAST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(4, 2, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(3, 2, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(6, 3, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(6, 4, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(6, 5, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(2, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(6, 6, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var stepped := World.simulate(step, [Rooms.piece(Rules.Kind.CARBURIZING, 6, 2, Rules.Dir.WEST)], 8)
+	var again := World.simulate(step, [Rooms.piece(Rules.Kind.CARBURIZING, 6, 2, Rules.Dir.WEST)], 16)
+	check(_trace(stepped) == "5:2,2:0|5:6,6:1", "a carburizing steps the waiter through three forward sources and the arrival through three left sources, got %s" % _trace(stepped))
+	check(_trace(again) == "5:2,2:0|5:6,6:1|13:2,2:0|13:6,6:1", "the stepped carburizing repeats on the next pair, got %s" % _trace(again))
+	for kind in [Rules.Kind.UPSETTING, Rules.Kind.EMBOSSING, Rules.Kind.HARDIE, Rules.Kind.CHASING, Rules.Kind.QUENCHING, Rules.Kind.NORMALIZING, Rules.Kind.ANNEALING, Rules.Kind.TEMPERING, Rules.Kind.SOLDERING, Rules.Kind.WELDING, Rules.Kind.BRAZING]:
+		var held := World.simulate(step, [Rooms.piece(kind, 6, 2, Rules.Dir.WEST)], 8)
+		check(_trace(held).is_empty() and held.world.machines[Vector2i(6, 2)].hold == Rules.Mat.ORE and int(held.world.sources[0].pending) == Rules.Mat.INGOT, "%s holds on the carburizing stepped lane" % Rules.KIND_NAME[kind])
+	var lone := {
+		"id": 0, "name": "lone carburizing", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(0, 1, Rules.Dir.EAST, [Rules.Mat.ORE], 4)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var stayed := World.simulate(lone, [Rooms.piece(Rules.Kind.CARBURIZING, 1, 1, Rules.Dir.WEST)], 3)
+	check(stayed.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and stayed.trace.is_empty(), "a lone carburizing ore stays")
+	var same := {
+		"id": 0, "name": "same carburizing", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(0, 1, Rules.Dir.EAST, [Rules.Mat.ORE, Rules.Mat.ORE], 1)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var kept := World.simulate(same, [Rooms.piece(Rules.Kind.CARBURIZING, 1, 1, Rules.Dir.WEST)], 6)
+	check(kept.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and int(kept.world.sources[0].pending) == Rules.Mat.ORE, "the same material does not release a carburizing")
+	var east := {
+		"id": 0, "name": "east carburizing", "blurb": "", "rule": "", "w": 8, "h": 8,
+		"sources": [Rooms.source(4, 2, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(4, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(5, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var faced := World.simulate(east, [Rooms.piece(Rules.Kind.CARBURIZING, 3, 2, Rules.Dir.EAST)], 8)
+	var faced_up := World.simulate(east, [Rooms.piece(Rules.Kind.UPSETTING, 3, 2, Rules.Dir.EAST)], 8)
+	check(_trace(faced) == "5:4,2:0|5:3,1:1", "an east carburizing still sends the waiter forward and the arrival left, got %s" % _trace(faced))
+	check(_trace(faced_up) == "5:4,2:0|5:3,1:1", "an east upsetting shares the forward and left lane")
+	check(_trace(World.simulate(east, [Rooms.piece(Rules.Kind.QUENCHING, 3, 2, Rules.Dir.EAST)], 8)) == "5:3,1:0|5:2,2:1", "an east quenching keeps the left and behind lane")
+	check(_trace(World.simulate(east, [Rooms.piece(Rules.Kind.NORMALIZING, 3, 2, Rules.Dir.EAST)], 8)) == "5:2,2:0|5:3,3:1", "an east normalizing keeps the behind and right lane")
+	check(_trace(World.simulate(east, [Rooms.piece(Rules.Kind.ANNEALING, 3, 2, Rules.Dir.EAST)], 8)) == "5:3,3:0|5:4,2:1", "an east annealing keeps the right and forward lane")
+
+
+func _test_carburizing_refuses_left_right_and_behind() -> void:
+	var left_side := {
+		"id": 0, "name": "left", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 2, Rules.Dir.NORTH, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(0, 1, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var belt_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.WEST)], 4)
+	var board_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.CARBURIZING, 1, 1, Rules.Dir.WEST)], 4)
+	check(int(belt_left.counts[Rules.Mat.PLATE]) == 3, "a belt accepts a plate from the left")
+	check(int(board_left.counts[Rules.Mat.PLATE]) == 0 and int(board_left.world.sources[0].pending) == Rules.Mat.PLATE, "a carburizing refuses a plate from the left")
+	var right_side := {
+		"id": 0, "name": "right", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 0, Rules.Dir.SOUTH, [Rules.Mat.INGOT], 1)],
+		"sinks": [Rooms.sink(0, 1, [Rules.Mat.INGOT])],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var belt_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.WEST)], 4)
+	var board_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.CARBURIZING, 1, 1, Rules.Dir.WEST)], 4)
+	check(int(belt_right.counts[Rules.Mat.INGOT]) == 3, "a belt accepts an ingot from the right")
+	check(int(board_right.counts[Rules.Mat.INGOT]) == 0 and int(board_right.world.sources[0].pending) == Rules.Mat.INGOT, "a carburizing refuses an ingot from the right")
+	var behind := {
+		"id": 0, "name": "behind", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(0, 1, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var belt_behind := World.simulate(behind, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.WEST)], 4)
+	var board_behind := World.simulate(behind, [Rooms.piece(Rules.Kind.CARBURIZING, 1, 1, Rules.Dir.WEST)], 4)
+	check(int(belt_behind.counts[Rules.Mat.PLATE]) == 3, "a belt accepts a plate from behind")
+	check(int(board_behind.counts[Rules.Mat.PLATE]) == 0 and int(board_behind.world.sources[0].pending) == Rules.Mat.PLATE, "a carburizing refuses a plate from behind")
+
+
+func _test_carburizing_blocked_does_not_spill() -> void:
+	var third_bin := {
+		"id": 0, "name": "blocked carburizing", "blurb": "", "rule": "", "w": 6, "h": 5,
+		"sources": [
+			Rooms.source(3, 2, Rules.Dir.EAST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(2, 2, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(1, 2, [Rules.Mat.PLATE]),
+			Rooms.sink(4, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(4, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(5, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(0, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var blocked := World.simulate(third_bin, [Rooms.piece(Rules.Kind.CARBURIZING, 4, 2, Rules.Dir.WEST)], 8)
+	var spilled := World.simulate(third_bin, [Rooms.piece(Rules.Kind.QUENCHING, 4, 2, Rules.Dir.WEST)], 8)
+	check(_trace(blocked).is_empty() and blocked.world.machines[Vector2i(4, 2)].hold == Rules.Mat.ORE and int(blocked.world.sources[0].pending) == Rules.Mat.INGOT, "a blocked third forward exit leaves both items in place")
+	check(_trace(spilled) == "5:4,3:0|5:5,2:1", "a quenching spills the pair the carburizing holds, got %s" % _trace(spilled))
+
+
+func _test_wing80_lessons() -> void:
+	var wrong_kinds := [
+		Rules.Kind.BELT, Rules.Kind.DWELL, Rules.Kind.TWIN, Rules.Kind.PASS, Rules.Kind.SLIP,
+		Rules.Kind.SHED, Rules.Kind.HOOK, Rules.Kind.RAKE, Rules.Kind.HOE, Rules.Kind.HARROW,
+		Rules.Kind.FLATTER, Rules.Kind.PUNCH, Rules.Kind.THROAT, Rules.Kind.FULLER, Rules.Kind.DRIFT,
+		Rules.Kind.SWAGE, Rules.Kind.HARDIE, Rules.Kind.GAUGE, Rules.Kind.TRASHBOARD, Rules.Kind.BRIDLE,
+		Rules.Kind.JOINTER, Rules.Kind.WREST, Rules.Kind.SHIN, Rules.Kind.FROG, Rules.Kind.SOLE,
+		Rules.Kind.HAKE, Rules.Kind.BEAM, Rules.Kind.CLEVIS, Rules.Kind.STILT, Rules.Kind.HEEL,
+		Rules.Kind.SLADE, Rules.Kind.LANDSIDE, Rules.Kind.MOLDBOARD, Rules.Kind.COULTER, Rules.Kind.SHARE,
+		Rules.Kind.FORK, Rules.Kind.PRONG, Rules.Kind.SETT, Rules.Kind.BOLSTER, Rules.Kind.SNAP,
+		Rules.Kind.ANVIL, Rules.Kind.SLEDGE, Rules.Kind.BREAST, Rules.Kind.BICK, Rules.Kind.PRITCHEL,
+		Rules.Kind.MANDREL, Rules.Kind.STAKE, Rules.Kind.CREASER, Rules.Kind.ROUNDER, Rules.Kind.HEADER,
+		Rules.Kind.CROSSPEEN, Rules.Kind.SETHAMMER, Rules.Kind.BALLPEEN, Rules.Kind.STRAIGHTPEEN,
+		Rules.Kind.RAISING, Rules.Kind.PLANISHING, Rules.Kind.EMBOSSING, Rules.Kind.FLUTING,
+		Rules.Kind.CHASING, Rules.Kind.SINKING, Rules.Kind.UPSETTING, Rules.Kind.DRAWING,
+		Rules.Kind.SCARFING, Rules.Kind.SHOULDERING, Rules.Kind.RIVETING, Rules.Kind.WELDING,
+		Rules.Kind.BRAZING, Rules.Kind.SOLDERING, Rules.Kind.TEMPERING, Rules.Kind.ANNEALING,
+		Rules.Kind.NORMALIZING, Rules.Kind.QUENCHING,
+	]
+	for index in range(632, 640):
+		var room: Dictionary = Rooms.all()[index]
+		var solved: Dictionary = World.simulate(room, room.solution)
+		check(solved.quota_ok and solved.error == "", "room %d carburizing clears (%s)" % [room.id, solved.text])
+		for kind in wrong_kinds:
+			var missed: Dictionary = World.simulate(room, _swap_kind(room.solution, Rules.Kind.CARBURIZING, kind))
+			check(not missed.quota_ok, "%s misses room %d (%s)" % [Rules.KIND_NAME[kind], room.id, missed.text])
+	var still: Dictionary = Rooms.all()[633]
+	var belt_still: Dictionary = World.simulate(still, _swap_kind(still.solution, Rules.Kind.CARBURIZING, Rules.Kind.BELT), 2)
+	check(belt_still.world.machines[Vector2i(2, 1)].hold < 0 and int(belt_still.world.sources[0].pending) == Rules.Mat.ORE, "still carburizing's belt leaves the first ore on the source")
+	var seat: Dictionary = Rooms.all()[634]
+	var parked := []
+	for piece in seat.solution:
+		if int(piece.kind) != Rules.Kind.CARBURIZING:
+			parked.append(piece)
+	parked.append(Rooms.piece(Rules.Kind.CARBURIZING, 0, 5, Rules.Dir.WEST))
+	var left: Dictionary = World.simulate(seat, parked)
+	check(not left.quota_ok, "leaving the seat carburizing parked misses (%s)" % left.text)
+	var gate: Dictionary = Rooms.all()[635]
+	var gate_run: Dictionary = World.simulate(gate, gate.solution)
+	check(int(gate_run.counts[Rules.Mat.INGOT]) == 59 and int(gate_run.counts[Rules.Mat.PLATE]) == 60, "carburizing gate is the one-tick pair (%s)" % gate_run.text)
+	var two: Dictionary = Rooms.all()[636]
+	var one := []
+	for piece in two.solution:
+		if int(piece.x) < 8:
+			one.append(piece)
+	var lane: Dictionary = World.simulate(two, one)
+	check(int(lane.counts[Rules.Mat.INGOT]) == 59 and int(lane.counts[Rules.Mat.PLATE]) == 60 and not lane.success, "one carburizing lane is half of two carburizings (%s)" % lane.text)
+	var scrap: Dictionary = Rooms.all()[637]
+	var scrap_run: Dictionary = World.simulate(scrap, scrap.solution)
+	check(int(scrap_run.discarded) > 0 and int(scrap_run.counts[Rules.Mat.INGOT]) == 29 and int(scrap_run.counts[Rules.Mat.PLATE]) == 30, "carburizing scrap discards the extra stream (%s)" % scrap_run.text)
+	var bin: Dictionary = Rooms.all()[638]
+	var lower := []
+	for piece in bin.solution:
+		if int(piece.x) != 8 or int(piece.y) != 2:
+			lower.append(piece)
+	var stream: Dictionary = World.simulate(bin, lower)
+	check(int(stream.counts[Rules.Mat.INGOT]) == 0 and int(stream.counts[Rules.Mat.PLATE]) == 30 and not stream.success, "the lower stream is not the carburizing bin quota (%s)" % stream.text)
+	var pressed: Dictionary = World.simulate(bin, [
+		Rooms.piece(Rules.Kind.CARBURIZING, 8, 2, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.KILN, 4, 2, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.BELT, 3, 2, Rules.Dir.NORTH),
+		Rooms.piece(Rules.Kind.BELT, 2, 2, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.BELT, 3, 1, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.PRESS, 4, 1, Rules.Dir.EAST),
+	])
+	check(int(pressed.counts[Rules.Mat.INGOT]) == 0 and int(pressed.counts[Rules.Mat.PLATE]) == 118 and not pressed.success, "pressing every ingot misses the carburizing bin (%s)" % pressed.text)
+	var held_room: Dictionary = Rooms.all()[639]
+	var waiting: Dictionary = World.simulate(held_room, held_room.solution, 2)
+	var leaving: Dictionary = World.simulate(held_room, held_room.solution, 3)
+	var finished: Dictionary = World.simulate(held_room, held_room.solution)
+	var belt_early: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.BELT), 2)
+	check(waiting.world.machines[Vector2i(7, 1)].hold == Rules.Mat.ORE and waiting.trace.is_empty(), "carburizing hold keeps the first ore through the empty tick")
+	check(leaving.world.machines[Vector2i(7, 1)].hold < 0 and _trace(leaving) == "3:7,5:2", "carburizing hold leaves on the arrival tick and the cell is empty, got %s" % _trace(leaving))
+	check(belt_early.world.machines[Vector2i(2, 1)].hold < 0 and int(belt_early.world.sources[0].pending) == Rules.Mat.ORE, "a belt refuses the ahead arrival, so the first ore stays on the source")
+	check(int(finished.counts[Rules.Mat.INGOT]) == 29 and int(finished.counts[Rules.Mat.PLATE]) == 30, "carburizing hold feeds the kiln and the plate bin (%s)" % finished.text)
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.CHASING)).quota_ok, "carburizing hold's chasing misses because it sends the ore behind off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.BALLPEEN)).quota_ok, "carburizing hold's ballpeen misses because it sends the ore behind off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.FLUTING)).quota_ok, "carburizing hold's fluting misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.ROUNDER)).quota_ok, "carburizing hold's rounder misses because it does not step the ore through the second left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.STAKE)).quota_ok, "carburizing hold's stake misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.EMBOSSING)).quota_ok, "carburizing hold's embossing misses because it does not step the ore through the second forward source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.PLANISHING)).quota_ok, "carburizing hold's planishing misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.SNAP)).quota_ok, "carburizing hold's snap misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.RAISING)).quota_ok, "carburizing hold's raising misses because it does not step the ore through the second left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.HARDIE)).quota_ok, "carburizing hold's hardie misses because it does not step the ore through the second forward source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.STRAIGHTPEEN)).quota_ok, "carburizing hold's straightpeen misses because it does not step the ore through the second forward source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.GAUGE)).quota_ok, "carburizing hold's gauge misses because it does not step the ore through the second forward source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.SETHAMMER)).quota_ok, "carburizing hold's sethammer misses because it sends the ore behind off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.BICK)).quota_ok, "carburizing hold's bick misses because it sends the ore behind off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.BREAST)).quota_ok, "carburizing hold's breast misses because it sends the ore behind off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.CROSSPEEN)).quota_ok, "carburizing hold's crosspeen misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.HEADER)).quota_ok, "carburizing hold's header misses because it does not step the ore through the second left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.CREASER)).quota_ok, "carburizing hold's creaser misses because it does not step the ore through the second forward source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.ANVIL)).quota_ok, "carburizing hold's anvil misses because it does not step the ore through the second forward source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.PUNCH)).quota_ok, "carburizing hold's punch misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.MANDREL)).quota_ok, "carburizing hold's mandrel misses because it does not step the ore through the second left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.PRITCHEL)).quota_ok, "carburizing hold's pritchel misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.SINKING)).quota_ok, "carburizing hold's sinking misses because it does not step the ore through the third left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.UPSETTING)).quota_ok, "carburizing hold's upsetting misses because it does not step the ore through the third forward source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.SCARFING)).quota_ok, "carburizing hold's scarfing misses because it does not step the ore through the third forward source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.DRAWING)).quota_ok, "carburizing hold's drawing misses because it does not step the ore through the third left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.SHOULDERING)).quota_ok, "carburizing hold's shouldering misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.RIVETING)).quota_ok, "carburizing hold's riveting misses because it sends the ore behind off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.WELDING)).quota_ok, "carburizing hold's welding misses because it does not step the ore through the third left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.BRAZING)).quota_ok, "carburizing hold's brazing misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.SOLDERING)).quota_ok, "carburizing hold's soldering misses because it does not step the ore through the third forward source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.TEMPERING)).quota_ok, "carburizing hold's tempering misses because it sends the ore behind off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.ANNEALING)).quota_ok, "carburizing hold's annealing misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.NORMALIZING)).quota_ok, "carburizing hold's normalizing misses because it sends the ore behind off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.QUENCHING)).quota_ok, "carburizing hold's quenching misses because it sends the ore left onto the plate bin, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.CARBURIZING, Rules.Kind.SETT)).quota_ok, "carburizing hold's sett misses because it sends the ore behind off the board, so the ore does not stay in the kiln")
