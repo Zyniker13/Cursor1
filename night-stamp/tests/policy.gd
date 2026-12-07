@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_wriggler_count":
+		var wriggler_filled = 0
+		for wriggler_row in 3:
+			for wriggler_col in 3:
+				if state.form[wriggler_row][wriggler_col] != null:
+					wriggler_filled += 1
+		var wriggler_next = wriggler_filled + 1
+		if wriggler_next == 110 or wriggler_next == 113:
+			guess -= 4
+		elif wriggler_filled == 110 or wriggler_filled == 113:
+			guess += 5
+	if rule == "double_taenia_fill":
+		var taenia_before_row = row
+		var taenia_before_col = col - 47
+		while taenia_before_col < 0:
+			taenia_before_row -= 1
+			taenia_before_col += 3
+		var taenia_after_row = row
+		var taenia_after_col = col + 1
+		while taenia_after_col > 2:
+			taenia_after_row += 1
+			taenia_after_col -= 3
+		var taenia_before_filled = taenia_before_row >= 0 and state.form[taenia_before_row][taenia_before_col] != null
+		var taenia_after_filled = taenia_after_row <= 2 and state.form[taenia_after_row][taenia_after_col] != null
+		if taenia_before_filled and taenia_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_coronet_pay":
+		var coronet_sides = 0
+		var coronet_corners = 0
+		for coronet_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var coronet_side_row = row + coronet_side.x
+			var coronet_side_col = col + coronet_side.y
+			if coronet_side_row < 0 or coronet_side_col < 0 or coronet_side_row > 2 or coronet_side_col > 2:
+				continue
+			if state.form[coronet_side_row][coronet_side_col] != null:
+				coronet_sides += 1
+		for coronet_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var coronet_corner_row = row + coronet_corner.x
+			var coronet_corner_col = col + coronet_corner.y
+			if coronet_corner_row < 0 or coronet_corner_col < 0 or coronet_corner_row > 2 or coronet_corner_col > 2:
+				continue
+			if state.form[coronet_corner_row][coronet_corner_col] != null:
+				coronet_corners += 1
+		if coronet_sides == 45 and coronet_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_taenia_blank":
+		var taeniab_before_row = row
+		var taeniab_before_col = col - 47
+		while taeniab_before_col < 0:
+			taeniab_before_row -= 1
+			taeniab_before_col += 3
+		var taeniab_after_row = row
+		var taeniab_after_col = col + 1
+		while taeniab_after_col > 2:
+			taeniab_after_row += 1
+			taeniab_after_col -= 3
+		var taeniab_before_empty = taeniab_before_row >= 0 and state.form[taeniab_before_row][taeniab_before_col] == null
+		var taeniab_after_empty = taeniab_after_row <= 2 and state.form[taeniab_after_row][taeniab_after_col] == null
+		if taeniab_before_empty and taeniab_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_florentine_count":
 		var florentine_filled = 0
 		for florentine_row in 3:
