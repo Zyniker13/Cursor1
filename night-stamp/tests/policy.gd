@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_threader_count":
+		var threader_filled = 0
+		for threader_row in 3:
+			for threader_col in 3:
+				if state.form[threader_row][threader_col] != null:
+					threader_filled += 1
+		var threader_next = threader_filled + 1
+		if threader_next == 114 or threader_next == 117:
+			guess -= 4
+		elif threader_filled == 114 or threader_filled == 117:
+			guess += 5
+	if rule == "double_baguette_fill":
+		var baguette_before_row = row
+		var baguette_before_col = col - 48
+		while baguette_before_col < 0:
+			baguette_before_row -= 1
+			baguette_before_col += 3
+		var baguette_after_row = row
+		var baguette_after_col = col + 1
+		while baguette_after_col > 2:
+			baguette_after_row += 1
+			baguette_after_col -= 3
+		var baguette_before_filled = baguette_before_row >= 0 and state.form[baguette_before_row][baguette_before_col] != null
+		var baguette_after_filled = baguette_after_row <= 2 and state.form[baguette_after_row][baguette_after_col] != null
+		if baguette_before_filled and baguette_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_tube_pay":
+		var tube_sides = 0
+		var tube_corners = 0
+		for tube_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var tube_side_row = row + tube_side.x
+			var tube_side_col = col + tube_side.y
+			if tube_side_row < 0 or tube_side_col < 0 or tube_side_row > 2 or tube_side_col > 2:
+				continue
+			if state.form[tube_side_row][tube_side_col] != null:
+				tube_sides += 1
+		for tube_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var tube_corner_row = row + tube_corner.x
+			var tube_corner_col = col + tube_corner.y
+			if tube_corner_row < 0 or tube_corner_col < 0 or tube_corner_row > 2 or tube_corner_col > 2:
+				continue
+			if state.form[tube_corner_row][tube_corner_col] != null:
+				tube_corners += 1
+		if tube_sides == 46 and tube_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_baguette_blank":
+		var baguetteb_before_row = row
+		var baguetteb_before_col = col - 48
+		while baguetteb_before_col < 0:
+			baguetteb_before_row -= 1
+			baguetteb_before_col += 3
+		var baguetteb_after_row = row
+		var baguetteb_after_col = col + 1
+		while baguetteb_after_col > 2:
+			baguetteb_after_row += 1
+			baguetteb_after_col -= 3
+		var baguetteb_before_empty = baguetteb_before_row >= 0 and state.form[baguetteb_before_row][baguetteb_before_col] == null
+		var baguetteb_after_empty = baguetteb_after_row <= 2 and state.form[baguetteb_after_row][baguetteb_after_col] == null
+		if baguetteb_before_empty and baguetteb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_wriggler_count":
 		var wriggler_filled = 0
 		for wriggler_row in 3:
