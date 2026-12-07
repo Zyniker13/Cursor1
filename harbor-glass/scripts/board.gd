@@ -391,6 +391,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_scoinson(at, rot)
 		"lining":
 			_draw_lining(at, rot)
+		"backband":
+			_draw_backband(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2741,6 +2743,38 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_backband(at: Vector2i, rot: int) -> void:
+	# A strip behind the lining. Dry marks sit on the facing and the next
+	# counterclockwise heading. Flooded marks sit on every heading except that
+	# counterclockwise one.
+	var center := _center(at)
+	var facing := Tracer.backband_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.34, cell * -0.22), center + Vector2(cell * 0.34, cell * -0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.34, cell * 0.22), center + Vector2(cell * 0.34, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.34, cell * -0.22), center + Vector2(cell * -0.34, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.34, cell * -0.22), center + Vector2(cell * 0.34, cell * 0.22), mark, 2.0)
+	_backband_tick(center, facing, mark)
+	if flooded:
+		_backband_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_backband_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_backband_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _backband_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.38, center + outward * cell * 0.48, mark, 2.0)
 
 func _draw_lining(at: Vector2i, rot: int) -> void:
 	# An inner board. Dry marks sit on the facing and the next counterclockwise

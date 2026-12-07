@@ -192,6 +192,8 @@ func _run() -> void:
 	test_scoinson_book()
 	test_lining_rule()
 	test_lining_book()
+	test_backband_rule()
+	test_backband_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -423,7 +425,8 @@ func test_charts() -> void:
 	check(Charts.scontion().size() == 8, "scontion adds eight charts")
 	check(Charts.scoinson().size() == 8, "scoinson adds eight charts")
 	check(Charts.lining().size() == 8, "lining adds eight charts")
-	check(book.size() == 686, "six hundred eighty-six charts")
+	check(Charts.backband().size() == 8, "backband adds eight charts")
+	check(book.size() == 694, "six hundred ninety-four charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -593,6 +596,8 @@ func test_charts() -> void:
 	check(str(book[677]["id"]) == "678" and str(book[677]["title"]) == "The Scoinson Line", "chart 678 stays the scoinson capstone")
 	check(str(book[678]["title"]) == "The Dry Lining", "chart 679 opens the lining")
 	check(str(book[685]["id"]) == "686" and str(book[685]["title"]) == "The Lining Line", "chart 686 stays the lining capstone")
+	check(str(book[686]["title"]) == "The Dry Backband", "chart 687 opens the backband")
+	check(str(book[693]["id"]) == "694" and str(book[693]["title"]) == "The Backband Line", "chart 694 stays the backband capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -15158,6 +15163,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.scoinson_passes(rot, dir)
 		"lining":
 			return Tracer.lining_passes(rot, dir)
+		"backband":
+			return Tracer.backband_passes(rot, dir)
 		_:
 			return false
 
@@ -18792,6 +18799,260 @@ func _expect_scoinson_miss(chart: Dictionary, piece_id: String, kind: String, ro
 	var copy: Dictionary = chart.duplicate(true)
 	_retarget(copy, piece_id, kind, rot)
 	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func test_backband_rule() -> void:
+	check(Tracer.backband_passes(0, "S") and Tracer.backband_passes(0, "E") and not Tracer.backband_passes(0, "N") and not Tracer.backband_passes(0, "W"), "a dry south backband passes south and east and stops north and west")
+	check(Tracer.backband_passes(90, "W") and Tracer.backband_passes(90, "S") and not Tracer.backband_passes(90, "N") and not Tracer.backband_passes(90, "E"), "one click faces the dry backband west and only west and south pass")
+	check(Tracer.backband_flood_passes(0, "N") and Tracer.backband_flood_passes(0, "S") and Tracer.backband_flood_passes(0, "W") and not Tracer.backband_flood_passes(0, "E"), "a flooded south backband passes north, south, and west and stops east")
+	check(Tracer.backband_flood_passes(90, "W") and Tracer.backband_flood_passes(90, "N") and Tracer.backband_flood_passes(90, "E") and not Tracer.backband_flood_passes(90, "S"), "one click faces the flooded backband west and west, north, and east pass")
+	check(not (Tracer.backband_passes(180, "S") and Tracer.backband_passes(180, "E")), "a dry north backband does not pass the south pair")
+	check(Tracer.lining_passes(0, "W") and not Tracer.backband_passes(0, "W") and Tracer.backband_passes(0, "E") and not Tracer.lining_passes(0, "E"), "a dry west lining misses the south backband")
+	check(Tracer.lining_flood_passes(0, "E") and not Tracer.backband_flood_passes(0, "E") and Tracer.backband_flood_passes(0, "S") and not Tracer.lining_flood_passes(0, "S"), "a flooded west lining misses the south backband")
+	check(Tracer.lining_passes(270, "S") and Tracer.lining_passes(270, "E") and not Tracer.lining_passes(270, "N") and Tracer.lining_flood_passes(270, "N") and Tracer.lining_flood_passes(270, "S") and Tracer.lining_flood_passes(270, "W") and not Tracer.lining_flood_passes(270, "E"), "a south lining matches both backband masks")
+	check(Tracer.scoinson_passes(0, "N") and not Tracer.backband_passes(0, "N") and Tracer.backband_passes(0, "S") and not Tracer.scoinson_passes(0, "S"), "a dry north scoinson misses the south backband")
+	check(Tracer.scoinson_flood_passes(0, "E") and not Tracer.backband_flood_passes(0, "E") and Tracer.backband_flood_passes(0, "W") and not Tracer.scoinson_flood_passes(0, "W"), "a flooded north scoinson misses the south backband")
+	check(Tracer.scoinson_passes(270, "W") and not Tracer.backband_passes(0, "W") and Tracer.scoinson_flood_passes(270, "E") and not Tracer.backband_flood_passes(0, "E"), "a west scoinson misses both backband masks")
+	check(Tracer.scoinson_passes(180, "S") and Tracer.scoinson_passes(180, "E") and not Tracer.scoinson_passes(180, "N") and Tracer.scoinson_flood_passes(180, "N") and Tracer.scoinson_flood_passes(180, "S") and Tracer.scoinson_flood_passes(180, "W") and not Tracer.scoinson_flood_passes(180, "E"), "a south scoinson matches both backband masks")
+	check(Tracer.torus_passes(0, "S") and Tracer.torus_passes(0, "E") and not Tracer.torus_passes(0, "N") and not Tracer.torus_passes(0, "W"), "a dry torus shares south and east and stays shut under water")
+	check(Tracer.cymatium_passes(0, "S") and Tracer.cymatium_passes(0, "E") and not Tracer.cymatium_passes(0, "N") and Tracer.cymatium_flood_passes(0, "N") and Tracer.cymatium_flood_passes(0, "E") and not Tracer.cymatium_flood_passes(0, "S") and Tracer.backband_flood_passes(0, "S"), "a dry cymatium shares south and east and a flooded cymatium passes north and east")
+	check(Tracer.regula_passes(0, "S") and Tracer.regula_passes(0, "E") and not Tracer.regula_passes(0, "N") and Tracer.regula_flood_passes(0, "N") and Tracer.regula_flood_passes(0, "W") and not Tracer.regula_flood_passes(0, "S") and Tracer.backband_flood_passes(0, "S"), "a dry regula shares south and east and a flooded regula passes north and west")
+	check(Tracer.apophyge_passes(0, "S") and Tracer.apophyge_passes(0, "E") and not Tracer.apophyge_passes(0, "N") and Tracer.apophyge_flood_passes(0, "S") and not Tracer.apophyge_flood_passes(0, "N") and Tracer.backband_flood_passes(0, "N"), "a dry apophyge shares south and east and a flooded apophyge passes south and west")
+	check(Tracer.plinth_passes(0, "S") and Tracer.plinth_passes(0, "E") and not Tracer.plinth_passes(0, "W") and Tracer.plinth_flood_passes(0, "N") and Tracer.plinth_flood_passes(0, "S") and not Tracer.plinth_flood_passes(0, "W") and Tracer.backband_flood_passes(0, "W"), "a dry plinth shares south and east and a flooded plinth passes north and south")
+	check(Tracer.mutule_passes(0, "S") and Tracer.mutule_passes(0, "E") and not Tracer.mutule_passes(0, "N") and Tracer.mutule_flood_passes(0, "E") and not Tracer.backband_flood_passes(0, "E") and Tracer.backband_flood_passes(0, "N"), "a dry mutule shares south and east and a flooded mutule passes east, south, and west")
+	check(not Tracer.billet_passes(0, "S") and not Tracer.billet_passes(0, "E") and Tracer.billet_flood_passes(0, "N") and Tracer.billet_flood_passes(0, "S") and Tracer.billet_flood_passes(0, "W") and not Tracer.billet_flood_passes(0, "E"), "a flooded billet shares north, south, and west")
+	check(Tracer.sima_passes(0, "N") and Tracer.sima_passes(0, "E") and not Tracer.sima_passes(0, "S") and Tracer.sima_flood_passes(0, "N") and Tracer.sima_flood_passes(0, "S") and Tracer.sima_flood_passes(0, "W") and not Tracer.sima_flood_passes(0, "E"), "a flooded sima shares north, south, and west")
+	check(Tracer.ogee_passes(0, "W") and not Tracer.ogee_passes(0, "E") and Tracer.backband_passes(0, "E") and not Tracer.backband_passes(0, "W"), "a north ogee misses both backband masks")
+	check(Tracer.dentil_passes(0, "W") and not Tracer.backband_passes(0, "W") and Tracer.dentil_flood_passes(0, "N") and not Tracer.dentil_flood_passes(0, "W") and Tracer.backband_flood_passes(0, "W"), "a north dentil misses both backband masks")
+	check(_backband_mask_same("ogee", 270, true) and not _backband_mask_same("ogee", 270, false), "a west ogee shares only the dry mask")
+	check(_backband_mask_same("dentil", 270, true) and not _backband_mask_same("dentil", 270, false), "a west dentil shares only the dry mask")
+	check(not _backband_mask_same("threshold", 270, true) and _backband_mask_same("threshold", 270, false), "a west threshold shares only the flooded mask")
+	check(not _backband_mask_same("baguette", 270, true) and _backband_mask_same("baguette", 270, false), "a west baguette shares only the flooded mask")
+	check(not _backband_mask_same("modillion", 270, true) and _backband_mask_same("modillion", 270, false), "a west modillion shares only the flooded mask")
+	check(not _backband_mask_same("reveal", 270, true) and _backband_mask_same("reveal", 270, false), "a west reveal shares only the flooded mask")
+	check(not _backband_mask_same("reglet", 180, true) and _backband_mask_same("reglet", 180, false), "a south reglet shares only the flooded mask")
+	check(not _backband_mask_same("diazoma", 180, true) and _backband_mask_same("diazoma", 180, false), "a south diazoma shares only the flooded mask")
+	for kind in ["astragal", "chamfer", "girdle", "trochilus", "thumb", "staff", "reed", "triglyph", "casement", "cyma", "fillet", "bead", "quirk", "transom", "corona", "lintel", "mullion", "fascia", "ovolo", "soffit", "drip", "annulet", "antefix", "larmier", "taenia", "hood", "architrave", "abacus", "beak", "echinus", "throat", "rebate", "metope", "cill", "archivolt", "gutta", "impost", "roll", "listel", "acroterion", "necking", "antepagment", "scotia", "talon", "bellcast", "bolection", "nosing", "embrasure", "splay", "arris", "ingo", "scontion", "scoinson", "reglet", "diazoma", "ogee", "dentil", "threshold", "baguette", "modillion", "reveal", "lining"]:
+		var dry_same := _backband_mask_same(str(kind), 0, true)
+		var flood_same := _backband_mask_same(str(kind), 0, false)
+		check(not dry_same and not flood_same, "a first-stop %s misses both backband masks" % str(kind))
+	check(_backband_mask_same("torus", 0, true) and not _backband_mask_same("torus", 0, false), "a north torus shares only the dry mask")
+	check(_backband_mask_same("cymatium", 0, true) and not _backband_mask_same("cymatium", 0, false), "a north cymatium shares only the dry mask")
+	check(_backband_mask_same("regula", 0, true) and not _backband_mask_same("regula", 0, false), "a north regula shares only the dry mask")
+	check(_backband_mask_same("apophyge", 0, true) and not _backband_mask_same("apophyge", 0, false), "a north apophyge shares only the dry mask")
+	check(_backband_mask_same("plinth", 0, true) and not _backband_mask_same("plinth", 0, false), "a north plinth shares only the dry mask")
+	check(_backband_mask_same("mutule", 0, true) and not _backband_mask_same("mutule", 0, false), "a north mutule shares only the dry mask")
+	check(not _backband_mask_same("billet", 0, true) and _backband_mask_same("billet", 0, false), "a north billet shares only the flooded mask")
+	check(not _backband_mask_same("sima", 0, true) and _backband_mask_same("sima", 0, false), "a north sima shares only the flooded mask")
+
+
+func test_backband_book() -> void:
+	var book := Charts.backband()
+	check(book.size() == 8, "the backband book has eight charts")
+	var titles := ["The Dry Backband", "The Turned Backband", "The Open Torus", "The South Cymatium", "The Quiet Regula", "The Open Billet", "The North Sima", "The Backband Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.BACKBAND, "chart %s belongs to the backband" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		check(int(chart["start_tide_index"]) == 0, "chart %s opens while dry" % str(chart["id"]))
+		_expect_backband_misses(chart)
+		_expect_backband_rotations(chart)
+	var dry_teach := str(book[0]["teach"]).to_lower()
+	check(dry_teach.contains("torus") and dry_teach.contains("cymatium") and dry_teach.contains("regula") and dry_teach.contains("apophyge") and dry_teach.contains("plinth") and dry_teach.contains("mutule") and dry_teach.contains("billet") and dry_teach.contains("sima") and dry_teach.contains("lining") and dry_teach.contains("scoinson") and dry_teach.contains("south"), "chart 687 names the south facing and the moldings that share one mask")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("scotia") and line_teach.contains("drip") and line_teach.contains("annulet") and line_teach.contains("antefix") and line_teach.contains("astragal") and line_teach.contains("antepagment") and line_teach.contains("diazoma") and line_teach.contains("sima") and line_teach.contains("chamfer") and line_teach.contains("girdle") and line_teach.contains("trochilus") and line_teach.contains("thumb") and line_teach.contains("apophyge") and line_teach.contains("staff") and line_teach.contains("reed") and line_teach.contains("triglyph") and line_teach.contains("billet") and line_teach.contains("torus") and line_teach.contains("ogee") and line_teach.contains("necking") and line_teach.contains("regula") and line_teach.contains("listel") and line_teach.contains("cymatium") and line_teach.contains("acroterion") and line_teach.contains("casement") and line_teach.contains("cyma") and line_teach.contains("impost") and line_teach.contains("gutta") and line_teach.contains("fillet") and line_teach.contains("bead") and line_teach.contains("quirk") and line_teach.contains("throat") and line_teach.contains("rebate") and line_teach.contains("transom") and line_teach.contains("corona") and line_teach.contains("larmier") and line_teach.contains("lintel") and line_teach.contains("cill") and line_teach.contains("mullion") and line_teach.contains("fascia") and line_teach.contains("ovolo") and line_teach.contains("threshold") and line_teach.contains("baguette") and line_teach.contains("reglet") and line_teach.contains("soffit") and line_teach.contains("roll") and line_teach.contains("mutule") and line_teach.contains("modillion") and line_teach.contains("talon") and line_teach.contains("bellcast") and line_teach.contains("bolection") and line_teach.contains("nosing") and line_teach.contains("embrasure") and line_teach.contains("splay") and line_teach.contains("reveal") and line_teach.contains("arris") and line_teach.contains("ingo") and line_teach.contains("scontion") and line_teach.contains("scoinson") and line_teach.contains("lining") and line_teach.contains("hood") and line_teach.contains("architrave") and line_teach.contains("abacus") and line_teach.contains("beak") and line_teach.contains("echinus") and line_teach.contains("metope") and line_teach.contains("taenia") and line_teach.contains("dentil") and line_teach.contains("plinth") and line_teach.contains("archivolt"), "chart 694 names the moldings that miss")
+	check(line_teach.contains("lining pair") and line_teach.contains("scoinson pair") and line_teach.contains("scontion pair") and line_teach.contains("ingo pair") and line_teach.contains("arris pair") and line_teach.contains("reveal pair") and line_teach.contains("splay pair") and line_teach.contains("embrasure pair") and line_teach.contains("nosing pair") and line_teach.contains("bolection pair") and line_teach.contains("bellcast pair") and line_teach.contains("talon pair") and line_teach.contains("south-facing lining") and line_teach.contains("south-facing scoinson"), "chart 694 names the pairs it does not reuse and the facings that match")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the backband line keeps the hull dark")
+	var flood: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	flood["tide_index"] = 1
+	var flood_trace: Dictionary = Tracer.trace(line, flood)
+	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the backband hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_backband_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	var start_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+			start_rot = int(piece["start_rot"])
+	check(start_rot != sol_rot, "chart %s starts off the facing that clears" % str(chart["id"]))
+	for rot in [0, 90, 180, 270]:
+		if rot == sol_rot:
+			_expect_backband_same(chart, "O", "backband", rot, "chart %s backband rotation %d clears" % [str(chart["id"]), rot])
+		else:
+			_expect_backband_miss(chart, "O", "backband", rot, "chart %s backband rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_backband_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth", "mutule", "modillion", "triglyph", "acroterion", "antefix", "metope", "antepagment", "diazoma", "sima", "chamfer", "girdle", "trochilus", "talon", "bellcast", "bolection", "nosing", "embrasure", "splay", "reveal", "arris", "ingo", "scontion", "scoinson", "lining"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _backband_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_backband_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_backband_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 28, "chart %s shares its dry docks with twenty-eight earlier rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _backband_same_dry(kind: String, rot: int, backband_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.backband_passes(backband_rot, dir):
+			return false
+	return true
+
+
+func _backband_mask_same(kind: String, rot: int, dry: bool) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		var theirs := _kind_dry_passes(kind, rot, dir) if dry else _backband_flood_of(kind, rot, dir)
+		var ours := Tracer.backband_passes(0, dir) if dry else Tracer.backband_flood_passes(0, dir)
+		if theirs != ours:
+			return false
+	return true
+
+
+func _backband_flood_of(kind: String, rot: int, dir: String) -> bool:
+	match kind:
+		"necking":
+			return Tracer.necking_flood_passes(rot, dir)
+		"regula":
+			return Tracer.regula_flood_passes(rot, dir)
+		"listel":
+			return Tracer.listel_flood_passes(rot, dir)
+		"staff":
+			return Tracer.staff_flood_passes(rot, dir)
+		"thumb":
+			return Tracer.thumb_flood_passes(rot, dir)
+		"cymatium":
+			return Tracer.cymatium_flood_passes(rot, dir)
+		"apophyge":
+			return Tracer.apophyge_flood_passes(rot, dir)
+		"acroterion":
+			return Tracer.acroterion_flood_passes(rot, dir)
+		"impost":
+			return Tracer.impost_flood_passes(rot, dir)
+		"gutta":
+			return Tracer.gutta_flood_passes(rot, dir)
+		"dentil":
+			return Tracer.dentil_flood_passes(rot, dir)
+		"throat":
+			return Tracer.throat_flood_passes(rot, dir)
+		"rebate":
+			return Tracer.rebate_flood_passes(rot, dir)
+		"larmier":
+			return Tracer.larmier_flood_passes(rot, dir)
+		"architrave":
+			return Tracer.architrave_flood_passes(rot, dir)
+		"archivolt":
+			return Tracer.archivolt_flood_passes(rot, dir)
+		"drip":
+			return Tracer.drip_flood_passes(rot, dir)
+		"beak":
+			return Tracer.beak_flood_passes(rot, dir)
+		"hood":
+			return Tracer.hood_flood_passes(rot, dir)
+		"cill":
+			return Tracer.cill_flood_passes(rot, dir)
+		"reed":
+			return Tracer.reed_flood_passes(rot, dir)
+		"threshold":
+			return Tracer.threshold_flood_passes(rot, dir)
+		"baguette":
+			return Tracer.baguette_flood_passes(rot, dir)
+		"reglet":
+			return Tracer.reglet_flood_passes(rot, dir)
+		"billet":
+			return Tracer.billet_flood_passes(rot, dir)
+		"roll":
+			return Tracer.roll_flood_passes(rot, dir)
+		"mutule":
+			return Tracer.mutule_flood_passes(rot, dir)
+		"modillion":
+			return Tracer.modillion_flood_passes(rot, dir)
+		"antepagment":
+			return Tracer.antepagment_flood_passes(rot, dir)
+		"diazoma":
+			return Tracer.diazoma_flood_passes(rot, dir)
+		"sima":
+			return Tracer.sima_flood_passes(rot, dir)
+		"triglyph":
+			return Tracer.triglyph_flood_passes(rot, dir)
+		"chamfer":
+			return Tracer.chamfer_flood_passes(rot, dir)
+		"girdle":
+			return Tracer.girdle_flood_passes(rot, dir)
+		"trochilus":
+			return Tracer.trochilus_flood_passes(rot, dir)
+		"talon":
+			return Tracer.talon_flood_passes(rot, dir)
+		"bellcast":
+			return Tracer.bellcast_flood_passes(rot, dir)
+		"bolection":
+			return Tracer.bolection_flood_passes(rot, dir)
+		"nosing":
+			return Tracer.nosing_flood_passes(rot, dir)
+		"embrasure":
+			return Tracer.embrasure_flood_passes(rot, dir)
+		"splay":
+			return Tracer.splay_flood_passes(rot, dir)
+		"annulet":
+			return Tracer.annulet_flood_passes(rot, dir)
+		"antefix":
+			return Tracer.antefix_flood_passes(rot, dir)
+		"echinus":
+			return Tracer.echinus_flood_passes(rot, dir)
+		"abacus":
+			return Tracer.abacus_flood_passes(rot, dir)
+		"metope":
+			return Tracer.metope_flood_passes(rot, dir)
+		"taenia":
+			return Tracer.taenia_flood_passes(rot, dir)
+		"plinth":
+			return Tracer.plinth_flood_passes(rot, dir)
+		"reveal":
+			return Tracer.reveal_flood_passes(rot, dir)
+		"arris":
+			return Tracer.arris_flood_passes(rot, dir)
+		"ingo":
+			return Tracer.ingo_flood_passes(rot, dir)
+		"scontion":
+			return Tracer.scontion_flood_passes(rot, dir)
+		"scoinson":
+			return Tracer.scoinson_flood_passes(rot, dir)
+		"lining":
+			return Tracer.lining_flood_passes(rot, dir)
+		_:
+			return false
+
+
+func _expect_backband_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_backband_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
 
 
 func test_lining_rule() -> void:
@@ -23496,8 +23757,56 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "679", "Lining returns to The Dry Lining")
 	check(_chart_row_fits(main.lining_grid, main._side), "the lining chart row fits in the window")
+	var backband_rect: Rect2 = main.backband_book_button.get_global_rect()
+	var reveal_backband_rect: Rect2 = main.reveal_book_button.get_global_rect()
+	var backband_side: Rect2 = main._side.get_global_rect()
+	if not backband_side.grow(1.0).encloses(backband_rect):
+		var backband_scroll: ScrollContainer = main._side.get_child(0)
+		if backband_rect.position.y < backband_side.position.y:
+			backband_scroll.scroll_vertical -= int(backband_side.position.y - backband_rect.position.y + 4)
+		else:
+			backband_scroll.scroll_vertical += int(backband_rect.end.y - backband_side.end.y + 4)
+		await process_frame
+		backband_rect = main.backband_book_button.get_global_rect()
+		reveal_backband_rect = main.reveal_book_button.get_global_rect()
+	check(backband_side.grow(1.0).encloses(backband_rect), "the backband book button sits inside the side panel")
+	check(not backband_rect.intersects(reveal_backband_rect), "the backband book button stays off the reveal")
+	check(backband_rect.size.x + 0.5 >= main.backband_book_button.get_minimum_size().x, "the backband label has room")
+	check(reveal_backband_rect.size.x + 0.5 >= main.reveal_book_button.get_minimum_size().x, "the reveal label still has room beside the backband")
+	main.unlocked[686] = false
+	main._refresh_chrome()
+	check(main.backband_book_button.disabled, "the backband stays locked until the lining line is held")
+	main.unlocked[685] = true
+	check(main.select_chart(685), "chart 686 opens when unlocked")
+	check(main.backband_book_button.disabled, "opening the lining line does not unlock the backband")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[686], "holding the lining line opens the backband")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "687", "next chart from the lining line enters The Dry Backband")
+	check(main.backband_grid.visible and not main.lining_grid.visible and not main.scoinson_grid.visible, "the backband grid opens with The Dry Backband")
+	check(str(main.harbor_label.text) == Charts.BACKBAND, "the harbor name follows the backband")
+	check(str(main.tide_readout.text).to_lower().contains("backband") and str(main.tide_readout.text).to_lower().contains("south"), "chart 687 names the south backband in the water readout")
+	var backband_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 687 starts one turn from south")
+	check(int(main.state["tide_index"]) == 0, "chart 687 opens while dry")
+	_click_cell(main, backband_cell.x, backband_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the backband from west to north")
+	var backband_status := str(main.status_label.text).to_lower()
+	check(backband_status.contains("south") and backband_status.contains("counterclockwise") and backband_status.contains("every heading except the next counterclockwise heading") and not backband_status.contains("while it is flooded, the facing and the next counterclockwise heading") and not backband_status.contains("the facing and the next clockwise heading") and not backband_status.contains("every heading except the facing") and not backband_status.contains("every heading except the opposite") and not backband_status.contains("only the opposite") and not backband_status.contains("only the facing") and not backband_status.contains("the facing and the opposite") and not backband_status.contains("only the next clockwise") and not backband_status.contains("next clockwise heading and the next counterclockwise"), "the backband says it faces south, the facing and the next counterclockwise heading pass while dry, and every heading except the next counterclockwise heading passes under water")
+	_click_cell(main, backband_cell.x, backband_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the backband east")
+	_click_cell(main, backband_cell.x, backband_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the backband south")
+	_click_cell(main, backband_cell.x, backband_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the west facing")
+	main._on_book_pressed(86)
+	await process_frame
+	check(str(main.chart["id"]) == "687", "Backband returns to The Dry Backband")
+	check(_chart_row_fits(main.backband_grid, main._side), "the backband chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -23640,8 +23949,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# A scontion has four facings. Dry, the facing and the next counterclockwise heading pass. Flooded, the facing and the next counterclockwise heading pass. Opposite facings do not share either set. No molding owns both masks.
 	# A scoinson has four facings. Dry, the facing and the next counterclockwise heading pass. Flooded, every heading except the next counterclockwise heading passes. Opposite facings do not share either set. No molding owns both masks.
 	# A lining has four facings. Rot zero faces west. Dry, the facing and the next counterclockwise heading pass. Flooded, every heading except the next counterclockwise heading passes. Opposite facings do not share either set. No molding owns both masks.
+	# A backband has four facings. Rot zero faces south. Dry, the facing and the next counterclockwise heading pass. Flooded, every heading except the next counterclockwise heading passes. Opposite facings do not share either set. No molding owns both masks.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
