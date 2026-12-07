@@ -352,6 +352,10 @@ func _run() -> void:
 	_test_tempering_refuses_left_right_and_behind()
 	_test_tempering_blocked_does_not_spill()
 	_test_wing76_lessons()
+	_test_annealing_splits_right_and_forward()
+	_test_annealing_refuses_left_right_and_behind()
+	_test_annealing_blocked_does_not_spill()
+	_test_wing77_lessons()
 	_test_game_object()
 
 
@@ -1206,7 +1210,7 @@ func _arm_lane(pattern: Array) -> Dictionary:
 
 func _test_rooms() -> void:
 	var catalog := Rooms.all()
-	check(catalog.size() == 608, "seventy-six wings have 608 rooms")
+	check(catalog.size() == 616, "seventy-seven wings have 616 rooms")
 	check(catalog[0].name == "Haul" and catalog[7].name == "Two Orders", "rooms 1 through 8 stay the first wing")
 	check(catalog[8].name == "Straight" and catalog[15].name == "Balance", "rooms 9 through 16 are the second wing")
 	check(catalog[16].name == "Span" and catalog[23].name == "Ledger", "rooms 17 through 24 are the third wing")
@@ -1283,6 +1287,7 @@ func _test_rooms() -> void:
 	check(catalog[584].name == "Brazing Step" and catalog[591].name == "Brazing Hold", "rooms 585 through 592 are the seventy-fourth wing")
 	check(catalog[592].name == "Soldering Step" and catalog[599].name == "Soldering Hold", "rooms 593 through 600 are the seventy-fifth wing")
 	check(catalog[600].name == "Tempering Step" and catalog[607].name == "Tempering Hold", "rooms 601 through 608 are the seventy-sixth wing")
+	check(catalog[608].name == "Annealing Step" and catalog[615].name == "Annealing Hold", "rooms 609 through 616 are the seventy-seventh wing")
 	for index in catalog.size():
 		var bridge_count := int(catalog[index].budget.get(Rules.Kind.BRIDGE, 0))
 		var grate_count := int(catalog[index].budget.get(Rules.Kind.GRATE, 0))
@@ -1358,11 +1363,16 @@ func _test_rooms() -> void:
 		var brazing_count := int(catalog[index].budget.get(Rules.Kind.BRAZING, 0))
 		var soldering_count := int(catalog[index].budget.get(Rules.Kind.SOLDERING, 0))
 		var tempering_count := int(catalog[index].budget.get(Rules.Kind.TEMPERING, 0))
+		var annealing_count := int(catalog[index].budget.get(Rules.Kind.ANNEALING, 0))
+		if index < 608:
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
 		if index < 600:
 			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
 		if index < 592:
 			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
 		if index < 584:
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
 		if index < 576:
@@ -3762,6 +3772,7 @@ func _test_rooms() -> void:
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
 			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
 			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
 			check(upsetting_count == 0, "room %d does not use the upsetting" % (index + 1))
 			check(sinking_count == 0, "room %d does not use the sinking" % (index + 1))
@@ -3834,6 +3845,7 @@ func _test_rooms() -> void:
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
 			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
 			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
 			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
 			check(upsetting_count == 0, "room %d does not use the upsetting" % (index + 1))
@@ -3906,6 +3918,7 @@ func _test_rooms() -> void:
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
 			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
 			check(shouldering_count == 0, "room %d does not use the shouldering" % (index + 1))
 			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
 			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
@@ -3978,6 +3991,7 @@ func _test_rooms() -> void:
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
 			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
 			check(riveting_count == 0, "room %d does not use the riveting" % (index + 1))
 			check(shouldering_count == 0, "room %d does not use the shouldering" % (index + 1))
 			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
@@ -4050,6 +4064,7 @@ func _test_rooms() -> void:
 			check(brazing_count >= 1, "room %d depends on the brazing" % (index + 1))
 			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
 			check(welding_count == 0, "room %d does not use the welding" % (index + 1))
 			check(riveting_count == 0, "room %d does not use the riveting" % (index + 1))
 			check(shouldering_count == 0, "room %d does not use the shouldering" % (index + 1))
@@ -4122,6 +4137,81 @@ func _test_rooms() -> void:
 		elif index < 600:
 			check(soldering_count >= 1, "room %d depends on the soldering" % (index + 1))
 			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
+			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
+			check(welding_count == 0, "room %d does not use the welding" % (index + 1))
+			check(riveting_count == 0, "room %d does not use the riveting" % (index + 1))
+			check(shouldering_count == 0, "room %d does not use the shouldering" % (index + 1))
+			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
+			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
+			check(upsetting_count == 0, "room %d does not use the upsetting" % (index + 1))
+			check(sinking_count == 0, "room %d does not use the sinking" % (index + 1))
+			check(chasing_count == 0, "room %d does not use the chasing" % (index + 1))
+			check(fluting_count == 0, "room %d does not use the fluting" % (index + 1))
+			check(embossing_count == 0, "room %d does not use the embossing" % (index + 1))
+			check(planishing_count == 0, "room %d does not use the planishing" % (index + 1))
+			check(raising_count == 0, "room %d does not use the raising" % (index + 1))
+			check(straightpeen_count == 0, "room %d does not use the straightpeen" % (index + 1))
+			check(ballpeen_count == 0, "room %d does not use the ballpeen" % (index + 1))
+			check(sethammer_count == 0, "room %d does not use the sethammer" % (index + 1))
+			check(crosspeen_count == 0, "room %d does not use the crosspeen" % (index + 1))
+			check(header_count == 0, "room %d does not use the header" % (index + 1))
+			check(rounder_count == 0, "room %d does not use the rounder" % (index + 1))
+			check(creaser_count == 0, "room %d does not use the creaser" % (index + 1))
+			check(stake_count == 0, "room %d does not use the stake" % (index + 1))
+			check(mandrel_count == 0, "room %d does not use the mandrel" % (index + 1))
+			check(pritchel_count == 0, "room %d does not use the pritchel" % (index + 1))
+			check(bick_count == 0, "room %d does not use the bick" % (index + 1))
+			check(sledge_count == 0, "room %d does not use the sledge" % (index + 1))
+			check(anvil_count == 0, "room %d does not use the anvil" % (index + 1))
+			check(snap_count == 0, "room %d does not use the snap" % (index + 1))
+			check(bolster_count == 0, "room %d does not use the bolster" % (index + 1))
+			check(sett_count == 0, "room %d does not use the sett" % (index + 1))
+			check(punch_count == 0, "room %d does not use the punch" % (index + 1))
+			check(drift_count == 0, "room %d does not use the drift" % (index + 1))
+			check(flatter_count == 0, "room %d does not use the flatter" % (index + 1))
+			check(swage_count == 0, "room %d does not use the swage" % (index + 1))
+			check(fuller_count == 0, "room %d does not use the fuller" % (index + 1))
+			check(hardie_count == 0, "room %d does not use the hardie" % (index + 1))
+			check(breast_count == 0, "room %d does not use the breast" % (index + 1))
+			check(gauge_count == 0, "room %d does not use the gauge" % (index + 1))
+			check(trashboard_count == 0, "room %d does not use the trashboard" % (index + 1))
+			check(bridle_count == 0, "room %d does not use the bridle" % (index + 1))
+			check(jointer_count == 0, "room %d does not use the jointer" % (index + 1))
+			check(wrest_count == 0, "room %d does not use the wrest" % (index + 1))
+			check(throat_count == 0, "room %d does not use the throat" % (index + 1))
+			check(point_count == 0, "room %d does not use the point" % (index + 1))
+			check(shin_count == 0, "room %d does not use the shin" % (index + 1))
+			check(frog_count == 0, "room %d does not use the frog" % (index + 1))
+			check(sole_count == 0, "room %d does not use the sole" % (index + 1))
+			check(hake_count == 0, "room %d does not use the hake" % (index + 1))
+			check(beam_count == 0, "room %d does not use the beam" % (index + 1))
+			check(clevis_count == 0, "room %d does not use the clevis" % (index + 1))
+			check(stilt_count == 0, "room %d does not use the stilt" % (index + 1))
+			check(heel_count == 0, "room %d does not use the heel" % (index + 1))
+			check(slade_count == 0, "room %d does not use the slade" % (index + 1))
+			check(landside_count == 0, "room %d does not use the landside" % (index + 1))
+			check(moldboard_count == 0, "room %d does not use the moldboard" % (index + 1))
+			check(coulter_count == 0, "room %d does not use the coulter" % (index + 1))
+			check(share_count == 0, "room %d does not use the share" % (index + 1))
+			check(prong_count == 0, "room %d does not use the prong" % (index + 1))
+			check(fork_count == 0, "room %d does not use the fork" % (index + 1))
+			check(harrow_count == 0, "room %d does not use the harrow" % (index + 1))
+			check(hoe_count == 0, "room %d does not use the hoe" % (index + 1))
+			check(rake_count == 0, "room %d does not use the rake" % (index + 1))
+			check(shed_count == 0, "room %d does not use the shed" % (index + 1))
+			check(slip_count == 0, "room %d does not use the slip" % (index + 1))
+			check(pass_count == 0, "room %d does not use the pass" % (index + 1))
+			check(twin_count == 0, "room %d does not use the twin" % (index + 1))
+			check(dwell_count == 0, "room %d does not use the dwell" % (index + 1))
+			check(lift_count == 0, "room %d does not use the lift" % (index + 1))
+			check(drop_count == 0, "room %d does not use the drop" % (index + 1))
+			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
+			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
+		elif index < 608:
+			check(tempering_count >= 1, "room %d depends on the tempering" % (index + 1))
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
+			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
 			check(welding_count == 0, "room %d does not use the welding" % (index + 1))
 			check(riveting_count == 0, "room %d does not use the riveting" % (index + 1))
@@ -4193,7 +4283,8 @@ func _test_rooms() -> void:
 			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
 			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
 		else:
-			check(tempering_count >= 1, "room %d depends on the tempering" % (index + 1))
+			check(annealing_count >= 1, "room %d depends on the annealing" % (index + 1))
+			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
 			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
 			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
 			check(welding_count == 0, "room %d does not use the welding" % (index + 1))
@@ -7941,7 +8032,27 @@ func _test_game_object() -> void:
 	check(main._kind_for_key(KEY_F22) == Rules.Kind.FLUTING, "F22 stays the fluting beside the tempering")
 	check(main._kind_for_key(KEY_F21) == Rules.Kind.EMBOSSING, "F21 stays the embossing beside the tempering")
 	check(main._kind_for_key(KEY_F20) == Rules.Kind.PLANISHING, "F20 stays the planishing beside the tempering")
-	check(main._kind_for_key(KEY_F) == -1, "F stays a control beside the tempering")
+	check(main._kind_for_key(KEY_F34) == Rules.Kind.ANNEALING, "F34 selects the annealing")
+	check(main._key_label(Rules.Kind.ANNEALING) == "F34", "annealing key is F34")
+	check(Rules.KIND_NAME[Rules.Kind.ANNEALING] == "Annealing", "the tray labels the annealing")
+	check(main._tray_count_line(Rules.Kind.ANNEALING, 1) == "1 ahead", "the annealing count reads 1 ahead")
+	check(main._key_label(Rules.Kind.ANNEALING) != "F33", "annealing does not take the tempering key")
+	check(main._key_label(Rules.Kind.ANNEALING) != "F32", "annealing does not take the soldering key")
+	check(main._kind_for_key(KEY_F33) == Rules.Kind.TEMPERING, "F33 stays the tempering beside the annealing")
+	check(main._kind_for_key(KEY_F32) == Rules.Kind.SOLDERING, "F32 stays the soldering beside the annealing")
+	check(main._kind_for_key(KEY_F31) == Rules.Kind.BRAZING, "F31 stays the brazing beside the annealing")
+	check(main._kind_for_key(KEY_F30) == Rules.Kind.WELDING, "F30 stays the welding beside the annealing")
+	check(main._kind_for_key(KEY_F29) == Rules.Kind.RIVETING, "F29 stays the riveting beside the annealing")
+	check(main._kind_for_key(KEY_F28) == Rules.Kind.SHOULDERING, "F28 stays the shouldering beside the annealing")
+	check(main._kind_for_key(KEY_F27) == Rules.Kind.SCARFING, "F27 stays the scarfing beside the annealing")
+	check(main._kind_for_key(KEY_F26) == Rules.Kind.DRAWING, "F26 stays the drawing beside the annealing")
+	check(main._kind_for_key(KEY_F25) == Rules.Kind.UPSETTING, "F25 stays the upsetting beside the annealing")
+	check(main._kind_for_key(KEY_F24) == Rules.Kind.SINKING, "F24 stays the sinking beside the annealing")
+	check(main._kind_for_key(KEY_F23) == Rules.Kind.CHASING, "F23 stays the chasing beside the annealing")
+	check(main._kind_for_key(KEY_F22) == Rules.Kind.FLUTING, "F22 stays the fluting beside the annealing")
+	check(main._kind_for_key(KEY_F21) == Rules.Kind.EMBOSSING, "F21 stays the embossing beside the annealing")
+	check(main._kind_for_key(KEY_F20) == Rules.Kind.PLANISHING, "F20 stays the planishing beside the annealing")
+	check(main._kind_for_key(KEY_F) == -1, "F stays a control beside the annealing")
 	check(main._kind_for_key(KEY_COMMA) == Rules.Kind.TWIN, "comma stays on the twin beside the pass")
 	check(main._kind_for_key(KEY_MINUS) == Rules.Kind.ARM, "minus stays on the arm beside the pass")
 	check(main._kind_for_key(KEY_EQUAL) == Rules.Kind.DROP, "equals stays on the drop beside the pass")
@@ -8033,6 +8144,7 @@ func _test_game_object() -> void:
 	check(not main.is_unlocked(585), "room 585 stays locked until room 584 is cleared")
 	check(not main.is_unlocked(593), "room 593 stays locked until room 592 is cleared")
 	check(not main.is_unlocked(601), "room 601 stays locked until room 600 is cleared")
+	check(not main.is_unlocked(609), "room 609 stays locked until room 608 is cleared")
 	check(not main.testing_select(8), "locked room 9 cannot be selected")
 	check(main.testing_select(0), "room 1 can be selected")
 	var before: int = main.testing_tray(Rules.Kind.BELT)
@@ -8336,7 +8448,11 @@ func _test_game_object() -> void:
 			check(not main.is_unlocked(602), "room 602 stays locked until room 601 is cleared")
 		if index == 607:
 			check(main.is_unlocked(608), "clearing room 607 unlocks room 608")
-			check(not main.is_unlocked(609), "there is no room 609")
+			check(main.is_unlocked(609), "clearing room 608 unlocks room 609")
+			check(not main.is_unlocked(610), "room 610 stays locked until room 609 is cleared")
+		if index == 615:
+			check(main.is_unlocked(616), "clearing room 615 unlocks room 616")
+			check(not main.is_unlocked(617), "there is no room 617")
 	check(main.is_unlocked(72), "clearing room 71 unlocks room 72")
 	check(main.is_unlocked(80), "clearing room 79 unlocks room 80")
 	check(main.is_unlocked(88), "clearing room 87 unlocks room 88")
@@ -8466,8 +8582,10 @@ func _test_game_object() -> void:
 	check(main.is_unlocked(600), "clearing room 599 unlocks room 600")
 	check(main.is_unlocked(601), "clearing room 600 unlocks room 601")
 	check(main.is_unlocked(608), "clearing room 607 unlocks room 608")
-	check(not main.is_unlocked(609), "there is no room 609 to unlock")
-	check(not main.testing_select(608), "room select rejects an unknown room")
+	check(main.is_unlocked(609), "clearing room 608 unlocks room 609")
+	check(main.is_unlocked(616), "clearing room 615 unlocks room 616")
+	check(not main.is_unlocked(617), "there is no room 617 to unlock")
+	check(not main.testing_select(616), "room select rejects an unknown room")
 	_check_window(main)
 	main.queue_free()
 
@@ -9174,7 +9292,7 @@ func _check_window(main) -> void:
 	check(main.testing_select(103), "select the shed side bin to measure the window")
 	var shed_lay: Dictionary = main._layout()
 	var size: Vector2 = shed_lay.size
-	check(size.x == 1894.0 and size.y == 720.0, "the window is 1894 by 720 (%s)" % size)
+	check(size.x == 1919.0 and size.y == 720.0, "the window is 1919 by 720 (%s)" % size)
 	_check_tray_fits(shed_lay, "shed side bin")
 	var shed_tab: Rect2 = shed_lay.tabs[103]
 	check(shed_tab.position.y + shed_tab.size.y < (shed_lay.play as Rect2).position.y, "the shed room tab stays above the board")
@@ -9358,7 +9476,7 @@ func _check_window(main) -> void:
 	var sole_tab: Rect2 = sole_lay.tabs[224]
 	check(sole_tab.position.y + sole_tab.size.y < (sole_lay.play as Rect2).position.y, "the sole room tab stays above the board")
 	check(hake_held_tab.position.y + hake_held_tab.size.y < (sole_lay.play as Rect2).position.y, "the hake held pair tab stays above the board beside the sole")
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip has 44 rows")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip has 44 rows")
 	check(absf(sole_tab.size.y - 7.0) < 0.01, "the sole tab stays 7 px tall (%s)" % sole_tab.size.y)
 	check(main.testing_pickup(2, 1), "pickup returns the room 225 sole")
 	check(main.testing_tray(Rules.Kind.SOLE) == 1, "room 225 tray holds one sole")
@@ -9377,7 +9495,7 @@ func _check_window(main) -> void:
 	var frog_tab: Rect2 = frog_lay.tabs[232]
 	check(frog_tab.position.y + frog_tab.size.y < (frog_lay.play as Rect2).position.y, "the frog room tab stays above the board")
 	check(sole_held_tab.position.y + sole_held_tab.size.y < (frog_lay.play as Rect2).position.y, "the sole held pair tab stays above the board beside the frog")
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip still has 44 rows")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip still has 44 rows")
 	check(absf(frog_tab.size.y - 7.0) < 0.01, "the frog tab stays 7 px tall (%s)" % frog_tab.size.y)
 	check(main.testing_pickup(2, 2), "pickup returns the room 233 frog")
 	check(main.testing_tray(Rules.Kind.FROG) == 1, "room 233 tray holds one frog")
@@ -9469,7 +9587,7 @@ func _check_window(main) -> void:
 	check(jointer_tab.position.y + jointer_tab.size.y < (jointer_lay.play as Rect2).position.y, "the jointer room tab stays above the board")
 	check(wrest_held_tab.position.y + wrest_held_tab.size.y < (jointer_lay.play as Rect2).position.y, "the wrest held pair tab stays above the board beside the jointer")
 	check(absf(jointer_tab.size.y - 7.0) < 0.01, "the jointer tab stays 7 px tall (%s)" % jointer_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip still has 44 rows beside the jointer")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip still has 44 rows beside the jointer")
 	check(main.testing_pickup(2, 1), "pickup returns the room 273 jointer")
 	check(main.testing_tray(Rules.Kind.JOINTER) == 1, "room 273 tray holds one jointer")
 	check(Rules.KIND_NAME[Rules.Kind.JOINTER] == "Jointer", "room 273 tray labels the jointer")
@@ -9488,7 +9606,7 @@ func _check_window(main) -> void:
 	check(bridle_tab.position.y + bridle_tab.size.y < (bridle_lay.play as Rect2).position.y, "the bridle room tab stays above the board")
 	check(jointer_held_tab.position.y + jointer_held_tab.size.y < (bridle_lay.play as Rect2).position.y, "the jointer held pair tab stays above the board beside the bridle")
 	check(absf(bridle_tab.size.y - 7.0) < 0.01, "the bridle tab stays 7 px tall (%s)" % bridle_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip still has 44 rows beside the bridle")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip still has 44 rows beside the bridle")
 	check(main.testing_pickup(2, 2), "pickup returns the room 281 bridle")
 	check(main.testing_tray(Rules.Kind.BRIDLE) == 1, "room 281 tray holds one bridle")
 	check(Rules.KIND_NAME[Rules.Kind.BRIDLE] == "Bridle", "room 281 tray labels the bridle")
@@ -9507,7 +9625,7 @@ func _check_window(main) -> void:
 	check(trashboard_tab.position.y + trashboard_tab.size.y < (trashboard_lay.play as Rect2).position.y, "the trashboard room tab stays above the board")
 	check(bridle_held_tab.position.y + bridle_held_tab.size.y < (trashboard_lay.play as Rect2).position.y, "the bridle held pair tab stays above the board beside the trashboard")
 	check(absf(trashboard_tab.size.y - 7.0) < 0.01, "the trashboard tab stays 7 px tall (%s)" % trashboard_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip still has 44 rows beside the trashboard")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip still has 44 rows beside the trashboard")
 	check(main.testing_pickup(2, 2), "pickup returns the room 289 trashboard")
 	check(main.testing_tray(Rules.Kind.TRASHBOARD) == 1, "room 289 tray holds one trashboard")
 	check(Rules.KIND_NAME[Rules.Kind.TRASHBOARD] == "Trashboard", "room 289 tray labels the trashboard")
@@ -9526,7 +9644,7 @@ func _check_window(main) -> void:
 	check(gauge_tab.position.y + gauge_tab.size.y < (gauge_lay.play as Rect2).position.y, "the gauge room tab stays above the board")
 	check(trashboard_held_tab.position.y + trashboard_held_tab.size.y < (gauge_lay.play as Rect2).position.y, "the trashboard held pair tab stays above the board beside the gauge")
 	check(absf(gauge_tab.size.y - 7.0) < 0.01, "the gauge tab stays 7 px tall (%s)" % gauge_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip has 44 rows beside the gauge")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip has 44 rows beside the gauge")
 	check(main.testing_pickup(1, 2), "pickup returns the room 297 gauge")
 	check(main.testing_tray(Rules.Kind.GAUGE) == 1, "room 297 tray holds one gauge")
 	check(Rules.KIND_NAME[Rules.Kind.GAUGE] == "Gauge", "room 297 tray labels the gauge")
@@ -9548,7 +9666,7 @@ func _check_window(main) -> void:
 	check(breast_tab.position.y + breast_tab.size.y < (breast_lay.play as Rect2).position.y, "the breast room tab stays above the board")
 	check(gauge_held_tab.position.y + gauge_held_tab.size.y < (breast_lay.play as Rect2).position.y, "the gauge held pair tab stays above the board beside the breast")
 	check(absf(breast_tab.size.y - 7.0) < 0.01, "the breast tab stays 7 px tall (%s)" % breast_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip has 44 rows beside the breast")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip has 44 rows beside the breast")
 	check(main.testing_pickup(2, 2), "pickup returns the room 305 breast")
 	check(main.testing_tray(Rules.Kind.BREAST) == 1, "room 305 tray holds one breast")
 	check(Rules.KIND_NAME[Rules.Kind.BREAST] == "Breast", "room 305 tray labels the breast")
@@ -9570,7 +9688,7 @@ func _check_window(main) -> void:
 	check(hardie_tab.position.y + hardie_tab.size.y < (hardie_lay.play as Rect2).position.y, "the hardie room tab stays above the board")
 	check(breast_held_tab.position.y + breast_held_tab.size.y < (hardie_lay.play as Rect2).position.y, "the breast held pair tab stays above the board beside the hardie")
 	check(absf(hardie_tab.size.y - 7.0) < 0.01, "the hardie tab stays 7 px tall (%s)" % hardie_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip has 44 rows beside the hardie")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip has 44 rows beside the hardie")
 	check(main.testing_pickup(1, 2), "pickup returns the room 313 hardie")
 	check(main.testing_tray(Rules.Kind.HARDIE) == 1, "room 313 tray holds one hardie")
 	check(Rules.KIND_NAME[Rules.Kind.HARDIE] == "Hardie", "room 313 tray labels the hardie")
@@ -9592,7 +9710,7 @@ func _check_window(main) -> void:
 	check(fuller_tab.position.y + fuller_tab.size.y < (fuller_lay.play as Rect2).position.y, "the fuller room tab stays above the board")
 	check(hardie_held_tab.position.y + hardie_held_tab.size.y < (fuller_lay.play as Rect2).position.y, "the hardie held pair tab stays above the board beside the fuller")
 	check(absf(fuller_tab.size.y - 7.0) < 0.01, "the fuller tab stays 7 px tall (%s)" % fuller_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip has 44 rows beside the fuller")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip has 44 rows beside the fuller")
 	check(main.testing_pickup(2, 2), "pickup returns the room 321 fuller")
 	check(main.testing_tray(Rules.Kind.FULLER) == 1, "room 321 tray holds one fuller")
 	check(Rules.KIND_NAME[Rules.Kind.FULLER] == "Fuller", "room 321 tray labels the fuller")
@@ -9614,7 +9732,7 @@ func _check_window(main) -> void:
 	check(swage_tab.position.y + swage_tab.size.y < (swage_lay.play as Rect2).position.y, "the swage room tab stays above the board")
 	check(fuller_held_tab.position.y + fuller_held_tab.size.y < (swage_lay.play as Rect2).position.y, "the fuller wait tick tab stays above the board beside the swage")
 	check(absf(swage_tab.size.y - 7.0) < 0.01, "the swage tab stays 7 px tall (%s)" % swage_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip has 44 rows beside the swage")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip has 44 rows beside the swage")
 	check(main.testing_pickup(2, 2), "pickup returns the room 329 swage")
 	check(main.testing_tray(Rules.Kind.SWAGE) == 1, "room 329 tray holds one swage")
 	check(Rules.KIND_NAME[Rules.Kind.SWAGE] == "Swage", "room 329 tray labels the swage")
@@ -9636,7 +9754,7 @@ func _check_window(main) -> void:
 	check(flatter_tab.position.y + flatter_tab.size.y < (flatter_lay.play as Rect2).position.y, "the flatter room tab stays above the board")
 	check(swage_held_tab.position.y + swage_held_tab.size.y < (flatter_lay.play as Rect2).position.y, "the swage held tick tab stays above the board beside the flatter")
 	check(absf(flatter_tab.size.y - 7.0) < 0.01, "the flatter tab stays 7 px tall (%s)" % flatter_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip has 44 rows beside the flatter")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip has 44 rows beside the flatter")
 	check(main.testing_pickup(2, 2), "pickup returns the room 337 flatter")
 	check(main.testing_tray(Rules.Kind.FLATTER) == 1, "room 337 tray holds one flatter")
 	check(Rules.KIND_NAME[Rules.Kind.FLATTER] == "Flatter", "room 337 tray labels the flatter")
@@ -9658,7 +9776,7 @@ func _check_window(main) -> void:
 	check(drift_tab.position.y + drift_tab.size.y < (drift_lay.play as Rect2).position.y, "the drift room tab stays above the board")
 	check(flatter_held_tab.position.y + flatter_held_tab.size.y < (drift_lay.play as Rect2).position.y, "the flatter hold back tab stays above the board beside the drift")
 	check(absf(drift_tab.size.y - 7.0) < 0.01, "the drift tab stays 7 px tall (%s)" % drift_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the room strip has 44 rows beside the drift")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the room strip has 44 rows beside the drift")
 	check(main.testing_pickup(2, 3), "pickup returns the room 345 drift")
 	check(main.testing_tray(Rules.Kind.DRIFT) == 1, "room 345 tray holds one drift")
 	check(Rules.KIND_NAME[Rules.Kind.DRIFT] == "Drift", "room 345 tray labels the drift")
@@ -9680,7 +9798,7 @@ func _check_window(main) -> void:
 	check(punch_tab.position.y + punch_tab.size.y < (punch_lay.play as Rect2).position.y, "the punch room tab stays above the board")
 	check(drift_held_tab.position.y + drift_held_tab.size.y < (punch_lay.play as Rect2).position.y, "the drift left tick tab stays above the board beside the punch")
 	check(absf(punch_tab.size.y - 7.0) < 0.01, "the punch tab stays 7 px tall (%s)" % punch_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the forty-fifth wing fills the room strip at 44 rows")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the forty-fifth wing fills the room strip at 44 rows")
 	check(main.testing_pickup(2, 1), "pickup returns the room 353 punch")
 	check(main.testing_tray(Rules.Kind.PUNCH) == 1, "room 353 tray holds one punch")
 	check(Rules.KIND_NAME[Rules.Kind.PUNCH] == "Punch", "room 353 tray labels the punch")
@@ -9702,7 +9820,7 @@ func _check_window(main) -> void:
 	check(sett_tab.position.y + sett_tab.size.y < (sett_lay.play as Rect2).position.y, "the sett room tab stays above the board")
 	check(punch_held_tab.position.y + punch_held_tab.size.y < (sett_lay.play as Rect2).position.y, "the punch right tick tab stays above the board beside the sett")
 	check(absf(sett_tab.size.y - 7.0) < 0.01, "the sett tab is 7 px tall (%s)" % sett_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the forty-sixth wing adds a thirty-seventh row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the forty-sixth wing adds a thirty-seventh row")
 	check(main.testing_pickup(3, 1), "pickup returns the room 361 sett")
 	check(main.testing_tray(Rules.Kind.SETT) == 1, "room 361 tray holds one sett")
 	check(Rules.KIND_NAME[Rules.Kind.SETT] == "Sett", "room 361 tray labels the sett")
@@ -9724,7 +9842,7 @@ func _check_window(main) -> void:
 	check(bolster_tab.position.y + bolster_tab.size.y < (bolster_lay.play as Rect2).position.y, "the bolster room tab stays above the board")
 	check(sett_held_tab.position.y + sett_held_tab.size.y < (bolster_lay.play as Rect2).position.y, "the sett behind tick tab stays above the board beside the bolster")
 	check(absf(bolster_tab.size.y - 7.0) < 0.01, "the bolster tab is 7 px tall (%s)" % bolster_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the forty-seventh wing adds a thirty-eighth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the forty-seventh wing adds a thirty-eighth row")
 	check(main.testing_pickup(2, 3), "pickup returns the room 369 bolster")
 	check(main.testing_tray(Rules.Kind.BOLSTER) == 1, "room 369 tray holds one bolster")
 	check(Rules.KIND_NAME[Rules.Kind.BOLSTER] == "Bolster", "room 369 tray labels the bolster")
@@ -9746,7 +9864,7 @@ func _check_window(main) -> void:
 	check(snap_tab.position.y + snap_tab.size.y < (snap_lay.play as Rect2).position.y, "the snap room tab stays above the board")
 	check(bolster_held_tab.position.y + bolster_held_tab.size.y < (snap_lay.play as Rect2).position.y, "the bolster left hold tab stays above the board beside the snap")
 	check(absf(snap_tab.size.y - 7.0) < 0.01, "the snap tab is 7 px tall (%s)" % snap_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the forty-eighth wing adds a thirty-ninth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the forty-eighth wing adds a thirty-ninth row")
 	check(main.testing_pickup(2, 1), "pickup returns the room 377 snap")
 	check(main.testing_tray(Rules.Kind.SNAP) == 1, "room 377 tray holds one snap")
 	check(Rules.KIND_NAME[Rules.Kind.SNAP] == "Snap", "room 377 tray labels the snap")
@@ -9769,7 +9887,7 @@ func _check_window(main) -> void:
 	check(anvil_tab.position.y + anvil_tab.size.y < (anvil_lay.play as Rect2).position.y, "the anvil room tab stays above the board")
 	check(snap_held_tab.position.y + snap_held_tab.size.y < (anvil_lay.play as Rect2).position.y, "the snap hold tab stays above the board beside the anvil")
 	check(absf(anvil_tab.size.y - 7.0) < 0.01, "the anvil tab is 7 px tall (%s)" % anvil_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the forty-ninth wing adds a fortieth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the forty-ninth wing adds a fortieth row")
 	check(main.testing_pickup(2, 1), "pickup returns the room 385 anvil")
 	check(main.testing_tray(Rules.Kind.ANVIL) == 1, "room 385 tray holds one anvil")
 	check(Rules.KIND_NAME[Rules.Kind.ANVIL] == "Anvil", "room 385 tray labels the anvil")
@@ -9792,7 +9910,7 @@ func _check_window(main) -> void:
 	check(sledge_tab.position.y + sledge_tab.size.y < (sledge_lay.play as Rect2).position.y, "the sledge room tab stays above the board")
 	check(anvil_held_tab.position.y + anvil_held_tab.size.y < (sledge_lay.play as Rect2).position.y, "the anvil hold tab stays above the board beside the sledge")
 	check(absf(sledge_tab.size.y - 7.0) < 0.01, "the sledge tab is 7 px tall (%s)" % sledge_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the fiftieth wing fills the fortieth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the fiftieth wing fills the fortieth row")
 	check(main.testing_pickup(3, 1), "pickup returns the room 393 sledge")
 	check(main.testing_tray(Rules.Kind.SLEDGE) == 1, "room 393 tray holds one sledge")
 	check(Rules.KIND_NAME[Rules.Kind.SLEDGE] == "Sledge", "room 393 tray labels the sledge")
@@ -9815,7 +9933,7 @@ func _check_window(main) -> void:
 	check(bick_tab.position.y + bick_tab.size.y < (bick_lay.play as Rect2).position.y, "the bick room tab stays above the board")
 	check(sledge_held_tab.position.y + sledge_held_tab.size.y < (bick_lay.play as Rect2).position.y, "the sledge hold tab stays above the board beside the bick")
 	check(absf(bick_tab.size.y - 7.0) < 0.01, "the bick tab is 7 px tall (%s)" % bick_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the fifty-first wing adds a forty-first row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the fifty-first wing adds a forty-first row")
 	check(main.testing_pickup(3, 1), "pickup returns the room 401 bick")
 	check(main.testing_tray(Rules.Kind.BICK) == 1, "room 401 tray holds one bick")
 	check(Rules.KIND_NAME[Rules.Kind.BICK] == "Bick", "room 401 tray labels the bick")
@@ -9838,7 +9956,7 @@ func _check_window(main) -> void:
 	check(pritchel_tab.position.y + pritchel_tab.size.y < (pritchel_lay.play as Rect2).position.y, "the pritchel room tab stays above the board")
 	check(bick_held_tab.position.y + bick_held_tab.size.y < (pritchel_lay.play as Rect2).position.y, "the bick hold tab stays above the board beside the pritchel")
 	check(absf(pritchel_tab.size.y - 7.0) < 0.01, "the pritchel tab is 7 px tall (%s)" % pritchel_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the fifty-second wing adds a forty-second row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the fifty-second wing adds a forty-second row")
 	check(main.testing_pickup(3, 1), "pickup returns the room 409 pritchel")
 	check(main.testing_tray(Rules.Kind.PRITCHEL) == 1, "room 409 tray holds one pritchel")
 	check(Rules.KIND_NAME[Rules.Kind.PRITCHEL] == "Pritchel", "room 409 tray labels the pritchel")
@@ -9861,7 +9979,7 @@ func _check_window(main) -> void:
 	check(mandrel_tab.position.y + mandrel_tab.size.y < (mandrel_lay.play as Rect2).position.y, "the mandrel room tab stays above the board")
 	check(pritchel_held_tab.position.y + pritchel_held_tab.size.y < (mandrel_lay.play as Rect2).position.y, "the pritchel hold tab stays above the board beside the mandrel")
 	check(absf(mandrel_tab.size.y - 7.0) < 0.01, "the mandrel tab is 7 px tall (%s)" % mandrel_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the fifty-third wing adds a forty-third row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the fifty-third wing adds a forty-third row")
 	check(main.testing_pickup(3, 3), "pickup returns the room 417 mandrel")
 	check(main.testing_tray(Rules.Kind.MANDREL) == 1, "room 417 tray holds one mandrel")
 	check(Rules.KIND_NAME[Rules.Kind.MANDREL] == "Mandrel", "room 417 tray labels the mandrel")
@@ -9884,7 +10002,7 @@ func _check_window(main) -> void:
 	check(stake_tab.position.y + stake_tab.size.y < (stake_lay.play as Rect2).position.y, "the stake room tab stays above the board")
 	check(mandrel_held_tab.position.y + mandrel_held_tab.size.y < (stake_lay.play as Rect2).position.y, "the mandrel hold tab stays above the board beside the stake")
 	check(absf(stake_tab.size.y - 7.0) < 0.01, "the stake tab is 7 px tall (%s)" % stake_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the fifty-fourth wing adds a forty-fourth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the fifty-fourth wing adds a forty-fourth row")
 	check(main.testing_pickup(3, 1), "pickup returns the room 425 stake")
 	check(main.testing_tray(Rules.Kind.STAKE) == 1, "room 425 tray holds one stake")
 	check(Rules.KIND_NAME[Rules.Kind.STAKE] == "Stake", "room 425 tray labels the stake")
@@ -9907,7 +10025,7 @@ func _check_window(main) -> void:
 	check(creaser_tab.position.y + creaser_tab.size.y < (creaser_lay.play as Rect2).position.y, "the creaser room tab stays above the board")
 	check(stake_held_tab.position.y + stake_held_tab.size.y < (creaser_lay.play as Rect2).position.y, "the stake hold tab stays above the board beside the creaser")
 	check(absf(creaser_tab.size.y - 7.0) < 0.01, "the creaser tab is 7 px tall (%s)" % creaser_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the fifty-fifth wing fills the forty-fourth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the fifty-fifth wing fills the forty-fourth row")
 	check(main.testing_pickup(2, 2), "pickup returns the room 433 creaser")
 	check(main.testing_tray(Rules.Kind.CREASER) == 1, "room 433 tray holds one creaser")
 	check(Rules.KIND_NAME[Rules.Kind.CREASER] == "Creaser", "room 433 tray labels the creaser")
@@ -9930,7 +10048,7 @@ func _check_window(main) -> void:
 	check(rounder_tab.position.y + rounder_tab.size.y < (rounder_lay.play as Rect2).position.y, "the rounder room tab stays above the board")
 	check(creaser_held_tab.position.y + creaser_held_tab.size.y < (rounder_lay.play as Rect2).position.y, "the creaser hold tab stays above the board beside the rounder")
 	check(absf(rounder_tab.size.y - 7.0) < 0.01, "the rounder tab is 7 px tall (%s)" % rounder_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the fifty-sixth wing adds a forty-fifth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the fifty-sixth wing adds a forty-fifth row")
 	check(main.testing_pickup(3, 3), "pickup returns the room 441 rounder")
 	check(main.testing_tray(Rules.Kind.ROUNDER) == 1, "room 441 tray holds one rounder")
 	check(Rules.KIND_NAME[Rules.Kind.ROUNDER] == "Rounder", "room 441 tray labels the rounder")
@@ -9953,7 +10071,7 @@ func _check_window(main) -> void:
 	check(header_tab.position.y + header_tab.size.y < (header_lay.play as Rect2).position.y, "the header room tab stays above the board")
 	check(rounder_held_tab.position.y + rounder_held_tab.size.y < (header_lay.play as Rect2).position.y, "the rounder hold tab stays above the board beside the header")
 	check(absf(header_tab.size.y - 7.0) < 0.01, "the header tab is 7 px tall (%s)" % header_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the fifty-seventh wing adds a forty-sixth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the fifty-seventh wing adds a forty-sixth row")
 	check(main.testing_pickup(3, 3), "pickup returns the room 449 header")
 	check(main.testing_tray(Rules.Kind.HEADER) == 1, "room 449 tray holds one header")
 	check(Rules.KIND_NAME[Rules.Kind.HEADER] == "Header", "room 449 tray labels the header")
@@ -9976,7 +10094,7 @@ func _check_window(main) -> void:
 	check(crosspeen_tab.position.y + crosspeen_tab.size.y < (crosspeen_lay.play as Rect2).position.y, "the crosspeen room tab stays above the board")
 	check(header_held_tab.position.y + header_held_tab.size.y < (crosspeen_lay.play as Rect2).position.y, "the header hold tab stays above the board beside the crosspeen")
 	check(absf(crosspeen_tab.size.y - 7.0) < 0.01, "the crosspeen tab is 7 px tall (%s)" % crosspeen_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the fifty-eighth wing adds a forty-seventh row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the fifty-eighth wing adds a forty-seventh row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 457 crosspeen")
 	check(main.testing_tray(Rules.Kind.CROSSPEEN) == 1, "room 457 tray holds one crosspeen")
 	check(Rules.KIND_NAME[Rules.Kind.CROSSPEEN] == "Crosspeen", "room 457 tray labels the crosspeen")
@@ -9999,7 +10117,7 @@ func _check_window(main) -> void:
 	check(sethammer_tab.position.y + sethammer_tab.size.y < (sethammer_lay.play as Rect2).position.y, "the sethammer room tab stays above the board")
 	check(crosspeen_held_tab.position.y + crosspeen_held_tab.size.y < (sethammer_lay.play as Rect2).position.y, "the crosspeen hold tab stays above the board beside the sethammer")
 	check(absf(sethammer_tab.size.y - 7.0) < 0.01, "the sethammer tab is 7 px tall (%s)" % sethammer_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the fifty-ninth wing adds a forty-eighth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the fifty-ninth wing adds a forty-eighth row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 465 sethammer")
 	check(main.testing_tray(Rules.Kind.SETHAMMER) == 1, "room 465 tray holds one sethammer")
 	check(Rules.KIND_NAME[Rules.Kind.SETHAMMER] == "Sethammer", "room 465 tray labels the sethammer")
@@ -10022,7 +10140,7 @@ func _check_window(main) -> void:
 	check(ballpeen_tab.position.y + ballpeen_tab.size.y < (ballpeen_lay.play as Rect2).position.y, "the ballpeen room tab stays above the board")
 	check(sethammer_held_tab.position.y + sethammer_held_tab.size.y < (ballpeen_lay.play as Rect2).position.y, "the sethammer hold tab stays above the board beside the ballpeen")
 	check(absf(ballpeen_tab.size.y - 7.0) < 0.01, "the ballpeen tab is 7 px tall (%s)" % ballpeen_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the sixtieth wing fills the forty-eighth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the sixtieth wing fills the forty-eighth row")
 	check(main.testing_select(480), "select straightpeen step to measure the straightpeen window")
 	var straight_lay: Dictionary = main._layout()
 	_check_tray_fits(straight_lay, "straightpeen step")
@@ -10030,7 +10148,7 @@ func _check_window(main) -> void:
 	check(straight_tab.position.y + straight_tab.size.y < (straight_lay.play as Rect2).position.y, "the straightpeen room tab stays above the board")
 	check(ballpeen_tab.position.y + ballpeen_tab.size.y < (straight_lay.play as Rect2).position.y, "the ballpeen step tab stays above the board beside the straightpeen")
 	check(absf(straight_tab.size.y - 7.0) < 0.01, "the straightpeen tab is 7 px tall (%s)" % straight_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the sixty-first wing fills the forty-ninth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the sixty-first wing fills the forty-ninth row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 481 straightpeen")
 	check(main.testing_tray(Rules.Kind.STRAIGHTPEEN) == 1, "room 481 tray holds one straightpeen")
 	check(Rules.KIND_NAME[Rules.Kind.STRAIGHTPEEN] == "Straightpeen", "room 481 tray labels the straightpeen")
@@ -10053,7 +10171,7 @@ func _check_window(main) -> void:
 	check(raising_tab.position.y + raising_tab.size.y < (raising_lay.play as Rect2).position.y, "the raising room tab stays above the board")
 	check(straight_tab.position.y + straight_tab.size.y < (raising_lay.play as Rect2).position.y, "the straightpeen step tab stays above the board beside the raising")
 	check(absf(raising_tab.size.y - 7.0) < 0.01, "the raising tab is 7 px tall (%s)" % raising_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the sixty-second wing fills the fiftieth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the sixty-second wing fills the fiftieth row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 489 raising")
 	check(main.testing_tray(Rules.Kind.RAISING) == 1, "room 489 tray holds one raising")
 	check(Rules.KIND_NAME[Rules.Kind.RAISING] == "Raising", "room 489 tray labels the raising")
@@ -10076,7 +10194,7 @@ func _check_window(main) -> void:
 	check(planish_tab.position.y + planish_tab.size.y < (planish_lay.play as Rect2).position.y, "the planishing room tab stays above the board")
 	check(raising_tab.position.y + raising_tab.size.y < (planish_lay.play as Rect2).position.y, "the raising step tab stays above the board beside the planishing")
 	check(absf(planish_tab.size.y - 7.0) < 0.01, "the planishing tab is 7 px tall (%s)" % planish_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the sixty-third wing fills the fifty-first row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the sixty-third wing fills the fifty-first row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 497 planishing")
 	check(main.testing_tray(Rules.Kind.PLANISHING) == 1, "room 497 tray holds one planishing")
 	check(Rules.KIND_NAME[Rules.Kind.PLANISHING] == "Planishing", "room 497 tray labels the planishing")
@@ -10099,7 +10217,7 @@ func _check_window(main) -> void:
 	check(emboss_tab.position.y + emboss_tab.size.y < (emboss_lay.play as Rect2).position.y, "the embossing room tab stays above the board")
 	check(planish_tab.position.y + planish_tab.size.y < (emboss_lay.play as Rect2).position.y, "the planishing step tab stays above the board beside the embossing")
 	check(absf(emboss_tab.size.y - 7.0) < 0.01, "the embossing tab is 7 px tall (%s)" % emboss_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the sixty-fourth wing fills the fifty-second row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the sixty-fourth wing fills the fifty-second row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 505 embossing")
 	check(main.testing_tray(Rules.Kind.EMBOSSING) == 1, "room 505 tray holds one embossing")
 	check(Rules.KIND_NAME[Rules.Kind.EMBOSSING] == "Embossing", "room 505 tray labels the embossing")
@@ -10122,7 +10240,7 @@ func _check_window(main) -> void:
 	check(flute_tab.position.y + flute_tab.size.y < (flute_lay.play as Rect2).position.y, "the fluting room tab stays above the board")
 	check(emboss_tab.position.y + emboss_tab.size.y < (flute_lay.play as Rect2).position.y, "the embossing step tab stays above the board beside the fluting")
 	check(absf(flute_tab.size.y - 7.0) < 0.01, "the fluting tab is 7 px tall (%s)" % flute_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the sixty-fifth wing fills the fifty-second row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the sixty-fifth wing fills the fifty-second row")
 	check(main.testing_pickup(2, 4), "pickup returns the room 513 fluting")
 	check(main.testing_tray(Rules.Kind.FLUTING) == 1, "room 513 tray holds one fluting")
 	check(Rules.KIND_NAME[Rules.Kind.FLUTING] == "Fluting", "room 513 tray labels the fluting")
@@ -10145,7 +10263,7 @@ func _check_window(main) -> void:
 	check(chase_tab.position.y + chase_tab.size.y < (chase_lay.play as Rect2).position.y, "the chasing room tab stays above the board")
 	check(flute_tab.position.y + flute_tab.size.y < (chase_lay.play as Rect2).position.y, "the fluting step tab stays above the board beside the chasing")
 	check(absf(chase_tab.size.y - 7.0) < 0.01, "the chasing tab is 7 px tall (%s)" % chase_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the sixty-sixth wing adds the fifty-third row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the sixty-sixth wing adds the fifty-third row")
 	check(main.testing_pickup(4, 2), "pickup returns the room 521 chasing")
 	check(main.testing_tray(Rules.Kind.CHASING) == 1, "room 521 tray holds one chasing")
 	check(Rules.KIND_NAME[Rules.Kind.CHASING] == "Chasing", "room 521 tray labels the chasing")
@@ -10168,7 +10286,7 @@ func _check_window(main) -> void:
 	check(sink_tab.position.y + sink_tab.size.y < (sink_lay.play as Rect2).position.y, "the sinking room tab stays above the board")
 	check(chase_tab.position.y + chase_tab.size.y < (sink_lay.play as Rect2).position.y, "the chasing step tab stays above the board beside the sinking")
 	check(absf(sink_tab.size.y - 7.0) < 0.01, "the sinking tab is 7 px tall (%s)" % sink_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the sixty-seventh wing fills two seats on row 53 and adds the fifty-fourth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the sixty-seventh wing fills two seats on row 53 and adds the fifty-fourth row")
 	check(main.testing_pickup(2, 2), "pickup returns the room 529 sinking")
 	check(main.testing_tray(Rules.Kind.SINKING) == 1, "room 529 tray holds one sinking")
 	check(Rules.KIND_NAME[Rules.Kind.SINKING] == "Sinking", "room 529 tray labels the sinking")
@@ -10191,7 +10309,7 @@ func _check_window(main) -> void:
 	check(upset_tab.position.y + upset_tab.size.y < (upset_lay.play as Rect2).position.y, "the upsetting room tab stays above the board")
 	check(sink_tab.position.y + sink_tab.size.y < (upset_lay.play as Rect2).position.y, "the sinking step tab stays above the board beside the upsetting")
 	check(absf(upset_tab.size.y - 7.0) < 0.01, "the upsetting tab is 7 px tall (%s)" % upset_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the sixty-eighth wing fills four seats on row 54 and adds the fifty-fifth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the sixty-eighth wing fills four seats on row 54 and adds the fifty-fifth row")
 	check(main.testing_pickup(2, 3), "pickup returns the room 537 upsetting")
 	check(main.testing_tray(Rules.Kind.UPSETTING) == 1, "room 537 tray holds one upsetting")
 	check(Rules.KIND_NAME[Rules.Kind.UPSETTING] == "Upsetting", "room 537 tray labels the upsetting")
@@ -10214,7 +10332,7 @@ func _check_window(main) -> void:
 	check(draw_tab.position.y + draw_tab.size.y < (draw_lay.play as Rect2).position.y, "the drawing room tab stays above the board")
 	check(upset_tab.position.y + upset_tab.size.y < (draw_lay.play as Rect2).position.y, "the upsetting step tab stays above the board beside the drawing")
 	check(absf(draw_tab.size.y - 7.0) < 0.01, "the drawing tab is 7 px tall (%s)" % draw_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the sixty-ninth wing fills six seats on row 55 and adds the fifty-sixth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the sixty-ninth wing fills six seats on row 55 and adds the fifty-sixth row")
 	check(main.testing_pickup(2, 3), "pickup returns the room 545 drawing")
 	check(main.testing_tray(Rules.Kind.DRAWING) == 1, "room 545 tray holds one drawing")
 	check(Rules.KIND_NAME[Rules.Kind.DRAWING] == "Drawing", "room 545 tray labels the drawing")
@@ -10237,7 +10355,7 @@ func _check_window(main) -> void:
 	check(scarf_tab.position.y + scarf_tab.size.y < (scarf_lay.play as Rect2).position.y, "the scarfing room tab stays above the board")
 	check(draw_tab.position.y + draw_tab.size.y < (scarf_lay.play as Rect2).position.y, "the drawing step tab stays above the board beside the scarfing")
 	check(absf(scarf_tab.size.y - 7.0) < 0.01, "the scarfing tab is 7 px tall (%s)" % scarf_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the seventieth wing fills eight seats on row 56 and the strip stays 56 rows")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the seventieth wing fills eight seats on row 56 and the strip stays 56 rows")
 	check(main.testing_pickup(2, 2), "pickup returns the room 553 scarfing")
 	check(main.testing_tray(Rules.Kind.SCARFING) == 1, "room 553 tray holds one scarfing")
 	check(Rules.KIND_NAME[Rules.Kind.SCARFING] == "Scarfing", "room 553 tray labels the scarfing")
@@ -10260,7 +10378,7 @@ func _check_window(main) -> void:
 	check(shoulder_tab.position.y + shoulder_tab.size.y < (shoulder_lay.play as Rect2).position.y, "the shouldering room tab stays above the board")
 	check(scarf_tab.position.y + scarf_tab.size.y < (shoulder_lay.play as Rect2).position.y, "the scarfing step tab stays above the board beside the shouldering")
 	check(absf(shoulder_tab.size.y - 7.0) < 0.01, "the shouldering tab is 7 px tall (%s)" % shoulder_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the seventy-first wing opens row 57")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the seventy-first wing opens row 57")
 	check(main.testing_pickup(2, 2), "pickup returns the room 561 shouldering")
 	check(main.testing_tray(Rules.Kind.SHOULDERING) == 1, "room 561 tray holds one shouldering")
 	check(Rules.KIND_NAME[Rules.Kind.SHOULDERING] == "Shouldering", "room 561 tray labels the shouldering")
@@ -10283,7 +10401,7 @@ func _check_window(main) -> void:
 	check(rivet_tab.position.y + rivet_tab.size.y < (rivet_lay.play as Rect2).position.y, "the riveting room tab stays above the board")
 	check(shoulder_tab.position.y + shoulder_tab.size.y < (rivet_lay.play as Rect2).position.y, "the shouldering step tab stays above the board beside the riveting")
 	check(absf(rivet_tab.size.y - 7.0) < 0.01, "the riveting tab is 7 px tall (%s)" % rivet_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the seventy-second wing fills two seats on row 57 and opens row 58")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the seventy-second wing fills two seats on row 57 and opens row 58")
 	check(main.testing_pickup(2, 2), "pickup returns the room 569 riveting")
 	check(main.testing_tray(Rules.Kind.RIVETING) == 1, "room 569 tray holds one riveting")
 	check(Rules.KIND_NAME[Rules.Kind.RIVETING] == "Riveting", "room 569 tray labels the riveting")
@@ -10306,7 +10424,7 @@ func _check_window(main) -> void:
 	check(weld_tab.position.y + weld_tab.size.y < (weld_lay.play as Rect2).position.y, "the welding room tab stays above the board")
 	check(rivet_tab.position.y + rivet_tab.size.y < (weld_lay.play as Rect2).position.y, "the riveting step tab stays above the board beside the welding")
 	check(absf(weld_tab.size.y - 7.0) < 0.01, "the welding tab is 7 px tall (%s)" % weld_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the seventy-third wing fills four seats on row 58 and opens row 59")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the seventy-third wing fills four seats on row 58 and opens row 59")
 	check(main.testing_pickup(3, 2), "pickup returns the room 577 welding")
 	check(main.testing_tray(Rules.Kind.WELDING) == 1, "room 577 tray holds one welding")
 	check(Rules.KIND_NAME[Rules.Kind.WELDING] == "Welding", "room 577 tray labels the welding")
@@ -10329,7 +10447,7 @@ func _check_window(main) -> void:
 	check(braze_tab.position.y + braze_tab.size.y < (braze_lay.play as Rect2).position.y, "the brazing room tab stays above the board")
 	check(weld_tab.position.y + weld_tab.size.y < (braze_lay.play as Rect2).position.y, "the welding step tab stays above the board beside the brazing")
 	check(absf(braze_tab.size.y - 7.0) < 0.01, "the brazing tab is 7 px tall (%s)" % braze_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the seventy-fourth wing fills six seats on row 59 and opens row 60")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the seventy-fourth wing fills six seats on row 59 and opens row 60")
 	check(main.testing_pickup(3, 2), "pickup returns the room 585 brazing")
 	check(main.testing_tray(Rules.Kind.BRAZING) == 1, "room 585 tray holds one brazing")
 	check(Rules.KIND_NAME[Rules.Kind.BRAZING] == "Brazing", "room 585 tray labels the brazing")
@@ -10352,7 +10470,7 @@ func _check_window(main) -> void:
 	check(solder_tab.position.y + solder_tab.size.y < (solder_lay.play as Rect2).position.y, "the soldering room tab stays above the board")
 	check(braze_tab.position.y + braze_tab.size.y < (solder_lay.play as Rect2).position.y, "the brazing step tab stays above the board beside the soldering")
 	check(absf(solder_tab.size.y - 7.0) < 0.01, "the soldering tab is 7 px tall (%s)" % solder_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the seventy-fifth wing fills the eight seats on row 60")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the seventy-fifth wing fills the eight seats on row 60")
 	check(main.testing_pickup(3, 2), "pickup returns the room 593 soldering")
 	check(main.testing_tray(Rules.Kind.SOLDERING) == 1, "room 593 tray holds one soldering")
 	check(Rules.KIND_NAME[Rules.Kind.SOLDERING] == "Soldering", "room 593 tray labels the soldering")
@@ -10375,7 +10493,7 @@ func _check_window(main) -> void:
 	check(temper_tab.position.y + temper_tab.size.y < (temper_lay.play as Rect2).position.y, "the tempering room tab stays above the board")
 	check(solder_tab.position.y + solder_tab.size.y < (temper_lay.play as Rect2).position.y, "the soldering step tab stays above the board beside the tempering")
 	check(absf(temper_tab.size.y - 7.0) < 0.01, "the tempering tab is 7 px tall (%s)" % temper_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 61, "the seventy-sixth wing opens row 61 and leaves two seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the seventy-sixth wing opens row 61 and leaves two seats")
 	check(main.testing_pickup(3, 2), "pickup returns the room 601 tempering")
 	check(main.testing_tray(Rules.Kind.TEMPERING) == 1, "room 601 tray holds one tempering")
 	check(Rules.KIND_NAME[Rules.Kind.TEMPERING] == "Tempering", "room 601 tray labels the tempering")
@@ -10391,6 +10509,29 @@ func _check_window(main) -> void:
 	var temper_held_tab: Rect2 = temper_held_lay.tabs[607]
 	check(temper_held_tab.position.y + temper_held_tab.size.y < (temper_held_lay.play as Rect2).position.y, "the tempering hold tab stays above the board")
 	check(temper_tab.position.y + temper_tab.size.y < (temper_held_lay.play as Rect2).position.y, "the tempering step tab stays above the board beside the tempering hold")
+	check(main.testing_select(608), "select annealing step to measure the annealing window")
+	var anneal_lay: Dictionary = main._layout()
+	_check_tray_fits(anneal_lay, "annealing step")
+	var anneal_tab: Rect2 = anneal_lay.tabs[608]
+	check(anneal_tab.position.y + anneal_tab.size.y < (anneal_lay.play as Rect2).position.y, "the annealing room tab stays above the board")
+	check(temper_tab.position.y + temper_tab.size.y < (anneal_lay.play as Rect2).position.y, "the tempering step tab stays above the board beside the annealing")
+	check(absf(anneal_tab.size.y - 7.0) < 0.01, "the annealing tab is 7 px tall (%s)" % anneal_tab.size.y)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 62, "the seventy-seventh wing opens row 62 and leaves four seats")
+	check(main.testing_pickup(2, 4), "pickup returns the room 609 annealing")
+	check(main.testing_tray(Rules.Kind.ANNEALING) == 1, "room 609 tray holds one annealing")
+	check(Rules.KIND_NAME[Rules.Kind.ANNEALING] == "Annealing", "room 609 tray labels the annealing")
+	check(main._tray_count_line(Rules.Kind.ANNEALING, 1) == "1 ahead", "room 609 tray shows 1 ahead")
+	check(main._key_label(Rules.Kind.ANNEALING) == "F34", "room 609 tray shows the annealing key")
+	check(main.testing_select(609), "select still annealing to measure a six-row board")
+	var anneal_still_lay: Dictionary = main._layout()
+	_check_tray_fits(anneal_still_lay, "annealing still")
+	check(float(anneal_still_lay.cell) >= 15.0, "a six-row cell stays at least 15 px beside the annealing (%s)" % anneal_still_lay.cell)
+	check(main.testing_select(615), "select the annealing hold to measure the window")
+	var anneal_held_lay: Dictionary = main._layout()
+	_check_tray_fits(anneal_held_lay, "annealing held")
+	var anneal_held_tab: Rect2 = anneal_held_lay.tabs[615]
+	check(anneal_held_tab.position.y + anneal_held_tab.size.y < (anneal_held_lay.play as Rect2).position.y, "the annealing hold tab stays above the board")
+	check(anneal_tab.position.y + anneal_tab.size.y < (anneal_held_lay.play as Rect2).position.y, "the annealing step tab stays above the board beside the annealing hold")
 	check(main.testing_select(472), "select ballpeen step again before the ballpeen pickup")
 	check(main.testing_pickup(3, 2), "pickup returns the room 473 ballpeen")
 	check(main.testing_tray(Rules.Kind.BALLPEEN) == 1, "room 473 tray holds one ballpeen")
@@ -10407,7 +10548,7 @@ func _check_window(main) -> void:
 	var ballpeen_held_tab: Rect2 = ballpeen_held_lay.tabs[479]
 	check(ballpeen_held_tab.position.y + ballpeen_held_tab.size.y < (ballpeen_held_lay.play as Rect2).position.y, "the ballpeen hold tab stays above the board")
 	check(ballpeen_tab.position.y + ballpeen_tab.size.y < (ballpeen_held_lay.play as Rect2).position.y, "the ballpeen step tab stays above the board beside the ballpeen hold")
-	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var footer_size: Vector2 = main.font.get_string_size(footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
 	var footer_w := footer_size.x
 	check(footer_w <= size.x - 48.0, "the footer fits the window (%s px)" % footer_w)
@@ -10435,9 +10576,12 @@ func _check_window(main) -> void:
 	var soldering_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var soldering_footer_w: float = main.font.get_string_size(soldering_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 	check(soldering_footer_w <= 1869.0 - 48.0, "the soldering footer still fits in 1869 (%s px)" % soldering_footer_w)
+	var tempering_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var tempering_footer_w: float = main.font.get_string_size(tempering_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+	check(tempering_footer_w <= 1894.0 - 48.0, "the tempering footer still fits in 1894 (%s px)" % tempering_footer_w)
 	check(footer_w > 600.0, "the footer stays readable (%s px)" % footer_w)
 	var tab_w: float = shed_lay.tabs[0].size.x
-	check(absf(tab_w - 177.4) < 0.01, "the room tab is 177.4 px wide (%s)" % tab_w)
+	check(absf(tab_w - 179.9) < 0.01, "the room tab is 179.9 px wide (%s)" % tab_w)
 	var worst := ""
 	var worst_w := 0.0
 	for room in Rooms.all():
@@ -10518,6 +10662,7 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 	var saw_brazing := false
 	var saw_soldering := false
 	var saw_tempering := false
+	var saw_annealing := false
 	for slot in lay.tray:
 		var rect: Rect2 = slot.rect
 		check(rect.position.x >= 0.0 and rect.position.y >= play.position.y + play.size.y, "%s tray stays below the board" % label)
@@ -10650,6 +10795,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 			saw_soldering = true
 		if int(slot.kind) == Rules.Kind.TEMPERING:
 			saw_tempering = true
+		if int(slot.kind) == Rules.Kind.ANNEALING:
+			saw_annealing = true
 	if label.begins_with("shed"):
 		check(saw_shed, "the shed tray slot is on the shed room")
 	elif label.begins_with("hoe"):
@@ -10722,6 +10869,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 		check(saw_straightpeen, "the straightpeen tray slot is on the straightpeen room")
 	elif label.begins_with("raising"):
 		check(saw_raising, "the raising tray slot is on the raising room")
+	elif label.begins_with("annealing"):
+		check(saw_annealing, "the annealing tray slot is on the annealing room")
 	elif label.begins_with("tempering"):
 		check(saw_tempering, "the tempering tray slot is on the tempering room")
 	elif label.begins_with("soldering"):
@@ -29019,3 +29168,264 @@ func _test_wing76_lessons() -> void:
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.TEMPERING, Rules.Kind.SETT)).quota_ok, "tempering hold's sett misses because the ore does not step through the second behind source")
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.TEMPERING, Rules.Kind.SNAP)).quota_ok, "tempering hold's snap misses because the ore goes right into the wall")
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.TEMPERING, Rules.Kind.BICK)).quota_ok, "tempering hold's bick misses because the ore does not step through the second behind source")
+
+func _test_annealing_splits_right_and_forward() -> void:
+	var open := {
+		"id": 0, "name": "open annealing", "blurb": "", "rule": "", "w": 8, "h": 8,
+		"sources": [Rooms.source(4, 2, Rules.Dir.SOUTH, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(4, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(5, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(4, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(6, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(4, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var sent := World.simulate(open, [Rooms.piece(Rules.Kind.ANNEALING, 4, 3, Rules.Dir.NORTH)], 8)
+	var fluting := World.simulate(open, [Rooms.piece(Rules.Kind.FLUTING, 4, 3, Rules.Dir.NORTH)], 8)
+	var stake := World.simulate(open, [Rooms.piece(Rules.Kind.STAKE, 4, 3, Rules.Dir.NORTH)], 8)
+	var punch := World.simulate(open, [Rooms.piece(Rules.Kind.PUNCH, 4, 3, Rules.Dir.NORTH)], 8)
+	check(_trace(sent) == "5:5,3:0|5:4,2:1", "an open annealing sends the waiter right and the arrival forward, got %s" % _trace(sent))
+	check(_trace(fluting) == "5:5,3:0|5:4,2:1", "an open fluting shares the right and forward lane and does not take a third source")
+	check(_trace(stake) == "5:5,3:0|5:4,2:1", "an open stake shares the right and forward lane and does not take a second source")
+	check(_trace(punch) == "5:5,3:0|5:4,2:1", "an open punch shares the right and forward lane and does not step the arrival through a source")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.TEMPERING, 4, 3, Rules.Dir.NORTH)], 8)) == "5:4,4:0|5:4,2:1", "an open tempering keeps the behind and forward lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.SOLDERING, 4, 3, Rules.Dir.NORTH)], 8)) == "5:4,2:0|5:4,4:1", "an open soldering keeps the forward and behind lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.WELDING, 4, 3, Rules.Dir.NORTH)], 8)) == "5:3,3:0|5:5,3:1", "an open welding keeps the left and right lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.BRAZING, 4, 3, Rules.Dir.NORTH)], 8)) == "5:5,3:0|5:3,3:1", "an open brazing keeps the right and left lane")
+	var step := {
+		"id": 0, "name": "annealing step lane", "blurb": "", "rule": "", "w": 9, "h": 8,
+		"sources": [
+			Rooms.source(3, 4, Rules.Dir.SOUTH, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(3, 3, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(3, 2, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(4, 5, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(5, 5, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(6, 5, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(7, 5, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var stepped := World.simulate(step, [Rooms.piece(Rules.Kind.ANNEALING, 3, 5, Rules.Dir.NORTH)], 8)
+	var again := World.simulate(step, [Rooms.piece(Rules.Kind.ANNEALING, 3, 5, Rules.Dir.NORTH)], 16)
+	var held_fluting := World.simulate(step, [Rooms.piece(Rules.Kind.FLUTING, 3, 5, Rules.Dir.NORTH)], 8)
+	var held_stake := World.simulate(step, [Rooms.piece(Rules.Kind.STAKE, 3, 5, Rules.Dir.NORTH)], 8)
+	var held_punch := World.simulate(step, [Rooms.piece(Rules.Kind.PUNCH, 3, 5, Rules.Dir.NORTH)], 8)
+	var held_temper := World.simulate(step, [Rooms.piece(Rules.Kind.TEMPERING, 3, 5, Rules.Dir.NORTH)], 8)
+	var held_solder := World.simulate(step, [Rooms.piece(Rules.Kind.SOLDERING, 3, 5, Rules.Dir.NORTH)], 8)
+	var held_weld := World.simulate(step, [Rooms.piece(Rules.Kind.WELDING, 3, 5, Rules.Dir.NORTH)], 8)
+	var held_braze := World.simulate(step, [Rooms.piece(Rules.Kind.BRAZING, 3, 5, Rules.Dir.NORTH)], 8)
+	check(_trace(stepped) == "5:7,5:0|5:3,1:1", "an annealing steps the waiter through three right sources and the arrival through three forward sources, got %s" % _trace(stepped))
+	check(_trace(again) == "5:7,5:0|5:3,1:1|13:7,5:0|13:3,1:1", "the next annealing pair repeats the right and forward split, got %s" % _trace(again))
+	check(_trace(held_fluting).is_empty() and held_fluting.world.machines[Vector2i(3, 5)].hold == Rules.Mat.ORE and int(held_fluting.world.sources[0].pending) == Rules.Mat.INGOT, "a fluting holds because it does not step through the third source")
+	check(_trace(held_stake).is_empty() and held_stake.world.machines[Vector2i(3, 5)].hold == Rules.Mat.ORE and int(held_stake.world.sources[0].pending) == Rules.Mat.INGOT, "a stake holds because it does not step through the second source")
+	check(_trace(held_punch).is_empty() and held_punch.world.machines[Vector2i(3, 5)].hold == Rules.Mat.ORE and int(held_punch.world.sources[0].pending) == Rules.Mat.INGOT, "a punch holds because it does not step the arrival through a source")
+	check(_trace(held_temper).is_empty() and held_temper.world.machines[Vector2i(3, 5)].hold == Rules.Mat.ORE, "a tempering keeps the behind and forward lane")
+	check(_trace(held_solder).is_empty() and held_solder.world.machines[Vector2i(3, 5)].hold == Rules.Mat.ORE, "a soldering keeps the forward and behind lane")
+	check(_trace(held_weld).is_empty() and held_weld.world.machines[Vector2i(3, 5)].hold == Rules.Mat.ORE, "a welding keeps the left and right lane")
+	check(_trace(held_braze).is_empty() and held_braze.world.machines[Vector2i(3, 5)].hold == Rules.Mat.ORE, "a brazing keeps the right and left lane")
+	var east := {
+		"id": 0, "name": "east annealing", "blurb": "", "rule": "", "w": 8, "h": 8,
+		"sources": [Rooms.source(5, 3, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(5, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(4, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(4, 2, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(6, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var turned := World.simulate(east, [Rooms.piece(Rules.Kind.ANNEALING, 4, 3, Rules.Dir.EAST)], 8)
+	check(_trace(turned) == "5:4,4:0|5:5,3:1", "an east annealing still sends the waiter right and the arrival forward, got %s" % _trace(turned))
+	check(_trace(World.simulate(east, [Rooms.piece(Rules.Kind.FLUTING, 4, 3, Rules.Dir.EAST)], 8)) == "5:4,4:0|5:5,3:1", "an east fluting shares the right and forward lane")
+	check(_trace(World.simulate(east, [Rooms.piece(Rules.Kind.TEMPERING, 4, 3, Rules.Dir.EAST)], 8)) == "5:3,3:0|5:5,3:1", "an east tempering keeps the behind and forward lane")
+	var lone := {
+		"id": 0, "name": "lone", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.ORE], 4)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var waiting := World.simulate(lone, [Rooms.piece(Rules.Kind.ANNEALING, 1, 1, Rules.Dir.EAST)], 3)
+	check(waiting.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and waiting.trace.is_empty(), "one ore stays in the annealing")
+	var same := {
+		"id": 0, "name": "same", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.ORE], 1)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var refused := World.simulate(same, [Rooms.piece(Rules.Kind.ANNEALING, 1, 1, Rules.Dir.EAST)], 6)
+	check(refused.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and int(refused.world.sources[0].pending) == Rules.Mat.ORE, "the same material does not release an annealing")
+
+func _test_annealing_refuses_left_right_and_behind() -> void:
+	var left_side := {
+		"id": 0, "name": "annealing left", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 0, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(2, 1, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.ANNEALING, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.PLATE, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.EAST)], 4)
+	var board_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.ANNEALING, 1, 1, Rules.Dir.EAST)], 4)
+	check(int(belt_left.counts[Rules.Mat.PLATE]) >= 1, "a belt takes a plate from the left of the annealing cell, got %s" % _trace(belt_left))
+	check(int(board_left.counts[Rules.Mat.PLATE]) == 0 and int(board_left.world.sources[0].pending) == Rules.Mat.PLATE, "an annealing refuses that same plate from the left")
+	var right_side := {
+		"id": 0, "name": "annealing right", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 2, Rules.Dir.NORTH, [Rules.Mat.INGOT], 1)],
+		"sinks": [Rooms.sink(2, 1, [Rules.Mat.INGOT])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.ANNEALING, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.INGOT, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.EAST)], 4)
+	var board_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.ANNEALING, 1, 1, Rules.Dir.EAST)], 4)
+	check(int(belt_right.counts[Rules.Mat.INGOT]) >= 1, "a belt takes an ingot from the right of the annealing cell, got %s" % _trace(belt_right))
+	check(int(board_right.counts[Rules.Mat.INGOT]) == 0 and int(board_right.world.sources[0].pending) == Rules.Mat.INGOT, "an annealing refuses that same ingot from the right")
+	var behind_lane := {
+		"id": 0, "name": "annealing behind refuse", "blurb": "", "rule": "", "w": 3, "h": 1,
+		"sources": [Rooms.source(0, 0, Rules.Dir.EAST, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(2, 0, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [],
+		"budget": Rooms.kv([Rules.Kind.ANNEALING, 1, Rules.Kind.BELT, 1]),
+		"quota": Rooms.kv([Rules.Mat.PLATE, 1]),
+		"initial": [], "solution": [],
+	}
+	var belt := World.simulate(behind_lane, [Rooms.piece(Rules.Kind.BELT, 1, 0, Rules.Dir.EAST)], 4)
+	var board_behind := World.simulate(behind_lane, [Rooms.piece(Rules.Kind.ANNEALING, 1, 0, Rules.Dir.EAST)], 4)
+	check(int(belt.counts[Rules.Mat.PLATE]) >= 1, "a belt takes a plate from behind the annealing cell, got %s" % _trace(belt))
+	check(int(board_behind.counts[Rules.Mat.PLATE]) == 0 and int(board_behind.world.sources[0].pending) == Rules.Mat.PLATE, "an annealing refuses that same plate from behind")
+
+func _test_annealing_blocked_does_not_spill() -> void:
+	var third_bin := {
+		"id": 0, "name": "third right plate bin", "blurb": "", "rule": "", "w": 8, "h": 7,
+		"sources": [
+			Rooms.source(3, 2, Rules.Dir.SOUTH, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(4, 3, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(5, 3, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(6, 3, [Rules.Mat.PLATE]),
+			Rooms.sink(2, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 1, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var blocked := World.simulate(third_bin, [Rooms.piece(Rules.Kind.ANNEALING, 3, 3, Rules.Dir.NORTH)], 8)
+	var spilled := World.simulate(third_bin, [Rooms.piece(Rules.Kind.TEMPERING, 3, 3, Rules.Dir.NORTH)], 8)
+	check(_trace(blocked).is_empty() and blocked.world.machines[Vector2i(3, 3)].hold == Rules.Mat.ORE and int(blocked.world.sources[0].pending) == Rules.Mat.INGOT, "a blocked third right exit leaves both items in place")
+	check(_trace(spilled) == "5:3,4:0|5:3,1:1", "a tempering spills the pair the annealing holds, got %s" % _trace(spilled))
+
+func _test_wing77_lessons() -> void:
+	var wrong_kinds := [
+		Rules.Kind.BELT, Rules.Kind.DWELL, Rules.Kind.TWIN, Rules.Kind.PASS, Rules.Kind.SLIP,
+		Rules.Kind.SHED, Rules.Kind.HOOK, Rules.Kind.RAKE, Rules.Kind.HOE, Rules.Kind.HARROW,
+		Rules.Kind.FLATTER, Rules.Kind.PUNCH, Rules.Kind.THROAT, Rules.Kind.FULLER, Rules.Kind.DRIFT,
+		Rules.Kind.SWAGE, Rules.Kind.HARDIE, Rules.Kind.GAUGE, Rules.Kind.TRASHBOARD, Rules.Kind.BRIDLE,
+		Rules.Kind.JOINTER, Rules.Kind.WREST, Rules.Kind.SHIN, Rules.Kind.FROG, Rules.Kind.SOLE,
+		Rules.Kind.HAKE, Rules.Kind.BEAM, Rules.Kind.CLEVIS, Rules.Kind.STILT, Rules.Kind.HEEL,
+		Rules.Kind.SLADE, Rules.Kind.LANDSIDE, Rules.Kind.MOLDBOARD, Rules.Kind.COULTER, Rules.Kind.SHARE,
+		Rules.Kind.FORK, Rules.Kind.PRONG, Rules.Kind.SETT, Rules.Kind.BOLSTER, Rules.Kind.SNAP,
+		Rules.Kind.ANVIL, Rules.Kind.SLEDGE, Rules.Kind.BREAST, Rules.Kind.BICK, Rules.Kind.PRITCHEL,
+		Rules.Kind.MANDREL, Rules.Kind.STAKE, Rules.Kind.CREASER, Rules.Kind.ROUNDER, Rules.Kind.HEADER,
+		Rules.Kind.CROSSPEEN, Rules.Kind.SETHAMMER, Rules.Kind.BALLPEEN, Rules.Kind.STRAIGHTPEEN,
+		Rules.Kind.RAISING, Rules.Kind.PLANISHING, Rules.Kind.EMBOSSING, Rules.Kind.FLUTING,
+		Rules.Kind.CHASING, Rules.Kind.SINKING, Rules.Kind.UPSETTING, Rules.Kind.DRAWING,
+		Rules.Kind.SCARFING, Rules.Kind.SHOULDERING, Rules.Kind.RIVETING, Rules.Kind.WELDING,
+		Rules.Kind.BRAZING, Rules.Kind.SOLDERING, Rules.Kind.TEMPERING,
+	]
+	for index in range(608, 616):
+		var room: Dictionary = Rooms.all()[index]
+		var solved: Dictionary = World.simulate(room, room.solution)
+		check(solved.quota_ok and solved.error == "", "room %d annealing clears (%s)" % [room.id, solved.text])
+		for kind in wrong_kinds:
+			var missed: Dictionary = World.simulate(room, _swap_kind(room.solution, Rules.Kind.ANNEALING, kind))
+			check(not missed.quota_ok, "%s misses room %d (%s)" % [Rules.KIND_NAME[kind], room.id, missed.text])
+	var still: Dictionary = Rooms.all()[609]
+	var belt_still: Dictionary = World.simulate(still, _swap_kind(still.solution, Rules.Kind.ANNEALING, Rules.Kind.BELT), 2)
+	check(belt_still.world.machines[Vector2i(7, 4)].hold < 0 and int(belt_still.world.sources[0].pending) == Rules.Mat.ORE, "still annealing's belt leaves the first ore on the source")
+	var seat: Dictionary = Rooms.all()[610]
+	var parked := []
+	for piece in seat.solution:
+		if int(piece.kind) != Rules.Kind.ANNEALING:
+			parked.append(piece)
+	parked.append(Rooms.piece(Rules.Kind.ANNEALING, 7, 5, Rules.Dir.EAST))
+	var left: Dictionary = World.simulate(seat, parked)
+	check(not left.quota_ok, "leaving the seat annealing parked misses (%s)" % left.text)
+	var gate: Dictionary = Rooms.all()[611]
+	var gate_run: Dictionary = World.simulate(gate, gate.solution)
+	check(int(gate_run.counts[Rules.Mat.INGOT]) == 59 and int(gate_run.counts[Rules.Mat.PLATE]) == 60, "annealing gate is the one-tick pair (%s)" % gate_run.text)
+	var two: Dictionary = Rooms.all()[612]
+	var one := []
+	for piece in two.solution:
+		if int(piece.x) < 8:
+			one.append(piece)
+	var lane: Dictionary = World.simulate(two, one)
+	check(int(lane.counts[Rules.Mat.INGOT]) == 59 and int(lane.counts[Rules.Mat.PLATE]) == 60 and not lane.success, "one annealing lane is half of two annealings (%s)" % lane.text)
+	var scrap: Dictionary = Rooms.all()[613]
+	var scrap_run: Dictionary = World.simulate(scrap, scrap.solution)
+	check(int(scrap_run.discarded) > 0 and int(scrap_run.counts[Rules.Mat.INGOT]) == 29 and int(scrap_run.counts[Rules.Mat.PLATE]) == 30, "annealing scrap discards the extra stream (%s)" % scrap_run.text)
+	var bin: Dictionary = Rooms.all()[614]
+	var lower := []
+	for piece in bin.solution:
+		if int(piece.x) != 2 or int(piece.y) != 4:
+			lower.append(piece)
+	var stream: Dictionary = World.simulate(bin, lower)
+	check(int(stream.counts[Rules.Mat.INGOT]) == 0 and int(stream.counts[Rules.Mat.PLATE]) == 30 and not stream.success, "the lower stream is not the annealing bin quota (%s)" % stream.text)
+	var pressed: Dictionary = World.simulate(bin, [
+		Rooms.piece(Rules.Kind.ANNEALING, 2, 4, Rules.Dir.NORTH),
+		Rooms.piece(Rules.Kind.KILN, 6, 4, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.BELT, 7, 4, Rules.Dir.SOUTH),
+		Rooms.piece(Rules.Kind.BELT, 8, 4, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.BELT, 7, 5, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.PRESS, 6, 5, Rules.Dir.WEST),
+	])
+	check(int(pressed.counts[Rules.Mat.INGOT]) == 0 and int(pressed.counts[Rules.Mat.PLATE]) == 118 and not pressed.success, "pressing every ingot misses the annealing bin (%s)" % pressed.text)
+	var held_room: Dictionary = Rooms.all()[615]
+	var waiting: Dictionary = World.simulate(held_room, held_room.solution, 2)
+	var leaving: Dictionary = World.simulate(held_room, held_room.solution, 3)
+	var finished: Dictionary = World.simulate(held_room, held_room.solution)
+	var belt_early: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.BELT), 2)
+	check(waiting.world.machines[Vector2i(2, 4)].hold == Rules.Mat.ORE and waiting.trace.is_empty(), "annealing hold keeps the first ore through the empty tick")
+	check(leaving.world.machines[Vector2i(2, 4)].hold < 0 and _trace(leaving) == "3:2,0:2", "annealing hold leaves on the arrival tick and the cell is empty, got %s" % _trace(leaving))
+	check(belt_early.world.machines[Vector2i(7, 4)].hold < 0 and int(belt_early.world.sources[0].pending) == Rules.Mat.ORE, "a belt refuses the ahead arrival, so the first ore stays on the source")
+	check(int(finished.counts[Rules.Mat.INGOT]) == 29 and int(finished.counts[Rules.Mat.PLATE]) == 30, "annealing hold feeds the kiln and the plate bin (%s)" % finished.text)
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.CHASING)).quota_ok, "annealing hold's chasing misses because the ore goes behind into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.BALLPEEN)).quota_ok, "annealing hold's ballpeen misses because the ore goes behind into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.FLUTING)).quota_ok, "annealing hold's fluting misses because the ore does not step through the third right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.ROUNDER)).quota_ok, "annealing hold's rounder misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.STAKE)).quota_ok, "annealing hold's stake misses because the ore does not step through the second right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.EMBOSSING)).quota_ok, "annealing hold's embossing misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.PLANISHING)).quota_ok, "annealing hold's planishing misses because the ore does not step through the second right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.SNAP)).quota_ok, "annealing hold's snap misses because the ore does not step through the second right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.RAISING)).quota_ok, "annealing hold's raising misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.HARDIE)).quota_ok, "annealing hold's hardie misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.STRAIGHTPEEN)).quota_ok, "annealing hold's straightpeen misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.GAUGE)).quota_ok, "annealing hold's gauge misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.SETHAMMER)).quota_ok, "annealing hold's sethammer misses because the ore goes behind into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.BICK)).quota_ok, "annealing hold's bick misses because the ore goes behind into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.BREAST)).quota_ok, "annealing hold's breast misses because the ore goes behind into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.CROSSPEEN)).quota_ok, "annealing hold's crosspeen misses because the ore does not step through the second right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.HEADER)).quota_ok, "annealing hold's header misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.CREASER)).quota_ok, "annealing hold's creaser misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.ANVIL)).quota_ok, "annealing hold's anvil misses because the ore does not step through the second forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.PUNCH)).quota_ok, "annealing hold's punch misses because the ore does not step through the second right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.MANDREL)).quota_ok, "annealing hold's mandrel misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.PRITCHEL)).quota_ok, "annealing hold's pritchel misses because the ore does not step through the second right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.SINKING)).quota_ok, "annealing hold's sinking misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.UPSETTING)).quota_ok, "annealing hold's upsetting misses because the ore does not step through the third forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.SCARFING)).quota_ok, "annealing hold's scarfing misses because the ore does not step through the third forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.DRAWING)).quota_ok, "annealing hold's drawing misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.SHOULDERING)).quota_ok, "annealing hold's shouldering misses because the ore does not step through the third right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.RIVETING)).quota_ok, "annealing hold's riveting misses because the ore goes behind into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.WELDING)).quota_ok, "annealing hold's welding misses because the ore goes left into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.BRAZING)).quota_ok, "annealing hold's brazing misses because the ore does not step through the third right source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.SOLDERING)).quota_ok, "annealing hold's soldering misses because the ore does not step through the third forward source")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.TEMPERING)).quota_ok, "annealing hold's tempering misses because the ore goes behind into the wall")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ANNEALING, Rules.Kind.SETT)).quota_ok, "annealing hold's sett misses because the ore goes behind into the wall")
