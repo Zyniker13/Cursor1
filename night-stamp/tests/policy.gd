@@ -4718,6 +4718,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_stitch_count":
+		var stitch_filled = 0
+		for stitch_row in 3:
+			for stitch_col in 3:
+				if state.form[stitch_row][stitch_col] != null:
+					stitch_filled += 1
+		var stitch_next = stitch_filled + 1
+		if stitch_next == 118 or stitch_next == 121:
+			guess -= 4
+		elif stitch_filled == 118 or stitch_filled == 121:
+			guess += 5
+	if rule == "double_reglet_fill":
+		var reglet_before_row = row
+		var reglet_before_col = col - 49
+		while reglet_before_col < 0:
+			reglet_before_row -= 1
+			reglet_before_col += 3
+		var reglet_after_row = row
+		var reglet_after_col = col + 1
+		while reglet_after_col > 2:
+			reglet_after_row += 1
+			reglet_after_col -= 3
+		var reglet_before_filled = reglet_before_row >= 0 and state.form[reglet_before_row][reglet_before_col] != null
+		var reglet_after_filled = reglet_after_row <= 2 and state.form[reglet_after_row][reglet_after_col] != null
+		if reglet_before_filled and reglet_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_invisible_pay":
+		var invisible_sides = 0
+		var invisible_corners = 0
+		for invisible_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var invisible_side_row = row + invisible_side.x
+			var invisible_side_col = col + invisible_side.y
+			if invisible_side_row < 0 or invisible_side_col < 0 or invisible_side_row > 2 or invisible_side_col > 2:
+				continue
+			if state.form[invisible_side_row][invisible_side_col] != null:
+				invisible_sides += 1
+		for invisible_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var invisible_corner_row = row + invisible_corner.x
+			var invisible_corner_col = col + invisible_corner.y
+			if invisible_corner_row < 0 or invisible_corner_col < 0 or invisible_corner_row > 2 or invisible_corner_col > 2:
+				continue
+			if state.form[invisible_corner_row][invisible_corner_col] != null:
+				invisible_corners += 1
+		if invisible_sides == 47 and invisible_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_reglet_blank":
+		var regletb_before_row = row
+		var regletb_before_col = col - 49
+		while regletb_before_col < 0:
+			regletb_before_row -= 1
+			regletb_before_col += 3
+		var regletb_after_row = row
+		var regletb_after_col = col + 1
+		while regletb_after_col > 2:
+			regletb_after_row += 1
+			regletb_after_col -= 3
+		var regletb_before_empty = regletb_before_row >= 0 and state.form[regletb_before_row][regletb_before_col] == null
+		var regletb_after_empty = regletb_after_row <= 2 and state.form[regletb_after_row][regletb_after_col] == null
+		if regletb_before_empty and regletb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_threader_count":
 		var threader_filled = 0
 		for threader_row in 3:
