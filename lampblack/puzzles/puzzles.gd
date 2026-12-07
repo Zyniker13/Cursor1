@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Forty-nine wings of the closed museum. Each solution is a list of actions the rules
+## Fifty wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -155,6 +155,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 284
 	elif wing == "Shirting Wing":
 		wing_number = number - 290
+	elif wing == "Zephyr Wing":
+		wing_number = number - 296
 	return {
 		"number": number,
 		"wing": wing,
@@ -233,6 +235,7 @@ static func _all() -> Array:
 	puzzles.append_array(_seersucker_wing())
 	puzzles.append_array(_gingham_wing())
 	puzzles.append_array(_shirting_wing())
+	puzzles.append_array(_zephyr_wing())
 	return puzzles
 
 
@@ -5707,5 +5710,118 @@ static func _shirting_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Shirting Wing"
+		),
+	]
+
+static func _zephyr_wing() -> Array:
+	return [
+		_puzzle(
+			297,
+			"The Dark Zephyr",
+			"This room is about the rule that the zephyr starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G[.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
+		),
+		_puzzle(
+			298,
+			"The Hidden Zephyr",
+			"This room is about the rule that the guard does not see a lit tile through the dark zephyr.",
+			PackedStringArray([
+				"#########",
+				"#G[.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..[....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
+		),
+		_puzzle(
+			299,
+			"The Passed Breeze",
+			"This room is about the rule that a second lamp's light passes through the dark zephyr.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G[.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
+		),
+		_puzzle(
+			300,
+			"The Open Zephyr",
+			"This room is about the rule that a guard can enter the dark zephyr.",
+			PackedStringArray([
+				"##########",
+				"#G[.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
+		),
+		_puzzle(
+			301,
+			"The Airy Step",
+			"This room is about the rule that the early step onto the dark zephyr succeeds and the zephyr lights.",
+			PackedStringArray([
+				"#########",
+				"#G[.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
+		),
+		_puzzle(
+			302,
+			"The Last Zephyr",
+			"This room is about the rule that the leaving step fails and the zephyr lights.",
+			PackedStringArray([
+				"#########",
+				"#G[.....#",
+				"#..#....#",
+				"#.[GS...#",
+				"#X......#",
+				"#.[.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
 		),
 	]
