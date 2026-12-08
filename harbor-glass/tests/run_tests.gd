@@ -208,6 +208,8 @@ func _run() -> void:
 	test_quoin_book()
 	test_perpend_rule()
 	test_perpend_book()
+	test_closer_rule()
+	test_closer_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -447,7 +449,8 @@ func test_charts() -> void:
 	check(Charts.ashlar().size() == 8, "ashlar adds eight charts")
 	check(Charts.quoin().size() == 8, "quoin adds eight charts")
 	check(Charts.perpend().size() == 8, "perpend adds eight charts")
-	check(book.size() == 750, "seven hundred fifty charts")
+	check(Charts.closer().size() == 8, "closer adds eight charts")
+	check(book.size() == 758, "seven hundred fifty-eight charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -633,6 +636,8 @@ func test_charts() -> void:
 	check(str(book[741]["id"]) == "742" and str(book[741]["title"]) == "The Quoin Line", "chart 742 stays the quoin capstone")
 	check(str(book[742]["title"]) == "The Dry Perpend", "chart 743 opens the perpend")
 	check(str(book[749]["id"]) == "750" and str(book[749]["title"]) == "The Perpend Line", "chart 750 stays the perpend capstone")
+	check(str(book[750]["title"]) == "The Dry Closer", "chart 751 opens the closer")
+	check(str(book[757]["id"]) == "758" and str(book[757]["title"]) == "The Closer Line", "chart 758 stays the closer capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -735,6 +740,8 @@ func test_charts() -> void:
 			_check_quoin_axis_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "perpend"):
 			_check_perpend_axis_clears(chart, clears, solved)
+		elif _chart_has_kind(chart, "closer"):
+			_check_closer_axis_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "acroterion"):
 			_check_acroterion_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "antefix"):
@@ -12271,6 +12278,37 @@ func _check_perpend_axis_clears(chart: Dictionary, clears: Array, solved: Dictio
 	check(authored, "chart %s authored solution is one open-axis facing" % id)
 
 
+func _check_closer_axis_clears(chart: Dictionary, clears: Array, solved: Dictionary) -> void:
+	var id := str(chart["id"])
+	var closers := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "closer":
+			closers += 1
+	var expected := 1
+	for _i in closers:
+		expected *= 2
+	check(clears.size() == expected, "chart %s clears on each facing of the open axis (found %d)" % [id, clears.size()])
+	var authored := false
+	for raw_clear in clears:
+		var clearing: Dictionary = raw_clear
+		if _same_solution(chart, clearing, solved):
+			authored = true
+		check(int(clearing["tide_index"]) == int(solved["tide_index"]), "chart %s clear stays on the solved tide" % id)
+		for raw in chart["pieces"]:
+			var piece: Dictionary = raw
+			var pid := str(piece["id"])
+			var got: Dictionary = clearing["pieces"][pid]
+			var want: Dictionary = solved["pieces"][pid]
+			check(str(got["socket"]) == str(want["socket"]), "chart %s clear keeps %s on its socket" % [id, pid])
+			if str(piece["kind"]) == "closer":
+				check(posmod(int(got["rot"]), 180) == posmod(int(want["rot"]), 180), "chart %s clear keeps %s on its axis" % [id, pid])
+			else:
+				var kind := str(piece["kind"])
+				check(Tracer.norm_rot(kind, int(got["rot"])) == Tracer.norm_rot(kind, int(want["rot"])), "chart %s clear keeps %s" % [id, pid])
+	check(authored, "chart %s authored solution is one open-axis facing" % id)
+
+
 func _check_acroterion_clears(chart: Dictionary, clears: Array, solved: Dictionary) -> void:
 	var id := str(chart["id"])
 	check(clears.size() == 4, "chart %s clears on every dry facing (found %d)" % [id, clears.size()])
@@ -15280,6 +15318,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.quoin_passes(rot, dir)
 		"perpend":
 			return Tracer.perpend_passes(rot, dir)
+		"closer":
+			return Tracer.closer_passes(rot, dir)
 		_:
 			return false
 
@@ -18911,6 +18951,304 @@ func _expect_scoinson_same(chart: Dictionary, piece_id: String, kind: String, ro
 
 
 func _expect_scoinson_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func test_closer_rule() -> void:
+	check(Tracer.closer_facing(0) == "S" and Tracer.closer_facing(90) == "W" and Tracer.closer_facing(180) == "N" and Tracer.closer_facing(270) == "E", "closer facing follows the quarter turn")
+	check(Tracer.closer_passes(0, "S") and Tracer.closer_passes(0, "N") and not Tracer.closer_passes(0, "E") and not Tracer.closer_passes(0, "W"), "a dry south closer passes south and north and stops east and west")
+	check(Tracer.closer_passes(90, "W") and Tracer.closer_passes(90, "E") and not Tracer.closer_passes(90, "N") and not Tracer.closer_passes(90, "S"), "one click faces the dry closer west and only east and west pass")
+	check(Tracer.closer_passes(180, "N") and Tracer.closer_passes(180, "S") and not Tracer.closer_passes(180, "E"), "a dry north closer shares the north-south open set")
+	check(Tracer.closer_passes(270, "E") and Tracer.closer_passes(270, "W") and not Tracer.closer_passes(270, "N"), "a dry east closer shares the east-west open set")
+	check(Tracer.closer_flood_passes(0, "S") and Tracer.closer_flood_passes(0, "E") and Tracer.closer_flood_passes(0, "W") and not Tracer.closer_flood_passes(0, "N"), "a flooded south closer passes south, east, and west and stops north")
+	check(Tracer.closer_flood_passes(90, "W") and Tracer.closer_flood_passes(90, "N") and Tracer.closer_flood_passes(90, "S") and not Tracer.closer_flood_passes(90, "E"), "one click faces the flooded closer west and west, north, and south pass")
+	check(Tracer.closer_flood_passes(180, "N") and Tracer.closer_flood_passes(180, "E") and Tracer.closer_flood_passes(180, "W") and not Tracer.closer_flood_passes(180, "S"), "a flooded north closer passes north, east, and west and stops south")
+	check(Tracer.closer_flood_passes(270, "N") and Tracer.closer_flood_passes(270, "E") and Tracer.closer_flood_passes(270, "S") and not Tracer.closer_flood_passes(270, "W"), "a flooded east closer passes north, east, and south and stops west")
+	check(Tracer.closer_passes(0, "N") and Tracer.quoin_passes(0, "N") and Tracer.closer_flood_passes(0, "S") and not Tracer.quoin_flood_passes(0, "S") and not Tracer.closer_flood_passes(0, "N") and Tracer.quoin_flood_passes(0, "N"), "a north quoin shares only the dry mask")
+	check(not Tracer.perpend_passes(0, "N") and Tracer.closer_passes(0, "N") and Tracer.perpend_passes(0, "E") and not Tracer.closer_passes(0, "E") and not Tracer.perpend_flood_passes(0, "E") and Tracer.closer_flood_passes(0, "E"), "a west perpend misses both closer masks")
+	check(not _closer_mask_same("quoin", 0, false) and _closer_mask_same("quoin", 0, true), "a north quoin shares only the dry closer mask")
+	check(_closer_mask_same("quoin", 180, true) and _closer_mask_same("quoin", 180, false), "a south quoin matches both closer masks")
+	check(not _closer_mask_same("quoin", 270, true) and not _closer_mask_same("quoin", 270, false), "a west quoin misses both closer masks")
+	check(not _closer_mask_same("perpend", 0, true) and not _closer_mask_same("perpend", 0, false), "a west perpend misses both closer masks")
+	check(_closer_mask_same("perpend", 270, true) and _closer_mask_same("perpend", 270, false), "a south perpend matches both closer masks")
+	check(_closer_mask_same("perpend", 90, true) and not _closer_mask_same("perpend", 90, false), "a north perpend shares only the dry mask")
+	check(_closer_mask_same("cill", 0, true) and not _closer_mask_same("cill", 0, false), "a north cill shares only the dry mask")
+	check(_closer_mask_same("cill", 180, true) and not _closer_mask_same("cill", 180, false), "a south cill shares only the dry mask")
+	check(_closer_mask_same("jamb", 0, true) and not _closer_mask_same("jamb", 0, false), "a north jamb shares only the dry mask")
+	check(_closer_mask_same("jamb", 180, true) and not _closer_mask_same("jamb", 180, false), "a south jamb shares only the dry mask")
+	check(_closer_mask_same("triglyph", 0, true) and not _closer_mask_same("triglyph", 0, false), "a north triglyph shares only the dry mask")
+	check(_closer_mask_same("triglyph", 180, true) and not _closer_mask_same("triglyph", 180, false), "a south triglyph shares only the dry mask")
+	check(_closer_mask_same("mullion", 0, true) and not _closer_mask_same("mullion", 0, false), "a mullion shares only the dry mask")
+	check(not _closer_mask_same("transom", 0, true) and not _closer_mask_same("transom", 0, false), "a transom misses both closer masks")
+	check(_closer_mask_same("larmier", 90, true) and not _closer_mask_same("larmier", 90, false), "an east larmier shares only the dry mask")
+	check(_closer_mask_same("larmier", 270, true) and not _closer_mask_same("larmier", 270, false), "a west larmier shares only the dry mask")
+	check(_closer_mask_same("corona", 90, true) and not _closer_mask_same("corona", 90, false), "an east corona shares only the dry mask")
+	check(_closer_mask_same("corona", 270, true) and not _closer_mask_same("corona", 270, false), "a west corona shares only the dry mask")
+	check(_closer_mask_same("architrave", 90, true) and not _closer_mask_same("architrave", 90, false), "an east architrave shares only the dry mask")
+	check(_closer_mask_same("architrave", 270, true) and not _closer_mask_same("architrave", 270, false), "a west architrave shares only the dry mask")
+	check(_closer_mask_same("antefix", 90, true) and not _closer_mask_same("antefix", 90, false), "an east antefix shares only the dry mask")
+	check(_closer_mask_same("antefix", 270, true) and not _closer_mask_same("antefix", 270, false), "a west antefix shares only the dry mask")
+	check(not _closer_mask_same("arris", 0, true) and _closer_mask_same("arris", 0, false), "a north arris shares only the flooded mask")
+	check(not _closer_mask_same("dwang", 0, true) and _closer_mask_same("dwang", 0, false), "a west dwang shares only the flooded mask")
+	check(not _closer_mask_same("impost", 0, true) and _closer_mask_same("impost", 0, false), "a north impost shares only the flooded mask")
+	check(not _closer_mask_same("mutule", 0, true) and _closer_mask_same("mutule", 0, false), "a north mutule shares only the flooded mask")
+	check(not _closer_mask_same("nogging", 0, true) and _closer_mask_same("nogging", 0, false), "an east nogging shares only the flooded mask")
+	check(not _closer_mask_same("roll", 0, true) and _closer_mask_same("roll", 0, false), "a north roll shares only the flooded mask")
+	check(not _closer_mask_same("ashlar", 180, true) and _closer_mask_same("ashlar", 180, false), "a west ashlar shares only the flooded mask")
+	check(not _closer_mask_same("backband", 270, true) and _closer_mask_same("backband", 270, false), "an east backband shares only the flooded mask")
+	check(not _closer_mask_same("baguette", 180, true) and _closer_mask_same("baguette", 180, false), "a south baguette shares only the flooded mask")
+	check(not _closer_mask_same("billet", 270, true) and _closer_mask_same("billet", 270, false), "a west billet shares only the flooded mask")
+	check(not _closer_mask_same("chambranle", 270, true) and _closer_mask_same("chambranle", 270, false), "a west chambranle shares only the flooded mask")
+	check(not _closer_mask_same("cripple", 90, true) and _closer_mask_same("cripple", 90, false), "a west cripple shares only the flooded mask")
+	check(not _closer_mask_same("diazoma", 90, true) and _closer_mask_same("diazoma", 90, false), "an east diazoma shares only the flooded mask")
+	check(not _closer_mask_same("lining", 180, true) and _closer_mask_same("lining", 180, false), "an east lining shares only the flooded mask")
+	check(not _closer_mask_same("modillion", 180, true) and _closer_mask_same("modillion", 180, false), "a south modillion shares only the flooded mask")
+	check(not _closer_mask_same("reglet", 90, true) and _closer_mask_same("reglet", 90, false), "an east reglet shares only the flooded mask")
+	check(not _closer_mask_same("reveal", 180, true) and _closer_mask_same("reveal", 180, false), "a south reveal shares only the flooded mask")
+	check(not _closer_mask_same("scoinson", 90, true) and _closer_mask_same("scoinson", 90, false), "an east scoinson shares only the flooded mask")
+	check(not _closer_mask_same("sima", 270, true) and _closer_mask_same("sima", 270, false), "a west sima shares only the flooded mask")
+	check(not _closer_mask_same("threshold", 180, true) and _closer_mask_same("threshold", 180, false), "a south threshold shares only the flooded mask")
+	check(not _closer_mask_same("chambranle", 0, true) and not _closer_mask_same("chambranle", 0, false), "a north chambranle misses both closer masks")
+	check(not _closer_mask_same("scoinson", 0, true) and not _closer_mask_same("scoinson", 0, false), "a north scoinson misses both closer masks")
+	check(not _closer_mask_same("ashlar", 0, true) and not _closer_mask_same("ashlar", 0, false), "an east ashlar misses both closer masks")
+	for kind in ["thumb", "staff", "reed", "casement", "cyma", "fillet", "bead", "quirk", "lintel", "fascia", "ovolo", "soffit", "drip", "annulet", "taenia", "hood", "abacus", "beak", "echinus", "throat", "rebate", "metope", "archivolt", "gutta", "listel", "acroterion", "necking", "astragal", "antepagment", "chamfer", "girdle", "trochilus", "scotia", "talon", "bellcast", "bolection", "nosing", "embrasure", "splay", "ingo", "scontion", "dentil", "ogee", "diazoma", "reglet", "scoinson", "cripple", "torus", "apophyge", "cymatium", "plinth", "regula", "ashlar", "baguette", "modillion", "reveal", "threshold", "lining", "larmier", "corona", "architrave", "antefix", "transom", "backband", "billet", "chambranle", "sima", "perpend"]:
+		var dry_same := _closer_mask_same(str(kind), 0, true)
+		var flood_same := _closer_mask_same(str(kind), 0, false)
+		check(not dry_same and not flood_same, "a first-stop %s misses both closer masks" % str(kind))
+
+
+func test_closer_book() -> void:
+	var book := Charts.closer()
+	check(book.size() == 8, "the closer book has eight charts")
+	var titles := ["The Dry Closer", "The Turned Closer", "The Shut Mullion", "The South Quoin", "The North Perpend", "The North Roll", "The South Perpend", "The Closer Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.CLOSER, "chart %s belongs to the closer" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		check(int(chart["start_tide_index"]) == 0, "chart %s opens while dry" % str(chart["id"]))
+		_expect_closer_misses(chart)
+		_expect_closer_rotations(chart)
+	var dry_teach := str(book[0]["teach"]).to_lower()
+	check(dry_teach.contains("south") and dry_teach.contains("cill") and dry_teach.contains("jamb") and dry_teach.contains("triglyph") and dry_teach.contains("quoin") and dry_teach.contains("mullion") and dry_teach.contains("arris") and dry_teach.contains("dwang") and dry_teach.contains("perpend"), "chart 751 names the south facing and the moldings that share a mask")
+	var hinted: Dictionary = book[0]
+	var solved_hint := Charts.make_state(hinted, true)
+	check(not Hints.wrong_pieces(hinted, solved_hint).has("O"), "a hint accepts the held south closer")
+	var opposite_hint := Charts.duplicate_state(solved_hint)
+	opposite_hint["pieces"]["O"]["rot"] = 180
+	check(Hints.wrong_pieces(hinted, opposite_hint).has("O") and Tracer.is_cleared(hinted, opposite_hint), "the opposite closer facing still passes, and the hint keeps the held facing")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("opposite-heading") and line_teach.contains("faces south") and line_teach.contains("nobody matches both masks on a north chart") and line_teach.contains("south-facing quoin matches both") and line_teach.contains("south-facing perpend matches both") and line_teach.contains("north-facing quoin shares only the dry") and line_teach.contains("west-facing quoin misses") and line_teach.contains("west-facing perpend misses") and line_teach.contains("mullion shares only the dry") and line_teach.contains("transom misses both") and line_teach.contains("north-facing cill shares only the dry") and line_teach.contains("north-facing arris shares only the flooded") and line_teach.contains("west-facing dwang shares only the flooded") and line_teach.contains("nogging pair"), "chart 758 names the opposite-heading neighbors")
+	check(line_teach.contains("scotia") and line_teach.contains("drip") and line_teach.contains("annulet") and line_teach.contains("antefix") and line_teach.contains("quoin") and line_teach.contains("perpend"), "chart 758 names the moldings that miss")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the closer line keeps the hull dark")
+	var flood: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	flood["tide_index"] = 1
+	var flood_trace: Dictionary = Tracer.trace(line, flood)
+	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the closer hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_closer_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	var start_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+			start_rot = int(piece["start_rot"])
+	check(posmod(start_rot, 180) != posmod(sol_rot, 180), "chart %s starts off the dry axis" % str(chart["id"]))
+	for rot in [0, 90, 180, 270]:
+		if posmod(rot, 180) == posmod(sol_rot, 180):
+			_expect_closer_same(chart, "O", "closer", rot, "chart %s closer rotation %d shares the dry axis" % [str(chart["id"]), rot])
+		else:
+			_expect_closer_miss(chart, "O", "closer", rot, "chart %s closer rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_closer_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth", "mutule", "modillion", "triglyph", "acroterion", "antefix", "metope", "antepagment", "diazoma", "sima", "chamfer", "girdle", "trochilus", "talon", "bellcast", "bolection", "nosing", "embrasure", "splay", "reveal", "arris", "ingo", "scontion", "scoinson", "lining", "backband", "nogging", "chambranle", "dwang", "cripple", "ashlar", "quoin", "perpend"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _closer_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_closer_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_closer_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 22, "chart %s shares its dry docks with twenty-two earlier rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _closer_same_dry(kind: String, rot: int, closer_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.closer_passes(closer_rot, dir):
+			return false
+	return true
+
+
+func _closer_mask_same(kind: String, rot: int, dry: bool) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		var theirs := _kind_dry_passes(kind, rot, dir) if dry else _closer_flood_of(kind, rot, dir)
+		var ours := Tracer.closer_passes(0, dir) if dry else Tracer.closer_flood_passes(0, dir)
+		if theirs != ours:
+			return false
+	return true
+
+
+func _closer_flood_of(kind: String, rot: int, dir: String) -> bool:
+	match kind:
+		"necking":
+			return Tracer.necking_flood_passes(rot, dir)
+		"regula":
+			return Tracer.regula_flood_passes(rot, dir)
+		"listel":
+			return Tracer.listel_flood_passes(rot, dir)
+		"staff":
+			return Tracer.staff_flood_passes(rot, dir)
+		"thumb":
+			return Tracer.thumb_flood_passes(rot, dir)
+		"cymatium":
+			return Tracer.cymatium_flood_passes(rot, dir)
+		"apophyge":
+			return Tracer.apophyge_flood_passes(rot, dir)
+		"acroterion":
+			return Tracer.acroterion_flood_passes(rot, dir)
+		"impost":
+			return Tracer.impost_flood_passes(rot, dir)
+		"gutta":
+			return Tracer.gutta_flood_passes(rot, dir)
+		"dentil":
+			return Tracer.dentil_flood_passes(rot, dir)
+		"throat":
+			return Tracer.throat_flood_passes(rot, dir)
+		"rebate":
+			return Tracer.rebate_flood_passes(rot, dir)
+		"larmier":
+			return Tracer.larmier_flood_passes(rot, dir)
+		"architrave":
+			return Tracer.architrave_flood_passes(rot, dir)
+		"archivolt":
+			return Tracer.archivolt_flood_passes(rot, dir)
+		"drip":
+			return Tracer.drip_flood_passes(rot, dir)
+		"beak":
+			return Tracer.beak_flood_passes(rot, dir)
+		"hood":
+			return Tracer.hood_flood_passes(rot, dir)
+		"cill":
+			return Tracer.cill_flood_passes(rot, dir)
+		"reed":
+			return Tracer.reed_flood_passes(rot, dir)
+		"threshold":
+			return Tracer.threshold_flood_passes(rot, dir)
+		"baguette":
+			return Tracer.baguette_flood_passes(rot, dir)
+		"reglet":
+			return Tracer.reglet_flood_passes(rot, dir)
+		"billet":
+			return Tracer.billet_flood_passes(rot, dir)
+		"roll":
+			return Tracer.roll_flood_passes(rot, dir)
+		"mutule":
+			return Tracer.mutule_flood_passes(rot, dir)
+		"modillion":
+			return Tracer.modillion_flood_passes(rot, dir)
+		"antepagment":
+			return Tracer.antepagment_flood_passes(rot, dir)
+		"diazoma":
+			return Tracer.diazoma_flood_passes(rot, dir)
+		"sima":
+			return Tracer.sima_flood_passes(rot, dir)
+		"triglyph":
+			return Tracer.triglyph_flood_passes(rot, dir)
+		"chamfer":
+			return Tracer.chamfer_flood_passes(rot, dir)
+		"girdle":
+			return Tracer.girdle_flood_passes(rot, dir)
+		"trochilus":
+			return Tracer.trochilus_flood_passes(rot, dir)
+		"talon":
+			return Tracer.talon_flood_passes(rot, dir)
+		"bellcast":
+			return Tracer.bellcast_flood_passes(rot, dir)
+		"bolection":
+			return Tracer.bolection_flood_passes(rot, dir)
+		"nosing":
+			return Tracer.nosing_flood_passes(rot, dir)
+		"embrasure":
+			return Tracer.embrasure_flood_passes(rot, dir)
+		"splay":
+			return Tracer.splay_flood_passes(rot, dir)
+		"annulet":
+			return Tracer.annulet_flood_passes(rot, dir)
+		"antefix":
+			return Tracer.antefix_flood_passes(rot, dir)
+		"echinus":
+			return Tracer.echinus_flood_passes(rot, dir)
+		"abacus":
+			return Tracer.abacus_flood_passes(rot, dir)
+		"metope":
+			return Tracer.metope_flood_passes(rot, dir)
+		"taenia":
+			return Tracer.taenia_flood_passes(rot, dir)
+		"plinth":
+			return Tracer.plinth_flood_passes(rot, dir)
+		"reveal":
+			return Tracer.reveal_flood_passes(rot, dir)
+		"arris":
+			return Tracer.arris_flood_passes(rot, dir)
+		"ingo":
+			return Tracer.ingo_flood_passes(rot, dir)
+		"scontion":
+			return Tracer.scontion_flood_passes(rot, dir)
+		"scoinson":
+			return Tracer.scoinson_flood_passes(rot, dir)
+		"lining":
+			return Tracer.lining_flood_passes(rot, dir)
+		"backband":
+			return Tracer.backband_flood_passes(rot, dir)
+		"nogging":
+			return Tracer.nogging_flood_passes(rot, dir)
+		"chambranle":
+			return Tracer.chambranle_flood_passes(rot, dir)
+		"dwang":
+			return Tracer.dwang_flood_passes(rot, dir)
+		"cripple":
+			return Tracer.cripple_flood_passes(rot, dir)
+		"ashlar":
+			return Tracer.ashlar_flood_passes(rot, dir)
+		"quoin":
+			return Tracer.quoin_flood_passes(rot, dir)
+		"perpend":
+			return Tracer.perpend_flood_passes(rot, dir)
+		_:
+			return false
+
+
+
+
+
+
+
+func _expect_closer_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_closer_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
 	var copy: Dictionary = chart.duplicate(true)
 	_retarget(copy, piece_id, kind, rot)
 	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
@@ -26147,8 +26485,56 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "743", "Perpend returns to The Dry Perpend")
 	check(_chart_row_fits(main.perpend_grid, main._side), "the perpend chart row fits in the window")
+	var closer_rect: Rect2 = main.closer_book_button.get_global_rect()
+	var echinus_closer_rect: Rect2 = main.echinus_book_button.get_global_rect()
+	var closer_side: Rect2 = main._side.get_global_rect()
+	if not closer_side.grow(1.0).encloses(closer_rect):
+		var closer_scroll: ScrollContainer = main._side.get_child(0)
+		if closer_rect.position.y < closer_side.position.y:
+			closer_scroll.scroll_vertical -= int(closer_side.position.y - closer_rect.position.y + 4)
+		else:
+			closer_scroll.scroll_vertical += int(closer_rect.end.y - closer_side.end.y + 4)
+		await process_frame
+		closer_rect = main.closer_book_button.get_global_rect()
+		echinus_closer_rect = main.echinus_book_button.get_global_rect()
+	check(closer_side.grow(1.0).encloses(closer_rect), "the closer book button sits inside the side panel")
+	check(not closer_rect.intersects(echinus_closer_rect), "the closer book button stays off the echinus")
+	check(closer_rect.size.x + 0.5 >= main.closer_book_button.get_minimum_size().x, "the closer label has room")
+	check(echinus_closer_rect.size.x + 0.5 >= main.echinus_book_button.get_minimum_size().x, "the echinus label still has room beside the closer")
+	main.unlocked[750] = false
+	main._refresh_chrome()
+	check(main.closer_book_button.disabled, "the closer stays locked until the perpend line is held")
+	main.unlocked[749] = true
+	check(main.select_chart(749), "chart 750 opens when unlocked")
+	check(main.closer_book_button.disabled, "opening the perpend line does not unlock the closer")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[750], "holding the perpend line opens the closer")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "751", "next chart from the perpend line enters The Dry Closer")
+	check(main.closer_grid.visible and not main.perpend_grid.visible and not main.quoin_grid.visible, "the closer grid opens with The Dry Closer")
+	check(str(main.harbor_label.text) == Charts.CLOSER, "the harbor name follows the closer")
+	check(str(main.tide_readout.text).to_lower().contains("closer") and str(main.tide_readout.text).to_lower().contains("south"), "chart 751 names the south closer in the water readout")
+	var closer_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 751 starts one turn from south")
+	check(int(main.state["tide_index"]) == 0, "chart 751 opens while dry")
+	_click_cell(main, closer_cell.x, closer_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the closer from west to north")
+	var closer_status := str(main.status_label.text).to_lower()
+	check(closer_status.contains("south") and closer_status.contains("the facing and the opposite heading") and closer_status.contains("every heading except the opposite heading") and not closer_status.contains("counterclockwise") and not closer_status.contains("next clockwise") and not closer_status.contains("it faces north") and not closer_status.contains("it faces east") and not closer_status.contains("it faces west") and not closer_status.contains("only the opposite") and not closer_status.contains("only the facing") and not closer_status.contains("every heading except the facing"), "the closer says it faces south, the facing and the opposite heading pass while dry, and every heading except the opposite heading passes under water")
+	_click_cell(main, closer_cell.x, closer_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the closer east")
+	_click_cell(main, closer_cell.x, closer_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the closer south")
+	_click_cell(main, closer_cell.x, closer_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the west facing")
+	main._on_book_pressed(94)
+	await process_frame
+	check(str(main.chart["id"]) == "751", "Closer returns to The Dry Closer")
+	check(_chart_row_fits(main.closer_grid, main._side), "the closer chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible and not main.perpend_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible and not main.perpend_grid.visible and not main.closer_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -26299,7 +26685,7 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# An ashlar has four facings. Rot zero faces east. Dry, the facing and the next clockwise heading pass. Flooded, every heading except the next clockwise heading passes. Opposite facings do not share either set. An east-facing cripple owns both masks.
 	# A quoin has four facings. Rot zero faces north. Dry, the facing and the opposite heading pass. Flooded, every heading except the opposite heading passes. Opposite facings share the dry set. Nobody owns both masks.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend" or kind == "closer":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
