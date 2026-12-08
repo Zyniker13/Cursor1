@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Fifty-seven wings of the closed museum. Each solution is a list of actions the rules
+## Fifty-eight wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -171,6 +171,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 332
 	elif wing == "Chiffon Wing":
 		wing_number = number - 338
+	elif wing == "Georgette Wing":
+		wing_number = number - 344
 	return {
 		"number": number,
 		"wing": wing,
@@ -257,6 +259,7 @@ static func _all() -> Array:
 	puzzles.append_array(_taffeta_wing())
 	puzzles.append_array(_organza_wing())
 	puzzles.append_array(_chiffon_wing())
+	puzzles.append_array(_georgette_wing())
 	return puzzles
 
 
@@ -6635,5 +6638,118 @@ static func _chiffon_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Chiffon Wing"
+		),
+	]
+
+static func _georgette_wing() -> Array:
+	return [
+		_puzzle(
+			345,
+			"The Dark Georgette",
+			"This room is about the rule that the georgette starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gq.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
+		),
+		_puzzle(
+			346,
+			"The Hidden Georgette",
+			"This room is about the rule that the guard does not see a lit tile through the dark georgette.",
+			PackedStringArray([
+				"#########",
+				"#Gq.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..q....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
+		),
+		_puzzle(
+			347,
+			"The Passed Crinkle",
+			"This room is about the rule that a second lamp's light passes through the dark georgette.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gq.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
+		),
+		_puzzle(
+			348,
+			"The Open Georgette",
+			"This room is about the rule that a guard can enter the dark georgette.",
+			PackedStringArray([
+				"##########",
+				"#Gq.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
+		),
+		_puzzle(
+			349,
+			"The Crinkled Step",
+			"This room is about the rule that the early step onto the dark georgette succeeds and the georgette lights.",
+			PackedStringArray([
+				"#########",
+				"#Gq.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
+		),
+		_puzzle(
+			350,
+			"The Last Georgette",
+			"This room is about the rule that the leaving step succeeds, a dark georgette stays dark, and a lit georgette goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gq.....#",
+				"#..#....#",
+				"#.qGS...#",
+				"#X......#",
+				"#.q.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
 		),
 	]
