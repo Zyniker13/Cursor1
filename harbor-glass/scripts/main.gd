@@ -138,6 +138,7 @@ var backband_grid: GridContainer
 var nogging_grid: GridContainer
 var chambranle_grid: GridContainer
 var dwang_grid: GridContainer
+var cripple_grid: GridContainer
 var quay_book_button: Button
 var reach_book_button: Button
 var basin_book_button: Button
@@ -228,8 +229,9 @@ var backband_book_button: Button
 var nogging_book_button: Button
 var chambranle_book_button: Button
 var dwang_book_button: Button
+var cripple_book_button: Button
 var harbor_label: Label
-var _book_place: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+var _book_place: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 var tide_clock: TideClock
 var _side: Panel
 
@@ -608,6 +610,11 @@ func _build_ui() -> void:
 	architrave_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	architrave_book_button.pressed.connect(_on_book_pressed.bind(40))
 	book_row_k.add_child(architrave_book_button)
+	cripple_book_button = _button("Cripple")
+	cripple_book_button.tooltip_text = Charts.CRIPPLE
+	cripple_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cripple_book_button.pressed.connect(_on_book_pressed.bind(90))
+	book_row_k.add_child(cripple_book_button)
 	archivolt_book_button = _button("Archivolt")
 	archivolt_book_button.tooltip_text = Charts.ARCHIVOLT
 	archivolt_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -848,7 +855,7 @@ func _build_ui() -> void:
 	trochilus_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	trochilus_book_button.pressed.connect(_on_book_pressed.bind(73))
 	book_row_ak.add_child(trochilus_book_button)
-	for book_button in [quay_book_button, reach_book_button, basin_book_button, paint_book_button, west_book_button, meet_book_button, tide_book_button, shutter_book_button, stain_book_button, vane_book_button, well_book_button, siphon_book_button, sluice_book_button, weir_book_button, lintel_book_button, mullion_book_button, transom_book_button, casement_book_button, jamb_book_button, astragal_book_button, scotia_book_button, torus_book_button, ogee_book_button, ovolo_book_button, cavetto_book_button, fillet_book_button, corona_book_button, bead_book_button, quirk_book_button, cyma_book_button, fascia_book_button, soffit_book_button, drip_book_button, beak_book_button, hood_book_button, throat_book_button, larmier_book_button, cill_book_button, threshold_book_button, impost_book_button, architrave_book_button, archivolt_book_button, abacus_book_button, rebate_book_button, echinus_book_button, annulet_book_button, listel_book_button, necking_book_button, taenia_book_button, baguette_book_button, reglet_book_button, billet_book_button, reed_book_button, staff_book_button, thumb_book_button, roll_book_button, gutta_book_button, dentil_book_button, cymatium_book_button, regula_book_button, apophyge_book_button, plinth_book_button, mutule_book_button, modillion_book_button, triglyph_book_button, acroterion_book_button, antefix_book_button, metope_book_button, antepagment_book_button, diazoma_book_button, sima_book_button, chamfer_book_button, girdle_book_button, trochilus_book_button, talon_book_button, bellcast_book_button, bolection_book_button, nosing_book_button, embrasure_book_button, splay_book_button, reveal_book_button, arris_book_button, ingo_book_button, scontion_book_button, scoinson_book_button, lining_book_button, backband_book_button, nogging_book_button, chambranle_book_button, dwang_book_button]:
+	for book_button in [quay_book_button, reach_book_button, basin_book_button, paint_book_button, west_book_button, meet_book_button, tide_book_button, shutter_book_button, stain_book_button, vane_book_button, well_book_button, siphon_book_button, sluice_book_button, weir_book_button, lintel_book_button, mullion_book_button, transom_book_button, casement_book_button, jamb_book_button, astragal_book_button, scotia_book_button, torus_book_button, ogee_book_button, ovolo_book_button, cavetto_book_button, fillet_book_button, corona_book_button, bead_book_button, quirk_book_button, cyma_book_button, fascia_book_button, soffit_book_button, drip_book_button, beak_book_button, hood_book_button, throat_book_button, larmier_book_button, cill_book_button, threshold_book_button, impost_book_button, architrave_book_button, archivolt_book_button, abacus_book_button, rebate_book_button, echinus_book_button, annulet_book_button, listel_book_button, necking_book_button, taenia_book_button, baguette_book_button, reglet_book_button, billet_book_button, reed_book_button, staff_book_button, thumb_book_button, roll_book_button, gutta_book_button, dentil_book_button, cymatium_book_button, regula_book_button, apophyge_book_button, plinth_book_button, mutule_book_button, modillion_book_button, triglyph_book_button, acroterion_book_button, antefix_book_button, metope_book_button, antepagment_book_button, diazoma_book_button, sima_book_button, chamfer_book_button, girdle_book_button, trochilus_book_button, talon_book_button, bellcast_book_button, bolection_book_button, nosing_book_button, embrasure_book_button, splay_book_button, reveal_book_button, arris_book_button, ingo_book_button, scontion_book_button, scoinson_book_button, lining_book_button, backband_book_button, nogging_book_button, chambranle_book_button, dwang_book_button, cripple_book_button]:
 		book_button.add_theme_font_size_override("font_size", 13)
 
 	quay_grid = _chart_grid()
@@ -1120,6 +1127,9 @@ func _build_ui() -> void:
 	dwang_grid = _chart_grid()
 	dwang_grid.visible = false
 	box.add_child(dwang_grid)
+	cripple_grid = _chart_grid()
+	cripple_grid.visible = false
+	box.add_child(cripple_grid)
 	var bounds: Array = _book_bounds()
 	for i in charts.size():
 		var button := _button("Chart %d" % (i + 1))
@@ -1304,8 +1314,10 @@ func _build_ui() -> void:
 			nogging_grid.add_child(button)
 		elif i < int(bounds[89]):
 			chambranle_grid.add_child(button)
-		else:
+		elif i < int(bounds[90]):
 			dwang_grid.add_child(button)
+		else:
+			cripple_grid.add_child(button)
 		chart_buttons.append(button)
 
 	title_label = _label("", 20, Palette.TEXT)
@@ -2023,6 +2035,13 @@ func rotate_selected() -> void:
 		_clear_hint_if_resolved()
 		_refresh()
 		return
+	if str(piece["kind"]) == "cripple":
+		var cripple_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("cripple", cripple_rot)
+		status_label.text = "The cripple turns clockwise. It faces south at the first stop. While it is dry, the facing and the next clockwise heading pass. While it is flooded, every heading except the next clockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
 	var cur := int(state["pieces"][selected_id]["rot"])
 	state["pieces"][selected_id]["rot"] = Tracer.turn_rot(str(piece["kind"]), cur)
 	_clear_hint_if_resolved()
@@ -2345,6 +2364,8 @@ func _refresh_chrome() -> void:
 		water += " A dry chambranle passes its facing and the next clockwise heading. A flooded chambranle passes every heading except the next clockwise heading. The first stop faces north."
 	if _has_dwang():
 		water += " A dry dwang passes its facing and the next clockwise heading. A flooded dwang passes every heading except the next clockwise heading. The first stop faces west."
+	if _has_cripple():
+		water += " A dry cripple passes its facing and the next clockwise heading. A flooded cripple passes every heading except the next clockwise heading. The first stop faces south."
 	tide_readout.text = "%s. %s" % [phase, water]
 	var phases: Array = chart["tide_phases"]
 	var multi := phases.size() > 1
@@ -2462,6 +2483,7 @@ func _refresh_chrome() -> void:
 	nogging_grid.visible = book == 87
 	chambranle_grid.visible = book == 88
 	dwang_grid.visible = book == 89
+	cripple_grid.visible = book == 90
 	reach_book_button.disabled = not unlocked[int(bounds[1])]
 	basin_book_button.disabled = not unlocked[int(bounds[2])]
 	paint_book_button.disabled = not unlocked[int(bounds[3])]
@@ -2551,6 +2573,7 @@ func _refresh_chrome() -> void:
 	nogging_book_button.disabled = not unlocked[int(bounds[87])]
 	chambranle_book_button.disabled = not unlocked[int(bounds[88])]
 	dwang_book_button.disabled = not unlocked[int(bounds[89])]
+	cripple_book_button.disabled = not unlocked[int(bounds[90])]
 	_paint_button(quay_book_button, book == 0)
 	_paint_button(reach_book_button, book == 1)
 	_paint_button(basin_book_button, book == 2)
@@ -2641,6 +2664,7 @@ func _refresh_chrome() -> void:
 	_paint_button(nogging_book_button, book == 87)
 	_paint_button(chambranle_book_button, book == 88)
 	_paint_button(dwang_book_button, book == 89)
+	_paint_button(cripple_book_button, book == 90)
 
 func _show_win() -> void:
 	win_body.text = str(chart["win"])
@@ -2761,11 +2785,14 @@ func _book_bounds() -> Array:
 	var backband := lining + Charts.backband().size()
 	var nogging := backband + Charts.nogging().size()
 	var chambranle := nogging + Charts.chambranle().size()
-	return [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, regula, apophyge, plinth, mutule, modillion, triglyph, acroterion, antefix, metope, antepagment, diazoma, sima, chamfer, girdle, trochilus, talon, bellcast, bolection, nosing, embrasure, splay, reveal, arris, ingo, scontion, scoinson, lining, backband, nogging, chambranle, charts.size()]
+	var dwang := chambranle + Charts.dwang().size()
+	return [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, regula, apophyge, plinth, mutule, modillion, triglyph, acroterion, antefix, metope, antepagment, diazoma, sima, chamfer, girdle, trochilus, talon, bellcast, bolection, nosing, embrasure, splay, reveal, arris, ingo, scontion, scoinson, lining, backband, nogging, chambranle, dwang, charts.size()]
 
 
 func _book_of(index: int) -> int:
 	var bounds: Array = _book_bounds()
+	if index >= int(bounds[90]):
+		return 90
 	if index >= int(bounds[89]):
 		return 89
 	if index >= int(bounds[88]):
@@ -3130,8 +3157,10 @@ func _on_book_pressed(book: int) -> void:
 			status_label.text = "The nogging is still locked."
 		elif book == 88:
 			status_label.text = "The chambranle is still locked."
-		else:
+		elif book == 89:
 			status_label.text = "The dwang is still locked."
+		else:
+			status_label.text = "The cripple is still locked."
 		return
 	_book_place[here] = chart_index
 	var last := int(bounds[book + 1])
@@ -3478,6 +3507,17 @@ func _has_modillion() -> bool:
 	for raw in chart["fixtures"]:
 		var fix: Dictionary = raw
 		if str(fix["kind"]) == "modillion":
+			return true
+	return false
+
+func _has_cripple() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "cripple":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "cripple":
 			return true
 	return false
 
