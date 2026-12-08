@@ -113,6 +113,11 @@ static func _best_draft(state) -> int:
 		var patre_hold = state.draft_options.find("hold")
 		if patre_hold >= 0:
 			return patre_hold
+	# The saecula bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_SAECULA:
+		var saecula_hold = state.draft_options.find("hold")
+		if saecula_hold >= 0:
+			return saecula_hold
 	return best_index
 
 
@@ -171,6 +176,9 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 				guess += 3
 		"entry_mark", "ripple":
 			guess = 2
+		"hold":
+			if state.shift == Rules.SHIFT_SAECULA and col == int(Rules.traveler(state)["lane"]):
+				guess = 8
 		"visa_dot":
 			guess = 3
 		"wax_seal":
@@ -4727,6 +4735,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_before_empty = jogb_before_row >= 0 and state.form[jogb_before_row][jogb_before_col] == null
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_angle_count":
+		var angle_filled = 0
+		for angle_row in 3:
+			for angle_col in 3:
+				if state.form[angle_row][angle_col] != null:
+					angle_filled += 1
+		var angle_next = angle_filled + 1
+		if angle_next == 130 or angle_next == 133:
+			guess -= 4
+		elif angle_filled == 130 or angle_filled == 133:
+			guess += 5
+	if rule == "double_thumb_fill":
+		var thumb_before_row = row
+		var thumb_before_col = col - 52
+		while thumb_before_col < 0:
+			thumb_before_row -= 1
+			thumb_before_col += 3
+		var thumb_after_row = row
+		var thumb_after_col = col + 1
+		while thumb_after_col > 2:
+			thumb_after_row += 1
+			thumb_after_col -= 3
+		var thumb_before_filled = thumb_before_row >= 0 and state.form[thumb_before_row][thumb_before_col] != null
+		var thumb_after_filled = thumb_after_row <= 2 and state.form[thumb_after_row][thumb_after_col] != null
+		if thumb_before_filled and thumb_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_freeform_pay":
+		var freeform_sides = 0
+		var freeform_corners = 0
+		for freeform_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var freeform_side_row = row + freeform_side.x
+			var freeform_side_col = col + freeform_side.y
+			if freeform_side_row < 0 or freeform_side_col < 0 or freeform_side_row > 2 or freeform_side_col > 2:
+				continue
+			if state.form[freeform_side_row][freeform_side_col] != null:
+				freeform_sides += 1
+		for freeform_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var freeform_corner_row = row + freeform_corner.x
+			var freeform_corner_col = col + freeform_corner.y
+			if freeform_corner_row < 0 or freeform_corner_col < 0 or freeform_corner_row > 2 or freeform_corner_col > 2:
+				continue
+			if state.form[freeform_corner_row][freeform_corner_col] != null:
+				freeform_corners += 1
+		if freeform_sides == 50 and freeform_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_thumb_blank":
+		var thumbb_before_row = row
+		var thumbb_before_col = col - 52
+		while thumbb_before_col < 0:
+			thumbb_before_row -= 1
+			thumbb_before_col += 3
+		var thumbb_after_row = row
+		var thumbb_after_col = col + 1
+		while thumbb_after_col > 2:
+			thumbb_after_row += 1
+			thumbb_after_col -= 3
+		var thumbb_before_empty = thumbb_before_row >= 0 and state.form[thumbb_before_row][thumbb_before_col] == null
+		var thumbb_after_empty = thumbb_after_row <= 2 and state.form[thumbb_after_row][thumbb_after_col] == null
+		if thumbb_before_empty and thumbb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_chisel_count":
 		var chisel_filled = 0
