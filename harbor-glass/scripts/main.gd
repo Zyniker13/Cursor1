@@ -152,6 +152,7 @@ var extrados_grid: GridContainer
 var keystone_grid: GridContainer
 var dosseret_grid: GridContainer
 var spandrel_grid: GridContainer
+var tympanum_grid: GridContainer
 var quay_book_button: Button
 var reach_book_button: Button
 var basin_book_button: Button
@@ -256,8 +257,9 @@ var extrados_book_button: Button
 var keystone_book_button: Button
 var dosseret_book_button: Button
 var spandrel_book_button: Button
+var tympanum_book_button: Button
 var harbor_label: Label
-var _book_place: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+var _book_place: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 var tide_clock: TideClock
 var _side: Panel
 
@@ -776,6 +778,11 @@ func _build_ui() -> void:
 	thumb_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	thumb_book_button.pressed.connect(_on_book_pressed.bind(54))
 	book_row_y.add_child(thumb_book_button)
+	tympanum_book_button = _button("Tympanum")
+	tympanum_book_button.tooltip_text = Charts.TYMPANUM
+	tympanum_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tympanum_book_button.pressed.connect(_on_book_pressed.bind(104))
+	book_row_y.add_child(tympanum_book_button)
 	roll_book_button = _button("Roll")
 	roll_book_button.tooltip_text = Charts.ROLL
 	roll_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -946,7 +953,7 @@ func _build_ui() -> void:
 	trochilus_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	trochilus_book_button.pressed.connect(_on_book_pressed.bind(73))
 	book_row_ak.add_child(trochilus_book_button)
-	for book_button in [quay_book_button, reach_book_button, basin_book_button, paint_book_button, west_book_button, meet_book_button, tide_book_button, shutter_book_button, stain_book_button, vane_book_button, well_book_button, siphon_book_button, sluice_book_button, weir_book_button, lintel_book_button, mullion_book_button, transom_book_button, casement_book_button, jamb_book_button, astragal_book_button, scotia_book_button, torus_book_button, ogee_book_button, ovolo_book_button, cavetto_book_button, fillet_book_button, corona_book_button, bead_book_button, quirk_book_button, cyma_book_button, fascia_book_button, soffit_book_button, drip_book_button, beak_book_button, hood_book_button, throat_book_button, larmier_book_button, cill_book_button, threshold_book_button, impost_book_button, architrave_book_button, archivolt_book_button, abacus_book_button, rebate_book_button, echinus_book_button, annulet_book_button, listel_book_button, necking_book_button, taenia_book_button, baguette_book_button, reglet_book_button, billet_book_button, reed_book_button, staff_book_button, thumb_book_button, roll_book_button, gutta_book_button, dentil_book_button, cymatium_book_button, regula_book_button, apophyge_book_button, plinth_book_button, mutule_book_button, modillion_book_button, triglyph_book_button, acroterion_book_button, antefix_book_button, metope_book_button, antepagment_book_button, diazoma_book_button, sima_book_button, chamfer_book_button, girdle_book_button, trochilus_book_button, talon_book_button, bellcast_book_button, bolection_book_button, nosing_book_button, embrasure_book_button, splay_book_button, reveal_book_button, arris_book_button, ingo_book_button, scontion_book_button, scoinson_book_button, lining_book_button, backband_book_button, nogging_book_button, chambranle_book_button, dwang_book_button, cripple_book_button, ashlar_book_button, quoin_book_button, perpend_book_button, closer_book_button, voussoir_book_button, kneeler_book_button, skewback_book_button, springer_book_button, intrados_book_button, extrados_book_button, keystone_book_button, dosseret_book_button, spandrel_book_button]:
+	for book_button in [quay_book_button, reach_book_button, basin_book_button, paint_book_button, west_book_button, meet_book_button, tide_book_button, shutter_book_button, stain_book_button, vane_book_button, well_book_button, siphon_book_button, sluice_book_button, weir_book_button, lintel_book_button, mullion_book_button, transom_book_button, casement_book_button, jamb_book_button, astragal_book_button, scotia_book_button, torus_book_button, ogee_book_button, ovolo_book_button, cavetto_book_button, fillet_book_button, corona_book_button, bead_book_button, quirk_book_button, cyma_book_button, fascia_book_button, soffit_book_button, drip_book_button, beak_book_button, hood_book_button, throat_book_button, larmier_book_button, cill_book_button, threshold_book_button, impost_book_button, architrave_book_button, archivolt_book_button, abacus_book_button, rebate_book_button, echinus_book_button, annulet_book_button, listel_book_button, necking_book_button, taenia_book_button, baguette_book_button, reglet_book_button, billet_book_button, reed_book_button, staff_book_button, thumb_book_button, roll_book_button, gutta_book_button, dentil_book_button, cymatium_book_button, regula_book_button, apophyge_book_button, plinth_book_button, mutule_book_button, modillion_book_button, triglyph_book_button, acroterion_book_button, antefix_book_button, metope_book_button, antepagment_book_button, diazoma_book_button, sima_book_button, chamfer_book_button, girdle_book_button, trochilus_book_button, talon_book_button, bellcast_book_button, bolection_book_button, nosing_book_button, embrasure_book_button, splay_book_button, reveal_book_button, arris_book_button, ingo_book_button, scontion_book_button, scoinson_book_button, lining_book_button, backband_book_button, nogging_book_button, chambranle_book_button, dwang_book_button, cripple_book_button, ashlar_book_button, quoin_book_button, perpend_book_button, closer_book_button, voussoir_book_button, kneeler_book_button, skewback_book_button, springer_book_button, intrados_book_button, extrados_book_button, keystone_book_button, dosseret_book_button, spandrel_book_button, tympanum_book_button]:
 		book_button.add_theme_font_size_override("font_size", 13)
 
 	quay_grid = _chart_grid()
@@ -1260,6 +1267,9 @@ func _build_ui() -> void:
 	spandrel_grid = _chart_grid()
 	spandrel_grid.visible = false
 	box.add_child(spandrel_grid)
+	tympanum_grid = _chart_grid()
+	tympanum_grid.visible = false
+	box.add_child(tympanum_grid)
 	var bounds: Array = _book_bounds()
 	for i in charts.size():
 		var button := _button("Chart %d" % (i + 1))
@@ -1472,8 +1482,10 @@ func _build_ui() -> void:
 			keystone_grid.add_child(button)
 		elif i < int(bounds[103]):
 			dosseret_grid.add_child(button)
-		else:
+		elif i < int(bounds[104]):
 			spandrel_grid.add_child(button)
+		else:
+			tympanum_grid.add_child(button)
 		chart_buttons.append(button)
 
 	title_label = _label("", 20, Palette.TEXT)
@@ -2247,6 +2259,13 @@ func rotate_selected() -> void:
 		_clear_hint_if_resolved()
 		_refresh()
 		return
+	if str(piece["kind"]) == "tympanum":
+		var tympanum_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("tympanum", tympanum_rot)
+		status_label.text = "The tympanum turns. It faces north at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
 	if str(piece["kind"]) == "spandrel":
 		var spandrel_rot := int(state["pieces"][selected_id]["rot"])
 		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("spandrel", spandrel_rot)
@@ -2615,6 +2634,8 @@ func _refresh_chrome() -> void:
 		water += " A dry cripple passes its facing and the next clockwise heading. A flooded cripple passes every heading except the next clockwise heading. The first stop faces south."
 	if _has_ashlar():
 		water += " A dry ashlar passes its facing and the next clockwise heading. A flooded ashlar passes every heading except the next clockwise heading. The first stop faces east."
+	if _has_tympanum():
+		water += " A dry tympanum passes its facing and both neighbors. A flooded tympanum passes its facing and the opposite heading. The first stop faces north."
 	if _has_spandrel():
 		water += " A dry spandrel passes its facing and both neighbors. A flooded spandrel passes its facing and the opposite heading. The first stop faces east."
 	if _has_dosseret():
@@ -2770,6 +2791,7 @@ func _refresh_chrome() -> void:
 	keystone_grid.visible = book == 101
 	dosseret_grid.visible = book == 102
 	spandrel_grid.visible = book == 103
+	tympanum_grid.visible = book == 104
 	reach_book_button.disabled = not unlocked[int(bounds[1])]
 	basin_book_button.disabled = not unlocked[int(bounds[2])]
 	paint_book_button.disabled = not unlocked[int(bounds[3])]
@@ -2873,6 +2895,7 @@ func _refresh_chrome() -> void:
 	keystone_book_button.disabled = not unlocked[int(bounds[101])]
 	dosseret_book_button.disabled = not unlocked[int(bounds[102])]
 	spandrel_book_button.disabled = not unlocked[int(bounds[103])]
+	tympanum_book_button.disabled = not unlocked[int(bounds[104])]
 	_paint_button(quay_book_button, book == 0)
 	_paint_button(reach_book_button, book == 1)
 	_paint_button(basin_book_button, book == 2)
@@ -2977,6 +3000,7 @@ func _refresh_chrome() -> void:
 	_paint_button(keystone_book_button, book == 101)
 	_paint_button(dosseret_book_button, book == 102)
 	_paint_button(spandrel_book_button, book == 103)
+	_paint_button(tympanum_book_button, book == 104)
 
 func _show_win() -> void:
 	win_body.text = str(chart["win"])
@@ -3111,11 +3135,14 @@ func _book_bounds() -> Array:
 	var extrados := intrados + Charts.extrados().size()
 	var keystone := extrados + Charts.keystone().size()
 	var dosseret := keystone + Charts.dosseret().size()
-	return [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, regula, apophyge, plinth, mutule, modillion, triglyph, acroterion, antefix, metope, antepagment, diazoma, sima, chamfer, girdle, trochilus, talon, bellcast, bolection, nosing, embrasure, splay, reveal, arris, ingo, scontion, scoinson, lining, backband, nogging, chambranle, dwang, cripple, ashlar, quoin, perpend, closer, voussoir, kneeler, skewback, springer, intrados, extrados, keystone, dosseret, charts.size()]
+	var spandrel := dosseret + Charts.spandrel().size()
+	return [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, regula, apophyge, plinth, mutule, modillion, triglyph, acroterion, antefix, metope, antepagment, diazoma, sima, chamfer, girdle, trochilus, talon, bellcast, bolection, nosing, embrasure, splay, reveal, arris, ingo, scontion, scoinson, lining, backband, nogging, chambranle, dwang, cripple, ashlar, quoin, perpend, closer, voussoir, kneeler, skewback, springer, intrados, extrados, keystone, dosseret, spandrel, charts.size()]
 
 
 func _book_of(index: int) -> int:
 	var bounds: Array = _book_bounds()
+	if index >= int(bounds[104]):
+		return 104
 	if index >= int(bounds[103]):
 		return 103
 	if index >= int(bounds[102]):
@@ -3536,8 +3563,10 @@ func _on_book_pressed(book: int) -> void:
 			status_label.text = "The keystone is still locked."
 		elif book == 102:
 			status_label.text = "The dosseret is still locked."
-		else:
+		elif book == 103:
 			status_label.text = "The spandrel is still locked."
+		else:
+			status_label.text = "The tympanum is still locked."
 		return
 	_book_place[here] = chart_index
 	var last := int(bounds[book + 1])
@@ -3884,6 +3913,17 @@ func _has_modillion() -> bool:
 	for raw in chart["fixtures"]:
 		var fix: Dictionary = raw
 		if str(fix["kind"]) == "modillion":
+			return true
+	return false
+
+func _has_tympanum() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "tympanum":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "tympanum":
 			return true
 	return false
 
