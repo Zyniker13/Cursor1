@@ -206,6 +206,8 @@ func _run() -> void:
 	test_ashlar_book()
 	test_quoin_rule()
 	test_quoin_book()
+	test_perpend_rule()
+	test_perpend_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -444,7 +446,8 @@ func test_charts() -> void:
 	check(Charts.cripple().size() == 8, "cripple adds eight charts")
 	check(Charts.ashlar().size() == 8, "ashlar adds eight charts")
 	check(Charts.quoin().size() == 8, "quoin adds eight charts")
-	check(book.size() == 742, "seven hundred forty-two charts")
+	check(Charts.perpend().size() == 8, "perpend adds eight charts")
+	check(book.size() == 750, "seven hundred fifty charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -628,6 +631,8 @@ func test_charts() -> void:
 	check(str(book[733]["id"]) == "734" and str(book[733]["title"]) == "The Ashlar Line", "chart 734 stays the ashlar capstone")
 	check(str(book[734]["title"]) == "The Dry Quoin", "chart 735 opens the quoin")
 	check(str(book[741]["id"]) == "742" and str(book[741]["title"]) == "The Quoin Line", "chart 742 stays the quoin capstone")
+	check(str(book[742]["title"]) == "The Dry Perpend", "chart 743 opens the perpend")
+	check(str(book[749]["id"]) == "750" and str(book[749]["title"]) == "The Perpend Line", "chart 750 stays the perpend capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -728,6 +733,8 @@ func test_charts() -> void:
 			_check_triglyph_axis_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "quoin"):
 			_check_quoin_axis_clears(chart, clears, solved)
+		elif _chart_has_kind(chart, "perpend"):
+			_check_perpend_axis_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "acroterion"):
 			_check_acroterion_clears(chart, clears, solved)
 		elif _chart_has_kind(chart, "antefix"):
@@ -12233,6 +12240,37 @@ func _check_quoin_axis_clears(chart: Dictionary, clears: Array, solved: Dictiona
 	check(authored, "chart %s authored solution is one open-axis facing" % id)
 
 
+func _check_perpend_axis_clears(chart: Dictionary, clears: Array, solved: Dictionary) -> void:
+	var id := str(chart["id"])
+	var perpends := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "perpend":
+			perpends += 1
+	var expected := 1
+	for _i in perpends:
+		expected *= 2
+	check(clears.size() == expected, "chart %s clears on each facing of the open axis (found %d)" % [id, clears.size()])
+	var authored := false
+	for raw_clear in clears:
+		var clearing: Dictionary = raw_clear
+		if _same_solution(chart, clearing, solved):
+			authored = true
+		check(int(clearing["tide_index"]) == int(solved["tide_index"]), "chart %s clear stays on the solved tide" % id)
+		for raw in chart["pieces"]:
+			var piece: Dictionary = raw
+			var pid := str(piece["id"])
+			var got: Dictionary = clearing["pieces"][pid]
+			var want: Dictionary = solved["pieces"][pid]
+			check(str(got["socket"]) == str(want["socket"]), "chart %s clear keeps %s on its socket" % [id, pid])
+			if str(piece["kind"]) == "perpend":
+				check(posmod(int(got["rot"]), 180) == posmod(int(want["rot"]), 180), "chart %s clear keeps %s on its axis" % [id, pid])
+			else:
+				var kind := str(piece["kind"])
+				check(Tracer.norm_rot(kind, int(got["rot"])) == Tracer.norm_rot(kind, int(want["rot"])), "chart %s clear keeps %s" % [id, pid])
+	check(authored, "chart %s authored solution is one open-axis facing" % id)
+
+
 func _check_acroterion_clears(chart: Dictionary, clears: Array, solved: Dictionary) -> void:
 	var id := str(chart["id"])
 	check(clears.size() == 4, "chart %s clears on every dry facing (found %d)" % [id, clears.size()])
@@ -15240,6 +15278,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.ashlar_passes(rot, dir)
 		"quoin":
 			return Tracer.quoin_passes(rot, dir)
+		"perpend":
+			return Tracer.perpend_passes(rot, dir)
 		_:
 			return false
 
@@ -18871,6 +18911,299 @@ func _expect_scoinson_same(chart: Dictionary, piece_id: String, kind: String, ro
 
 
 func _expect_scoinson_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func test_perpend_rule() -> void:
+	check(Tracer.perpend_facing(0) == "W" and Tracer.perpend_facing(90) == "N" and Tracer.perpend_facing(180) == "E" and Tracer.perpend_facing(270) == "S", "perpend facing follows the quarter turn")
+	check(Tracer.perpend_passes(0, "W") and Tracer.perpend_passes(0, "E") and not Tracer.perpend_passes(0, "N") and not Tracer.perpend_passes(0, "S"), "a dry west perpend passes west and east and stops north and south")
+	check(Tracer.perpend_passes(90, "N") and Tracer.perpend_passes(90, "S") and not Tracer.perpend_passes(90, "E") and not Tracer.perpend_passes(90, "W"), "one click faces the dry perpend north and only north and south pass")
+	check(Tracer.perpend_passes(180, "E") and Tracer.perpend_passes(180, "W") and not Tracer.perpend_passes(180, "N"), "a dry east perpend shares the east-west open set")
+	check(Tracer.perpend_passes(270, "S") and Tracer.perpend_passes(270, "N") and not Tracer.perpend_passes(270, "E"), "a dry south perpend shares the north-south open set")
+	check(Tracer.perpend_flood_passes(0, "W") and Tracer.perpend_flood_passes(0, "N") and Tracer.perpend_flood_passes(0, "S") and not Tracer.perpend_flood_passes(0, "E"), "a flooded west perpend passes west, north, and south and stops east")
+	check(Tracer.perpend_flood_passes(90, "N") and Tracer.perpend_flood_passes(90, "E") and Tracer.perpend_flood_passes(90, "W") and not Tracer.perpend_flood_passes(90, "S"), "one click faces the flooded perpend north and north, east, and west pass")
+	check(Tracer.perpend_flood_passes(180, "N") and Tracer.perpend_flood_passes(180, "E") and Tracer.perpend_flood_passes(180, "S") and not Tracer.perpend_flood_passes(180, "W"), "a flooded east perpend passes north, east, and south and stops west")
+	check(Tracer.perpend_flood_passes(270, "E") and Tracer.perpend_flood_passes(270, "S") and Tracer.perpend_flood_passes(270, "W") and not Tracer.perpend_flood_passes(270, "N"), "a flooded south perpend passes east, south, and west and stops north")
+	check(Tracer.perpend_passes(0, "E") and not Tracer.perpend_passes(0, "N") and Tracer.quoin_passes(0, "N") and not Tracer.quoin_passes(0, "E"), "a north quoin and a west perpend open different dry headings")
+	check(Tracer.perpend_flood_passes(0, "S") and not Tracer.perpend_flood_passes(0, "E") and Tracer.quoin_flood_passes(0, "E") and not Tracer.quoin_flood_passes(0, "S"), "a north quoin and a west perpend stop different flooded headings")
+	check(not _perpend_mask_same("quoin", 0, true) and not _perpend_mask_same("quoin", 0, false), "a north quoin misses both perpend masks")
+	check(_perpend_mask_same("quoin", 270, true) and _perpend_mask_same("quoin", 270, false), "a west quoin matches both perpend masks")
+	check(_perpend_mask_same("quoin", 90, true) and not _perpend_mask_same("quoin", 90, false), "an east quoin shares only the dry mask")
+	check(not _perpend_mask_same("chambranle", 0, true) and _perpend_mask_same("chambranle", 0, false), "a north chambranle shares only the flooded mask")
+	check(not _perpend_mask_same("scoinson", 0, true) and not _perpend_mask_same("scoinson", 0, false), "a north scoinson misses both perpend masks")
+	check(_perpend_mask_same("transom", 0, true) and not _perpend_mask_same("transom", 0, false), "a transom shares only the dry mask")
+	check(not _perpend_mask_same("mullion", 0, true) and not _perpend_mask_same("mullion", 0, false), "a mullion misses both perpend masks")
+	check(_perpend_mask_same("larmier", 0, true) and not _perpend_mask_same("larmier", 0, false), "a north larmier shares only the dry mask")
+	check(_perpend_mask_same("corona", 0, true) and not _perpend_mask_same("corona", 0, false), "a north corona shares only the dry mask")
+	check(_perpend_mask_same("architrave", 0, true) and not _perpend_mask_same("architrave", 0, false), "a north architrave shares only the dry mask")
+	check(_perpend_mask_same("antefix", 0, true) and not _perpend_mask_same("antefix", 0, false), "a north antefix shares only the dry mask")
+	check(_perpend_mask_same("larmier", 180, true) and not _perpend_mask_same("larmier", 180, false), "a south larmier shares only the dry mask")
+	check(_perpend_mask_same("corona", 180, true) and not _perpend_mask_same("corona", 180, false), "a south corona shares only the dry mask")
+	check(_perpend_mask_same("architrave", 180, true) and not _perpend_mask_same("architrave", 180, false), "a south architrave shares only the dry mask")
+	check(_perpend_mask_same("antefix", 180, true) and not _perpend_mask_same("antefix", 180, false), "a south antefix shares only the dry mask")
+	check(_perpend_mask_same("cill", 90, true) and not _perpend_mask_same("cill", 90, false), "an east cill shares only the dry mask")
+	check(_perpend_mask_same("cill", 270, true) and not _perpend_mask_same("cill", 270, false), "a west cill shares only the dry mask")
+	check(_perpend_mask_same("jamb", 90, true) and not _perpend_mask_same("jamb", 90, false), "an east jamb shares only the dry mask")
+	check(_perpend_mask_same("jamb", 270, true) and not _perpend_mask_same("jamb", 270, false), "a west jamb shares only the dry mask")
+	check(_perpend_mask_same("triglyph", 90, true) and not _perpend_mask_same("triglyph", 90, false), "an east triglyph shares only the dry mask")
+	check(_perpend_mask_same("triglyph", 270, true) and not _perpend_mask_same("triglyph", 270, false), "a west triglyph shares only the dry mask")
+	check(not _perpend_mask_same("backband", 0, true) and _perpend_mask_same("backband", 0, false), "a south backband shares only the flooded mask")
+	check(not _perpend_mask_same("billet", 0, true) and _perpend_mask_same("billet", 0, false), "a north billet shares only the flooded mask")
+	check(not _perpend_mask_same("sima", 0, true) and _perpend_mask_same("sima", 0, false), "a north sima shares only the flooded mask")
+	check(not _perpend_mask_same("arris", 90, true) and _perpend_mask_same("arris", 90, false), "an east arris shares only the flooded mask")
+	check(not _perpend_mask_same("ashlar", 270, true) and _perpend_mask_same("ashlar", 270, false), "a north ashlar shares only the flooded mask")
+	check(not _perpend_mask_same("baguette", 270, true) and _perpend_mask_same("baguette", 270, false), "a west baguette shares only the flooded mask")
+	check(not _perpend_mask_same("cripple", 180, true) and _perpend_mask_same("cripple", 180, false), "a north cripple shares only the flooded mask")
+	check(not _perpend_mask_same("diazoma", 180, true) and _perpend_mask_same("diazoma", 180, false), "a south diazoma shares only the flooded mask")
+	check(not _perpend_mask_same("dwang", 90, true) and _perpend_mask_same("dwang", 90, false), "a north dwang shares only the flooded mask")
+	check(not _perpend_mask_same("impost", 90, true) and _perpend_mask_same("impost", 90, false), "an east impost shares only the flooded mask")
+	check(not _perpend_mask_same("lining", 270, true) and _perpend_mask_same("lining", 270, false), "a south lining shares only the flooded mask")
+	check(not _perpend_mask_same("modillion", 270, true) and _perpend_mask_same("modillion", 270, false), "a west modillion shares only the flooded mask")
+	check(not _perpend_mask_same("mutule", 90, true) and _perpend_mask_same("mutule", 90, false), "an east mutule shares only the flooded mask")
+	check(not _perpend_mask_same("nogging", 90, true) and _perpend_mask_same("nogging", 90, false), "a south nogging shares only the flooded mask")
+	check(not _perpend_mask_same("reglet", 180, true) and _perpend_mask_same("reglet", 180, false), "a south reglet shares only the flooded mask")
+	check(not _perpend_mask_same("reveal", 270, true) and _perpend_mask_same("reveal", 270, false), "a west reveal shares only the flooded mask")
+	check(not _perpend_mask_same("roll", 90, true) and _perpend_mask_same("roll", 90, false), "an east roll shares only the flooded mask")
+	check(not _perpend_mask_same("scoinson", 180, true) and _perpend_mask_same("scoinson", 180, false), "a south scoinson shares only the flooded mask")
+	check(not _perpend_mask_same("threshold", 270, true) and _perpend_mask_same("threshold", 270, false), "a west threshold shares only the flooded mask")
+	check(not _perpend_mask_same("cill", 0, true) and not _perpend_mask_same("cill", 0, false), "a north cill misses both perpend masks")
+	check(not _perpend_mask_same("ashlar", 0, true) and not _perpend_mask_same("ashlar", 0, false), "an east ashlar misses both perpend masks")
+	for kind in ["thumb", "staff", "reed", "casement", "cyma", "fillet", "bead", "quirk", "lintel", "fascia", "ovolo", "soffit", "drip", "annulet", "taenia", "hood", "abacus", "beak", "echinus", "throat", "rebate", "metope", "archivolt", "gutta", "listel", "acroterion", "necking", "astragal", "antepagment", "chamfer", "girdle", "trochilus", "arris", "scotia", "talon", "bellcast", "bolection", "nosing", "embrasure", "splay", "ingo", "scontion", "impost", "roll", "nogging", "dwang", "dentil", "ogee", "diazoma", "reglet", "scoinson", "cripple", "torus", "apophyge", "cymatium", "mutule", "plinth", "regula", "cill", "jamb", "triglyph", "mullion", "ashlar", "baguette", "modillion", "reveal", "threshold", "lining", "quoin"]:
+		var dry_same := _perpend_mask_same(str(kind), 0, true)
+		var flood_same := _perpend_mask_same(str(kind), 0, false)
+		check(not dry_same and not flood_same, "a first-stop %s misses both perpend masks" % str(kind))
+
+
+func test_perpend_book() -> void:
+	var book := Charts.perpend()
+	check(book.size() == 8, "the perpend book has eight charts")
+	var titles := ["The Dry Perpend", "The Turned Perpend", "The Shut Transom", "The West Quoin", "The North Chambranle", "The South Corona", "The West Jamb", "The Perpend Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.PERPEND, "chart %s belongs to the perpend" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		check(int(chart["start_tide_index"]) == 0, "chart %s opens while dry" % str(chart["id"]))
+		_expect_perpend_misses(chart)
+		_expect_perpend_rotations(chart)
+	var dry_teach := str(book[0]["teach"]).to_lower()
+	check(dry_teach.contains("west") and dry_teach.contains("larmier") and dry_teach.contains("corona") and dry_teach.contains("architrave") and dry_teach.contains("antefix") and dry_teach.contains("transom") and dry_teach.contains("chambranle") and dry_teach.contains("scoinson") and dry_teach.contains("quoin"), "chart 743 names the west facing and the moldings that share a mask")
+	var hinted: Dictionary = book[0]
+	var solved_hint := Charts.make_state(hinted, true)
+	check(not Hints.wrong_pieces(hinted, solved_hint).has("O"), "a hint accepts the held west perpend")
+	var opposite_hint := Charts.duplicate_state(solved_hint)
+	opposite_hint["pieces"]["O"]["rot"] = 180
+	check(Hints.wrong_pieces(hinted, opposite_hint).has("O") and Tracer.is_cleared(hinted, opposite_hint), "the opposite perpend facing still passes, and the hint keeps the held facing")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("opposite-heading") and line_teach.contains("faces west") and line_teach.contains("nobody matches both masks on a north chart") and line_teach.contains("west-facing quoin matches both") and line_teach.contains("east-facing quoin shares only the dry") and line_teach.contains("north-facing quoin misses") and line_teach.contains("transom shares only the dry") and line_teach.contains("north-facing chambranle shares only the flooded") and line_teach.contains("north-facing scoinson misses") and line_teach.contains("mullion misses both") and line_teach.contains("north-facing larmier shares only the dry") and line_teach.contains("south-facing corona shares only the dry") and line_teach.contains("east-facing cill shares only the dry") and line_teach.contains("west-facing jamb shares only the dry") and line_teach.contains("north-facing sima shares only the flooded") and line_teach.contains("south-facing backband shares only the flooded") and line_teach.contains("nogging pair"), "chart 750 names the opposite-heading neighbors")
+	check(line_teach.contains("scotia") and line_teach.contains("drip") and line_teach.contains("annulet") and line_teach.contains("antefix") and line_teach.contains("astragal") and line_teach.contains("triglyph") and line_teach.contains("cill") and line_teach.contains("threshold") and line_teach.contains("quoin"), "chart 750 names the moldings that miss")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the perpend line keeps the hull dark")
+	var flood: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	flood["tide_index"] = 1
+	var flood_trace: Dictionary = Tracer.trace(line, flood)
+	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the perpend hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_perpend_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	var start_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+			start_rot = int(piece["start_rot"])
+	check(posmod(start_rot, 180) != posmod(sol_rot, 180), "chart %s starts off the dry axis" % str(chart["id"]))
+	for rot in [0, 90, 180, 270]:
+		if posmod(rot, 180) == posmod(sol_rot, 180):
+			_expect_perpend_same(chart, "O", "perpend", rot, "chart %s perpend rotation %d shares the dry axis" % [str(chart["id"]), rot])
+		else:
+			_expect_perpend_miss(chart, "O", "perpend", rot, "chart %s perpend rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_perpend_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth", "mutule", "modillion", "triglyph", "acroterion", "antefix", "metope", "antepagment", "diazoma", "sima", "chamfer", "girdle", "trochilus", "talon", "bellcast", "bolection", "nosing", "embrasure", "splay", "reveal", "arris", "ingo", "scontion", "scoinson", "lining", "backband", "nogging", "chambranle", "dwang", "cripple", "ashlar", "quoin"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _perpend_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_perpend_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_perpend_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 20, "chart %s shares its dry docks with twenty earlier rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _perpend_same_dry(kind: String, rot: int, perpend_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.perpend_passes(perpend_rot, dir):
+			return false
+	return true
+
+
+func _perpend_mask_same(kind: String, rot: int, dry: bool) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		var theirs := _kind_dry_passes(kind, rot, dir) if dry else _perpend_flood_of(kind, rot, dir)
+		var ours := Tracer.perpend_passes(0, dir) if dry else Tracer.perpend_flood_passes(0, dir)
+		if theirs != ours:
+			return false
+	return true
+
+
+func _perpend_flood_of(kind: String, rot: int, dir: String) -> bool:
+	match kind:
+		"necking":
+			return Tracer.necking_flood_passes(rot, dir)
+		"regula":
+			return Tracer.regula_flood_passes(rot, dir)
+		"listel":
+			return Tracer.listel_flood_passes(rot, dir)
+		"staff":
+			return Tracer.staff_flood_passes(rot, dir)
+		"thumb":
+			return Tracer.thumb_flood_passes(rot, dir)
+		"cymatium":
+			return Tracer.cymatium_flood_passes(rot, dir)
+		"apophyge":
+			return Tracer.apophyge_flood_passes(rot, dir)
+		"acroterion":
+			return Tracer.acroterion_flood_passes(rot, dir)
+		"impost":
+			return Tracer.impost_flood_passes(rot, dir)
+		"gutta":
+			return Tracer.gutta_flood_passes(rot, dir)
+		"dentil":
+			return Tracer.dentil_flood_passes(rot, dir)
+		"throat":
+			return Tracer.throat_flood_passes(rot, dir)
+		"rebate":
+			return Tracer.rebate_flood_passes(rot, dir)
+		"larmier":
+			return Tracer.larmier_flood_passes(rot, dir)
+		"architrave":
+			return Tracer.architrave_flood_passes(rot, dir)
+		"archivolt":
+			return Tracer.archivolt_flood_passes(rot, dir)
+		"drip":
+			return Tracer.drip_flood_passes(rot, dir)
+		"beak":
+			return Tracer.beak_flood_passes(rot, dir)
+		"hood":
+			return Tracer.hood_flood_passes(rot, dir)
+		"cill":
+			return Tracer.cill_flood_passes(rot, dir)
+		"reed":
+			return Tracer.reed_flood_passes(rot, dir)
+		"threshold":
+			return Tracer.threshold_flood_passes(rot, dir)
+		"baguette":
+			return Tracer.baguette_flood_passes(rot, dir)
+		"reglet":
+			return Tracer.reglet_flood_passes(rot, dir)
+		"billet":
+			return Tracer.billet_flood_passes(rot, dir)
+		"roll":
+			return Tracer.roll_flood_passes(rot, dir)
+		"mutule":
+			return Tracer.mutule_flood_passes(rot, dir)
+		"modillion":
+			return Tracer.modillion_flood_passes(rot, dir)
+		"antepagment":
+			return Tracer.antepagment_flood_passes(rot, dir)
+		"diazoma":
+			return Tracer.diazoma_flood_passes(rot, dir)
+		"sima":
+			return Tracer.sima_flood_passes(rot, dir)
+		"triglyph":
+			return Tracer.triglyph_flood_passes(rot, dir)
+		"chamfer":
+			return Tracer.chamfer_flood_passes(rot, dir)
+		"girdle":
+			return Tracer.girdle_flood_passes(rot, dir)
+		"trochilus":
+			return Tracer.trochilus_flood_passes(rot, dir)
+		"talon":
+			return Tracer.talon_flood_passes(rot, dir)
+		"bellcast":
+			return Tracer.bellcast_flood_passes(rot, dir)
+		"bolection":
+			return Tracer.bolection_flood_passes(rot, dir)
+		"nosing":
+			return Tracer.nosing_flood_passes(rot, dir)
+		"embrasure":
+			return Tracer.embrasure_flood_passes(rot, dir)
+		"splay":
+			return Tracer.splay_flood_passes(rot, dir)
+		"annulet":
+			return Tracer.annulet_flood_passes(rot, dir)
+		"antefix":
+			return Tracer.antefix_flood_passes(rot, dir)
+		"echinus":
+			return Tracer.echinus_flood_passes(rot, dir)
+		"abacus":
+			return Tracer.abacus_flood_passes(rot, dir)
+		"metope":
+			return Tracer.metope_flood_passes(rot, dir)
+		"taenia":
+			return Tracer.taenia_flood_passes(rot, dir)
+		"plinth":
+			return Tracer.plinth_flood_passes(rot, dir)
+		"reveal":
+			return Tracer.reveal_flood_passes(rot, dir)
+		"arris":
+			return Tracer.arris_flood_passes(rot, dir)
+		"ingo":
+			return Tracer.ingo_flood_passes(rot, dir)
+		"scontion":
+			return Tracer.scontion_flood_passes(rot, dir)
+		"scoinson":
+			return Tracer.scoinson_flood_passes(rot, dir)
+		"lining":
+			return Tracer.lining_flood_passes(rot, dir)
+		"backband":
+			return Tracer.backband_flood_passes(rot, dir)
+		"nogging":
+			return Tracer.nogging_flood_passes(rot, dir)
+		"chambranle":
+			return Tracer.chambranle_flood_passes(rot, dir)
+		"dwang":
+			return Tracer.dwang_flood_passes(rot, dir)
+		"cripple":
+			return Tracer.cripple_flood_passes(rot, dir)
+		"ashlar":
+			return Tracer.ashlar_flood_passes(rot, dir)
+		"quoin":
+			return Tracer.quoin_flood_passes(rot, dir)
+		_:
+			return false
+
+
+
+
+
+
+
+func _expect_perpend_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_perpend_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
 	var copy: Dictionary = chart.duplicate(true)
 	_retarget(copy, piece_id, kind, rot)
 	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
@@ -25766,8 +26099,56 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "735", "Quoin returns to The Dry Quoin")
 	check(_chart_row_fits(main.quoin_grid, main._side), "the quoin chart row fits in the window")
+	var perpend_rect: Rect2 = main.perpend_book_button.get_global_rect()
+	var rebate_perpend_rect: Rect2 = main.rebate_book_button.get_global_rect()
+	var perpend_side: Rect2 = main._side.get_global_rect()
+	if not perpend_side.grow(1.0).encloses(perpend_rect):
+		var perpend_scroll: ScrollContainer = main._side.get_child(0)
+		if perpend_rect.position.y < perpend_side.position.y:
+			perpend_scroll.scroll_vertical -= int(perpend_side.position.y - perpend_rect.position.y + 4)
+		else:
+			perpend_scroll.scroll_vertical += int(perpend_rect.end.y - perpend_side.end.y + 4)
+		await process_frame
+		perpend_rect = main.perpend_book_button.get_global_rect()
+		rebate_perpend_rect = main.rebate_book_button.get_global_rect()
+	check(perpend_side.grow(1.0).encloses(perpend_rect), "the perpend book button sits inside the side panel")
+	check(not perpend_rect.intersects(rebate_perpend_rect), "the perpend book button stays off the rebate")
+	check(perpend_rect.size.x + 0.5 >= main.perpend_book_button.get_minimum_size().x, "the perpend label has room")
+	check(rebate_perpend_rect.size.x + 0.5 >= main.rebate_book_button.get_minimum_size().x, "the rebate label still has room beside the perpend")
+	main.unlocked[742] = false
+	main._refresh_chrome()
+	check(main.perpend_book_button.disabled, "the perpend stays locked until the quoin line is held")
+	main.unlocked[741] = true
+	check(main.select_chart(741), "chart 742 opens when unlocked")
+	check(main.perpend_book_button.disabled, "opening the quoin line does not unlock the perpend")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[742], "holding the quoin line opens the perpend")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "743", "next chart from the quoin line enters The Dry Perpend")
+	check(main.perpend_grid.visible and not main.quoin_grid.visible and not main.ashlar_grid.visible, "the perpend grid opens with The Dry Perpend")
+	check(str(main.harbor_label.text) == Charts.PERPEND, "the harbor name follows the perpend")
+	check(str(main.tide_readout.text).to_lower().contains("perpend") and str(main.tide_readout.text).to_lower().contains("west"), "chart 743 names the west perpend in the water readout")
+	var perpend_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 743 starts one turn from west")
+	check(int(main.state["tide_index"]) == 0, "chart 743 opens while dry")
+	_click_cell(main, perpend_cell.x, perpend_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the perpend from north to east")
+	var perpend_status := str(main.status_label.text).to_lower()
+	check(perpend_status.contains("west") and perpend_status.contains("the facing and the opposite heading") and perpend_status.contains("every heading except the opposite heading") and not perpend_status.contains("counterclockwise") and not perpend_status.contains("next clockwise") and not perpend_status.contains("it faces north") and not perpend_status.contains("it faces east") and not perpend_status.contains("it faces south") and not perpend_status.contains("only the opposite") and not perpend_status.contains("only the facing") and not perpend_status.contains("every heading except the facing"), "the perpend says it faces west, the facing and the opposite heading pass while dry, and every heading except the opposite heading passes under water")
+	_click_cell(main, perpend_cell.x, perpend_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the perpend south")
+	_click_cell(main, perpend_cell.x, perpend_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the perpend west")
+	_click_cell(main, perpend_cell.x, perpend_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the north facing")
+	main._on_book_pressed(93)
+	await process_frame
+	check(str(main.chart["id"]) == "743", "Perpend returns to The Dry Perpend")
+	check(_chart_row_fits(main.perpend_grid, main._side), "the perpend chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible and not main.perpend_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -25918,7 +26299,7 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# An ashlar has four facings. Rot zero faces east. Dry, the facing and the next clockwise heading pass. Flooded, every heading except the next clockwise heading passes. Opposite facings do not share either set. An east-facing cripple owns both masks.
 	# A quoin has four facings. Rot zero faces north. Dry, the facing and the opposite heading pass. Flooded, every heading except the opposite heading passes. Opposite facings share the dry set. Nobody owns both masks.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
