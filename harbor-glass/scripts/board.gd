@@ -411,6 +411,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_closer(at, rot)
 		"voussoir":
 			_draw_voussoir(at, rot)
+		"skewback":
+			_draw_skewback(at, rot)
 		"kneeler":
 			_draw_kneeler(at, rot)
 		"prism":
@@ -2763,6 +2765,37 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_skewback(at: Vector2i, rot: int) -> void:
+	# A raked springing stone. Dry marks sit on the facing and both neighbors.
+	# Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.skewback_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.28, cell * 0.20), center + Vector2(cell * 0.28, cell * 0.20), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.28, cell * 0.20), center + Vector2(cell * 0.28, cell * -0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.28, cell * -0.22), center + Vector2(cell * 0.28, cell * 0.20), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.04, cell * -0.06), center + Vector2(cell * 0.28, cell * -0.06), mark, 2.0)
+	_skewback_tick(center, facing, mark)
+	if flooded:
+		_skewback_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_skewback_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_skewback_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _skewback_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.LEFT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.32, center + outward * cell * 0.46, mark, 2.0)
 
 func _draw_kneeler(at: Vector2i, rot: int) -> void:
 	# A sloping seat. Dry marks sit on the facing and both neighbors.

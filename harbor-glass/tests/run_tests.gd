@@ -214,6 +214,8 @@ func _run() -> void:
 	test_voussoir_book()
 	test_kneeler_rule()
 	test_kneeler_book()
+	test_skewback_rule()
+	test_skewback_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -456,7 +458,8 @@ func test_charts() -> void:
 	check(Charts.closer().size() == 8, "closer adds eight charts")
 	check(Charts.voussoir().size() == 8, "voussoir adds eight charts")
 	check(Charts.kneeler().size() == 8, "kneeler adds eight charts")
-	check(book.size() == 774, "seven hundred seventy-four charts")
+	check(Charts.skewback().size() == 8, "skewback adds eight charts")
+	check(book.size() == 782, "seven hundred eighty-two charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -648,6 +651,8 @@ func test_charts() -> void:
 	check(str(book[765]["id"]) == "766" and str(book[765]["title"]) == "The Voussoir Line", "chart 766 stays the voussoir capstone")
 	check(str(book[766]["title"]) == "The Dry Kneeler", "chart 767 opens the kneeler")
 	check(str(book[773]["id"]) == "774" and str(book[773]["title"]) == "The Kneeler Line", "chart 774 stays the kneeler capstone")
+	check(str(book[774]["title"]) == "The Dry Skewback", "chart 775 opens the skewback")
+	check(str(book[781]["id"]) == "782" and str(book[781]["title"]) == "The Skewback Line", "chart 782 stays the skewback capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -15367,6 +15372,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.voussoir_passes(rot, dir)
 		"kneeler":
 			return Tracer.kneeler_passes(rot, dir)
+		"skewback":
+			return Tracer.skewback_passes(rot, dir)
 		_:
 			return false
 
@@ -19001,6 +19008,321 @@ func _expect_scoinson_miss(chart: Dictionary, piece_id: String, kind: String, ro
 	var copy: Dictionary = chart.duplicate(true)
 	_retarget(copy, piece_id, kind, rot)
 	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+
+func test_skewback_rule() -> void:
+	check(Tracer.skewback_facing(0) == "W" and Tracer.skewback_facing(90) == "N" and Tracer.skewback_facing(180) == "E" and Tracer.skewback_facing(270) == "S", "skewback facing follows the quarter turn")
+	check(Tracer.skewback_passes(0, "W") and Tracer.skewback_passes(0, "N") and Tracer.skewback_passes(0, "S") and not Tracer.skewback_passes(0, "E"), "a dry west skewback passes west, north, and south and stops east")
+	check(Tracer.skewback_passes(90, "N") and Tracer.skewback_passes(90, "E") and Tracer.skewback_passes(90, "W") and not Tracer.skewback_passes(90, "S"), "one click faces the dry skewback north and north, east, and west pass")
+	check(Tracer.skewback_passes(180, "E") and Tracer.skewback_passes(180, "N") and Tracer.skewback_passes(180, "S") and not Tracer.skewback_passes(180, "W"), "a dry east skewback passes north, east, and south and stops west")
+	check(Tracer.skewback_passes(270, "S") and Tracer.skewback_passes(270, "E") and Tracer.skewback_passes(270, "W") and not Tracer.skewback_passes(270, "N"), "a dry south skewback passes east, south, and west and stops north")
+	check(Tracer.skewback_flood_passes(0, "W") and Tracer.skewback_flood_passes(0, "E") and not Tracer.skewback_flood_passes(0, "N") and not Tracer.skewback_flood_passes(0, "S"), "a flooded west skewback passes west and east and stops north and south")
+	check(Tracer.skewback_flood_passes(90, "N") and Tracer.skewback_flood_passes(90, "S") and not Tracer.skewback_flood_passes(90, "E") and not Tracer.skewback_flood_passes(90, "W"), "one click faces the flooded skewback north and north and south pass")
+	check(Tracer.skewback_flood_passes(180, "E") and Tracer.skewback_flood_passes(180, "W") and not Tracer.skewback_flood_passes(180, "N"), "a flooded east skewback passes east and west")
+	check(Tracer.skewback_flood_passes(270, "S") and Tracer.skewback_flood_passes(270, "N") and not Tracer.skewback_flood_passes(270, "E"), "a flooded south skewback passes north and south")
+	check(not Tracer.skewback_passes(0, "E") and Tracer.skewback_passes(0, "S") and Tracer.skewback_flood_passes(0, "E") and not Tracer.skewback_flood_passes(0, "N"), "the first stop is not the kneeler pair")
+	check(Tracer.perpend_passes(0, "W") and Tracer.perpend_passes(0, "E") and not Tracer.skewback_passes(0, "E") and Tracer.skewback_passes(0, "W") and not Tracer.perpend_flood_passes(0, "E") and Tracer.skewback_flood_passes(0, "E") and Tracer.perpend_flood_passes(0, "N") and not Tracer.skewback_flood_passes(0, "N"), "a west perpend is the slot swap and misses both skewback masks")
+	check(_skewback_mask_same("kneeler", 270, true) and _skewback_mask_same("kneeler", 270, false), "a west-facing kneeler matches both skewback masks")
+	check(not _skewback_mask_same("kneeler", 0, true) and not _skewback_mask_same("kneeler", 0, false), "a north-facing kneeler misses both skewback masks")
+	check(not _skewback_mask_same("kneeler", 180, true) and not _skewback_mask_same("kneeler", 180, false), "a south-facing kneeler misses both skewback masks")
+	check(not _skewback_mask_same("perpend", 0, true) and not _skewback_mask_same("perpend", 0, false), "a west-facing perpend matches neither skewback mask")
+	check(not _skewback_mask_same("quoin", 270, true) and not _skewback_mask_same("quoin", 270, false), "a west-facing quoin misses both skewback masks")
+	check(not _skewback_mask_same("quoin", 0, true) and not _skewback_mask_same("quoin", 0, false), "a north-facing quoin misses both skewback masks")
+	check(not _skewback_mask_same("quoin", 90, true) and not _skewback_mask_same("quoin", 90, false), "an east-facing quoin misses both skewback masks")
+	check(not _skewback_mask_same("quoin", 180, true) and not _skewback_mask_same("quoin", 180, false), "a south-facing quoin misses both skewback masks")
+	check(not _skewback_mask_same("perpend", 90, true) and not _skewback_mask_same("perpend", 90, false), "a north-facing perpend misses both skewback masks")
+	check(not _skewback_mask_same("perpend", 180, true) and not _skewback_mask_same("perpend", 180, false), "an east-facing perpend misses both skewback masks")
+	check(not _skewback_mask_same("perpend", 270, true) and not _skewback_mask_same("perpend", 270, false), "a south-facing perpend misses both skewback masks")
+	check(not _skewback_mask_same("closer", 0, true) and not _skewback_mask_same("closer", 0, false), "a south-facing closer misses both skewback masks")
+	check(not _skewback_mask_same("closer", 90, true) and not _skewback_mask_same("closer", 90, false), "a west-facing closer misses both skewback masks")
+	check(not _skewback_mask_same("closer", 180, true) and not _skewback_mask_same("closer", 180, false), "a north-facing closer misses both skewback masks")
+	check(not _skewback_mask_same("closer", 270, true) and not _skewback_mask_same("closer", 270, false), "an east-facing closer misses both skewback masks")
+	check(not _skewback_mask_same("voussoir", 0, true) and not _skewback_mask_same("voussoir", 0, false), "an east-facing voussoir misses both skewback masks")
+	check(not _skewback_mask_same("voussoir", 90, true) and not _skewback_mask_same("voussoir", 90, false), "a south-facing voussoir misses both skewback masks")
+	check(not _skewback_mask_same("voussoir", 180, true) and not _skewback_mask_same("voussoir", 180, false), "a west-facing voussoir misses both skewback masks")
+	check(not _skewback_mask_same("voussoir", 270, true) and not _skewback_mask_same("voussoir", 270, false), "a north-facing voussoir misses both skewback masks")
+	check(not _skewback_mask_same("mullion", 0, true) and not _skewback_mask_same("mullion", 0, false), "a mullion misses both skewback masks")
+	check(not _skewback_mask_same("transom", 0, true) and not _skewback_mask_same("transom", 0, false), "a transom misses both skewback masks")
+	check(not _skewback_mask_same("lintel", 0, true) and not _skewback_mask_same("lintel", 0, false), "a lintel misses both skewback masks")
+	check(_skewback_mask_same("annulet", 270, true) and not _skewback_mask_same("annulet", 270, false), "a west-facing annulet shares only the dry mask")
+	check(_skewback_mask_same("beak", 0, true) and not _skewback_mask_same("beak", 0, false), "a north-facing beak shares only the dry mask")
+	check(_skewback_mask_same("cavetto", 270, true) and not _skewback_mask_same("cavetto", 270, false), "a west-facing cavetto shares only the dry mask")
+	check(_skewback_mask_same("drip", 180, true) and not _skewback_mask_same("drip", 180, false), "a south-facing drip shares only the dry mask")
+	check(_skewback_mask_same("echinus", 270, true) and not _skewback_mask_same("echinus", 270, false), "a west-facing echinus shares only the dry mask")
+	check(_skewback_mask_same("fascia", 0, true) and not _skewback_mask_same("fascia", 0, false), "a north-facing fascia shares only the dry mask")
+	check(_skewback_mask_same("hood", 90, true) and not _skewback_mask_same("hood", 90, false), "an east-facing hood shares only the dry mask")
+	check(_skewback_mask_same("modillion", 90, true) and not _skewback_mask_same("modillion", 90, false), "an east-facing modillion shares only the dry mask")
+	check(_skewback_mask_same("ovolo", 90, true) and not _skewback_mask_same("ovolo", 90, false), "an east-facing ovolo shares only the dry mask")
+	check(_skewback_mask_same("soffit", 180, true) and not _skewback_mask_same("soffit", 180, false), "a south-facing soffit shares only the dry mask")
+	check(_skewback_mask_same("throat", 270, true) and not _skewback_mask_same("throat", 270, false), "a west-facing throat shares only the dry mask")
+	check(not _skewback_mask_same("archivolt", 0, true) and _skewback_mask_same("archivolt", 0, false), "a north-facing archivolt shares only the flooded mask")
+	check(not _skewback_mask_same("archivolt", 180, true) and _skewback_mask_same("archivolt", 180, false), "a south-facing archivolt shares only the flooded mask")
+	check(not _skewback_mask_same("cill", 0, true) and _skewback_mask_same("cill", 0, false), "a north-facing cill shares only the flooded mask")
+	check(not _skewback_mask_same("cill", 180, true) and _skewback_mask_same("cill", 180, false), "a south-facing cill shares only the flooded mask")
+	check(not _skewback_mask_same("dentil", 90, true) and _skewback_mask_same("dentil", 90, false), "an east-facing dentil shares only the flooded mask")
+	check(not _skewback_mask_same("dentil", 270, true) and _skewback_mask_same("dentil", 270, false), "a west-facing dentil shares only the flooded mask")
+	check(not _skewback_mask_same("embrasure", 90, true) and _skewback_mask_same("embrasure", 90, false), "an east-facing embrasure shares only the flooded mask")
+	check(not _skewback_mask_same("embrasure", 270, true) and _skewback_mask_same("embrasure", 270, false), "a west-facing embrasure shares only the flooded mask")
+	check(not _skewback_mask_same("gutta", 0, true) and _skewback_mask_same("gutta", 0, false), "a north-facing gutta shares only the flooded mask")
+	check(not _skewback_mask_same("gutta", 180, true) and _skewback_mask_same("gutta", 180, false), "a south-facing gutta shares only the flooded mask")
+	check(not _skewback_mask_same("kneeler", 90, true) and _skewback_mask_same("kneeler", 90, false), "an east-facing kneeler shares only the flooded mask")
+	check(not _skewback_mask_same("larmier", 90, true) and _skewback_mask_same("larmier", 90, false), "an east-facing larmier shares only the flooded mask")
+	check(not _skewback_mask_same("larmier", 270, true) and _skewback_mask_same("larmier", 270, false), "a west-facing larmier shares only the flooded mask")
+	check(not _skewback_mask_same("plinth", 90, true) and _skewback_mask_same("plinth", 90, false), "an east-facing plinth shares only the flooded mask")
+	check(not _skewback_mask_same("plinth", 270, true) and _skewback_mask_same("plinth", 270, false), "a west-facing plinth shares only the flooded mask")
+	check(not _skewback_mask_same("splay", 0, true) and _skewback_mask_same("splay", 0, false), "a north-facing splay shares only the flooded mask")
+	check(not _skewback_mask_same("splay", 180, true) and _skewback_mask_same("splay", 180, false), "a south-facing splay shares only the flooded mask")
+	check(not _skewback_mask_same("taenia", 90, true) and _skewback_mask_same("taenia", 90, false), "an east-facing taenia shares only the flooded mask")
+	check(not _skewback_mask_same("taenia", 270, true) and _skewback_mask_same("taenia", 270, false), "a west-facing taenia shares only the flooded mask")
+	for kind in ["thumb", "staff", "reed", "casement", "cyma", "fillet", "bead", "quirk", "lintel", "ovolo", "soffit", "drip", "hood", "abacus", "rebate", "metope", "listel", "acroterion", "necking", "astragal", "antepagment", "chamfer", "girdle", "trochilus", "scotia", "talon", "bellcast", "bolection", "nosing", "ingo", "scontion", "ogee", "torus", "apophyge", "cymatium", "regula", "ashlar", "baguette", "modillion", "reveal", "threshold", "lining", "backband", "billet", "chambranle", "sima", "jamb", "quoin", "triglyph", "mullion", "arris", "dwang", "impost", "mutule", "nogging", "roll", "closer", "voussoir", "perpend", "transom", "corona", "architrave", "antefix", "cripple", "diazoma", "reglet", "scoinson", "annulet", "cavetto", "echinus", "throat", "dentil", "embrasure", "larmier", "plinth", "taenia", "kneeler"]:
+		var dry_same := _skewback_mask_same(str(kind), 0, true)
+		var flood_same := _skewback_mask_same(str(kind), 0, false)
+		check(not dry_same and not flood_same, "a first-stop %s misses both skewback masks" % str(kind))
+		check(not (dry_same and flood_same), "a first-stop %s does not match both skewback masks" % str(kind))
+
+
+func test_skewback_book() -> void:
+	var book := Charts.skewback()
+	check(book.size() == 8, "the skewback book has eight charts")
+	var titles := ["The Dry Skewback", "The Turned Skewback", "The North Fascia", "The North Cill", "The West Kneeler", "The East Skewback", "The South Skewback", "The Skewback Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.SKEWBACK, "chart %s belongs to the skewback" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		check(int(chart["start_tide_index"]) == 0, "chart %s opens while dry" % str(chart["id"]))
+		_expect_skewback_misses(chart)
+		_expect_skewback_rotations(chart)
+	var dry_teach := str(book[0]["teach"]).to_lower()
+	check(dry_teach.contains("west") and dry_teach.contains("fascia") and dry_teach.contains("cill") and dry_teach.contains("kneeler") and dry_teach.contains("perpend") and dry_teach.contains("quoin"), "chart 775 names the west facing and the moldings that share a mask")
+	var hinted: Dictionary = book[0]
+	var solved_hint := Charts.make_state(hinted, true)
+	check(not Hints.wrong_pieces(hinted, solved_hint).has("O"), "a hint accepts the held west skewback")
+	var opposite_hint := Charts.duplicate_state(solved_hint)
+	opposite_hint["pieces"]["O"]["rot"] = 180
+	check(Hints.wrong_pieces(hinted, opposite_hint).has("O") and not Tracer.is_cleared(hinted, opposite_hint), "the opposite skewback facing stops, and the hint keeps the held facing")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("wide-dry") and line_teach.contains("faces west") and line_teach.contains("both neighbors") and line_teach.contains("opposite heading") and line_teach.contains("nobody matches both masks at the first stop") and line_teach.contains("west-facing kneeler matches both") and line_teach.contains("north-facing kneeler misses both") and line_teach.contains("east-facing kneeler shares only the flooded") and line_teach.contains("south-facing kneeler misses both") and line_teach.contains("slot swap") and line_teach.contains("west-facing quoin misses") and line_teach.contains("east-facing quoin misses") and line_teach.contains("north-facing quoin misses") and line_teach.contains("east-facing voussoir misses") and line_teach.contains("north-facing fascia shares only the dry") and line_teach.contains("north-facing cill shares only the flooded") and line_teach.contains("north-facing beak shares only the dry") and line_teach.contains("transom misses both") and line_teach.contains("mullion misses both") and line_teach.contains("lintel misses both") and line_teach.contains("nogging pair") and line_teach.contains("not the kneeler pair"), "chart 782 names the wide-dry neighbors")
+	check(line_teach.contains("scotia") and line_teach.contains("drip") and line_teach.contains("annulet") and line_teach.contains("antefix"), "chart 782 names the moldings that miss")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the skewback line keeps the hull dark")
+	var flood: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	flood["tide_index"] = 1
+	var flood_trace: Dictionary = Tracer.trace(line, flood)
+	check(bool(flood_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, flood), "high water lights the skewback hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_skewback_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	var start_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+			start_rot = int(piece["start_rot"])
+	check(start_rot != sol_rot, "chart %s starts off the solving facing" % str(chart["id"]))
+	for rot in [0, 90, 180, 270]:
+		if rot == sol_rot:
+			_expect_skewback_same(chart, "O", "skewback", rot, "chart %s skewback rotation %d shares the dry headings" % [str(chart["id"]), rot])
+		else:
+			_expect_skewback_miss(chart, "O", "skewback", rot, "chart %s skewback rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_skewback_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth", "mutule", "modillion", "triglyph", "acroterion", "antefix", "metope", "antepagment", "diazoma", "sima", "chamfer", "girdle", "trochilus", "talon", "bellcast", "bolection", "nosing", "embrasure", "splay", "reveal", "arris", "ingo", "scontion", "scoinson", "lining", "backband", "nogging", "chambranle", "dwang", "cripple", "ashlar", "quoin", "perpend", "closer", "voussoir", "kneeler"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _skewback_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_skewback_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_skewback_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 12, "chart %s shares its dry docks with twelve skewback rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _skewback_same_dry(kind: String, rot: int, skewback_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.skewback_passes(skewback_rot, dir):
+			return false
+	return true
+
+
+func _skewback_mask_same(kind: String, rot: int, dry: bool) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		var theirs := _kind_dry_passes(kind, rot, dir) if dry else _skewback_flood_of(kind, rot, dir)
+		var ours := Tracer.skewback_passes(0, dir) if dry else Tracer.skewback_flood_passes(0, dir)
+		if theirs != ours:
+			return false
+	return true
+
+
+func _expect_skewback_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_skewback_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _skewback_flood_of(kind: String, rot: int, dir: String) -> bool:
+	match kind:
+		"necking":
+			return Tracer.necking_flood_passes(rot, dir)
+		"regula":
+			return Tracer.regula_flood_passes(rot, dir)
+		"listel":
+			return Tracer.listel_flood_passes(rot, dir)
+		"staff":
+			return Tracer.staff_flood_passes(rot, dir)
+		"thumb":
+			return Tracer.thumb_flood_passes(rot, dir)
+		"cymatium":
+			return Tracer.cymatium_flood_passes(rot, dir)
+		"apophyge":
+			return Tracer.apophyge_flood_passes(rot, dir)
+		"acroterion":
+			return Tracer.acroterion_flood_passes(rot, dir)
+		"impost":
+			return Tracer.impost_flood_passes(rot, dir)
+		"gutta":
+			return Tracer.gutta_flood_passes(rot, dir)
+		"dentil":
+			return Tracer.dentil_flood_passes(rot, dir)
+		"throat":
+			return Tracer.throat_flood_passes(rot, dir)
+		"rebate":
+			return Tracer.rebate_flood_passes(rot, dir)
+		"larmier":
+			return Tracer.larmier_flood_passes(rot, dir)
+		"architrave":
+			return Tracer.architrave_flood_passes(rot, dir)
+		"archivolt":
+			return Tracer.archivolt_flood_passes(rot, dir)
+		"drip":
+			return Tracer.drip_flood_passes(rot, dir)
+		"beak":
+			return Tracer.beak_flood_passes(rot, dir)
+		"hood":
+			return Tracer.hood_flood_passes(rot, dir)
+		"cill":
+			return Tracer.cill_flood_passes(rot, dir)
+		"reed":
+			return Tracer.reed_flood_passes(rot, dir)
+		"threshold":
+			return Tracer.threshold_flood_passes(rot, dir)
+		"baguette":
+			return Tracer.baguette_flood_passes(rot, dir)
+		"reglet":
+			return Tracer.reglet_flood_passes(rot, dir)
+		"billet":
+			return Tracer.billet_flood_passes(rot, dir)
+		"roll":
+			return Tracer.roll_flood_passes(rot, dir)
+		"mutule":
+			return Tracer.mutule_flood_passes(rot, dir)
+		"modillion":
+			return Tracer.modillion_flood_passes(rot, dir)
+		"antepagment":
+			return Tracer.antepagment_flood_passes(rot, dir)
+		"diazoma":
+			return Tracer.diazoma_flood_passes(rot, dir)
+		"sima":
+			return Tracer.sima_flood_passes(rot, dir)
+		"triglyph":
+			return Tracer.triglyph_flood_passes(rot, dir)
+		"chamfer":
+			return Tracer.chamfer_flood_passes(rot, dir)
+		"girdle":
+			return Tracer.girdle_flood_passes(rot, dir)
+		"trochilus":
+			return Tracer.trochilus_flood_passes(rot, dir)
+		"talon":
+			return Tracer.talon_flood_passes(rot, dir)
+		"bellcast":
+			return Tracer.bellcast_flood_passes(rot, dir)
+		"bolection":
+			return Tracer.bolection_flood_passes(rot, dir)
+		"nosing":
+			return Tracer.nosing_flood_passes(rot, dir)
+		"embrasure":
+			return Tracer.embrasure_flood_passes(rot, dir)
+		"splay":
+			return Tracer.splay_flood_passes(rot, dir)
+		"annulet":
+			return Tracer.annulet_flood_passes(rot, dir)
+		"antefix":
+			return Tracer.antefix_flood_passes(rot, dir)
+		"echinus":
+			return Tracer.echinus_flood_passes(rot, dir)
+		"abacus":
+			return Tracer.abacus_flood_passes(rot, dir)
+		"metope":
+			return Tracer.metope_flood_passes(rot, dir)
+		"taenia":
+			return Tracer.taenia_flood_passes(rot, dir)
+		"plinth":
+			return Tracer.plinth_flood_passes(rot, dir)
+		"reveal":
+			return Tracer.reveal_flood_passes(rot, dir)
+		"arris":
+			return Tracer.arris_flood_passes(rot, dir)
+		"ingo":
+			return Tracer.ingo_flood_passes(rot, dir)
+		"scontion":
+			return Tracer.scontion_flood_passes(rot, dir)
+		"scoinson":
+			return Tracer.scoinson_flood_passes(rot, dir)
+		"lining":
+			return Tracer.lining_flood_passes(rot, dir)
+		"backband":
+			return Tracer.backband_flood_passes(rot, dir)
+		"nogging":
+			return Tracer.nogging_flood_passes(rot, dir)
+		"chambranle":
+			return Tracer.chambranle_flood_passes(rot, dir)
+		"dwang":
+			return Tracer.dwang_flood_passes(rot, dir)
+		"cripple":
+			return Tracer.cripple_flood_passes(rot, dir)
+		"ashlar":
+			return Tracer.ashlar_flood_passes(rot, dir)
+		"quoin":
+			return Tracer.quoin_flood_passes(rot, dir)
+		"perpend":
+			return Tracer.perpend_flood_passes(rot, dir)
+		"closer":
+			return Tracer.closer_flood_passes(rot, dir)
+		"voussoir":
+			return Tracer.voussoir_flood_passes(rot, dir)
+		"kneeler":
+			return Tracer.kneeler_flood_passes(rot, dir)
+		_:
+			return false
+
+
+
+
+
+
+
 
 
 
@@ -27285,8 +27607,56 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "767", "Kneeler returns to The Dry Kneeler")
 	check(_chart_row_fits(main.kneeler_grid, main._side), "the kneeler chart row fits in the window")
+	var skewback_rect: Rect2 = main.skewback_book_button.get_global_rect()
+	var necking_skewback_rect: Rect2 = main.necking_book_button.get_global_rect()
+	var skewback_side: Rect2 = main._side.get_global_rect()
+	if not skewback_side.grow(1.0).encloses(skewback_rect):
+		var skewback_scroll: ScrollContainer = main._side.get_child(0)
+		if skewback_rect.position.y < skewback_side.position.y:
+			skewback_scroll.scroll_vertical -= int(skewback_side.position.y - skewback_rect.position.y + 4)
+		else:
+			skewback_scroll.scroll_vertical += int(skewback_rect.end.y - skewback_side.end.y + 4)
+		await process_frame
+		skewback_rect = main.skewback_book_button.get_global_rect()
+		necking_skewback_rect = main.necking_book_button.get_global_rect()
+	check(skewback_side.grow(1.0).encloses(skewback_rect), "the skewback book button sits inside the side panel")
+	check(not skewback_rect.intersects(necking_skewback_rect), "the skewback book button stays off the necking")
+	check(skewback_rect.size.x + 0.5 >= main.skewback_book_button.get_minimum_size().x, "the skewback label has room")
+	check(necking_skewback_rect.size.x + 0.5 >= main.necking_book_button.get_minimum_size().x, "the necking label still has room beside the skewback")
+	main.unlocked[774] = false
+	main._refresh_chrome()
+	check(main.skewback_book_button.disabled, "the skewback stays locked until the kneeler line is held")
+	main.unlocked[773] = true
+	check(main.select_chart(773), "chart 774 opens when unlocked")
+	check(main.skewback_book_button.disabled, "opening the kneeler line does not unlock the skewback")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[774], "holding the kneeler line opens the skewback")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "775", "next chart from the kneeler line enters The Dry Skewback")
+	check(main.skewback_grid.visible and not main.kneeler_grid.visible and not main.voussoir_grid.visible, "the skewback grid opens with The Dry Skewback")
+	check(str(main.harbor_label.text) == Charts.SKEWBACK, "the harbor name follows the skewback")
+	check(str(main.tide_readout.text).to_lower().contains("skewback") and str(main.tide_readout.text).to_lower().contains("west"), "chart 775 names the west skewback in the water readout")
+	var skewback_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 775 starts one turn from west")
+	check(int(main.state["tide_index"]) == 0, "chart 775 opens while dry")
+	_click_cell(main, skewback_cell.x, skewback_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the skewback from north to east")
+	var skewback_status := str(main.status_label.text).to_lower()
+	check(skewback_status.contains("west") and skewback_status.contains("the facing and both neighbors") and skewback_status.contains("the facing and the opposite heading") and not skewback_status.contains("counterclockwise") and not skewback_status.contains("next clockwise") and not skewback_status.contains("it faces north") and not skewback_status.contains("it faces east") and not skewback_status.contains("it faces south") and not skewback_status.contains("only the opposite") and not skewback_status.contains("only the facing") and not skewback_status.contains("every heading except"), "the skewback says it faces west, the facing and both neighbors pass while dry, and the facing and the opposite heading pass under water")
+	_click_cell(main, skewback_cell.x, skewback_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the skewback south")
+	_click_cell(main, skewback_cell.x, skewback_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the skewback west")
+	_click_cell(main, skewback_cell.x, skewback_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the north facing")
+	main._on_book_pressed(97)
+	await process_frame
+	check(str(main.chart["id"]) == "775", "Skewback returns to The Dry Skewback")
+	check(_chart_row_fits(main.skewback_grid, main._side), "the skewback chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible and not main.perpend_grid.visible and not main.closer_grid.visible and not main.voussoir_grid.visible and not main.kneeler_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible and not main.perpend_grid.visible and not main.closer_grid.visible and not main.voussoir_grid.visible and not main.kneeler_grid.visible and not main.skewback_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -27436,8 +27806,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# A cripple has four facings. Rot zero faces south. Dry, the facing and the next clockwise heading pass. Flooded, every heading except the next clockwise heading passes. Opposite facings do not share either set. A south-facing dwang owns both masks.
 	# An ashlar has four facings. Rot zero faces east. Dry, the facing and the next clockwise heading pass. Flooded, every heading except the next clockwise heading passes. Opposite facings do not share either set. An east-facing cripple owns both masks.
 	# A quoin has four facings. Rot zero faces north. Dry, the facing and the opposite heading pass. Flooded, every heading except the opposite heading passes. Opposite facings share the dry set. Nobody owns both masks.
+	# A skewback has four facings. Rot zero faces west. Dry, the facing and both neighbors pass. Flooded, the facing and the opposite heading pass. Opposite facings do not share the dry set. A west-facing kneeler owns both masks.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend" or kind == "closer" or kind == "voussoir" or kind == "kneeler":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend" or kind == "closer" or kind == "voussoir" or kind == "kneeler" or kind == "skewback":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
