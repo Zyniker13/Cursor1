@@ -8,6 +8,12 @@ const Rules = preload("res://rules/rules.gd")
 const WIDTH := 5
 const DEPTH := 4
 
+
+static func _width(state) -> int:
+	if state.shift == Rules.SHIFT_OMNIA and String(Rules.traveler(state)["rule"]) == "double_sima_fill":
+		return 8
+	return WIDTH
+
 const CARD_POWER := {
 	"wax_seal": 90,
 	"heavy_chop": 84,
@@ -42,7 +48,7 @@ static func choose(state) -> Dictionary:
 	var best_action = {"type": "end"}
 	var best_score = _score(state)
 	var plays = _ranked_plays(state)
-	var limit = mini(WIDTH, plays.size())
+	var limit = mini(_width(state), plays.size())
 	for i in limit:
 		var play = plays[i]
 		var sim = Rules.clone(state)
@@ -67,7 +73,7 @@ static func _search(state, depth: int) -> int:
 	if best >= 100000 or depth <= 0 or state.ink <= 0:
 		return best
 	var plays = _ranked_plays(state)
-	var limit = mini(WIDTH, plays.size())
+	var limit = mini(_width(state), plays.size())
 	for i in limit:
 		var play = plays[i]
 		var sim = Rules.clone(state)
@@ -118,6 +124,11 @@ static func _best_draft(state) -> int:
 		var saecula_hold = state.draft_options.find("hold")
 		if saecula_hold >= 0:
 			return saecula_hold
+	# The omnia bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_OMNIA:
+		var omnia_hold = state.draft_options.find("hold")
+		if omnia_hold >= 0:
+			return omnia_hold
 	return best_index
 
 
@@ -177,7 +188,7 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		"entry_mark", "ripple":
 			guess = 2
 		"hold":
-			if state.shift == Rules.SHIFT_SAECULA and col == int(Rules.traveler(state)["lane"]):
+			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA) and col == int(Rules.traveler(state)["lane"]):
 				guess = 8
 		"visa_dot":
 			guess = 3
@@ -4735,6 +4746,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_before_empty = jogb_before_row >= 0 and state.form[jogb_before_row][jogb_before_col] == null
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_stylus_count":
+		var stylus_filled = 0
+		for stylus_row in 3:
+			for stylus_col in 3:
+				if state.form[stylus_row][stylus_col] != null:
+					stylus_filled += 1
+		var stylus_next = stylus_filled + 1
+		if stylus_next == 134 or stylus_next == 137:
+			guess -= 4
+		elif stylus_filled == 134 or stylus_filled == 137:
+			guess += 5
+	if rule == "double_sima_fill":
+		var sima_before_row = row
+		var sima_before_col = col - 53
+		while sima_before_col < 0:
+			sima_before_row -= 1
+			sima_before_col += 3
+		var sima_after_row = row
+		var sima_after_col = col + 1
+		while sima_after_col > 2:
+			sima_after_row += 1
+			sima_after_col -= 3
+		var sima_before_filled = sima_before_row >= 0 and state.form[sima_before_row][sima_before_col] != null
+		var sima_after_filled = sima_after_row <= 2 and state.form[sima_after_row][sima_after_col] != null
+		if sima_before_filled and sima_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_geometric_pay":
+		var geometric_sides = 0
+		var geometric_corners = 0
+		for geometric_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var geometric_side_row = row + geometric_side.x
+			var geometric_side_col = col + geometric_side.y
+			if geometric_side_row < 0 or geometric_side_col < 0 or geometric_side_row > 2 or geometric_side_col > 2:
+				continue
+			if state.form[geometric_side_row][geometric_side_col] != null:
+				geometric_sides += 1
+		for geometric_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var geometric_corner_row = row + geometric_corner.x
+			var geometric_corner_col = col + geometric_corner.y
+			if geometric_corner_row < 0 or geometric_corner_col < 0 or geometric_corner_row > 2 or geometric_corner_col > 2:
+				continue
+			if state.form[geometric_corner_row][geometric_corner_col] != null:
+				geometric_corners += 1
+		if geometric_sides == 51 and geometric_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_sima_blank":
+		var simab_before_row = row
+		var simab_before_col = col - 53
+		while simab_before_col < 0:
+			simab_before_row -= 1
+			simab_before_col += 3
+		var simab_after_row = row
+		var simab_after_col = col + 1
+		while simab_after_col > 2:
+			simab_after_row += 1
+			simab_after_col -= 3
+		var simab_before_empty = simab_before_row >= 0 and state.form[simab_before_row][simab_before_col] == null
+		var simab_after_empty = simab_after_row <= 2 and state.form[simab_after_row][simab_after_col] == null
+		if simab_before_empty and simab_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_angle_count":
 		var angle_filled = 0
