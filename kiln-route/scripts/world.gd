@@ -1014,8 +1014,9 @@ func _can_take(machine: Machine, mat: int, arrival: int) -> bool:
 		or machine.kind == Rules.Kind.CARBONITRIDING
 		or machine.kind == Rules.Kind.BORIDING
 		or machine.kind == Rules.Kind.SHERARDIZING
+		or machine.kind == Rules.Kind.CALORIZING
 	):
-		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, a straightpeen, a raising, a planishing, an embossing, a fluting, a chasing, a sinking, an upsetting, a drawing, a scarfing, a shouldering, a riveting, a welding, a brazing, a soldering, a tempering, an annealing, a normalizing, or a quenching, or a carburizing, or a nitriding, or a spheroidizing, or an austempering, or a martempering, or a cyaniding, or a carbonitriding, or a boriding, or a sherardizing may already be holding.
+		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, a straightpeen, a raising, a planishing, an embossing, a fluting, a chasing, a sinking, an upsetting, a drawing, a scarfing, a shouldering, a riveting, a welding, a brazing, a soldering, a tempering, an annealing, a normalizing, or a quenching, or a carburizing, or a nitriding, or a spheroidizing, or an austempering, or a martempering, or a cyaniding, or a carbonitriding, or a boriding, or a sherardizing, or a calorizing may already be holding.
 		return false
 	if machine.kind == Rules.Kind.BRIDGE:
 		if arrival == machine.dir:
@@ -1217,6 +1218,8 @@ func _accept(dest: Vector2i, mat: int, arrival: int) -> bool:
 		return _accept_boriding(dest, machine, mat, arrival)
 	if machine.kind == Rules.Kind.SHERARDIZING:
 		return _accept_sherardizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.CALORIZING:
+		return _accept_calorizing(dest, machine, mat, arrival)
 	if not _can_take(machine, mat, arrival):
 		return false
 	if _holder(machine.kind):
@@ -5305,6 +5308,79 @@ func _accept_boriding(pos: Vector2i, machine: Machine, mat: int, arrival: int) -
 ## cyaniding steps four right sources and four forward sources. The ore
 ## enters only through the forward sources. A lone item never leaves.
 func _accept_sherardizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			var forward_third := forward_next + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_third, machine.hold, forward_dir)
+			if not forward_sent and _source_only(forward_third):
+				var forward_fourth := forward_third + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_fourth, machine.hold, forward_dir)
+				if not forward_sent and _source_only(forward_fourth):
+					forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var right_sent := false
+	if forward_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				var right_third := right_next + Rules.vec(right_dir)
+				right_sent = _accept(right_third, mat, right_dir)
+				if not right_sent and _source_only(right_third):
+					var right_fourth := right_third + Rules.vec(right_dir)
+					right_sent = _accept(right_fourth, mat, right_dir)
+					if not right_sent and _source_only(right_fourth):
+						right_sent = _accept(right_fourth + Rules.vec(right_dir), mat, right_dir)
+	if not forward_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell right, if both cells can take
+## them. Forward is the facing. Right is one turn clockwise. The calorizing
+## faces north, so forward is north and right is east. It
+## is empty afterwards. If either exit refuses, neither item leaves and the
+## arrival is not accepted. When the cell directly forward is only a source,
+## the waiter steps through it, and when the next three cells forward are
+## also only sources the waiter steps through those too. When the cell
+## directly right is only a source, the arrival steps through it, and when
+## the next three cells right are also only sources the arrival steps through
+## those too. A scarfing steps two forward sources and two right sources and
+## does not take the third. A creaser steps one forward source and one right
+## source and does not take the second. An anvil steps the waiter through one
+## forward source and does not step the arrival. A sole sends the waiter
+## forward and the arrival right without stepping the waiter through a source.
+## A martempering steps four forward sources and four left sources. A
+## carbonitriding steps four behind sources and four right sources. A
+## cyaniding steps four right sources and four forward sources. The ore
+## enters only through the forward sources. A lone item never leaves.
+func _accept_calorizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
 	if arrival != Rules.opposite(machine.dir):
 		return false
 	if machine.hold < 0:
