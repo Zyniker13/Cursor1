@@ -15,6 +15,8 @@ static var _facta_orders_2: Array = []
 static var _facta_orders_3: Array = []
 static var _mundi_plan: Array = []
 static var _mundi_planned := false
+static var _peccata_plan: Array = []
+static var _peccata_planned := false
 
 
 static func _width(state) -> int:
@@ -23,6 +25,8 @@ static func _width(state) -> int:
 	if state.shift == Rules.SHIFT_FACTA and String(Rules.traveler(state)["rule"]) == "double_apophyge_fill":
 		return 8
 	if state.shift == Rules.SHIFT_MUNDI and String(Rules.traveler(state)["rule"]) == "double_cable_fill":
+		return 8
+	if state.shift == Rules.SHIFT_PECCATA and String(Rules.traveler(state)["rule"]) == "double_bolection_fill":
 		return 8
 	return WIDTH
 
@@ -57,6 +61,13 @@ static func choose(state) -> Dictionary:
 		return {"type": "relic", "id": Rules.RELIC_DEEP_WELL}
 	if state.phase != "play":
 		return {"type": "end"}
+	if state.shift == Rules.SHIFT_PECCATA and String(Rules.traveler(state)["rule"]) == "drop_if_dabber_count":
+		var peccata_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if peccata_fresh:
+			_peccata_plan = _plan_facta_toll(state)
+			_peccata_planned = true
+		if not _peccata_plan.is_empty():
+			return _peccata_plan.pop_front()
 	if state.shift == Rules.SHIFT_MUNDI and String(Rules.traveler(state)["rule"]) == "drop_if_foulbite_count":
 		var mundi_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
 		if mundi_fresh:
@@ -165,6 +176,11 @@ static func _best_draft(state) -> int:
 		var mundi_hold = state.draft_options.find("hold")
 		if mundi_hold >= 0:
 			return mundi_hold
+	# The peccata bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_PECCATA:
+		var peccata_hold = state.draft_options.find("hold")
+		if peccata_hold >= 0:
+			return peccata_hold
 	return best_index
 
 
@@ -472,7 +488,7 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		"entry_mark", "ripple":
 			guess = 2
 		"hold":
-			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI) and col == int(Rules.traveler(state)["lane"]):
+			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA) and col == int(Rules.traveler(state)["lane"]):
 				guess = 8
 		"visa_dot":
 			guess = 3
@@ -5030,6 +5046,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_before_empty = jogb_before_row >= 0 and state.form[jogb_before_row][jogb_before_col] == null
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_dabber_count":
+		var dabber_filled = 0
+		for dabber_row in 3:
+			for dabber_col in 3:
+				if state.form[dabber_row][dabber_col] != null:
+					dabber_filled += 1
+		var dabber_next = dabber_filled + 1
+		if dabber_next == 146 or dabber_next == 149:
+			guess -= 4
+		elif dabber_filled == 146 or dabber_filled == 149:
+			guess += 5
+	if rule == "double_bolection_fill":
+		var bolection_before_row = row
+		var bolection_before_col = col - 56
+		while bolection_before_col < 0:
+			bolection_before_row -= 1
+			bolection_before_col += 3
+		var bolection_after_row = row
+		var bolection_after_col = col + 1
+		while bolection_after_col > 2:
+			bolection_after_row += 1
+			bolection_after_col -= 3
+		var bolection_before_filled = bolection_before_row >= 0 and state.form[bolection_before_row][bolection_before_col] != null
+		var bolection_after_filled = bolection_after_row <= 2 and state.form[bolection_after_row][bolection_after_col] != null
+		if bolection_before_filled and bolection_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_niello_pay":
+		var niello_sides = 0
+		var niello_corners = 0
+		for niello_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var niello_side_row = row + niello_side.x
+			var niello_side_col = col + niello_side.y
+			if niello_side_row < 0 or niello_side_col < 0 or niello_side_row > 2 or niello_side_col > 2:
+				continue
+			if state.form[niello_side_row][niello_side_col] != null:
+				niello_sides += 1
+		for niello_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var niello_corner_row = row + niello_corner.x
+			var niello_corner_col = col + niello_corner.y
+			if niello_corner_row < 0 or niello_corner_col < 0 or niello_corner_row > 2 or niello_corner_col > 2:
+				continue
+			if state.form[niello_corner_row][niello_corner_col] != null:
+				niello_corners += 1
+		if niello_sides == 54 and niello_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_bolection_blank":
+		var bolectionb_before_row = row
+		var bolectionb_before_col = col - 56
+		while bolectionb_before_col < 0:
+			bolectionb_before_row -= 1
+			bolectionb_before_col += 3
+		var bolectionb_after_row = row
+		var bolectionb_after_col = col + 1
+		while bolectionb_after_col > 2:
+			bolectionb_after_row += 1
+			bolectionb_after_col -= 3
+		var bolectionb_before_empty = bolectionb_before_row >= 0 and state.form[bolectionb_before_row][bolectionb_before_col] == null
+		var bolectionb_after_empty = bolectionb_after_row <= 2 and state.form[bolectionb_after_row][bolectionb_after_col] == null
+		if bolectionb_before_empty and bolectionb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_foulbite_count":
 		var foulbite_filled = 0
