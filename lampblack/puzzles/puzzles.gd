@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Fifty-six wings of the closed museum. Each solution is a list of actions the rules
+## Fifty-seven wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -169,6 +169,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 326
 	elif wing == "Organza Wing":
 		wing_number = number - 332
+	elif wing == "Chiffon Wing":
+		wing_number = number - 338
 	return {
 		"number": number,
 		"wing": wing,
@@ -254,6 +256,7 @@ static func _all() -> Array:
 	puzzles.append_array(_grosgrain_wing())
 	puzzles.append_array(_taffeta_wing())
 	puzzles.append_array(_organza_wing())
+	puzzles.append_array(_chiffon_wing())
 	return puzzles
 
 
@@ -6519,5 +6522,118 @@ static func _organza_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Organza Wing"
+		),
+	]
+
+static func _chiffon_wing() -> Array:
+	return [
+		_puzzle(
+			339,
+			"The Dark Chiffon",
+			"This room is about the rule that the chiffon starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G'.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
+		),
+		_puzzle(
+			340,
+			"The Hidden Chiffon",
+			"This room is about the rule that the guard does not see a lit tile through the dark chiffon.",
+			PackedStringArray([
+				"#########",
+				"#G'.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..'....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
+		),
+		_puzzle(
+			341,
+			"The Passed Float",
+			"This room is about the rule that a second lamp's light passes through the dark chiffon.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G'.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
+		),
+		_puzzle(
+			342,
+			"The Open Chiffon",
+			"This room is about the rule that a guard can enter the dark chiffon.",
+			PackedStringArray([
+				"##########",
+				"#G'.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
+		),
+		_puzzle(
+			343,
+			"The Floating Step",
+			"This room is about the rule that the early step onto the dark chiffon succeeds and the chiffon stays dark.",
+			PackedStringArray([
+				"#########",
+				"#G'.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
+		),
+		_puzzle(
+			344,
+			"The Last Chiffon",
+			"This room is about the rule that the leaving step succeeds, a dark chiffon lights, and a lit chiffon goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G'.....#",
+				"#..#....#",
+				"#.'GS...#",
+				"#X......#",
+				"#.'.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
 		),
 	]
