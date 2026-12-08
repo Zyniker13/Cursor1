@@ -2,7 +2,7 @@
 
 Playable slices, Godot 4. Steam packaging comes later.
 
-- [Harbor Glass](harbor-glass/) — a tide-clock light puzzle through charts 791–798, the Intrados
+- [Harbor Glass](harbor-glass/) — a tide-clock light puzzle through charts 799–806, the Extrados
 - [Brine Mark](brine-mark/) — an indirect salt-flat colony sim through the colour beat
 - [Dispatch](dispatch/) — a parcel-routing puzzle through the cavil
 - [Night Stamp](night-stamp/) — a border-desk deckbuilder through the offertory bell
