@@ -17,6 +17,7 @@ const KEY_F45 := 4194376
 const KEY_F46 := 4194377
 const KEY_F47 := 4194378
 const KEY_F48 := 4194379
+const KEY_F49 := 4194380
 
 const SAVE_PATH := "user://kiln_route.cfg"
 const TICK_SEC := 0.05
@@ -294,6 +295,7 @@ func _kind_for_key(code: int) -> int:
 		KEY_F46: Rules.Kind.CALORIZING,
 		KEY_F47: Rules.Kind.CHROMIZING,
 		KEY_F48: Rules.Kind.ALUMINIZING,
+		KEY_F49: Rules.Kind.SILICONIZING,
 	}
 	if not map.has(code):
 		return -1
@@ -534,6 +536,7 @@ func _kind_order() -> Array:
 		Rules.Kind.CALORIZING,
 		Rules.Kind.CHROMIZING,
 		Rules.Kind.ALUMINIZING,
+		Rules.Kind.SILICONIZING,
 	]
 
 
@@ -561,7 +564,7 @@ func _counts_now() -> Dictionary:
 
 
 func _layout() -> Dictionary:
-	var size := Vector2(2271, 720)
+	var size := Vector2(2297, 720)
 	if is_inside_tree():
 		var view := get_viewport_rect().size
 		if view.x >= 100.0 and view.y >= 100.0:
@@ -754,6 +757,11 @@ func _layout() -> Dictionary:
 # The row gap tightens from -7/71 px to -14/72 px so the added row does not move
 # the board. The tab strip stays at y=3. A six-row board stays at 15 px.
 # F48 makes the footer 2223 px, so the window is 2271 wide and each tab is 215.1 px.
+# The ninety-second wing fills the two seats left on row 73 and opens row 74 with six
+# seats taken and four left. Row 73 stays full and row 75 stays closed.
+# The row gap tightens from -14/72 px to -21/73 px so the added row does not move
+# the board. The tab strip stays at y=3. A six-row board stays at 15 px.
+# F49 makes the footer 2249 px, so the window is 2297 wide and each tab is 217.7 px.
 	# Shorter tabs give that row back so the rule text keeps its space.
 	var per_row := 8
 	var tab_h := 30.0
@@ -812,7 +820,9 @@ func _layout() -> Dictionary:
 		row_gap = 2.0
 	elif rooms.size() > 24:
 		per_row = 11
-	if rooms.size() > 720:
+	if rooms.size() > 728:
+		row_gap = -21.0 / 73.0
+	elif rooms.size() > 720:
 		row_gap = -14.0 / 72.0
 	elif rooms.size() > 704:
 		row_gap = -7.0 / 71.0
@@ -931,7 +941,7 @@ func _draw() -> void:
 	var minute_y := 0.0 if rooms.size() > 600 else (10.0 if rooms.size() > 584 else (18.0 if rooms.size() > 576 else 26.0))
 	var head_size := 2 if rooms.size() > 608 else (10 if rooms.size() > 600 else 15)
 	_text(Vector2(24, title_y), "KILN ROUTE", title_size, COL_TEXT)
-	_text(Vector2(236, wing_y), "ninety-one wings" if rooms.size() > 720 else ("ninety wings" if rooms.size() > 712 else ("eighty-nine wings" if rooms.size() > 704 else ("eighty-eight wings" if rooms.size() > 696 else ("eighty-seven wings" if rooms.size() > 688 else ("eighty-six wings" if rooms.size() > 680 else ("eighty-five wings" if rooms.size() > 672 else ("eighty-four wings" if rooms.size() > 664 else ("eighty-three wings" if rooms.size() > 656 else ("eighty-two wings" if rooms.size() > 648 else ("eighty-one wings" if rooms.size() > 640 else ("eighty wings" if rooms.size() > 632 else ("seventy-nine wings" if rooms.size() > 624 else ("seventy-eight wings" if rooms.size() > 616 else ("seventy-seven wings" if rooms.size() > 608 else ("seventy-six wings" if rooms.size() > 600 else ("seventy-five wings" if rooms.size() > 592 else ("seventy-four wings" if rooms.size() > 584 else ("seventy-three wings" if rooms.size() > 576 else ("seventy-two wings" if rooms.size() > 568 else "seventy-one wings"))))))))))))))))))), head_size, COL_DIM)
+	_text(Vector2(236, wing_y), "ninety-two wings" if rooms.size() > 728 else ("ninety-one wings" if rooms.size() > 720 else ("ninety wings" if rooms.size() > 712 else ("eighty-nine wings" if rooms.size() > 704 else ("eighty-eight wings" if rooms.size() > 696 else ("eighty-seven wings" if rooms.size() > 688 else ("eighty-six wings" if rooms.size() > 680 else ("eighty-five wings" if rooms.size() > 672 else ("eighty-four wings" if rooms.size() > 664 else ("eighty-three wings" if rooms.size() > 656 else ("eighty-two wings" if rooms.size() > 648 else ("eighty-one wings" if rooms.size() > 640 else ("eighty wings" if rooms.size() > 632 else ("seventy-nine wings" if rooms.size() > 624 else ("seventy-eight wings" if rooms.size() > 616 else ("seventy-seven wings" if rooms.size() > 608 else ("seventy-six wings" if rooms.size() > 600 else ("seventy-five wings" if rooms.size() > 592 else ("seventy-four wings" if rooms.size() > 584 else ("seventy-three wings" if rooms.size() > 576 else ("seventy-two wings" if rooms.size() > 568 else "seventy-one wings")))))))))))))))))))), head_size, COL_DIM)
 	var minute := "minute  %d / %d" % [_shown_tick(), Rules.SIM_TICKS]
 	var minute_w := font.get_string_size(minute, HORIZONTAL_ALIGNMENT_LEFT, -1, head_size).x
 	_text(Vector2(size.x - 24 - minute_w, minute_y), minute, head_size, COL_DIM)
@@ -944,7 +954,7 @@ func _draw() -> void:
 	_draw_grid(lay)
 	_draw_side(lay)
 	_draw_tray(lay)
-	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
+	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
 
 
 func _draw_tabs(lay: Dictionary) -> void:
@@ -2164,6 +2174,17 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var hip_lb := center + alu_behind_v * body.size.x * 0.1
 		draw_line(hip_ll, hip_ll + alu_left_v * body.size.x * 0.36, alu_ink, alu_thick)
 		draw_line(hip_lb, hip_lb + alu_behind_v * body.size.x * 0.36, alu_ink, alu_thick)
+	elif kind == Rules.Kind.SILICONIZING:
+		# Entry is from ahead. The waiter leaves forward and can step through four sources.
+		# The arrival leaves left and can step through four sources.
+		var sil_forward_v := Vector2(Rules.vec(dir))
+		var sil_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var sil_ink := Color("d7b48a", 0.95 * alpha)
+		var sil_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_sf := center + sil_forward_v * body.size.x * 0.1
+		var hip_sl := center + sil_left_v * body.size.x * 0.1
+		draw_line(hip_sf, hip_sf + sil_forward_v * body.size.x * 0.36, sil_ink, sil_thick)
+		draw_line(hip_sl, hip_sl + sil_left_v * body.size.x * 0.36, sil_ink, sil_thick)
 	elif kind == Rules.Kind.GRATE:
 		var along := Vector2(Rules.vec(dir))
 		var across := Vector2(Rules.vec(Rules.right(dir)))
@@ -2183,7 +2204,7 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 	var forward := light
 	if kind == Rules.Kind.GRATE:
 		forward = Color("d7dee6")
-	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING and kind != Rules.Kind.FLUTING and kind != Rules.Kind.CHASING and kind != Rules.Kind.SINKING and kind != Rules.Kind.UPSETTING and kind != Rules.Kind.DRAWING and kind != Rules.Kind.SCARFING and kind != Rules.Kind.SHOULDERING and kind != Rules.Kind.RIVETING and kind != Rules.Kind.WELDING and kind != Rules.Kind.BRAZING and kind != Rules.Kind.SOLDERING and kind != Rules.Kind.TEMPERING and kind != Rules.Kind.ANNEALING and kind != Rules.Kind.NORMALIZING and kind != Rules.Kind.QUENCHING and kind != Rules.Kind.CARBURIZING and kind != Rules.Kind.NITRIDING and kind != Rules.Kind.SPHEROIDIZING and kind != Rules.Kind.AUSTEMPERING and kind != Rules.Kind.MARTEMPERING and kind != Rules.Kind.CYANIDING and kind != Rules.Kind.CARBONITRIDING and kind != Rules.Kind.BORIDING and kind != Rules.Kind.SHERARDIZING and kind != Rules.Kind.CALORIZING and kind != Rules.Kind.CHROMIZING and kind != Rules.Kind.ALUMINIZING:
+	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING and kind != Rules.Kind.FLUTING and kind != Rules.Kind.CHASING and kind != Rules.Kind.SINKING and kind != Rules.Kind.UPSETTING and kind != Rules.Kind.DRAWING and kind != Rules.Kind.SCARFING and kind != Rules.Kind.SHOULDERING and kind != Rules.Kind.RIVETING and kind != Rules.Kind.WELDING and kind != Rules.Kind.BRAZING and kind != Rules.Kind.SOLDERING and kind != Rules.Kind.TEMPERING and kind != Rules.Kind.ANNEALING and kind != Rules.Kind.NORMALIZING and kind != Rules.Kind.QUENCHING and kind != Rules.Kind.CARBURIZING and kind != Rules.Kind.NITRIDING and kind != Rules.Kind.SPHEROIDIZING and kind != Rules.Kind.AUSTEMPERING and kind != Rules.Kind.MARTEMPERING and kind != Rules.Kind.CYANIDING and kind != Rules.Kind.CARBONITRIDING and kind != Rules.Kind.BORIDING and kind != Rules.Kind.SHERARDIZING and kind != Rules.Kind.CALORIZING and kind != Rules.Kind.CHROMIZING and kind != Rules.Kind.ALUMINIZING and kind != Rules.Kind.SILICONIZING:
 		_arrow(front, dir, body.size.x * 0.2, body.size.x * 0.12, Color(forward.r, forward.g, forward.b, forward_alpha))
 	if kind == Rules.Kind.HOOK:
 		var turn := Rules.left(dir)
@@ -2786,6 +2807,14 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var alu_behind_side := center + Vector2(Rules.vec(alu_behind_turn)) * body.size.x * 0.28
 		_arrow(alu_left_side, alu_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(alu_mark.r, alu_mark.g, alu_mark.b, alpha))
 		_arrow(alu_behind_side, alu_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(alu_mark.r, alu_mark.g, alu_mark.b, alpha))
+	elif kind == Rules.Kind.SILICONIZING:
+		var sil_mark := Color("d7b48a")
+		var sil_forward_turn := dir
+		var sil_left_turn := Rules.left(dir)
+		var sil_forward_side := center + Vector2(Rules.vec(sil_forward_turn)) * body.size.x * 0.28
+		var sil_left_side := center + Vector2(Rules.vec(sil_left_turn)) * body.size.x * 0.28
+		_arrow(sil_forward_side, sil_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(sil_mark.r, sil_mark.g, sil_mark.b, alpha))
+		_arrow(sil_left_side, sil_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(sil_mark.r, sil_mark.g, sil_mark.b, alpha))
 	elif kind == Rules.Kind.DROP:
 		var turn := Rules.right(dir)
 		var side := center + Vector2(Rules.vec(turn)) * body.size.x * 0.2
@@ -3091,6 +3120,8 @@ func _key_label(kind: int) -> String:
 		return "F41"
 	if kind == Rules.Kind.CYANIDING:
 		return "F42"
+	if kind == Rules.Kind.SILICONIZING:
+		return "F49"
 	if kind == Rules.Kind.ALUMINIZING:
 		return "F48"
 	if kind == Rules.Kind.CHROMIZING:
@@ -3279,6 +3310,8 @@ func _tray_count_line(kind: int, count: int) -> String:
 		return "%d ahead" % count
 	# The carbonitriding count reads "ahead" so room 681 shows "1 ahead" beside Carbonitriding and its key.
 	# The boriding count reads "ahead" so room 689 shows "1 ahead" beside Boriding and its key.
+	if kind == Rules.Kind.SILICONIZING:
+		return "%d ahead" % count
 	if kind == Rules.Kind.ALUMINIZING:
 		return "%d ahead" % count
 	if kind == Rules.Kind.CHROMIZING:
@@ -3475,6 +3508,8 @@ func _kind_color(kind: int) -> Color:
 		return Color("201018")
 	if kind == Rules.Kind.CYANIDING:
 		return Color("10241c")
+	if kind == Rules.Kind.SILICONIZING:
+		return Color("2a2214")
 	if kind == Rules.Kind.ALUMINIZING:
 		return Color("241810")
 	if kind == Rules.Kind.CHROMIZING:
