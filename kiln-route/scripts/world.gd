@@ -1008,8 +1008,9 @@ func _can_take(machine: Machine, mat: int, arrival: int) -> bool:
 		or machine.kind == Rules.Kind.CARBURIZING
 		or machine.kind == Rules.Kind.NITRIDING
 		or machine.kind == Rules.Kind.SPHEROIDIZING
+		or machine.kind == Rules.Kind.AUSTEMPERING
 	):
-		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, a straightpeen, a raising, a planishing, an embossing, a fluting, a chasing, a sinking, an upsetting, a drawing, a scarfing, a shouldering, a riveting, a welding, a brazing, a soldering, a tempering, an annealing, a normalizing, or a quenching, or a carburizing, or a nitriding, or a spheroidizing may already be holding.
+		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, a straightpeen, a raising, a planishing, an embossing, a fluting, a chasing, a sinking, an upsetting, a drawing, a scarfing, a shouldering, a riveting, a welding, a brazing, a soldering, a tempering, an annealing, a normalizing, or a quenching, or a carburizing, or a nitriding, or a spheroidizing, or an austempering may already be holding.
 		return false
 	if machine.kind == Rules.Kind.BRIDGE:
 		if arrival == machine.dir:
@@ -1199,6 +1200,8 @@ func _accept(dest: Vector2i, mat: int, arrival: int) -> bool:
 		return _accept_nitriding(dest, machine, mat, arrival)
 	if machine.kind == Rules.Kind.SPHEROIDIZING:
 		return _accept_spheroidizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.AUSTEMPERING:
+		return _accept_austempering(dest, machine, mat, arrival)
 	if not _can_take(machine, mat, arrival):
 		return false
 	if _holder(machine.kind):
@@ -4853,6 +4856,89 @@ func _accept_spheroidizing(pos: Vector2i, machine: Machine, mat: int, arrival: i
 					if not right_sent and _source_only(right_fourth):
 						right_sent = _accept(right_fourth + Rules.vec(right_dir), mat, right_dir)
 	if not behind_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## left and the arrival moves one cell behind, if both cells can take
+## them. Left is one turn counter-clockwise. Behind is opposite the facing.
+## The austempering is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly left is
+## only a source, the waiter steps through it, and when the next three cells
+## left are also only sources the waiter steps through those too. When the
+## cell directly behind is only a source, the arrival steps through it, and
+## when the next three cells behind are also only sources the arrival steps
+## through those too. A quenching steps three left sources and three behind
+## sources and does not take the fourth source on either path. A drawing
+## steps two left sources and two behind sources and does not take the third
+## source. A bolster steps the waiter through one left source and does not
+## step the arrival. A raising steps one left source and one behind source
+## and does not take the second source. A bridle sends the waiter left and
+## the arrival behind without stepping the waiter through a source. A
+## spheroidizing steps the waiter through four behind sources and the arrival
+## through four right sources. A nitriding steps the waiter through four
+## right sources and the arrival through four forward sources. An annealing
+## steps three right sources and three forward sources. A normalizing steps
+## three behind sources and three right sources. A carburizing steps the
+## waiter through three forward sources and the arrival through three left
+## sources. A tempering steps the waiter through two behind sources and the
+## arrival through two forward sources. A soldering steps the waiter through
+## two forward sources and the arrival through two behind sources. A brazing
+## steps the waiter through two right sources and the arrival through two
+## left sources. A welding steps the waiter through two left sources and the
+## arrival through two right sources. The ore enters only through the left
+## sources. A lone item never leaves.
+func _accept_austempering(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var left_dir := Rules.left(machine.dir)
+	var behind_dir := Rules.opposite(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var left_pos := pos + Rules.vec(left_dir)
+	var left_sent: bool = _accept(left_pos, machine.hold, left_dir)
+	if not left_sent and _source_only(left_pos):
+		var left_next := left_pos + Rules.vec(left_dir)
+		left_sent = _accept(left_next, machine.hold, left_dir)
+		if not left_sent and _source_only(left_next):
+			var left_third := left_next + Rules.vec(left_dir)
+			left_sent = _accept(left_third, machine.hold, left_dir)
+			if not left_sent and _source_only(left_third):
+				var left_fourth := left_third + Rules.vec(left_dir)
+				left_sent = _accept(left_fourth, machine.hold, left_dir)
+				if not left_sent and _source_only(left_fourth):
+					left_sent = _accept(left_fourth + Rules.vec(left_dir), machine.hold, left_dir)
+	var behind_sent := false
+	if left_sent:
+		var behind_pos := pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_pos, mat, behind_dir)
+		if not behind_sent and _source_only(behind_pos):
+			var behind_next := behind_pos + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_next, mat, behind_dir)
+			if not behind_sent and _source_only(behind_next):
+				var behind_third := behind_next + Rules.vec(behind_dir)
+				behind_sent = _accept(behind_third, mat, behind_dir)
+				if not behind_sent and _source_only(behind_third):
+					var behind_fourth := behind_third + Rules.vec(behind_dir)
+					behind_sent = _accept(behind_fourth, mat, behind_dir)
+					if not behind_sent and _source_only(behind_fourth):
+						behind_sent = _accept(behind_fourth + Rules.vec(behind_dir), mat, behind_dir)
+	if not left_sent or not behind_sent:
 		_restore(mark)
 		return false
 	machine.pairing = false
