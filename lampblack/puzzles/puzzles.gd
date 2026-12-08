@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Fifty-five wings of the closed museum. Each solution is a list of actions the rules
+## Fifty-six wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -167,6 +167,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 320
 	elif wing == "Taffeta Wing":
 		wing_number = number - 326
+	elif wing == "Organza Wing":
+		wing_number = number - 332
 	return {
 		"number": number,
 		"wing": wing,
@@ -251,6 +253,7 @@ static func _all() -> Array:
 	puzzles.append_array(_faille_wing())
 	puzzles.append_array(_grosgrain_wing())
 	puzzles.append_array(_taffeta_wing())
+	puzzles.append_array(_organza_wing())
 	return puzzles
 
 
@@ -6403,5 +6406,118 @@ static func _taffeta_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Taffeta Wing"
+		),
+	]
+
+static func _organza_wing() -> Array:
+	return [
+		_puzzle(
+			333,
+			"The Dark Organza",
+			"This room is about the rule that the organza starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G).....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
+		),
+		_puzzle(
+			334,
+			"The Hidden Organza",
+			"This room is about the rule that the guard does not see a lit tile through the dark organza.",
+			PackedStringArray([
+				"#########",
+				"#G).....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..)....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
+		),
+		_puzzle(
+			335,
+			"The Passed Gossamer",
+			"This room is about the rule that a second lamp's light passes through the dark organza.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G).....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
+		),
+		_puzzle(
+			336,
+			"The Open Organza",
+			"This room is about the rule that a guard can enter the dark organza.",
+			PackedStringArray([
+				"##########",
+				"#G).....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
+		),
+		_puzzle(
+			337,
+			"The Gossamer Step",
+			"This room is about the rule that the early step onto the dark organza succeeds and the organza lights.",
+			PackedStringArray([
+				"#########",
+				"#G).....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
+		),
+		_puzzle(
+			338,
+			"The Last Organza",
+			"This room is about the rule that the leaving step succeeds, a dark organza stays dark, and a lit organza goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G).....#",
+				"#..#....#",
+				"#.)GS...#",
+				"#X......#",
+				"#.).....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
 		),
 	]
