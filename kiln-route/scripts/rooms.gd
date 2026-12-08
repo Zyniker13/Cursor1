@@ -78,6 +78,7 @@ extends RefCounted
 ## Wing 84 is rooms 665-672.
 ## Wing 85 is rooms 673-680.
 ## Wing 86 is rooms 681-688.
+## Wing 87 is rooms 689-696.
 ## The dwell is taught before a later room depends on it.
 ## The twin is taught before a later room depends on it.
 ## The pass is taught before a later room depends on it.
@@ -123,7 +124,7 @@ extends RefCounted
 ## The bick is taught before a later room depends on it.
 ## The pritchel is taught before a later room depends on it.
 ## The mandrel is taught before a later room depends on it.
-## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking, and the upsetting, and the drawing, and the scarfing, and the shouldering, and the riveting, and the welding, and the brazing, and the soldering, and the tempering, and the annealing, and the normalizing, and the quenching, and the carburizing, and the nitriding, and the spheroidizing, and the austempering, and the martempering, and the cyaniding, and the carbonitriding are taught before a later room depends on them.
+## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking, and the upsetting, and the drawing, and the scarfing, and the shouldering, and the riveting, and the welding, and the brazing, and the soldering, and the tempering, and the annealing, and the normalizing, and the quenching, and the carburizing, and the nitriding, and the spheroidizing, and the austempering, and the martempering, and the cyaniding, and the carbonitriding, and the boriding are taught before a later room depends on them.
 ## Each solution is a full layout, not a delta from the initial pieces.
 ## Quotas are minimums inside SIM_TICKS.
 
@@ -191,6 +192,8 @@ const CYANIDING_MISS := "A chasing sends the ore behind off the board, so the or
 const CYANIDING_HOLD_MISS := "A chasing would send the ore behind off the board, so the ore would not stay in the kiln. A ballpeen would send the ore behind off the board, so the ore would not stay in the kiln. A fluting would not step the ore through the third right source, so the ore would not stay in the kiln. A rounder would send the ore left into the wall, so the ore would not stay in the kiln. A stake would not step the ore through the second right source, so the ore would not stay in the kiln. An embossing would not step the ore through the second forward source, so the ore would not stay in the kiln. A planishing would not step the ore through the second right source, so the ore would not stay in the kiln. A snap would not step the ore through the second right source, so the ore would not stay in the kiln. A raising would send the ore left into the wall, so the ore would not stay in the kiln. A hardie would not step the ore through the second forward source, so the ore would not stay in the kiln. A straightpeen would not step the ore through the second forward source, so the ore would not stay in the kiln. A gauge would not step the ore through the second forward source, so the ore would not stay in the kiln. A sethammer would send the ore behind off the board, so the ore would not stay in the kiln. A bick would send the ore behind off the board, so the ore would not stay in the kiln. A breast would send the ore behind off the board, so the ore would not stay in the kiln. A crosspeen would not step the ore through the second right source, so the ore would not stay in the kiln. A header would send the ore left into the wall, so the ore would not stay in the kiln. A creaser would not step the ore through the second forward source, so the ore would not stay in the kiln. An anvil would not step the ore through the second forward source, so the ore would not stay in the kiln. A punch would not step the ore through the second right source, so the ore would not stay in the kiln. A mandrel would send the ore left into the wall, so the ore would not stay in the kiln. A pritchel would not step the ore through the second right source, so the ore would not stay in the kiln. A sinking would send the ore left into the wall, so the ore would not stay in the kiln. An upsetting would not step the ore through the third forward source, so the ore would not stay in the kiln. A scarfing would not step the ore through the third forward source, so the ore would not stay in the kiln. A drawing would send the ore left into the wall, so the ore would not stay in the kiln. A shouldering would not step the ore through the third right source, so the ore would not stay in the kiln. A riveting would send the ore behind off the board, so the ore would not stay in the kiln. A welding would send the ore left into the wall, so the ore would not stay in the kiln. A brazing would not step the ore through the third right source, so the ore would not stay in the kiln. A soldering would not step the ore through the third forward source, so the ore would not stay in the kiln. A tempering would send the ore behind off the board, so the ore would not stay in the kiln. An annealing would not step the ore through the fourth right source, so the ore would not stay in the kiln. A normalizing would send the ore behind off the board, so the ore would not stay in the kiln. A quenching would send the ore left into the wall, so the ore would not stay in the kiln. A carburizing would not step the ore through the fourth forward source, so the ore would not stay in the kiln. A sett would send the ore behind off the board, so the ore would not stay in the kiln. A swage would not step the ore through the right source, so the ore would not stay in the kiln. A sledge would send the ore behind off the board, so the ore would not stay in the kiln. A hake would send the ore behind off the board, so the ore would not stay in the kiln. A bolster would send the ore left into the wall, so the ore would not stay in the kiln. A bridle would send the ore left into the wall, so the ore would not stay in the kiln. A frog would not step the ore through the forward source, so the ore would not stay in the kiln. A spheroidizing would send the ore behind off the board, so the ore would not stay in the kiln. An austempering would send the ore left into the wall, so the ore would not stay in the kiln. A martempering would send the ore forward onto the plate bin, so the ore would not stay in the kiln. A lone item never leaves."
 const CARBONITRIDING_MISS := "A chasing does not step the ore through the third behind source, so the ore does not stay in the kiln. A ballpeen does not step the ore through the second behind source, so the ore does not stay in the kiln. A fluting does not step the ore through the third right source, so the ore does not stay in the kiln. A rounder sends the ore left off the board, so the ore does not stay in the kiln. A stake does not step the ore through the second right source, so the ore does not stay in the kiln. An embossing sends the ore forward off the board, so the ore does not stay in the kiln. A planishing does not step the ore through the second right source, so the ore does not stay in the kiln. A snap does not step the ore through the second right source, so the ore does not stay in the kiln. A raising sends the ore left off the board, so the ore does not stay in the kiln. A hardie sends the ore forward off the board, so the ore does not stay in the kiln. A straightpeen sends the ore forward off the board, so the ore does not stay in the kiln. A gauge sends the ore forward off the board, so the ore does not stay in the kiln. A sethammer does not step the ore through the second behind source, so the ore does not stay in the kiln. A bick does not step the ore through the second behind source, so the ore does not stay in the kiln. A breast does not step the ore through the second behind source, so the ore does not stay in the kiln. A crosspeen does not step the ore through the second right source, so the ore does not stay in the kiln. A header sends the ore left off the board, so the ore does not stay in the kiln. A creaser sends the ore forward off the board, so the ore does not stay in the kiln. An anvil sends the ore forward off the board, so the ore does not stay in the kiln. A punch does not step the ore through the second right source, so the ore does not stay in the kiln. A mandrel sends the ore left off the board, so the ore does not stay in the kiln. A pritchel does not step the ore through the second right source, so the ore does not stay in the kiln. A sinking sends the ore left off the board, so the ore does not stay in the kiln. An upsetting sends the ore forward off the board, so the ore does not stay in the kiln. A scarfing sends the ore forward off the board, so the ore does not stay in the kiln. A drawing sends the ore left off the board, so the ore does not stay in the kiln. A shouldering does not step the ore through the third right source, so the ore does not stay in the kiln. A riveting does not step the ore through the third behind source, so the ore does not stay in the kiln. A welding sends the ore left off the board, so the ore does not stay in the kiln. A brazing does not step the ore through the third right source, so the ore does not stay in the kiln. A soldering sends the ore forward off the board, so the ore does not stay in the kiln. A tempering does not step the ore through the third behind source, so the ore does not stay in the kiln. An annealing does not step the ore through the fourth right source, so the ore does not stay in the kiln. A normalizing does not step the ore through the fourth behind source, so the ore does not stay in the kiln. A quenching sends the ore left off the board, so the ore does not stay in the kiln. A carburizing sends the ore forward off the board, so the ore does not stay in the kiln. A nitriding sends the ore right onto the plate bin, so the ore does not stay in the kiln. A sledge does not step the ore through the second behind source, so the ore does not stay in the kiln. A hake does not step the ore through the behind source, so the ore does not stay in the kiln. A sett does not step the ore through the second behind source, so the ore does not stay in the kiln. A swage does not step the ore through the right source, so the ore does not stay in the kiln. A bolster sends the ore left off the board, so the ore does not stay in the kiln. A bridle sends the ore left off the board, so the ore does not stay in the kiln. A frog does not step the ore through the forward source, so the ore does not stay in the kiln. An austempering sends the ore left off the board, so the ore does not stay in the kiln. A martempering sends the ore forward off the board, so the ore does not stay in the kiln. A cyaniding sends the ore right onto the plate bin, so the ore does not stay in the kiln."
 const CARBONITRIDING_HOLD_MISS := "A chasing would not step the ore through the third behind source, so the ore would not stay in the kiln. A ballpeen would not step the ore through the second behind source, so the ore would not stay in the kiln. A fluting would not step the ore through the third right source, so the ore would not stay in the kiln. A rounder would send the ore left off the board, so the ore would not stay in the kiln. A stake would not step the ore through the second right source, so the ore would not stay in the kiln. An embossing would send the ore forward off the board, so the ore would not stay in the kiln. A planishing would not step the ore through the second right source, so the ore would not stay in the kiln. A snap would not step the ore through the second right source, so the ore would not stay in the kiln. A raising would send the ore left off the board, so the ore would not stay in the kiln. A hardie would send the ore forward off the board, so the ore would not stay in the kiln. A straightpeen would send the ore forward off the board, so the ore would not stay in the kiln. A gauge would send the ore forward off the board, so the ore would not stay in the kiln. A sethammer would not step the ore through the second behind source, so the ore would not stay in the kiln. A bick would not step the ore through the second behind source, so the ore would not stay in the kiln. A breast would not step the ore through the second behind source, so the ore would not stay in the kiln. A crosspeen would not step the ore through the second right source, so the ore would not stay in the kiln. A header would send the ore left off the board, so the ore would not stay in the kiln. A creaser would send the ore forward off the board, so the ore would not stay in the kiln. An anvil would send the ore forward off the board, so the ore would not stay in the kiln. A punch would not step the ore through the second right source, so the ore would not stay in the kiln. A mandrel would send the ore left off the board, so the ore would not stay in the kiln. A pritchel would not step the ore through the second right source, so the ore would not stay in the kiln. A sinking would send the ore left off the board, so the ore would not stay in the kiln. An upsetting would send the ore forward off the board, so the ore would not stay in the kiln. A scarfing would send the ore forward off the board, so the ore would not stay in the kiln. A drawing would send the ore left off the board, so the ore would not stay in the kiln. A shouldering would not step the ore through the third right source, so the ore would not stay in the kiln. A riveting would not step the ore through the third behind source, so the ore would not stay in the kiln. A welding would send the ore left off the board, so the ore would not stay in the kiln. A brazing would not step the ore through the third right source, so the ore would not stay in the kiln. A soldering would send the ore forward off the board, so the ore would not stay in the kiln. A tempering would not step the ore through the third behind source, so the ore would not stay in the kiln. An annealing would not step the ore through the fourth right source, so the ore would not stay in the kiln. A normalizing would not step the ore through the fourth behind source, so the ore would not stay in the kiln. A quenching would send the ore left off the board, so the ore would not stay in the kiln. A carburizing would send the ore forward off the board, so the ore would not stay in the kiln. A nitriding would send the ore right onto the plate bin, so the ore would not stay in the kiln. A sledge would not step the ore through the second behind source, so the ore would not stay in the kiln. A hake would not step the ore through the behind source, so the ore would not stay in the kiln. A sett would not step the ore through the second behind source, so the ore would not stay in the kiln. A swage would not step the ore through the right source, so the ore would not stay in the kiln. A bolster would send the ore left off the board, so the ore would not stay in the kiln. A bridle would send the ore left off the board, so the ore would not stay in the kiln. A frog would not step the ore through the forward source, so the ore would not stay in the kiln. An austempering would send the ore left off the board, so the ore would not stay in the kiln. A martempering would send the ore forward off the board, so the ore would not stay in the kiln. A cyaniding would send the ore right onto the plate bin, so the ore would not stay in the kiln. A lone item never leaves."
+const BORIDING_MISS := "A chasing sends the ore behind off the board, so the ore does not stay in the kiln. A ballpeen sends the ore behind off the board, so the ore does not stay in the kiln. A fluting sends the ore left into the wall, so the ore does not stay in the kiln. A rounder does not step the ore through the second right source, so the ore does not stay in the kiln. A stake sends the ore left into the wall, so the ore does not stay in the kiln. An embossing does not step the ore through the second forward source, so the ore does not stay in the kiln. A planishing sends the ore left into the wall, so the ore does not stay in the kiln. A snap sends the ore left into the wall, so the ore does not stay in the kiln. A raising does not step the ore through the second right source, so the ore does not stay in the kiln. A hardie does not step the ore through the second forward source, so the ore does not stay in the kiln. A straightpeen does not step the ore through the second forward source, so the ore does not stay in the kiln. A gauge does not step the ore through the second forward source, so the ore does not stay in the kiln. A sethammer sends the ore behind off the board, so the ore does not stay in the kiln. A bick sends the ore behind off the board, so the ore does not stay in the kiln. A breast sends the ore behind off the board, so the ore does not stay in the kiln. A crosspeen sends the ore left into the wall, so the ore does not stay in the kiln. A header does not step the ore through the second right source, so the ore does not stay in the kiln. A creaser does not step the ore through the second forward source, so the ore does not stay in the kiln. An anvil does not step the ore through the second forward source, so the ore does not stay in the kiln. A punch sends the ore left into the wall, so the ore does not stay in the kiln. A mandrel does not step the ore through the second right source, so the ore does not stay in the kiln. A pritchel sends the ore left into the wall, so the ore does not stay in the kiln. A sinking does not step the ore through the third right source, so the ore does not stay in the kiln. An upsetting does not step the ore through the third forward source, so the ore does not stay in the kiln. A scarfing does not step the ore through the third forward source, so the ore does not stay in the kiln. A drawing does not step the ore through the third right source, so the ore does not stay in the kiln. A shouldering sends the ore left into the wall, so the ore does not stay in the kiln. A riveting sends the ore behind off the board, so the ore does not stay in the kiln. A welding does not step the ore through the third right source, so the ore does not stay in the kiln. A brazing sends the ore left into the wall, so the ore does not stay in the kiln. A soldering does not step the ore through the third forward source, so the ore does not stay in the kiln. A tempering sends the ore behind off the board, so the ore does not stay in the kiln. An annealing sends the ore left into the wall, so the ore does not stay in the kiln. A normalizing sends the ore behind off the board, so the ore does not stay in the kiln. A quenching does not step the ore through the fourth right source, so the ore does not stay in the kiln. A carburizing does not step the ore through the fourth forward source, so the ore does not stay in the kiln. A nitriding sends the ore left into the wall, so the ore does not stay in the kiln. A spheroidizing sends the ore behind off the board, so the ore does not stay in the kiln. An austempering sends the ore left, so the ore does not stay in the kiln. A sledge sends the ore behind off the board, so the ore does not stay in the kiln. A hake sends the ore behind off the board, so the ore does not stay in the kiln. A sett sends the ore behind off the board, so the ore does not stay in the kiln. A bolster does not step the ore through the second right source, so the ore does not stay in the kiln. A bridle does not step the ore through the right source, so the ore does not stay in the kiln. A frog does not step the ore through the forward source, so the ore does not stay in the kiln. A sole does not step the ore through the forward source, so the ore does not stay in the kiln. A martempering sends the plate left, so the plate misses the plate bin. A cyaniding sends the ore right, so the ore does not stay in the kiln. A carbonitriding sends the ore behind, so the ore does not stay in the kiln."
+const BORIDING_HOLD_MISS := "A chasing would send the ore behind off the board, so the ore would not stay in the kiln. A ballpeen would send the ore behind off the board, so the ore would not stay in the kiln. A fluting would send the ore left into the wall, so the ore would not stay in the kiln. A rounder would not step the ore through the second right source, so the ore would not stay in the kiln. A stake would send the ore left into the wall, so the ore would not stay in the kiln. An embossing would not step the ore through the second forward source, so the ore would not stay in the kiln. A planishing would send the ore left into the wall, so the ore would not stay in the kiln. A snap would send the ore left into the wall, so the ore would not stay in the kiln. A raising would not step the ore through the second right source, so the ore would not stay in the kiln. A hardie would not step the ore through the second forward source, so the ore would not stay in the kiln. A straightpeen would not step the ore through the second forward source, so the ore would not stay in the kiln. A gauge would not step the ore through the second forward source, so the ore would not stay in the kiln. A sethammer would send the ore behind off the board, so the ore would not stay in the kiln. A bick would send the ore behind off the board, so the ore would not stay in the kiln. A breast would send the ore behind off the board, so the ore would not stay in the kiln. A crosspeen would send the ore left into the wall, so the ore would not stay in the kiln. A header would not step the ore through the second right source, so the ore would not stay in the kiln. A creaser would not step the ore through the second forward source, so the ore would not stay in the kiln. An anvil would not step the ore through the second forward source, so the ore would not stay in the kiln. A punch would send the ore left into the wall, so the ore would not stay in the kiln. A mandrel would not step the ore through the second right source, so the ore would not stay in the kiln. A pritchel would send the ore left into the wall, so the ore would not stay in the kiln. A sinking would not step the ore through the third right source, so the ore would not stay in the kiln. An upsetting would not step the ore through the third forward source, so the ore would not stay in the kiln. A scarfing would not step the ore through the third forward source, so the ore would not stay in the kiln. A drawing would not step the ore through the third right source, so the ore would not stay in the kiln. A shouldering would send the ore left into the wall, so the ore would not stay in the kiln. A riveting would send the ore behind off the board, so the ore would not stay in the kiln. A welding would not step the ore through the third right source, so the ore would not stay in the kiln. A brazing would send the ore left into the wall, so the ore would not stay in the kiln. A soldering would not step the ore through the third forward source, so the ore would not stay in the kiln. A tempering would send the ore behind off the board, so the ore would not stay in the kiln. An annealing would send the ore left into the wall, so the ore would not stay in the kiln. A normalizing would send the ore behind off the board, so the ore would not stay in the kiln. A quenching would not step the ore through the fourth right source, so the ore would not stay in the kiln. A carburizing would not step the ore through the fourth forward source, so the ore would not stay in the kiln. A nitriding would send the ore left into the wall, so the ore would not stay in the kiln. A spheroidizing would send the ore behind off the board, so the ore would not stay in the kiln. An austempering would send the ore left, so the ore would not stay in the kiln. A sledge would send the ore behind off the board, so the ore would not stay in the kiln. A hake would send the ore behind off the board, so the ore would not stay in the kiln. A sett would send the ore behind off the board, so the ore would not stay in the kiln. A bolster would not step the ore through the second right source, so the ore would not stay in the kiln. A bridle would not step the ore through the right source, so the ore would not stay in the kiln. A frog would not step the ore through the forward source, so the ore would not stay in the kiln. A sole would not step the ore through the forward source, so the ore would not stay in the kiln. A martempering would send the plate left, so the plate misses the plate bin. A cyaniding would send the ore right, so the ore would not stay in the kiln. A carbonitriding would send the ore behind, so the ore would not stay in the kiln. A lone item never leaves."
 static func all() -> Array:
 	return [
 		haul(),
@@ -881,6 +884,14 @@ static func all() -> Array:
 		carbonitriding_scrap(),
 		carbonitriding_bin(),
 		carbonitriding_hold(),
+		boriding_step(),
+		still_boriding(),
+		seat_boriding(),
+		boriding_gate(),
+		two_boridings(),
+		boriding_scrap(),
+		boriding_bin(),
+		boriding_hold(),
 	]
 
 
@@ -26781,4 +26792,404 @@ static func carbonitriding_hold() -> Dictionary:
 			piece(rules.Kind.KILN, 2, 0, rules.Dir.WEST),
 		],
 	}
+
+
+static func boriding_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 689,
+		"name": "Boriding Step",
+		"blurb": "The first item arrives from ahead and leaves forward, through four sources, into a kiln. The plate leaves right, through four sources.",
+		"rule": "The first item is ore. It arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves right. Four cells directly right are only sources, so the plate steps through all four onto the plate bin. The tool faces south, so the ore goes south and the plate goes west. A scarfing steps through two sources on each path and does not take the third. A creaser steps through one source on each path and does not take the second. An anvil steps the ore through one forward source and does not step the plate. A sole does not step the ore through a forward source. A martempering sends the plate left, off the plate path. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + BORIDING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 7,
+		"h": 8,
+		"sources": [
+			source(5, 1, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(1, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(5, 6, [rules.Mat.INGOT]),
+			sink(0, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(6, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.BORIDING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BORIDING, 5, 0, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 5, 5, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func still_boriding() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 690,
+		"name": "Still Boriding",
+		"blurb": "The tray has one belt, on the crossing. The boriding faces south. The first item arrives from ahead and leaves forward, and the later item leaves right.",
+		"rule": "The tray has one belt, on the crossing. The boriding faces south and takes the pair from ahead. The ore leaves forward, through four sources, into the kiln, and the plate leaves right through four sources onto the plate bin. The belt carries the ingot off that lane. A filter scraps a side stream. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + BORIDING_MISS + " A belt on the boriding cell refuses an arrival from ahead.",
+		"w": 7,
+		"h": 10,
+		"sources": [
+			source(5, 1, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(1, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(2, 8, rules.Dir.EAST, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(5, 7, [rules.Mat.INGOT]),
+			sink(0, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(3, 9),
+		],
+		"walls": [
+			cell(6, 0),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.BORIDING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BORIDING, 5, 0, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 5, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 5, 6, rules.Dir.SOUTH),
+			piece(rules.Kind.FILTER, 3, 8, rules.Dir.EAST),
+		],
+	}
+
+
+static func seat_boriding() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 691,
+		"name": "Seat Boriding",
+		"blurb": "The boriding starts off the lane. Seat it where the ore arrives from ahead and leaves forward.",
+		"rule": "The boriding starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves forward, through four sources, into the kiln, and the plate leaves right through four sources. Leaving it parked misses. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + BORIDING_MISS + "",
+		"w": 7,
+		"h": 8,
+		"sources": [
+			source(5, 1, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(1, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(5, 6, [rules.Mat.INGOT]),
+			sink(0, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(6, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.BORIDING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+			piece(rules.Kind.BORIDING, 0, 7, rules.Dir.SOUTH),
+		],
+		"solution": [
+			piece(rules.Kind.BORIDING, 5, 0, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 5, 5, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func boriding_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 692,
+		"name": "Boriding Gate",
+		"blurb": "A wall closes the side. The ore still leaves forward, through four sources, into the kiln, and the plate leaves right.",
+		"rule": "A wall closes the side. The first item arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves right and steps through four sources. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + BORIDING_MISS + "",
+		"w": 7,
+		"h": 8,
+		"sources": [
+			source(5, 1, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(1, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(5, 6, [rules.Mat.INGOT]),
+			sink(0, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(6, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.BORIDING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 59,
+			rules.Mat.PLATE, 60,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BORIDING, 5, 0, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 5, 5, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func two_boridings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 693,
+		"name": "Two Boridings",
+		"blurb": "Two boridings take two lanes from ahead. Each ore leaves forward, through four sources, and each plate leaves left.",
+		"rule": "Two boridings take two lanes from ahead. Each first item leaves forward and steps through four sources into its kiln. Each plate leaves right and steps through four sources onto its plate bin. One lane is half. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + BORIDING_MISS + "",
+		"w": 7,
+		"h": 16,
+		"sources": [
+			source(5, 9, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 10, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 11, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 12, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(4, 8, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 8, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(2, 8, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(1, 8, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(5, 1, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(1, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(5, 14, [rules.Mat.INGOT]),
+			sink(0, 8, [rules.Mat.PLATE]),
+			sink(5, 6, [rules.Mat.INGOT]),
+			sink(0, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(6, 8),
+			cell(6, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.BORIDING, 2,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 118,
+			rules.Mat.PLATE, 120,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BORIDING, 5, 8, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 5, 13, rules.Dir.SOUTH),
+			piece(rules.Kind.BORIDING, 5, 0, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 5, 5, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func boriding_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 694,
+		"name": "Boriding Scrap",
+		"blurb": "The ore leaves forward, away from the scrap, and the plate leaves right.",
+		"rule": "The first item arrives from ahead and leaves forward, through four sources, into the kiln, away from the scrap. The plate leaves right through four sources onto the plate bin. A filter throws its own stream south into the chute. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + BORIDING_MISS + "",
+		"w": 7,
+		"h": 10,
+		"sources": [
+			source(5, 1, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(1, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(2, 8, rules.Dir.EAST, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(5, 7, [rules.Mat.INGOT]),
+			sink(0, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(3, 9),
+		],
+		"walls": [
+			cell(6, 0),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.BORIDING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BORIDING, 5, 0, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 5, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 5, 6, rules.Dir.SOUTH),
+			piece(rules.Kind.FILTER, 3, 8, rules.Dir.EAST),
+		],
+	}
+
+
+static func boriding_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 695,
+		"name": "Boriding Bin",
+		"blurb": "The ore leaves forward, through four sources, into the split, and the plate leaves right. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves right through four sources onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + BORIDING_MISS + "",
+		"w": 8,
+		"h": 10,
+		"sources": [
+			source(5, 1, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(1, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(1, 9, rules.Dir.NORTH, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(5, 8, [rules.Mat.INGOT]),
+			sink(0, 0, [rules.Mat.PLATE]),
+			sink(2, 6, [rules.Mat.PLATE]),
+			sink(1, 8, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(6, 0),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 2,
+			rules.Kind.BORIDING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 104,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BORIDING, 5, 0, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 5, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.SPLITTER, 5, 6, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 5, 7, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 4, 6, rules.Dir.WEST),
+			piece(rules.Kind.PRESS, 3, 6, rules.Dir.WEST),
+		],
+	}
+
+
+static func boriding_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 696,
+		"name": "Boriding Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter forward and arrival right, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter forward through four sources and the arrival right through four sources, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + BORIDING_HOLD_MISS + "",
+		"w": 7,
+		"h": 9,
+		"sources": [
+			source(5, 1, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(5, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(1, 0, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(5, 7, [rules.Mat.INGOT]),
+			sink(0, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(6, 0),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.BORIDING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BORIDING, 5, 0, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 5, 6, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 5, 5, rules.Dir.SOUTH),
+		],
+	}
+
 
