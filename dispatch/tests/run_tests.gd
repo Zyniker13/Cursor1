@@ -178,6 +178,8 @@ func _run() -> void:
 	_building_seventy_eight()
 	_grafting_rules()
 	_building_seventy_nine()
+	_hitching_rules()
+	_building_eighty()
 	_ui_uses_simulated_par()
 	if _failures.is_empty():
 		print("ALL TESTS PASSED")
@@ -25457,10 +25459,10 @@ func _grafting_rules() -> void:
 func _building_seventy_nine() -> void:
 	print("building 79")
 	var puzzles := Puzzles.all()
-	_check(puzzles.size() == 561, "building 79 adds routes 555 through 561")
+	_check(puzzles.size() >= 561, "building 79 adds routes 555 through 561")
 	_check(int(puzzles[553]["id"]) == 554, "route 554 is the last route before the grafting")
 	_check(int(puzzles[554]["id"]) == 555, "the grafting begins at route 555")
-	_check(Puzzles.INTRO.size() == 83 and Puzzles.INTRO[82] == "grafting", "the grafting is the block building 79 teaches")
+	_check(Puzzles.INTRO.size() >= 83 and Puzzles.INTRO[82] == "grafting", "the grafting is the block building 79 teaches")
 	_check(not Puzzles.unlocked_at(553).has("grafting"), "the grafting stays locked through route 554")
 	_check(Puzzles.unlocked_at(554).has("grafting"), "route 555 unlocks the grafting")
 	_check(Puzzles.unlocked_at(560).size() == 83, "building 79 ends with every block")
@@ -25479,6 +25481,8 @@ func _building_seventy_nine() -> void:
 			_check(int(puzzle.get("building", 1)) < 79, "route %d stays out of building 79" % id)
 			if id >= 548:
 				_check(int(puzzle.get("building", 1)) == 78, "route %d stays in building 78" % id)
+			continue
+		if id > 561:
 			continue
 		_check(int(puzzle.get("building", 1)) == 79, "route %d is building 79" % id)
 		var result: Dictionary = Sim.run(puzzle, puzzle["reference"])
@@ -25626,6 +25630,423 @@ func _building_seventy_nine() -> void:
 	_check(not bool(Sim.run(_by_id(561), _swap(_by_id(561), "filter", "conveyor"))["success"]), "route 561 fails if red is not pulled ahead")
 	_check(not bool(Sim.run(_by_id(561), _swap(_by_id(561), "counter", "conveyor"))["success"]), "route 561 fails without the counter")
 
+func _hitching_rules() -> void:
+	print("hitching")
+	var hop := {
+		"width": 60, "height": 3, "walls": [],
+		"sources": [{"x": 0, "y": 1, "dir": 0, "parcels": [{"color": "gray"}]}],
+		"dock": {"x": 59, "y": 1},
+		"order": [{"color": "gray"}],
+	}
+	var graph := [{"type": "hitching", "x": 1, "y": 1, "dir": 0}]
+	var sent: Dictionary = Sim.run(hop, graph)
+	_check(bool(sent["success"]), "a hitching jumps fifty-eight cells forward and delivers")
+	_check(int(sent["cycles"]) == 3 and int(sent["blocks"]) == 1, "the hitching waits a tick and delivers on tick 3")
+	var born := _frame(sent, 1)
+	var waited := _frame(sent, 2)
+	_check(not born.is_empty() and _at(born, 1, 1) and _dir_at(born, 1, 1) == 0, "the parcel arrives facing east")
+	_check(not waited.is_empty() and _at(waited, 1, 1) and _dir_at(waited, 1, 1) == 0 and not _at(waited, 59, 1), "the hitching does not move the parcel on that tick")
+	_check(_count_at(waited, 1, 1) == 0 and _color_at(waited, 1, 1) == "gray", "a hitching does not stamp or paint")
+	var tinted: Dictionary = Sim.run(hop, [{"type": "hitching", "x": 1, "y": 1, "dir": 0, "color": "red"}])
+	_check(bool(tinted["success"]) and str(tinted["delivered"][0]["color"]) == "gray" and int(tinted["delivered"][0]["count"]) == 0, "a color on a hitching is ignored")
+	for dir in range(4):
+		var spun: Array = graph.duplicate(true)
+		spun[0]["dir"] = dir
+		var spun_run: Dictionary = Sim.run(hop, spun)
+		_check(bool(spun_run["success"]) and int(spun_run["cycles"]) == 3, "rotating a hitching does not change the jump")
+	var over_bin: Dictionary = Sim.run(hop, [
+		{"type": "hitching", "x": 1, "y": 1, "dir": 0},
+		{"type": "bin", "x": 2, "y": 1, "dir": 0},
+		{"type": "bin", "x": 3, "y": 1, "dir": 0},
+		{"type": "bin", "x": 4, "y": 1, "dir": 0},
+		{"type": "bin", "x": 5, "y": 1, "dir": 0},
+		{"type": "bin", "x": 6, "y": 1, "dir": 0},
+		{"type": "bin", "x": 7, "y": 1, "dir": 0},
+		{"type": "bin", "x": 8, "y": 1, "dir": 0},
+		{"type": "bin", "x": 9, "y": 1, "dir": 0},
+		{"type": "bin", "x": 10, "y": 1, "dir": 0},
+		{"type": "bin", "x": 11, "y": 1, "dir": 0},
+		{"type": "bin", "x": 12, "y": 1, "dir": 0},
+		{"type": "bin", "x": 13, "y": 1, "dir": 0},
+		{"type": "bin", "x": 14, "y": 1, "dir": 0},
+		{"type": "bin", "x": 15, "y": 1, "dir": 0},
+		{"type": "bin", "x": 16, "y": 1, "dir": 0},
+		{"type": "bin", "x": 17, "y": 1, "dir": 0},
+		{"type": "bin", "x": 18, "y": 1, "dir": 0},
+		{"type": "bin", "x": 19, "y": 1, "dir": 0},
+		{"type": "bin", "x": 20, "y": 1, "dir": 0},
+		{"type": "bin", "x": 21, "y": 1, "dir": 0},
+		{"type": "bin", "x": 22, "y": 1, "dir": 0},
+		{"type": "bin", "x": 23, "y": 1, "dir": 0},
+		{"type": "bin", "x": 24, "y": 1, "dir": 0},
+		{"type": "bin", "x": 25, "y": 1, "dir": 0},
+		{"type": "bin", "x": 26, "y": 1, "dir": 0},
+		{"type": "bin", "x": 27, "y": 1, "dir": 0},
+		{"type": "bin", "x": 28, "y": 1, "dir": 0},
+		{"type": "bin", "x": 29, "y": 1, "dir": 0},
+		{"type": "bin", "x": 30, "y": 1, "dir": 0},
+		{"type": "bin", "x": 31, "y": 1, "dir": 0},
+		{"type": "bin", "x": 32, "y": 1, "dir": 0},
+		{"type": "bin", "x": 33, "y": 1, "dir": 0},
+		{"type": "bin", "x": 34, "y": 1, "dir": 0},
+		{"type": "bin", "x": 35, "y": 1, "dir": 0},
+		{"type": "bin", "x": 36, "y": 1, "dir": 0},
+		{"type": "bin", "x": 37, "y": 1, "dir": 0},
+		{"type": "bin", "x": 38, "y": 1, "dir": 0},
+		{"type": "bin", "x": 39, "y": 1, "dir": 0},
+		{"type": "bin", "x": 40, "y": 1, "dir": 0},
+		{"type": "bin", "x": 41, "y": 1, "dir": 0},
+		{"type": "bin", "x": 42, "y": 1, "dir": 0},
+		{"type": "bin", "x": 43, "y": 1, "dir": 0},
+		{"type": "bin", "x": 44, "y": 1, "dir": 0},
+		{"type": "bin", "x": 45, "y": 1, "dir": 0},
+		{"type": "bin", "x": 46, "y": 1, "dir": 0},
+		{"type": "bin", "x": 47, "y": 1, "dir": 0},
+		{"type": "bin", "x": 48, "y": 1, "dir": 0},
+		{"type": "bin", "x": 49, "y": 1, "dir": 0},
+		{"type": "bin", "x": 50, "y": 1, "dir": 0},
+		{"type": "bin", "x": 51, "y": 1, "dir": 0},
+		{"type": "bin", "x": 52, "y": 1, "dir": 0},
+		{"type": "bin", "x": 53, "y": 1, "dir": 0},
+		{"type": "bin", "x": 54, "y": 1, "dir": 0},
+		{"type": "bin", "x": 55, "y": 1, "dir": 0},
+		{"type": "bin", "x": 56, "y": 1, "dir": 0},
+		{"type": "bin", "x": 57, "y": 1, "dir": 0},
+		{"type": "bin", "x": 58, "y": 1, "dir": 0},
+	])
+	_check(bool(over_bin["success"]) and int(over_bin["cycles"]) == 3, "bins in the skipped cells do not stop the hitching")
+	var skipped := false
+	for frame in over_bin["frames"]:
+		if _at(frame, 2, 1) or _at(frame, 3, 1) or _at(frame, 4, 1) or _at(frame, 5, 1) or _at(frame, 6, 1) or _at(frame, 7, 1) or _at(frame, 8, 1) or _at(frame, 9, 1) or _at(frame, 10, 1) or _at(frame, 11, 1) or _at(frame, 12, 1) or _at(frame, 13, 1) or _at(frame, 14, 1) or _at(frame, 15, 1) or _at(frame, 16, 1) or _at(frame, 17, 1) or _at(frame, 18, 1) or _at(frame, 19, 1) or _at(frame, 20, 1) or _at(frame, 21, 1) or _at(frame, 22, 1) or _at(frame, 23, 1) or _at(frame, 24, 1) or _at(frame, 25, 1) or _at(frame, 26, 1) or _at(frame, 27, 1) or _at(frame, 28, 1) or _at(frame, 29, 1) or _at(frame, 30, 1) or _at(frame, 31, 1) or _at(frame, 32, 1) or _at(frame, 33, 1) or _at(frame, 34, 1) or _at(frame, 35, 1) or _at(frame, 36, 1) or _at(frame, 37, 1) or _at(frame, 38, 1) or _at(frame, 39, 1) or _at(frame, 40, 1) or _at(frame, 41, 1) or _at(frame, 42, 1) or _at(frame, 43, 1) or _at(frame, 44, 1) or _at(frame, 45, 1) or _at(frame, 46, 1) or _at(frame, 47, 1) or _at(frame, 48, 1) or _at(frame, 49, 1) or _at(frame, 50, 1) or _at(frame, 51, 1) or _at(frame, 52, 1) or _at(frame, 53, 1) or _at(frame, 54, 1) or _at(frame, 55, 1) or _at(frame, 56, 1) or _at(frame, 57, 1) or _at(frame, 58, 1):
+			skipped = true
+	_check(not skipped, "the hitching does not enter any of the fifty-seven cells in front")
+	var short_grafting: Dictionary = Sim.run(hop, [{"type": "grafting", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 58, "y": 1, "dir": 0}])
+	_check(not bool(short_grafting["success"]) and _at(_frame(short_grafting, 3), 58, 1) and _dir_at(_frame(short_grafting, 3), 58, 1) == 0, "a grafting lands one cell short of a hitching")
+	var short_keckling: Dictionary = Sim.run(hop, [{"type": "keckling", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 57, "y": 1, "dir": 0}])
+	_check(not bool(short_keckling["success"]) and _at(_frame(short_keckling, 3), 57, 1) and _dir_at(_frame(short_keckling, 3), 57, 1) == 0, "a keckling lands two cells short of a hitching")
+	var short_parceling: Dictionary = Sim.run(hop, [{"type": "parceling", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 56, "y": 1, "dir": 0}])
+	_check(not bool(short_parceling["success"]) and _at(_frame(short_parceling, 3), 56, 1) and _dir_at(_frame(short_parceling, 3), 56, 1) == 0, "a parceling lands three cells short of a hitching")
+	var short_worming: Dictionary = Sim.run(hop, [{"type": "worming", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 55, "y": 1, "dir": 0}])
+	_check(not bool(short_worming["success"]) and _at(_frame(short_worming, 3), 55, 1) and _dir_at(_frame(short_worming, 3), 55, 1) == 0, "a worming lands four cells short of a hitching")
+	var short_racking: Dictionary = Sim.run(hop, [{"type": "racking", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 54, "y": 1, "dir": 0}])
+	_check(not bool(short_racking["success"]) and _at(_frame(short_racking, 3), 54, 1) and _dir_at(_frame(short_racking, 3), 54, 1) == 0, "a racking lands five cells short of a hitching")
+	var short_serving: Dictionary = Sim.run(hop, [{"type": "serving", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 53, "y": 1, "dir": 0}])
+	_check(not bool(short_serving["success"]) and _at(_frame(short_serving, 3), 53, 1) and _dir_at(_frame(short_serving, 3), 53, 1) == 0, "a serving lands six cells short of a hitching")
+	var short_whipping: Dictionary = Sim.run(hop, [{"type": "whipping", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 52, "y": 1, "dir": 0}])
+	_check(not bool(short_whipping["success"]) and _at(_frame(short_whipping, 3), 52, 1) and _dir_at(_frame(short_whipping, 3), 52, 1) == 0, "a whipping lands seven cells short of a hitching")
+	var short_seizing: Dictionary = Sim.run(hop, [{"type": "seizing", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 51, "y": 1, "dir": 0}])
+	_check(not bool(short_seizing["success"]) and _at(_frame(short_seizing, 3), 51, 1) and _dir_at(_frame(short_seizing, 3), 51, 1) == 0, "a seizing lands eight cells short of a hitching")
+	var short_gasket: Dictionary = Sim.run(hop, [{"type": "gasket", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 50, "y": 1, "dir": 0}])
+	_check(not bool(short_gasket["success"]) and _at(_frame(short_gasket, 3), 50, 1) and _dir_at(_frame(short_gasket, 3), 50, 1) == 0, "a gasket lands nine cells short of a hitching")
+	var short_mouse: Dictionary = Sim.run(hop, [{"type": "mouse", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 49, "y": 1, "dir": 0}])
+	_check(not bool(short_mouse["success"]) and _at(_frame(short_mouse, 3), 49, 1) and _dir_at(_frame(short_mouse, 3), 49, 1) == 0, "a mouse lands ten cells short of a hitching")
+	var short_strop: Dictionary = Sim.run(hop, [{"type": "strop", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 48, "y": 1, "dir": 0}])
+	_check(not bool(short_strop["success"]) and _at(_frame(short_strop, 3), 48, 1) and _dir_at(_frame(short_strop, 3), 48, 1) == 0, "a strop lands eleven cells short of a hitching")
+	var short_lizard: Dictionary = Sim.run(hop, [{"type": "lizard", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 47, "y": 1, "dir": 0}])
+	_check(not bool(short_lizard["success"]) and _at(_frame(short_lizard, 3), 47, 1) and _dir_at(_frame(short_lizard, 3), 47, 1) == 0, "a lizard lands twelve cells short of a hitching")
+	var short_thimble: Dictionary = Sim.run(hop, [{"type": "thimble", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 46, "y": 1, "dir": 0}])
+	_check(not bool(short_thimble["success"]) and _at(_frame(short_thimble, 3), 46, 1) and _dir_at(_frame(short_thimble, 3), 46, 1) == 0, "a thimble lands thirteen cells short of a hitching")
+	var short_deadeye: Dictionary = Sim.run(hop, [{"type": "deadeye", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 45, "y": 1, "dir": 0}])
+	_check(not bool(short_deadeye["success"]) and _at(_frame(short_deadeye, 3), 45, 1) and _dir_at(_frame(short_deadeye, 3), 45, 1) == 0, "a deadeye lands fourteen cells short of a hitching")
+	var short_shackle: Dictionary = Sim.run(hop, [{"type": "shackle", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 44, "y": 1, "dir": 0}])
+	_check(not bool(short_shackle["success"]) and _at(_frame(short_shackle, 3), 44, 1) and _dir_at(_frame(short_shackle, 3), 44, 1) == 0, "a shackle lands fifteen cells short of a hitching")
+	var short_becket: Dictionary = Sim.run(hop, [{"type": "becket", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 43, "y": 1, "dir": 0}])
+	_check(not bool(short_becket["success"]) and _at(_frame(short_becket, 3), 43, 1) and _dir_at(_frame(short_becket, 3), 43, 1) == 0, "a becket lands sixteen cells short of a hitching")
+	var short_snubber: Dictionary = Sim.run(hop, [{"type": "snubber", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 42, "y": 1, "dir": 0}])
+	_check(not bool(short_snubber["success"]) and _at(_frame(short_snubber, 3), 42, 1) and _dir_at(_frame(short_snubber, 3), 42, 1) == 0, "a snubber lands seventeen cells short of a hitching")
+	var short_pawl: Dictionary = Sim.run(hop, [{"type": "pawl", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 41, "y": 1, "dir": 0}])
+	_check(not bool(short_pawl["success"]) and _at(_frame(short_pawl, 3), 41, 1) and _dir_at(_frame(short_pawl, 3), 41, 1) == 0, "a pawl lands eighteen cells short of a hitching")
+	var short_fairlead: Dictionary = Sim.run(hop, [{"type": "fairlead", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 40, "y": 1, "dir": 0}])
+	_check(not bool(short_fairlead["success"]) and _at(_frame(short_fairlead, 3), 40, 1) and _dir_at(_frame(short_fairlead, 3), 40, 1) == 0, "a fairlead lands nineteen cells short of a hitching")
+	var short_cavil: Dictionary = Sim.run(hop, [{"type": "cavil", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 39, "y": 1, "dir": 0}])
+	_check(not bool(short_cavil["success"]) and _at(_frame(short_cavil, 3), 39, 1) and _dir_at(_frame(short_cavil, 3), 39, 1) == 0, "a cavil lands twenty cells short of a hitching")
+	var short_range: Dictionary = Sim.run(hop, [{"type": "range", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 38, "y": 1, "dir": 0}])
+	_check(not bool(short_range["success"]) and _at(_frame(short_range, 3), 38, 1) and _dir_at(_frame(short_range, 3), 38, 1) == 0, "a range lands twenty-one cells short of a hitching")
+	var short_norman: Dictionary = Sim.run(hop, [{"type": "norman", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 37, "y": 1, "dir": 0}])
+	_check(not bool(short_norman["success"]) and _at(_frame(short_norman, 3), 37, 1) and _dir_at(_frame(short_norman, 3), 37, 1) == 0, "a norman lands twenty-two cells short of a hitching")
+	var short_kevel: Dictionary = Sim.run(hop, [{"type": "kevel", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 36, "y": 1, "dir": 0}])
+	_check(not bool(short_kevel["success"]) and _at(_frame(short_kevel, 3), 36, 1) and _dir_at(_frame(short_kevel, 3), 36, 1) == 0, "a kevel lands twenty-three cells short of a hitching")
+	var short_samson: Dictionary = Sim.run(hop, [{"type": "samson", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 35, "y": 1, "dir": 0}])
+	_check(not bool(short_samson["success"]) and _at(_frame(short_samson, 3), 35, 1) and _dir_at(_frame(short_samson, 3), 35, 1) == 0, "a samson lands twenty-four cells short of a hitching")
+	var short_bollard: Dictionary = Sim.run(hop, [{"type": "bollard", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 34, "y": 1, "dir": 0}])
+	_check(not bool(short_bollard["success"]) and _at(_frame(short_bollard, 3), 34, 1) and _dir_at(_frame(short_bollard, 3), 34, 1) == 0, "a bollard lands twenty-five cells short of a hitching")
+	var short_bitt: Dictionary = Sim.run(hop, [{"type": "bitt", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 33, "y": 1, "dir": 0}])
+	_check(not bool(short_bitt["success"]) and _at(_frame(short_bitt, 3), 33, 1) and _dir_at(_frame(short_bitt, 3), 33, 1) == 0, "a bitt lands twenty-six cells short of a hitching")
+	var short_belay: Dictionary = Sim.run(hop, [{"type": "belay", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 32, "y": 1, "dir": 0}])
+	_check(not bool(short_belay["success"]) and _at(_frame(short_belay, 3), 32, 1) and _dir_at(_frame(short_belay, 3), 32, 1) == 0, "a belay lands twenty-seven cells short of a hitching")
+	var short_cleat: Dictionary = Sim.run(hop, [{"type": "cleat", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 31, "y": 1, "dir": 0}])
+	_check(not bool(short_cleat["success"]) and _at(_frame(short_cleat, 3), 31, 1) and _dir_at(_frame(short_cleat, 3), 31, 1) == 0, "a cleat lands twenty-eight cells short of a hitching")
+	var short_tack: Dictionary = Sim.run(hop, [{"type": "tack", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 30, "y": 1, "dir": 0}])
+	_check(not bool(short_tack["success"]) and _at(_frame(short_tack, 3), 30, 1) and _dir_at(_frame(short_tack, 3), 30, 1) == 0, "a tack lands twenty-nine cells short of a hitching")
+	var short_sheet: Dictionary = Sim.run(hop, [{"type": "sheet", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 29, "y": 1, "dir": 0}])
+	_check(not bool(short_sheet["success"]) and _at(_frame(short_sheet, 3), 29, 1) and _dir_at(_frame(short_sheet, 3), 29, 1) == 0, "a sheet lands thirty cells short of a hitching")
+	var short_clew: Dictionary = Sim.run(hop, [{"type": "clew", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 28, "y": 1, "dir": 0}])
+	_check(not bool(short_clew["success"]) and _at(_frame(short_clew, 3), 28, 1) and _dir_at(_frame(short_clew, 3), 28, 1) == 0, "a clew lands thirty-one cells short of a hitching")
+	var short_vangs: Dictionary = Sim.run(hop, [{"type": "vangs", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 27, "y": 1, "dir": 0}])
+	_check(not bool(short_vangs["success"]) and _at(_frame(short_vangs, 3), 27, 1) and _dir_at(_frame(short_vangs, 3), 27, 1) == 0, "a vangs lands thirty-two cells short of a hitching")
+	var short_bumkin: Dictionary = Sim.run(hop, [{"type": "bumkin", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 26, "y": 1, "dir": 0}])
+	_check(not bool(short_bumkin["success"]) and _at(_frame(short_bumkin, 3), 26, 1) and _dir_at(_frame(short_bumkin, 3), 26, 1) == 0, "a bumkin lands thirty-three cells short of a hitching")
+	var short_sprit: Dictionary = Sim.run(hop, [{"type": "sprit", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 25, "y": 1, "dir": 0}])
+	_check(not bool(short_sprit["success"]) and _at(_frame(short_sprit, 3), 25, 1) and _dir_at(_frame(short_sprit, 3), 25, 1) == 0, "a sprit lands thirty-four cells short of a hitching")
+	var short_bees: Dictionary = Sim.run(hop, [{"type": "bees", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 24, "y": 1, "dir": 0}])
+	_check(not bool(short_bees["success"]) and _at(_frame(short_bees, 3), 24, 1) and _dir_at(_frame(short_bees, 3), 24, 1) == 0, "a bees lands thirty-five cells short of a hitching")
+	var short_cranse: Dictionary = Sim.run(hop, [{"type": "cranse", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 23, "y": 1, "dir": 0}])
+	_check(not bool(short_cranse["success"]) and _at(_frame(short_cranse, 3), 23, 1) and _dir_at(_frame(short_cranse, 3), 23, 1) == 0, "a cranse lands thirty-six cells short of a hitching")
+	var short_whisker: Dictionary = Sim.run(hop, [{"type": "whisker", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 22, "y": 1, "dir": 0}])
+	_check(not bool(short_whisker["success"]) and _at(_frame(short_whisker, 3), 22, 1) and _dir_at(_frame(short_whisker, 3), 22, 1) == 0, "a whisker lands thirty-seven cells short of a hitching")
+	var short_jibboom: Dictionary = Sim.run(hop, [{"type": "jibboom", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 21, "y": 1, "dir": 0}])
+	_check(not bool(short_jibboom["success"]) and _at(_frame(short_jibboom, 3), 21, 1) and _dir_at(_frame(short_jibboom, 3), 21, 1) == 0, "a jibboom lands thirty-eight cells short of a hitching")
+	var short_martingale: Dictionary = Sim.run(hop, [{"type": "martingale", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 20, "y": 1, "dir": 0}])
+	_check(not bool(short_martingale["success"]) and _at(_frame(short_martingale, 3), 20, 1) and _dir_at(_frame(short_martingale, 3), 20, 1) == 0, "a martingale lands thirty-nine cells short of a hitching")
+	var short_dolphin: Dictionary = Sim.run(hop, [{"type": "dolphin", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 19, "y": 1, "dir": 0}])
+	_check(not bool(short_dolphin["success"]) and _at(_frame(short_dolphin, 3), 19, 1) and _dir_at(_frame(short_dolphin, 3), 19, 1) == 0, "a dolphin lands forty cells short of a hitching")
+	var short_bumpkin: Dictionary = Sim.run(hop, [{"type": "bumpkin", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 18, "y": 1, "dir": 0}])
+	_check(not bool(short_bumpkin["success"]) and _at(_frame(short_bumpkin, 3), 18, 1) and _dir_at(_frame(short_bumpkin, 3), 18, 1) == 0, "a bumpkin lands forty-one cells short of a hitching")
+	var short_bobstay: Dictionary = Sim.run(hop, [{"type": "bobstay", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 17, "y": 1, "dir": 0}])
+	_check(not bool(short_bobstay["success"]) and _at(_frame(short_bobstay, 3), 17, 1) and _dir_at(_frame(short_bobstay, 3), 17, 1) == 0, "a bobstay lands forty-two cells short of a hitching")
+	var short_gammon: Dictionary = Sim.run(hop, [{"type": "gammon", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 16, "y": 1, "dir": 0}])
+	_check(not bool(short_gammon["success"]) and _at(_frame(short_gammon, 3), 16, 1) and _dir_at(_frame(short_gammon, 3), 16, 1) == 0, "a gammon lands forty-three cells short of a hitching")
+	var short_cathead: Dictionary = Sim.run(hop, [{"type": "cathead", "x": 1, "y": 1, "dir": 0}, {"type": "bin", "x": 15, "y": 1, "dir": 0}])
+	_check(not bool(short_cathead["success"]) and _at(_frame(short_cathead, 3), 15, 1) and _dir_at(_frame(short_cathead, 3), 15, 1) == 0, "a cathead lands forty-four cells short of a hitching")
+	var keeled: Dictionary = Sim.run(hop, [{"type": "keel", "x": 1, "y": 1, "dir": 0}])
+	_check(not bool(keeled["success"]) and str(keeled["reason"]) == "stuck", "a keel jumps three cells back and misses the forward jump")
+	var rabbeted: Dictionary = Sim.run(hop, [{"type": "rabbet", "x": 1, "y": 1, "dir": 0}])
+	_check(not bool(rabbeted["success"]) and str(rabbeted["reason"]) == "stuck", "a rabbet jumps one cell back and misses the forward jump")
+	var jumps := [
+		{"name": "east", "src": Vector2i(0, 4), "arrival": 0, "block": Vector2i(1, 4), "land": Vector2i(59, 4), "dock": Vector2i(60, 4), "size": Vector2i(61, 6)},
+		{"name": "south", "src": Vector2i(1, 0), "arrival": 1, "block": Vector2i(1, 1), "land": Vector2i(1, 59), "dock": Vector2i(1, 60), "size": Vector2i(3, 61)},
+		{"name": "west", "src": Vector2i(60, 1), "arrival": 2, "block": Vector2i(59, 1), "land": Vector2i(1, 1), "dock": Vector2i(0, 1), "size": Vector2i(61, 3)},
+		{"name": "north", "src": Vector2i(2, 60), "arrival": 3, "block": Vector2i(2, 59), "land": Vector2i(2, 1), "dock": Vector2i(2, 0), "size": Vector2i(3, 61)},
+	]
+	for spec in jumps:
+		var src_at: Vector2i = spec["src"]
+		var block_at: Vector2i = spec["block"]
+		var land_at: Vector2i = spec["land"]
+		var dock_at: Vector2i = spec["dock"]
+		var size_at: Vector2i = spec["size"]
+		var arrival := int(spec["arrival"])
+		var strip := {
+			"width": size_at.x, "height": size_at.y, "walls": [],
+			"sources": [{"x": src_at.x, "y": src_at.y, "dir": arrival, "parcels": [{"color": "gray"}]}],
+			"dock": {"x": dock_at.x, "y": dock_at.y},
+			"order": [{"color": "gray"}],
+		}
+		var blocks := [
+			{"type": "hitching", "x": block_at.x, "y": block_at.y, "dir": 0},
+			{"type": "pause", "x": land_at.x, "y": land_at.y, "dir": 0},
+		]
+		var side_run: Dictionary = Sim.run(strip, blocks)
+		var moved := _frame(side_run, 3)
+		_check(bool(side_run["success"]) and int(side_run["cycles"]) == 5, "a %s parcel jumps fifty-eight cells forward and the pause follows the old facing" % str(spec["name"]))
+		_check(not moved.is_empty() and _at(moved, land_at.x, land_at.y) and _dir_at(moved, land_at.x, land_at.y) == arrival, "a %s parcel still faces %s after the fifty-eight-cell jump" % [str(spec["name"]), str(spec["name"])])
+	var held_board := {
+		"width": 61, "height": 6, "walls": [{"x": 60, "y": 4}],
+		"sources": [
+			{"x": 0, "y": 4, "dir": 0, "parcels": [{"color": "gray"}]},
+			{"x": 58, "y": 4, "dir": 0, "parcels": [{"color": "blue"}]},
+		],
+		"dock": {"x": 60, "y": 5},
+		"order": [{"color": "gray"}],
+	}
+	var waiting: Dictionary = Sim.run(held_board, [
+		{"type": "hitching", "x": 1, "y": 4, "dir": 0},
+		{"type": "pause", "x": 59, "y": 4, "dir": 0},
+	])
+	_check(not bool(waiting["success"]) and str(waiting["reason"]) == "tick_cap", "a hitching keeps waiting while its landing stays blocked")
+	_check(_at(_frame(waiting, 3), 1, 4) and _dir_at(_frame(waiting, 3), 1, 4) == 0 and _color_at(_frame(waiting, 5), 59, 4) == "blue", "the hitching keeps the arrival facing while the other parcel stays")
+	var gap := {
+		"width": 61, "height": 6, "walls": [],
+		"sources": [
+			{"x": 0, "y": 4, "dir": 0, "parcels": [{"color": "gray"}]},
+			{"x": 57, "y": 4, "dir": 0, "parcels": [{"color": "blue"}]},
+		],
+		"dock": {"x": 60, "y": 4},
+		"order": [{"color": "blue"}, {"color": "gray"}],
+	}
+	var followed: Dictionary = Sim.run(gap, [
+		{"type": "hitching", "x": 1, "y": 4, "dir": 0},
+		{"type": "conveyor", "x": 58, "y": 4, "dir": 0},
+		{"type": "pause", "x": 59, "y": 4, "dir": 0},
+	])
+	_check(bool(followed["success"]) and int(followed["cycles"]) == 6, "a hitching can land in a cell another parcel is leaving")
+	var into := _frame(followed, 4)
+	_check(not into.is_empty() and _color_at(into, 59, 4) == "gray" and _dir_at(into, 59, 4) == 0 and into.get("delivered", []).size() == 1, "the jump lands in the cell the other parcel left and still faces east")
+
+
+func _building_eighty() -> void:
+	print("building 80")
+	var puzzles := Puzzles.all()
+	_check(puzzles.size() == 568, "building 80 adds routes 562 through 568")
+	_check(int(puzzles[560]["id"]) == 561, "route 561 is the last route before the hitching")
+	_check(int(puzzles[561]["id"]) == 562, "the hitching begins at route 562")
+	_check(Puzzles.INTRO.size() == 84 and Puzzles.INTRO[83] == "hitching", "the hitching is the block building 80 teaches")
+	_check(not Puzzles.unlocked_at(560).has("hitching"), "the hitching stays locked through route 561")
+	_check(Puzzles.unlocked_at(561).has("hitching"), "route 562 unlocks the hitching")
+	_check(Puzzles.unlocked_at(567).size() == 84, "building 80 ends with every block")
+	var pars := {
+		562: [6, 3],
+		563: [7, 4],
+		564: [7, 5],
+		565: [5, 2],
+		566: [7, 5],
+		567: [7, 3],
+		568: [70, 69],
+	}
+	for puzzle in puzzles:
+		var id := int(puzzle["id"])
+		if id <= 561:
+			_check(int(puzzle.get("building", 1)) < 80, "route %d stays out of building 80" % id)
+			if id >= 555:
+				_check(int(puzzle.get("building", 1)) == 79, "route %d stays in building 79" % id)
+			continue
+		_check(int(puzzle.get("building", 1)) == 80, "route %d is building 80" % id)
+		var result: Dictionary = Sim.run(puzzle, puzzle["reference"])
+		var par: Dictionary = Scoring.compute_par(puzzle)
+		_check(bool(result["success"]), "route %d reference delivers" % id)
+		_check(int(result["cycles"]) == int(par["cycles"]), "route %d reference meets par cycles" % id)
+		_check(int(result["blocks"]) == int(par["blocks"]), "route %d reference meets par blocks" % id)
+		_check(int(result["blocks"]) == puzzle["reference"].size(), "route %d plays the reference block count" % id)
+		var locked: Array = pars[id]
+		_check(int(par["cycles"]) == int(locked[0]) and int(par["blocks"]) == int(locked[1]), "route %d par is %d cycles and %d blocks" % [id, int(locked[0]), int(locked[1])])
+		if id == 562:
+			_check(str(puzzle.get("unlocks", "")) == "hitching", "route 562 teaches the hitching")
+		else:
+			_check(str(puzzle.get("unlocks", "")) == "", "route %d adds no further block" % id)
+		var uses_hitching := false
+		for block in puzzle["reference"]:
+			if str(block["type"]) == "hitching":
+				uses_hitching = true
+		_check(uses_hitching, "route %d reference uses the hitching" % id)
+		if not bool(result["success"]):
+			_dump(result)
+		print("    par route %d  cycles %d  blocks %d" % [id, int(par["cycles"]), int(par["blocks"])])
+
+	for id in [562, 563, 564, 565, 566, 567, 568]:
+		for dir in range(4):
+			var spun: Array = _by_id(id)["reference"].duplicate(true)
+			for block in spun:
+				if str(block["type"]) == "hitching":
+					block["dir"] = dir
+			var spun_run: Dictionary = Sim.run(_by_id(id), spun)
+			_check(bool(spun_run["success"]) and int(spun_run["cycles"]) == int(pars[id][0]), "route %d ignores which way the hitching block is rotated" % id)
+		for kind in ["grafting", "keckling", "parceling", "worming", "racking", "serving", "whipping", "seizing", "gasket", "mouse", "strop", "lizard", "thimble", "deadeye", "shackle", "becket", "snubber", "pawl", "fairlead", "cavil", "range", "norman", "kevel", "samson", "bollard", "bitt", "belay", "cleat", "tack", "sheet", "clew", "vangs", "bumkin", "sprit", "bees", "cranse", "whisker", "jibboom", "martingale", "dolphin", "bumpkin", "bobstay", "gammon", "cathead", "breasthook", "hawse", "knighthead", "forefoot", "gripe", "deadwood", "apron", "stemson", "keelson", "futtock", "loft", "vault", "keel", "rabbet", "balk", "return", "turn", "hook", "pause", "conveyor", "slide", "garboard", "stealer", "bias", "cant", "strake", "wale", "shunt", "sheer", "sling", "bridge", "chute"]:
+			var swapped: Dictionary = Sim.run(_by_id(id), _swap(_by_id(id), "hitching", kind))
+			_check(not bool(swapped["success"]), "route %d fails if the hitching is a %s" % [id, kind])
+		var omitted: Array = []
+		for block in _by_id(id)["reference"]:
+			if str(block["type"]) != "hitching":
+				omitted.append(block)
+		_check(not bool(Sim.run(_by_id(id), omitted)["success"]), "route %d fails if the hitching is missing" % id)
+
+	var lesson: Dictionary = Sim.run(_by_id(562), _by_id(562)["reference"])
+	_check(_at(_frame(lesson, 2), 2, 1) and _dir_at(_frame(lesson, 2), 2, 1) == 0, "route 562 starts the parcel facing east on the hitching")
+	_check(_at(_frame(lesson, 3), 2, 1) and _dir_at(_frame(lesson, 3), 2, 1) == 0, "route 562 keeps the parcel facing east without moving it")
+	_check(_at(_frame(lesson, 4), 60, 1) and _dir_at(_frame(lesson, 4), 60, 1) == 0, "route 562 jumps fifty-eight cells east and still faces east")
+	var lesson_entered := false
+	for frame in lesson["frames"]:
+		if _at(frame, 3, 1) or _at(frame, 4, 1) or _at(frame, 5, 1) or _at(frame, 6, 1) or _at(frame, 7, 1) or _at(frame, 8, 1) or _at(frame, 9, 1) or _at(frame, 10, 1) or _at(frame, 11, 1) or _at(frame, 12, 1) or _at(frame, 13, 1) or _at(frame, 14, 1) or _at(frame, 15, 1) or _at(frame, 16, 1) or _at(frame, 17, 1) or _at(frame, 18, 1) or _at(frame, 19, 1) or _at(frame, 20, 1) or _at(frame, 21, 1) or _at(frame, 22, 1) or _at(frame, 23, 1) or _at(frame, 24, 1) or _at(frame, 25, 1) or _at(frame, 26, 1) or _at(frame, 27, 1) or _at(frame, 28, 1) or _at(frame, 29, 1) or _at(frame, 30, 1) or _at(frame, 31, 1) or _at(frame, 32, 1) or _at(frame, 33, 1) or _at(frame, 34, 1) or _at(frame, 35, 1) or _at(frame, 36, 1) or _at(frame, 37, 1) or _at(frame, 38, 1) or _at(frame, 39, 1) or _at(frame, 40, 1) or _at(frame, 41, 1) or _at(frame, 42, 1) or _at(frame, 43, 1) or _at(frame, 44, 1) or _at(frame, 45, 1) or _at(frame, 46, 1) or _at(frame, 47, 1) or _at(frame, 48, 1) or _at(frame, 49, 1) or _at(frame, 50, 1) or _at(frame, 51, 1) or _at(frame, 52, 1) or _at(frame, 53, 1) or _at(frame, 54, 1) or _at(frame, 55, 1) or _at(frame, 56, 1) or _at(frame, 57, 1) or _at(frame, 58, 1) or _at(frame, 59, 1):
+			lesson_entered = true
+	_check(not lesson_entered, "route 562 does not enter the cells in front")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "grafting"))["reason"]) == "stuck", "route 562's grafting lands on the last brick")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "keckling"))["reason"]) == "stuck", "route 562's keckling lands two cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "parceling"))["reason"]) == "stuck", "route 562's parceling lands three cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "worming"))["reason"]) == "stuck", "route 562's worming lands four cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "racking"))["reason"]) == "stuck", "route 562's racking lands five cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "serving"))["reason"]) == "stuck", "route 562's serving lands six cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "whipping"))["reason"]) == "stuck", "route 562's whipping lands seven cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "seizing"))["reason"]) == "stuck", "route 562's seizing lands eight cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "gasket"))["reason"]) == "stuck", "route 562's gasket lands nine cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "mouse"))["reason"]) == "stuck", "route 562's mouse lands ten cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "strop"))["reason"]) == "stuck", "route 562's strop lands eleven cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "lizard"))["reason"]) == "stuck", "route 562's lizard lands twelve cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "thimble"))["reason"]) == "stuck", "route 562's thimble lands thirteen cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "deadeye"))["reason"]) == "stuck", "route 562's deadeye lands fourteen cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "shackle"))["reason"]) == "stuck", "route 562's shackle lands fifteen cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "becket"))["reason"]) == "stuck", "route 562's becket lands sixteen cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "snubber"))["reason"]) == "stuck", "route 562's snubber lands seventeen cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "pawl"))["reason"]) == "stuck", "route 562's pawl lands eighteen cells short")
+	_check(str(Sim.run(_by_id(562), _swap(_by_id(562), "hitching", "fairlead"))["reason"]) == "stuck", "route 562's fairlead lands nineteen cells short")
+
+	var let_hitching: Dictionary = Sim.run(_by_id(563), _by_id(563)["reference"])
+	_check(_color_at(_frame(let_hitching, 4), 2, 1) == "red" and _dir_at(_frame(let_hitching, 4), 2, 1) == 0 and _color_at(_frame(let_hitching, 4), 60, 1) == "blue", "route 563 holds red while blue stands on the landing")
+	_check(_color_at(_frame(let_hitching, 5), 60, 1) == "red" and _dir_at(_frame(let_hitching, 5), 60, 1) == 0 and _frame(let_hitching, 5).get("delivered", []).size() == 1, "route 563 jumps once the landing is free and still faces east")
+
+	var counted: Dictionary = Sim.run(_by_id(564), _by_id(564)["reference"])
+	_check(str(counted["delivered"][0]["color"]) == "blue" and int(counted["delivered"][0]["count"]) == 1, "route 564 delivers blue count 1")
+	_check(str(counted["delivered"][1]["color"]) == "red" and int(counted["delivered"][1]["count"]) == 2, "route 564 delivers red count 2")
+	_check(_color_at(_frame(counted, 3), 59, 1) == "red" and _dir_at(_frame(counted, 3), 59, 1) == 0, "route 564 jumps fifty-eight cells east and still faces east")
+	_check(_color_at(_frame(counted, 6), 61, 1) == "red" and _count_at(_frame(counted, 6), 61, 1) == 2, "route 564's counter stamps 2")
+
+	var clear: Dictionary = Sim.run(_by_id(565), _by_id(565)["reference"])
+	_check(_at(_frame(clear, 2), 1, 1) and _dir_at(_frame(clear, 2), 1, 1) == 0, "route 565 waits facing east")
+	_check(_at(_frame(clear, 3), 59, 1) and _dir_at(_frame(clear, 3), 59, 1) == 0, "route 565 lands fifty-eight cells east and still faces east")
+	var brick_entered := false
+	for frame in clear["frames"]:
+		if _at(frame, 2, 1) or _at(frame, 3, 1) or _at(frame, 4, 1) or _at(frame, 5, 1) or _at(frame, 6, 1) or _at(frame, 7, 1) or _at(frame, 8, 1) or _at(frame, 9, 1) or _at(frame, 10, 1) or _at(frame, 11, 1) or _at(frame, 12, 1) or _at(frame, 13, 1) or _at(frame, 14, 1) or _at(frame, 15, 1) or _at(frame, 16, 1) or _at(frame, 17, 1) or _at(frame, 18, 1) or _at(frame, 19, 1) or _at(frame, 20, 1) or _at(frame, 21, 1) or _at(frame, 22, 1) or _at(frame, 23, 1) or _at(frame, 24, 1) or _at(frame, 25, 1) or _at(frame, 26, 1) or _at(frame, 27, 1) or _at(frame, 28, 1) or _at(frame, 29, 1) or _at(frame, 30, 1) or _at(frame, 31, 1) or _at(frame, 32, 1) or _at(frame, 33, 1) or _at(frame, 34, 1) or _at(frame, 35, 1) or _at(frame, 36, 1) or _at(frame, 37, 1) or _at(frame, 38, 1) or _at(frame, 39, 1) or _at(frame, 40, 1) or _at(frame, 41, 1) or _at(frame, 42, 1) or _at(frame, 43, 1) or _at(frame, 44, 1) or _at(frame, 45, 1) or _at(frame, 46, 1) or _at(frame, 47, 1) or _at(frame, 48, 1) or _at(frame, 49, 1) or _at(frame, 50, 1) or _at(frame, 51, 1) or _at(frame, 52, 1) or _at(frame, 53, 1) or _at(frame, 54, 1) or _at(frame, 55, 1) or _at(frame, 56, 1) or _at(frame, 57, 1) or _at(frame, 58, 1):
+			brick_entered = true
+	_check(not brick_entered, "route 565 does not enter any brick")
+	_check(str(Sim.run(_by_id(565), _swap(_by_id(565), "hitching", "grafting"))["reason"]) == "stuck", "route 565's grafting tries to land on the last brick")
+	_check(str(Sim.run(_by_id(565), _swap(_by_id(565), "hitching", "pause"))["reason"]) == "stuck", "route 565's pause tries to enter the first brick")
+
+	var paired: Dictionary = Sim.run(_by_id(566), _by_id(566)["reference"])
+	_check(_color_at(_frame(paired, 2), 1, 61) == "red" and _dir_at(_frame(paired, 2), 1, 61) == 0, "route 566 holds the east-facing parcel")
+	_check(_color_at(_frame(paired, 4), 60, 2) == "blue" and _dir_at(_frame(paired, 4), 60, 2) == 1, "route 566 holds the south-facing parcel")
+	_check(_frame(paired, 5).get("delivered", []).size() == 1 and str(_frame(paired, 5)["delivered"][0]["color"]) == "red", "route 566 delivers the east-facing parcel first")
+	_check(int(paired["cycles"]) == 7, "route 566 delivers the south-facing parcel second")
+	for cell in [Vector2i(1, 61), Vector2i(60, 2)]:
+		for kind in ["grafting", "keckling", "parceling", "worming", "racking", "serving", "whipping", "seizing", "gasket", "mouse", "strop", "lizard", "thimble", "deadeye", "shackle", "becket", "snubber", "pawl", "fairlead"]:
+			var one: Dictionary = Sim.run(_by_id(566), _swap_cell(_by_id(566), cell.x, cell.y, kind))
+			_check(not bool(one["success"]), "route 566 misses the dock if the hitching at %d,%d is a %s" % [cell.x, cell.y, kind])
+
+	var second: Dictionary = Sim.run(_by_id(567), _by_id(567)["reference"])
+	_check(_at(_frame(second, 2), 1, 59) and _dir_at(_frame(second, 2), 1, 59) == 0, "route 567 waits on the first hitching facing east")
+	_check(_at(_frame(second, 3), 59, 59) and _dir_at(_frame(second, 3), 59, 59) == 0, "route 567 jumps fifty-eight cells forward and still faces east")
+	_check(_at(_frame(second, 5), 59, 58) and _dir_at(_frame(second, 5), 59, 58) == 3, "route 567 reaches the second hitching facing north")
+	_check(_at(_frame(second, 6), 59, 58) and _dir_at(_frame(second, 6), 59, 58) == 3, "route 567 waits on the second hitching facing north")
+	_check(int(second["cycles"]) == 7, "route 567 jumps fifty-eight cells forward on the new facing")
+	_check(not bool(Sim.run(_by_id(567), _omit_cell(_by_id(567), 1, 59))["success"]), "route 567 fails without the first hitching")
+	_check(not bool(Sim.run(_by_id(567), _omit_cell(_by_id(567), 59, 58))["success"]), "route 567 fails without the second hitching")
+	for cell in [Vector2i(1, 59), Vector2i(59, 58)]:
+		for kind in ["grafting", "keckling", "parceling", "worming", "racking", "serving", "whipping", "seizing", "gasket", "mouse", "strop", "lizard", "thimble", "deadeye", "shackle", "becket", "snubber", "pawl", "fairlead"]:
+			var missed: Dictionary = Sim.run(_by_id(567), _swap_cell(_by_id(567), cell.x, cell.y, kind))
+			_check(not bool(missed["success"]), "route 567 misses the dock if the hitching at %d,%d is a %s" % [cell.x, cell.y, kind])
+
+	var night: Dictionary = Sim.run(_by_id(568), _by_id(568)["reference"])
+	_check(int(night["cycles"]) < 250, "route 568 finishes before tick 250")
+	_check(str(night["delivered"][0]["color"]) == "red" and int(night["delivered"][0]["count"]) == 1, "route 568 stamps red 1")
+	_check(str(night["delivered"][1]["color"]) == "yellow" and int(night["delivered"][1]["count"]) == 2, "route 568 stamps yellow 2")
+	_check(str(night["delivered"][2]["color"]) == "blue" and int(night["delivered"][2]["count"]) == 3, "route 568 stamps blue 3")
+	_check(_color_at(_frame(night, 6), 3, 3) == "red" and _dir_at(_frame(night, 6), 3, 3) == 0, "route 568 holds red facing east")
+	_check(_color_at(_frame(night, 8), 61, 3) == "red" and _dir_at(_frame(night, 8), 61, 3) == 0, "route 568 jumps red fifty-eight cells east and leaves it facing east")
+	_check(_color_at(_frame(night, 10), 62, 3) == "red" and _dir_at(_frame(night, 10), 62, 3) == 0 and _count_at(_frame(night, 10), 62, 3) == 0, "route 568 reaches the counter still facing east")
+	var night_entered := false
+	for frame in night["frames"]:
+		if _color_at(frame, 4, 3) == "red" or _color_at(frame, 5, 3) == "red" or _color_at(frame, 6, 3) == "red" or _color_at(frame, 7, 3) == "red" or _color_at(frame, 8, 3) == "red" or _color_at(frame, 9, 3) == "red" or _color_at(frame, 10, 3) == "red" or _color_at(frame, 11, 3) == "red" or _color_at(frame, 12, 3) == "red" or _color_at(frame, 13, 3) == "red" or _color_at(frame, 14, 3) == "red" or _color_at(frame, 15, 3) == "red" or _color_at(frame, 16, 3) == "red" or _color_at(frame, 17, 3) == "red" or _color_at(frame, 18, 3) == "red" or _color_at(frame, 19, 3) == "red" or _color_at(frame, 20, 3) == "red" or _color_at(frame, 21, 3) == "red" or _color_at(frame, 22, 3) == "red" or _color_at(frame, 23, 3) == "red" or _color_at(frame, 24, 3) == "red" or _color_at(frame, 25, 3) == "red" or _color_at(frame, 26, 3) == "red" or _color_at(frame, 27, 3) == "red" or _color_at(frame, 28, 3) == "red" or _color_at(frame, 29, 3) == "red" or _color_at(frame, 30, 3) == "red" or _color_at(frame, 31, 3) == "red" or _color_at(frame, 32, 3) == "red" or _color_at(frame, 33, 3) == "red" or _color_at(frame, 34, 3) == "red" or _color_at(frame, 35, 3) == "red" or _color_at(frame, 36, 3) == "red" or _color_at(frame, 37, 3) == "red" or _color_at(frame, 38, 3) == "red" or _color_at(frame, 39, 3) == "red" or _color_at(frame, 40, 3) == "red" or _color_at(frame, 41, 3) == "red" or _color_at(frame, 42, 3) == "red" or _color_at(frame, 43, 3) == "red" or _color_at(frame, 44, 3) == "red" or _color_at(frame, 45, 3) == "red" or _color_at(frame, 46, 3) == "red" or _color_at(frame, 47, 3) == "red" or _color_at(frame, 48, 3) == "red" or _color_at(frame, 49, 3) == "red" or _color_at(frame, 50, 3) == "red" or _color_at(frame, 51, 3) == "red" or _color_at(frame, 52, 3) == "red" or _color_at(frame, 53, 3) == "red" or _color_at(frame, 54, 3) == "red" or _color_at(frame, 55, 3) == "red" or _color_at(frame, 56, 3) == "red" or _color_at(frame, 57, 3) == "red" or _color_at(frame, 58, 3) == "red" or _color_at(frame, 59, 3) == "red" or _color_at(frame, 60, 3) == "red":
+			night_entered = true
+	_check(not night_entered, "route 568 does not enter the cells in front")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "grafting"))["success"]), "route 568's grafting misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "keckling"))["success"]), "route 568's keckling misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "parceling"))["success"]), "route 568's parceling misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "worming"))["success"]), "route 568's worming misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "racking"))["success"]), "route 568's racking misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "serving"))["success"]), "route 568's serving misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "whipping"))["success"]), "route 568's whipping misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "seizing"))["success"]), "route 568's seizing misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "gasket"))["success"]), "route 568's gasket misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "mouse"))["success"]), "route 568's mouse misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "strop"))["success"]), "route 568's strop misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "lizard"))["success"]), "route 568's lizard misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "thimble"))["success"]), "route 568's thimble misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "deadeye"))["success"]), "route 568's deadeye misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "shackle"))["success"]), "route 568's shackle misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "becket"))["success"]), "route 568's becket misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "snubber"))["success"]), "route 568's snubber misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "pawl"))["success"]), "route 568's pawl misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "hitching", "fairlead"))["success"]), "route 568's fairlead misses the pause")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "primer", "painter"))["success"]), "route 568 fails if blue is painted yellow")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "filter", "conveyor"))["success"]), "route 568 fails if red is not pulled ahead")
+	_check(not bool(Sim.run(_by_id(568), _swap(_by_id(568), "counter", "conveyor"))["success"]), "route 568 fails without the counter")
+
 func _ui_uses_simulated_par() -> void:
 	print("scoreboard ui")
 	var scene := load("res://scenes/main.tscn")
@@ -25654,12 +26075,12 @@ func _ui_uses_simulated_par() -> void:
 				routes += 1
 		if row.get_child_count() > 1:
 			width += float(row.get_theme_constant("separation")) * float(row.get_child_count() - 1)
-	_check(routes == 561, "all 561 routes are on the board")
+	_check(routes == 568, "all 568 routes are on the board")
 	print("    route row width ", width)
-	_check(width == 13612.0, "the route row minimum width is 13612 (%s)" % width)
-	_check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 13652, "the window is 13652 wide")
+	_check(width == 13788.0, "the route row minimum width is 13788 (%s)" % width)
+	_check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 13828, "the window is 13828 wide")
 	_check(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window is 720 tall")
-	_check(width + 40.0 == 13652.0, "the window keeps 20 pixels of spare on each side of the route row")
+	_check(width + 40.0 == 13828.0, "the window keeps 20 pixels of spare on each side of the route row")
 	_check(node.find_child("BuildingTwelveMark", true, false) != null, "building 12's mark stays on the route row")
 	_check(node.find_child("BuildingThirteenMark", true, false) != null, "the route row marks building 13")
 	node.select_puzzle(15)
@@ -30302,6 +30723,69 @@ func _ui_uses_simulated_par() -> void:
 				saw_keckling = true
 	_check(saw_grafting, "route 561 still offers the grafting")
 	_check(saw_keckling, "route 561 still offers the keckling")
+	node.select_puzzle(560)
+	var saw_hitching := false
+	if tools != null:
+		for child in tools.get_children():
+			if child.is_queued_for_deletion():
+				continue
+			if str(child.text).begins_with("Hitching"):
+				saw_hitching = true
+	_check(not saw_hitching, "route 561 keeps the hitching locked")
+	node.select_puzzle(561)
+	_check(building != null and building.text == "BUILDING 80", "route 562 opens building 80")
+	_check(node.find_child("BuildingEightyMark", true, false) != null, "the route row marks building 80")
+	_check(node.find_child("BuildingSeventyNineMark", true, false) != null, "building 79's mark stays beside building 80")
+	tools = node.find_child("ToolBox", true, false)
+	saw_hitching = false
+	saw_grafting = false
+	var hitching_button: Button = null
+	var grafting_again: Button = null
+	if tools != null:
+		for child in tools.get_children():
+			if child.is_queued_for_deletion():
+				continue
+			if str(child.text).begins_with("Hitching"):
+				saw_hitching = true
+				hitching_button = child
+			if str(child.text).begins_with("Grafting"):
+				saw_grafting = true
+				grafting_again = child
+	_check(saw_hitching, "route 562 offers the hitching")
+	_check(saw_grafting, "route 562 still offers the grafting")
+	if hitching_button != null:
+		_check(str(hitching_button.tooltip_text).begins_with("Waits one tick, then jumps a parcel fifty-eight cells forward"), "the hitching tooltip describes the fifty-eight-cell jump")
+		_check(str(hitching_button.text).begins_with("Hitching"), "the hitching button reads Hitching")
+		_check(node._tool_color("hitching") == Color("#6aca0a"), "the hitching is #6aca0a")
+		_check(node._tool_color("grafting") == Color("#6ada0a"), "the grafting stays #6ada0a")
+		_check(node._tool_color("keckling") == Color("#6aea0a"), "the keckling stays #6aea0a")
+		var hitching_rect: Rect2 = hitching_button.get_global_rect()
+		var hitching_view: Rect2 = node.get_viewport().get_visible_rect()
+		_check(hitching_rect.position.x >= hitching_view.position.x and hitching_rect.position.y >= hitching_view.position.y and hitching_rect.end.x <= hitching_view.end.x and hitching_rect.end.y <= hitching_view.end.y, "the hitching button is fully on screen")
+	if grafting_again != null:
+		var grafting_again_rect: Rect2 = grafting_again.get_global_rect()
+		var grafting_again_view: Rect2 = node.get_viewport().get_visible_rect()
+		_check(grafting_again_rect.position.x >= grafting_again_view.position.x and grafting_again_rect.position.y >= grafting_again_view.position.y and grafting_again_rect.end.x <= grafting_again_view.end.x and grafting_again_rect.end.y <= grafting_again_view.end.y, "the grafting button stays fully on screen")
+	var hitching_mark: Control = node.find_child("BuildingEightyMark", true, false)
+	if hitching_mark != null:
+		var hitching_mark_rect: Rect2 = hitching_mark.get_global_rect()
+		var hitching_mark_view: Rect2 = node.get_viewport().get_visible_rect()
+		_check(hitching_mark_rect.size.x > 1.0 and hitching_mark_rect.position.x >= hitching_mark_view.position.x and hitching_mark_rect.end.x <= hitching_mark_view.end.x and hitching_mark_rect.position.y >= hitching_mark_view.position.y and hitching_mark_rect.end.y <= hitching_mark_view.end.y, "the building 80 mark is fully on screen")
+	node.select_puzzle(567)
+	_check(building != null and building.text == "BUILDING 80", "route 568 stays in building 80")
+	tools = node.find_child("ToolBox", true, false)
+	saw_hitching = false
+	saw_grafting = false
+	if tools != null:
+		for child in tools.get_children():
+			if child.is_queued_for_deletion():
+				continue
+			if str(child.text).begins_with("Hitching"):
+				saw_hitching = true
+			if str(child.text).begins_with("Grafting"):
+				saw_grafting = true
+	_check(saw_hitching, "route 568 still offers the hitching")
+	_check(saw_grafting, "route 568 still offers the grafting")
 	node.select_puzzle(0)
 	node._unhandled_input(_key_press(KEY_8))
 	_check(int(node.get_puzzle()["id"]) == 8, "key 8 still selects route 8")
