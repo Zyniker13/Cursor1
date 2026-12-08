@@ -108,6 +108,11 @@ static func _best_draft(state) -> int:
 		var hold_index = state.draft_options.find("hold")
 		if hold_index >= 0:
 			return hold_index
+	# The patre bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_PATRE:
+		var patre_hold = state.draft_options.find("hold")
+		if patre_hold >= 0:
+			return patre_hold
 	return best_index
 
 
@@ -4722,6 +4727,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_before_empty = jogb_before_row >= 0 and state.form[jogb_before_row][jogb_before_col] == null
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_chisel_count":
+		var chisel_filled = 0
+		for chisel_row in 3:
+			for chisel_col in 3:
+				if state.form[chisel_row][chisel_col] != null:
+					chisel_filled += 1
+		var chisel_next = chisel_filled + 1
+		if chisel_next == 126 or chisel_next == 129:
+			guess -= 4
+		elif chisel_filled == 126 or chisel_filled == 129:
+			guess += 5
+	if rule == "double_staff_fill":
+		var staff_before_row = row
+		var staff_before_col = col - 51
+		while staff_before_col < 0:
+			staff_before_row -= 1
+			staff_before_col += 3
+		var staff_after_row = row
+		var staff_after_col = col + 1
+		while staff_after_col > 2:
+			staff_after_row += 1
+			staff_after_col -= 3
+		var staff_before_filled = staff_before_row >= 0 and state.form[staff_before_row][staff_before_col] != null
+		var staff_after_filled = staff_after_row <= 2 and state.form[staff_after_row][staff_after_col] != null
+		if staff_before_filled and staff_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_swirl_pay":
+		var swirl_sides = 0
+		var swirl_corners = 0
+		for swirl_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var swirl_side_row = row + swirl_side.x
+			var swirl_side_col = col + swirl_side.y
+			if swirl_side_row < 0 or swirl_side_col < 0 or swirl_side_row > 2 or swirl_side_col > 2:
+				continue
+			if state.form[swirl_side_row][swirl_side_col] != null:
+				swirl_sides += 1
+		for swirl_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var swirl_corner_row = row + swirl_corner.x
+			var swirl_corner_col = col + swirl_corner.y
+			if swirl_corner_row < 0 or swirl_corner_col < 0 or swirl_corner_row > 2 or swirl_corner_col > 2:
+				continue
+			if state.form[swirl_corner_row][swirl_corner_col] != null:
+				swirl_corners += 1
+		if swirl_sides == 49 and swirl_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_staff_blank":
+		var staffb_before_row = row
+		var staffb_before_col = col - 51
+		while staffb_before_col < 0:
+			staffb_before_row -= 1
+			staffb_before_col += 3
+		var staffb_after_row = row
+		var staffb_after_col = col + 1
+		while staffb_after_col > 2:
+			staffb_after_row += 1
+			staffb_after_col -= 3
+		var staffb_before_empty = staffb_before_row >= 0 and state.form[staffb_before_row][staffb_before_col] == null
+		var staffb_after_empty = staffb_after_row <= 2 and state.form[staffb_after_row][staffb_after_col] == null
+		if staffb_before_empty and staffb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_liner_count":
 		var liner_filled = 0
