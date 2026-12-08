@@ -8,9 +8,17 @@ const Rules = preload("res://rules/rules.gd")
 const WIDTH := 5
 const DEPTH := 4
 
+static var _facta_plan: Array = []
+static var _facta_planned := false
+static var _facta_orders_1: Array = []
+static var _facta_orders_2: Array = []
+static var _facta_orders_3: Array = []
+
 
 static func _width(state) -> int:
 	if state.shift == Rules.SHIFT_OMNIA and String(Rules.traveler(state)["rule"]) == "double_sima_fill":
+		return 8
+	if state.shift == Rules.SHIFT_FACTA and String(Rules.traveler(state)["rule"]) == "double_apophyge_fill":
 		return 8
 	return WIDTH
 
@@ -45,6 +53,13 @@ static func choose(state) -> Dictionary:
 		return {"type": "relic", "id": Rules.RELIC_DEEP_WELL}
 	if state.phase != "play":
 		return {"type": "end"}
+	if state.shift == Rules.SHIFT_FACTA and String(Rules.traveler(state)["rule"]) == "drop_if_tarlatan_count":
+		var facta_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if facta_fresh:
+			_facta_plan = _plan_facta_toll(state)
+			_facta_planned = true
+		if not _facta_plan.is_empty():
+			return _facta_plan.pop_front()
 	var best_action = {"type": "end"}
 	var best_score = _score(state)
 	var plays = _ranked_plays(state)
@@ -129,7 +144,260 @@ static func _best_draft(state) -> int:
 		var omnia_hold = state.draft_options.find("hold")
 		if omnia_hold >= 0:
 			return omnia_hold
+	# The facta bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_FACTA:
+		var facta_hold = state.draft_options.find("hold")
+		if facta_hold >= 0:
+			return facta_hold
 	return best_index
+
+
+static func _plan_facta_toll(state) -> Array:
+	var found = _search_facta(Rules.clone(state), 9)
+	return found["actions"]
+
+
+static func _search_facta(state, turns_left: int) -> Dictionary:
+	if state.phase != "play":
+		var score = int(state.progress)
+		if state.phase == "draft" or state.phase == "victory" or state.phase == "relic" or int(state.progress) >= int(Rules.traveler(state)["goal"]):
+			score = 100000 + int(state.progress)
+		return {"score": score, "actions": []}
+	if turns_left <= 0:
+		return {"score": int(state.progress), "actions": []}
+	var best_score = -1
+	var best_actions: Array = []
+	var turn_before = int(state.turn_number)
+	for actions in _facta_options(state):
+		var sim = Rules.clone(state)
+		var played: Array = []
+		var ok = true
+		for action in actions:
+			if not Rules.apply_action(sim, action):
+				ok = false
+				break
+			played.append(action.duplicate())
+			if sim.phase != "play" or int(sim.turn_number) != turn_before:
+				break
+		if not ok:
+			continue
+		if sim.phase == "play" and int(sim.turn_number) == turn_before:
+			if not Rules.apply_action(sim, {"type": "end"}):
+				continue
+			played.append({"type": "end"})
+		var future = _search_facta(sim, turns_left - 1)
+		if int(future["score"]) > best_score:
+			best_score = int(future["score"])
+			best_actions = played
+			for action in future["actions"]:
+				best_actions.append(action)
+			if best_score >= 100000:
+				break
+	if best_actions.is_empty():
+		return {"score": int(state.progress), "actions": [{"type": "end"}]}
+	return {"score": best_score, "actions": best_actions}
+
+
+static func _facta_options(state) -> Array:
+	var ids: Array = []
+	for index in state.hand.size():
+		ids.append(Rules.card_id_of(state, int(state.hand[index])))
+	var lane = int(Rules.traveler(state)["lane"])
+	var best_any = _best_facta_layout(ids, lane, -1)
+	var best_hold = _best_facta_layout(ids, lane, 1)
+	var best_save = _best_facta_layout(ids, lane, 0)
+	var layouts: Array = []
+	if int(best_any["score"]) >= 0:
+		layouts.append(best_any)
+	if int(best_hold["score"]) >= 0 and not _same_facta_layout(best_hold, best_any):
+		layouts.append(best_hold)
+	if int(best_save["score"]) >= 0 and not _same_facta_layout(best_save, best_any) and not _same_facta_layout(best_save, best_hold):
+		layouts.append(best_save)
+	var shuffle_turn = state.draw_pile.size() <= 3
+	var options: Array = []
+	var seen = {}
+	for layout in layouts:
+		var orders: Array = [_layout_picks(layout)]
+		if shuffle_turn:
+			orders = _facta_permutations(_layout_picks(layout))
+		for picks in orders:
+			var actions = _ordered_facta_actions(picks)
+			var key = _facta_action_key(actions)
+			if seen.has(key):
+				continue
+			seen[key] = true
+			options.append(actions)
+	return options
+
+
+static func _layout_picks(layout: Dictionary) -> Array:
+	var picks: Array = []
+	for pick in layout["picks"]:
+		picks.append(pick)
+	return picks
+
+
+static func _facta_action_key(actions: Array) -> String:
+	var key = ""
+	for action in actions:
+		key += "%d:%d:%d|" % [int(action["hand_index"]), int(action["row"]), int(action["col"])]
+	return key
+
+
+static func _facta_permutations(picks: Array) -> Array:
+	var found: Array = []
+	if picks.size() <= 1:
+		found.append(picks)
+		return found
+	if picks.size() == 2:
+		found.append([picks[0], picks[1]])
+		found.append([picks[1], picks[0]])
+		return found
+	for order in [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]:
+		found.append([picks[order[0]], picks[order[1]], picks[order[2]]])
+	return found
+
+
+static func _same_facta_layout(a: Dictionary, b: Dictionary) -> bool:
+	var left: Array = a["picks"]
+	var right: Array = b["picks"]
+	if left.size() != right.size():
+		return false
+	for i in left.size():
+		if int(left[i]["hand_index"]) != int(right[i]["hand_index"]):
+			return false
+		if int(left[i]["row"]) != int(right[i]["row"]):
+			return false
+		if int(left[i]["col"]) != int(right[i]["col"]):
+			return false
+	return true
+
+
+static func _ordered_facta_actions(picks: Array) -> Array:
+	var removed: Array = []
+	var actions: Array = []
+	for pick in picks:
+		var original = int(pick["hand_index"])
+		var shifted = original
+		for gone in removed:
+			if int(gone) < original:
+				shifted -= 1
+		actions.append({
+			"type": "play",
+			"hand_index": shifted,
+			"row": int(pick["row"]),
+			"col": int(pick["col"]),
+		})
+		removed.append(original)
+	return actions
+
+
+static func _layout_actions(layout: Dictionary) -> Array:
+	var ordered: Array = []
+	for pick in layout["picks"]:
+		ordered.append(pick)
+	for i in range(ordered.size()):
+		for j in range(i + 1, ordered.size()):
+			if int(ordered[j]["hand_index"]) > int(ordered[i]["hand_index"]):
+				var tmp = ordered[i]
+				ordered[i] = ordered[j]
+				ordered[j] = tmp
+	var actions: Array = []
+	for pick in ordered:
+		actions.append({
+			"type": "play",
+			"hand_index": int(pick["hand_index"]),
+			"row": int(pick["row"]),
+			"col": int(pick["col"]),
+		})
+	return actions
+
+
+static func _best_facta_layout(ids: Array, lane: int, mode: int) -> Dictionary:
+	var best_rank = -1
+	var best_picks: Array = []
+	var n = ids.size()
+	for count in [3, 2, 1]:
+		if count > n:
+			continue
+		for combo in _facta_combinations(n, count):
+			var holds_card = false
+			for index in combo:
+				if String(ids[int(index)]) == "hold":
+					holds_card = true
+			if mode == 0 and holds_card:
+				continue
+			if mode == 1 and not holds_card:
+				continue
+			for order in _facta_cell_orders(count):
+				var occupied = {}
+				for cell in order:
+					occupied[int(cell)] = true
+				var score = 0
+				var delays = false
+				for k in count:
+					var row = int(int(order[k]) / 3)
+					var col = int(order[k]) % 3
+					var card_id = String(ids[int(combo[k])])
+					if card_id == "duty":
+						score += 4 if row == 2 else 2
+					elif card_id == "surcharge":
+						score += 5 if row > 0 and occupied.has((row - 1) * 3 + col) else 2
+					elif card_id == "entry_mark":
+						score += 2
+					else:
+						score += 1
+					if card_id == "hold" and col == lane:
+						delays = true
+				if mode == 1 and not delays:
+					continue
+				var rank = score * 100 + (10 if delays else 0) + count
+				if rank > best_rank:
+					best_rank = rank
+					best_picks = []
+					for k in count:
+						best_picks.append({
+							"hand_index": int(combo[k]),
+							"row": int(int(order[k]) / 3),
+							"col": int(order[k]) % 3,
+						})
+	return {"score": best_rank, "picks": best_picks}
+
+
+static func _facta_combinations(n: int, count: int) -> Array:
+	var found: Array = []
+	if count == 1:
+		for i in n:
+			found.append([i])
+	elif count == 2:
+		for i in n:
+			for j in range(i + 1, n):
+				found.append([i, j])
+	else:
+		for i in n:
+			for j in range(i + 1, n):
+				for k in range(j + 1, n):
+					found.append([i, j, k])
+	return found
+
+
+static func _facta_cell_orders(count: int) -> Array:
+	if _facta_orders_1.is_empty():
+		for a in 9:
+			_facta_orders_1.append([a])
+			for b in 9:
+				if b == a:
+					continue
+				_facta_orders_2.append([a, b])
+				for c in 9:
+					if c == a or c == b:
+						continue
+					_facta_orders_3.append([a, b, c])
+	if count == 1:
+		return _facta_orders_1
+	if count == 2:
+		return _facta_orders_2
+	return _facta_orders_3
 
 
 static func _ranked_plays(state) -> Array:
@@ -188,7 +456,7 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		"entry_mark", "ripple":
 			guess = 2
 		"hold":
-			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA) and col == int(Rules.traveler(state)["lane"]):
+			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA) and col == int(Rules.traveler(state)["lane"]):
 				guess = 8
 		"visa_dot":
 			guess = 3
@@ -4746,6 +5014,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_before_empty = jogb_before_row >= 0 and state.form[jogb_before_row][jogb_before_col] == null
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_tarlatan_count":
+		var tarlatan_filled = 0
+		for tarlatan_row in 3:
+			for tarlatan_col in 3:
+				if state.form[tarlatan_row][tarlatan_col] != null:
+					tarlatan_filled += 1
+		var tarlatan_next = tarlatan_filled + 1
+		if tarlatan_next == 138 or tarlatan_next == 141:
+			guess -= 4
+		elif tarlatan_filled == 138 or tarlatan_filled == 141:
+			guess += 5
+	if rule == "double_apophyge_fill":
+		var apophyge_before_row = row
+		var apophyge_before_col = col - 54
+		while apophyge_before_col < 0:
+			apophyge_before_row -= 1
+			apophyge_before_col += 3
+		var apophyge_after_row = row
+		var apophyge_after_col = col + 1
+		while apophyge_after_col > 2:
+			apophyge_after_row += 1
+			apophyge_after_col -= 3
+		var apophyge_before_filled = apophyge_before_row >= 0 and state.form[apophyge_before_row][apophyge_before_col] != null
+		var apophyge_after_filled = apophyge_after_row <= 2 and state.form[apophyge_after_row][apophyge_after_col] != null
+		if apophyge_before_filled and apophyge_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_vintage_pay":
+		var vintage_sides = 0
+		var vintage_corners = 0
+		for vintage_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var vintage_side_row = row + vintage_side.x
+			var vintage_side_col = col + vintage_side.y
+			if vintage_side_row < 0 or vintage_side_col < 0 or vintage_side_row > 2 or vintage_side_col > 2:
+				continue
+			if state.form[vintage_side_row][vintage_side_col] != null:
+				vintage_sides += 1
+		for vintage_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var vintage_corner_row = row + vintage_corner.x
+			var vintage_corner_col = col + vintage_corner.y
+			if vintage_corner_row < 0 or vintage_corner_col < 0 or vintage_corner_row > 2 or vintage_corner_col > 2:
+				continue
+			if state.form[vintage_corner_row][vintage_corner_col] != null:
+				vintage_corners += 1
+		if vintage_sides == 52 and vintage_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_apophyge_blank":
+		var apophygeb_before_row = row
+		var apophygeb_before_col = col - 54
+		while apophygeb_before_col < 0:
+			apophygeb_before_row -= 1
+			apophygeb_before_col += 3
+		var apophygeb_after_row = row
+		var apophygeb_after_col = col + 1
+		while apophygeb_after_col > 2:
+			apophygeb_after_row += 1
+			apophygeb_after_col -= 3
+		var apophygeb_before_empty = apophygeb_before_row >= 0 and state.form[apophygeb_before_row][apophygeb_before_col] == null
+		var apophygeb_after_empty = apophygeb_after_row <= 2 and state.form[apophygeb_after_row][apophygeb_after_col] == null
+		if apophygeb_before_empty and apophygeb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_stylus_count":
 		var stylus_filled = 0
