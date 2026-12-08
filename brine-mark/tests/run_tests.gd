@@ -57,6 +57,7 @@ func _initialize() -> void:
 	_test_gyron(errors)
 	_test_pile(errors)
 	_test_fess(errors)
+	_test_chief(errors)
 	_test_determinism(errors)
 	_test_population(errors)
 	_test_no_select_ant(errors)
@@ -130,7 +131,7 @@ func _test_determinism(errors: Array) -> void:
 	var plans := _plans(errors)
 	if plans.is_empty():
 		return
-	for plan_name in ["winning", "all_rake", "dry_pans", "continued", "late_pans", "no_crib", "carted", "late_crib", "dry_crib", "no_ship", "shipped", "late_ship", "dry_ship", "no_stall", "sold", "late_sold", "dry_sold", "no_yard", "banked", "late_banked", "dry_banked", "no_bunk", "hired", "late_hired", "dry_hired", "no_loft", "lofted", "late_lofted", "dry_lofted", "no_gate", "gated", "late_gated", "dry_gated", "no_wage", "paid", "late_paid", "dry_paid", "no_relief", "posted", "late_posted", "dry_posted", "no_watch", "stood", "late_stood", "dry_stood", "watch_only", "no_lamp", "lit", "late_lit", "dry_lit", "lamp_only", "no_bell", "rung", "late_rung", "dry_rung", "bell_only", "no_horn", "sounded", "late_sounded", "dry_sounded", "horn_only", "no_flag", "raised", "late_raised", "dry_raised", "flag_only", "no_banner", "hoisted", "late_hoisted", "dry_hoisted", "banner_only", "no_pennant", "flown", "late_flown", "dry_flown", "pennant_only", "no_standard", "carried", "late_carried", "dry_carried", "standard_only", "no_jack", "shown", "late_shown", "dry_shown", "jack_only", "no_ensign", "broken", "late_broken", "dry_broken", "ensign_only", "no_burgee", "struck", "late_struck", "dry_struck", "burgee_only", "no_cornet", "dipped", "late_dipped", "dry_dipped", "cornet_only", "no_guidon", "saluted", "late_saluted", "dry_saluted", "guidon_only", "no_fanion", "presented", "late_presented", "dry_presented", "fanion_only", "furled", "late_furled", "dry_furled", "pennon_only", "gonfalon", "late_gonfalon", "dry_gonfalon", "gonfalon_only", "oriflamme", "late_oriflamme", "dry_oriflamme", "oriflamme_only", "vexillum", "late_vexillum", "dry_vexillum", "vexillum_only", "labarum", "late_labarum", "dry_labarum", "labarum_only", "signum", "late_signum", "dry_signum", "signum_only", "streamer", "late_streamer", "dry_streamer", "streamer_only", "bannerol", "late_bannerol", "dry_bannerol", "bannerol_only", "pendant", "late_pendant", "dry_pendant", "pendant_only", "wheft", "late_wheft", "dry_wheft", "wheft_only", "ancient", "late_ancient", "dry_ancient", "ancient_only", "gonfanon", "late_gonfanon", "dry_gonfanon", "gonfanon_only", "colour", "late_colour", "dry_colour", "colour_only", "banneret", "late_banneret", "dry_banneret", "banneret_only", "pavilion", "late_pavilion", "dry_pavilion", "pavilion_only", "banderole", "late_banderole", "dry_banderole", "banderole_only", "swallowtail", "late_swallowtail", "dry_swallowtail", "swallowtail_only", "pennoncel", "late_pennoncel", "dry_pennoncel", "pennoncel_only", "gyron", "late_gyron", "dry_gyron", "gyron_only", "pile", "late_pile", "dry_pile", "pile_only", "fess", "late_fess", "dry_fess", "fess_only"]:
+	for plan_name in ["winning", "all_rake", "dry_pans", "continued", "late_pans", "no_crib", "carted", "late_crib", "dry_crib", "no_ship", "shipped", "late_ship", "dry_ship", "no_stall", "sold", "late_sold", "dry_sold", "no_yard", "banked", "late_banked", "dry_banked", "no_bunk", "hired", "late_hired", "dry_hired", "no_loft", "lofted", "late_lofted", "dry_lofted", "no_gate", "gated", "late_gated", "dry_gated", "no_wage", "paid", "late_paid", "dry_paid", "no_relief", "posted", "late_posted", "dry_posted", "no_watch", "stood", "late_stood", "dry_stood", "watch_only", "no_lamp", "lit", "late_lit", "dry_lit", "lamp_only", "no_bell", "rung", "late_rung", "dry_rung", "bell_only", "no_horn", "sounded", "late_sounded", "dry_sounded", "horn_only", "no_flag", "raised", "late_raised", "dry_raised", "flag_only", "no_banner", "hoisted", "late_hoisted", "dry_hoisted", "banner_only", "no_pennant", "flown", "late_flown", "dry_flown", "pennant_only", "no_standard", "carried", "late_carried", "dry_carried", "standard_only", "no_jack", "shown", "late_shown", "dry_shown", "jack_only", "no_ensign", "broken", "late_broken", "dry_broken", "ensign_only", "no_burgee", "struck", "late_struck", "dry_struck", "burgee_only", "no_cornet", "dipped", "late_dipped", "dry_dipped", "cornet_only", "no_guidon", "saluted", "late_saluted", "dry_saluted", "guidon_only", "no_fanion", "presented", "late_presented", "dry_presented", "fanion_only", "furled", "late_furled", "dry_furled", "pennon_only", "gonfalon", "late_gonfalon", "dry_gonfalon", "gonfalon_only", "oriflamme", "late_oriflamme", "dry_oriflamme", "oriflamme_only", "vexillum", "late_vexillum", "dry_vexillum", "vexillum_only", "labarum", "late_labarum", "dry_labarum", "labarum_only", "signum", "late_signum", "dry_signum", "signum_only", "streamer", "late_streamer", "dry_streamer", "streamer_only", "bannerol", "late_bannerol", "dry_bannerol", "bannerol_only", "pendant", "late_pendant", "dry_pendant", "pendant_only", "wheft", "late_wheft", "dry_wheft", "wheft_only", "ancient", "late_ancient", "dry_ancient", "ancient_only", "gonfanon", "late_gonfanon", "dry_gonfanon", "gonfanon_only", "colour", "late_colour", "dry_colour", "colour_only", "banneret", "late_banneret", "dry_banneret", "banneret_only", "pavilion", "late_pavilion", "dry_pavilion", "pavilion_only", "banderole", "late_banderole", "dry_banderole", "banderole_only", "swallowtail", "late_swallowtail", "dry_swallowtail", "swallowtail_only", "pennoncel", "late_pennoncel", "dry_pennoncel", "pennoncel_only", "gyron", "late_gyron", "dry_gyron", "gyron_only", "pile", "late_pile", "dry_pile", "pile_only", "fess", "late_fess", "dry_fess", "fess_only", "chief", "late_chief", "dry_chief", "chief_only"]:
 		var before := errors.size()
 		var first = _run_plan(plans, plan_name, errors)
 		var second = _run_plan(plans, plan_name, errors)
@@ -310,6 +311,10 @@ func _test_determinism(errors: Array) -> void:
 		if int(first.get_fess_tipped()) != int(second.get_fess_tipped()) or int(first.get_pile_left()) != int(second.get_pile_left()):
 			_fail(errors, "%s fess runs differed (%d untipped %d, and %d untipped %d)" % [
 				plan_name, first.get_fess_tipped(), first.get_pile_left(), second.get_fess_tipped(), second.get_pile_left(),
+			])
+		if int(first.get_chief_banded()) != int(second.get_chief_banded()) or int(first.get_fess_left()) != int(second.get_fess_left()):
+			_fail(errors, "%s chief runs differed (%d unbanded %d, and %d unbanded %d)" % [
+				plan_name, first.get_chief_banded(), first.get_fess_left(), second.get_chief_banded(), second.get_fess_left(),
 			])
 		if String(first.get_summary()) != String(second.get_summary()):
 			_fail(errors, "%s summaries differed" % plan_name)
@@ -1420,6 +1425,40 @@ func _test_scene_boots(errors: Array) -> void:
 	node._on_key(KEY_SPACE)
 	if int(node.sim.get_paint(14, -38)) != Sim.PILE:
 		_fail(errors, "the pile cell accepted a fess")
+	var chief_button: Button = null
+	fess_button = null
+	node._on_key(KEY_BACKSPACE)
+	if not String(node.mode_label.text).contains("Chief"):
+		_fail(errors, "chief mark was not named")
+	for entry in node.mode_buttons:
+		if int(entry["mode"]) == Sim.CHIEF:
+			chief_button = entry["button"]
+		elif int(entry["mode"]) == Sim.FESS:
+			fess_button = entry["button"]
+	if chief_button == null or fess_button == null:
+		_fail(errors, "chief button is missing beside the fess")
+	elif not String(chief_button.text).contains("Chief") or not String(fess_button.text).contains("Fess"):
+		_fail(errors, "chief button is not labeled beside the fess")
+	elif chief_button.get_parent() != fess_button.get_parent() or chief_button.get_index() != fess_button.get_index() + 1:
+		_fail(errors, "chief button does not sit beside the fess")
+	else:
+		var chief_style := chief_button.get_theme_stylebox("normal") as StyleBoxFlat
+		if chief_style == null or chief_style.get_border_width(SIDE_LEFT) != 3 or chief_style.border_color != Color("f0c14a"):
+			_fail(errors, "selected chief has no gold outline")
+	node._on_key(KEY_UP)
+	node._on_key(KEY_UP)
+	node._on_key(KEY_SPACE)
+	if int(node.sim.get_paint(14, -40)) != Sim.CHIEF:
+		_fail(errors, "keyboard cursor did not paint a chief at 14,-40")
+	node._on_key(KEY_BACKTAB)
+	node._on_key(KEY_SPACE)
+	if int(node.sim.get_paint(14, -40)) != Sim.CHIEF:
+		_fail(errors, "the chief cell accepted a fess")
+	node._on_key(KEY_DOWN)
+	node._on_key(KEY_BACKSPACE)
+	node._on_key(KEY_SPACE)
+	if int(node.sim.get_paint(14, -39)) != Sim.FESS:
+		_fail(errors, "the fess cell accepted a chief")
 	var season = node.find_child("SeasonNote", true, false)
 	if season == null or not String(season.text).to_lower().contains("pan"):
 		_fail(errors, "season note does not mention pans")
@@ -1602,6 +1641,10 @@ func _test_scene_boots(errors: Array) -> void:
 		_fail(errors, "rules text does not mention the fess")
 	if rules == null or not String(rules.text).to_lower().contains("tip one"):
 		_fail(errors, "rules text does not name the fess tip of one crowned hire")
+	if rules == null or not String(rules.text).to_lower().contains("chief"):
+		_fail(errors, "rules text does not mention the chief")
+	if rules == null or not String(rules.text).to_lower().contains("band one"):
+		_fail(errors, "rules text does not name the chief band of one tipped hire")
 	var hint = node.find_child("HintLine", true, false)
 	if hint == null or not String(hint.text).to_lower().contains("watch"):
 		_fail(errors, "hint line does not name the watch")
@@ -1679,14 +1722,16 @@ func _test_scene_boots(errors: Array) -> void:
 		_fail(errors, "hint's last line does not name the pile after the gyron: %s" % hint_last)
 	if hint_last.find("backtab fess") < hint_last.find("tab pile") or not hint_last.contains("backtab fess"):
 		_fail(errors, "hint's last line does not name the fess after the pile: %s" % hint_last)
-	if hint != null and (int(hint.position.y) != 2226 or int(hint.size.x) != 2289 or not hint.clip_contents):
+	if hint_last.find("backspace chief") < hint_last.find("backtab fess") or not hint_last.contains("backspace chief"):
+		_fail(errors, "hint's last line does not name the chief after the fess: %s" % hint_last)
+	if hint != null and (int(hint.position.y) != 2268 or int(hint.size.x) != 2404 or not hint.clip_contents):
 		_fail(errors, "hint line left its box (y %s w %s clip %s)" % [hint.position.y, hint.size.x, hint.clip_contents])
 	if hint == null or not String(hint.text).contains("\n"):
 		_fail(errors, "hint line is still one long line")
 	var panel = node.find_child("Panel", true, false)
 	if hint != null and panel != null and hint.position.x + hint.size.x > panel.position.x:
 		_fail(errors, "hint line runs under the side panel")
-	if hint != null and hint.position.y + hint.size.y > 2330.0:
+	if hint != null and hint.position.y + hint.size.y > 2372.0:
 		_fail(errors, "hint line continues past the window")
 	var map_bottom := 58.0 + float(Sim.GRID_H - Sim.GRID_NORTH) * 42.0
 	if hint != null and hint.position.y < map_bottom:
@@ -2248,10 +2293,23 @@ func _test_scene_boots(errors: Array) -> void:
 		_fail(errors, "fess countdown started at %d, expected %d" % [node.sim.get_ticks_until_rain(), Sim.FESS_TICK])
 	elif not String(node.season_label.text).to_lower().contains("fess"):
 		_fail(errors, "fess note does not mention the fess: %s" % node.season_label.text)
+	var spun_chief := 0
+	while int(node.sim.get_beat()) != Sim.CHIEFING and not node.sim.is_over() and spun_chief < int(Sim.FESS_TICK) + 2:
+		node.sim.tick()
+		spun_chief += 1
+	node._refresh()
+	if int(node.sim.get_beat()) != Sim.CHIEFING or node.sim.is_over():
+		_fail(errors, "the scene did not open the chief beat")
+	elif not String(node.rain_label.text).to_lower().contains("chief"):
+		_fail(errors, "chief countdown was not named: %s" % node.rain_label.text)
+	elif int(node.sim.get_ticks_until_rain()) != int(Sim.CHIEF_TICK):
+		_fail(errors, "chief countdown started at %d, expected %d" % [node.sim.get_ticks_until_rain(), Sim.CHIEF_TICK])
+	elif not String(node.season_label.text).to_lower().contains("chief"):
+		_fail(errors, "chief note does not mention the chief: %s" % node.season_label.text)
 	node._on_key(KEY_R)
-	if int(node.sim.get_paint(9, 5)) != Sim.EMPTY or int(node.sim.get_paint(8, 5)) != Sim.EMPTY or int(node.sim.get_paint(8, 6)) != Sim.EMPTY or int(node.sim.get_paint(7, 6)) != Sim.EMPTY or int(node.sim.get_paint(7, 5)) != Sim.EMPTY or int(node.sim.get_paint(7, 4)) != Sim.EMPTY or int(node.sim.get_paint(7, 3)) != Sim.EMPTY or int(node.sim.get_paint(7, 2)) != Sim.EMPTY or int(node.sim.get_paint(7, 1)) != Sim.EMPTY or int(node.sim.get_paint(7, 0)) != Sim.EMPTY or int(node.sim.get_paint(7, -1)) != Sim.EMPTY or int(node.sim.get_paint(7, -2)) != Sim.EMPTY or int(node.sim.get_paint(7, -3)) != Sim.EMPTY or int(node.sim.get_paint(7, -4)) != Sim.EMPTY or int(node.sim.get_paint(7, -5)) != Sim.EMPTY or int(node.sim.get_paint(7, -6)) != Sim.EMPTY or int(node.sim.get_paint(7, -7)) != Sim.EMPTY or int(node.sim.get_paint(14, -11)) != Sim.EMPTY or int(node.sim.get_paint(14, -12)) != Sim.EMPTY or int(node.sim.get_paint(14, -13)) != Sim.EMPTY or int(node.sim.get_paint(14, -14)) != Sim.EMPTY or int(node.sim.get_paint(14, -15)) != Sim.EMPTY or int(node.sim.get_paint(14, -16)) != Sim.EMPTY or int(node.sim.get_paint(14, -17)) != Sim.EMPTY or int(node.sim.get_paint(14, -18)) != Sim.EMPTY or int(node.sim.get_paint(14, -19)) != Sim.EMPTY or int(node.sim.get_paint(14, -20)) != Sim.EMPTY or int(node.sim.get_paint(14, -21)) != Sim.EMPTY or int(node.sim.get_paint(14, -22)) != Sim.EMPTY or int(node.sim.get_paint(14, -23)) != Sim.EMPTY or int(node.sim.get_paint(14, -24)) != Sim.EMPTY or int(node.sim.get_paint(14, -25)) != Sim.EMPTY or int(node.sim.get_paint(14, -26)) != Sim.EMPTY or int(node.sim.get_paint(14, -27)) != Sim.EMPTY or int(node.sim.get_paint(14, -28)) != Sim.EMPTY or int(node.sim.get_paint(14, -29)) != Sim.EMPTY or int(node.sim.get_paint(14, -30)) != Sim.EMPTY or int(node.sim.get_paint(14, -31)) != Sim.EMPTY or int(node.sim.get_paint(14, -32)) != Sim.EMPTY or int(node.sim.get_paint(14, -33)) != Sim.EMPTY or int(node.sim.get_paint(14, -34)) != Sim.EMPTY or int(node.sim.get_paint(14, -35)) != Sim.EMPTY or int(node.sim.get_paint(14, -36)) != Sim.EMPTY or int(node.sim.get_paint(14, -37)) != Sim.EMPTY or int(node.sim.get_paint(14, -38)) != Sim.EMPTY or int(node.sim.get_paint(14, -39)) != Sim.EMPTY:
+	if int(node.sim.get_paint(9, 5)) != Sim.EMPTY or int(node.sim.get_paint(8, 5)) != Sim.EMPTY or int(node.sim.get_paint(8, 6)) != Sim.EMPTY or int(node.sim.get_paint(7, 6)) != Sim.EMPTY or int(node.sim.get_paint(7, 5)) != Sim.EMPTY or int(node.sim.get_paint(7, 4)) != Sim.EMPTY or int(node.sim.get_paint(7, 3)) != Sim.EMPTY or int(node.sim.get_paint(7, 2)) != Sim.EMPTY or int(node.sim.get_paint(7, 1)) != Sim.EMPTY or int(node.sim.get_paint(7, 0)) != Sim.EMPTY or int(node.sim.get_paint(7, -1)) != Sim.EMPTY or int(node.sim.get_paint(7, -2)) != Sim.EMPTY or int(node.sim.get_paint(7, -3)) != Sim.EMPTY or int(node.sim.get_paint(7, -4)) != Sim.EMPTY or int(node.sim.get_paint(7, -5)) != Sim.EMPTY or int(node.sim.get_paint(7, -6)) != Sim.EMPTY or int(node.sim.get_paint(7, -7)) != Sim.EMPTY or int(node.sim.get_paint(14, -11)) != Sim.EMPTY or int(node.sim.get_paint(14, -12)) != Sim.EMPTY or int(node.sim.get_paint(14, -13)) != Sim.EMPTY or int(node.sim.get_paint(14, -14)) != Sim.EMPTY or int(node.sim.get_paint(14, -15)) != Sim.EMPTY or int(node.sim.get_paint(14, -16)) != Sim.EMPTY or int(node.sim.get_paint(14, -17)) != Sim.EMPTY or int(node.sim.get_paint(14, -18)) != Sim.EMPTY or int(node.sim.get_paint(14, -19)) != Sim.EMPTY or int(node.sim.get_paint(14, -20)) != Sim.EMPTY or int(node.sim.get_paint(14, -21)) != Sim.EMPTY or int(node.sim.get_paint(14, -22)) != Sim.EMPTY or int(node.sim.get_paint(14, -23)) != Sim.EMPTY or int(node.sim.get_paint(14, -24)) != Sim.EMPTY or int(node.sim.get_paint(14, -25)) != Sim.EMPTY or int(node.sim.get_paint(14, -26)) != Sim.EMPTY or int(node.sim.get_paint(14, -27)) != Sim.EMPTY or int(node.sim.get_paint(14, -28)) != Sim.EMPTY or int(node.sim.get_paint(14, -29)) != Sim.EMPTY or int(node.sim.get_paint(14, -30)) != Sim.EMPTY or int(node.sim.get_paint(14, -31)) != Sim.EMPTY or int(node.sim.get_paint(14, -32)) != Sim.EMPTY or int(node.sim.get_paint(14, -33)) != Sim.EMPTY or int(node.sim.get_paint(14, -34)) != Sim.EMPTY or int(node.sim.get_paint(14, -35)) != Sim.EMPTY or int(node.sim.get_paint(14, -36)) != Sim.EMPTY or int(node.sim.get_paint(14, -37)) != Sim.EMPTY or int(node.sim.get_paint(14, -38)) != Sim.EMPTY or int(node.sim.get_paint(14, -39)) != Sim.EMPTY or int(node.sim.get_paint(14, -40)) != Sim.EMPTY:
 		_fail(errors, "restart scenario did not clear the marks")
-	if int(node.sim.get_season()) != Sim.WET or int(node.sim.get_wet_haul()) != 0 or int(node.sim.get_beat()) != Sim.WET or int(node.sim.get_carted()) != 0 or int(node.sim.get_shipped()) != 0 or int(node.sim.get_coins()) != 0 or int(node.sim.get_banked()) != 0 or int(node.sim.get_hired()) != 0 or int(node.sim.get_lofted()) != 0 or int(node.sim.get_gated()) != 0 or int(node.sim.get_paid()) != 0 or int(node.sim.get_posted()) != 0 or int(node.sim.get_stood()) != 0 or int(node.sim.get_lit()) != 0 or int(node.sim.get_rung()) != 0 or int(node.sim.get_sounded()) != 0 or int(node.sim.get_raised()) != 0 or int(node.sim.get_hoisted()) != 0 or int(node.sim.get_flown()) != 0 or int(node.sim.get_carried()) != 0 or int(node.sim.get_shown()) != 0 or int(node.sim.get_broken()) != 0 or int(node.sim.get_struck()) != 0 or int(node.sim.get_dipped()) != 0 or int(node.sim.get_saluted()) != 0 or int(node.sim.get_presented()) != 0 or int(node.sim.get_furled()) != 0 or int(node.sim.get_gonfalon_dipped()) != 0 or int(node.sim.get_oriflamme_lowered()) != 0 or int(node.sim.get_vexillum_housed()) != 0 or int(node.sim.get_labarum_cased()) != 0 or int(node.sim.get_signum_sleeved()) != 0 or int(node.sim.get_streamer_rolled()) != 0 or int(node.sim.get_bannerol_bent()) != 0 or int(node.sim.get_pendant_stopped()) != 0 or int(node.sim.get_wheft_laced()) != 0 or int(node.sim.get_ancient_tailed()) != 0 or int(node.sim.get_gonfanon_hemmed()) != 0 or int(node.sim.get_colour_fringed()) != 0 or int(node.sim.get_banneret_tasseled()) != 0 or int(node.sim.get_pavilion_tufted()) != 0 or int(node.sim.get_banderole_corded()) != 0 or int(node.sim.get_swallowtail_braided()) != 0 or int(node.sim.get_pennoncel_crested()) != 0 or int(node.sim.get_gyron_plumed()) != 0 or int(node.sim.get_pile_crowned()) != 0 or int(node.sim.get_fess_tipped()) != 0:
+	if int(node.sim.get_season()) != Sim.WET or int(node.sim.get_wet_haul()) != 0 or int(node.sim.get_beat()) != Sim.WET or int(node.sim.get_carted()) != 0 or int(node.sim.get_shipped()) != 0 or int(node.sim.get_coins()) != 0 or int(node.sim.get_banked()) != 0 or int(node.sim.get_hired()) != 0 or int(node.sim.get_lofted()) != 0 or int(node.sim.get_gated()) != 0 or int(node.sim.get_paid()) != 0 or int(node.sim.get_posted()) != 0 or int(node.sim.get_stood()) != 0 or int(node.sim.get_lit()) != 0 or int(node.sim.get_rung()) != 0 or int(node.sim.get_sounded()) != 0 or int(node.sim.get_raised()) != 0 or int(node.sim.get_hoisted()) != 0 or int(node.sim.get_flown()) != 0 or int(node.sim.get_carried()) != 0 or int(node.sim.get_shown()) != 0 or int(node.sim.get_broken()) != 0 or int(node.sim.get_struck()) != 0 or int(node.sim.get_dipped()) != 0 or int(node.sim.get_saluted()) != 0 or int(node.sim.get_presented()) != 0 or int(node.sim.get_furled()) != 0 or int(node.sim.get_gonfalon_dipped()) != 0 or int(node.sim.get_oriflamme_lowered()) != 0 or int(node.sim.get_vexillum_housed()) != 0 or int(node.sim.get_labarum_cased()) != 0 or int(node.sim.get_signum_sleeved()) != 0 or int(node.sim.get_streamer_rolled()) != 0 or int(node.sim.get_bannerol_bent()) != 0 or int(node.sim.get_pendant_stopped()) != 0 or int(node.sim.get_wheft_laced()) != 0 or int(node.sim.get_ancient_tailed()) != 0 or int(node.sim.get_gonfanon_hemmed()) != 0 or int(node.sim.get_colour_fringed()) != 0 or int(node.sim.get_banneret_tasseled()) != 0 or int(node.sim.get_pavilion_tufted()) != 0 or int(node.sim.get_banderole_corded()) != 0 or int(node.sim.get_swallowtail_braided()) != 0 or int(node.sim.get_pennoncel_crested()) != 0 or int(node.sim.get_gyron_plumed()) != 0 or int(node.sim.get_pile_crowned()) != 0 or int(node.sim.get_fess_tipped()) != 0 or int(node.sim.get_chief_banded()) != 0:
 		_fail(errors, "restart scenario did not return to the wet season")
 	if int(node.sim.get_population()) > Sim.POP_CAP:
 		_fail(errors, "restart left the population over the cap")
@@ -4547,12 +4605,12 @@ func _test_lamp(errors: Array) -> void:
 	])
 
 
-func _assert_chain(sim, errors: Array, label: String, wet: int, stored: int, carted: int, shipped: int, coins: int, hired: int, yard: int, paid: int, posted: int, stood: int, lit: int, rung: int, sounded: int = 0, raised: int = 0, hoisted: int = 0, flown: int = 0, carried: int = 0, shown: int = 0, broken: int = 0, struck: int = 0, dipped: int = 0, saluted: int = 0, presented: int = 0, furled: int = 0, gonfalon: int = 0, oriflamme: int = 0, vexillum: int = 0, labarum: int = 0, signum: int = 0, streamer: int = 0, bannerol: int = 0, pendant: int = 0, wheft: int = 0, ancient: int = 0, gonfanon: int = 0, colour: int = 0, banneret: int = 0, pavilion: int = 0, banderole: int = 0, swallowtail: int = 0, pennoncel: int = 0, gyron: int = 0, pile: int = 0, fess: int = 0) -> void:
+func _assert_chain(sim, errors: Array, label: String, wet: int, stored: int, carted: int, shipped: int, coins: int, hired: int, yard: int, paid: int, posted: int, stood: int, lit: int, rung: int, sounded: int = 0, raised: int = 0, hoisted: int = 0, flown: int = 0, carried: int = 0, shown: int = 0, broken: int = 0, struck: int = 0, dipped: int = 0, saluted: int = 0, presented: int = 0, furled: int = 0, gonfalon: int = 0, oriflamme: int = 0, vexillum: int = 0, labarum: int = 0, signum: int = 0, streamer: int = 0, bannerol: int = 0, pendant: int = 0, wheft: int = 0, ancient: int = 0, gonfanon: int = 0, colour: int = 0, banneret: int = 0, pavilion: int = 0, banderole: int = 0, swallowtail: int = 0, pennoncel: int = 0, gyron: int = 0, pile: int = 0, fess: int = 0, chief: int = 0) -> void:
 	if sim == null:
 		_fail(errors, "%s did not run" % label)
 		return
-	if int(sim.get_wet_haul()) != wet or int(sim.get_stored_salt()) != stored or int(sim.get_carted()) != carted or int(sim.get_shipped()) != shipped or int(sim.get_coins()) != coins or int(sim.get_hired()) != hired or int(sim.get_yard_left()) != yard or int(sim.get_paid()) != paid or int(sim.get_posted()) != posted or int(sim.get_stood()) != stood or int(sim.get_lit()) != lit or int(sim.get_rung()) != rung or int(sim.get_sounded()) != sounded or int(sim.get_raised()) != raised or int(sim.get_hoisted()) != hoisted or int(sim.get_flown()) != flown or int(sim.get_carried()) != carried or int(sim.get_shown()) != shown or int(sim.get_broken()) != broken or int(sim.get_struck()) != struck or int(sim.get_dipped()) != dipped or int(sim.get_saluted()) != saluted or int(sim.get_presented()) != presented or int(sim.get_furled()) != furled or int(sim.get_gonfalon_dipped()) != gonfalon or int(sim.get_oriflamme_lowered()) != oriflamme or int(sim.get_vexillum_housed()) != vexillum or int(sim.get_labarum_cased()) != labarum or int(sim.get_signum_sleeved()) != signum or int(sim.get_streamer_rolled()) != streamer or int(sim.get_bannerol_bent()) != bannerol or int(sim.get_pendant_stopped()) != pendant or int(sim.get_wheft_laced()) != wheft or int(sim.get_ancient_tailed()) != ancient or int(sim.get_gonfanon_hemmed()) != gonfanon or int(sim.get_colour_fringed()) != colour or int(sim.get_banneret_tasseled()) != banneret or int(sim.get_pavilion_tufted()) != pavilion or int(sim.get_banderole_corded()) != banderole or int(sim.get_swallowtail_braided()) != swallowtail or int(sim.get_pennoncel_crested()) != pennoncel or int(sim.get_gyron_plumed()) != gyron or int(sim.get_pile_crowned()) != pile or int(sim.get_fess_tipped()) != fess:
-		_fail(errors, "%s changed (wet %d stored %d carted %d shipped %d coins %d hired %d yard %d paid %d posted %d stood %d lit %d rung %d sounded %d raised %d hoisted %d flown %d carried %d shown %d broken %d struck %d dipped %d saluted %d presented %d furled %d gonfalon %d oriflamme %d vexillum %d labarum %d signum %d streamer %d bannerol %d pendant %d wheft %d ancient %d gonfanon %d colour %d banneret %d pavilion %d banderole %d swallowtail %d pennoncel %d gyron %d pile %d fess %d)" % [label, sim.get_wet_haul(), sim.get_stored_salt(), sim.get_carted(), sim.get_shipped(), sim.get_coins(), sim.get_hired(), sim.get_yard_left(), sim.get_paid(), sim.get_posted(), sim.get_stood(), sim.get_lit(), sim.get_rung(), sim.get_sounded(), sim.get_raised(), sim.get_hoisted(), sim.get_flown(), sim.get_carried(), sim.get_shown(), sim.get_broken(), sim.get_struck(), sim.get_dipped(), sim.get_saluted(), sim.get_presented(), sim.get_furled(), sim.get_gonfalon_dipped(), sim.get_oriflamme_lowered(), sim.get_vexillum_housed(), sim.get_labarum_cased(), sim.get_signum_sleeved(), sim.get_streamer_rolled(), sim.get_bannerol_bent(), sim.get_pendant_stopped(), sim.get_wheft_laced(), sim.get_ancient_tailed(), sim.get_gonfanon_hemmed(), sim.get_colour_fringed(), sim.get_banneret_tasseled(), sim.get_pavilion_tufted(), sim.get_banderole_corded(), sim.get_swallowtail_braided(), sim.get_pennoncel_crested(), sim.get_gyron_plumed(), sim.get_pile_crowned(), sim.get_fess_tipped()])
+	if int(sim.get_wet_haul()) != wet or int(sim.get_stored_salt()) != stored or int(sim.get_carted()) != carted or int(sim.get_shipped()) != shipped or int(sim.get_coins()) != coins or int(sim.get_hired()) != hired or int(sim.get_yard_left()) != yard or int(sim.get_paid()) != paid or int(sim.get_posted()) != posted or int(sim.get_stood()) != stood or int(sim.get_lit()) != lit or int(sim.get_rung()) != rung or int(sim.get_sounded()) != sounded or int(sim.get_raised()) != raised or int(sim.get_hoisted()) != hoisted or int(sim.get_flown()) != flown or int(sim.get_carried()) != carried or int(sim.get_shown()) != shown or int(sim.get_broken()) != broken or int(sim.get_struck()) != struck or int(sim.get_dipped()) != dipped or int(sim.get_saluted()) != saluted or int(sim.get_presented()) != presented or int(sim.get_furled()) != furled or int(sim.get_gonfalon_dipped()) != gonfalon or int(sim.get_oriflamme_lowered()) != oriflamme or int(sim.get_vexillum_housed()) != vexillum or int(sim.get_labarum_cased()) != labarum or int(sim.get_signum_sleeved()) != signum or int(sim.get_streamer_rolled()) != streamer or int(sim.get_bannerol_bent()) != bannerol or int(sim.get_pendant_stopped()) != pendant or int(sim.get_wheft_laced()) != wheft or int(sim.get_ancient_tailed()) != ancient or int(sim.get_gonfanon_hemmed()) != gonfanon or int(sim.get_colour_fringed()) != colour or int(sim.get_banneret_tasseled()) != banneret or int(sim.get_pavilion_tufted()) != pavilion or int(sim.get_banderole_corded()) != banderole or int(sim.get_swallowtail_braided()) != swallowtail or int(sim.get_pennoncel_crested()) != pennoncel or int(sim.get_gyron_plumed()) != gyron or int(sim.get_pile_crowned()) != pile or int(sim.get_fess_tipped()) != fess or int(sim.get_chief_banded()) != chief:
+		_fail(errors, "%s changed (wet %d stored %d carted %d shipped %d coins %d hired %d yard %d paid %d posted %d stood %d lit %d rung %d sounded %d raised %d hoisted %d flown %d carried %d shown %d broken %d struck %d dipped %d saluted %d presented %d furled %d gonfalon %d oriflamme %d vexillum %d labarum %d signum %d streamer %d bannerol %d pendant %d wheft %d ancient %d gonfanon %d colour %d banneret %d pavilion %d banderole %d swallowtail %d pennoncel %d gyron %d pile %d fess %d chief %d)" % [label, sim.get_wet_haul(), sim.get_stored_salt(), sim.get_carted(), sim.get_shipped(), sim.get_coins(), sim.get_hired(), sim.get_yard_left(), sim.get_paid(), sim.get_posted(), sim.get_stood(), sim.get_lit(), sim.get_rung(), sim.get_sounded(), sim.get_raised(), sim.get_hoisted(), sim.get_flown(), sim.get_carried(), sim.get_shown(), sim.get_broken(), sim.get_struck(), sim.get_dipped(), sim.get_saluted(), sim.get_presented(), sim.get_furled(), sim.get_gonfalon_dipped(), sim.get_oriflamme_lowered(), sim.get_vexillum_housed(), sim.get_labarum_cased(), sim.get_signum_sleeved(), sim.get_streamer_rolled(), sim.get_bannerol_bent(), sim.get_pendant_stopped(), sim.get_wheft_laced(), sim.get_ancient_tailed(), sim.get_gonfanon_hemmed(), sim.get_colour_fringed(), sim.get_banneret_tasseled(), sim.get_pavilion_tufted(), sim.get_banderole_corded(), sim.get_swallowtail_braided(), sim.get_pennoncel_crested(), sim.get_gyron_plumed(), sim.get_pile_crowned(), sim.get_fess_tipped(), sim.get_chief_banded()])
 
 
 func _test_bell(errors: Array) -> void:
@@ -9720,7 +9778,7 @@ func _test_pile(errors: Array) -> void:
 func _test_fess(errors: Array) -> void:
 	if int(Sim.FESS_CAP) != 1 or int(Sim.FESS_TICK) != 100 or int(Sim.FESS) != 49:
 		_fail(errors, "fess constants drifted")
-	if int(Sim.GRID_NORTH) != -39:
+	if int(Sim.GRID_NORTH) > -39:
 		_fail(errors, "the map was not extended to the fess row (north %s)" % Sim.GRID_NORTH)
 	var fresh = Sim.new()
 	fresh.restart()
@@ -9877,6 +9935,173 @@ func _test_fess(errors: Array) -> void:
 	if not shore.is_over():
 		_fail(errors, "the fess beat did not end the scenario")
 	print("fess tipped %d left pile %d crowned %d; pile missed tipped %d crowned %d left %d; banderole missed tipped %d crowned %d corded %d; pavilion missed tipped %d crowned %d tufted %d; banneret missed tipped %d crowned %d tasseled %d; colour missed tipped %d crowned %d" % [tipped.get_fess_tipped(), tipped.get_pile_left(), tipped.get_pile_crowned(), kept.get_fess_tipped(), kept.get_pile_crowned(), kept.get_pile_left(), banderole_miss.get_fess_tipped(), banderole_miss.get_pile_crowned(), banderole_miss.get_banderole_corded(), pavilion_miss.get_fess_tipped(), pavilion_miss.get_pile_crowned(), pavilion_miss.get_pavilion_tufted(), banneret_miss.get_fess_tipped(), banneret_miss.get_pile_crowned(), banneret_miss.get_banneret_tasseled(), colour_miss.get_fess_tipped(), colour_miss.get_pile_crowned()])
+
+func _test_chief(errors: Array) -> void:
+	if int(Sim.CHIEF_CAP) != 1 or int(Sim.CHIEF_TICK) != 100 or int(Sim.CHIEF) != 50:
+		_fail(errors, "chief constants drifted")
+	if int(Sim.GRID_NORTH) != -40:
+		_fail(errors, "the map was not extended to the chief row (north %s)" % Sim.GRID_NORTH)
+	var fresh = Sim.new()
+	fresh.restart()
+	if not fresh.paint_cell(14, -40, Sim.CHIEF):
+		_fail(errors, "the chief cell rejected a chief")
+	if fresh.paint_cell(14, -40, Sim.FESS):
+		_fail(errors, "the chief cell accepted a fess")
+	if int(fresh.get_paint(14, -40)) != Sim.CHIEF:
+		_fail(errors, "a rejected fess erased the chief")
+	if not fresh.paint_cell(14, -39, Sim.FESS):
+		_fail(errors, "the fess cell rejected a fess")
+	if fresh.paint_cell(14, -39, Sim.CHIEF):
+		_fail(errors, "the fess cell accepted a chief")
+	if int(fresh.get_paint(14, -39)) != Sim.FESS:
+		_fail(errors, "a rejected chief erased the fess")
+	if fresh.paint_cell(14, -34, Sim.CHIEF):
+		_fail(errors, "the banderole cell accepted a chief")
+	if fresh.paint_cell(14, -33, Sim.CHIEF):
+		_fail(errors, "the pavilion cell accepted a chief")
+	if fresh.paint_cell(14, -32, Sim.CHIEF):
+		_fail(errors, "the banneret cell accepted a chief")
+	if fresh.paint_cell(14, -31, Sim.CHIEF):
+		_fail(errors, "the colour cell accepted a chief")
+	if fresh.paint_cell(Sim.COAST_X, -40, Sim.CHIEF):
+		_fail(errors, "the brine accepted a chief")
+	if fresh.paint_cell(Sim.ANTHILL.x, Sim.ANTHILL.y, Sim.CHIEF):
+		_fail(errors, "the anthill accepted a chief")
+	var plans := _plans(errors)
+	if plans.is_empty():
+		return
+	# Colour misses this beat because no banneret is painted, so the colour beat ends the scenario.
+	var colour_miss = _run_plan(plans, "colour", errors)
+	# Banneret misses this beat because no pavilion is painted, so the banneret beat ends the scenario.
+	var banneret_miss = _run_plan(plans, "banneret", errors)
+	# Pavilion misses this beat because no banderole is painted, so the pavilion beat ends the scenario.
+	var pavilion_miss = _run_plan(plans, "pavilion", errors)
+	# Banderole misses this beat because no swallowtail is painted, so the banderole beat ends the scenario.
+	var banderole_miss = _run_plan(plans, "banderole", errors)
+	# Fess misses this beat because no chief is painted, so the fess beat ends the scenario.
+	# Swallowtail misses because no pennoncel is painted, so the swallowtail beat ends the scenario.
+	var swallowtail_miss = _run_plan(plans, "swallowtail", errors)
+	var pennoncel_miss = _run_plan(plans, "pennoncel", errors)
+	var gyron_miss = _run_plan(plans, "gyron", errors)
+	var pile_miss = _run_plan(plans, "pile", errors)
+	var kept = _run_plan(plans, "fess", errors)
+	var banded = _run_plan(plans, "chief", errors)
+	var banded_again = _run_plan(plans, "chief", errors)
+	var late = _run_plan(plans, "late_chief", errors)
+	var dry_chief = _run_plan(plans, "dry_chief", errors)
+	var bare = _run_plan(plans, "chief_only", errors)
+	var no_tipped = _run_plan(plans, "fess_only", errors)
+	if colour_miss == null or banneret_miss == null or pavilion_miss == null or banderole_miss == null or swallowtail_miss == null or pennoncel_miss == null or gyron_miss == null or pile_miss == null or kept == null or banded == null or banded_again == null or late == null or dry_chief == null or bare == null or no_tipped == null:
+		return
+	if not colour_miss.is_over() or int(colour_miss.get_beat()) != Sim.COLOURING or int(colour_miss.get_chief_banded()) != 0 or int(colour_miss.get_gyron_plumed()) != 0 or int(colour_miss.get_fess_tipped()) != 0 or int(colour_miss.get_pile_crowned()) != 0 or int(colour_miss.get_banderole_corded()) != 0 or int(colour_miss.get_pavilion_tufted()) != 0 or int(colour_miss.get_banneret_tasseled()) != 0 or int(colour_miss.get_colour_left()) != 1 or int(colour_miss.get_colour_fringed()) != 1:
+		_fail(errors, "colour did not miss the chief (over %s beat %s banded %d tipped %d corded %d tufted %d tasseled %d fringed %d left %d)" % [colour_miss.is_over(), colour_miss.get_beat(), colour_miss.get_chief_banded(), colour_miss.get_fess_tipped(), colour_miss.get_banderole_corded(), colour_miss.get_pavilion_tufted(), colour_miss.get_banneret_tasseled(), colour_miss.get_colour_fringed(), colour_miss.get_colour_left()])
+	var colour_summary := String(colour_miss.get_summary())
+	if colour_summary.to_lower().contains("chief") or colour_summary.to_lower().contains("pile") or colour_summary.contains("Crowned") or colour_summary.to_lower().contains("fess") or colour_summary.contains("Plumed") or colour_summary.contains("Banded") or colour_summary.contains("Crested") or colour_summary.contains("Tipped") or colour_summary.contains("Braided") or colour_summary.contains("Corded") or colour_summary.contains("Tufted") or colour_summary.contains("Tasseled") or not colour_summary.contains("Fringed"):
+		_fail(errors, "colour summary reached a later beat: %s" % colour_summary)
+	if not banneret_miss.is_over() or int(banneret_miss.get_beat()) != Sim.BANNERETING or int(banneret_miss.get_chief_banded()) != 0 or int(banneret_miss.get_gyron_plumed()) != 0 or int(banneret_miss.get_fess_tipped()) != 0 or int(banneret_miss.get_pile_crowned()) != 0 or int(banneret_miss.get_banderole_corded()) != 0 or int(banneret_miss.get_pavilion_tufted()) != 0 or int(banneret_miss.get_banneret_left()) != 1 or int(banneret_miss.get_banneret_tasseled()) != 1:
+		_fail(errors, "banneret did not miss the chief (over %s beat %s banded %d tipped %d corded %d tufted %d tasseled %d left %d)" % [banneret_miss.is_over(), banneret_miss.get_beat(), banneret_miss.get_chief_banded(), banneret_miss.get_fess_tipped(), banneret_miss.get_banderole_corded(), banneret_miss.get_pavilion_tufted(), banneret_miss.get_banneret_tasseled(), banneret_miss.get_banneret_left()])
+	var banneret_summary := String(banneret_miss.get_summary())
+	if banneret_summary.to_lower().contains("chief") or banneret_summary.to_lower().contains("pile") or banneret_summary.contains("Crowned") or banneret_summary.to_lower().contains("fess") or banneret_summary.contains("Plumed") or banneret_summary.contains("Banded") or banneret_summary.contains("Crested") or banneret_summary.contains("Tipped") or banneret_summary.contains("Braided") or banneret_summary.contains("Corded") or banneret_summary.contains("Tufted") or not banneret_summary.contains("Tasseled 1 on the banneret"):
+		_fail(errors, "banneret summary reached a later beat: %s" % banneret_summary)
+	if not pavilion_miss.is_over() or int(pavilion_miss.get_beat()) != Sim.PAVILIONING or int(pavilion_miss.get_chief_banded()) != 0 or int(pavilion_miss.get_gyron_plumed()) != 0 or int(pavilion_miss.get_fess_tipped()) != 0 or int(pavilion_miss.get_pile_crowned()) != 0 or int(pavilion_miss.get_banderole_corded()) != 0 or int(pavilion_miss.get_pavilion_left()) != 1 or int(pavilion_miss.get_pavilion_tufted()) != 1 or int(pavilion_miss.get_banneret_left()) != 0 or int(pavilion_miss.get_banneret_tasseled()) != 1 or int(pavilion_miss.get_coins()) != 2997 or int(pavilion_miss.get_hired()) != 29 or int(pavilion_miss.get_yard_left()) != 57:
+		_fail(errors, "pavilion did not miss the chief (over %s beat %s banded %d tipped %d corded %d left %d tufted %d coins %d hired %d yard %d)" % [pavilion_miss.is_over(), pavilion_miss.get_beat(), pavilion_miss.get_chief_banded(), pavilion_miss.get_fess_tipped(), pavilion_miss.get_banderole_corded(), pavilion_miss.get_pavilion_left(), pavilion_miss.get_pavilion_tufted(), pavilion_miss.get_coins(), pavilion_miss.get_hired(), pavilion_miss.get_yard_left()])
+	var pavilion_summary := String(pavilion_miss.get_summary())
+	if pavilion_summary.to_lower().contains("chief") or pavilion_summary.to_lower().contains("pile") or pavilion_summary.contains("Crowned") or pavilion_summary.to_lower().contains("fess") or pavilion_summary.contains("Plumed") or pavilion_summary.contains("Banded") or pavilion_summary.contains("Crested") or pavilion_summary.contains("Tipped") or pavilion_summary.contains("Braided") or pavilion_summary.contains("Corded") or not pavilion_summary.contains("Tufted 1 on the pavilion"):
+		_fail(errors, "a pavilion with no banderole changed the summary: %s" % pavilion_summary)
+	if not banderole_miss.is_over() or int(banderole_miss.get_beat()) != Sim.BANDEROLEING or int(banderole_miss.get_chief_banded()) != 0 or int(banderole_miss.get_gyron_plumed()) != 0 or int(banderole_miss.get_fess_tipped()) != 0 or int(banderole_miss.get_pile_crowned()) != 0 or int(banderole_miss.get_banderole_left()) != 1 or int(banderole_miss.get_banderole_corded()) != 1 or int(banderole_miss.get_pavilion_left()) != 0 or int(banderole_miss.get_pavilion_tufted()) != 1 or int(banderole_miss.get_coins()) != 2997 or int(banderole_miss.get_hired()) != 29 or int(banderole_miss.get_yard_left()) != 57:
+		_fail(errors, "banderole did not miss the chief (over %s beat %s banded %d tipped %d left %d corded %d coins %d hired %d yard %d)" % [banderole_miss.is_over(), banderole_miss.get_beat(), banderole_miss.get_chief_banded(), banderole_miss.get_fess_tipped(), banderole_miss.get_banderole_left(), banderole_miss.get_banderole_corded(), banderole_miss.get_coins(), banderole_miss.get_hired(), banderole_miss.get_yard_left()])
+	var banderole_summary := String(banderole_miss.get_summary())
+	if banderole_summary.to_lower().contains("chief") or banderole_summary.to_lower().contains("pile") or banderole_summary.contains("Crowned") or banderole_summary.to_lower().contains("fess") or banderole_summary.contains("Plumed") or banderole_summary.to_lower().contains("chief") or banderole_summary.to_lower().contains("fess") or banderole_summary.to_lower().contains("swallowtail") or banderole_summary.contains("Banded") or banderole_summary.contains("Crested") or banderole_summary.contains("Tipped") or banderole_summary.contains("Braided") or not banderole_summary.contains("Corded 1 on the banderole"):
+		_fail(errors, "a banderole with no swallowtail changed the summary: %s" % banderole_summary)
+	if not swallowtail_miss.is_over() or int(swallowtail_miss.get_beat()) != Sim.SWALLOWTAILING or int(swallowtail_miss.get_chief_banded()) != 0 or int(swallowtail_miss.get_gyron_plumed()) != 0 or int(swallowtail_miss.get_fess_tipped()) != 0 or int(swallowtail_miss.get_pile_crowned()) != 0 or int(swallowtail_miss.get_swallowtail_left()) != 1 or int(swallowtail_miss.get_swallowtail_braided()) != 1 or int(swallowtail_miss.get_banderole_left()) != 0 or int(swallowtail_miss.get_banderole_corded()) != 1 or int(swallowtail_miss.get_coins()) != 2997 or int(swallowtail_miss.get_hired()) != 29 or int(swallowtail_miss.get_yard_left()) != 57:
+		_fail(errors, "swallowtail did not miss the chief (over %s beat %s banded %d tipped %d left %d braided %d)" % [swallowtail_miss.is_over(), swallowtail_miss.get_beat(), swallowtail_miss.get_chief_banded(), swallowtail_miss.get_fess_tipped(), swallowtail_miss.get_swallowtail_left(), swallowtail_miss.get_swallowtail_braided()])
+	var swallowtail_summary := String(swallowtail_miss.get_summary())
+	if swallowtail_summary.to_lower().contains("chief") or swallowtail_summary.to_lower().contains("pile") or swallowtail_summary.contains("Crowned") or swallowtail_summary.to_lower().contains("fess") or swallowtail_summary.contains("Plumed") or swallowtail_summary.contains("Banded") or swallowtail_summary.contains("Crested") or swallowtail_summary.contains("Tipped") or not swallowtail_summary.contains("Braided 1 on the swallowtail"):
+		_fail(errors, "a swallowtail with no pennoncel changed the summary: %s" % swallowtail_summary)
+	if not pennoncel_miss.is_over() or int(pennoncel_miss.get_beat()) != Sim.PENNONCELING or int(pennoncel_miss.get_chief_banded()) != 0 or int(pennoncel_miss.get_gyron_plumed()) != 0 or int(pennoncel_miss.get_fess_tipped()) != 0 or int(pennoncel_miss.get_pile_crowned()) != 0 or int(pennoncel_miss.get_pennoncel_left()) != 1 or int(pennoncel_miss.get_pennoncel_crested()) != 1 or int(pennoncel_miss.get_coins()) != 2997 or int(pennoncel_miss.get_hired()) != 29 or int(pennoncel_miss.get_yard_left()) != 57:
+		_fail(errors, "pennoncel did not miss the chief (over %s beat %s banded %d tipped %d left %d crested %d)" % [pennoncel_miss.is_over(), pennoncel_miss.get_beat(), pennoncel_miss.get_chief_banded(), pennoncel_miss.get_fess_tipped(), pennoncel_miss.get_pennoncel_left(), pennoncel_miss.get_pennoncel_crested()])
+	var pennoncel_summary := String(pennoncel_miss.get_summary())
+	if pennoncel_summary.to_lower().contains("chief") or pennoncel_summary.to_lower().contains("pile") or pennoncel_summary.contains("Crowned") or pennoncel_summary.to_lower().contains("fess") or pennoncel_summary.contains("Plumed") or pennoncel_summary.to_lower().contains("fess") or pennoncel_summary.contains("Banded") or pennoncel_summary.contains("Tipped") or not pennoncel_summary.contains("Crested 1 on the pennoncel"):
+		_fail(errors, "a pennoncel with no fess changed the summary: %s" % pennoncel_summary)
+	if not gyron_miss.is_over() or int(gyron_miss.get_beat()) != Sim.GYRONING or int(gyron_miss.get_chief_banded()) != 0 or int(gyron_miss.get_fess_tipped()) != 0 or int(gyron_miss.get_pile_crowned()) != 0 or int(gyron_miss.get_gyron_left()) != 1 or int(gyron_miss.get_gyron_plumed()) != 1 or int(gyron_miss.get_banderole_left()) != 0 or int(gyron_miss.get_banderole_corded()) != 1 or int(gyron_miss.get_pavilion_left()) != 0 or int(gyron_miss.get_pavilion_tufted()) != 1 or int(gyron_miss.get_banneret_left()) != 0 or int(gyron_miss.get_banneret_tasseled()) != 1 or int(gyron_miss.get_colour_left()) != 0 or int(gyron_miss.get_colour_fringed()) != 1 or int(gyron_miss.get_coins()) != 2997 or int(gyron_miss.get_hired()) != 29 or int(gyron_miss.get_yard_left()) != 57:
+		_fail(errors, "gyron did not miss the fess (over %s beat %s banded %d tipped %d left %d plumed %d corded %d coins %d hired %d yard %d)" % [gyron_miss.is_over(), gyron_miss.get_beat(), gyron_miss.get_chief_banded(), gyron_miss.get_fess_tipped(), gyron_miss.get_gyron_left(), gyron_miss.get_gyron_plumed(), gyron_miss.get_banderole_corded(), gyron_miss.get_coins(), gyron_miss.get_hired(), gyron_miss.get_yard_left()])
+	var gyron_miss_summary := String(gyron_miss.get_summary())
+	if gyron_miss_summary.to_lower().contains("chief") or gyron_miss_summary.to_lower().contains("pile") or gyron_miss_summary.contains("Crowned") or gyron_miss_summary.contains("Banded") or gyron_miss_summary.to_lower().contains("fess") or gyron_miss_summary.contains("Tipped") or not gyron_miss_summary.contains("Plumed 1 on the gyron"):
+		_fail(errors, "a gyron with no fess changed the summary: %s" % gyron_miss_summary)
+	if not pile_miss.is_over() or int(pile_miss.get_beat()) != Sim.PILEING or int(pile_miss.get_fess_tipped()) != 0 or int(pile_miss.get_chief_banded()) != 0 or int(pile_miss.get_pile_left()) != 1 or int(pile_miss.get_pile_crowned()) != 1 or int(pile_miss.get_banderole_left()) != 0 or int(pile_miss.get_banderole_corded()) != 1 or int(pile_miss.get_pavilion_left()) != 0 or int(pile_miss.get_pavilion_tufted()) != 1 or int(pile_miss.get_banneret_left()) != 0 or int(pile_miss.get_banneret_tasseled()) != 1 or int(pile_miss.get_colour_left()) != 0 or int(pile_miss.get_colour_fringed()) != 1 or int(pile_miss.get_coins()) != 2997 or int(pile_miss.get_hired()) != 29 or int(pile_miss.get_yard_left()) != 57:
+		_fail(errors, "pile did not miss the fess (over %s beat %s tipped %d left %d crowned %d corded %d coins %d hired %d yard %d)" % [pile_miss.is_over(), pile_miss.get_beat(), pile_miss.get_fess_tipped(), pile_miss.get_pile_left(), pile_miss.get_pile_crowned(), pile_miss.get_banderole_corded(), pile_miss.get_coins(), pile_miss.get_hired(), pile_miss.get_yard_left()])
+	var pile_miss_summary := String(pile_miss.get_summary())
+	if pile_miss_summary.to_lower().contains("fess") or pile_miss_summary.to_lower().contains("chief") or pile_miss_summary.contains("Banded") or pile_miss_summary.contains("Tipped") or not pile_miss_summary.contains("Crowned 1 on the pile"):
+		_fail(errors, "a pile with no fess changed the summary: %s" % pile_miss_summary)
+	if not kept.is_over() or int(kept.get_beat()) != Sim.FESSING or int(kept.get_chief_banded()) != 0 or int(kept.get_fess_left()) != 1 or int(kept.get_fess_tipped()) != 1 or int(kept.get_banderole_left()) != 0 or int(kept.get_banderole_corded()) != 1 or int(kept.get_pavilion_left()) != 0 or int(kept.get_pavilion_tufted()) != 1 or int(kept.get_banneret_left()) != 0 or int(kept.get_banneret_tasseled()) != 1 or int(kept.get_colour_left()) != 0 or int(kept.get_colour_fringed()) != 1 or int(kept.get_coins()) != 2997 or int(kept.get_hired()) != 29 or int(kept.get_yard_left()) != 57:
+		_fail(errors, "fess did not miss the chief (over %s beat %s banded %d left %d tipped %d corded %d coins %d hired %d yard %d)" % [kept.is_over(), kept.get_beat(), kept.get_chief_banded(), kept.get_fess_left(), kept.get_fess_tipped(), kept.get_banderole_corded(), kept.get_coins(), kept.get_hired(), kept.get_yard_left()])
+	var kept_summary := String(kept.get_summary())
+	if kept_summary.to_lower().contains("chief") or kept_summary.contains("Banded") or not kept_summary.contains("Tipped 1 on the fess"):
+		_fail(errors, "a fess with no chief changed the summary: %s" % kept_summary)
+	if not banded.is_over() or int(banded.get_chief_banded()) != 1 or int(banded.get_fess_left()) != 0 or int(banded.get_fess_tipped()) != 1 or int(banded.get_banderole_left()) != 0 or int(banded.get_banderole_corded()) != 1 or int(banded.get_pavilion_left()) != 0 or int(banded.get_pavilion_tufted()) != 1 or int(banded.get_banneret_left()) != 0 or int(banded.get_banneret_tasseled()) != 1 or int(banded.get_colour_left()) != 0 or int(banded.get_colour_fringed()) != 1 or int(banded.get_gonfanon_left()) != 0 or int(banded.get_gonfanon_hemmed()) != 1 or int(banded.get_ancient_left()) != 0 or int(banded.get_ancient_tailed()) != 1 or int(banded.get_wheft_left()) != 0 or int(banded.get_wheft_laced()) != 1 or int(banded.get_pendant_left()) != 0 or int(banded.get_pendant_stopped()) != 1 or int(banded.get_bannerol_left()) != 0 or int(banded.get_bannerol_bent()) != 1 or int(banded.get_streamer_left()) != 0 or int(banded.get_streamer_rolled()) != 1 or int(banded.get_signum_sleeved()) != 1 or int(banded.get_signum_left()) != 0 or int(banded.get_labarum_cased()) != 1 or int(banded.get_vexillum_housed()) != 1 or int(banded.get_vexillum_left()) != 0 or int(banded.get_oriflamme_lowered()) != 1 or int(banded.get_furled()) != 1 or int(banded.get_presented()) != 1 or int(banded.get_struck()) != 1 or int(banded.get_coins()) != 2997 or int(banded.get_hired()) != 29 or int(banded.get_yard_left()) != 57 or int(banded.get_stored_salt()) != int(kept.get_stored_salt()):
+		_fail(errors, "banded %d, fess left %d, tipped %d, banderole left %d, corded %d, coins %d, hired %d, yard %d" % [banded.get_chief_banded(), banded.get_fess_left(), banded.get_fess_tipped(), banded.get_banderole_left(), banded.get_banderole_corded(), banded.get_coins(), banded.get_hired(), banded.get_yard_left()])
+	if int(banded.get_chief_banded()) > int(Sim.CHIEF_CAP):
+		_fail(errors, "chief banded %d, over the cap of %d" % [banded.get_chief_banded(), Sim.CHIEF_CAP])
+	var chief_cell: Array = plans["chief"]["chief"][0]
+	var fess_cell: Array = plans["chief"]["fess"][0]
+	var chief_salt: Dictionary = banded.get_cell_salt(int(chief_cell[0]), int(chief_cell[1]))
+	var fess_salt: Dictionary = banded.get_cell_salt(int(fess_cell[0]), int(fess_cell[1]))
+	if int(chief_salt.get("chief", 0)) != 1 or int(fess_salt.get("fess", 0)) != 0:
+		_fail(errors, "chief cell holds %s, fess holds %s" % [chief_salt.get("chief", 0), fess_salt.get("fess", 0)])
+	var banded_summary := String(banded.get_summary())
+	if not banded_summary.contains("Banded 1 on the chief") or not banded_summary.contains("Left 0 at the fess") or not banded_summary.contains("Tipped 1 on the fess"):
+		_fail(errors, "chief summary missed the band: %s" % banded_summary)
+	if int(banded_again.get_chief_banded()) != 1 or int(banded_again.get_fess_left()) != 0 or int(banded_again.get_fess_tipped()) != 1 or int(banded_again.get_coins()) != 2997 or int(banded_again.get_hired()) != 29 or String(banded_again.get_summary()) != banded_summary:
+		_fail(errors, "repeated chief paint banded %d then %d" % [banded.get_chief_banded(), banded_again.get_chief_banded()])
+	if int(late.get_chief_banded()) != 1 or int(late.get_fess_left()) != 0 or int(late.get_fess_tipped()) != 1 or int(late.get_banderole_left()) != 0 or int(late.get_banderole_corded()) != 1 or int(late.get_pavilion_left()) != 0 or int(late.get_pavilion_tufted()) != 1 or int(late.get_banneret_left()) != 0 or int(late.get_banneret_tasseled()) != 1 or int(late.get_coins()) != 2997 or int(late.get_hired()) != 29 or int(late.get_yard_left()) != 57:
+		_fail(errors, "painting the chief at the fess beat (banded %d left %d tipped %d) did not match painting it early" % [late.get_chief_banded(), late.get_fess_left(), late.get_fess_tipped()])
+	_assert_chain(dry_chief, errors, "dry chief", 0, 1032, 1032, 1032, 1032, 10, 0, 8, 6, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+	if int(dry_chief.get_chief_banded()) != 1 or int(dry_chief.get_fess_left()) != 0 or int(dry_chief.get_fess_tipped()) != 1 or int(dry_chief.get_banderole_corded()) != 1 or int(dry_chief.get_yard_left()) != 0 or int(dry_chief.get_wet_haul()) != 0:
+		_fail(errors, "dry chief changed the short crew (wet %d banded %d left %d tipped %d yard %d)" % [dry_chief.get_wet_haul(), dry_chief.get_chief_banded(), dry_chief.get_fess_left(), dry_chief.get_fess_tipped(), dry_chief.get_yard_left()])
+	if int(bare.get_chief_banded()) != 0 or int(bare.get_fess_tipped()) != 0 or int(bare.get_coins()) != int(no_tipped.get_coins()) or int(bare.get_hired()) != int(no_tipped.get_hired()) or String(bare.get_summary()) != String(no_tipped.get_summary()):
+		_fail(errors, "a chief with nobody tipped banded %d coins %d hired %d" % [bare.get_chief_banded(), bare.get_coins(), bare.get_hired()])
+	if String(bare.get_summary()).to_lower().contains("chief") or String(bare.get_summary()).contains("Banded"):
+		_fail(errors, "a chief with nobody tipped changed the summary: %s" % bare.get_summary())
+	_assert_pop(banded, errors, "chief")
+	_assert_pop(late, errors, "late_chief")
+	_assert_pop(dry_chief, errors, "dry_chief")
+	_assert_pop(bare, errors, "chief_only")
+	var shore = _prepare_plan(plans, "chief", errors)
+	if shore == null:
+		return
+	var open_guard := 0
+	var open_limit := int(Sim.RAIN_TICK) + int(Sim.DRY_TICK) + int(Sim.CART_TICK) + int(Sim.SHIP_TICK) + int(Sim.MARKET_TICK) + int(Sim.YARD_TICK) + int(Sim.BUNK_TICK) + int(Sim.LOFT_TICK) + int(Sim.GATE_TICK) + int(Sim.WAGE_TICK) + int(Sim.RELIEF_TICK) + int(Sim.WATCH_TICK) + int(Sim.LAMP_TICK) + int(Sim.BELL_TICK) + int(Sim.HORN_TICK) + int(Sim.FLAG_TICK) + int(Sim.BANNER_TICK) + int(Sim.PENNANT_TICK) + int(Sim.STANDARD_TICK) + int(Sim.JACK_TICK) + int(Sim.ENSIGN_TICK) + int(Sim.BURGEE_TICK) + int(Sim.CORNET_TICK) + int(Sim.GUIDON_TICK) + int(Sim.FANION_TICK) + int(Sim.PENNON_TICK) + int(Sim.GONFALON_TICK) + int(Sim.ORIFLAMME_TICK) + int(Sim.VEXILLUM_TICK) + int(Sim.LABARUM_TICK) + int(Sim.SIGNUM_TICK) + int(Sim.STREAMER_TICK) + int(Sim.BANNEROL_TICK) + int(Sim.PENDANT_TICK) + int(Sim.WHEFT_TICK) + int(Sim.ANCIENT_TICK) + int(Sim.GONFANON_TICK) + int(Sim.COLOUR_TICK) + int(Sim.BANNERET_TICK) + int(Sim.PAVILION_TICK) + int(Sim.BANDEROLE_TICK) + int(Sim.SWALLOWTAIL_TICK) + int(Sim.PENNONCEL_TICK) + int(Sim.GYRON_TICK) + int(Sim.PILE_TICK) + int(Sim.FESS_TICK) + 2
+	while int(shore.get_beat()) != Sim.CHIEFING and not shore.is_over() and open_guard < open_limit:
+		shore.tick()
+		open_guard += 1
+	if int(shore.get_beat()) != Sim.CHIEFING or shore.is_over() or int(shore.get_ticks_until_rain()) != int(Sim.CHIEF_TICK):
+		_fail(errors, "chief opened early (beat %s ticks %d banded %d left %d tipped %d)" % [shore.get_beat(), shore.get_ticks_until_rain(), shore.get_chief_banded(), shore.get_fess_left(), shore.get_fess_tipped()])
+		return
+	if int(shore.get_chief_banded()) != 0 or int(shore.get_fess_left()) != 1 or int(shore.get_fess_tipped()) != 1 or int(shore.get_banderole_left()) != 0 or int(shore.get_banderole_corded()) != 1 or int(shore.get_coins()) != 2997 or int(shore.get_hired()) != 29 or int(shore.get_yard_left()) != 57:
+		_fail(errors, "chief opened with a hire already moved (banded %d left %d tipped %d)" % [shore.get_chief_banded(), shore.get_fess_left(), shore.get_fess_tipped()])
+	var saw_cap := false
+	var cap_guard := 0
+	while not shore.is_over() and cap_guard < int(Sim.CHIEF_TICK) + 2:
+		shore.tick()
+		cap_guard += 1
+		if int(shore.get_chief_banded()) == int(Sim.CHIEF_CAP) and int(shore.get_fess_left()) == 0 and int(shore.get_fess_tipped()) == 1 and int(shore.get_ticks_until_rain()) > 0:
+			saw_cap = true
+			shore.tick()
+			if int(shore.get_chief_banded()) != 1 or int(shore.get_fess_left()) != 0 or int(shore.get_fess_tipped()) != 1:
+				_fail(errors, "the chief kept banding after the cap (banded %d left %d tipped %d)" % [shore.get_chief_banded(), shore.get_fess_left(), shore.get_fess_tipped()])
+			break
+	if not saw_cap:
+		_fail(errors, "the chief did not band at %d while ticks remained (banded %d left %d ticks %d)" % [Sim.CHIEF_CAP, shore.get_chief_banded(), shore.get_fess_left(), shore.get_ticks_until_rain()])
+	var end_guard := 0
+	while not shore.is_over() and end_guard < int(Sim.CHIEF_TICK) + 2:
+		shore.tick()
+		end_guard += 1
+		if int(shore.get_chief_banded()) != 1 or int(shore.get_fess_left()) != 0 or int(shore.get_fess_tipped()) != 1:
+			_fail(errors, "the chief banded again after the cap (banded %d left %d tipped %d)" % [shore.get_chief_banded(), shore.get_fess_left(), shore.get_fess_tipped()])
+			break
+	if not shore.is_over():
+		_fail(errors, "the chief beat did not end the scenario")
+	print("chief banded %d left fess %d tipped %d; fess missed banded %d tipped %d left %d; banderole missed banded %d tipped %d corded %d; pavilion missed banded %d tipped %d tufted %d; banneret missed banded %d tipped %d tasseled %d; colour missed banded %d tipped %d" % [banded.get_chief_banded(), banded.get_fess_left(), banded.get_fess_tipped(), kept.get_chief_banded(), kept.get_fess_tipped(), kept.get_fess_left(), banderole_miss.get_chief_banded(), banderole_miss.get_fess_tipped(), banderole_miss.get_banderole_corded(), pavilion_miss.get_chief_banded(), pavilion_miss.get_fess_tipped(), pavilion_miss.get_pavilion_tufted(), banneret_miss.get_chief_banded(), banneret_miss.get_fess_tipped(), banneret_miss.get_banneret_tasseled(), colour_miss.get_chief_banded(), colour_miss.get_fess_tipped()])
 
 func _run_plan(plans: Dictionary, plan_name: String, errors: Array):
 	var sim = _prepare_plan(plans, plan_name, errors)
@@ -10562,6 +10787,24 @@ func _run_plan(plans: Dictionary, plan_name: String, errors: Array):
 		_apply_marks(sim, plan["after_colour"], errors)
 		if errors.size() > banneret_before:
 			return null
+	if plan.has("after_fess"):
+		var chief_guard := 0
+		var chief_limit := int(Sim.RAIN_TICK) + int(Sim.DRY_TICK) + int(Sim.CART_TICK) + int(Sim.SHIP_TICK) + int(Sim.MARKET_TICK) + int(Sim.YARD_TICK) + int(Sim.BUNK_TICK) + int(Sim.LOFT_TICK) + int(Sim.GATE_TICK) + int(Sim.WAGE_TICK) + int(Sim.RELIEF_TICK) + int(Sim.WATCH_TICK) + int(Sim.LAMP_TICK) + int(Sim.BELL_TICK) + int(Sim.HORN_TICK) + int(Sim.FLAG_TICK) + int(Sim.BANNER_TICK) + int(Sim.PENNANT_TICK) + int(Sim.STANDARD_TICK) + int(Sim.JACK_TICK) + int(Sim.ENSIGN_TICK) + int(Sim.BURGEE_TICK) + int(Sim.CORNET_TICK) + int(Sim.GUIDON_TICK) + int(Sim.FANION_TICK) + int(Sim.PENNON_TICK) + int(Sim.GONFALON_TICK) + int(Sim.ORIFLAMME_TICK) + int(Sim.VEXILLUM_TICK) + int(Sim.LABARUM_TICK) + int(Sim.SIGNUM_TICK) + int(Sim.STREAMER_TICK) + int(Sim.BANNEROL_TICK) + int(Sim.PENDANT_TICK) + int(Sim.WHEFT_TICK) + int(Sim.ANCIENT_TICK) + int(Sim.GONFANON_TICK) + int(Sim.COLOUR_TICK) + int(Sim.BANNERET_TICK) + int(Sim.PAVILION_TICK) + int(Sim.BANDEROLE_TICK) + int(Sim.SWALLOWTAIL_TICK) + int(Sim.PENNONCEL_TICK) + int(Sim.GYRON_TICK) + int(Sim.PILE_TICK) + 2
+		while int(sim.get_beat()) != Sim.FESSING and not sim.is_over() and chief_guard < chief_limit:
+			sim.tick()
+			chief_guard += 1
+		if int(sim.get_beat()) != Sim.FESSING or sim.is_over():
+			_fail(errors, "%s did not open the fess beat before the chief" % plan_name)
+			return null
+		if int(sim.get_ticks_until_rain()) != int(Sim.FESS_TICK):
+			_fail(errors, "%s fess countdown started at %d, expected %d" % [
+				plan_name, sim.get_ticks_until_rain(), Sim.FESS_TICK,
+			])
+			return null
+		var chief_before := errors.size()
+		_apply_marks(sim, plan["after_fess"], errors)
+		if errors.size() > chief_before:
+			return null
 	if plan.has("after_pile"):
 		var fess_guard := 0
 		var fess_limit := int(Sim.RAIN_TICK) + int(Sim.DRY_TICK) + int(Sim.CART_TICK) + int(Sim.SHIP_TICK) + int(Sim.MARKET_TICK) + int(Sim.YARD_TICK) + int(Sim.BUNK_TICK) + int(Sim.LOFT_TICK) + int(Sim.GATE_TICK) + int(Sim.WAGE_TICK) + int(Sim.RELIEF_TICK) + int(Sim.WATCH_TICK) + int(Sim.LAMP_TICK) + int(Sim.BELL_TICK) + int(Sim.HORN_TICK) + int(Sim.FLAG_TICK) + int(Sim.BANNER_TICK) + int(Sim.PENNANT_TICK) + int(Sim.STANDARD_TICK) + int(Sim.JACK_TICK) + int(Sim.ENSIGN_TICK) + int(Sim.BURGEE_TICK) + int(Sim.CORNET_TICK) + int(Sim.GUIDON_TICK) + int(Sim.FANION_TICK) + int(Sim.PENNON_TICK) + int(Sim.GONFALON_TICK) + int(Sim.ORIFLAMME_TICK) + int(Sim.VEXILLUM_TICK) + int(Sim.LABARUM_TICK) + int(Sim.SIGNUM_TICK) + int(Sim.STREAMER_TICK) + int(Sim.BANNEROL_TICK) + int(Sim.PENDANT_TICK) + int(Sim.WHEFT_TICK) + int(Sim.ANCIENT_TICK) + int(Sim.GONFANON_TICK) + int(Sim.COLOUR_TICK) + int(Sim.BANNERET_TICK) + int(Sim.PAVILION_TICK) + int(Sim.BANDEROLE_TICK) + int(Sim.SWALLOWTAIL_TICK) + int(Sim.PENNONCEL_TICK) + int(Sim.GYRON_TICK) + 2
@@ -10791,6 +11034,8 @@ func _apply_marks(sim, plan: Dictionary, errors: Array) -> void:
 		_apply_cells(sim, plan["pile"], Sim.PILE, errors)
 	if plan.has("fess"):
 		_apply_cells(sim, plan["fess"], Sim.FESS, errors)
+	if plan.has("chief"):
+		_apply_cells(sim, plan["chief"], Sim.CHIEF, errors)
 	if plan.has("rake_rect"):
 		_apply_rect(sim, plan["rake_rect"], Sim.RAKE, errors)
 
