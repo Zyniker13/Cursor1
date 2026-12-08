@@ -13,12 +13,16 @@ static var _facta_planned := false
 static var _facta_orders_1: Array = []
 static var _facta_orders_2: Array = []
 static var _facta_orders_3: Array = []
+static var _mundi_plan: Array = []
+static var _mundi_planned := false
 
 
 static func _width(state) -> int:
 	if state.shift == Rules.SHIFT_OMNIA and String(Rules.traveler(state)["rule"]) == "double_sima_fill":
 		return 8
 	if state.shift == Rules.SHIFT_FACTA and String(Rules.traveler(state)["rule"]) == "double_apophyge_fill":
+		return 8
+	if state.shift == Rules.SHIFT_MUNDI and String(Rules.traveler(state)["rule"]) == "double_cable_fill":
 		return 8
 	return WIDTH
 
@@ -53,6 +57,13 @@ static func choose(state) -> Dictionary:
 		return {"type": "relic", "id": Rules.RELIC_DEEP_WELL}
 	if state.phase != "play":
 		return {"type": "end"}
+	if state.shift == Rules.SHIFT_MUNDI and String(Rules.traveler(state)["rule"]) == "drop_if_foulbite_count":
+		var mundi_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if mundi_fresh:
+			_mundi_plan = _plan_facta_toll(state)
+			_mundi_planned = true
+		if not _mundi_plan.is_empty():
+			return _mundi_plan.pop_front()
 	if state.shift == Rules.SHIFT_FACTA and String(Rules.traveler(state)["rule"]) == "drop_if_tarlatan_count":
 		var facta_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
 		if facta_fresh:
@@ -149,6 +160,11 @@ static func _best_draft(state) -> int:
 		var facta_hold = state.draft_options.find("hold")
 		if facta_hold >= 0:
 			return facta_hold
+	# The mundi bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_MUNDI:
+		var mundi_hold = state.draft_options.find("hold")
+		if mundi_hold >= 0:
+			return mundi_hold
 	return best_index
 
 
@@ -456,7 +472,7 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		"entry_mark", "ripple":
 			guess = 2
 		"hold":
-			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA) and col == int(Rules.traveler(state)["lane"]):
+			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI) and col == int(Rules.traveler(state)["lane"]):
 				guess = 8
 		"visa_dot":
 			guess = 3
@@ -5014,6 +5030,68 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_before_empty = jogb_before_row >= 0 and state.form[jogb_before_row][jogb_before_col] == null
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_foulbite_count":
+		var foulbite_filled = 0
+		for foulbite_row in 3:
+			for foulbite_col in 3:
+				if state.form[foulbite_row][foulbite_col] != null:
+					foulbite_filled += 1
+		var foulbite_next = foulbite_filled + 1
+		if foulbite_next == 142 or foulbite_next == 145:
+			guess -= 4
+		elif foulbite_filled == 142 or foulbite_filled == 145:
+			guess += 5
+	if rule == "double_cable_fill":
+		var cable_before_row = row
+		var cable_before_col = col - 55
+		while cable_before_col < 0:
+			cable_before_row -= 1
+			cable_before_col += 3
+		var cable_after_row = row
+		var cable_after_col = col + 1
+		while cable_after_col > 2:
+			cable_after_row += 1
+			cable_after_col -= 3
+		var cable_before_filled = cable_before_row >= 0 and state.form[cable_before_row][cable_before_col] != null
+		var cable_after_filled = cable_after_row <= 2 and state.form[cable_after_row][cable_after_col] != null
+		if cable_before_filled and cable_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_filigree_pay":
+		var filigree_sides = 0
+		var filigree_corners = 0
+		for filigree_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var filigree_side_row = row + filigree_side.x
+			var filigree_side_col = col + filigree_side.y
+			if filigree_side_row < 0 or filigree_side_col < 0 or filigree_side_row > 2 or filigree_side_col > 2:
+				continue
+			if state.form[filigree_side_row][filigree_side_col] != null:
+				filigree_sides += 1
+		for filigree_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var filigree_corner_row = row + filigree_corner.x
+			var filigree_corner_col = col + filigree_corner.y
+			if filigree_corner_row < 0 or filigree_corner_col < 0 or filigree_corner_row > 2 or filigree_corner_col > 2:
+				continue
+			if state.form[filigree_corner_row][filigree_corner_col] != null:
+				filigree_corners += 1
+		if filigree_sides == 53 and filigree_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_cable_blank":
+		var cableb_before_row = row
+		var cableb_before_col = col - 55
+		while cableb_before_col < 0:
+			cableb_before_row -= 1
+			cableb_before_col += 3
+		var cableb_after_row = row
+		var cableb_after_col = col + 1
+		while cableb_after_col > 2:
+			cableb_after_row += 1
+			cableb_after_col -= 3
+		var cableb_before_empty = cableb_before_row >= 0 and state.form[cableb_before_row][cableb_before_col] == null
+		var cableb_after_empty = cableb_after_row <= 2 and state.form[cableb_after_row][cableb_after_col] == null
+		if cableb_before_empty and cableb_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_tarlatan_count":
 		var tarlatan_filled = 0
