@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Fifty-three wings of the closed museum. Each solution is a list of actions the rules
+## Fifty-four wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -163,6 +163,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 308
 	elif wing == "Faille Wing":
 		wing_number = number - 314
+	elif wing == "Grosgrain Wing":
+		wing_number = number - 320
 	return {
 		"number": number,
 		"wing": wing,
@@ -245,6 +247,7 @@ static func _all() -> Array:
 	puzzles.append_array(_poplin_wing())
 	puzzles.append_array(_sateen_wing())
 	puzzles.append_array(_faille_wing())
+	puzzles.append_array(_grosgrain_wing())
 	return puzzles
 
 
@@ -6171,5 +6174,118 @@ static func _faille_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Faille Wing"
+		),
+	]
+
+static func _grosgrain_wing() -> Array:
+	return [
+		_puzzle(
+			321,
+			"The Dark Grosgrain",
+			"This room is about the rule that the grosgrain starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G-.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
+		),
+		_puzzle(
+			322,
+			"The Hidden Grosgrain",
+			"This room is about the rule that the guard does not see a lit tile through the dark grosgrain.",
+			PackedStringArray([
+				"#########",
+				"#G-.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..-....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
+		),
+		_puzzle(
+			323,
+			"The Passed Ribbon",
+			"This room is about the rule that a second lamp's light passes through the dark grosgrain.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G-.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
+		),
+		_puzzle(
+			324,
+			"The Open Grosgrain",
+			"This room is about the rule that a guard can enter the dark grosgrain.",
+			PackedStringArray([
+				"##########",
+				"#G-.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
+		),
+		_puzzle(
+			325,
+			"The Ribboned Step",
+			"This room is about the rule that the early step onto the dark grosgrain succeeds and the grosgrain lights.",
+			PackedStringArray([
+				"#########",
+				"#G-.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
+		),
+		_puzzle(
+			326,
+			"The Last Grosgrain",
+			"This room is about the rule that the leaving step fails, a dark grosgrain lights, and a lit grosgrain stays lit.",
+			PackedStringArray([
+				"#########",
+				"#G-.....#",
+				"#..#....#",
+				"#.-GS...#",
+				"#X......#",
+				"#.-.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
 		),
 	]
