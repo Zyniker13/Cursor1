@@ -411,6 +411,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_closer(at, rot)
 		"voussoir":
 			_draw_voussoir(at, rot)
+		"intrados":
+			_draw_intrados(at, rot)
 		"springer":
 			_draw_springer(at, rot)
 		"skewback":
@@ -2767,6 +2769,38 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_intrados(at: Vector2i, rot: int) -> void:
+	# The inner curve of the arch, with the springing line below it. Dry marks
+	# sit on the facing and both neighbors. Flooded marks sit on the facing
+	# and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.intrados_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_arc(center + Vector2(0, cell * 0.06), cell * 0.30, PI + 0.35, TAU - 0.35, 14, mark, 2.0)
+	draw_line(center + Vector2(cell * -0.26, cell * -0.04), center + Vector2(cell * -0.26, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.26, cell * -0.04), center + Vector2(cell * 0.26, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.26, cell * 0.22), center + Vector2(cell * 0.26, cell * 0.22), mark, 2.0)
+	_intrados_tick(center, facing, mark)
+	if flooded:
+		_intrados_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_intrados_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_intrados_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _intrados_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.RIGHT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.34, center + outward * cell * 0.48, mark, 2.0)
 
 func _draw_springer(at: Vector2i, rot: int) -> void:
 	# The first arch stone on its bed. Dry marks sit on the facing and both
