@@ -39,6 +39,8 @@ var selected := 0
 var cursor_row := 1
 var cursor_col := 1
 var _refresh_queued := false
+var _night_scroll: ScrollContainer
+var _bell_scroll_settled := false
 
 var seed_edit: LineEdit
 var relic_label: Label
@@ -168,6 +170,10 @@ var overlay: ColorRect
 var modal_box: VBoxContainer
 
 
+func _enter_tree() -> void:
+	_fit_play_window()
+
+
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var theme := Theme.new()
@@ -180,6 +186,15 @@ func _ready() -> void:
 	var viewport := get_viewport()
 	if viewport != null:
 		viewport.gui_release_focus()
+
+
+func _process(_delta: float) -> void:
+	if _bell_scroll_settled or _night_scroll == null or visibilium_button == null:
+		return
+	if _night_scroll.size.x < 1.0 or visibilium_button.size.x < 1.0:
+		return
+	_scroll_current_bell_into_view()
+	_bell_scroll_settled = true
 
 
 func _build() -> void:
@@ -595,7 +610,13 @@ func _build_traveler() -> Control:
 	header.add_child(_spacer())
 	relic_label = _label("Relic: none", 16, INK)
 	header.add_child(relic_label)
-	box.add_child(header)
+	_night_scroll = ScrollContainer.new()
+	_night_scroll.name = "NightScroll"
+	_night_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_night_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_night_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_night_scroll.add_child(header)
+	box.add_child(_night_scroll)
 	rule_label = _label("Rule", 20, Color("f0d7a2"))
 	rule_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	box.add_child(rule_label)
@@ -668,7 +689,73 @@ func _build_side() -> Control:
 	return panel
 
 
+func _fit_play_window() -> void:
+	var viewport := get_viewport()
+	var window := get_window()
+	if window == null or viewport == null or viewport != window:
+		return
+	# The chapter viewport stays wide enough for the headless layout checks.
+	# The play window matches the display, one pixel per pixel, so the desk is readable.
+	window.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE
+	window.content_scale_factor = 1.0
+	var screen := DisplayServer.screen_get_size(window.current_screen)
+	var width := 1600
+	var height := 800
+	if screen.x >= 1040:
+		width = mini(1840, screen.x - 80)
+	if screen.y >= 720:
+		height = mini(800, screen.y - 80)
+	width = maxi(width, 960)
+	height = maxi(height, 640)
+	window.min_size = Vector2i(960, 640)
+	window.size = Vector2i(width, height)
+	if screen.x >= width and screen.y >= height:
+		window.position = Vector2i((screen.x - width) / 2, (screen.y - height) / 2)
+
+
+func _scroll_current_bell_into_view() -> void:
+	if _night_scroll == null or visibilium_button == null or _night_scroll.get_child_count() < 1:
+		return
+	var content := _night_scroll.get_child(0) as Control
+	if content == null:
+		return
+	var view := _night_scroll.size.x
+	var overflow := content.size.x - view
+	if overflow <= 1.0:
+		return
+	var spare := 28.0
+	var target := visibilium_button.position.x + visibilium_button.size.x + spare - view
+	target = maxf(target, overflow)
+	_night_scroll.scroll_horizontal = int(ceil(maxf(0.0, target)))
+
+
+func _scroll_night_row(event: InputEvent) -> bool:
+	if _night_scroll == null or not (event is InputEventMouseButton):
+		return false
+	var button := event as InputEventMouseButton
+	if not button.pressed:
+		return false
+	var direction := 0
+	if button.button_index == MOUSE_BUTTON_WHEEL_DOWN or button.button_index == MOUSE_BUTTON_WHEEL_RIGHT:
+		direction = 1
+	elif button.button_index == MOUSE_BUTTON_WHEEL_UP or button.button_index == MOUSE_BUTTON_WHEEL_LEFT:
+		direction = -1
+	else:
+		return false
+	var hovered := get_viewport().gui_get_hovered_control()
+	if hovered == null:
+		return false
+	if hovered != _night_scroll and not _night_scroll.is_ancestor_of(hovered):
+		return false
+	_night_scroll.scroll_horizontal = maxi(0, _night_scroll.scroll_horizontal + direction * 120)
+	return true
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _scroll_night_row(event):
+		get_viewport().set_input_as_handled()
+		return
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var key = event.keycode
