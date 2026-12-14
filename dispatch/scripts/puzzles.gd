@@ -5,9 +5,14 @@ extends RefCounted
 
 const INTRO: Array[String] = ["conveyor", "latch", "splitter", "painter", "counter", "filter", "primer", "bridge", "turn", "slide", "bin", "hook", "return", "pause", "chute", "shunt", "bias", "vault", "sling", "cant", "balk", "loft", "keel", "sheer", "strake", "wale", "garboard", "stealer", "rabbet", "futtock", "keelson", "stemson", "apron", "deadwood", "gripe", "forefoot", "knighthead", "hawse", "breasthook", "cathead", "gammon", "bobstay", "bumpkin", "dolphin", "martingale", "jibboom", "whisker", "cranse", "bees", "sprit", "bumkin", "vangs", "clew", "sheet", "tack", "cleat", "belay", "bitt", "bollard", "samson", "kevel", "norman", "range", "cavil", "fairlead", "pawl", "snubber", "becket", "shackle", "deadeye", "thimble", "lizard", "strop", "mouse", "gasket", "seizing", "whipping", "serving", "racking", "worming", "parceling", "keckling", "grafting", "hitching", "marling", "splicing", "rounding", "woolding", "pointing"]
 
+static var _catalog: Array = []
+static var _unlocked: Array = []
+
 
 static func all() -> Array:
-	return [
+	if not _catalog.is_empty():
+		return _catalog
+	_catalog = [
 		_puzzle(
 			1, "First Mile", "conveyor",
 			"Send the parcel straight to the dock.",
@@ -13584,17 +13589,26 @@ static func all() -> Array:
 			]
 		),
 	]
+	return _catalog
 
 
 static func unlocked_at(index: int) -> Array:
+	if index < 0:
+		return []
 	var puzzles := all()
-	var names: Array = []
+	if puzzles.is_empty():
+		return []
+	if _unlocked.size() != puzzles.size():
+		var names: Array = []
+		_unlocked = []
+		_unlocked.resize(puzzles.size())
+		for i in puzzles.size():
+			var introduced := str(puzzles[i].get("unlocks", ""))
+			if introduced != "" and not names.has(introduced):
+				names.append(introduced)
+			_unlocked[i] = names.duplicate()
 	var last := mini(index, puzzles.size() - 1)
-	for i in range(last + 1):
-		var introduced := str(puzzles[i].get("unlocks", ""))
-		if introduced != "" and not names.has(introduced):
-			names.append(introduced)
-	return names
+	return (_unlocked[last] as Array).duplicate()
 
 
 static func _puzzle(id: int, title: String, unlocks: String, brief: String, how_to: String, hint: String, width: int, height: int, walls: Array, sources: Array, dock: Dictionary, order: Array, reference: Array) -> Dictionary:

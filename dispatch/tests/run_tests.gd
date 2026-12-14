@@ -33290,6 +33290,48 @@ func _ui_uses_simulated_par() -> void:
 	_check(int(node.get_puzzle()["id"]) == 2, "] still steps to the next route")
 	node._unhandled_input(_key_press(KEY_BRACKETLEFT))
 	_check(int(node.get_puzzle()["id"]) == 1, "[ still steps to the previous route")
+	node.select_puzzle(602)
+	var night: Dictionary = node.get_puzzle()
+	for block in night["reference"]:
+		var copy: Dictionary = block.duplicate(true)
+		node._placed[Vector2i(int(copy["x"]), int(copy["y"]))] = copy
+	node._submit()
+	var full: Dictionary = Sim.run(night, night["reference"])
+	_check(node._frames.size() == full["frames"].size(), "route 603 playback keeps every tick")
+	var consecutive := true
+	for i in range(1, node._frames.size()):
+		if int(node._frames[i]["tick"]) != int(node._frames[i - 1]["tick"]) + 1:
+			consecutive = false
+	_check(consecutive and node._frames.size() > 36, "route 603 playback does not skip the belt")
+	node._playing = true
+	node._frame_i = 0
+	node._frame_t = 0.18
+	node._frame_step = 0.36
+	node._frames = [
+		{"tick": 0, "parcels": [{"id": 1, "x": 1, "y": 1, "color": "gray", "count": 0, "dir": 0}], "delivered": []},
+		{"tick": 1, "parcels": [{"id": 1, "x": 2, "y": 1, "color": "red", "count": 0, "dir": 0}], "delivered": []},
+	]
+	var stepped: Array = node._shown_parcels()
+	_check(stepped.size() == 1 and absf(float(stepped[0]["x"]) - 1.5) < 0.05, "a one-cell step animates between the cells")
+	node._frames = [
+		{"tick": 0, "parcels": [{"id": 1, "x": 1, "y": 1, "color": "gray", "count": 0, "dir": 0}], "delivered": []},
+		{"tick": 1, "parcels": [{"id": 1, "x": 3, "y": 1, "color": "gray", "count": 0, "dir": 0}], "delivered": []},
+	]
+	var slid: Array = node._shown_parcels()
+	_check(slid.size() == 1 and absf(float(slid[0]["x"]) - 2.0) < 0.05, "a two-cell slide still animates across the gap")
+	node._frames = [
+		{"tick": 0, "parcels": [{"id": 1, "x": 1, "y": 1, "color": "gray", "count": 0, "dir": 0}], "delivered": []},
+		{"tick": 1, "parcels": [{"id": 1, "x": 64, "y": 1, "color": "gray", "count": 0, "dir": 0}], "delivered": []},
+	]
+	var jumped: Array = node._shown_parcels()
+	_check(jumped.size() == 1 and absf(float(jumped[0]["x"]) - 1.0) < 0.05, "a long jump stays on its cell until the landing tick")
+	var dock: Dictionary = node.get_puzzle()["dock"]
+	node._frames = [
+		{"tick": 0, "parcels": [{"id": 1, "x": 1, "y": int(dock["y"]), "color": "gray", "count": 0, "dir": 0}], "delivered": []},
+		{"tick": 1, "parcels": [], "delivered": [{"color": "gray", "count": 0}]},
+	]
+	var landed: Array = node._shown_parcels()
+	_check(landed.size() == 1 and absf(float(landed[0]["x"]) - float(dock["x"])) < 0.05, "a long jump onto the dock does not cross the skipped cells")
 	node.queue_free()
 
 

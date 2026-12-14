@@ -8,6 +8,7 @@ const HEADER_H := 168.0
 const PANEL_W := 438.0
 const MARGIN := 18.0
 const FRAME_SEC := 0.36
+const PLAYBACK_BUDGET := 12.0
 
 const INK := Color("#f3ead8")
 const MUTED := Color("#b3a894")
@@ -26,7 +27,10 @@ var _hover := Vector2i(-1, -1)
 var _frames: Array = []
 var _frame_i := 0
 var _frame_t := 0.0
+var _frame_step := FRAME_SEC
 var _playing := false
+var _route_styled := false
+var _tool_key := ""
 var _last_result: Dictionary = {}
 var _banner_up := false
 var _grid_origin := Vector2.ZERO
@@ -67,6 +71,7 @@ func get_puzzle() -> Dictionary:
 func select_puzzle(index: int) -> void:
 	if index < 0 or index >= _puzzles.size():
 		return
+	var previous := _index
 	_index = index
 	_puzzle = _puzzles[index]
 	_placed = {}
@@ -74,6 +79,7 @@ func select_puzzle(index: int) -> void:
 	_frames = []
 	_frame_i = 0
 	_frame_t = 0.0
+	_frame_step = FRAME_SEC
 	_last_result = {}
 	_ghost_dir = 0
 	_hover = Vector2i(-1, -1)
@@ -85,9 +91,18 @@ func select_puzzle(index: int) -> void:
 	_hide_banner()
 	_layout()
 	_refresh_copy()
-	_rebuild_tools()
+	var tool_key := _unlock_key(unlocked)
+	if tool_key != _tool_key:
+		_tool_key = tool_key
+		_rebuild_tools()
 	_rebuild_order()
-	_style_puzzle_buttons()
+	if not _route_styled:
+		_style_puzzle_buttons()
+		_route_styled = true
+	else:
+		if previous != _index:
+			_style_puzzle_button(previous)
+		_style_puzzle_button(_index)
 	_sync_facing()
 	_sync_placed()
 	_sync_tick()
@@ -102,13 +117,20 @@ func _process(delta: float) -> void:
 	if not _playing:
 		return
 	_frame_t += delta
-	if _frame_t >= FRAME_SEC:
-		_frame_t -= FRAME_SEC
+	var stepped := false
+	var guard := 0
+	while _playing and _frame_t >= _frame_step and guard < 8:
+		guard += 1
+		_frame_t -= _frame_step
 		_frame_i += 1
+		stepped = true
 		if _frame_i >= _frames.size() - 1:
 			_frame_i = maxi(_frames.size() - 1, 0)
 			_playing = false
+			_frame_t = 0.0
 			_reveal()
+			break
+	if stepped:
 		_sync_tick()
 		_sync_order()
 	queue_redraw()
@@ -172,14 +194,9 @@ func _submit() -> void:
 		graph.append(item)
 	_last_result = Sim.run(_puzzle, graph)
 	_frames = _last_result["frames"]
-	if _frames.size() > 36:
-		var shortened: Array = []
-		for i in range(24):
-			shortened.append(_frames[i])
-		shortened.append(_frames[_frames.size() - 1])
-		_frames = shortened
 	_frame_i = 0
 	_frame_t = 0.0
+	_frame_step = _playback_step()
 	_hide_banner()
 	_playing = _frames.size() > 1
 	if not _playing:
@@ -732,11 +749,31 @@ func _choose_paint(color_name: String) -> void:
 
 func _style_puzzle_buttons() -> void:
 	for i in _puzzle_buttons.size():
-		var button: Button = _puzzle_buttons[i]
-		if i == _index:
-			_paint_button(button, AMBER, Color("#1a140e"), Color("#f6e2c2"), 1)
-		else:
-			_paint_button(button, Color("#2c3348"), INK, Color("#4a536c"), 1)
+		_style_puzzle_button(i)
+
+
+func _style_puzzle_button(i: int) -> void:
+	if i < 0 or i >= _puzzle_buttons.size():
+		return
+	var button: Button = _puzzle_buttons[i]
+	if i == _index:
+		_paint_button(button, AMBER, Color("#1a140e"), Color("#f6e2c2"), 1)
+	else:
+		_paint_button(button, Color("#2c3348"), INK, Color("#4a536c"), 1)
+
+
+func _unlock_key(unlocked: Array) -> String:
+	var parts: PackedStringArray = PackedStringArray()
+	for name in unlocked:
+		parts.append(str(name))
+	return ",".join(parts)
+
+
+func _playback_step() -> float:
+	var intervals := maxi(_frames.size() - 1, 1)
+	if _frames.size() <= 36:
+		return FRAME_SEC
+	return maxf(minf(FRAME_SEC, PLAYBACK_BUDGET / float(intervals)), 0.016)
 
 
 func _style_tools() -> void:
@@ -1248,7 +1285,8 @@ func _shown_parcels() -> Array:
 	var anim := _playing and _frame_i + 1 < _frames.size()
 	if anim:
 		nxt = _frames[_frame_i + 1]
-		var linear := clampf(_frame_t / FRAME_SEC, 0.0, 1.0)
+		var step := _frame_step if _frame_step > 0.0 else FRAME_SEC
+		var linear := clampf(_frame_t / step, 0.0, 1.0)
 		blend = linear * linear * (3.0 - 2.0 * linear)
 	var out: Array = []
 	var next_by_id := {}
@@ -1262,13 +1300,11 @@ func _shown_parcels() -> Array:
 		var color := str(parcel["color"])
 		var count := int(parcel["count"])
 		var facing := int(parcel.get("dir", 0))
+		var ahead = null
 		if anim:
-			var ahead = next_by_id.get(int(parcel["id"]))
+			ahead = next_by_id.get(int(parcel["id"]))
 			if ahead != null:
 				dest = Vector2(int(ahead["x"]), int(ahead["y"]))
-				color = str(ahead["color"])
-				count = int(ahead["count"])
-				facing = int(ahead.get("dir", facing))
 			else:
 				var cell := Vector2i(int(parcel["x"]), int(parcel["y"]))
 				var stood: Dictionary = _placed.get(cell, {})
@@ -1276,7 +1312,14 @@ func _shown_parcels() -> Array:
 				if str(stood.get("type", "")) != "bin":
 					var dock: Dictionary = _puzzle["dock"]
 					dest = Vector2(int(dock["x"]), int(dock["y"]))
+		var dist := maxf(absf(dest.x - origin.x), absf(dest.y - origin.y))
 		var pos := origin.lerp(dest, blend)
+		if dist > 2.01:
+			pos = dest if ahead == null else origin
+		elif ahead != null:
+			color = str(ahead["color"])
+			count = int(ahead["count"])
+			facing = int(ahead.get("dir", facing))
 		out.append({"x": pos.x, "y": pos.y, "color": color, "count": count, "dir": facing, "alpha": alpha})
 	if anim:
 		var seen := {}
