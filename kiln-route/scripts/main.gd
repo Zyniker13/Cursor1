@@ -19,7 +19,14 @@ const KEY_F47 := 4194378
 const KEY_F48 := 4194379
 const KEY_F49 := 4194380
 const KEY_F50 := 4194381
-const KEY_F51 := 4194382
+
+# A 1920×1200 screen clips a wider window. Two footer lines need 10px more than the old one-line gap.
+const WINDOW_SIZE := Vector2(1920, 730)
+const FOOTER_FONT := 13
+const FOOTER_PAD := 4.0
+const FOOTER_LINE_H := 18.0
+const FOOTER_LINES := 2
+const FOOTER_LIFT := FOOTER_PAD + FOOTER_LINES * FOOTER_LINE_H + FOOTER_PAD - 34.0
 
 const SAVE_PATH := "user://kiln_route.cfg"
 const TICK_SEC := 0.05
@@ -299,7 +306,7 @@ func _kind_for_key(code: int) -> int:
 		KEY_F48: Rules.Kind.ALUMINIZING,
 		KEY_F49: Rules.Kind.SILICONIZING,
 		KEY_F50: Rules.Kind.VANADIZING,
-		KEY_F51: Rules.Kind.TITANIZING,
+		KEY_ESCAPE: Rules.Kind.TITANIZING,
 	}
 	if not map.has(code):
 		return -1
@@ -570,7 +577,7 @@ func _counts_now() -> Dictionary:
 
 
 func _layout() -> Dictionary:
-	var size := Vector2(2347, 720)
+	var size := WINDOW_SIZE
 	if is_inside_tree():
 		var view := get_viewport_rect().size
 		if view.x >= 100.0 and view.y >= 100.0:
@@ -777,7 +784,8 @@ func _layout() -> Dictionary:
 # seats taken and eight left. Row 75 stays full and row 77 stays closed.
 # The row gap tightens from -28/74 px to -35/75 px so the added row does not move
 # the board. The tab strip stays at y=3. A six-row board stays at 15 px.
-# F51 makes the footer 2299 px, so the window is 2347 wide and each tab is 222.7 px.
+# Esc selects titanizing. The window is 1920 by 730 so it fits a 1920 by 1200 screen.
+# The footer wraps inside that width, and each tab is 180 px.
 	# Shorter tabs give that row back so the rule text keeps its space.
 	var per_row := 8
 	var tab_h := 30.0
@@ -888,17 +896,17 @@ func _layout() -> Dictionary:
 	elif rooms.size() > 520:
 		head = 37.0
 	var top := tabs_bottom + head
-	var footer := 156.0
+	var footer := 156.0 + FOOTER_LIFT
 	if rooms.size() > 520:
-		footer = 122.0
+		footer = 122.0 + FOOTER_LIFT
 	elif rooms.size() > 504:
-		footer = 125.0
+		footer = 125.0 + FOOTER_LIFT
 	elif rooms.size() > 496:
-		footer = 133.0
+		footer = 133.0 + FOOTER_LIFT
 	elif rooms.size() > 488:
-		footer = 141.0
+		footer = 141.0 + FOOTER_LIFT
 	elif rooms.size() > 480:
-		footer = 149.0
+		footer = 149.0 + FOOTER_LIFT
 	var play := Rect2(24, top, size.x - 24 - 312, size.y - top - footer)
 	var side := Rect2(size.x - 300, top, 276, play.size.y)
 	var room := _room()
@@ -910,7 +918,7 @@ func _layout() -> Dictionary:
 	var gap := 10.0
 	var total := kinds.size() * slot.x + maxf(0, kinds.size() - 1) * gap
 	var x0 := (size.x - total) * 0.5
-	var y0 := size.y - slot.y - 34.0
+	var y0 := size.y - slot.y - 34.0 - FOOTER_LIFT
 	var tray: Array = []
 	for index in kinds.size():
 		tray.append({
@@ -974,7 +982,7 @@ func _draw() -> void:
 	_draw_grid(lay)
 	_draw_side(lay)
 	_draw_tray(lay)
-	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
+	_draw_footer(size)
 
 
 func _draw_tabs(lay: Dictionary) -> void:
@@ -3179,7 +3187,7 @@ func _key_label(kind: int) -> String:
 	if kind == Rules.Kind.CYANIDING:
 		return "F42"
 	if kind == Rules.Kind.TITANIZING:
-		return "F51"
+		return "Esc"
 	if kind == Rules.Kind.VANADIZING:
 		return "F50"
 	if kind == Rules.Kind.SILICONIZING:
@@ -3649,6 +3657,40 @@ func _text_in(rect: Rect2, text: String, size: int, color: Color, align: Horizon
 	var descent := font.get_descent(size)
 	var baseline := rect.position.y + (rect.size.y - ascent - descent) * 0.5 + ascent
 	draw_string(font, Vector2(rect.position.x + (8 if align == HORIZONTAL_ALIGNMENT_LEFT else 0), baseline), text, align, rect.size.x - (8 if align == HORIZONTAL_ALIGNMENT_LEFT else 0), size, color)
+
+
+func _footer_text() -> String:
+	return "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 Esc select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+
+
+func _footer_lines(width: float) -> PackedStringArray:
+	return _wrap(_footer_text(), width, FOOTER_FONT)
+
+
+func _footer_layout(size: Vector2) -> Dictionary:
+	var width := size.x - 48.0
+	var lines := _footer_lines(width)
+	var line_h := FOOTER_LINE_H
+	if font != null:
+		line_h = font.get_height(FOOTER_FONT)
+	var block := float(lines.size()) * line_h
+	var top := size.y - FOOTER_PAD - block
+	return {
+		"lines": lines,
+		"top": top,
+		"line_h": line_h,
+		"bottom": top + block,
+		"width": width,
+	}
+
+
+func _draw_footer(size: Vector2) -> void:
+	var foot := _footer_layout(size)
+	var lines: PackedStringArray = foot.lines
+	var line_h: float = foot.line_h
+	var top: float = foot.top
+	for index in lines.size():
+		_text(Vector2(24, top + float(index) * line_h), lines[index], FOOTER_FONT, COL_DIM)
 
 
 func _wrap(text: String, width: float, size: int) -> PackedStringArray:

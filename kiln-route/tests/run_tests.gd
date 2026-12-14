@@ -9736,8 +9736,9 @@ func _test_game_object() -> void:
 	check(main._kind_for_key(KEY_F48) == Rules.Kind.ALUMINIZING, "F48 selects the aluminizing")
 	check(main._kind_for_key(KEY_F49) == Rules.Kind.SILICONIZING, "F49 selects the siliconizing")
 	check(main._kind_for_key(KEY_F50) == Rules.Kind.VANADIZING, "F50 selects the vanadizing")
-	check(main._kind_for_key(KEY_F51) == Rules.Kind.TITANIZING, "F51 selects the titanizing")
-	check(main._key_label(Rules.Kind.TITANIZING) == "F51", "titanizing key is F51")
+	check(main._kind_for_key(KEY_ESCAPE) == Rules.Kind.TITANIZING, "Esc selects the titanizing")
+	check(main._key_label(Rules.Kind.TITANIZING) == "Esc", "titanizing key is Esc")
+	check(main._kind_for_key(KEY_F51) < 0, "F51 does not select a piece")
 	check(Rules.KIND_NAME[Rules.Kind.TITANIZING] == "Titanizing", "the tray labels the titanizing")
 	check(main._tray_count_line(Rules.Kind.TITANIZING, 1) == "1 ahead", "the titanizing count reads 1 ahead")
 	check(main._key_label(Rules.Kind.TITANIZING) != "F50", "titanizing does not take the vanadizing key")
@@ -11130,7 +11131,8 @@ func _check_window(main) -> void:
 	check(main.testing_select(103), "select the shed side bin to measure the window")
 	var shed_lay: Dictionary = main._layout()
 	var size: Vector2 = shed_lay.size
-	check(size.x == 2347.0 and size.y == 720.0, "the window is 2347 by 720 (%s)" % size)
+	check(size.x == 1920.0 and size.y == 730.0, "the window is 1920 by 730 (%s)" % size)
+	check(size.x <= 1920.0 and size.y <= 1200.0, "the window fits a 1920 by 1200 screen")
 	_check_tray_fits(shed_lay, "shed side bin")
 	var shed_tab: Rect2 = shed_lay.tabs[103]
 	check(shed_tab.position.y + shed_tab.size.y < (shed_lay.play as Rect2).position.y, "the shed room tab stays above the board")
@@ -12776,7 +12778,7 @@ func _check_window(main) -> void:
 	check(main.testing_tray(Rules.Kind.TITANIZING) == 1, "room 745 tray holds one titanizing")
 	check(Rules.KIND_NAME[Rules.Kind.TITANIZING] == "Titanizing", "room 745 tray labels the titanizing")
 	check(main._tray_count_line(Rules.Kind.TITANIZING, 1) == "1 ahead", "room 745 tray shows 1 ahead")
-	check(main._key_label(Rules.Kind.TITANIZING) == "F51", "room 745 tray shows the titanizing key")
+	check(main._key_label(Rules.Kind.TITANIZING) == "Esc", "room 745 tray shows the titanizing key")
 	check(main.testing_select(745), "select still titanizing to measure the strip")
 	var tit_still_lay: Dictionary = main._layout()
 	var tit_still_tab: Rect2 = tit_still_lay.tabs[745]
@@ -12786,11 +12788,24 @@ func _check_window(main) -> void:
 	var tit_held_tab: Rect2 = tit_held_lay.tabs[751]
 	check(tit_held_tab.position.y + tit_held_tab.size.y < (tit_held_lay.play as Rect2).position.y, "the titanizing hold tab stays above the board")
 	check(tit_tab.position.y + tit_tab.size.y < (tit_held_lay.play as Rect2).position.y, "the titanizing step tab stays above the board beside the titanizing hold")
-	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var footer: String = main._footer_text()
+	check(footer.find("Esc") >= 0, "the footer names the titanizing key")
+	check(footer.find("F51") < 0, "the footer does not name F51")
 	var footer_size: Vector2 = main.font.get_string_size(footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
 	var footer_w := footer_size.x
-	check(footer_w <= size.x - 48.0, "the footer fits the window (%s px)" % footer_w)
-	check(absf(footer_w - 2299.0) < 0.01, "the footer is 2299 px (%s)" % footer_w)
+	check(absf(footer_w - 2297.0) < 0.01, "the footer text is 2297 px (%s)" % footer_w)
+	var foot: Dictionary = main._footer_layout(size)
+	var foot_lines: Array = foot.lines
+	check(foot_lines.size() == 2, "the footer wraps to two lines (%d)" % foot_lines.size())
+	for line in foot_lines:
+		var line_w: float = main.font.get_string_size(str(line), HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+		check(line_w <= size.x - 48.0, "a footer line fits the window (%s px)" % line_w)
+	var tray_bottom := 0.0
+	for slot in shed_lay.tray:
+		var slot_rect: Rect2 = slot.rect
+		tray_bottom = maxf(tray_bottom, slot_rect.position.y + slot_rect.size.y)
+	check(float(foot.top) + 0.01 >= tray_bottom, "the footer starts below the tray (%s vs %s)" % [foot.top, tray_bottom])
+	check(float(foot.bottom) <= size.y, "the footer stays inside the window (%s)" % foot.bottom)
 	var vanadizing_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var vanadizing_footer_w: float = main.font.get_string_size(vanadizing_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 	check(vanadizing_footer_w <= 2322.0 - 48.0, "the vanadizing footer still fits in 2322 (%s px)" % vanadizing_footer_w)
@@ -12871,7 +12886,7 @@ func _check_window(main) -> void:
 	check(carbonitriding_footer_w <= 2146.0 - 48.0, "the carbonitriding footer still fits in 2146 (%s px)" % carbonitriding_footer_w)
 	check(footer_w > 600.0, "the footer stays readable (%s px)" % footer_w)
 	var tab_w: float = shed_lay.tabs[0].size.x
-	check(absf(tab_w - 222.7) < 0.01, "the room tab is 222.7 px wide (%s)" % tab_w)
+	check(absf(tab_w - 180.0) < 0.01, "the room tab is 180 px wide (%s)" % tab_w)
 	var worst := ""
 	var worst_w := 0.0
 	for room in Rooms.all():
