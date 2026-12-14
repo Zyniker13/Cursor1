@@ -13988,12 +13988,13 @@ func _test_scene_shows_tooltips() -> void:
 	_expect(str(rational_lines[48]) == "Mold: rationals", "rational card shows the mold seal (%s)" % str(rational_lines[48]))
 	_expect(str(rational_lines[49]) == "Anthracnose: none", "rational card shows no anthracnose seal (%s)" % str(rational_lines[49]))
 	var almuce_box: Node = node.plant_card_boxes[Catalog.ALMUCE]
-	_expect(str(almuce_box.get_node("Hotkey").text) == "¥", "almuce hotkey is yen")
-	_expect(InputMap.has_action("plant_yen"), "almuce has a key action")
-	var almuce_keys: Array = InputMap.action_get_events("plant_yen")
-	_expect(almuce_keys.size() == 1 and int(almuce_keys[0].keycode) == KEY_YEN, "almuce is bound to yen")
+	_expect(str(almuce_box.get_node("Hotkey").text) == "-", "almuce hotkey is minus")
+	_expect(InputMap.has_action("plant_minus"), "almuce has a key action")
+	_expect(not InputMap.has_action("plant_yen"), "almuce is not bound to yen")
+	var almuce_keys: Array = InputMap.action_get_events("plant_minus")
+	_expect(almuce_keys.size() == 1 and int(almuce_keys[0].keycode) == KEY_MINUS, "almuce is bound to minus")
 	_expect(str(node.hint_label.text).find("almuce") >= 0, "hint tells the player about the almuce")
-	_expect(str(node.hint_label.text).find("yen") >= 0, "hint names the yen key")
+	_expect(str(node.hint_label.text).find("minus") >= 0, "hint names the minus key")
 	var almuce_lines: PackedStringArray = node.tooltip_label_texts(Catalog.ALMUCE)
 	_expect(str(almuce_lines[3]) == "Fire: 7.80s", "almuce card shows the 7.80s interval (%s)" % str(almuce_lines[3]))
 	_expect(str(almuce_lines[4]) == "Almuce: 752px", "almuce card shows the 752px radius (%s)" % str(almuce_lines[4]))
@@ -14029,6 +14030,7 @@ func _test_scene_shows_tooltips() -> void:
 			_expect(int(ev.keycode) != KEY_BAR, "bar is not bound to %s" % action)
 			_expect(int(ev.keycode) != KEY_BRACERIGHT, "braceright is not bound to %s" % action)
 			_expect(int(ev.keycode) != KEY_ASCIITILDE, "asciitilde is not bound to %s" % action)
+			_expect(int(ev.keycode) != KEY_MINUS, "minus is not bound to %s" % action)
 			_expect(int(ev.keycode) != KEY_YEN, "yen is not bound to %s" % action)
 	node.sim.outcome = Sim.OUTCOME_WON
 	node.sim.wave = 37
@@ -14043,6 +14045,7 @@ func _test_card_layout() -> void:
 		_expect(false, "scene node survived until layout")
 		return
 	var node = _scene_node
+	node._fit_cards()
 	for kind in Catalog.COUNT:
 		var panel: Control = node.card_panels[kind]
 		var box: Control = node.plant_card_boxes[kind]
@@ -14062,171 +14065,43 @@ func _test_card_layout() -> void:
 				last_line = child
 		var line_inside := last_line != null and panel.get_global_rect().encloses(last_line.get_global_rect())
 		_expect(line_inside, "card %d last tooltip line stays inside the card" % kind)
-		_expect(bottom <= 16210.0, "card %d stays on screen (bottom %.1f)" % [kind, bottom])
-		_expect(right <= 1112.0, "card %d stays on screen (right %.1f)" % [kind, right])
-	var cowl_panel: Control = node.card_panels[Catalog.COWL]
-	var hood_panel: Control = node.card_panels[Catalog.HOOD]
-	var cloak_panel: Control = node.card_panels[Catalog.CLOAK]
-	var cape_panel: Control = node.card_panels[Catalog.CAPE]
-	_expect(is_equal_approx(cowl_panel.position.y + cowl_panel.size.y, 5256.0), "cowl card still ends at y 5256 (%.1f)" % (cowl_panel.position.y + cowl_panel.size.y))
-	_expect(is_equal_approx(hood_panel.position.y, 5262.0), "hood card still starts at y 5262 (%.1f)" % hood_panel.position.y)
-	_expect(is_equal_approx(hood_panel.position.y + hood_panel.size.y, 5602.0), "hood card still ends at y 5602 (%.1f)" % (hood_panel.position.y + hood_panel.size.y))
-	_expect(is_equal_approx(cloak_panel.position.y, 5608.0), "cloak card still starts at y 5608 (%.1f)" % cloak_panel.position.y)
-	_expect(is_equal_approx(cloak_panel.position.y + cloak_panel.size.y, 5948.0), "cloak card still ends at y 5948 (%.1f)" % (cloak_panel.position.y + cloak_panel.size.y))
-	_expect(is_equal_approx(cape_panel.position.y, 5954.0), "cape card starts at y 5954 (%.1f)" % cape_panel.position.y)
-	_expect(is_equal_approx(cape_panel.position.y + cape_panel.size.y, 6294.0), "cape card ends at y 6294 (%.1f)" % (cape_panel.position.y + cape_panel.size.y))
-	var shawl_panel: Control = node.card_panels[Catalog.SHAWL]
-	_expect(is_equal_approx(shawl_panel.position.y, 6294.0), "shawl card starts at y 6294 (%.1f)" % shawl_panel.position.y)
-	_expect(is_equal_approx(shawl_panel.size.y, 340.0), "CARD_H stays 340 (%.1f)" % shawl_panel.size.y)
-	_expect(is_equal_approx(shawl_panel.position.y + shawl_panel.size.y, 6634.0), "shawl card ends at y 6634 (%.1f)" % (shawl_panel.position.y + shawl_panel.size.y))
-	var stole_panel: Control = node.card_panels[Catalog.STOLE]
-	_expect(is_equal_approx(stole_panel.position.y, 6634.0), "stole card starts at y 6634 (%.1f)" % stole_panel.position.y)
-	_expect(is_equal_approx(stole_panel.size.y, 340.0), "stole card keeps CARD_H at 340 (%.1f)" % stole_panel.size.y)
-	_expect(is_equal_approx(stole_panel.position.y + stole_panel.size.y, 6974.0), "stole card ends at y 6974 (%.1f)" % (stole_panel.position.y + stole_panel.size.y))
-	var mantle_panel: Control = node.card_panels[Catalog.MANTLE]
-	_expect(is_equal_approx(mantle_panel.position.y, 6974.0), "mantle card starts at y 6974 (%.1f)" % mantle_panel.position.y)
-	_expect(is_equal_approx(mantle_panel.size.y, 340.0), "mantle card keeps CARD_H at 340 (%.1f)" % mantle_panel.size.y)
-	_expect(is_equal_approx(mantle_panel.position.y + mantle_panel.size.y, 7314.0), "mantle card ends at y 7314 (%.1f)" % (mantle_panel.position.y + mantle_panel.size.y))
-	var tippet_panel: Control = node.card_panels[Catalog.TIPPET]
-	_expect(is_equal_approx(tippet_panel.position.y, 7314.0), "tippet card starts at y 7314 (%.1f)" % tippet_panel.position.y)
-	_expect(is_equal_approx(tippet_panel.size.y, 340.0), "tippet card keeps CARD_H at 340 (%.1f)" % tippet_panel.size.y)
-	_expect(is_equal_approx(tippet_panel.position.y + tippet_panel.size.y, 7654.0), "tippet card ends at y 7654 (%.1f)" % (tippet_panel.position.y + tippet_panel.size.y))
-	var wimple_panel: Control = node.card_panels[Catalog.WIMPLE]
-	_expect(is_equal_approx(wimple_panel.position.y, 7654.0), "wimple card starts at y 7654 (%.1f)" % wimple_panel.position.y)
-	_expect(is_equal_approx(wimple_panel.size.y, 340.0), "wimple card keeps CARD_H at 340 (%.1f)" % wimple_panel.size.y)
-	_expect(is_equal_approx(wimple_panel.position.y + wimple_panel.size.y, 7994.0), "wimple card ends at y 7994 (%.1f)" % (wimple_panel.position.y + wimple_panel.size.y))
-	var alb_panel: Control = node.card_panels[Catalog.ALB]
-	_expect(is_equal_approx(alb_panel.position.y, 7994.0), "alb card starts at y 7994 (%.1f)" % alb_panel.position.y)
-	_expect(is_equal_approx(alb_panel.size.y, 340.0), "alb card keeps CARD_H at 340 (%.1f)" % alb_panel.size.y)
-	_expect(is_equal_approx(alb_panel.position.y + alb_panel.size.y, 8334.0), "alb card ends at y 8334 (%.1f)" % (alb_panel.position.y + alb_panel.size.y))
-	var amice_panel: Control = node.card_panels[Catalog.AMICE]
-	_expect(is_equal_approx(amice_panel.position.y, 8334.0), "amice card starts at y 8334 (%.1f)" % amice_panel.position.y)
-	_expect(is_equal_approx(amice_panel.size.y, 340.0), "amice card keeps CARD_H at 340 (%.1f)" % amice_panel.size.y)
-	_expect(is_equal_approx(amice_panel.position.y + amice_panel.size.y, 8674.0), "amice card ends at y 8674 (%.1f)" % (amice_panel.position.y + amice_panel.size.y))
-	var orphrey_panel: Control = node.card_panels[Catalog.ORPHREY]
-	_expect(is_equal_approx(orphrey_panel.position.y, 8674.0), "orphrey card starts at y 8674 (%.1f)" % orphrey_panel.position.y)
-	_expect(is_equal_approx(orphrey_panel.size.y, 340.0), "orphrey card keeps CARD_H at 340 (%.1f)" % orphrey_panel.size.y)
-	_expect(is_equal_approx(orphrey_panel.position.y + orphrey_panel.size.y, 9014.0), "orphrey card ends at y 9014 (%.1f)" % (orphrey_panel.position.y + orphrey_panel.size.y))
-	_expect(is_equal_approx(orphrey_panel.position.y, amice_panel.position.y + amice_panel.size.y), "orphrey card starts where the amice card ends")
-	var maniple_panel: Control = node.card_panels[Catalog.MANIPLE]
-	_expect(is_equal_approx(maniple_panel.position.y, 9014.0), "maniple card starts at y 9014 (%.1f)" % maniple_panel.position.y)
-	_expect(is_equal_approx(maniple_panel.size.y, 340.0), "maniple card keeps CARD_H at 340 (%.1f)" % maniple_panel.size.y)
-	_expect(is_equal_approx(maniple_panel.position.y + maniple_panel.size.y, 9354.0), "maniple card ends at y 9354 (%.1f)" % (maniple_panel.position.y + maniple_panel.size.y))
-	_expect(is_equal_approx(maniple_panel.position.y, orphrey_panel.position.y + orphrey_panel.size.y), "maniple card starts where the orphrey card ends")
-	var chasuble_panel: Control = node.card_panels[Catalog.CHASUBLE]
-	_expect(is_equal_approx(chasuble_panel.position.y, 9354.0), "chasuble card starts at y 9354 (%.1f)" % chasuble_panel.position.y)
-	_expect(is_equal_approx(chasuble_panel.size.y, 340.0), "chasuble card keeps CARD_H at 340 (%.1f)" % chasuble_panel.size.y)
-	_expect(is_equal_approx(chasuble_panel.position.y + chasuble_panel.size.y, 9694.0), "chasuble card ends at y 9694 (%.1f)" % (chasuble_panel.position.y + chasuble_panel.size.y))
-	_expect(is_equal_approx(chasuble_panel.position.y, maniple_panel.position.y + maniple_panel.size.y), "chasuble card starts where the maniple card ends")
-	var dalmatic_panel: Control = node.card_panels[Catalog.DALMATIC]
-	_expect(is_equal_approx(dalmatic_panel.position.y, 9694.0), "dalmatic card starts at y 9694 (%.1f)" % dalmatic_panel.position.y)
-	_expect(is_equal_approx(dalmatic_panel.size.y, 340.0), "dalmatic card keeps CARD_H at 340 (%.1f)" % dalmatic_panel.size.y)
-	_expect(is_equal_approx(dalmatic_panel.position.y + dalmatic_panel.size.y, 10034.0), "dalmatic card ends at y 10034 (%.1f)" % (dalmatic_panel.position.y + dalmatic_panel.size.y))
-	_expect(is_equal_approx(dalmatic_panel.position.y, chasuble_panel.position.y + chasuble_panel.size.y), "dalmatic card starts where the chasuble card ends")
-	var tunicle_panel: Control = node.card_panels[Catalog.TUNICLE]
-	_expect(is_equal_approx(tunicle_panel.position.y, 10034.0), "tunicle card starts at y 10034 (%.1f)" % tunicle_panel.position.y)
-	_expect(is_equal_approx(tunicle_panel.size.y, 340.0), "tunicle card keeps CARD_H at 340 (%.1f)" % tunicle_panel.size.y)
-	_expect(is_equal_approx(tunicle_panel.position.y + tunicle_panel.size.y, 10374.0), "tunicle card ends at y 10374 (%.1f)" % (tunicle_panel.position.y + tunicle_panel.size.y))
-	_expect(is_equal_approx(tunicle_panel.position.y, dalmatic_panel.position.y + dalmatic_panel.size.y), "tunicle card starts where the dalmatic card ends")
-	var rochet_panel: Control = node.card_panels[Catalog.ROCHET]
-	_expect(is_equal_approx(rochet_panel.position.y, 10374.0), "rochet card starts at y 10374 (%.1f)" % rochet_panel.position.y)
-	_expect(is_equal_approx(rochet_panel.size.y, 340.0), "rochet card keeps CARD_H at 340 (%.1f)" % rochet_panel.size.y)
-	_expect(is_equal_approx(rochet_panel.position.y + rochet_panel.size.y, 10714.0), "rochet card ends at y 10714 (%.1f)" % (rochet_panel.position.y + rochet_panel.size.y))
-	_expect(is_equal_approx(rochet_panel.position.y, tunicle_panel.position.y + tunicle_panel.size.y), "rochet card starts where the tunicle card ends")
-	var cope_panel: Control = node.card_panels[Catalog.COPE]
-	_expect(is_equal_approx(cope_panel.position.y, 10714.0), "cope card starts at y 10714 (%.1f)" % cope_panel.position.y)
-	_expect(is_equal_approx(cope_panel.size.y, 340.0), "cope card keeps CARD_H at 340 (%.1f)" % cope_panel.size.y)
-	_expect(is_equal_approx(cope_panel.position.y + cope_panel.size.y, 11054.0), "cope card ends at y 11054 (%.1f)" % (cope_panel.position.y + cope_panel.size.y))
-	_expect(is_equal_approx(cope_panel.position.y, rochet_panel.position.y + rochet_panel.size.y), "cope card starts where the rochet card ends")
-	var surplice_panel: Control = node.card_panels[Catalog.SURPLICE]
-	_expect(is_equal_approx(surplice_panel.position.y, 11054.0), "surplice card starts at y 11054 (%.1f)" % surplice_panel.position.y)
-	_expect(is_equal_approx(surplice_panel.size.y, 340.0), "surplice card keeps CARD_H at 340 (%.1f)" % surplice_panel.size.y)
-	_expect(is_equal_approx(surplice_panel.position.y + surplice_panel.size.y, 11394.0), "surplice card ends at y 11394 (%.1f)" % (surplice_panel.position.y + surplice_panel.size.y))
-	_expect(is_equal_approx(surplice_panel.position.y, cope_panel.position.y + cope_panel.size.y), "surplice card starts where the cope card ends")
-	var cotta_panel: Control = node.card_panels[Catalog.COTTA]
-	_expect(is_equal_approx(cotta_panel.position.y, 11394.0), "cotta card starts at y 11394 (%.1f)" % cotta_panel.position.y)
-	_expect(is_equal_approx(cotta_panel.size.y, 340.0), "cotta card keeps CARD_H at 340 (%.1f)" % cotta_panel.size.y)
-	_expect(is_equal_approx(cotta_panel.position.y + cotta_panel.size.y, 11734.0), "cotta card ends at y 11734 (%.1f)" % (cotta_panel.position.y + cotta_panel.size.y))
-	_expect(is_equal_approx(cotta_panel.position.y, surplice_panel.position.y + surplice_panel.size.y), "cotta card starts where the surplice card ends")
-	var chimere_panel: Control = node.card_panels[Catalog.CHIMERE]
-	_expect(is_equal_approx(chimere_panel.position.y, 11734.0), "chimere card starts at y 11734 (%.1f)" % chimere_panel.position.y)
-	_expect(is_equal_approx(chimere_panel.size.y, 340.0), "chimere card keeps CARD_H at 340 (%.1f)" % chimere_panel.size.y)
-	_expect(is_equal_approx(chimere_panel.position.y + chimere_panel.size.y, 12074.0), "chimere card ends at y 12074 (%.1f)" % (chimere_panel.position.y + chimere_panel.size.y))
-	_expect(is_equal_approx(chimere_panel.position.y, cotta_panel.position.y + cotta_panel.size.y), "chimere card starts where the cotta card ends")
-	var mozzetta_panel: Control = node.card_panels[Catalog.MOZZETTA]
-	_expect(is_equal_approx(mozzetta_panel.position.y, 12074.0), "mozzetta card starts at y 12074 (%.1f)" % mozzetta_panel.position.y)
-	_expect(is_equal_approx(mozzetta_panel.size.y, 340.0), "mozzetta card keeps CARD_H at 340 (%.1f)" % mozzetta_panel.size.y)
-	_expect(is_equal_approx(mozzetta_panel.position.y + mozzetta_panel.size.y, 12414.0), "mozzetta card ends at y 12414 (%.1f)" % (mozzetta_panel.position.y + mozzetta_panel.size.y))
-	_expect(is_equal_approx(mozzetta_panel.position.y, chimere_panel.position.y + chimere_panel.size.y), "mozzetta card starts where the chimere card ends")
-	var biretta_panel: Control = node.card_panels[Catalog.BIRETTA]
-	_expect(is_equal_approx(biretta_panel.position.y, 12414.0), "biretta card starts at y 12414 (%.1f)" % biretta_panel.position.y)
-	_expect(is_equal_approx(biretta_panel.size.y, 340.0), "biretta card keeps CARD_H at 340 (%.1f)" % biretta_panel.size.y)
-	_expect(is_equal_approx(biretta_panel.position.y + biretta_panel.size.y, 12754.0), "biretta card ends at y 12754 (%.1f)" % (biretta_panel.position.y + biretta_panel.size.y))
-	_expect(is_equal_approx(biretta_panel.position.y, mozzetta_panel.position.y + mozzetta_panel.size.y), "biretta card starts where the mozzetta card ends")
-	var zucchetto_panel: Control = node.card_panels[Catalog.ZUCCHETTO]
-	_expect(is_equal_approx(zucchetto_panel.position.y, 12754.0), "zucchetto card starts at y 12754 (%.1f)" % zucchetto_panel.position.y)
-	_expect(is_equal_approx(zucchetto_panel.size.y, 340.0), "zucchetto card keeps CARD_H at 340 (%.1f)" % zucchetto_panel.size.y)
-	_expect(is_equal_approx(zucchetto_panel.position.y + zucchetto_panel.size.y, 13094.0), "zucchetto card ends at y 13094 (%.1f)" % (zucchetto_panel.position.y + zucchetto_panel.size.y))
-	_expect(is_equal_approx(zucchetto_panel.position.y, biretta_panel.position.y + biretta_panel.size.y), "zucchetto card starts where the biretta card ends")
-	var cincture_panel: Control = node.card_panels[Catalog.CINCTURE]
-	_expect(is_equal_approx(cincture_panel.position.y, 13094.0), "cincture card starts at y 13094 (%.1f)" % cincture_panel.position.y)
-	_expect(is_equal_approx(cincture_panel.size.y, 340.0), "cincture card keeps CARD_H at 340 (%.1f)" % cincture_panel.size.y)
-	_expect(is_equal_approx(cincture_panel.position.y + cincture_panel.size.y, 13434.0), "cincture card ends at y 13434 (%.1f)" % (cincture_panel.position.y + cincture_panel.size.y))
-	_expect(is_equal_approx(cincture_panel.position.y, zucchetto_panel.position.y + zucchetto_panel.size.y), "cincture card starts where the zucchetto card ends")
-	var vimpa_panel: Control = node.card_panels[Catalog.VIMPA]
-	_expect(is_equal_approx(vimpa_panel.position.y, 13434.0), "vimpa card starts at y 13434 (%.1f)" % vimpa_panel.position.y)
-	_expect(is_equal_approx(vimpa_panel.size.y, 340.0), "vimpa card keeps CARD_H at 340 (%.1f)" % vimpa_panel.size.y)
-	_expect(is_equal_approx(vimpa_panel.position.y + vimpa_panel.size.y, 13774.0), "vimpa card ends at y 13774 (%.1f)" % (vimpa_panel.position.y + vimpa_panel.size.y))
-	_expect(is_equal_approx(vimpa_panel.position.y, cincture_panel.position.y + cincture_panel.size.y), "vimpa card starts where the cincture card ends")
-	_expect(is_equal_approx(cincture_panel.position.y + cincture_panel.size.y, 13434.0), "cincture card still ends at y 13434, inside the old 13500 window")
-	_expect(is_equal_approx(vimpa_panel.position.y + vimpa_panel.size.y, 13774.0), "vimpa card still ends at y 13774, inside the old 13840 window")
-	var sudarium_panel: Control = node.card_panels[Catalog.SUDARIUM]
-	_expect(is_equal_approx(sudarium_panel.position.y, 13774.0), "sudarium card starts at y 13774 (%.1f)" % sudarium_panel.position.y)
-	_expect(is_equal_approx(sudarium_panel.size.y, 340.0), "sudarium card keeps CARD_H at 340 (%.1f)" % sudarium_panel.size.y)
-	_expect(is_equal_approx(sudarium_panel.position.y + sudarium_panel.size.y, 14114.0), "sudarium card ends at y 14114 (%.1f)" % (sudarium_panel.position.y + sudarium_panel.size.y))
-	_expect(is_equal_approx(sudarium_panel.position.y, vimpa_panel.position.y + vimpa_panel.size.y), "sudarium card starts where the vimpa card ends")
-	_expect(is_equal_approx(sudarium_panel.position.y + sudarium_panel.size.y, 14114.0), "sudarium card still ends at y 14114, inside the old 14180 window")
-	var fanon_panel: Control = node.card_panels[Catalog.FANON]
-	_expect(is_equal_approx(fanon_panel.position.y, 14114.0), "fanon card starts at y 14114 (%.1f)" % fanon_panel.position.y)
-	_expect(is_equal_approx(fanon_panel.size.y, 340.0), "fanon card keeps CARD_H at 340 (%.1f)" % fanon_panel.size.y)
-	_expect(is_equal_approx(fanon_panel.position.y + fanon_panel.size.y, 14454.0), "fanon card ends at y 14454 (%.1f)" % (fanon_panel.position.y + fanon_panel.size.y))
-	_expect(is_equal_approx(fanon_panel.position.y, sudarium_panel.position.y + sudarium_panel.size.y), "fanon card starts where the sudarium card ends")
-	_expect(is_equal_approx(fanon_panel.position.y + fanon_panel.size.y, 14454.0), "fanon card still ends at y 14454, inside the old 14520 window")
-	var orale_panel: Control = node.card_panels[Catalog.ORALE]
-	_expect(is_equal_approx(orale_panel.position.y, 14454.0), "orale card starts at y 14454 (%.1f)" % orale_panel.position.y)
-	_expect(is_equal_approx(orale_panel.size.y, 340.0), "orale card keeps CARD_H at 340 (%.1f)" % orale_panel.size.y)
-	_expect(is_equal_approx(orale_panel.position.y + orale_panel.size.y, 14794.0), "orale card ends at y 14794 (%.1f)" % (orale_panel.position.y + orale_panel.size.y))
-	_expect(is_equal_approx(orale_panel.position.y, fanon_panel.position.y + fanon_panel.size.y), "orale card starts where the fanon card ends")
-	_expect(is_equal_approx(orale_panel.position.y + orale_panel.size.y, 14794.0) and is_equal_approx(14794.0 + 66.0, 14860), "orale card still ends at y 14794, inside the old 14860 window")
-	var humeral_panel: Control = node.card_panels[Catalog.HUMERAL]
-	_expect(is_equal_approx(humeral_panel.position.y, 14794.0), "humeral card starts at y 14794 (%.1f)" % humeral_panel.position.y)
-	_expect(is_equal_approx(humeral_panel.size.y, 340.0), "humeral card keeps CARD_H at 340 (%.1f)" % humeral_panel.size.y)
-	_expect(is_equal_approx(humeral_panel.position.y + humeral_panel.size.y, 15134.0), "humeral card ends at y 15134 (%.1f)" % (humeral_panel.position.y + humeral_panel.size.y))
-	_expect(is_equal_approx(humeral_panel.position.y, orale_panel.position.y + orale_panel.size.y), "humeral card starts where the orale card ends")
-	_expect(is_equal_approx(humeral_panel.position.y + humeral_panel.size.y, 15134.0) and is_equal_approx(15134.0 + 66.0, 15200), "humeral card still ends at y 15134, inside the old 15200 window")
-	var apparels_panel: Control = node.card_panels[Catalog.APPARELS]
-	_expect(is_equal_approx(apparels_panel.position.y, 15134.0), "apparels card starts at y 15134 (%.1f)" % apparels_panel.position.y)
-	_expect(is_equal_approx(apparels_panel.size.y, 340.0), "apparels card keeps CARD_H at 340 (%.1f)" % apparels_panel.size.y)
-	_expect(is_equal_approx(apparels_panel.position.y + apparels_panel.size.y, 15474.0), "apparels card ends at y 15474 (%.1f)" % (apparels_panel.position.y + apparels_panel.size.y))
-	_expect(is_equal_approx(apparels_panel.position.y, humeral_panel.position.y + humeral_panel.size.y), "apparels card starts where the humeral card ends")
-	_expect(is_equal_approx(apparels_panel.position.y + apparels_panel.size.y, 15474.0) and is_equal_approx(15474.0 + 66.0, 15540), "apparels card still ends at y 15474, inside the old 15540 window")
-	var rational_panel: Control = node.card_panels[Catalog.RATIONAL]
-	_expect(is_equal_approx(rational_panel.position.y, 15474.0), "rational card starts at y 15474 (%.1f)" % rational_panel.position.y)
-	_expect(is_equal_approx(rational_panel.size.y, 340.0), "rational card keeps CARD_H at 340 (%.1f)" % rational_panel.size.y)
-	_expect(is_equal_approx(rational_panel.position.y + rational_panel.size.y, 15814.0), "rational card ends at y 15814 (%.1f)" % (rational_panel.position.y + rational_panel.size.y))
-	_expect(is_equal_approx(rational_panel.position.y, apparels_panel.position.y + apparels_panel.size.y), "rational card starts where the apparels card ends")
-	_expect(is_equal_approx(rational_panel.position.y + rational_panel.size.y, 15814.0) and is_equal_approx(15814.0 + 66.0, 15880), "rational card still ends at y 15814, inside the old 15880 window")
+		var prev_label: Label = null
+		for child in box.get_children():
+			if child is Label:
+				var lab := child as Label
+				if prev_label != null:
+					var gap := lab.position.y - (prev_label.position.y + prev_label.size.y)
+					_expect(gap >= -0.5, "card %d lines do not overlap (gap %.1f)" % [kind, gap])
+				prev_label = lab
+		_expect(panel.position.x >= -0.5 and right <= node.card_column.size.x + 1.0, "card %d stays inside the card column (right %.1f)" % [kind, right])
+		if kind > 0:
+			var earlier: Control = node.card_panels[kind - 1]
+			_expect(panel.position.y >= earlier.position.y + earlier.size.y - 0.5, "card %d starts after the previous card" % kind)
+		node._reveal_card(kind)
+		var shown_top := float(node.card_scroll.scroll_vertical)
+		var shown_bot: float = shown_top + float(node.card_scroll.size.y)
+		if panel.size.y <= node.card_scroll.size.y + 1.0:
+			_expect(panel.position.y >= shown_top - 1.0 and bottom <= shown_bot + 1.0, "card %d fits in the window when selected (%.1f–%.1f vs %.1f–%.1f)" % [kind, panel.position.y, bottom, shown_top, shown_bot])
+		else:
+			_expect(absf(shown_top - panel.position.y) <= 1.0, "card %d name scrolls to the top of the window" % kind)
+	var view: Vector2 = node.get_viewport_rect().size
+	_expect(view.x <= 1920.0 and view.y <= 1200.0, "window %.0fx%.0f fits a 1920x1200 screen" % [view.x, view.y])
+	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1200, "window width setting is 1200")
+	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 1000, "window height setting is 1000")
+	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_width")) <= 1920, "window width fits a 1920-wide screen")
+	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_height")) <= 1200, "window height fits a 1200-tall screen")
+	var scroll: Control = node.card_scroll
+	var scroll_rect := scroll.get_global_rect()
+	_expect(scroll_rect.position.x >= 0.0 and scroll_rect.position.y >= 0.0, "card column starts inside the window")
+	_expect(scroll_rect.end.x <= view.x + 1.0 and scroll_rect.end.y <= view.y + 1.0, "card column ends inside the window (%.1f, %.1f)" % [scroll_rect.end.x, scroll_rect.end.y])
 	var almuce_panel: Control = node.card_panels[Catalog.ALMUCE]
-	_expect(is_equal_approx(almuce_panel.position.y, 15814.0), "almuce card starts at y 15814 (%.1f)" % almuce_panel.position.y)
-	_expect(is_equal_approx(almuce_panel.size.y, 340.0), "almuce card keeps CARD_H at 340 (%.1f)" % almuce_panel.size.y)
-	_expect(is_equal_approx(almuce_panel.position.y + almuce_panel.size.y, 16154.0), "almuce card ends at y 16154 (%.1f)" % (almuce_panel.position.y + almuce_panel.size.y))
-	_expect(is_equal_approx(almuce_panel.position.y, rational_panel.position.y + rational_panel.size.y), "almuce card starts where the rational card ends")
-	_expect(is_equal_approx(node.get_viewport_rect().size.y - (almuce_panel.position.y + almuce_panel.size.y), 66.0), "gap under the almuce card is the same 66px spare")
+	node._select_kind(Catalog.ALMUCE)
+	_expect(node.selected == Catalog.ALMUCE, "minus selects the almuce")
+	var almuce_top := float(node.card_scroll.scroll_vertical)
+	var almuce_bot: float = almuce_top + float(node.card_scroll.size.y)
+	_expect(almuce_panel.position.y >= almuce_top - 1.0 and almuce_panel.position.y < almuce_bot, "almuce card is on screen when selected")
 	var shawl_stat: Label = node.plant_card_boxes[Catalog.SHAWL].get_node("Stat2")
 	_expect(int(shawl_stat.get_theme_font_size("font_size")) == 10, "stat lines stay 10px")
-	_expect(is_equal_approx(node.get_viewport_rect().size.y, 16220.0), "window height is 16220 (%.1f)" % node.get_viewport_rect().size.y)
-	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1120, "window width is 1120")
-	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 16220, "window height setting is 16220")
 	var hint_end: float = _scene_node.hint_label.get_global_rect().end.x
 	_expect(hint_end <= 748.0, "hint ends before the plant cards (%.1f)" % hint_end)
 	_expect(_scene_node.hint_label.get_line_count() <= 5, "hint fits in %d line(s)" % _scene_node.hint_label.get_line_count())
