@@ -6,9 +6,14 @@ extends Node2D
 const Sim = preload("res://scripts/sim.gd")
 
 const CELL := 42.0
-const MAP_ORIGIN := Vector2(20, 58)
-const PANEL_POS := Vector2(2598, 12)
-const PANEL_SIZE := Vector2(2894, 2321)
+# Window fits a 1920×1200 display (the audited fit was 1920×1143) at 1:1.
+# The map pane shows 15 rows. The rest of the flats scroll into that pane.
+const WINDOW := Vector2(1680, 1000)
+const MAP_VIEW := Rect2(16, 80, 714, 630)
+const HINT_POS := Vector2(16, 742)
+const HINT_SIZE := Vector2(714, 250)
+const PANEL_POS := Vector2(748, 8)
+const PANEL_SIZE := Vector2(920, 984)
 
 const SAND := Color("f3e4c4")
 const SHORE := Color("e7d3a4")
@@ -21,6 +26,7 @@ var font: Font = null
 var current_mode: int = Sim.RAKE
 var painting := false
 var cursor := Vector2i(8, 5)
+var view_row := 0
 var accum := 0.0
 
 var rain_label: Label
@@ -34,12 +40,15 @@ var cursor_label: Label
 var status_label: Label
 var summary_label: Label
 var mode_buttons: Array = []
+var mode_grid: GridContainer = null
+var mode_scroll: ScrollContainer = null
 
 
 func _ready() -> void:
 	font = ThemeDB.fallback_font
 	sim = Sim.new()
 	_build_hud()
+	_frame_south()
 	_refresh()
 
 
@@ -67,7 +76,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton:
 		var button := event as InputEventMouseButton
-		if button.button_index == MOUSE_BUTTON_LEFT:
+		if button.button_index == MOUSE_BUTTON_WHEEL_UP and button.pressed:
+			_scroll_map(-4)
+		elif button.button_index == MOUSE_BUTTON_WHEEL_DOWN and button.pressed:
+			_scroll_map(4)
+		elif button.button_index == MOUSE_BUTTON_LEFT:
 			painting = button.pressed
 			if button.pressed:
 				_paint_at_mouse(current_mode)
@@ -93,11 +106,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, Vector2(1600, 1520)), Color("e7dcc4"))
+	draw_rect(Rect2(Vector2.ZERO, WINDOW), Color("e7dcc4"))
 	if sim == null:
 		return
 	_draw_bars()
-	for y in range(Sim.GRID_NORTH, Sim.GRID_H):
+	var y0 := Sim.GRID_NORTH + view_row
+	var y1 := y0 + _rows_on_screen()
+	for y in range(y0, y1):
+		if y >= Sim.GRID_H:
+			break
 		for x in Sim.GRID_W:
 			_draw_cell(x, y)
 	_draw_coast_label()
@@ -408,11 +425,12 @@ func _draw_bars() -> void:
 	elif beat == Sim.CART:
 		var whole := int(sim.get_carted()) + int(sim.get_bank_left())
 		quota_frac = 0.0 if whole <= 0 else clampf(float(sim.get_carted()) / float(whole), 0.0, 1.0)
-	var bar_y := MAP_ORIGIN.y - 16.0
-	draw_rect(Rect2(Vector2(MAP_ORIGIN.x, bar_y), Vector2(width, 6)), Color("c8b894"))
-	draw_rect(Rect2(Vector2(MAP_ORIGIN.x, bar_y), Vector2(width * rain_frac, 6)), rain_color)
-	draw_rect(Rect2(Vector2(MAP_ORIGIN.x, bar_y + 8), Vector2(width, 4)), Color("d9cbb0"))
-	draw_rect(Rect2(Vector2(MAP_ORIGIN.x, bar_y + 8), Vector2(width * quota_frac, 4)), GOLD)
+	var bar_y := MAP_VIEW.position.y - 16.0
+	var bar_x := MAP_VIEW.position.x
+	draw_rect(Rect2(Vector2(bar_x, bar_y), Vector2(width, 6)), Color("c8b894"))
+	draw_rect(Rect2(Vector2(bar_x, bar_y), Vector2(width * rain_frac, 6)), rain_color)
+	draw_rect(Rect2(Vector2(bar_x, bar_y + 8), Vector2(width, 4)), Color("d9cbb0"))
+	draw_rect(Rect2(Vector2(bar_x, bar_y + 8), Vector2(width * quota_frac, 4)), GOLD)
 
 
 func _draw_cell(x: int, y: int) -> void:
@@ -1747,6 +1765,8 @@ func _draw_salt(rect: Rect2, loose: int, stacked: int, covered: int, crib: int, 
 
 func _draw_ants() -> void:
 	for ant in sim.get_ant_draw_positions():
+		if not _row_visible(int(ant["y"])):
+			continue
 		var rect := _cell_rect(int(ant["x"]), int(ant["y"]))
 		var slot := int(ant["id"]) % 9
 		var offset := Vector2((slot % 3) - 1, int(slot / 3) - 1) * 11.0
@@ -1772,12 +1792,16 @@ func _draw_ant(at: Vector2, job: int) -> void:
 
 
 func _draw_hill_tag() -> void:
+	if not _row_visible(Sim.ANTHILL.y):
+		return
 	var rect := _cell_rect(Sim.ANTHILL.x, Sim.ANTHILL.y)
 	draw_rect(Rect2(rect.position + Vector2(3, 2), Vector2(30, 12)), Color("f3e4c4"))
 	_draw_text(rect.position + Vector2(6, 12), "hill", 11, Color("3a2618"))
 
 
 func _draw_cursor() -> void:
+	if not _row_visible(cursor.y):
+		return
 	var rect := _cell_rect(cursor.x, cursor.y)
 	draw_rect(rect, Color(1, 1, 1, 0.16))
 	draw_rect(rect, _mode_color(current_mode), false, 3.0)
@@ -1786,22 +1810,25 @@ func _draw_cursor() -> void:
 func _draw_rain(heavy: bool) -> void:
 	var streaks := 80 if heavy else 28
 	var tint := Color(0.75, 0.88, 0.96, 0.62 if heavy else 0.35)
-	var span_x := int(Sim.GRID_W * CELL)
-	var span_y := int((Sim.GRID_H - Sim.GRID_NORTH) * CELL)
+	var span_x := int(MAP_VIEW.size.x)
+	var span_y := int(MAP_VIEW.size.y) - 22
 	for i in streaks:
 		var x := float((i * 53) % span_x)
-		var y := float((i * 29) % span_y)
-		draw_line(MAP_ORIGIN + Vector2(x, y), MAP_ORIGIN + Vector2(x + 6, y + 20), tint, 1.6)
+		var y := float((i * 29) % maxi(span_y, 1))
+		draw_line(MAP_VIEW.position + Vector2(x, y), MAP_VIEW.position + Vector2(x + 6, y + 20), tint, 1.6)
 	if heavy:
-		draw_rect(Rect2(MAP_ORIGIN, Vector2(span_x, span_y)), Color(0.35, 0.55, 0.7, 0.2))
+		draw_rect(MAP_VIEW, Color(0.35, 0.55, 0.7, 0.2))
 
 
 func _draw_coast_label() -> void:
+	if not _row_visible(Sim.GRID_NORTH):
+		return
 	var dry: bool = sim != null and sim.get_season() == Sim.DRY
 	var letters := "BRINE"
 	var color := Color("2a2116") if dry else Color("e7f4f8")
+	var origin := _cell_rect(Sim.COAST_X, Sim.GRID_NORTH).position
 	for i in letters.length():
-		_draw_text(MAP_ORIGIN + Vector2(12, 20 + i * 16), letters.substr(i, 1), 14, color)
+		_draw_text(origin + Vector2(12, 20 + i * 16), letters.substr(i, 1), 14, color)
 
 
 func _draw_text(at: Vector2, text: String, size: int, color: Color) -> void:
@@ -1826,37 +1853,37 @@ func _build_hud() -> void:
 	add_child(hud)
 
 	detail_label = _make_label("", 15, INK)
-	detail_label.position = Vector2(20, 10)
-	detail_label.size = Vector2(740, 22)
+	detail_label.position = Vector2(MAP_VIEW.position.x, 2)
+	detail_label.size = Vector2(MAP_VIEW.size.x, 22)
 	hud.add_child(detail_label)
 
 	rain_label = _make_label("", 28, Color("1d4e63"))
 	rain_label.name = "RainCountdown"
-	rain_label.position = Vector2(20, 34)
-	rain_label.size = Vector2(740, 40)
+	rain_label.position = Vector2(MAP_VIEW.position.x, 22)
+	rain_label.size = Vector2(MAP_VIEW.size.x, 40)
 	hud.add_child(rain_label)
 
-	var hint_a := _make_label("Drag to paint. Right-click erases. Arrows or WASD move the cursor.", 14, INK)
-	hint_a.position = Vector2(20, 2328)
-	hint_a.size = Vector2(748, 22)
+	var hint_a := _make_label("Drag to paint. Right-click erases. Arrows or WASD move the cursor. The wheel scrolls the flats.", 14, INK)
+	hint_a.position = Vector2(HINT_POS.x, MAP_VIEW.end.y + 8.0)
+	hint_a.size = Vector2(HINT_SIZE.x, 22)
 	hud.add_child(hint_a)
 	# Font size and autowrap are set before the text. Otherwise the label caches
 	# the unwrapped width at the default font size and will not shrink back to
 	# this box, which pushes the last line under the side panel.
 	var hint_b := Label.new()
 	hint_b.name = "HintLine"
-	hint_b.position = Vector2(20, 2352)
+	hint_b.position = HINT_POS
 	hint_b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint_b.add_theme_font_size_override("font_size", 14)
 	hint_b.add_theme_color_override("font_color", INK)
 	hint_b.clip_text = true
 	hint_b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint_b.custom_minimum_size = Vector2(2578, 88)
+	hint_b.custom_minimum_size = HINT_SIZE
 	hint_b.text = "1 rake, 2 stack, 3 cover, 4 trail, 5 pan, 6 crib, 7 ship,\n8 stall, 9 yard, 0 bunk, B loft, C gate, E wage, F relief,\nG watch, H lamp, I bell, J horn, K flag, L banner,\nM pennant, N standard, O jack, P ensign, Q burgee, T cornet, U guidon, V fanion, X pennon, Y gonfalon, Z oriflamme, ; vexillum, ' labarum, , signum, . streamer, / bannerol, \\ pendant, [ wheft, ] ancient, { gonfanon, } colour, ` banneret, | pavilion, ~ banderole, ¥ swallowtail, § pennoncel, Esc gyron, Tab pile, Backtab fess, Backspace chief, Insert saltire, Delete orle. Space paints. R restarts."
-	hint_b.size = Vector2(2578, 100)
+	hint_b.size = HINT_SIZE
 	hint_b.clip_contents = true
 	hud.add_child(hint_b)
-	hint_b.size = Vector2(2578, 100)
+	hint_b.size = HINT_SIZE
 
 	var panel := PanelContainer.new()
 	panel.name = "Panel"
@@ -1881,11 +1908,21 @@ func _build_hud() -> void:
 
 	box.add_child(_make_label("BRINE MARK", 26, PAPER))
 	box.add_child(_make_label("Salt Coast", 16, GOLD))
-	var rules := _make_label("Paint the flats. Workers follow the mark under their feet and are not selectable.\nWet season: rake the shore, stack the loose salt, cover the stacks. The first rain banks covered salt and pulls the brine back. Dry season: shore rakes go idle. Paint pans and workers crystallize salt until the second rain. Then paint a crib. Workers move the banked salt into it. Then paint a ship. Workers load that crib onto it. Then paint a stall. Workers sell that cargo, one coin a unit. Then paint a yard. Workers bank those coins, one at a time. Then paint a bunk. Workers hire from those coins, one hundred a hire. Then paint a loft. Workers move those hires into it, one at a time. Then paint a gate. Workers let ten of those hires through, one at a time. Then paint a wage. Workers pay those hires from the yard, four coins a hire. Then paint a relief. Workers post six of the hires who were already paid, one at a time. Then paint a watch. Workers stand four of the hires who were already posted, one at a time. Then paint a lamp. Workers light three of the hires who were already stood, one at a time. Then paint a bell. Workers ring two of the hires who were already lit, one at a time. Then paint a horn. Workers sound one of the hires who were already rung, one at a time. Then paint a flag. Workers raise one of the hires who were already sounded, one at a time. Then paint a banner. Workers hoist one of the hires who were already raised, one at a time. Then paint a pennant. Workers fly one of the hires who were already hoisted, one at a time. Then paint a standard. Workers carry one of the hires who were already flown, one at a time. Then paint a jack. Workers show one of the hires who were already carried, one at a time. Then paint an ensign. Workers break one of the hires who were already shown, one at a time. Then paint a burgee. Workers strike one of the hires who were already broken, one at a time. Then paint a cornet. Workers dip one of the hires who were already struck, one at a time. Then paint a guidon. Workers salute one of the hires who were already dipped, one at a time. Then paint a fanion. Workers present one of the hires who were already saluted, one at a time. Then paint a pennon. Workers furl one of the hires who were already presented, one at a time. Then paint a gonfalon. Workers dip one of the hires who were already furled, one at a time. Then paint an oriflamme. Workers lower one of the hires who were already dipped, one at a time. Then paint a vexillum. Workers house one of the hires who were already lowered, one at a time. Then paint a labarum. Workers case one of the hires who were already housed, one at a time. Then paint a signum. Workers sleeve one of the hires who were already cased, one at a time. Then paint a streamer. Workers roll one of the hires who were already sleeved, one at a time. Then paint a bannerol. Workers bend one of the hires who were already rolled, one at a time. Then paint a pendant. Workers stop one of the hires who were already bent, one at a time. Then paint a wheft. Workers lace one of the hires who were already stopped, one at a time. Then paint an ancient. Workers tail one of the hires who were already laced, one at a time. Then paint a gonfanon. Workers hem one of the hires who were already tailed, one at a time. Then paint a colour. Workers fringe one of the hires who were already hemmed, one at a time. Then paint a banneret. Workers tassel one of the hires who were already fringed, one at a time. Then paint a pavilion. Workers tuft one of the hires who were already tasseled, one at a time. Then paint a banderole. Workers cord one of the hires who were already tufted, one at a time. Then paint a swallowtail. Workers braid one of the hires who were already corded, one at a time. Then paint a pennoncel. Workers crest one of the hires who were already braided, one at a time. Then paint a gyron. Workers plume one of the hires who were already crested, one at a time. Then paint a pile. Workers crown one of the hires who were already plumed, one at a time. Then paint a fess. Workers tip one of the hires who were already crowned, one at a time. Then paint a chief. Workers band one of the hires who were already tipped, one at a time. Then paint a saltire. Workers edge one of the hires who were already banded, one at a time. Then paint an orle. Workers wreathe one of the hires who were already edged, one at a time. Trail is how they cross.", 13, PAPER)
+	var rules := _make_label("Paint the flats. Workers follow the mark under their feet and are not selectable.\nWet season: rake the shore, stack the loose salt, cover the stacks. The first rain banks covered salt and pulls the brine back. Dry season: shore rakes go idle. Paint pans and workers crystallize salt until the second rain. Then paint a crib. Workers move the banked salt into it. Then paint a ship. Workers load that crib onto it. Then paint a stall. Workers sell that cargo, one coin a unit. Then paint a yard. Workers bank those coins, one at a time. Then paint a bunk. Workers hire from those coins, one hundred a hire. Then paint a loft. Workers move those hires into it, one at a time. Then paint a gate. Workers let ten of those hires through, one at a time. Then paint a wage. Workers pay those hires from the yard, four coins a hire. Then paint a relief. Workers post six of the hires who were already paid, one at a time. Then paint a watch. Workers stand four of the hires who were already posted, one at a time. Then paint a lamp. Workers light three of the hires who were already stood, one at a time. Then paint a bell. Workers ring two of the hires who were already lit, one at a time. Then paint a horn. Workers sound one of the hires who were already rung, one at a time. Then paint a flag. Workers raise one of the hires who were already sounded, one at a time. Then paint a banner. Workers hoist one of the hires who were already raised, one at a time. Then paint a pennant. Workers fly one of the hires who were already hoisted, one at a time. Then paint a standard. Workers carry one of the hires who were already flown, one at a time. Then paint a jack. Workers show one of the hires who were already carried, one at a time. Then paint an ensign. Workers break one of the hires who were already shown, one at a time. Then paint a burgee. Workers strike one of the hires who were already broken, one at a time. Then paint a cornet. Workers dip one of the hires who were already struck, one at a time. Then paint a guidon. Workers salute one of the hires who were already dipped, one at a time. Then paint a fanion. Workers present one of the hires who were already saluted, one at a time. Then paint a pennon. Workers furl one of the hires who were already presented, one at a time. Then paint a gonfalon. Workers dip one of the hires who were already furled, one at a time. Then paint an oriflamme. Workers lower one of the hires who were already dipped, one at a time. Then paint a vexillum. Workers house one of the hires who were already lowered, one at a time. Then paint a labarum. Workers case one of the hires who were already housed, one at a time. Then paint a signum. Workers sleeve one of the hires who were already cased, one at a time. Then paint a streamer. Workers roll one of the hires who were already sleeved, one at a time. Then paint a bannerol. Workers bend one of the hires who were already rolled, one at a time. Then paint a pendant. Workers stop one of the hires who were already bent, one at a time. Then paint a wheft. Workers lace one of the hires who were already stopped, one at a time. Then paint an ancient. Workers tail one of the hires who were already laced, one at a time. Then paint a gonfanon. Workers hem one of the hires who were already tailed, one at a time. Then paint a colour. Workers fringe one of the hires who were already hemmed, one at a time. Then paint a banneret. Workers tassel one of the hires who were already fringed, one at a time. Then paint a pavilion. Workers tuft one of the hires who were already tasseled, one at a time. Then paint a banderole. Workers cord one of the hires who were already tufted, one at a time. Then paint a swallowtail. Workers braid one of the hires who were already corded, one at a time. Then paint a pennoncel. Workers crest one of the hires who were already braided, one at a time. Then paint a gyron. Workers plume one of the hires who were already crested, one at a time. Then paint a pile. Workers crown one of the hires who were already plumed, one at a time. Then paint a fess. Workers tip one of the hires who were already crowned, one at a time. Then paint a chief. Workers band one of the hires who were already tipped, one at a time. Then paint a saltire. Workers edge one of the hires who were already banded, one at a time. Then paint an orle. Workers wreathe one of the hires who were already edged, one at a time. Trail is how they cross.", 15, PAPER)
 	rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	rules.custom_minimum_size = Vector2(430, 560)
+	var rules_height := 148.0
+	if font != null:
+		rules_height = font.get_multiline_string_size(rules.text, HORIZONTAL_ALIGNMENT_LEFT, 860, 15).y + 8.0
+	rules.custom_minimum_size = Vector2(860, rules_height)
+	rules.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rules.name = "RulesNote"
-	box.add_child(rules)
+	var rules_scroll := ScrollContainer.new()
+	rules_scroll.name = "RulesScroll"
+	rules_scroll.custom_minimum_size = Vector2(0, 148)
+	rules_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rules_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	rules_scroll.add_child(rules)
+	box.add_child(rules_scroll)
 
 	covered_label = _make_label("", 18, PAPER)
 	salt_label = _make_label("", 15, PAPER)
@@ -1894,44 +1931,58 @@ func _build_hud() -> void:
 	season_label = _make_label("", 14, Color("d5ecee"))
 	season_label.name = "SeasonNote"
 	season_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	season_label.custom_minimum_size = Vector2(430, 40)
+	season_label.custom_minimum_size = Vector2(860, 40)
 	box.add_child(covered_label)
 	box.add_child(salt_label)
 	box.add_child(ants_label)
 	box.add_child(mode_label)
 	box.add_child(season_label)
 
-	box.add_child(_button_row([
+	mode_scroll = ScrollContainer.new()
+	mode_scroll.name = "ModeScroll"
+	mode_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mode_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	mode_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	mode_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
+	box.add_child(mode_scroll)
+	mode_grid = GridContainer.new()
+	mode_grid.columns = 2
+	mode_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mode_grid.add_theme_constant_override("h_separation", 6)
+	mode_grid.add_theme_constant_override("v_separation", 4)
+	mode_scroll.add_child(mode_grid)
+
+	_add_mode_buttons([
 		["1  Rake", Sim.RAKE, Color("e39a45")],
 		["2  Stack", Sim.STACK, Color("f3efe4")],
 		["3  Cover", Sim.COVER, Color("4e8a62")],
-	]))
-	box.add_child(_button_row([
+	])
+	_add_mode_buttons([
 		["4  Trail", Sim.TRAIL, Color("c4844a")],
 		["5  Pan", Sim.PAN, Color("b7d4d2")],
 		["6  Crib", Sim.CRIB, Color("e0c08a")],
 		["7  Ship", Sim.SHIP, Color("b7c9d4")],
-	]))
-	box.add_child(_button_row([
+	])
+	_add_mode_buttons([
 		["8  Stall", Sim.STALL, Color("c4553a")],
 		["9  Yard", Sim.YARD, Color("7dcea0")],
 		["0  Bunk", Sim.BUNK, Color("c4a484")],
 		["B  Loft", Sim.LOFT, Color("d7c4a3")],
 		["C  Gate", Sim.GATE, Color("8aa0a8")],
-	]))
-	box.add_child(_button_row([
+	])
+	_add_mode_buttons([
 		["E  Wage", Sim.WAGE, Color("e0b84a")],
 		["F  Relief", Sim.RELIEF, Color("8ec9c6")],
 		["G  Watch", Sim.WATCH, Color("9aa6d6")],
 		["H  Lamp", Sim.LAMP, Color("e8b15a")],
-	]))
-	box.add_child(_button_row([
+	])
+	_add_mode_buttons([
 		["I  Bell", Sim.BELL, Color("e0b03a")],
 		["J  Horn", Sim.HORN, Color("c47a5a")],
 		["K  Flag", Sim.FLAG, Color("c4453c")],
 		["Erase", Sim.EMPTY, Color("c8c2b6")],
-	]))
-	box.add_child(_button_row([
+	])
+	_add_mode_buttons([
 		["L  Banner", Sim.BANNER, Color("2f4f86")],
 		["M  Pennant", Sim.PENNANT, Color("b5522a")],
 		["N  Standard", Sim.STANDARD, Color("e7e2d4")],
@@ -1965,15 +2016,15 @@ func _build_hud() -> void:
 		["Backspace  Chief", Sim.CHIEF, Color("f0d2c8")],
 		["Insert  Saltire", Sim.SALTIRE, Color("d3efe2")],
 		["Delete  Orle", Sim.ORLE, Color("e4d4f0")],
-	]))
+	])
 
 	cursor_label = _make_label("", 14, PAPER)
 	status_label = _make_label("", 14, Color("f0c14a"))
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status_label.custom_minimum_size = Vector2(430, 36)
+	status_label.custom_minimum_size = Vector2(860, 36)
 	summary_label = _make_label("", 18, PAPER)
 	summary_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	summary_label.custom_minimum_size = Vector2(430, 72)
+	summary_label.custom_minimum_size = Vector2(860, 72)
 	box.add_child(cursor_label)
 	box.add_child(status_label)
 	box.add_child(summary_label)
@@ -1997,23 +2048,18 @@ func _build_hud() -> void:
 	_style_mode_buttons()
 
 
-func _button_row(specs: Array) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+func _add_mode_buttons(specs: Array) -> void:
 	for spec in specs:
 		var button := Button.new()
 		button.text = spec[0]
 		button.focus_mode = Control.FOCUS_NONE
-		var label := String(spec[0])
-		var min_w := 0 if label.contains("Orle") or label.contains("Saltire") or label.contains("Chief") or label.contains("Fess") or label.contains("Pile") or label.contains("Gyron") or label.contains("Pennoncel") or label.contains("Swallowtail") or label.contains("Banderole") or label.contains("Pavilion") or label.contains("Banneret") or label.contains("Colour") or label.contains("Gonfanon") or label.contains("Ancient") or label.contains("Wheft") or label.contains("Pendant") or label.contains("Bannerol") or label.contains("Streamer") or label.contains("Signum") or label.contains("Labarum") or label.contains("Vexillum") or label.contains("Oriflamme") else 98 if label.contains("Gonfalon") else 88 if label.contains("Guidon") or label.contains("Fanion") or label.contains("Pennon") else 0
-		button.custom_minimum_size = Vector2(min_w, 36)
+		button.clip_text = false
+		button.custom_minimum_size = Vector2(220, 36)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var mode := int(spec[1])
 		button.pressed.connect(_set_mode.bind(mode))
-		row.add_child(button)
+		mode_grid.add_child(button)
 		mode_buttons.append({"button": button, "mode": mode, "color": spec[2]})
-	return row
 
 
 func _make_label(text: String, size: int, color: Color) -> Label:
@@ -3095,11 +3141,15 @@ func _refresh() -> void:
 
 
 func _paint_at_mouse(mode: int) -> void:
-	var local := get_global_mouse_position() - MAP_ORIGIN
-	var cell := Vector2i(floori(local.x / CELL), floori(local.y / CELL) + Sim.GRID_NORTH)
+	var screen := get_local_mouse_position()
+	if not MAP_VIEW.has_point(screen):
+		return
+	var local := screen - MAP_VIEW.position
+	var cell := Vector2i(floori(local.x / CELL), floori(local.y / CELL) + view_row + Sim.GRID_NORTH)
 	if cell.x < 0 or cell.y < Sim.GRID_NORTH or cell.x >= Sim.GRID_W or cell.y >= Sim.GRID_H:
 		return
 	cursor = cell
+	_reveal_cursor()
 	_paint_cell(cell.x, cell.y, mode)
 
 
@@ -3117,6 +3167,7 @@ func _restart() -> void:
 	sim.restart()
 	accum = 0.0
 	status_label.text = "Scenario restarted."
+	_reveal_cursor()
 	_refresh()
 	queue_redraw()
 
@@ -3124,6 +3175,7 @@ func _restart() -> void:
 func _set_mode(mode: int) -> void:
 	current_mode = mode
 	_style_mode_buttons()
+	_show_mode_button()
 	_refresh()
 
 
@@ -3250,6 +3302,7 @@ func _on_key(keycode: Key) -> void:
 func _move_cursor(dx: int, dy: int) -> void:
 	cursor.x = clampi(cursor.x + dx, 0, Sim.GRID_W - 1)
 	cursor.y = clampi(cursor.y + dy, Sim.GRID_NORTH, Sim.GRID_H - 1)
+	_reveal_cursor()
 
 
 func _is_move_key(keycode: Key) -> bool:
@@ -3258,7 +3311,58 @@ func _is_move_key(keycode: Key) -> bool:
 
 func _cell_rect(x: int, y: int) -> Rect2:
 	var row := y - Sim.GRID_NORTH
-	return Rect2(MAP_ORIGIN + Vector2(x * CELL, row * CELL), Vector2(CELL - 2.0, CELL - 2.0))
+	var origin := MAP_VIEW.position + Vector2(x * CELL, (row - view_row) * CELL)
+	return Rect2(origin, Vector2(CELL - 2.0, CELL - 2.0))
+
+
+func _rows_on_screen() -> int:
+	return maxi(1, int(floor(MAP_VIEW.size.y / CELL)))
+
+
+func _row_visible(y: int) -> bool:
+	var row := y - Sim.GRID_NORTH
+	return row >= view_row and row < view_row + _rows_on_screen()
+
+
+func _max_view_row() -> int:
+	var total := Sim.GRID_H - Sim.GRID_NORTH
+	return maxi(0, total - _rows_on_screen())
+
+
+func _frame_south() -> void:
+	view_row = _max_view_row()
+	_reveal_cursor()
+
+
+func _reveal_cursor() -> void:
+	var row := cursor.y - Sim.GRID_NORTH
+	var vis := _rows_on_screen()
+	if row < view_row:
+		view_row = row
+	elif row >= view_row + vis:
+		view_row = row - vis + 1
+	view_row = clampi(view_row, 0, _max_view_row())
+
+
+func _scroll_map(rows: int) -> void:
+	view_row = clampi(view_row + rows, 0, _max_view_row())
+	var top_y := Sim.GRID_NORTH + view_row
+	var bottom_y := top_y + _rows_on_screen() - 1
+	if cursor.y < top_y:
+		cursor.y = top_y
+	elif cursor.y > bottom_y:
+		cursor.y = bottom_y
+
+
+func _show_mode_button() -> void:
+	if mode_scroll == null or not is_inside_tree():
+		return
+	for entry in mode_buttons:
+		if int(entry["mode"]) != current_mode:
+			continue
+		var button: Button = entry["button"]
+		mode_scroll.ensure_control_visible(button)
+		return
 
 
 func _mode_color(mode: int) -> Color:
