@@ -13197,6 +13197,28 @@ func _check_window(main) -> void:
 	check(absf(nio_scrap_w - 97.0) < 0.01, "758 Niobizing Scrap is 97 px (%s)" % nio_scrap_w)
 	var sta_scrap_w: float = main.font.get_string_size("766  Stannizing Scrap", HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 	check(absf(sta_scrap_w - 102.0) < 0.01, "766 Stannizing Scrap is 102 px (%s)" % sta_scrap_w)
+	_check_run_button(main)
+
+
+func _check_run_button(main) -> void:
+	main.testing_isolate()
+	check(main.testing_select(0), "select room 1 before the run button")
+	var lay: Dictionary = main._layout()
+	var run: Rect2 = lay.run_btn
+	var point := run.get_center()
+	for index in lay.tabs.size():
+		var tab: Rect2 = lay.tabs[index]
+		if not tab.intersects(run):
+			continue
+		var overlap: Rect2 = tab.intersection(run)
+		if overlap.size.x < 2.0 or overlap.size.y < 2.0:
+			continue
+		point = overlap.get_center()
+		break
+	var before := int(main.room_index)
+	main._on_click(MOUSE_BUTTON_LEFT, point)
+	check(main.world != null, "the run button starts the minute where a tab overlaps it")
+	check(int(main.room_index) == before, "the run button does not switch rooms")
 
 
 func _check_tray_fits(lay: Dictionary, label: String) -> void:
