@@ -26,6 +26,7 @@ func _run() -> void:
 	_check_watched_step_is_loss()
 	_check_undo_restores_exact_state(2)
 	_check_undo_restores_exact_state(7)
+	_check_refused_leave_commits()
 	for index in Puzzles.count():
 		var puzzle: Dictionary = Puzzles.get_puzzle(index)
 		var wing := str(puzzle["wing"])
@@ -2177,6 +2178,44 @@ func _check_undo_restores_exact_state(index: int) -> void:
 	_check(ok, "puzzle %d undo restores each prior state" % puzzle["number"])
 	var stuck := Rules.signature(session.state)
 	_check(not session.undo() and Rules.signature(session.state) == stuck, "puzzle %d undo stops at the start" % puzzle["number"])
+
+
+func _check_refused_leave_commits() -> void:
+	var session = SessionScript.new()
+	session.reset(
+		PackedStringArray([
+			"#####",
+			"#S!.#",
+			"#X..#",
+			"#####",
+		]),
+		[{"x": 3, "y": 1, "facing": "w", "radius": 2, "lit": true}],
+		[],
+	)
+	var onto: Dictionary = session.act({"type": "move", "dx": 1, "dy": 0})
+	var cloth := Vector2i(2, 1)
+	_check(
+		onto["result"] == Rules.Result.OK and int(session.state["player"]["x"]) == 2 and session.state["out"].has(cloth),
+		"a step onto organdy commits and the cloth stays dark"
+	)
+	var leave: Dictionary = session.act({"type": "move", "dx": 1, "dy": 0})
+	_check(
+		leave["result"] == Rules.Result.ILLEGAL
+		and leave["reason"] == "stay"
+		and int(session.state["player"]["x"]) == 2
+		and Rules.light_map(session.state).has(cloth)
+		and session.undo_stack.size() == 2,
+		"a refused leave commits the lit organdy"
+	)
+	_check(
+		session.undo() and int(session.state["player"]["x"]) == 2 and not Rules.light_map(session.state).has(cloth),
+		"undo restores the dark organdy"
+	)
+	var bumped: Dictionary = session.act({"type": "move", "dx": 0, "dy": -1})
+	_check(
+		bumped["result"] == Rules.Result.ILLEGAL and bumped["reason"] == "wall" and session.undo_stack.size() == 1,
+		"a wall bump does not record a turn"
+	)
 
 
 func _check_alert_step() -> void:

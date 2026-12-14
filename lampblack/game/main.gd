@@ -40,6 +40,9 @@ var buttons: Array = []
 var top_panel: Panel
 var bottom_panel: Panel
 var bottom_h := 140.0
+var styled_index := -1
+var style_active: StyleBoxFlat
+var style_idle: StyleBoxFlat
 
 
 func _ready() -> void:
@@ -105,6 +108,8 @@ func _build_hud() -> void:
 			button.tooltip_text = str(puzzle_info["title"])
 			button.focus_mode = Control.FOCUS_NONE
 			button.custom_minimum_size = Vector2(40, 32)
+			button.add_theme_color_override("font_color", CREAM)
+			button.add_theme_color_override("font_hover_color", CREAM)
 			button.pressed.connect(_select_puzzle.bind(index))
 			row.add_child(button)
 			buttons.append(button)
@@ -212,17 +217,27 @@ func _restart() -> void:
 func _refresh_chrome() -> void:
 	turn_label.text = "Turn %d" % session.undo_stack.size()
 	var showing_status := status != ""
-	status_label.visible = showing_status
-	status_label.text = status
-	legend_label.visible = not showing_status
+	if status_label.visible != showing_status:
+		status_label.visible = showing_status
+		legend_label.visible = not showing_status
+	if status_label.text != status:
+		status_label.text = status
+	if styled_index != puzzle_index:
+		_style_buttons()
+		styled_index = puzzle_index
+	queue_redraw()
+
+
+func _style_buttons() -> void:
+	if style_active == null:
+		style_active = _button_style(true)
+		style_idle = _button_style(false)
 	for i in buttons.size():
 		var button: Button = buttons[i]
-		button.add_theme_stylebox_override("normal", _button_style(i == puzzle_index))
-		button.add_theme_stylebox_override("hover", _button_style(i == puzzle_index))
-		button.add_theme_stylebox_override("pressed", _button_style(true))
-		button.add_theme_color_override("font_color", CREAM)
-		button.add_theme_color_override("font_hover_color", CREAM)
-	queue_redraw()
+		var box := style_active if i == puzzle_index else style_idle
+		button.add_theme_stylebox_override("normal", box)
+		button.add_theme_stylebox_override("hover", box)
+		button.add_theme_stylebox_override("pressed", style_active)
 
 
 func _do(action: Dictionary) -> void:
