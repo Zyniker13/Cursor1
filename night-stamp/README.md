@@ -25,6 +25,7 @@ A run is seeded. The seed field decides the shuffle and the draft offers. Restar
 - Click a stamp, then click a cell. Arrows or WASD move the form cursor.
 - Keys 1–5 select a stamp. Enter or Space stamps the cursor. E ends the turn.
 - On a draft or relic choice, click a card or press 1, 2, or 3.
+- A victory list taller than the window scrolls. The bar, or the wheel over the list, reaches the choices below.
 - Late shift opens the second night with a fresh deck. While that night is open, First bell returns to Act 1.
 - Closing bell opens the third night with a fresh deck. While that night is open, the same button returns to the first bell.
 - Ash watch opens the fourth night with a fresh deck. While that night is open, the same button returns to the first bell.

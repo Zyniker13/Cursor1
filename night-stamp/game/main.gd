@@ -167,6 +167,25 @@ var hand_box: HBoxContainer
 var end_button: Button
 var overlay: ColorRect
 var modal_box: VBoxContainer
+var _modal_frame: Control
+var _modal_scroll: ScrollContainer
+
+
+# The victory desk lists every night. The list is taller than the play
+# window, so the frame reports at most CAP_HEIGHT and the rest scrolls.
+class _ModalFrame extends Control:
+	const CAP_HEIGHT := 680.0
+	const FRAME_WIDTH := 656.0
+
+	func _get_minimum_size() -> Vector2:
+		var content_height := 0.0
+		if get_child_count() > 0:
+			var scroll := get_child(0) as ScrollContainer
+			if scroll != null and scroll.get_child_count() > 0:
+				var box := scroll.get_child(0) as Control
+				if box != null:
+					content_height = box.get_combined_minimum_size().y
+		return Vector2(FRAME_WIDTH, minf(CAP_HEIGHT, content_height))
 
 
 func _ready() -> void:
@@ -237,9 +256,19 @@ func _build() -> void:
 	modal.custom_minimum_size = Vector2(680, 0)
 	modal.add_theme_stylebox_override("panel", _flat(PANEL, INK, 12))
 	center.add_child(modal)
+	_modal_frame = _ModalFrame.new()
+	_modal_frame.clip_contents = true
+	modal.add_child(_modal_frame)
+	_modal_scroll = ScrollContainer.new()
+	_modal_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_modal_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_modal_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_modal_scroll.mouse_filter = Control.MOUSE_FILTER_STOP
+	_modal_frame.add_child(_modal_scroll)
 	modal_box = VBoxContainer.new()
 	modal_box.add_theme_constant_override("separation", 10)
-	modal.add_child(modal_box)
+	modal_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_modal_scroll.add_child(modal_box)
 
 
 func _build_top() -> Control:
@@ -2214,6 +2243,7 @@ func _fill_modal() -> void:
 	_clear(modal_box)
 	overlay.visible = state.phase != "play"
 	if state.phase == "play":
+		_modal_frame.update_minimum_size()
 		return
 	if state.phase == "draft":
 		modal_box.add_child(_label("Draft one stamp", 28, TEXT))
@@ -36914,6 +36944,7 @@ func _fill_modal() -> void:
 		var again := _button("Restart encounter")
 		again.pressed.connect(_restart_encounter)
 		modal_box.add_child(again)
+	_modal_frame.update_minimum_size()
 
 
 func _add_modal_restarts() -> void:
