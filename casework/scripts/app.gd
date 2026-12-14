@@ -172,14 +172,23 @@ func _open_case(book) -> void:
 
 func _build_howto() -> Control:
 	var layer := _full_layer()
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	layer.add_child(center)
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	for side in ["left", "top", "right", "bottom"]:
+		margin.add_theme_constant_override("margin_%s" % side, 24)
+	layer.add_child(margin)
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = SIZE_EXPAND_FILL
+	column.size_flags_vertical = SIZE_EXPAND_FILL
+	margin.add_child(column)
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(680, 0)
+	card.size_flags_horizontal = SIZE_SHRINK_CENTER
+	card.size_flags_vertical = SIZE_EXPAND_FILL
 	card.add_theme_stylebox_override("panel", _paper_style(Color("#f7f1e4")))
-	center.add_child(card)
+	column.add_child(card)
 	var box := VBoxContainer.new()
+	box.size_flags_vertical = SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 12)
 	card.add_child(box)
 	box.add_child(_label("How to play", 36, INK, _serif))
@@ -190,7 +199,14 @@ func _build_howto() -> Control:
 		+ "Read every exhibit. Pin one person, one room, and one hour, then submit the theory.\n\n"
 		+ "The theory is accepted only when it fits every exhibit. If it does not, the reply names the exhibits and the claim they conflict with. If a slot is empty, the board names that slot. An empty slot is not called a wrong theory."
 	)
-	box.add_child(_wrapped(copy, 18, INK, _serif, 620))
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = SIZE_EXPAND_FILL
+	scroll.size_flags_horizontal = SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var body := _wrapped(copy, 18, INK, _serif, 600)
+	body.size_flags_horizontal = SIZE_EXPAND_FILL
+	scroll.add_child(body)
 	var back := _action("Back to the menu", false)
 	back.pressed.connect(func() -> void: _show("menu"))
 	box.add_child(back)
