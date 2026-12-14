@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Sixty-one wings of the closed museum. Each solution is a list of actions the rules
+## Sixty-two wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -179,6 +179,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 356
 	elif wing == "Tulle Wing":
 		wing_number = number - 362
+	elif wing == "Crepon Wing":
+		wing_number = number - 368
 	return {
 		"number": number,
 		"wing": wing,
@@ -269,6 +271,7 @@ static func _all() -> Array:
 	puzzles.append_array(_ninon_wing())
 	puzzles.append_array(_charmeuse_wing())
 	puzzles.append_array(_tulle_wing())
+	puzzles.append_array(_crepon_wing())
 	return puzzles
 
 
@@ -7099,5 +7102,118 @@ static func _tulle_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Tulle Wing"
+		),
+	]
+
+static func _crepon_wing() -> Array:
+	return [
+		_puzzle(
+			369,
+			"The Dark Crepon",
+			"This room is about the rule that the crepon starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gz.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Crepon Wing"
+		),
+		_puzzle(
+			370,
+			"The Hidden Crepon",
+			"This room is about the rule that the guard does not see a lit tile through the dark crepon.",
+			PackedStringArray([
+				"#########",
+				"#Gz.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..z....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Crepon Wing"
+		),
+		_puzzle(
+			371,
+			"The Passed Crepe",
+			"This room is about the rule that a second lamp's light passes through the dark crepon.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gz.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Crepon Wing"
+		),
+		_puzzle(
+			372,
+			"The Open Crepon",
+			"This room is about the rule that a guard can enter the dark crepon.",
+			PackedStringArray([
+				"##########",
+				"#Gz.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Crepon Wing"
+		),
+		_puzzle(
+			373,
+			"The Creped Step",
+			"This room is about the rule that the early step onto the dark crepon succeeds and the crepon lights.",
+			PackedStringArray([
+				"#########",
+				"#Gz.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Crepon Wing"
+		),
+		_puzzle(
+			374,
+			"The Last Crepon",
+			"This room is about the rule that the leaving step succeeds, a dark crepon stays dark, and a lit crepon goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gz.....#",
+				"#..#....#",
+				"#.zGS...#",
+				"#X......#",
+				"#.z.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Crepon Wing"
 		),
 	]
