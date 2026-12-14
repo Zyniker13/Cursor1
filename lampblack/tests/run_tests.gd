@@ -3054,7 +3054,7 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(hint.contains("Ctrl+Alt+Shift+Meta+F25–F30 georgette"), "the control hint names the georgette binding")
 	_check(hint.contains("Alt+Shift+Meta+F25–F30 ninon"), "the control hint names the ninon binding")
 	_check(hint.contains("Shift+Meta+F25–F30 charmeuse"), "the control hint names the charmeuse binding")
-	_check(hint.contains("Meta+F25–F30 tulle"), "the control hint names the tulle binding")
+	_check(hint.contains("G–L tulle"), "the control hint names the tulle binding")
 	_check(mica_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the mica row is labeled 1 through 6")
 	_check(
 		mica_tips == PackedStringArray(["The Dark Step", "The Seen Gap", "The Passed Lamp", "The Long Road", "The Early Catch", "The Last Mica"]),
@@ -4626,29 +4626,37 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(main._dimity_index(charmeuse_first) == -1, "the dimity handler ignores shift+meta+F25")
 	_check(main._poplin_index(charmeuse_first) == -1, "the poplin handler ignores shift+meta+F25")
 	var tulle_first := InputEventKey.new()
-	tulle_first.physical_keycode = KEY_F25
-	tulle_first.keycode = KEY_F25
-	tulle_first.meta_pressed = true
+	tulle_first.physical_keycode = KEY_G
+	tulle_first.keycode = KEY_G
 	var tulle_last := InputEventKey.new()
-	tulle_last.physical_keycode = KEY_F30
-	tulle_last.keycode = KEY_F30
-	tulle_last.meta_pressed = true
+	tulle_last.physical_keycode = KEY_L
+	tulle_last.keycode = KEY_L
 	var tulle_physical := InputEventKey.new()
-	tulle_physical.physical_keycode = KEY_F26
+	tulle_physical.physical_keycode = KEY_H
 	tulle_physical.keycode = KEY_NONE
-	tulle_physical.meta_pressed = true
-	_check(main._puzzle_index_for_key(tulle_first) == 362, "meta+F25 without ctrl, alt, or shift selects the first tulle room")
-	_check(main._puzzle_index_for_key(tulle_last) == 367, "meta+F30 without ctrl, alt, or shift selects the last tulle room")
-	_check(main._puzzle_index_for_key(tulle_physical) == 363, "the physical meta+F26 key selects the second tulle room")
-	_check(main._tulle_index(tulle_first) == 0, "the tulle handler takes meta+F25")
+	var tulle_shifted := InputEventKey.new()
+	tulle_shifted.physical_keycode = KEY_G
+	tulle_shifted.keycode = KEY_G
+	tulle_shifted.shift_pressed = true
+	var meta_f25 := InputEventKey.new()
+	meta_f25.physical_keycode = KEY_F25
+	meta_f25.keycode = KEY_F25
+	meta_f25.meta_pressed = true
+	_check(main._puzzle_index_for_key(tulle_first) == 362, "G without ctrl, alt, shift, or meta selects the first tulle room")
+	_check(main._puzzle_index_for_key(tulle_last) == 367, "L without ctrl, alt, shift, or meta selects the last tulle room")
+	_check(main._puzzle_index_for_key(tulle_physical) == 363, "the physical H key selects the second tulle room")
+	_check(main._tulle_index(tulle_first) == 0, "the tulle handler takes G")
+	_check(main._puzzle_index_for_key(tulle_shifted) == -1, "shift+G does not select a tulle room")
+	_check(main._tulle_index(meta_f25) == -1, "the tulle handler ignores meta+F25")
 	_check(main._tulle_index(charmeuse_first) == -1, "the tulle handler ignores shift+meta+F25")
 	_check(main._tulle_index(ninon_first) == -1, "the tulle handler ignores alt+shift+meta+F25")
 	_check(main._tulle_index(zephyr_first) == -1, "the tulle handler ignores bare F25")
 	_check(main._tulle_index(jean_first) == -1, "the tulle handler ignores meta+F19")
-	_check(main._charmeuse_index(tulle_first) == -1, "the charmeuse handler ignores meta+F25")
-	_check(main._ninon_index(tulle_first) == -1, "the ninon handler ignores meta+F25")
-	_check(main._zephyr_index(tulle_first) == -1, "the zephyr handler ignores meta+F25")
-	_check(main._jean_index(tulle_first) == -1, "the jean handler ignores meta+F25")
+	_check(main._charmeuse_index(meta_f25) == -1, "the charmeuse handler ignores meta+F25")
+	_check(main._charmeuse_index(tulle_first) == -1, "the charmeuse handler ignores G")
+	_check(main._ninon_index(meta_f25) == -1, "the ninon handler ignores meta+F25")
+	_check(main._zephyr_index(meta_f25) == -1, "the zephyr handler ignores meta+F25")
+	_check(main._jean_index(meta_f25) == -1, "the jean handler ignores meta+F25")
 	var nainsook_first := InputEventKey.new()
 	nainsook_first.physical_keycode = KEY_F19
 	nainsook_first.keycode = KEY_F19
@@ -5097,10 +5105,19 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(main._cambric_index(lawn_last) == -1, "the cambric handler ignores meta+alt+shift+6")
 	_check(main._muslin_index(cambric_plain) == -1, "the muslin handler ignores meta+1")
 	_check(main._puzzle_index_for_key(north_key) == 14, "ctrl+1 stays on the north wing")
-	var row_y := 126.0 + 61.0 * 36.0
-	var bottom := row_y + 270.0
-	var avail := 3144.0 - 124.0 - bottom - 28.0
+	var window_h := float(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	var window_w := float(ProjectSettings.get_setting("display/window/size/viewport_width"))
+	_check(window_w <= 1920.0 and window_h <= 1200.0, "the window fits a 1920 by 1200 screen")
+	var avail := window_h - 124.0 - float(main.bottom_h) - 28.0
 	_check(avail / 8.0 >= 48.0, "an 8-tile board still draws at 48 pixels")
+	var scroll := main.wing_scroll as ScrollContainer
+	var tulle_y := float(wing_y["Tulle Wing"])
+	var shown_top := float(scroll.scroll_vertical)
+	var shown_bottom := shown_top + scroll.size.y
+	_check(tulle_y >= shown_top and tulle_y + 32.0 <= shown_bottom, "the tulle row is inside the wing list")
+	var panel_top := window_h - float(main.bottom_h)
+	var tulle_screen := panel_top + scroll.position.y + (tulle_y - shown_top)
+	_check(tulle_screen >= panel_top and tulle_screen + 32.0 <= window_h, "the tulle row is inside the window")
 	var charmeuse_rows := 126.0 + 60.0 * 36.0
 	var charmeuse_bottom := charmeuse_rows + 270.0
 	var charmeuse_avail := 3108.0 - 124.0 - charmeuse_bottom - 28.0
@@ -5186,7 +5203,7 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	var longcloth_avail := 2388.0 - 124.0 - longcloth_bottom - 28.0
 	_check(longcloth_avail / 8.0 >= 48.0, "the longcloth still fits in a 2388 window")
 	_check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280, "the window stays 1280 wide")
-	_check(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 3144, "the window is 3144 tall")
+	_check(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 1200, "the window is 1200 tall")
 	main.free()
 
 

@@ -40,6 +40,16 @@ var buttons: Array = []
 var top_panel: Panel
 var bottom_panel: Panel
 var bottom_h := 140.0
+var wing_scroll: ScrollContainer
+var wing_body: Control
+var current_wing_pinned := true
+
+const TOP_BAND := 124.0
+const BOARD_GAP := 28.0
+const BOARD_ROWS := 8.0
+const BOARD_TILE := 48.0
+const WING_ROW_Y := 126.0
+const WING_ROW_H := 36.0
 
 
 func _ready() -> void:
@@ -73,22 +83,31 @@ func _build_hud() -> void:
 	layer.add_child(bottom_panel)
 
 	controls_label = Label.new()
-	controls_label.text = "Arrows moveAlt+Shift+F1–F6 orielAlt+Shift+1–6 veilMeta+F19–F24 jeanMeta+Ctrl+F19–F24 linseyMeta+Alt+F19–F24 huckMeta+Shift+F19–F24 dimityMeta+Ctrl+Alt+F19–F24 osnaburgMeta+Ctrl+Shift+F19–F24 nainsookMeta+Alt+Shift+F19–F24 longclothMeta+Ctrl+Alt+Shift+F19–F24 organdyCtrl+Alt+Shift+F19–F24 tarlatanF19–F24 percaleShift+F19–F24 batisteAlt+1–6 southF1–F6 atticF7–F12 cellarKeypad 1–6 galleryShift+F1–F6 courtAlt+F1–F6 naveCtrl+F1–F6 cloisterCtrl+Shift+F1–F6 porchAlt+Shift+F19–F24 chambrayCtrl+F19–F24 seersuckerCtrl+Alt+1–6 shadeCtrl+Shift+1–6 screenCtrl+Alt+Shift+1–6 glazeCtrl+Alt+Shift+F1–F6 micaMeta+Ctrl+Alt+Shift+F1–F6 baizeMeta+Ctrl+Alt+Shift+1–6 scrimMeta+Ctrl+Alt+1–6 gauzeMeta+Alt+1–6 voileMeta+Alt+Shift+1–6 lawnMeta+Shift+1–6 muslinMeta+Alt+Shift+F1–F6 hollandMeta+F13–18buckramMeta+Ctrl+F13–18tickingMeta+Alt+F13–18denimMeta+Shift+F13–18canvasMeta+Ctrl+Alt+F13–18drillMeta+Ctrl+Shift+F13–18twillMeta+Alt+Shift+F13–18duckMeta+Ctrl+Alt+Shift+F13–18nankeenAlt+F19–F24broadclothCtrl+Shift+F19–F24 ginghamCtrl+Alt+F19–F24 shirtingF25–F30 zephyrShift+F25–F30 poplinAlt+F25–F30 sateenAlt+Shift+F25–F30 failleCtrl+F25–F30 grosgrainCtrl+Shift+F25–F30 taffetaCtrl+Alt+F25–F30 organzaCtrl+Alt+Shift+F25–F30 chiffonCtrl+Alt+Shift+Meta+F25–F30 georgetteAlt+Shift+Meta+F25–F30 ninonShift+Meta+F25–F30 charmeuseMeta+F25–F30 tulle"
+	controls_label.text = "Arrows moveAlt+Shift+F1–F6 orielAlt+Shift+1–6 veilMeta+F19–F24 jeanMeta+Ctrl+F19–F24 linseyMeta+Alt+F19–F24 huckMeta+Shift+F19–F24 dimityMeta+Ctrl+Alt+F19–F24 osnaburgMeta+Ctrl+Shift+F19–F24 nainsookMeta+Alt+Shift+F19–F24 longclothMeta+Ctrl+Alt+Shift+F19–F24 organdyCtrl+Alt+Shift+F19–F24 tarlatanF19–F24 percaleShift+F19–F24 batisteAlt+1–6 southF1–F6 atticF7–F12 cellarKeypad 1–6 galleryShift+F1–F6 courtAlt+F1–F6 naveCtrl+F1–F6 cloisterCtrl+Shift+F1–F6 porchAlt+Shift+F19–F24 chambrayCtrl+F19–F24 seersuckerCtrl+Alt+1–6 shadeCtrl+Shift+1–6 screenCtrl+Alt+Shift+1–6 glazeCtrl+Alt+Shift+F1–F6 micaMeta+Ctrl+Alt+Shift+F1–F6 baizeMeta+Ctrl+Alt+Shift+1–6 scrimMeta+Ctrl+Alt+1–6 gauzeMeta+Alt+1–6 voileMeta+Alt+Shift+1–6 lawnMeta+Shift+1–6 muslinMeta+Alt+Shift+F1–F6 hollandMeta+F13–18buckramMeta+Ctrl+F13–18tickingMeta+Alt+F13–18denimMeta+Shift+F13–18canvasMeta+Ctrl+Alt+F13–18drillMeta+Ctrl+Shift+F13–18twillMeta+Alt+Shift+F13–18duckMeta+Ctrl+Alt+Shift+F13–18nankeenAlt+F19–F24broadclothCtrl+Shift+F19–F24 ginghamCtrl+Alt+F19–F24 shirtingF25–F30 zephyrShift+F25–F30 poplinAlt+F25–F30 sateenAlt+Shift+F25–F30 failleCtrl+F25–F30 grosgrainCtrl+Shift+F25–F30 taffetaCtrl+Alt+F25–F30 organzaCtrl+Alt+Shift+F25–F30 chiffonCtrl+Alt+Shift+Meta+F25–F30 georgetteAlt+Shift+Meta+F25–F30 ninonShift+Meta+F25–F30 charmeuseG–L tulle"
 	controls_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	controls_label.add_theme_font_size_override("font_size", 10)
 	controls_label.add_theme_color_override("font_color", MUTED)
 	controls_label.position = Vector2(10, 4)
 	controls_label.size = Vector2(1260, 120)
 	bottom_panel.add_child(controls_label)
+	bottom_panel.clip_contents = true
 
-	var row_y := 126.0
+	wing_scroll = ScrollContainer.new()
+	wing_scroll.position = Vector2(0, WING_ROW_Y)
+	wing_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	wing_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	bottom_panel.add_child(wing_scroll)
+	wing_body = Control.new()
+	wing_scroll.add_child(wing_body)
+
+	var row_y := WING_ROW_Y
 	var wings: Array = Puzzles.wings()
 	for wing_i in wings.size():
 		var wing: Dictionary = wings[wing_i]
 		var row := HBoxContainer.new()
 		row.position = Vector2(16, row_y)
 		row.add_theme_constant_override("separation", 8)
-		bottom_panel.add_child(row)
+		wing_body.add_child(row)
 		var wing_label := Label.new()
 		wing_label.text = str(wing["name"])
 		wing_label.custom_minimum_size = Vector2(136, 32)
@@ -115,7 +134,7 @@ func _build_hud() -> void:
 			restart.custom_minimum_size = Vector2(88, 32)
 			restart.pressed.connect(_restart)
 			row.add_child(restart)
-		row_y += 36.0
+		row_y += WING_ROW_H
 
 	legend_label = Label.new()
 	legend_label.text = "Gold diamond — lamplight, you cannot walk it. Red diamond — a guard is watching. Arrow — that guard's next step. Iron cup — a bell. Iron bars — a grate. Stone sill — a lamp lights it, light stops there, and a guard cannot enter or see through it. Pale sheet — a pane. Dark cloth — a curtain. Dark louver — a shade. It stays dark, light stops, sight stops, you may step on it, and a guard cannot. Pale lattice — a screen. A lamp lights it, light passes, sight stops, you may step on it, and a guard cannot. Ivory sheet, bright cross — a glaze. A lamp lights it, light passes, sight passes while it is lit, you may step on it, and a guard cannot. Pale gray sheet, dark ring — a mica. It stays dark, light passes, sight passes, you may step on it, and a guard cannot. Deep green cloth, pale hem — a baize. It stays dark, light stops, sight passes, you may step on it, and a guard cannot. Pale gold cloth, dark thread — a scrim. A lamp lights it, light stops, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale cloth, open stitches — a gauze. A lamp lights it, a second lamp's light passes, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale sheer, broken slant — a voile. Green field, short blades — a lawn. Cream cloth, loose threads — a muslin. Pale cloth, a fine cross weave — a cambric. Warm linen, a fine rib — a holland. Stiff linen, a close rib — a buckram. Close stripes — a ticking. Blue twill — a denim. Unbleached cloth — a canvas. Khaki twill — a drill. Pale herringbone — a twill. Oatmeal cloth — a duck. Yellow cloth — a nankeen. Faded blue — a jean. Mixed wool — a linsey. Honeycomb — a huck. Raised cord — a dimity. Coarse fleck — an osnaburg. Soft dimple — a nainsook. Fine plain — a longcloth. Crisp sheer — an organdy. Stiff net — a tarlatan. Smooth sheen — a percale. Soft plain — a batiste. Firm plain — a broadcloth. Crossed weave — a chambray. Puckered stripe — a seersucker. Checked cloth — a gingham. Even weave — a shirting. Airy cloth — a zephyr. Ribbed face — a poplin. Lustrous face — a sateen. Crosswise rib — a faille. Corded ribbon — a grosgrain. Crisp rustle — a taffeta. Fine gossamer — an organza. Soft float — a chiffon. Crinkled sheer — a georgette. Open mesh — a ninon. Liquid satin — a charmeuse. Fine net — a tulle."
@@ -124,7 +143,7 @@ func _build_hud() -> void:
 	legend_label.size = Vector2(1240, 260)
 	legend_label.add_theme_font_size_override("font_size", 14)
 	legend_label.add_theme_color_override("font_color", MUTED)
-	bottom_panel.add_child(legend_label)
+	wing_body.add_child(legend_label)
 
 	status_label = Label.new()
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -132,8 +151,15 @@ func _build_hud() -> void:
 	status_label.add_theme_color_override("font_color", CREAM)
 	status_label.position = Vector2(20, row_y + 2.0)
 	status_label.size = Vector2(1240, 52)
-	bottom_panel.add_child(status_label)
-	bottom_h = row_y + 270.0
+	wing_body.add_child(status_label)
+	var content_h := row_y + 270.0
+	wing_body.custom_minimum_size = Vector2(1240, content_h)
+	wing_body.size = wing_body.custom_minimum_size
+	var view_h := float(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	var view_w := float(ProjectSettings.get_setting("display/window/size/viewport_width"))
+	bottom_h = _fitted_bottom(view_h)
+	wing_scroll.size = Vector2(view_w, maxf(WING_ROW_H, bottom_h - WING_ROW_Y))
+	_reveal_current_wing(false)
 
 	turn_label = Label.new()
 	turn_label.add_theme_font_size_override("font_size", 16)
@@ -160,15 +186,43 @@ func _button_style(active: bool) -> StyleBoxFlat:
 	return box
 
 
+func _fitted_bottom(view_h: float) -> float:
+	return view_h - TOP_BAND - BOARD_GAP - BOARD_ROWS * BOARD_TILE
+
+
+func _reveal_current_wing(unpin: bool) -> void:
+	if not current_wing_pinned or wing_scroll == null or wing_body == null:
+		return
+	var view_h := wing_scroll.size.y
+	if view_h < 32.0:
+		return
+	var content_h := wing_body.custom_minimum_size.y
+	var bar := wing_scroll.get_v_scroll_bar()
+	bar.max_value = content_h
+	bar.page = view_h
+	wing_scroll.scroll_vertical = int(maxf(0.0, content_h - view_h))
+	if unpin:
+		current_wing_pinned = false
+
+
 func _layout() -> void:
 	var view := get_viewport_rect().size
-	var top_h := 124.0
+	var top_h := TOP_BAND
+	bottom_h = _fitted_bottom(view.y)
 	top_panel.position = Vector2.ZERO
 	top_panel.size = Vector2(view.x, top_h)
 	bottom_panel.position = Vector2(0, view.y - bottom_h)
 	bottom_panel.size = Vector2(view.x, bottom_h)
 	if controls_label:
 		controls_label.size = Vector2(maxf(200.0, view.x - 20.0), 120)
+	if wing_scroll:
+		wing_scroll.size = Vector2(view.x, maxf(WING_ROW_H, bottom_h - WING_ROW_Y))
+	if wing_body:
+		var body_size := wing_body.custom_minimum_size
+		body_size.x = maxf(200.0, view.x - 20.0)
+		wing_body.custom_minimum_size = body_size
+	var fitted := TOP_BAND + BOARD_GAP + BOARD_ROWS * BOARD_TILE + WING_ROW_Y + 32.0
+	_reveal_current_wing(view.y >= fitted)
 	if legend_label:
 		legend_label.size = Vector2(maxf(200.0, view.x - 40.0), 260)
 	if status_label:
@@ -518,8 +572,9 @@ func _puzzle_index_for_key(event: InputEventKey) -> int:
 	var charmeuse := _charmeuse_index(event)
 	if charmeuse >= 0:
 		return 356 + charmeuse
-	# Meta+F25–F30 without Ctrl, Alt, or Shift is the tulle.
+	# G–L without Meta, Ctrl, Alt, or Shift is the tulle.
 	# Shift+Meta+F25–F30 stays the charmeuse.
+	# Meta+F25–F30 stays off the tulle.
 	# Meta+F19–F24 stays the jean.
 	var tulle := _tulle_index(event)
 	if tulle >= 0:
@@ -940,14 +995,14 @@ func _seersucker_index(event: InputEventKey) -> int:
 
 
 func _tulle_index(event: InputEventKey) -> int:
-	if not event.meta_pressed or event.ctrl_pressed or event.alt_pressed or event.shift_pressed:
+	if event.meta_pressed or event.ctrl_pressed or event.alt_pressed or event.shift_pressed:
 		return -1
 	var key := event.physical_keycode
-	if key < KEY_F25 or key > KEY_F30:
+	if key < KEY_G or key > KEY_L:
 		key = event.keycode
-	if key < KEY_F25 or key > KEY_F30:
+	if key < KEY_G or key > KEY_L:
 		return -1
-	return int(key) - int(KEY_F25)
+	return int(key) - int(KEY_G)
 
 
 func _charmeuse_index(event: InputEventKey) -> int:
