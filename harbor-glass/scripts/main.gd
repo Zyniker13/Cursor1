@@ -33,6 +33,11 @@ var hint_highlight := ""
 var hints_left := HINTS_PER_CHART
 var board_locked := false
 var _laying_out := false
+# Book edges never change during a session. Rebuilding every chart to measure
+# them again makes each turn, tide, and click hitch.
+var _bounds_cache: Array = []
+# Selection chrome only changes when a button becomes the current one.
+var _button_paint: Dictionary = {}
 
 var board: HarborBoard
 var teach_label: Label
@@ -3104,6 +3109,8 @@ func _on_chart_pressed(index: int) -> void:
 
 
 func _book_bounds() -> Array:
+	if not _bounds_cache.is_empty():
+		return _bounds_cache
 	var q := Charts.quay().size()
 	var r := q + Charts.reach().size()
 	var b := r + Charts.basin().size()
@@ -3211,7 +3218,8 @@ func _book_bounds() -> Array:
 	var tympanum := spandrel + Charts.tympanum().size()
 	var respond := tympanum + Charts.respond().size()
 	var cordon := respond + Charts.cordon().size()
-	return [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, regula, apophyge, plinth, mutule, modillion, triglyph, acroterion, antefix, metope, antepagment, diazoma, sima, chamfer, girdle, trochilus, talon, bellcast, bolection, nosing, embrasure, splay, reveal, arris, ingo, scontion, scoinson, lining, backband, nogging, chambranle, dwang, cripple, ashlar, quoin, perpend, closer, voussoir, kneeler, skewback, springer, intrados, extrados, keystone, dosseret, spandrel, tympanum, respond, cordon, charts.size()]
+	_bounds_cache = [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, regula, apophyge, plinth, mutule, modillion, triglyph, acroterion, antefix, metope, antepagment, diazoma, sima, chamfer, girdle, trochilus, talon, bellcast, bolection, nosing, embrasure, splay, reveal, arris, ingo, scontion, scoinson, lining, backband, nogging, chambranle, dwang, cripple, ashlar, quoin, perpend, closer, voussoir, kneeler, skewback, springer, intrados, extrados, keystone, dosseret, spandrel, tympanum, respond, cordon, charts.size()]
+	return _bounds_cache
 
 
 func _book_of(index: int) -> int:
@@ -3676,6 +3684,11 @@ func _chart_grid() -> GridContainer:
 
 
 func _paint_button(button: Button, current: bool) -> void:
+	var stamp := 1 if current else 0
+	var id := button.get_instance_id()
+	if int(_button_paint.get(id, -1)) == stamp:
+		return
+	_button_paint[id] = stamp
 	var border := Palette.LANTERN if current else Palette.PANEL_EDGE
 	var bg := Color("2c2618") if current else Color("1a2836")
 	button.add_theme_stylebox_override("normal", _style(bg, border))
