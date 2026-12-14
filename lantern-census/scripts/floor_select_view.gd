@@ -112,9 +112,14 @@ var notice_label: Label
 var purse_label: Label
 var receipt_label: Label
 var back_button: Button
+var floor_scroll: ScrollContainer
 var _status: Dictionary = {}
 var _record: Dictionary = {}
 var _descend: Dictionary = {}
+
+const CARD_TOP := 176.0
+const CARD_H := 320.0
+const SCROLLBAR_H := 16.0
 
 
 func _ready() -> void:
@@ -135,10 +140,38 @@ func _build() -> void:
 	notice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(notice_label)
 
-	var hint := _label("The small flask can reach every lift. A finished census needs the large flask.", 16, Color(0.86, 0.78, 0.62))
+	var hint := _label("The small flask can reach every lift. A finished census needs the large flask. Slide the row for later floors.", 16, Color(0.86, 0.78, 0.62))
 	hint.position = Vector2(48, 140)
 	hint.size = Vector2(1184, 24)
 	add_child(hint)
+
+	floor_scroll = ScrollContainer.new()
+	floor_scroll.anchor_left = 0.0
+	floor_scroll.anchor_right = 1.0
+	floor_scroll.anchor_top = 0.0
+	floor_scroll.anchor_bottom = 0.0
+	floor_scroll.offset_left = 0.0
+	floor_scroll.offset_right = 0.0
+	floor_scroll.offset_top = CARD_TOP
+	floor_scroll.offset_bottom = CARD_TOP + CARD_H + SCROLLBAR_H
+	floor_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
+	floor_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	floor_scroll.follow_focus = true
+	floor_scroll.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(floor_scroll)
+	floor_scroll.gui_input.connect(_on_floor_scroll_input)
+	var hbar := floor_scroll.get_h_scroll_bar()
+	hbar.custom_minimum_size = Vector2(0, SCROLLBAR_H)
+	var grab := StyleBoxFlat.new()
+	grab.bg_color = AMBER
+	grab.set_corner_radius_all(2)
+	hbar.add_theme_stylebox_override("grabber", grab)
+	hbar.add_theme_stylebox_override("grabber_highlight", grab)
+	var board := Control.new()
+	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board.custom_minimum_size = Vector2(WINDOW_W, CARD_H)
+	board.size = Vector2(WINDOW_W, CARD_H)
+	floor_scroll.add_child(board)
 
 	var floors: Array = Rules.floors()
 	var margin := 12.0
@@ -150,8 +183,8 @@ func _build() -> void:
 	var record_size := 10 if card_w < 90.0 else (11 if card_w < 112.0 else (12 if card_w < 130.0 else (13 if card_w < 150.0 else (15 if narrow else 18))))
 	var status_size := 10 if card_w < 90.0 else (11 if card_w < 112.0 else (12 if card_w < 130.0 else (13 if card_w < 150.0 else (16 if narrow else 20))))
 	for floor in floors:
-		var card := _panel(Vector2(x, 176), Vector2(card_w, 320), _awning_for(str(floor.id)), floor.title)
-		add_child(card)
+		var card := _panel(Vector2(x, 0), Vector2(card_w, CARD_H), _awning_for(str(floor.id)), floor.title)
+		board.add_child(card)
 		var record := _label(floor.record, record_size, PARCHMENT)
 		record.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		record.clip_text = true
@@ -409,6 +442,23 @@ func _awning_for(floor_id: String) -> Color:
 
 func _bind_descend(button: Button, floor_id: String) -> void:
 	button.pressed.connect(func() -> void: descend_requested.emit(floor_id))
+
+
+func _on_floor_scroll_input(event: InputEvent) -> void:
+	if floor_scroll == null or not (event is InputEventMouseButton):
+		return
+	var mb := event as InputEventMouseButton
+	if not mb.pressed:
+		return
+	var step := 0.0
+	if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN or mb.button_index == MOUSE_BUTTON_WHEEL_RIGHT:
+		step = 180.0
+	elif mb.button_index == MOUSE_BUTTON_WHEEL_UP or mb.button_index == MOUSE_BUTTON_WHEEL_LEFT:
+		step = -180.0
+	else:
+		return
+	floor_scroll.get_h_scroll_bar().value += step
+	floor_scroll.accept_event()
 
 
 func show_board(campaign: Rules.Campaign) -> void:

@@ -39,6 +39,8 @@ The Cellar, the Cistern, the Cloister, the Crypt, the Ossuary, the Reliquary, th
 
 The small flask can reach every lift. A finished census on any floor needs the large flask.
 
+The floor row is wider than the window. It slides sideways, so the Talayot stays on the desk beside the Tolmen. The Cellar and the early floors stay at the left.
+
 A finished census — every payable tile marked truly, and no tile marked as something it is not — leaves the descent on **Return to floor select**. The select then says that floor's census is complete, shows the payout, and offers the other floors. **Back to town** returns to the street.
 
 A lift extract that is not a finished census, a lamp-out, or an abandon uses **Return to town**. The clerk still pays a true partial sheet, and says the census is not finished.
