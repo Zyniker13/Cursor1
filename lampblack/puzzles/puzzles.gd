@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Seventy-two wings of the closed museum. Each solution is a list of actions the rules
+## Seventy-three wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -201,6 +201,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 422
 	elif wing == "Peau Wing":
 		wing_number = number - 428
+	elif wing == "Marocain Wing":
+		wing_number = number - 434
 	return {
 		"number": number,
 		"wing": wing,
@@ -302,6 +304,7 @@ static func _all() -> Array:
 	puzzles.append_array(_tussah_wing())
 	puzzles.append_array(_radzimir_wing())
 	puzzles.append_array(_peau_wing())
+	puzzles.append_array(_marocain_wing())
 	return puzzles
 
 
@@ -8375,5 +8378,118 @@ static func _peau_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Peau Wing"
+		),
+	]
+
+static func _marocain_wing() -> Array:
+	return [
+		_puzzle(
+			435,
+			"The Dark Marocain",
+			"This room is about the rule that the marocain starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gi.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Marocain Wing"
+		),
+		_puzzle(
+			436,
+			"The Hidden Marocain",
+			"This room is about the rule that the guard does not see a lit tile through the dark marocain.",
+			PackedStringArray([
+				"#########",
+				"#Gi.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..i....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Marocain Wing"
+		),
+		_puzzle(
+			437,
+			"The Passed Pebble",
+			"This room is about the rule that a second lamp's light passes through the dark marocain.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gi.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Marocain Wing"
+		),
+		_puzzle(
+			438,
+			"The Open Marocain",
+			"This room is about the rule that a guard can enter the dark marocain.",
+			PackedStringArray([
+				"##########",
+				"#Gi.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Marocain Wing"
+		),
+		_puzzle(
+			439,
+			"The Pebble Step",
+			"This room is about the rule that the early step onto the dark marocain succeeds and the marocain stays dark.",
+			PackedStringArray([
+				"#########",
+				"#Gi.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Marocain Wing"
+		),
+		_puzzle(
+			440,
+			"The Last Marocain",
+			"This room is about the rule that the leaving step succeeds, a dark marocain lights, and a lit marocain goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gi.....#",
+				"#..#....#",
+				"#.iGS...#",
+				"#X......#",
+				"#.i.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Marocain Wing"
 		),
 	]
