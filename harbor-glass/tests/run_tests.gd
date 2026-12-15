@@ -280,6 +280,8 @@ func _run() -> void:
 	test_guilloche_book()
 	test_helix_rule()
 	test_helix_book()
+	test_interlace_rule()
+	test_interlace_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -555,7 +557,8 @@ func test_charts() -> void:
 	check(Charts.groin().size() == 8, "groin adds eight charts")
 	check(Charts.guilloche().size() == 8, "guilloche adds eight charts")
 	check(Charts.helix().size() == 8, "helix adds eight charts")
-	check(book.size() == 1038, "one thousand thirty-eight charts")
+	check(Charts.interlace().size() == 8, "interlace adds eight charts")
+	check(book.size() == 1046, "one thousand forty-six charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -813,6 +816,8 @@ func test_charts() -> void:
 	check(str(book[1029]["id"]) == "1030" and str(book[1029]["title"]) == "The Guilloche Line", "chart 1030 stays the guilloche capstone")
 	check(str(book[1030]["title"]) == "The Dry Helix", "chart 1031 opens the helix")
 	check(str(book[1037]["id"]) == "1038" and str(book[1037]["title"]) == "The Helix Line", "chart 1038 stays the helix capstone")
+	check(str(book[1038]["title"]) == "The Dry Interlace", "chart 1039 opens the interlace")
+	check(str(book[1045]["id"]) == "1046" and str(book[1045]["title"]) == "The Interlace Line", "chart 1046 stays the interlace capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -15598,6 +15603,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.guilloche_passes(rot, dir)
 		"helix":
 			return Tracer.helix_passes(rot, dir)
+		"interlace":
+			return Tracer.interlace_passes(rot, dir)
 		_:
 			return false
 
@@ -20046,6 +20053,583 @@ func _crossette_flood_of(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.console_flood_passes(rot, dir)
 		_:
 			return false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func test_interlace_rule() -> void:
+	check(Tracer.interlace_facing(0) == "S" and Tracer.interlace_facing(90) == "W" and Tracer.interlace_facing(180) == "N" and Tracer.interlace_facing(270) == "E", "interlace facing follows the quarter turn")
+	check(Tracer.interlace_facing(0) != "W" and Tracer.interlace_facing(0) != "N" and Tracer.interlace_facing(0) != "E", "the interlace does not face west, north, or east at the first stop")
+	check(Tracer.interlace_passes(0, "E") and Tracer.interlace_passes(0, "S") and Tracer.interlace_passes(0, "W") and not Tracer.interlace_passes(0, "N"), "a dry south interlace passes east, south, and west and stops north")
+	check(Tracer.interlace_passes(90, "W") and Tracer.interlace_passes(90, "N") and Tracer.interlace_passes(90, "S") and not Tracer.interlace_passes(90, "E"), "one click faces the dry interlace west and north, south, and west pass")
+	check(Tracer.interlace_passes(180, "N") and Tracer.interlace_passes(180, "E") and Tracer.interlace_passes(180, "W") and not Tracer.interlace_passes(180, "S"), "a dry north interlace passes north, east, and west and stops south")
+	check(Tracer.interlace_passes(270, "E") and Tracer.interlace_passes(270, "N") and Tracer.interlace_passes(270, "S") and not Tracer.interlace_passes(270, "W"), "a dry east interlace passes east, north, and south and stops west")
+	check(Tracer.interlace_flood_passes(0, "S") and Tracer.interlace_flood_passes(0, "N") and not Tracer.interlace_flood_passes(0, "E") and not Tracer.interlace_flood_passes(0, "W"), "a flooded south interlace passes south and north and stops east and west")
+	check(Tracer.interlace_flood_passes(90, "W") and Tracer.interlace_flood_passes(90, "E") and not Tracer.interlace_flood_passes(90, "N") and not Tracer.interlace_flood_passes(90, "S"), "one click faces the flooded interlace west and west and east pass")
+	check(Tracer.interlace_flood_passes(180, "N") and Tracer.interlace_flood_passes(180, "S") and not Tracer.interlace_flood_passes(180, "E"), "a flooded north interlace passes north and south")
+	check(Tracer.interlace_flood_passes(270, "E") and Tracer.interlace_flood_passes(270, "W") and not Tracer.interlace_flood_passes(270, "N"), "a flooded east interlace passes east and west")
+	check(Tracer.interlace_passes(0, "E") and not Tracer.helix_passes(0, "E") and not Tracer.interlace_passes(0, "N") and Tracer.helix_passes(0, "N"), "the first stop is not the helix pair")
+	check(Tracer.interlace_passes(0, "S") and not Tracer.guilloche_passes(0, "S") and not Tracer.interlace_passes(0, "N") and Tracer.guilloche_passes(0, "N"), "the first stop is not the guilloche pair")
+	check(Tracer.interlace_passes(0, "W") and not Tracer.groin_passes(0, "W") and not Tracer.interlace_passes(0, "N") and Tracer.groin_passes(0, "N"), "the first stop is not the groin pair")
+	check(Tracer.interlace_passes(0, "E") and not Tracer.grecque_passes(0, "E") and not Tracer.interlace_passes(0, "N") and Tracer.grecque_passes(0, "N"), "the first stop is not the grecque pair")
+	check(Tracer.interlace_passes(0, "S") and not Tracer.goutte_passes(0, "S") and not Tracer.interlace_passes(0, "N") and Tracer.goutte_passes(0, "N"), "the first stop is not the goutte pair")
+	check(Tracer.interlace_passes(0, "W") and not Tracer.gorge_passes(0, "W") and not Tracer.interlace_passes(0, "N") and Tracer.gorge_passes(0, "N"), "the first stop is not the gorge pair")
+	check(Tracer.interlace_passes(0, "E") and not Tracer.godroon_passes(0, "E") and not Tracer.interlace_passes(0, "N") and Tracer.godroon_passes(0, "N"), "the first stop is not the godroon pair")
+	check(Tracer.interlace_passes(0, "S") and not Tracer.geison_passes(0, "S") and not Tracer.interlace_passes(0, "N") and Tracer.geison_passes(0, "N"), "the first stop is not the geison pair")
+	check(Tracer.interlace_passes(0, "W") and not Tracer.gargoyle_passes(0, "W") and not Tracer.interlace_passes(0, "N") and Tracer.gargoyle_passes(0, "N"), "the first stop is not the gargoyle pair")
+	check(Tracer.interlace_passes(0, "E") and not Tracer.fusarole_passes(0, "E") and not Tracer.interlace_passes(0, "N") and Tracer.fusarole_passes(0, "N"), "the first stop is not the fusarole pair")
+	check(Tracer.interlace_passes(0, "S") and not Tracer.frieze_passes(0, "S") and not Tracer.interlace_passes(0, "N") and Tracer.frieze_passes(0, "N"), "the first stop is not the frieze pair")
+	check(Tracer.interlace_passes(0, "W") and not Tracer.fret_passes(0, "W") and not Tracer.interlace_passes(0, "N") and Tracer.fret_passes(0, "N"), "the first stop is not the fret pair")
+	check(Tracer.interlace_passes(0, "E") and not Tracer.egg_passes(0, "E") and not Tracer.interlace_passes(0, "N") and Tracer.egg_passes(0, "N"), "the first stop is not the egg pair")
+	check(Tracer.interlace_passes(0, "S") and not Tracer.dart_passes(0, "S") and not Tracer.interlace_passes(0, "N") and Tracer.dart_passes(0, "N"), "the first stop is not the dart pair")
+	check(Tracer.interlace_passes(0, "W") and not Tracer.crocket_passes(0, "W") and not Tracer.interlace_passes(0, "N") and Tracer.crocket_passes(0, "N"), "the first stop is not the crocket pair")
+	check(Tracer.interlace_passes(0, "E") and not Tracer.console_passes(0, "E") and not Tracer.interlace_passes(0, "N") and Tracer.console_passes(0, "N"), "the first stop is not the console pair")
+	check(Tracer.interlace_passes(0, "S") and not Tracer.cartouche_passes(0, "S") and not Tracer.interlace_passes(0, "N") and Tracer.cartouche_passes(0, "N"), "the first stop is not the cartouche pair")
+	check(Tracer.interlace_passes(0, "W") and not Tracer.corbel_passes(0, "W") and not Tracer.interlace_passes(0, "N") and Tracer.corbel_passes(0, "N"), "the first stop is not the corbel pair")
+	check(Tracer.interlace_passes(0, "E") and not Tracer.respond_passes(0, "E") and not Tracer.interlace_passes(0, "N") and Tracer.respond_passes(0, "N"), "the first stop is not the respond pair")
+	check(Tracer.interlace_passes(0, "S") and not Tracer.tympanum_passes(0, "S") and not Tracer.interlace_passes(0, "N") and Tracer.tympanum_passes(0, "N"), "the first stop is not the tympanum pair")
+	check(Tracer.interlace_passes(0, "W") and not Tracer.spandrel_passes(0, "W") and not Tracer.interlace_passes(0, "N") and Tracer.spandrel_passes(0, "N"), "the first stop is not the spandrel pair")
+	check(Tracer.interlace_passes(0, "E") and not Tracer.keystone_passes(0, "E") and not Tracer.interlace_passes(0, "N") and Tracer.keystone_passes(0, "N"), "the first stop is not the keystone pair")
+	check(Tracer.interlace_passes(0, "S") and not Tracer.extrados_passes(0, "S") and not Tracer.interlace_passes(0, "N") and Tracer.extrados_passes(0, "N"), "the first stop is not the extrados pair")
+	check(Tracer.interlace_passes(0, "W") and not Tracer.intrados_passes(0, "W") and not Tracer.interlace_passes(0, "N") and Tracer.intrados_passes(0, "N"), "the first stop is not the intrados pair")
+	check(Tracer.interlace_passes(0, "E") and not Tracer.skewback_passes(0, "E") and not Tracer.interlace_passes(0, "N") and Tracer.skewback_passes(0, "N"), "the first stop is not the skewback pair")
+	check(Tracer.interlace_passes(0, "S") and not Tracer.kneeler_passes(0, "S") and not Tracer.interlace_passes(0, "N") and Tracer.kneeler_passes(0, "N"), "the first stop is not the kneeler pair")
+	check(Tracer.interlace_passes(0, "S") and not Tracer.nogging_passes(0, "S") and not Tracer.interlace_passes(0, "N") and Tracer.nogging_passes(0, "N"), "the first stop is not the nogging pair")
+	check(Tracer.interlace_passes(0, "E") and not Tracer.scotia_passes(0, "E") and not Tracer.interlace_passes(0, "N") and Tracer.scotia_passes(0, "N"), "the first stop is not the scotia pair")
+	check(Tracer.interlace_passes(0, "W") and not Tracer.drip_passes(0, "W") and not Tracer.interlace_passes(0, "N") and Tracer.drip_passes(0, "N"), "the first stop is not the drip pair")
+	check(Tracer.interlace_passes(0, "S") and not Tracer.annulet_passes(0, "S") and not Tracer.interlace_passes(0, "N") and Tracer.annulet_passes(0, "N"), "the first stop is not the annulet pair")
+	check(_interlace_mask_same("cordon", 0, true) and _interlace_mask_same("cordon", 0, false), "the first stop is the cordon pair")
+	check(_interlace_mask_same("crossette", 0, true) and _interlace_mask_same("crossette", 0, false), "the first stop is the crossette pair")
+	check(_interlace_mask_same("dosseret", 0, true) and _interlace_mask_same("dosseret", 0, false), "the first stop is the dosseret pair")
+	check(_interlace_mask_same("fleuron", 0, true) and _interlace_mask_same("fleuron", 0, false), "the first stop is the fleuron pair")
+	check(_interlace_mask_same("gadroon", 0, true) and _interlace_mask_same("gadroon", 0, false), "the first stop is the gadroon pair")
+	check(_interlace_mask_same("gola", 0, true) and _interlace_mask_same("gola", 0, false), "the first stop is the gola pair")
+	check(_interlace_mask_same("grille", 0, true) and _interlace_mask_same("grille", 0, false), "the first stop is the grille pair")
+	check(_interlace_mask_same("springer", 0, true) and _interlace_mask_same("springer", 0, false), "the first stop is the springer pair")
+	check(Tracer.helix_facing(0) == "W" and Tracer.helix_facing(90) == "N" and Tracer.helix_facing(180) == "E" and Tracer.helix_facing(270) == "S", "the helix still faces west")
+	check(Tracer.helix_passes(0, "W") and Tracer.helix_passes(0, "N") and Tracer.helix_passes(0, "S") and not Tracer.helix_passes(0, "E"), "the helix dry mask still passes west, north, and south and stops east")
+	check(Tracer.helix_flood_passes(0, "W") and Tracer.helix_flood_passes(0, "E") and not Tracer.helix_flood_passes(0, "N") and not Tracer.helix_flood_passes(0, "S"), "the helix flooded mask still passes west and east and stops north and south")
+	check(_helix_mask_same("console", 0, true) and _helix_mask_same("console", 0, false) and _helix_mask_same("egg", 0, true) and _helix_mask_same("egg", 0, false) and _helix_mask_same("fusarole", 0, true) and _helix_mask_same("fusarole", 0, false) and _helix_mask_same("godroon", 0, true) and _helix_mask_same("godroon", 0, false) and _helix_mask_same("grecque", 0, true) and _helix_mask_same("grecque", 0, false) and _helix_mask_same("keystone", 0, true) and _helix_mask_same("keystone", 0, false) and _helix_mask_same("respond", 0, true) and _helix_mask_same("respond", 0, false) and _helix_mask_same("skewback", 0, true) and _helix_mask_same("skewback", 0, false), "the helix first stop is still the console, egg, fusarole, godroon, grecque, keystone, respond, and skewback")
+	check(_helix_mask_same("beak", 0, true) and not _helix_mask_same("beak", 0, false) and _helix_mask_same("fascia", 0, true) and not _helix_mask_same("fascia", 0, false), "the helix first stop still shares only the dry mask on the north beak and the north fascia")
+	check(not _helix_mask_same("archivolt", 0, true) and _helix_mask_same("archivolt", 0, false) and not _helix_mask_same("cill", 0, true) and _helix_mask_same("cill", 0, false) and not _helix_mask_same("corbel", 0, true) and _helix_mask_same("corbel", 0, false) and not _helix_mask_same("crocket", 0, true) and _helix_mask_same("crocket", 0, false) and not _helix_mask_same("fret", 0, true) and _helix_mask_same("fret", 0, false) and not _helix_mask_same("gargoyle", 0, true) and _helix_mask_same("gargoyle", 0, false) and not _helix_mask_same("gorge", 0, true) and _helix_mask_same("gorge", 0, false) and not _helix_mask_same("groin", 0, true) and _helix_mask_same("groin", 0, false) and not _helix_mask_same("gutta", 0, true) and _helix_mask_same("gutta", 0, false) and not _helix_mask_same("intrados", 0, true) and _helix_mask_same("intrados", 0, false) and not _helix_mask_same("spandrel", 0, true) and _helix_mask_same("spandrel", 0, false) and not _helix_mask_same("splay", 0, true) and _helix_mask_same("splay", 0, false), "the helix first stop still shares only the flooded mask on the north archivolt, the north cill, the east corbel, the east crocket, the east fret, the east gargoyle, the east gorge, the east groin, the north gutta, the east intrados, the east spandrel, and the north splay")
+	check(Tracer.perpend_passes(0, "E") and not Tracer.helix_passes(0, "E") and not Tracer.perpend_passes(0, "N") and Tracer.helix_passes(0, "N") and Tracer.perpend_flood_passes(0, "N") and not Tracer.helix_flood_passes(0, "N") and not Tracer.perpend_flood_passes(0, "E") and Tracer.helix_flood_passes(0, "E"), "the west perpend stays the helix slot swap")
+	check(not _helix_mask_same("perpend", 0, true) and not _helix_mask_same("perpend", 0, false) and not _helix_mask_same("quoin", 270, true) and not _helix_mask_same("quoin", 270, false) and not _helix_mask_same("closer", 90, true) and not _helix_mask_same("closer", 90, false) and not _helix_mask_same("voussoir", 180, true) and not _helix_mask_same("voussoir", 180, false), "the west perpend stays shared with the west quoin, the west closer, and the west voussoir, and all four miss both")
+	check(str(Charts.helix()[4]["title"]) == "The South Drip" and str(Charts.helix()[5]["title"]) == "The East Embrasure" and str(Charts.helix()[6]["title"]) == "The West Crossette", "helix charts 5, 6, and 7 stay The South Drip, The East Embrasure, and The West Crossette")
+	check(Tracer.guilloche_facing(0) == "N" and Tracer.guilloche_passes(0, "N") and Tracer.guilloche_passes(0, "E") and Tracer.guilloche_passes(0, "W") and not Tracer.guilloche_passes(0, "S"), "the guilloche still faces north and keeps the dry mask")
+	check(Tracer.guilloche_flood_passes(0, "N") and Tracer.guilloche_flood_passes(0, "S") and not Tracer.guilloche_flood_passes(0, "E") and not Tracer.guilloche_flood_passes(0, "W"), "the guilloche flooded mask still passes north and south and stops east and west")
+	check(not _guilloche_mask_same("quoin", 0, true) and not _guilloche_mask_same("quoin", 0, false) and not _guilloche_mask_same("perpend", 90, true) and not _guilloche_mask_same("perpend", 90, false) and not _guilloche_mask_same("closer", 180, true) and not _guilloche_mask_same("closer", 180, false) and not _guilloche_mask_same("voussoir", 270, true) and not _guilloche_mask_same("voussoir", 270, false), "the guilloche slot swap is still the north quoin, shared with the north perpend, the north closer, and the north voussoir, and all four miss both")
+	check(str(Charts.guilloche()[4]["title"]) == "The West Soffit" and str(Charts.guilloche()[5]["title"]) == "The East Splay" and str(Charts.guilloche()[6]["title"]) == "The North Egg", "guilloche charts 5, 6, and 7 stay The West Soffit, The East Splay, and The North Egg")
+	check(Tracer.groin_facing(0) == "E" and Tracer.groin_passes(0, "E") and Tracer.groin_passes(0, "N") and Tracer.groin_passes(0, "S") and not Tracer.groin_passes(0, "W"), "the groin still faces east and keeps the dry mask")
+	check(Tracer.groin_flood_passes(0, "E") and Tracer.groin_flood_passes(0, "W") and not Tracer.groin_flood_passes(0, "N") and not Tracer.groin_flood_passes(0, "S"), "the groin flooded mask still passes east and west and stops north and south")
+	check(not Tracer.voussoir_passes(0, "N") and Tracer.groin_passes(0, "N") and Tracer.voussoir_passes(0, "W") and not Tracer.groin_passes(0, "W") and Tracer.voussoir_flood_passes(0, "N") and not Tracer.groin_flood_passes(0, "N") and not Tracer.voussoir_flood_passes(0, "W") and Tracer.groin_flood_passes(0, "W"), "the groin slot swap is still the east voussoir")
+	check(str(Charts.groin()[4]["title"]) == "The South Fascia" and str(Charts.groin()[5]["title"]) == "The East Dentil" and str(Charts.groin()[6]["title"]) == "The East Dart", "groin charts 5, 6, and 7 stay The South Fascia, The East Dentil, and The East Dart")
+	check(Tracer.grille_facing(0) == "S" and Tracer.grille_passes(0, "E") and Tracer.grille_passes(0, "S") and Tracer.grille_passes(0, "W") and not Tracer.grille_passes(0, "N"), "the grille still faces south and keeps the dry mask")
+	check(Tracer.grille_flood_passes(0, "S") and Tracer.grille_flood_passes(0, "N") and not Tracer.grille_flood_passes(0, "E") and not Tracer.grille_flood_passes(0, "W"), "the grille flooded mask still passes south and north and stops east and west")
+	check(not _grille_mask_same("closer", 0, true) and not _grille_mask_same("closer", 0, false), "the grille slot swap is still the south closer")
+	check(str(Charts.grille()[4]["title"]) == "The West Fascia" and str(Charts.grille()[5]["title"]) == "The East Gutta" and str(Charts.grille()[6]["title"]) == "The South Gorge", "grille charts 5, 6, and 7 stay The West Fascia, The East Gutta, and The South Gorge")
+	check(Tracer.grecque_facing(0) == "W" and Tracer.grecque_passes(0, "W") and Tracer.grecque_passes(0, "N") and Tracer.grecque_passes(0, "S") and not Tracer.grecque_passes(0, "E"), "the grecque still faces west and keeps the dry mask")
+	check(Tracer.grecque_flood_passes(0, "W") and Tracer.grecque_flood_passes(0, "E") and not Tracer.grecque_flood_passes(0, "N") and not Tracer.grecque_flood_passes(0, "S"), "the grecque flooded mask still passes west and east and stops north and south")
+	check(not _grecque_mask_same("perpend", 0, true) and not _grecque_mask_same("perpend", 0, false), "the grecque slot swap is still the west perpend")
+	check(str(Charts.grecque()[4]["title"]) == "The South Soffit" and str(Charts.grecque()[5]["title"]) == "The East Gorge" and str(Charts.grecque()[6]["title"]) == "The West Gola", "grecque charts 5, 6, and 7 stay The South Soffit, The East Gorge, and The West Gola")
+	check(Tracer.goutte_facing(0) == "N" and str(Charts.goutte()[4]["title"]) == "The South Modillion", "goutte still faces north and keeps The South Modillion")
+	check(Tracer.goutte_passes(0, "N") and Tracer.goutte_passes(0, "E") and Tracer.goutte_passes(0, "W") and not Tracer.goutte_passes(0, "S"), "the goutte dry mask still passes north, east, and west")
+	check(Tracer.goutte_flood_passes(0, "N") and Tracer.goutte_flood_passes(0, "S") and not Tracer.goutte_flood_passes(0, "E") and not Tracer.goutte_flood_passes(0, "W"), "the goutte flooded mask still passes north and south")
+	check(not _goutte_mask_same("quoin", 0, true) and not _goutte_mask_same("quoin", 0, false), "the goutte slot swap is still the north quoin")
+	check(Tracer.gorge_facing(0) == "E" and str(Charts.gorge()[4]["title"]) == "The South Beak", "gorge still faces east and keeps The South Beak")
+	check(Tracer.gola_facing(0) == "S" and str(Charts.gola()[4]["title"]) == "The East Soffit", "gola still faces south and keeps The East Soffit")
+	check(Tracer.godroon_facing(0) == "W" and str(Charts.godroon()[4]["title"]) == "The East Modillion" and str(Charts.godroon()[6]["title"]) == "The West Gadroon", "godroon keeps The East Modillion and The West Gadroon")
+	check(Tracer.geison_facing(0) == "N" and str(Charts.geison()[4]["title"]) == "The East Fascia", "geison still faces north and keeps The East Fascia")
+	check(Tracer.gargoyle_facing(0) == "E" and Tracer.gadroon_facing(0) == "S" and Tracer.fusarole_facing(0) == "W" and Tracer.frieze_facing(0) == "N" and Tracer.fret_facing(0) == "E" and Tracer.fleuron_facing(0) == "S" and Tracer.egg_facing(0) == "W" and Tracer.dart_facing(0) == "N" and Tracer.crocket_facing(0) == "E" and Tracer.crossette_facing(0) == "S" and Tracer.console_facing(0) == "W" and Tracer.cartouche_facing(0) == "N" and Tracer.corbel_facing(0) == "E" and Tracer.cordon_facing(0) == "S" and Tracer.respond_facing(0) == "W", "the earlier moldings keep their facings")
+	check(Tracer.tympanum_facing(0) == "N" and Tracer.spandrel_facing(0) == "E" and Tracer.dosseret_facing(0) == "S" and Tracer.keystone_facing(0) == "W" and Tracer.extrados_facing(0) == "N" and Tracer.intrados_facing(0) == "E" and Tracer.springer_facing(0) == "S" and Tracer.skewback_facing(0) == "W", "tympanum through skewback keep their facings")
+	check(Tracer.godroon_passes(0, "W") and Tracer.gadroon_passes(0, "S") and Tracer.godroon_facing(0) != Tracer.gadroon_facing(0), "gadroon and godroon stay different words")
+	check(_interlace_mask_same("cartouche", 180, true) and _interlace_mask_same("cartouche", 180, false), "a south-facing cartouche matches both interlace masks")
+	check(_interlace_mask_same("console", 270, true) and _interlace_mask_same("console", 270, false), "a south-facing console matches both interlace masks")
+	check(_interlace_mask_same("corbel", 90, true) and _interlace_mask_same("corbel", 90, false), "a south-facing corbel matches both interlace masks")
+	check(_interlace_mask_same("cordon", 0, true) and _interlace_mask_same("cordon", 0, false), "a south-facing cordon matches both interlace masks")
+	check(_interlace_mask_same("crocket", 90, true) and _interlace_mask_same("crocket", 90, false), "a south-facing crocket matches both interlace masks")
+	check(_interlace_mask_same("crossette", 0, true) and _interlace_mask_same("crossette", 0, false), "a south-facing crossette matches both interlace masks")
+	check(_interlace_mask_same("dart", 180, true) and _interlace_mask_same("dart", 180, false), "a south-facing dart matches both interlace masks")
+	check(_interlace_mask_same("dosseret", 0, true) and _interlace_mask_same("dosseret", 0, false), "a south-facing dosseret matches both interlace masks")
+	check(_interlace_mask_same("egg", 270, true) and _interlace_mask_same("egg", 270, false), "a south-facing egg matches both interlace masks")
+	check(_interlace_mask_same("extrados", 180, true) and _interlace_mask_same("extrados", 180, false), "a south-facing extrados matches both interlace masks")
+	check(_interlace_mask_same("fleuron", 0, true) and _interlace_mask_same("fleuron", 0, false), "a south-facing fleuron matches both interlace masks")
+	check(_interlace_mask_same("fret", 90, true) and _interlace_mask_same("fret", 90, false), "a south-facing fret matches both interlace masks")
+	check(_interlace_mask_same("frieze", 180, true) and _interlace_mask_same("frieze", 180, false), "a south-facing frieze matches both interlace masks")
+	check(_interlace_mask_same("fusarole", 270, true) and _interlace_mask_same("fusarole", 270, false), "a south-facing fusarole matches both interlace masks")
+	check(_interlace_mask_same("gadroon", 0, true) and _interlace_mask_same("gadroon", 0, false), "a south-facing gadroon matches both interlace masks")
+	check(_interlace_mask_same("gargoyle", 90, true) and _interlace_mask_same("gargoyle", 90, false), "a south-facing gargoyle matches both interlace masks")
+	check(_interlace_mask_same("geison", 180, true) and _interlace_mask_same("geison", 180, false), "a south-facing geison matches both interlace masks")
+	check(_interlace_mask_same("godroon", 270, true) and _interlace_mask_same("godroon", 270, false), "a south-facing godroon matches both interlace masks")
+	check(_interlace_mask_same("gola", 0, true) and _interlace_mask_same("gola", 0, false), "a south-facing gola matches both interlace masks")
+	check(_interlace_mask_same("gorge", 90, true) and _interlace_mask_same("gorge", 90, false), "a south-facing gorge matches both interlace masks")
+	check(_interlace_mask_same("goutte", 180, true) and _interlace_mask_same("goutte", 180, false), "a south-facing goutte matches both interlace masks")
+	check(_interlace_mask_same("grecque", 270, true) and _interlace_mask_same("grecque", 270, false), "a south-facing grecque matches both interlace masks")
+	check(_interlace_mask_same("grille", 0, true) and _interlace_mask_same("grille", 0, false), "a south-facing grille matches both interlace masks")
+	check(_interlace_mask_same("groin", 90, true) and _interlace_mask_same("groin", 90, false), "a south-facing groin matches both interlace masks")
+	check(_interlace_mask_same("guilloche", 180, true) and _interlace_mask_same("guilloche", 180, false), "a south-facing guilloche matches both interlace masks")
+	check(_interlace_mask_same("helix", 270, true) and _interlace_mask_same("helix", 270, false), "a south-facing helix matches both interlace masks")
+	check(_interlace_mask_same("intrados", 90, true) and _interlace_mask_same("intrados", 90, false), "a south-facing intrados matches both interlace masks")
+	check(_interlace_mask_same("keystone", 270, true) and _interlace_mask_same("keystone", 270, false), "a south-facing keystone matches both interlace masks")
+	check(_interlace_mask_same("kneeler", 180, true) and _interlace_mask_same("kneeler", 180, false), "a south-facing kneeler matches both interlace masks")
+	check(_interlace_mask_same("respond", 270, true) and _interlace_mask_same("respond", 270, false), "a south-facing respond matches both interlace masks")
+	check(_interlace_mask_same("skewback", 270, true) and _interlace_mask_same("skewback", 270, false), "a south-facing skewback matches both interlace masks")
+	check(_interlace_mask_same("spandrel", 90, true) and _interlace_mask_same("spandrel", 90, false), "a south-facing spandrel matches both interlace masks")
+	check(_interlace_mask_same("springer", 0, true) and _interlace_mask_same("springer", 0, false), "a south-facing springer matches both interlace masks")
+	check(_interlace_mask_same("tympanum", 180, true) and _interlace_mask_same("tympanum", 180, false), "a south-facing tympanum matches both interlace masks")
+	check(_interlace_mask_same("annulet", 180, true) and not _interlace_mask_same("annulet", 180, false), "a south-facing annulet shares only the dry mask")
+	check(_interlace_mask_same("beak", 270, true) and not _interlace_mask_same("beak", 270, false), "a west-facing beak shares only the dry mask")
+	check(_interlace_mask_same("cavetto", 180, true) and not _interlace_mask_same("cavetto", 180, false), "a south-facing cavetto shares only the dry mask")
+	check(_interlace_mask_same("drip", 90, true) and not _interlace_mask_same("drip", 90, false), "an east-facing drip shares only the dry mask")
+	check(_interlace_mask_same("echinus", 180, true) and not _interlace_mask_same("echinus", 180, false), "a south-facing echinus shares only the dry mask")
+	check(_interlace_mask_same("fascia", 270, true) and not _interlace_mask_same("fascia", 270, false), "a west-facing fascia shares only the dry mask")
+	check(_interlace_mask_same("hood", 0, true) and not _interlace_mask_same("hood", 0, false), "a north-facing hood shares only the dry mask")
+	check(_interlace_mask_same("modillion", 0, true) and not _interlace_mask_same("modillion", 0, false), "a north-facing modillion shares only the dry mask")
+	check(_interlace_mask_same("ovolo", 0, true) and not _interlace_mask_same("ovolo", 0, false), "a north-facing ovolo shares only the dry mask")
+	check(_interlace_mask_same("soffit", 90, true) and not _interlace_mask_same("soffit", 90, false), "an east-facing soffit shares only the dry mask")
+	check(_interlace_mask_same("throat", 180, true) and not _interlace_mask_same("throat", 180, false), "a south-facing throat shares only the dry mask")
+	check(not _interlace_mask_same("archivolt", 90, true) and _interlace_mask_same("archivolt", 90, false), "an east-facing archivolt shares only the flooded mask")
+	check(not _interlace_mask_same("archivolt", 270, true) and _interlace_mask_same("archivolt", 270, false), "a west-facing archivolt shares only the flooded mask")
+	check(not _interlace_mask_same("cartouche", 0, true) and _interlace_mask_same("cartouche", 0, false), "a north-facing cartouche shares only the flooded mask")
+	check(not _interlace_mask_same("cill", 90, true) and _interlace_mask_same("cill", 90, false), "an east-facing cill shares only the flooded mask")
+	check(not _interlace_mask_same("cill", 270, true) and _interlace_mask_same("cill", 270, false), "a west-facing cill shares only the flooded mask")
+	check(not _interlace_mask_same("console", 90, true) and _interlace_mask_same("console", 90, false), "a north-facing console shares only the flooded mask")
+	check(not _interlace_mask_same("corbel", 270, true) and _interlace_mask_same("corbel", 270, false), "a north-facing corbel shares only the flooded mask")
+	check(not _interlace_mask_same("cordon", 180, true) and _interlace_mask_same("cordon", 180, false), "a north-facing cordon shares only the flooded mask")
+	check(not _interlace_mask_same("crocket", 270, true) and _interlace_mask_same("crocket", 270, false), "a north-facing crocket shares only the flooded mask")
+	check(not _interlace_mask_same("crossette", 180, true) and _interlace_mask_same("crossette", 180, false), "a north-facing crossette shares only the flooded mask")
+	check(not _interlace_mask_same("dart", 0, true) and _interlace_mask_same("dart", 0, false), "a north-facing dart shares only the flooded mask")
+	check(not _interlace_mask_same("dentil", 0, true) and _interlace_mask_same("dentil", 0, false), "a north-facing dentil shares only the flooded mask")
+	check(not _interlace_mask_same("dentil", 180, true) and _interlace_mask_same("dentil", 180, false), "a south-facing dentil shares only the flooded mask")
+	check(not _interlace_mask_same("dosseret", 180, true) and _interlace_mask_same("dosseret", 180, false), "a north-facing dosseret shares only the flooded mask")
+	check(not _interlace_mask_same("egg", 90, true) and _interlace_mask_same("egg", 90, false), "a north-facing egg shares only the flooded mask")
+	check(not _interlace_mask_same("embrasure", 0, true) and _interlace_mask_same("embrasure", 0, false), "a north-facing embrasure shares only the flooded mask")
+	check(not _interlace_mask_same("embrasure", 180, true) and _interlace_mask_same("embrasure", 180, false), "a south-facing embrasure shares only the flooded mask")
+	check(not _interlace_mask_same("extrados", 0, true) and _interlace_mask_same("extrados", 0, false), "a north-facing extrados shares only the flooded mask")
+	check(not _interlace_mask_same("fleuron", 180, true) and _interlace_mask_same("fleuron", 180, false), "a north-facing fleuron shares only the flooded mask")
+	check(not _interlace_mask_same("fret", 270, true) and _interlace_mask_same("fret", 270, false), "a north-facing fret shares only the flooded mask")
+	check(not _interlace_mask_same("frieze", 0, true) and _interlace_mask_same("frieze", 0, false), "a north-facing frieze shares only the flooded mask")
+	check(not _interlace_mask_same("fusarole", 90, true) and _interlace_mask_same("fusarole", 90, false), "a north-facing fusarole shares only the flooded mask")
+	check(not _interlace_mask_same("gadroon", 180, true) and _interlace_mask_same("gadroon", 180, false), "a north-facing gadroon shares only the flooded mask")
+	check(not _interlace_mask_same("gargoyle", 270, true) and _interlace_mask_same("gargoyle", 270, false), "a north-facing gargoyle shares only the flooded mask")
+	check(not _interlace_mask_same("geison", 0, true) and _interlace_mask_same("geison", 0, false), "a north-facing geison shares only the flooded mask")
+	check(not _interlace_mask_same("godroon", 90, true) and _interlace_mask_same("godroon", 90, false), "a north-facing godroon shares only the flooded mask")
+	check(not _interlace_mask_same("gola", 180, true) and _interlace_mask_same("gola", 180, false), "a north-facing gola shares only the flooded mask")
+	check(not _interlace_mask_same("gorge", 270, true) and _interlace_mask_same("gorge", 270, false), "a north-facing gorge shares only the flooded mask")
+	check(not _interlace_mask_same("goutte", 0, true) and _interlace_mask_same("goutte", 0, false), "a north-facing goutte shares only the flooded mask")
+	check(not _interlace_mask_same("grecque", 90, true) and _interlace_mask_same("grecque", 90, false), "a north-facing grecque shares only the flooded mask")
+	check(not _interlace_mask_same("grille", 180, true) and _interlace_mask_same("grille", 180, false), "a north-facing grille shares only the flooded mask")
+	check(not _interlace_mask_same("groin", 270, true) and _interlace_mask_same("groin", 270, false), "a north-facing groin shares only the flooded mask")
+	check(not _interlace_mask_same("guilloche", 0, true) and _interlace_mask_same("guilloche", 0, false), "a north-facing guilloche shares only the flooded mask")
+	check(not _interlace_mask_same("gutta", 90, true) and _interlace_mask_same("gutta", 90, false), "an east-facing gutta shares only the flooded mask")
+	check(not _interlace_mask_same("gutta", 270, true) and _interlace_mask_same("gutta", 270, false), "a west-facing gutta shares only the flooded mask")
+	check(not _interlace_mask_same("helix", 90, true) and _interlace_mask_same("helix", 90, false), "a north-facing helix shares only the flooded mask")
+	check(not _interlace_mask_same("intrados", 270, true) and _interlace_mask_same("intrados", 270, false), "a north-facing intrados shares only the flooded mask")
+	check(not _interlace_mask_same("keystone", 90, true) and _interlace_mask_same("keystone", 90, false), "a north-facing keystone shares only the flooded mask")
+	check(not _interlace_mask_same("kneeler", 0, true) and _interlace_mask_same("kneeler", 0, false), "a north-facing kneeler shares only the flooded mask")
+	check(not _interlace_mask_same("larmier", 0, true) and _interlace_mask_same("larmier", 0, false), "a north-facing larmier shares only the flooded mask")
+	check(not _interlace_mask_same("larmier", 180, true) and _interlace_mask_same("larmier", 180, false), "a south-facing larmier shares only the flooded mask")
+	check(not _interlace_mask_same("plinth", 0, true) and _interlace_mask_same("plinth", 0, false), "a north-facing plinth shares only the flooded mask")
+	check(not _interlace_mask_same("plinth", 180, true) and _interlace_mask_same("plinth", 180, false), "a south-facing plinth shares only the flooded mask")
+	check(not _interlace_mask_same("respond", 90, true) and _interlace_mask_same("respond", 90, false), "a north-facing respond shares only the flooded mask")
+	check(not _interlace_mask_same("skewback", 90, true) and _interlace_mask_same("skewback", 90, false), "a north-facing skewback shares only the flooded mask")
+	check(not _interlace_mask_same("spandrel", 270, true) and _interlace_mask_same("spandrel", 270, false), "a north-facing spandrel shares only the flooded mask")
+	check(not _interlace_mask_same("splay", 90, true) and _interlace_mask_same("splay", 90, false), "an east-facing splay shares only the flooded mask")
+	check(not _interlace_mask_same("splay", 270, true) and _interlace_mask_same("splay", 270, false), "a west-facing splay shares only the flooded mask")
+	check(not _interlace_mask_same("springer", 180, true) and _interlace_mask_same("springer", 180, false), "a north-facing springer shares only the flooded mask")
+	check(not _interlace_mask_same("taenia", 0, true) and _interlace_mask_same("taenia", 0, false), "a north-facing taenia shares only the flooded mask")
+	check(not _interlace_mask_same("taenia", 180, true) and _interlace_mask_same("taenia", 180, false), "a south-facing taenia shares only the flooded mask")
+	check(not _interlace_mask_same("tympanum", 0, true) and _interlace_mask_same("tympanum", 0, false), "a north-facing tympanum shares only the flooded mask")
+	check(not _interlace_mask_same("helix", 0, true) and not _interlace_mask_same("helix", 0, false), "a west-facing helix misses both interlace masks")
+	check(not _interlace_mask_same("helix", 180, true) and not _interlace_mask_same("helix", 180, false), "an east-facing helix misses both interlace masks")
+	check(not _interlace_mask_same("guilloche", 90, true) and not _interlace_mask_same("guilloche", 90, false), "an east-facing guilloche misses both interlace masks")
+	check(not _interlace_mask_same("guilloche", 270, true) and not _interlace_mask_same("guilloche", 270, false), "a west-facing guilloche misses both interlace masks")
+	check(not _interlace_mask_same("groin", 0, true) and not _interlace_mask_same("groin", 0, false), "an east-facing groin misses both interlace masks")
+	check(not _interlace_mask_same("groin", 180, true) and not _interlace_mask_same("groin", 180, false), "a west-facing groin misses both interlace masks")
+	check(not _interlace_mask_same("grille", 90, true) and not _interlace_mask_same("grille", 90, false), "a west-facing grille misses both interlace masks")
+	check(not _interlace_mask_same("grille", 270, true) and not _interlace_mask_same("grille", 270, false), "an east-facing grille misses both interlace masks")
+	check(not _interlace_mask_same("grecque", 0, true) and not _interlace_mask_same("grecque", 0, false), "a west-facing grecque misses both interlace masks")
+	check(not _interlace_mask_same("grecque", 180, true) and not _interlace_mask_same("grecque", 180, false), "an east-facing grecque misses both interlace masks")
+	check(not _interlace_mask_same("goutte", 90, true) and not _interlace_mask_same("goutte", 90, false), "an east-facing goutte misses both interlace masks")
+	check(not _interlace_mask_same("goutte", 270, true) and not _interlace_mask_same("goutte", 270, false), "a west-facing goutte misses both interlace masks")
+	check(not _interlace_mask_same("gorge", 0, true) and not _interlace_mask_same("gorge", 0, false), "an east-facing gorge misses both interlace masks")
+	check(not _interlace_mask_same("gorge", 180, true) and not _interlace_mask_same("gorge", 180, false), "a west-facing gorge misses both interlace masks")
+	check(not _interlace_mask_same("gola", 90, true) and not _interlace_mask_same("gola", 90, false), "a west-facing gola misses both interlace masks")
+	check(not _interlace_mask_same("gola", 270, true) and not _interlace_mask_same("gola", 270, false), "an east-facing gola misses both interlace masks")
+	check(not _interlace_mask_same("godroon", 0, true) and not _interlace_mask_same("godroon", 0, false), "a west-facing godroon misses both interlace masks")
+	check(not _interlace_mask_same("godroon", 180, true) and not _interlace_mask_same("godroon", 180, false), "an east-facing godroon misses both interlace masks")
+	check(not _interlace_mask_same("geison", 90, true) and not _interlace_mask_same("geison", 90, false), "an east-facing geison misses both interlace masks")
+	check(not _interlace_mask_same("geison", 270, true) and not _interlace_mask_same("geison", 270, false), "a west-facing geison misses both interlace masks")
+	check(not _interlace_mask_same("quoin", 0, true) and not _interlace_mask_same("quoin", 0, false), "a first quoin rotation misses both interlace masks")
+	check(not _interlace_mask_same("quoin", 90, true) and not _interlace_mask_same("quoin", 90, false), "a second quoin rotation misses both interlace masks")
+	check(not _interlace_mask_same("quoin", 180, true) and not _interlace_mask_same("quoin", 180, false), "a third quoin rotation misses both interlace masks")
+	check(not _interlace_mask_same("quoin", 270, true) and not _interlace_mask_same("quoin", 270, false), "a fourth quoin rotation misses both interlace masks")
+	check(not _interlace_mask_same("perpend", 0, true) and not _interlace_mask_same("perpend", 0, false), "a first perpend rotation misses both interlace masks")
+	check(not _interlace_mask_same("perpend", 90, true) and not _interlace_mask_same("perpend", 90, false), "a second perpend rotation misses both interlace masks")
+	check(not _interlace_mask_same("perpend", 180, true) and not _interlace_mask_same("perpend", 180, false), "a third perpend rotation misses both interlace masks")
+	check(not _interlace_mask_same("perpend", 270, true) and not _interlace_mask_same("perpend", 270, false), "a fourth perpend rotation misses both interlace masks")
+	check(not _interlace_mask_same("closer", 0, true) and not _interlace_mask_same("closer", 0, false), "a first closer rotation misses both interlace masks")
+	check(not _interlace_mask_same("closer", 90, true) and not _interlace_mask_same("closer", 90, false), "a second closer rotation misses both interlace masks")
+	check(not _interlace_mask_same("closer", 180, true) and not _interlace_mask_same("closer", 180, false), "a third closer rotation misses both interlace masks")
+	check(not _interlace_mask_same("closer", 270, true) and not _interlace_mask_same("closer", 270, false), "a fourth closer rotation misses both interlace masks")
+	check(not _interlace_mask_same("voussoir", 0, true) and not _interlace_mask_same("voussoir", 0, false), "a first voussoir rotation misses both interlace masks")
+	check(not _interlace_mask_same("voussoir", 90, true) and not _interlace_mask_same("voussoir", 90, false), "a second voussoir rotation misses both interlace masks")
+	check(not _interlace_mask_same("voussoir", 180, true) and not _interlace_mask_same("voussoir", 180, false), "a third voussoir rotation misses both interlace masks")
+	check(not _interlace_mask_same("voussoir", 270, true) and not _interlace_mask_same("voussoir", 270, false), "a fourth voussoir rotation misses both interlace masks")
+	check(not Tracer.closer_passes(0, "E") and Tracer.interlace_passes(0, "E") and Tracer.closer_passes(0, "N") and not Tracer.interlace_passes(0, "N") and not Tracer.closer_flood_passes(0, "N") and Tracer.interlace_flood_passes(0, "N") and Tracer.closer_flood_passes(0, "E") and not Tracer.interlace_flood_passes(0, "E"), "a south closer is the slot swap and misses both interlace masks")
+	check(not _interlace_mask_same("closer", 0, true) and not _interlace_mask_same("closer", 0, false) and not _interlace_mask_same("quoin", 180, true) and not _interlace_mask_same("quoin", 180, false) and not _interlace_mask_same("perpend", 270, true) and not _interlace_mask_same("perpend", 270, false) and not _interlace_mask_same("voussoir", 90, true) and not _interlace_mask_same("voussoir", 90, false), "the slot swap is the south closer, shared with the south quoin, the south perpend, and the south voussoir, and all four miss both")
+	for kind in ["thumb", "staff", "reed", "casement", "cyma", "fillet", "bead", "quirk", "lintel", "abacus", "rebate", "metope", "listel", "acroterion", "necking", "astragal", "antepagment", "chamfer", "girdle", "trochilus", "scotia", "talon", "bellcast", "bolection", "nosing", "ingo", "scontion", "ogee", "torus", "apophyge", "cymatium", "regula", "ashlar", "baguette", "reveal", "threshold", "lining", "backband", "billet", "chambranle", "sima", "jamb", "quoin", "triglyph", "mullion", "arris", "dwang", "impost", "mutule", "nogging", "roll", "closer", "voussoir", "perpend", "transom", "corona", "architrave", "antefix", "cripple", "diazoma", "reglet", "scoinson", "drip", "soffit", "annulet", "cavetto", "echinus", "throat", "archivolt", "beak", "cill", "console", "corbel", "crocket", "egg", "fascia", "fret", "fusarole", "gargoyle", "godroon", "gorge", "grecque", "groin", "gutta", "helix", "intrados", "keystone", "respond", "skewback", "spandrel", "splay"]:
+		var dry_same := _interlace_mask_same(str(kind), 0, true)
+		var flood_same := _interlace_mask_same(str(kind), 0, false)
+		check(not dry_same and not flood_same, "a first-stop %s misses both interlace masks" % str(kind))
+
+
+func test_interlace_book() -> void:
+	var book := Charts.interlace()
+	check(book.size() == 8, "the interlace book has eight charts")
+	var titles := ["The Dry Interlace", "The Turned Interlace", "The North Interlace", "The East Interlace", "The Shared Dry", "The North Embrasure", "The South Grille", "The Interlace Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.INTERLACE, "chart %s belongs to the interlace" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		check(int(chart["start_tide_index"]) == 0, "chart %s opens while dry" % str(chart["id"]))
+		_expect_interlace_misses(chart)
+		_expect_interlace_rotations(chart)
+	var dry_teach := str(book[0]["teach"]).to_lower()
+	check(dry_teach.contains("south") and dry_teach.contains("cordon") and dry_teach.contains("hood") and dry_teach.contains("cartouche") and dry_teach.contains("closer"), "chart 1039 names the south facing and the moldings that share a mask")
+	var hinted: Dictionary = book[0]
+	var solved_hint := Charts.make_state(hinted, true)
+	check(not Hints.wrong_pieces(hinted, solved_hint).has("O"), "a hint accepts the held south interlace")
+	var opposite_hint := Charts.duplicate_state(solved_hint)
+	opposite_hint["pieces"]["O"]["rot"] = 180
+	check(Hints.wrong_pieces(hinted, opposite_hint).has("O") and not Tracer.is_cleared(hinted, opposite_hint), "the opposite interlace facing stops, and the hint keeps the held facing")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("wide-dry") and line_teach.contains("faces south") and line_teach.contains("both neighbors") and line_teach.contains("opposite heading") and line_teach.contains("south-facing closer is the slot swap") and line_teach.contains("south-facing quoin misses both") and line_teach.contains("south-facing perpend misses both") and line_teach.contains("south-facing voussoir misses both") and line_teach.contains("mullion misses both") and line_teach.contains("transom misses both") and line_teach.contains("lintel misses both") and line_teach.contains("scotia") and line_teach.contains("drip") and line_teach.contains("annulet") and line_teach.contains("antefix") and line_teach.contains("nogging") and line_teach.contains("south-facing cartouche matches both") and line_teach.contains("south-facing console matches both") and line_teach.contains("south-facing corbel matches both") and line_teach.contains("south-facing cordon matches both at the first stop") and line_teach.contains("is the cordon pair") and line_teach.contains("south-facing crocket matches both") and line_teach.contains("south-facing crossette matches both at the first stop") and line_teach.contains("is the crossette pair") and line_teach.contains("south-facing dart matches both") and line_teach.contains("south-facing dosseret matches both at the first stop") and line_teach.contains("is the dosseret pair") and line_teach.contains("south-facing egg matches both") and line_teach.contains("south-facing extrados matches both") and line_teach.contains("south-facing fleuron matches both at the first stop") and line_teach.contains("is the fleuron pair") and line_teach.contains("south-facing fret matches both") and line_teach.contains("south-facing frieze matches both") and line_teach.contains("south-facing fusarole matches both") and line_teach.contains("south-facing gadroon matches both at the first stop") and line_teach.contains("is the gadroon pair") and line_teach.contains("south-facing gargoyle matches both") and line_teach.contains("south-facing geison matches both") and line_teach.contains("south-facing godroon matches both") and line_teach.contains("south-facing gola matches both at the first stop") and line_teach.contains("is the gola pair") and line_teach.contains("south-facing gorge matches both") and line_teach.contains("south-facing goutte matches both") and line_teach.contains("south-facing grecque matches both") and line_teach.contains("south-facing grille matches both at the first stop") and line_teach.contains("is the grille pair") and line_teach.contains("south-facing groin matches both") and line_teach.contains("south-facing guilloche matches both") and line_teach.contains("south-facing helix matches both") and line_teach.contains("south-facing intrados matches both") and line_teach.contains("south-facing keystone matches both") and line_teach.contains("south-facing kneeler matches both") and line_teach.contains("south-facing respond matches both") and line_teach.contains("south-facing skewback matches both") and line_teach.contains("south-facing spandrel matches both") and line_teach.contains("south-facing springer matches both at the first stop") and line_teach.contains("is the springer pair") and line_teach.contains("south-facing tympanum matches both") and line_teach.contains("south-facing annulet shares only the dry") and line_teach.contains("west-facing beak shares only the dry") and line_teach.contains("south-facing cavetto shares only the dry") and line_teach.contains("east-facing drip shares only the dry") and line_teach.contains("south-facing echinus shares only the dry") and line_teach.contains("west-facing fascia shares only the dry") and line_teach.contains("north-facing hood shares only the dry") and line_teach.contains("north-facing modillion shares only the dry") and line_teach.contains("north-facing ovolo shares only the dry") and line_teach.contains("east-facing soffit shares only the dry") and line_teach.contains("south-facing throat shares only the dry") and line_teach.contains("east-facing archivolt shares only the flooded") and line_teach.contains("west-facing archivolt shares only the flooded") and line_teach.contains("north-facing cartouche shares only the flooded") and line_teach.contains("east-facing cill shares only the flooded") and line_teach.contains("west-facing cill shares only the flooded") and line_teach.contains("north-facing console shares only the flooded") and line_teach.contains("north-facing corbel shares only the flooded") and line_teach.contains("north-facing cordon shares only the flooded") and line_teach.contains("north-facing crocket shares only the flooded") and line_teach.contains("north-facing crossette shares only the flooded") and line_teach.contains("north-facing dart shares only the flooded") and line_teach.contains("north-facing dentil shares only the flooded") and line_teach.contains("south-facing dentil shares only the flooded") and line_teach.contains("north-facing dosseret shares only the flooded") and line_teach.contains("north-facing egg shares only the flooded") and line_teach.contains("north-facing embrasure shares only the flooded") and line_teach.contains("south-facing embrasure shares only the flooded") and line_teach.contains("north-facing extrados shares only the flooded") and line_teach.contains("north-facing fleuron shares only the flooded") and line_teach.contains("north-facing fret shares only the flooded") and line_teach.contains("north-facing frieze shares only the flooded") and line_teach.contains("north-facing fusarole shares only the flooded") and line_teach.contains("north-facing gadroon shares only the flooded") and line_teach.contains("north-facing gargoyle shares only the flooded") and line_teach.contains("north-facing geison shares only the flooded") and line_teach.contains("north-facing godroon shares only the flooded") and line_teach.contains("north-facing gola shares only the flooded") and line_teach.contains("north-facing gorge shares only the flooded") and line_teach.contains("north-facing goutte shares only the flooded") and line_teach.contains("north-facing grecque shares only the flooded") and line_teach.contains("north-facing grille shares only the flooded") and line_teach.contains("north-facing groin shares only the flooded") and line_teach.contains("north-facing guilloche shares only the flooded") and line_teach.contains("east-facing gutta shares only the flooded") and line_teach.contains("west-facing gutta shares only the flooded") and line_teach.contains("north-facing helix shares only the flooded") and line_teach.contains("north-facing intrados shares only the flooded") and line_teach.contains("north-facing keystone shares only the flooded") and line_teach.contains("north-facing kneeler shares only the flooded") and line_teach.contains("north-facing larmier shares only the flooded") and line_teach.contains("south-facing larmier shares only the flooded") and line_teach.contains("north-facing plinth shares only the flooded") and line_teach.contains("south-facing plinth shares only the flooded") and line_teach.contains("north-facing respond shares only the flooded") and line_teach.contains("north-facing skewback shares only the flooded") and line_teach.contains("north-facing spandrel shares only the flooded") and line_teach.contains("east-facing splay shares only the flooded") and line_teach.contains("west-facing splay shares only the flooded") and line_teach.contains("north-facing springer shares only the flooded") and line_teach.contains("north-facing taenia shares only the flooded") and line_teach.contains("south-facing taenia shares only the flooded") and line_teach.contains("north-facing tympanum shares only the flooded") and line_teach.contains("west-facing helix misses both") and line_teach.contains("east-facing helix misses both") and line_teach.contains("east-facing guilloche misses both") and line_teach.contains("west-facing guilloche misses both") and line_teach.contains("east-facing groin misses both") and line_teach.contains("west-facing groin misses both") and line_teach.contains("west-facing grille misses both") and line_teach.contains("east-facing grille misses both") and line_teach.contains("west-facing grecque misses both") and line_teach.contains("east-facing grecque misses both") and line_teach.contains("east-facing goutte misses both") and line_teach.contains("west-facing goutte misses both") and line_teach.contains("east-facing gorge misses both") and line_teach.contains("west-facing gorge misses both") and line_teach.contains("west-facing gola misses both") and line_teach.contains("east-facing gola misses both") and line_teach.contains("west-facing godroon misses both") and line_teach.contains("east-facing godroon misses both") and line_teach.contains("east-facing geison misses both") and line_teach.contains("west-facing geison misses both") and line_teach.contains("not the helix pair") and line_teach.contains("not the guilloche pair") and line_teach.contains("not the groin pair") and line_teach.contains("not the grecque pair") and line_teach.contains("not the goutte pair") and line_teach.contains("not the gorge pair") and line_teach.contains("not the godroon pair") and line_teach.contains("not the geison pair") and line_teach.contains("not the gargoyle pair") and line_teach.contains("not the fusarole pair") and line_teach.contains("not the frieze pair") and line_teach.contains("not the fret pair") and line_teach.contains("not the egg pair") and line_teach.contains("not the dart pair") and line_teach.contains("not the crocket pair") and line_teach.contains("not the console pair") and line_teach.contains("not the cartouche pair") and line_teach.contains("not the corbel pair") and line_teach.contains("not the respond pair") and line_teach.contains("not the tympanum pair") and line_teach.contains("not the spandrel pair") and line_teach.contains("not the keystone pair") and line_teach.contains("not the extrados pair") and line_teach.contains("not the intrados pair") and line_teach.contains("not the skewback pair") and line_teach.contains("not the kneeler pair") and line_teach.contains("not the nogging pair") and line_teach.contains("not the scotia pair") and line_teach.contains("not the drip pair") and line_teach.contains("not the annulet pair") and not line_teach.contains("it faces north") and not line_teach.contains("it faces east") and not line_teach.contains("it faces west") and not line_teach.contains("not the cordon pair") and not line_teach.contains("not the crossette pair") and not line_teach.contains("not the dosseret pair") and not line_teach.contains("not the fleuron pair") and not line_teach.contains("not the gadroon pair") and not line_teach.contains("not the gola pair") and not line_teach.contains("not the grille pair") and not line_teach.contains("not the springer pair"), "chart 1046 names the wide-dry neighbors")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the interlace line keeps the hull dark")
+	var high: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	high["tide_index"] = 1
+	var high_trace: Dictionary = Tracer.trace(line, high)
+	check(bool(high_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, high), "high water lights the interlace hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+	var kept_helix := Charts.helix()
+	check(str(kept_helix[0]["title"]) == "The Dry Helix" and str(kept_helix[1]["title"]) == "The Turned Helix" and str(kept_helix[2]["title"]) == "The East Helix" and str(kept_helix[3]["title"]) == "The South Helix" and str(kept_helix[4]["title"]) == "The South Drip" and str(kept_helix[5]["title"]) == "The East Embrasure" and str(kept_helix[6]["title"]) == "The West Crossette" and str(kept_helix[7]["title"]) == "The Helix Line", "helix charts 1031-1038 keep their titles")
+	var kept_guilloche := Charts.guilloche()
+	check(str(kept_guilloche[0]["title"]) == "The Dry Guilloche" and str(kept_guilloche[1]["title"]) == "The Turned Guilloche" and str(kept_guilloche[2]["title"]) == "The South Guilloche" and str(kept_guilloche[3]["title"]) == "The West Guilloche" and str(kept_guilloche[4]["title"]) == "The West Soffit" and str(kept_guilloche[5]["title"]) == "The East Splay" and str(kept_guilloche[6]["title"]) == "The North Egg" and str(kept_guilloche[7]["title"]) == "The Guilloche Line", "guilloche charts 1023-1030 keep their titles")
+	var kept_groin := Charts.groin()
+	check(str(kept_groin[0]["title"]) == "The Dry Groin" and str(kept_groin[2]["title"]) == "The West Groin" and str(kept_groin[3]["title"]) == "The North Groin" and str(kept_groin[4]["title"]) == "The South Fascia" and str(kept_groin[5]["title"]) == "The East Dentil" and str(kept_groin[6]["title"]) == "The East Dart" and str(kept_groin[7]["title"]) == "The Groin Line", "groin charts 1015-1022 keep their titles")
+	var kept := Charts.grille()
+	check(str(kept[4]["title"]) == "The West Fascia" and str(kept[5]["title"]) == "The East Gutta" and str(kept[6]["title"]) == "The South Gorge", "grille charts 1007-1014 keep their titles")
+	var older := Charts.grecque()
+	check(str(older[4]["title"]) == "The South Soffit" and str(older[5]["title"]) == "The East Gorge" and str(older[6]["title"]) == "The West Gola", "grecque charts 999-1006 keep their titles")
+
+
+func _expect_interlace_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	var start_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+			start_rot = int(piece["start_rot"])
+	check(start_rot != sol_rot, "chart %s starts off the solving facing" % str(chart["id"]))
+	for rot in [0, 90, 180, 270]:
+		if rot == sol_rot:
+			_expect_interlace_same(chart, "O", "interlace", rot, "chart %s interlace rotation %d shares the dry headings" % [str(chart["id"]), rot])
+		else:
+			_expect_interlace_miss(chart, "O", "interlace", rot, "chart %s interlace rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_interlace_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth", "mutule", "modillion", "triglyph", "acroterion", "antefix", "metope", "antepagment", "diazoma", "sima", "chamfer", "girdle", "trochilus", "talon", "bellcast", "bolection", "nosing", "embrasure", "splay", "reveal", "arris", "ingo", "scontion", "scoinson", "lining", "backband", "nogging", "chambranle", "dwang", "cripple", "ashlar", "quoin", "perpend", "closer", "voussoir", "kneeler", "skewback", "springer", "intrados", "extrados", "keystone", "dosseret", "spandrel", "tympanum", "respond", "cordon", "corbel", "cartouche", "console", "crossette", "crocket", "dart", "egg", "fleuron", "fret", "frieze", "fusarole", "gadroon", "gargoyle", "geison", "godroon", "gola", "gorge", "goutte", "grecque", "grille", "groin", "guilloche", "helix"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _interlace_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_interlace_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_interlace_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 45, "chart %s shares its dry docks with forty-five interlace rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _interlace_same_dry(kind: String, rot: int, interlace_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.interlace_passes(interlace_rot, dir):
+			return false
+	return true
+
+
+func _interlace_mask_same(kind: String, rot: int, dry: bool) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		var theirs := _kind_dry_passes(kind, rot, dir) if dry else _interlace_flood_of(kind, rot, dir)
+		var ours := Tracer.interlace_passes(0, dir) if dry else Tracer.interlace_flood_passes(0, dir)
+		if theirs != ours:
+			return false
+	return true
+
+
+func _expect_interlace_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_interlace_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _interlace_flood_of(kind: String, rot: int, dir: String) -> bool:
+	match kind:
+		"necking":
+			return Tracer.necking_flood_passes(rot, dir)
+		"regula":
+			return Tracer.regula_flood_passes(rot, dir)
+		"listel":
+			return Tracer.listel_flood_passes(rot, dir)
+		"staff":
+			return Tracer.staff_flood_passes(rot, dir)
+		"thumb":
+			return Tracer.thumb_flood_passes(rot, dir)
+		"cymatium":
+			return Tracer.cymatium_flood_passes(rot, dir)
+		"apophyge":
+			return Tracer.apophyge_flood_passes(rot, dir)
+		"acroterion":
+			return Tracer.acroterion_flood_passes(rot, dir)
+		"impost":
+			return Tracer.impost_flood_passes(rot, dir)
+		"gutta":
+			return Tracer.gutta_flood_passes(rot, dir)
+		"dentil":
+			return Tracer.dentil_flood_passes(rot, dir)
+		"throat":
+			return Tracer.throat_flood_passes(rot, dir)
+		"rebate":
+			return Tracer.rebate_flood_passes(rot, dir)
+		"larmier":
+			return Tracer.larmier_flood_passes(rot, dir)
+		"architrave":
+			return Tracer.architrave_flood_passes(rot, dir)
+		"archivolt":
+			return Tracer.archivolt_flood_passes(rot, dir)
+		"drip":
+			return Tracer.drip_flood_passes(rot, dir)
+		"beak":
+			return Tracer.beak_flood_passes(rot, dir)
+		"hood":
+			return Tracer.hood_flood_passes(rot, dir)
+		"cill":
+			return Tracer.cill_flood_passes(rot, dir)
+		"reed":
+			return Tracer.reed_flood_passes(rot, dir)
+		"threshold":
+			return Tracer.threshold_flood_passes(rot, dir)
+		"baguette":
+			return Tracer.baguette_flood_passes(rot, dir)
+		"reglet":
+			return Tracer.reglet_flood_passes(rot, dir)
+		"billet":
+			return Tracer.billet_flood_passes(rot, dir)
+		"roll":
+			return Tracer.roll_flood_passes(rot, dir)
+		"mutule":
+			return Tracer.mutule_flood_passes(rot, dir)
+		"modillion":
+			return Tracer.modillion_flood_passes(rot, dir)
+		"antepagment":
+			return Tracer.antepagment_flood_passes(rot, dir)
+		"diazoma":
+			return Tracer.diazoma_flood_passes(rot, dir)
+		"sima":
+			return Tracer.sima_flood_passes(rot, dir)
+		"triglyph":
+			return Tracer.triglyph_flood_passes(rot, dir)
+		"chamfer":
+			return Tracer.chamfer_flood_passes(rot, dir)
+		"girdle":
+			return Tracer.girdle_flood_passes(rot, dir)
+		"trochilus":
+			return Tracer.trochilus_flood_passes(rot, dir)
+		"talon":
+			return Tracer.talon_flood_passes(rot, dir)
+		"bellcast":
+			return Tracer.bellcast_flood_passes(rot, dir)
+		"bolection":
+			return Tracer.bolection_flood_passes(rot, dir)
+		"nosing":
+			return Tracer.nosing_flood_passes(rot, dir)
+		"embrasure":
+			return Tracer.embrasure_flood_passes(rot, dir)
+		"splay":
+			return Tracer.splay_flood_passes(rot, dir)
+		"annulet":
+			return Tracer.annulet_flood_passes(rot, dir)
+		"antefix":
+			return Tracer.antefix_flood_passes(rot, dir)
+		"echinus":
+			return Tracer.echinus_flood_passes(rot, dir)
+		"abacus":
+			return Tracer.abacus_flood_passes(rot, dir)
+		"metope":
+			return Tracer.metope_flood_passes(rot, dir)
+		"taenia":
+			return Tracer.taenia_flood_passes(rot, dir)
+		"plinth":
+			return Tracer.plinth_flood_passes(rot, dir)
+		"reveal":
+			return Tracer.reveal_flood_passes(rot, dir)
+		"arris":
+			return Tracer.arris_flood_passes(rot, dir)
+		"ingo":
+			return Tracer.ingo_flood_passes(rot, dir)
+		"scontion":
+			return Tracer.scontion_flood_passes(rot, dir)
+		"scoinson":
+			return Tracer.scoinson_flood_passes(rot, dir)
+		"lining":
+			return Tracer.lining_flood_passes(rot, dir)
+		"backband":
+			return Tracer.backband_flood_passes(rot, dir)
+		"nogging":
+			return Tracer.nogging_flood_passes(rot, dir)
+		"chambranle":
+			return Tracer.chambranle_flood_passes(rot, dir)
+		"dwang":
+			return Tracer.dwang_flood_passes(rot, dir)
+		"cripple":
+			return Tracer.cripple_flood_passes(rot, dir)
+		"ashlar":
+			return Tracer.ashlar_flood_passes(rot, dir)
+		"quoin":
+			return Tracer.quoin_flood_passes(rot, dir)
+		"perpend":
+			return Tracer.perpend_flood_passes(rot, dir)
+		"closer":
+			return Tracer.closer_flood_passes(rot, dir)
+		"voussoir":
+			return Tracer.voussoir_flood_passes(rot, dir)
+		"kneeler":
+			return Tracer.kneeler_flood_passes(rot, dir)
+		"skewback":
+			return Tracer.skewback_flood_passes(rot, dir)
+		"springer":
+			return Tracer.springer_flood_passes(rot, dir)
+		"intrados":
+			return Tracer.intrados_flood_passes(rot, dir)
+		"extrados":
+			return Tracer.extrados_flood_passes(rot, dir)
+		"keystone":
+			return Tracer.keystone_flood_passes(rot, dir)
+		"dosseret":
+			return Tracer.dosseret_flood_passes(rot, dir)
+		"spandrel":
+			return Tracer.spandrel_flood_passes(rot, dir)
+		"tympanum":
+			return Tracer.tympanum_flood_passes(rot, dir)
+		"respond":
+			return Tracer.respond_flood_passes(rot, dir)
+		"cordon":
+			return Tracer.cordon_flood_passes(rot, dir)
+		"corbel":
+			return Tracer.corbel_flood_passes(rot, dir)
+		"cartouche":
+			return Tracer.cartouche_flood_passes(rot, dir)
+		"console":
+			return Tracer.console_flood_passes(rot, dir)
+		"crossette":
+			return Tracer.crossette_flood_passes(rot, dir)
+		"crocket":
+			return Tracer.crocket_flood_passes(rot, dir)
+		"dart":
+			return Tracer.dart_flood_passes(rot, dir)
+		"egg":
+			return Tracer.egg_flood_passes(rot, dir)
+		"fleuron":
+			return Tracer.fleuron_flood_passes(rot, dir)
+		"fret":
+			return Tracer.fret_flood_passes(rot, dir)
+		"frieze":
+			return Tracer.frieze_flood_passes(rot, dir)
+		"fusarole":
+			return Tracer.fusarole_flood_passes(rot, dir)
+		"gadroon":
+			return Tracer.gadroon_flood_passes(rot, dir)
+		"gargoyle":
+			return Tracer.gargoyle_flood_passes(rot, dir)
+		"geison":
+			return Tracer.geison_flood_passes(rot, dir)
+		"godroon":
+			return Tracer.godroon_flood_passes(rot, dir)
+		"gola":
+			return Tracer.gola_flood_passes(rot, dir)
+		"gorge":
+			return Tracer.gorge_flood_passes(rot, dir)
+		"goutte":
+			return Tracer.goutte_flood_passes(rot, dir)
+		"grecque":
+			return Tracer.grecque_flood_passes(rot, dir)
+		"grille":
+			return Tracer.grille_flood_passes(rot, dir)
+		"groin":
+			return Tracer.groin_flood_passes(rot, dir)
+		"guilloche":
+			return Tracer.guilloche_flood_passes(rot, dir)
+		"helix":
+			return Tracer.helix_flood_passes(rot, dir)
+		_:
+			return false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -44182,8 +44766,56 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "1031", "Helix returns to The Dry Helix")
 	check(_chart_row_fits(main.helix_grid, main._side), "the helix chart row fits in the window")
+	var interlace_rect: Rect2 = main.interlace_book_button.get_global_rect()
+	var gola_interlace_rect: Rect2 = main.gola_book_button.get_global_rect()
+	var interlace_side: Rect2 = main._side.get_global_rect()
+	if not interlace_side.grow(1.0).encloses(interlace_rect):
+		var interlace_scroll: ScrollContainer = main._side.get_child(0)
+		if interlace_rect.position.y < interlace_side.position.y:
+			interlace_scroll.scroll_vertical -= int(interlace_side.position.y - interlace_rect.position.y + 4)
+		else:
+			interlace_scroll.scroll_vertical += int(interlace_rect.end.y - interlace_side.end.y + 4)
+		await process_frame
+		interlace_rect = main.interlace_book_button.get_global_rect()
+		gola_interlace_rect = main.gola_book_button.get_global_rect()
+	check(interlace_side.grow(1.0).encloses(interlace_rect), "the interlace book button sits inside the side panel")
+	check(not interlace_rect.intersects(gola_interlace_rect), "the interlace book button stays off the gola")
+	check(interlace_rect.size.x + 0.5 >= main.interlace_book_button.get_minimum_size().x, "the interlace label has room")
+	check(gola_interlace_rect.size.x + 0.5 >= main.gola_book_button.get_minimum_size().x, "the gola label still has room beside the interlace")
+	main.unlocked[1038] = false
+	main._refresh_chrome()
+	check(main.interlace_book_button.disabled, "the interlace stays locked until the helix line is held")
+	main.unlocked[1037] = true
+	check(main.select_chart(1037), "chart 1038 opens when unlocked")
+	check(main.interlace_book_button.disabled, "opening the helix line does not unlock the interlace")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[1038], "holding the helix line opens the interlace")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "1039", "next chart from the helix line enters The Dry Interlace")
+	check(main.interlace_grid.visible and not main.helix_grid.visible and not main.guilloche_grid.visible, "the interlace grid opens with The Dry Interlace")
+	check(str(main.harbor_label.text) == Charts.INTERLACE, "the harbor name follows the interlace")
+	check(str(main.tide_readout.text).to_lower().contains("interlace") and str(main.tide_readout.text).to_lower().contains("south"), "chart 1039 names the south interlace in the water readout")
+	var interlace_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 1039 starts one turn from south")
+	check(int(main.state["tide_index"]) == 0, "chart 1039 opens while dry")
+	_click_cell(main, interlace_cell.x, interlace_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the interlace from west to north")
+	var interlace_status := str(main.status_label.text).to_lower()
+	check(interlace_status.contains("south") and interlace_status.contains("the facing and both neighbors") and interlace_status.contains("the facing and the opposite heading") and not interlace_status.contains("counterclockwise") and not interlace_status.contains("next clockwise") and not interlace_status.contains("it faces north") and not interlace_status.contains("it faces east") and not interlace_status.contains("it faces west") and not interlace_status.contains("only the opposite") and not interlace_status.contains("only the facing") and not interlace_status.contains("every heading except"), "the interlace says it faces south, the facing and both neighbors pass while dry, and the facing and the opposite heading pass under water")
+	_click_cell(main, interlace_cell.x, interlace_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the interlace east")
+	_click_cell(main, interlace_cell.x, interlace_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the interlace south")
+	_click_cell(main, interlace_cell.x, interlace_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the west facing")
+	main._on_book_pressed(130)
+	await process_frame
+	check(str(main.chart["id"]) == "1039", "Interlace returns to The Dry Interlace")
+	check(_chart_row_fits(main.interlace_grid, main._side), "the interlace chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible and not main.perpend_grid.visible and not main.closer_grid.visible and not main.voussoir_grid.visible and not main.kneeler_grid.visible and not main.skewback_grid.visible and not main.springer_grid.visible and not main.intrados_grid.visible and not main.extrados_grid.visible and not main.keystone_grid.visible and not main.dosseret_grid.visible and not main.spandrel_grid.visible and not main.tympanum_grid.visible and not main.respond_grid.visible and not main.cordon_grid.visible and not main.corbel_grid.visible and not main.cartouche_grid.visible and not main.console_grid.visible and not main.crossette_grid.visible and not main.crocket_grid.visible and not main.dart_grid.visible and not main.egg_grid.visible and not main.fleuron_grid.visible and not main.fret_grid.visible and not main.frieze_grid.visible and not main.fusarole_grid.visible and not main.gadroon_grid.visible and not main.gargoyle_grid.visible and not main.geison_grid.visible and not main.godroon_grid.visible and not main.gola_grid.visible and not main.gorge_grid.visible and not main.goutte_grid.visible and not main.grecque_grid.visible and not main.grille_grid.visible and not main.groin_grid.visible and not main.guilloche_grid.visible and not main.helix_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible and not main.perpend_grid.visible and not main.closer_grid.visible and not main.voussoir_grid.visible and not main.kneeler_grid.visible and not main.skewback_grid.visible and not main.springer_grid.visible and not main.intrados_grid.visible and not main.extrados_grid.visible and not main.keystone_grid.visible and not main.dosseret_grid.visible and not main.spandrel_grid.visible and not main.tympanum_grid.visible and not main.respond_grid.visible and not main.cordon_grid.visible and not main.corbel_grid.visible and not main.cartouche_grid.visible and not main.console_grid.visible and not main.crossette_grid.visible and not main.crocket_grid.visible and not main.dart_grid.visible and not main.egg_grid.visible and not main.fleuron_grid.visible and not main.fret_grid.visible and not main.frieze_grid.visible and not main.fusarole_grid.visible and not main.gadroon_grid.visible and not main.gargoyle_grid.visible and not main.geison_grid.visible and not main.godroon_grid.visible and not main.gola_grid.visible and not main.gorge_grid.visible and not main.goutte_grid.visible and not main.grecque_grid.visible and not main.grille_grid.visible and not main.groin_grid.visible and not main.guilloche_grid.visible and not main.helix_grid.visible and not main.interlace_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -44366,8 +44998,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# A groin has four facings. Rot zero faces east. Dry, the facing and both neighbors pass. Flooded, the facing and the opposite heading pass. Opposite facings do not share the dry set. An east-facing corbel owns both masks.
 	# A guilloche has four facings. Rot zero faces north. Dry, the facing and both neighbors pass. Flooded, the facing and the opposite heading pass. Opposite facings do not share the dry set. A north-facing cartouche owns both masks.
 	# A helix has four facings. Rot zero faces west. Dry, the facing and both neighbors pass. Flooded, the facing and the opposite heading pass. Opposite facings do not share the dry set. A west-facing console owns both masks.
+	# An interlace has four facings. Rot zero faces south. Dry, the facing and both neighbors pass. Flooded, the facing and the opposite heading pass. Opposite facings do not share the dry set. A south-facing cordon owns both masks.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend" or kind == "closer" or kind == "voussoir" or kind == "kneeler" or kind == "skewback" or kind == "springer" or kind == "intrados" or kind == "extrados" or kind == "keystone" or kind == "dosseret" or kind == "spandrel" or kind == "tympanum" or kind == "respond" or kind == "cordon" or kind == "corbel" or kind == "cartouche" or kind == "console" or kind == "crossette" or kind == "crocket" or kind == "dart" or kind == "egg" or kind == "fleuron" or kind == "fret" or kind == "frieze" or kind == "fusarole" or kind == "gadroon" or kind == "gargoyle" or kind == "geison" or kind == "godroon" or kind == "gola" or kind == "gorge" or kind == "goutte" or kind == "grecque" or kind == "grille" or kind == "groin" or kind == "guilloche" or kind == "helix":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend" or kind == "closer" or kind == "voussoir" or kind == "kneeler" or kind == "skewback" or kind == "springer" or kind == "intrados" or kind == "extrados" or kind == "keystone" or kind == "dosseret" or kind == "spandrel" or kind == "tympanum" or kind == "respond" or kind == "cordon" or kind == "corbel" or kind == "cartouche" or kind == "console" or kind == "crossette" or kind == "crocket" or kind == "dart" or kind == "egg" or kind == "fleuron" or kind == "fret" or kind == "frieze" or kind == "fusarole" or kind == "gadroon" or kind == "gargoyle" or kind == "geison" or kind == "godroon" or kind == "gola" or kind == "gorge" or kind == "goutte" or kind == "grecque" or kind == "grille" or kind == "groin" or kind == "guilloche" or kind == "helix" or kind == "interlace":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
