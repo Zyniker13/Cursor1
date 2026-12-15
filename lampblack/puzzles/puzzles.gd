@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Sixty-eight wings of the closed museum. Each solution is a list of actions the rules
+## Sixty-nine wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -193,6 +193,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 398
 	elif wing == "Dupioni Wing":
 		wing_number = number - 404
+	elif wing == "Bombazine Wing":
+		wing_number = number - 410
 	return {
 		"number": number,
 		"wing": wing,
@@ -290,6 +292,7 @@ static func _all() -> Array:
 	puzzles.append_array(_pongee_wing())
 	puzzles.append_array(_shantung_wing())
 	puzzles.append_array(_dupioni_wing())
+	puzzles.append_array(_bombazine_wing())
 	return puzzles
 
 
@@ -7911,5 +7914,118 @@ static func _dupioni_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Dupioni Wing"
+		),
+	]
+
+static func _bombazine_wing() -> Array:
+	return [
+		_puzzle(
+			411,
+			"The Dark Bombazine",
+			"This room is about the rule that the bombazine starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Ge.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Bombazine Wing"
+		),
+		_puzzle(
+			412,
+			"The Hidden Bombazine",
+			"This room is about the rule that the guard does not see a lit tile through the dark bombazine.",
+			PackedStringArray([
+				"#########",
+				"#Ge.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..e....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Bombazine Wing"
+		),
+		_puzzle(
+			413,
+			"The Passed Mourning",
+			"This room is about the rule that a second lamp's light passes through the dark bombazine.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Ge.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Bombazine Wing"
+		),
+		_puzzle(
+			414,
+			"The Open Bombazine",
+			"This room is about the rule that a guard can enter the dark bombazine.",
+			PackedStringArray([
+				"##########",
+				"#Ge.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Bombazine Wing"
+		),
+		_puzzle(
+			415,
+			"The Mourning Step",
+			"This room is about the rule that the early step onto the dark bombazine succeeds and the bombazine stays dark.",
+			PackedStringArray([
+				"#########",
+				"#Ge.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Bombazine Wing"
+		),
+		_puzzle(
+			416,
+			"The Last Bombazine",
+			"This room is about the rule that the leaving step succeeds, a dark bombazine lights, and a lit bombazine goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Ge.....#",
+				"#..#....#",
+				"#.eGS...#",
+				"#X......#",
+				"#.e.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Bombazine Wing"
 		),
 	]
