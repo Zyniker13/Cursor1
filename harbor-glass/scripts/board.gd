@@ -411,6 +411,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_closer(at, rot)
 		"voussoir":
 			_draw_voussoir(at, rot)
+		"rosette":
+			_draw_rosette(at, rot)
 		"patera":
 			_draw_patera(at, rot)
 		"palmette":
@@ -2847,6 +2849,49 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_rosette(at: Vector2i, rot: int) -> void:
+	# A ring of petals.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.rosette_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(0, cell * -0.08), center + Vector2(0, cell * -0.30), mark, 3.0)
+	draw_line(center + Vector2(cell * -0.07, cell * -0.16), center + Vector2(0, cell * -0.30), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.07, cell * -0.16), center + Vector2(0, cell * -0.30), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.08, 0), center + Vector2(cell * 0.30, 0), mark, 3.0)
+	draw_line(center + Vector2(cell * 0.16, cell * -0.07), center + Vector2(cell * 0.30, 0), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.16, cell * 0.07), center + Vector2(cell * 0.30, 0), mark, 2.0)
+	draw_line(center + Vector2(0, cell * 0.08), center + Vector2(0, cell * 0.30), mark, 3.0)
+	draw_line(center + Vector2(cell * -0.07, cell * 0.16), center + Vector2(0, cell * 0.30), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.07, cell * 0.16), center + Vector2(0, cell * 0.30), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.08, 0), center + Vector2(cell * -0.30, 0), mark, 3.0)
+	draw_line(center + Vector2(cell * -0.16, cell * -0.07), center + Vector2(cell * -0.30, 0), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.16, cell * 0.07), center + Vector2(cell * -0.30, 0), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.06, cell * -0.06), center + Vector2(cell * 0.06, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.06, cell * -0.06), center + Vector2(cell * 0.06, cell * 0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.06, cell * 0.06), center + Vector2(cell * -0.06, cell * 0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.06, cell * 0.06), center + Vector2(cell * -0.06, cell * -0.06), mark, 2.0)
+	_rosette_tick(center, facing, mark)
+	if flooded:
+		_rosette_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_rosette_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_rosette_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _rosette_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.LEFT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.34, center + outward * cell * 0.46, mark, 2.0)
 
 func _draw_patera(at: Vector2i, rot: int) -> void:
 	# A shallow dish.
