@@ -2466,6 +2466,7 @@ const SHIFT_ENVOY := 46
 const SHIFT_FINALE := 47
 const SHIFT_EPODE := 48
 const SHIFT_RECESSIONAL := 50
+const SHIFT_REGNI := 111
 const SHIFT_CUIUS := 110
 const SHIFT_MORTUOS := 109
 const SHIFT_VENTURUS := 108
@@ -4898,6 +4899,54 @@ const FINALE_BELL := [
 
 
 
+
+
+const REGNI_BELL := [
+	{
+		"id": "sigrid_fusa",
+		"name": "Sigrid Fusa",
+		"form_name": "Pounce Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 174 or 177.",
+		"rule": "drop_if_pounce_count",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 106,
+		"patience": 5,
+	},
+	{
+		"id": "astrid_gaular",
+		"name": "Astrid Gaular",
+		"form_name": "Scotia Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell sixty-three places before it is filled. Every cell on the form has no cell sixty-three places before it, so none of them double.",
+		"rule": "double_scotia_fill",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 107,
+		"patience": 5,
+	},
+	{
+		"id": "ingrid_gulen",
+		"name": "Ingrid Gulen",
+		"form_name": "Plique Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly sixty-one side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine, fifty, fifty-one, fifty-two, fifty-three, fifty-four, fifty-five, fifty-six, fifty-seven, fifty-eight, fifty-nine, sixty side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_plique_pay",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 108,
+		"patience": 5,
+	},
+	{
+		"id": "eldrid_gloppen",
+		"name": "Eldrid Gloppen",
+		"form_name": "Scotia Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell sixty-three places before it is empty. Every cell on the form has no cell sixty-three places before it, so none of them double.",
+		"rule": "double_scotia_blank",
+		"lane": 1,
+		"exemption_row": 1,
+		"goal": 109,
+		"patience": 5,
+	},
+]
 
 
 const CUIUS_BELL := [
@@ -8012,6 +8061,8 @@ static func _canonical_shift(shift_index: int) -> int:
 		return SHIFT_TITLEPAGE
 	if shift_index == SHIFT_COPYRIGHT:
 		return SHIFT_COPYRIGHT
+	if shift_index == SHIFT_REGNI:
+		return SHIFT_REGNI
 	if shift_index == SHIFT_CUIUS:
 		return SHIFT_CUIUS
 	if shift_index == SHIFT_MORTUOS:
@@ -8195,6 +8246,8 @@ static func new_run(seed_value: int, shift_index: int = SHIFT_FIRST) -> NightSta
 	state.next_iid = 0
 	for card_id in STARTING_DECK:
 		_add_library_card(state, String(card_id))
+	if state.shift == SHIFT_REGNI:
+		_log(state, "The regni bell begins. Seed %d." % state.seed)
 	if state.shift == SHIFT_CUIUS:
 		_log(state, "The cuius bell begins. Seed %d." % state.seed)
 	if state.shift == SHIFT_MORTUOS:
@@ -8457,6 +8510,8 @@ static func restart_encounter(state: NightState) -> void:
 
 
 static func shift_label(state: NightState) -> String:
+	if state.shift == SHIFT_REGNI:
+		return "Regni bell"
 	if state.shift == SHIFT_CUIUS:
 		return "Cuius bell"
 	if state.shift == SHIFT_MORTUOS:
@@ -8695,6 +8750,8 @@ static func traveler(state: NightState) -> Dictionary:
 
 
 static func _roster(state: NightState) -> Array:
+	if state.shift == SHIFT_REGNI:
+		return REGNI_BELL
 	if state.shift == SHIFT_CUIUS:
 		return CUIUS_BELL
 	if state.shift == SHIFT_MORTUOS:
@@ -8924,6 +8981,8 @@ static func ink_per_turn(state: NightState) -> int:
 	if state.shift == SHIFT_VISIBILIUM and state.turn_number >= 2:
 		return 4
 	if state.shift == SHIFT_SEPULTUS and state.turn_number >= 2:
+		return 4
+	if state.shift == SHIFT_REGNI and state.turn_number >= 2:
 		return 4
 	if state.shift == SHIFT_CUIUS and state.turn_number >= 2:
 		return 4
@@ -9409,6 +9468,12 @@ static func stamp_progress(state: NightState, card_id: String, row: int, col: in
 		return amount * 2
 	if rule == "yield_stake_pay" and _stake_pay(state, row, col):
 		return amount + 2
+	if rule == "double_scotia_fill" and _scotia_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_plique_pay" and _plique_pay(state, row, col):
+		return amount + 2
+	if rule == "double_scotia_blank" and _scotia_blank(state, row, col):
+		return amount * 2
 	if rule == "double_rinceau_fill" and _rinceau_fill(state, row, col):
 		return amount * 2
 	if rule == "yield_champleve_pay" and _champleve_pay(state, row, col):
@@ -9914,6 +9979,8 @@ static func patience_loss(state: NightState) -> int:
 		elif rule == "drop_if_gauge_count" and _is_gauge_count(_stamp_count(state)):
 			loss = 2
 		elif rule == "drop_if_latch_count" and _is_latch_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_pounce_count" and _is_pounce_count(_stamp_count(state)):
 			loss = 2
 		elif rule == "drop_if_mordant_count" and _is_mordant_count(_stamp_count(state)):
 			loss = 2
@@ -10506,6 +10573,12 @@ static func _resolve_stamp(state: NightState, row: int, col: int, hush: bool) ->
 				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and five side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "double_nick_blank" and _nick_blank(state, row, col) and amount > raw:
 				_log(state, "%s on the %s, %s grants %d. The empty cell seven places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_scotia_fill" and _scotia_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell sixty-three places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_plique_pay" and _plique_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and sixty-one side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_scotia_blank" and _scotia_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell sixty-three places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "double_rinceau_fill" and _rinceau_fill(state, row, col) and amount > raw:
 				_log(state, "%s on the %s, %s grants %d. The filled cell sixty-two places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "yield_champleve_pay" and _champleve_pay(state, row, col) and amount > raw:
@@ -11206,6 +11279,59 @@ static func _wedge_pay(state: NightState, row: int, col: int) -> bool:
 	return _diagonal_count(state, row, col) == 2
 
 
+
+
+
+
+
+static func _is_pounce_count(count: int) -> bool:
+	return count == 174 or count == 177
+
+
+static func _scotia_fill(state: NightState, row: int, col: int) -> bool:
+	return _sixty_three_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _plique_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 61 and _diagonal_count(state, row, col) == 4
+
+
+static func _scotia_blank(state: NightState, row: int, col: int) -> bool:
+	return _sixty_three_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _sixty_three_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 63
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _sixty_three_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 63
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
 
 
 
@@ -15209,6 +15335,8 @@ static func _apply_result(state: NightState, result: Dictionary) -> void:
 		state.encounters_cleared += 1
 		if state.traveler_index >= _roster(state).size() - 1:
 			state.phase = "victory"
+			if state.shift == SHIFT_REGNI:
+				_log(state, "The queue is empty. The regni bell is clear.")
 			if state.shift == SHIFT_CUIUS:
 				_log(state, "The queue is empty. The cuius bell is clear.")
 			if state.shift == SHIFT_MORTUOS:
