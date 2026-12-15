@@ -1,6 +1,6 @@
 # Night Stamp
 
-A border-desk deckbuilder across one hundred twenty-three nights. Travelers arrive with a written rule. You spend ink to press stamps onto a 3×3 form. The cell matters as much as the card. When the turn ends, the form resolves from the top row downward.
+A border-desk deckbuilder across one hundred twenty-four nights. Travelers arrive with a written rule. You spend ink to press stamps onto a 3×3 form. The cell matters as much as the card. When the turn ends, the form resolves from the top row downward.
 
 This folder is a Godot 4 project. It was built against Godot 4.7.2.
 
@@ -1163,6 +1163,18 @@ Venturus was free as a whole word and as an identifier, and it does not sit insi
 - Vilborg Tysnes, Acanthus Blank, goal 97, column 1, middle exemption. A stamp doubles only when the next cell is empty and the cell sixty places before it is empty. No cell has that earlier cell.
 
 Seed 12345 clears the venturus bell in 123 actions. The header needs 13442 pixels. With the 56-pixel spare, the window is 13498×800.
+
+
+## Prophetas bell
+
+Prophetas was free as a whole word and as an identifier, and it does not sit inside an existing bell name, so this chapter uses it. It is the next free word of the Credo after locutus in the clause est per prophetas. Est and per are already word stops. Locutus is night 123. Conglorificatur is night 122. Adoratur is night 121. Adoramus is already a night and is not prophetas. Cum, Patre, et, Filioque, Filium, Dominum, and the other catalog bells are already nights. Gyda Moster, Sigvor Svortland, Hallbjorg Halsnoy, and Ingebjorg Leirvik stay the same travelers. Polisher Toll, Gutta Fill, Vintage Pay, and Gutta Blank stay the same implements. The goals move to 154, 155, 156, and 157. The columns and exemptions stay as on locutus. Patience stays 5. Polisher Toll drops patience by 2 when the filled-cell count is 182 or 185. Gutta Fill and Gutta Blank use the cell one place after and the cell sixty-five places before. Vintage Pay scores +2 once for exactly four corner neighbors and exactly sixty-three side neighbors.
+
+- Gyda Moster, Polisher Toll, goal 154, column 3, top exemption. Patience drops by 2 when one hundred eighty-two or one hundred eighty-five cells are filled.
+- Sigvor Svortland, Gutta Fill, goal 155, column 1, bottom exemption. A stamp doubles only when the next cell is filled and the cell sixty-five places before it is filled.
+- Hallbjorg Halsnoy, Vintage Pay, goal 156, column 2, top exemption. The +2 needs exactly four corner neighbors and exactly sixty-three side neighbors.
+- Ingebjorg Leirvik, Gutta Blank, goal 157, column 2, middle exemption. A stamp doubles only when the next cell is empty and the cell sixty-five places before it is empty.
+
+Seed 12345 clears the prophetas bell in 154 actions. The header needs 15276 pixels. With the 56-pixel spare, the window is 15332×800.
 
 
 ## Locutus bell
