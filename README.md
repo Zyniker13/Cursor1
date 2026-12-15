@@ -11,7 +11,7 @@ Playable slices, Godot 4. Steam packaging comes later.
 - [Lowball](lowball/) — a sixty-two-week thirty-two-club circle through Peatfen Phalaropes
 - [Casework](casework/) — a seventy-five-case deduction board through the pelta
 - [Lampblack](lampblack/) — turn-based museum stealth through the dimity
-- [Kiln Route](kiln-route/) — rooms 937–944 through the cadmizing
+- [Kiln Route](kiln-route/) — rooms 945–952 through the selenizing
 
 ```bash
 godot --path harbor-glass
