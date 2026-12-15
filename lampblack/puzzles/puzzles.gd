@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Seventy-seven wings of the closed museum. Each solution is a list of actions the rules
+## Seventy-eight wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -211,6 +211,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 452
 	elif wing == "Serge Wing":
 		wing_number = number - 458
+	elif wing == "Kersey Wing":
+		wing_number = number - 464
 	return {
 		"number": number,
 		"wing": wing,
@@ -317,6 +319,7 @@ static func _all() -> Array:
 	puzzles.append_array(_alpaca_wing())
 	puzzles.append_array(_cashmere_wing())
 	puzzles.append_array(_serge_wing())
+	puzzles.append_array(_kersey_wing())
 	return puzzles
 
 
@@ -8955,5 +8958,118 @@ static func _serge_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Serge Wing"
+		),
+	]
+
+static func _kersey_wing() -> Array:
+	return [
+		_puzzle(
+			465,
+			"The Dark Kersey",
+			"This room is about the rule that the kersey starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gp.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Kersey Wing"
+		),
+		_puzzle(
+			466,
+			"The Hidden Kersey",
+			"This room is about the rule that the guard does not see a lit tile through the dark kersey.",
+			PackedStringArray([
+				"#########",
+				"#Gp.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..p....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Kersey Wing"
+		),
+		_puzzle(
+			467,
+			"The Passed Coating",
+			"This room is about the rule that a second lamp's light passes through the dark kersey.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gp.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Kersey Wing"
+		),
+		_puzzle(
+			468,
+			"The Open Kersey",
+			"This room is about the rule that a guard can enter the dark kersey.",
+			PackedStringArray([
+				"##########",
+				"#Gp.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Kersey Wing"
+		),
+		_puzzle(
+			469,
+			"The Coating Step",
+			"This room is about the rule that the early step onto the dark kersey succeeds and the kersey lights.",
+			PackedStringArray([
+				"#########",
+				"#Gp.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Kersey Wing"
+		),
+		_puzzle(
+			470,
+			"The Last Kersey",
+			"This room is about the rule that the leaving step succeeds, a dark kersey stays dark, and a lit kersey goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gp.....#",
+				"#..#....#",
+				"#.pGS...#",
+				"#X......#",
+				"#.p.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Kersey Wing"
 		),
 	]
