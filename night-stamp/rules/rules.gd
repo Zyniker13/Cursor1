@@ -2466,6 +2466,7 @@ const SHIFT_ENVOY := 46
 const SHIFT_FINALE := 47
 const SHIFT_EPODE := 48
 const SHIFT_RECESSIONAL := 50
+const SHIFT_EX := 116
 const SHIFT_QUI := 115
 const SHIFT_VIVIFICANTEM := 114
 const SHIFT_SANCTUM := 113
@@ -4906,6 +4907,54 @@ const FINALE_BELL := [
 
 
 
+
+
+const EX_BELL := [
+	{
+		"id": "jorun_rosendal",
+		"name": "Jorun Rosendal",
+		"form_name": "Polisher Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 182 or 185.",
+		"rule": "drop_if_polisher_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 126,
+		"patience": 5,
+	},
+	{
+		"id": "astri_herand",
+		"name": "Astri Herand",
+		"form_name": "Gutta Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell sixty-five places before it is filled. Every cell on the form has no cell sixty-five places before it, so none of them double.",
+		"rule": "double_gutta_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 127,
+		"patience": 5,
+	},
+	{
+		"id": "trude_dimmelsvik",
+		"name": "Trude Dimmelsvik",
+		"form_name": "Vintage Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly sixty-three side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62 side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_sanctum_vintage_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 128,
+		"patience": 5,
+	},
+	{
+		"id": "aud_mundheim",
+		"name": "Aud Mundheim",
+		"form_name": "Gutta Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell sixty-five places before it is empty. Every cell on the form has no cell sixty-five places before it, so none of them double.",
+		"rule": "double_gutta_blank",
+		"lane": 0,
+		"exemption_row": 0,
+		"goal": 129,
+		"patience": 5,
+	},
+]
 
 
 const QUI_BELL := [
@@ -8260,6 +8309,8 @@ static func _canonical_shift(shift_index: int) -> int:
 		return SHIFT_TITLEPAGE
 	if shift_index == SHIFT_COPYRIGHT:
 		return SHIFT_COPYRIGHT
+	if shift_index == SHIFT_EX:
+		return SHIFT_EX
 	if shift_index == SHIFT_QUI:
 		return SHIFT_QUI
 	if shift_index == SHIFT_VIVIFICANTEM:
@@ -8453,6 +8504,8 @@ static func new_run(seed_value: int, shift_index: int = SHIFT_FIRST) -> NightSta
 	state.next_iid = 0
 	for card_id in STARTING_DECK:
 		_add_library_card(state, String(card_id))
+	if state.shift == SHIFT_EX:
+		_log(state, "The ex bell begins. Seed %d." % state.seed)
 	if state.shift == SHIFT_QUI:
 		_log(state, "The qui bell begins. Seed %d." % state.seed)
 	if state.shift == SHIFT_VIVIFICANTEM:
@@ -8725,6 +8778,8 @@ static func restart_encounter(state: NightState) -> void:
 
 
 static func shift_label(state: NightState) -> String:
+	if state.shift == SHIFT_EX:
+		return "Ex bell"
 	if state.shift == SHIFT_QUI:
 		return "Qui bell"
 	if state.shift == SHIFT_VIVIFICANTEM:
@@ -8973,6 +9028,8 @@ static func traveler(state: NightState) -> Dictionary:
 
 
 static func _roster(state: NightState) -> Array:
+	if state.shift == SHIFT_EX:
+		return EX_BELL
 	if state.shift == SHIFT_QUI:
 		return QUI_BELL
 	if state.shift == SHIFT_VIVIFICANTEM:
@@ -9212,6 +9269,8 @@ static func ink_per_turn(state: NightState) -> int:
 	if state.shift == SHIFT_VISIBILIUM and state.turn_number >= 2:
 		return 4
 	if state.shift == SHIFT_SEPULTUS and state.turn_number >= 2:
+		return 4
+	if state.shift == SHIFT_EX and state.turn_number >= 2:
 		return 4
 	if state.shift == SHIFT_QUI and state.turn_number >= 2:
 		return 4

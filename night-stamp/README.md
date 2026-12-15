@@ -1,6 +1,6 @@
 # Night Stamp
 
-A border-desk deckbuilder across one hundred sixteen nights. Travelers arrive with a written rule. You spend ink to press stamps onto a 3×3 form. The cell matters as much as the card. When the turn ends, the form resolves from the top row downward.
+A border-desk deckbuilder across one hundred seventeen nights. Travelers arrive with a written rule. You spend ink to press stamps onto a 3×3 form. The cell matters as much as the card. When the turn ends, the form resolves from the top row downward.
 
 This folder is a Godot 4 project. It was built against Godot 4.7.2.
 
@@ -1163,6 +1163,18 @@ Venturus was free as a whole word and as an identifier, and it does not sit insi
 - Vilborg Tysnes, Acanthus Blank, goal 97, column 1, middle exemption. A stamp doubles only when the next cell is empty and the cell sixty places before it is empty. No cell has that earlier cell.
 
 Seed 12345 clears the venturus bell in 123 actions. The header needs 13442 pixels. With the 56-pixel spare, the window is 13498×800.
+
+
+## Ex bell
+
+Ex was free as a whole word and as an identifier, and it does not sit inside an existing bell name, so this chapter uses it. It is the next word of the Credo after qui. Dominum is already a night. Et is already a word. Qui is night 116. Non sits inside None. Erit sits inside Berit. Finis is already a night. In is already a word. Est sits inside Hester, Hestnes, Hyllestad, Nesta, and Crest. Cum is already a word. Gloria is already a night. Iudicare contains care. Vivos contains Ivo, who is already a traveler. Sanctum, Spiritum, Regni, Cuius, Mortuos, Venturus, Crucifixus, Sepultus, Visibilium, Peccata, Mundi, Facta, Omnia, Saecula, Patre, Filium, Unigenite, Propter, Glorificamus, Adoramus, Hominibus, Terra, Sunt, Pleni, Excelsis, Sabaoth, Deo, Hosanna, Alleluia, Dominus, Gratias, Oremus, Benedicamus, Ite, Gloria, Agnus, Benedictus, Kyrie, Credo, and Pax are already nights. Turid, Oddlaug, Gunnbjorg, Hallveig, and the earlier reserved travelers were already travelers, and so were Kinsarvik, Lofthus, Utne, Oystese, and the earlier places. The night uses Jorun Rosendal, Astri Herand, Trude Dimmelsvik, and Aud Mundheim. Rosendal, Herand, Dimmelsvik, and Mundheim continue the place catalog after Oystese. Polisher Toll, Gutta Fill, Vintage Pay, and Gutta Blank stay the same as on the qui bell. The goals move off 122, 123, 124, and 125 to the next unowned numbers 126, 127, 128, and 129. The columns step forward to 2, 3, 1, and 1. The exemptions step forward to bottom, middle, bottom, and top. Patience stays 5. Polisher Toll drops patience by 2 when the filled-cell count is 182 or 185. Gutta Fill and Gutta Blank use the cell one place after and the cell sixty-five places before. Vintage Pay scores +2 once for exactly four corner neighbors and exactly sixty-three side neighbors.
+
+- Jorun Rosendal, Polisher Toll, goal 126, column 2, bottom exemption. Patience drops by 2 when one hundred eighty-two or one hundred eighty-five cells are filled. One hundred seventy-eight and one hundred eighty-one do not drop it.
+- Astri Herand, Gutta Fill, goal 127, column 3, middle exemption. A stamp doubles only when the next cell is filled and the cell sixty-five places before it is filled. No cell has that earlier cell.
+- Trude Dimmelsvik, Vintage Pay, goal 128, column 1, bottom exemption. The +2 needs exactly four corner neighbors and exactly sixty-three side neighbors. Four corners with four sides score their own number.
+- Aud Mundheim, Gutta Blank, goal 129, column 1, top exemption. A stamp doubles only when the next cell is empty and the cell sixty-five places before it is empty. No cell has that earlier cell.
+
+Seed 12345 clears the ex bell in 154 actions. The header needs 14356 pixels. With the 56-pixel spare, the window is 14412×800.
 
 
 ## Qui bell
