@@ -1508,7 +1508,7 @@ func _test_rooms() -> void:
 	check(catalog[880].name == "Sulphidizing Step" and catalog[887].name == "Sulphidizing Hold", "rooms 881 through 888 are the hundred-and-eleventh wing")
 	check(catalog[888].name == "Ruthenizing Step" and catalog[895].name == "Ruthenizing Hold", "rooms 889 through 896 are the hundred-and-twelfth wing")
 	check(catalog[896].name == "Anodizing Step" and catalog[903].name == "Anodizing Hold", "rooms 897 through 904 are the hundred-and-thirteenth wing")
-check(catalog[904].name == "Oxidizing Step" and catalog[911].name == "Oxidizing Hold", "rooms 905 through 912 are the hundred-and-fourteenth wing")
+	check(catalog[904].name == "Oxidizing Step" and catalog[911].name == "Oxidizing Hold", "rooms 905 through 912 are the hundred-and-fourteenth wing")
 	for index in catalog.size():
 		var bridge_count := int(catalog[index].budget.get(Rules.Kind.BRIDGE, 0))
 		var grate_count := int(catalog[index].budget.get(Rules.Kind.GRATE, 0))
@@ -16101,7 +16101,7 @@ func _test_game_object() -> void:
 	check(main._kind_for_key(KEY_F68) == Rules.Kind.SULPHIDIZING, "F68 selects the sulphidizing")
 	check(main._kind_for_key(KEY_F69) == Rules.Kind.RUTHENIZING, "F69 selects the ruthenizing")
 	check(main._kind_for_key(KEY_F70) == Rules.Kind.ANODIZING, "F70 selects the anodizing")
-check(main._kind_for_key(KEY_F71) == Rules.Kind.OXIDIZING, "F71 selects the oxidizing")
+	check(main._kind_for_key(KEY_F71) == Rules.Kind.OXIDIZING, "F71 selects the oxidizing")
 	check(main._key_label(Rules.Kind.SULPHIDIZING) == "F68", "sulphidizing key is F68")
 	check(Rules.KIND_NAME[Rules.Kind.SULPHIDIZING] == "Sulphidizing", "the tray labels the sulphidizing")
 	check(main._tray_count_line(Rules.Kind.SULPHIDIZING, 1) == "1 ahead", "the sulphidizing count reads 1 ahead")
