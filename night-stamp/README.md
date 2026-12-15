@@ -1,6 +1,6 @@
 # Night Stamp
 
-A border-desk deckbuilder across one hundred fourteen nights. Travelers arrive with a written rule. You spend ink to press stamps onto a 3×3 form. The cell matters as much as the card. When the turn ends, the form resolves from the top row downward.
+A border-desk deckbuilder across one hundred fifteen nights. Travelers arrive with a written rule. You spend ink to press stamps onto a 3×3 form. The cell matters as much as the card. When the turn ends, the form resolves from the top row downward.
 
 This folder is a Godot 4 project. It was built against Godot 4.7.2.
 
@@ -1163,6 +1163,18 @@ Venturus was free as a whole word and as an identifier, and it does not sit insi
 - Vilborg Tysnes, Acanthus Blank, goal 97, column 1, middle exemption. A stamp doubles only when the next cell is empty and the cell sixty places before it is empty. No cell has that earlier cell.
 
 Seed 12345 clears the venturus bell in 123 actions. The header needs 13442 pixels. With the 56-pixel spare, the window is 13498×800.
+
+
+## Vivificantem bell
+
+Vivificantem was free as a whole word and as an identifier, and it does not sit inside an existing bell name, so this chapter uses it. It is the next word of the Credo after sanctum. Dominum is already a night. Sanctus is already a night. Non sits inside None. Erit sits inside Berit. Finis is already a night. Et is already a word. In is already a word. Est sits inside Hester, Hestnes, Hyllestad, Nesta, and Crest. Cum is already a word. Gloria is already a night. Iudicare contains care. Vivos contains Ivo, who is already a traveler. Sanctum, Spiritum, Regni, Cuius, Mortuos, Venturus, Crucifixus, Sepultus, Visibilium, Peccata, Mundi, Facta, Omnia, Saecula, Patre, Filium, Unigenite, Propter, Glorificamus, Adoramus, Hominibus, Terra, Sunt, Pleni, Excelsis, Sabaoth, Deo, Hosanna, Alleluia, Dominus, Gratias, Oremus, Benedicamus, Ite, Gloria, Agnus, Benedictus, Kyrie, Credo, and Pax are already nights. Solrun, Oda, Ragna, Torill, Kirsti, Unni, Borghild, Gunhild, Sigrid, Astrid, Ingrid, Eldrid, Joreid, Vilfrid, Alvrun, Sigfrid, Gyrid, Ragnvor, Asny, and Jofrid were already travelers or were reserved on earlier nights, and so were Fusa, Gaular, Gulen, Gloppen, Modalen, Hareid, Stord, Austrheim, Fedje, Masfjorden, Fjaler, Kinn, Erfjord, Hjelmeland, Jorpeland, Forsand, Bomlo, Sagvag, Ropeid, and Jelsa. The night uses Gudlaug Ulvik, Live Granvin, Ingeborg Jondal, and Hjordis Norheimsund. Ulvik, Granvin, Jondal, and Norheimsund continue the place catalog after Kinn. Felt is already an identifier. Rosette contains set. Gjartrud, Thordis, and Ostese stay unused as a variant of Gjertrud, a variant of Tordis, and a clipped Oystese. Polisher Toll, Gutta Fill, Vintage Pay, and Gutta Blank stay the same as on the sanctum bell. The goals move off 114, 115, 116, and 117 to the next unowned numbers 118, 119, 120, and 121. The columns step forward to 3, 1, 2, and 2. The exemptions step forward to top, bottom, top, and middle. Patience stays 5. Polisher Toll drops patience by 2 when the filled-cell count is 182 or 185. Gutta Fill and Gutta Blank use the cell one place after and the cell sixty-five places before. Vintage Pay scores +2 once for exactly four corner neighbors and exactly sixty-three side neighbors.
+
+- Gudlaug Ulvik, Polisher Toll, goal 118, column 3, top exemption. Patience drops by 2 when one hundred eighty-two or one hundred eighty-five cells are filled. One hundred seventy-eight and one hundred eighty-one do not drop it.
+- Live Granvin, Gutta Fill, goal 119, column 1, bottom exemption. A stamp doubles only when the next cell is filled and the cell sixty-five places before it is filled. No cell has that earlier cell.
+- Ingeborg Jondal, Vintage Pay, goal 120, column 2, top exemption. The +2 needs exactly four corner neighbors and exactly sixty-three side neighbors. Four corners with four sides score their own number.
+- Hjordis Norheimsund, Gutta Blank, goal 121, column 2, middle exemption. A stamp doubles only when the next cell is empty and the cell sixty-five places before it is empty. No cell has that earlier cell.
+
+Seed 12345 clears the vivificantem bell in 154 actions. The header needs 14189 pixels. With the 56-pixel spare, the window is 14245×800.
 
 
 ## Sanctum bell
