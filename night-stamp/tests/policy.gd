@@ -22,6 +22,7 @@ static var _visibilium_planned := false
 static var _sepultus_plan: Array = []
 static var _crucifixus_plan: Array = []
 static var _venturus_plan: Array = []
+static var _mortuos_plan: Array = []
 static var _vis_nodes := 0
 static var _vis_best := 0
 
@@ -42,6 +43,8 @@ static func _width(state) -> int:
 	if state.shift == Rules.SHIFT_CRUCIFIXUS:
 		return 8
 	if state.shift == Rules.SHIFT_VENTURUS:
+		return 8
+	if state.shift == Rules.SHIFT_MORTUOS:
 		return 8
 	return WIDTH
 
@@ -76,6 +79,94 @@ static func choose(state) -> Dictionary:
 		return {"type": "relic", "id": Rules.RELIC_DEEP_WELL}
 	if state.phase != "play":
 		return {"type": "end"}
+	if state.shift == Rules.SHIFT_MORTUOS and String(Rules.traveler(state)["rule"]) == "drop_if_brayer_count":
+		var mortuos_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if mortuos_fresh:
+			_mortuos_plan = _mortuos_toll_script()
+		if not _mortuos_plan.is_empty():
+			var mortuos_step = _mortuos_plan[0]
+			if String(mortuos_step[0]) == "end":
+				_mortuos_plan.pop_front()
+				return {"type": "end"}
+			var mortuos_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(mortuos_step[0]):
+					mortuos_index = index
+					break
+			if mortuos_index >= 0:
+				_mortuos_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": mortuos_index,
+					"row": int(mortuos_step[1]),
+					"col": int(mortuos_step[2]),
+				}
+	if state.shift == Rules.SHIFT_MORTUOS and String(Rules.traveler(state)["rule"]) == "double_fleuron_fill":
+		var mortuos_fill_fresh = state.traveler_index == 1 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if mortuos_fill_fresh:
+			_mortuos_plan = _mortuos_fill_script()
+		if not _mortuos_plan.is_empty():
+			var fleuron_step = _mortuos_plan[0]
+			if String(fleuron_step[0]) == "end":
+				_mortuos_plan.pop_front()
+				return {"type": "end"}
+			var fleuron_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(fleuron_step[0]):
+					fleuron_index = index
+					break
+			if fleuron_index >= 0:
+				_mortuos_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": fleuron_index,
+					"row": int(fleuron_step[1]),
+					"col": int(fleuron_step[2]),
+				}
+	if state.shift == Rules.SHIFT_MORTUOS and String(Rules.traveler(state)["rule"]) == "yield_cloisonne_pay":
+		var mortuos_pay_fresh = state.traveler_index == 2 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if mortuos_pay_fresh:
+			_mortuos_plan = _mortuos_pay_script()
+		if not _mortuos_plan.is_empty():
+			var cloisonne_step = _mortuos_plan[0]
+			if String(cloisonne_step[0]) == "end":
+				_mortuos_plan.pop_front()
+				return {"type": "end"}
+			var cloisonne_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(cloisonne_step[0]):
+					cloisonne_index = index
+					break
+			if cloisonne_index >= 0:
+				_mortuos_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": cloisonne_index,
+					"row": int(cloisonne_step[1]),
+					"col": int(cloisonne_step[2]),
+				}
+	if state.shift == Rules.SHIFT_MORTUOS and String(Rules.traveler(state)["rule"]) == "double_fleuron_blank":
+		var mortuos_blank_fresh = state.traveler_index == 3 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if mortuos_blank_fresh:
+			_mortuos_plan = _mortuos_blank_script()
+		if not _mortuos_plan.is_empty():
+			var gap_step = _mortuos_plan[0]
+			if String(gap_step[0]) == "end":
+				_mortuos_plan.pop_front()
+				return {"type": "end"}
+			var gap_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(gap_step[0]):
+					gap_index = index
+					break
+			if gap_index >= 0:
+				_mortuos_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": gap_index,
+					"row": int(gap_step[1]),
+					"col": int(gap_step[2]),
+				}
 	if state.shift == Rules.SHIFT_VENTURUS and String(Rules.traveler(state)["rule"]) == "drop_if_dauber_count":
 		var venturus_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
 		if venturus_fresh:
@@ -461,6 +552,16 @@ static func _best_draft(state) -> int:
 		var peccata_hold = state.draft_options.find("hold")
 		if peccata_hold >= 0:
 			return peccata_hold
+	# The mortuos bell clears seed 12345 when an offered hold is drafted.
+	# The draft that opens the second traveler takes cross check.
+	if state.shift == Rules.SHIFT_MORTUOS:
+		var mortuos_hold = state.draft_options.find("hold")
+		if mortuos_hold >= 0:
+			return mortuos_hold
+		if state.traveler_index == 0:
+			var mortuos_cross = state.draft_options.find("cross_check")
+			if mortuos_cross >= 0:
+				return mortuos_cross
 	# The venturus bell clears seed 12345 when an offered hold is drafted.
 	if state.shift == Rules.SHIFT_VENTURUS:
 		var venturus_hold = state.draft_options.find("hold")
@@ -487,6 +588,60 @@ static func _best_draft(state) -> int:
 		if visibilium_hold >= 0:
 			return visibilium_hold
 	return best_index
+
+
+static func _mortuos_toll_script() -> Array:
+	return [
+		["surcharge", 1, 0], ["entry_mark", 0, 0], ["entry_mark", 2, 0], ["hold", 1, 0],
+		["entry_mark", 0, 1], ["duty", 2, 1], ["duty", 2, 0], ["hold", 2, 0],
+		["entry_mark", 0, 1], ["entry_mark", 0, 0], ["surcharge", 1, 0], ["duty", 2, 1],
+		["duty", 2, 2], ["surcharge", 1, 1], ["entry_mark", 0, 1], ["entry_mark", 0, 1],
+		["entry_mark", 1, 1], ["entry_mark", 2, 1], ["hold", 2, 0], ["entry_mark", 0, 2],
+		["surcharge", 1, 2], ["duty", 2, 1], ["duty", 2, 2], ["duty", 2, 1],
+		["surcharge", 1, 1], ["entry_mark", 0, 1], ["hold", 2, 0], ["entry_mark", 2, 2],
+		["entry_mark", 0, 0], ["surcharge", 1, 0], ["duty", 2, 0], ["duty", 2, 0],
+		["entry_mark", 0, 0], ["entry_mark", 1, 0], ["exemption", 2, 1],
+	]
+
+
+static func _mortuos_fill_script() -> Array:
+	return [
+		["duty", 2, 0], ["surcharge", 1, 0], ["entry_mark", 0, 0], ["duty", 2, 2],
+		["surcharge", 1, 2], ["entry_mark", 0, 2], ["hold", 2, 1], ["cross_check", 2, 2],
+		["entry_mark", 2, 1], ["entry_mark", 0, 2], ["surcharge", 1, 2], ["duty", 2, 0],
+		["surcharge", 1, 0], ["entry_mark", 0, 0], ["hold", 2, 1], ["entry_mark", 2, 2],
+		["entry_mark", 0, 2], ["surcharge", 1, 2], ["duty", 2, 1], ["exemption", 2, 2],
+		["hold", 1, 1], ["entry_mark", 0, 2], ["duty", 2, 1], ["surcharge", 1, 2],
+		["entry_mark", 0, 2], ["entry_mark", 2, 1], ["cross_check", 2, 2], ["hold", 0, 1],
+		["surcharge", 1, 1], ["duty", 2, 0], ["duty", 2, 1], ["entry_mark", 0, 0],
+		["entry_mark", 1, 0], ["entry_mark", 2, 0], ["exemption", 2, 1],
+	]
+
+
+static func _mortuos_pay_script() -> Array:
+	return [
+		["cross_check", 2, 1], ["hold", 2, 2], ["entry_mark", 0, 2], ["surcharge", 1, 2],
+		["entry_mark", 1, 0], ["entry_mark", 0, 0], ["duty", 2, 0], ["duty", 2, 2],
+		["hold", 0, 2], ["entry_mark", 0, 1], ["surcharge", 1, 1], ["duty", 2, 1],
+		["cross_check", 2, 0], ["entry_mark", 0, 0], ["surcharge", 1, 0], ["duty", 2, 2],
+		["duty", 2, 2], ["surcharge", 1, 0], ["entry_mark", 0, 0], ["entry_mark", 2, 0],
+		["cross_check", 2, 0], ["hold", 2, 2], ["entry_mark", 0, 2], ["surcharge", 1, 2],
+		["duty", 2, 2], ["duty", 2, 0], ["entry_mark", 0, 2], ["hold", 1, 2],
+		["surcharge", 1, 0], ["surcharge", 2, 0], ["entry_mark", 0, 0], ["exemption", 2, 1],
+	]
+
+
+static func _mortuos_blank_script() -> Array:
+	return [
+		["surcharge", 1, 0], ["entry_mark", 0, 0], ["entry_mark", 2, 0], ["entry_mark", 2, 1],
+		["exemption", 0, 2], ["surcharge", 1, 2], ["duty", 2, 2], ["duty", 2, 1],
+		["duty", 2, 1], ["entry_mark", 0, 2], ["hold", 1, 1], ["cross_check", 2, 2],
+		["duty", 2, 2], ["surcharge", 1, 2], ["entry_mark", 0, 2], ["hold", 2, 1],
+		["duty", 2, 1], ["duty", 2, 0], ["surcharge", 1, 1], ["entry_mark", 0, 1],
+		["duty", 2, 0], ["entry_mark", 0, 0], ["exemption", 1, 0], ["cross_check", 2, 1],
+		["hold", 2, 1], ["entry_mark", 0, 2], ["surcharge", 1, 2], ["duty", 2, 2],
+		["duty", 2, 0], ["surcharge", 1, 0], ["entry_mark", 0, 0], ["cross_check", 2, 1],
+	]
 
 
 static func _venturus_toll_script() -> Array:
@@ -1256,7 +1411,7 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		"entry_mark", "ripple":
 			guess = 2
 		"hold":
-			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA or state.shift == Rules.SHIFT_VISIBILIUM or state.shift == Rules.SHIFT_SEPULTUS or state.shift == Rules.SHIFT_CRUCIFIXUS or state.shift == Rules.SHIFT_VENTURUS) and col == int(Rules.traveler(state)["lane"]):
+			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA or state.shift == Rules.SHIFT_VISIBILIUM or state.shift == Rules.SHIFT_SEPULTUS or state.shift == Rules.SHIFT_CRUCIFIXUS or state.shift == Rules.SHIFT_VENTURUS or state.shift == Rules.SHIFT_MORTUOS) and col == int(Rules.traveler(state)["lane"]):
 				guess = 8
 		"visa_dot":
 			guess = 3
