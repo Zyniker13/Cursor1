@@ -1,6 +1,6 @@
 # Night Stamp
 
-A border-desk deckbuilder across one hundred thirty-four nights. Travelers arrive with a written rule. You spend ink to press stamps onto a 3×3 form. The cell matters as much as the card. When the turn ends, the form resolves from the top row downward.
+A border-desk deckbuilder across one hundred thirty-five nights. Travelers arrive with a written rule. You spend ink to press stamps onto a 3×3 form. The cell matters as much as the card. When the turn ends, the form resolves from the top row downward.
 
 This folder is a Godot 4 project. It was built against Godot 4.7.2.
 
@@ -1163,6 +1163,18 @@ Venturus was free as a whole word and as an identifier, and it does not sit insi
 - Vilborg Tysnes, Acanthus Blank, goal 97, column 1, middle exemption. A stamp doubles only when the next cell is empty and the cell sixty places before it is empty. No cell has that earlier cell.
 
 Seed 12345 clears the venturus bell in 123 actions. The header needs 13442 pixels. With the 56-pixel spare, the window is 13498×800.
+
+
+## Expecto bell
+
+Expecto was free as a whole word of the Credo after peccatorum. Et is a word stop and is skipped. Ex is already a night and is not expecto. Peccatorum is night 134. Remissionem is night 133. Gyda Moster, Sigvor Svortland, Hallbjorg Halsnoy, and Ingebjorg Leirvik stay the same travelers with the same rule functions. The goals move to 198, 199, 200, and 201. The columns and exemptions stay as on peccatorum. Patience stays 5. Polisher Toll drops patience by 2 when the filled-cell count is 182 or 185. Gutta Fill and Gutta Blank use the cell one place after and the cell sixty-five places before. Vintage Pay scores +2 once for exactly four corner neighbors and exactly sixty-three side neighbors.
+
+- Gyda Moster, Polisher Toll, goal 198, column 3, top exemption. Patience drops by 2 when one hundred eighty-two or one hundred eighty-five cells are filled.
+- Sigvor Svortland, Gutta Fill, goal 199, column 1, bottom exemption. A stamp doubles only when the next cell is filled and the cell sixty-five places before it is filled.
+- Hallbjorg Halsnoy, Vintage Pay, goal 200, column 2, top exemption. The +2 needs exactly four corner neighbors and exactly sixty-three side neighbors.
+- Ingebjorg Leirvik, Gutta Blank, goal 201, column 2, middle exemption. A stamp doubles only when the next cell is empty and the cell sixty-five places before it is empty.
+
+Seed 12345 clears the expecto bell in EXPECTO_ACTIONS actions. The header needs EXPECTO_HEADER pixels. With the 56-pixel spare, the window is EXPECTO_WINDOW×800.
 
 
 ## Peccatorum bell
