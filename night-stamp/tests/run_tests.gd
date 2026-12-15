@@ -180,6 +180,7 @@ func _init() -> void:
 	test_unigenite_bell_rules()
 	test_filium_bell_rules()
 	test_patre_bell_rules()
+	test_spiritum_bell_rules()
 	test_regni_bell_rules()
 	test_cuius_bell_rules()
 	test_mortuos_bell_rules()
@@ -230,6 +231,7 @@ func _init() -> void:
 	test_unigenite_bell_opens()
 	test_filium_bell_opens()
 	test_patre_bell_opens()
+	test_spiritum_bell_opens()
 	test_regni_bell_opens()
 	test_cuius_bell_opens()
 	test_mortuos_bell_opens()
@@ -343,6 +345,7 @@ func _init() -> void:
 	test_policy_clears_unigenite_bell()
 	test_policy_clears_filium_bell()
 	test_policy_clears_patre_bell()
+	test_policy_clears_spiritum_bell()
 	test_policy_clears_regni_bell()
 	test_policy_clears_cuius_bell()
 	test_policy_clears_mortuos_bell()
@@ -407,6 +410,1863 @@ func fill_marks(state, count: int, exempt_row: int = -1, exempt_col: int = -1) -
 			if not play_named(state, card_id, row, col):
 				return
 			placed += 1
+
+
+func test_spiritum_bell_rules() -> void:
+	check(Rules.SPIRITUM_BELL.size() == 4, "the spiritum bell has four travelers")
+	check(String(Rules.SPIRITUM_BELL[0]["name"]) == "Kirsti Modalen" and String(Rules.SPIRITUM_BELL[0]["form_name"]) == "Rouleau Toll", "Kirsti Modalen brings Rouleau Toll")
+	check(String(Rules.SPIRITUM_BELL[1]["name"]) == "Unni Hareid" and String(Rules.SPIRITUM_BELL[1]["form_name"]) == "Ogee Fill", "Unni Hareid brings Ogee Fill")
+	check(String(Rules.SPIRITUM_BELL[2]["name"]) == "Borghild Stord" and String(Rules.SPIRITUM_BELL[2]["form_name"]) == "Savoy Pay", "Borghild Stord brings Savoy Pay")
+	check(String(Rules.SPIRITUM_BELL[3]["name"]) == "Gunhild Austrheim" and String(Rules.SPIRITUM_BELL[3]["form_name"]) == "Ogee Blank", "Gunhild Austrheim brings Ogee Blank")
+	check(int(Rules.SPIRITUM_BELL[0]["goal"]) == 110 and int(Rules.SPIRITUM_BELL[1]["goal"]) == 111 and int(Rules.SPIRITUM_BELL[2]["goal"]) == 112 and int(Rules.SPIRITUM_BELL[3]["goal"]) == 113, "the spiritum goals are 110, 111, 112, and 113")
+	check(int(Rules.SPIRITUM_BELL[0]["patience"]) == 5 and int(Rules.SPIRITUM_BELL[1]["patience"]) == 5 and int(Rules.SPIRITUM_BELL[2]["patience"]) == 5 and int(Rules.SPIRITUM_BELL[3]["patience"]) == 5, "spiritum patience stays 5")
+	check(int(Rules.SPIRITUM_BELL[0]["lane"]) == 0 and int(Rules.SPIRITUM_BELL[0]["exemption_row"]) == 1, "Kirsti stands in column 1 with a middle exemption")
+	check(int(Rules.SPIRITUM_BELL[1]["lane"]) == 1 and int(Rules.SPIRITUM_BELL[1]["exemption_row"]) == 0, "Unni stands in column 2 with a top exemption")
+	check(int(Rules.SPIRITUM_BELL[2]["lane"]) == 2 and int(Rules.SPIRITUM_BELL[2]["exemption_row"]) == 1, "Borghild stands in column 3 with a middle exemption")
+	check(int(Rules.SPIRITUM_BELL[3]["lane"]) == 2 and int(Rules.SPIRITUM_BELL[3]["exemption_row"]) == 2, "Gunhild stands in column 3 with a bottom exemption")
+	check(String(Rules.MORTUOS_BELL[0]["name"]) == "Gyrid Bomlo" and String(Rules.MORTUOS_BELL[0]["form_name"]) == "Brayer Toll", "Gyrid Bomlo still brings Brayer Toll")
+	check(String(Rules.MORTUOS_BELL[1]["name"]) == "Ragnvor Sagvag" and String(Rules.MORTUOS_BELL[1]["form_name"]) == "Fleuron Fill", "Ragnvor Sagvag still brings Fleuron Fill")
+	check(String(Rules.MORTUOS_BELL[2]["name"]) == "Asny Ropeid" and String(Rules.MORTUOS_BELL[2]["form_name"]) == "Cloisonne Pay", "Asny Ropeid still brings Cloisonne Pay")
+	check(String(Rules.MORTUOS_BELL[3]["name"]) == "Jofrid Jelsa" and String(Rules.MORTUOS_BELL[3]["form_name"]) == "Fleuron Blank", "Jofrid Jelsa still brings Fleuron Blank")
+	check(int(Rules.MORTUOS_BELL[0]["goal"]) == 98 and int(Rules.MORTUOS_BELL[1]["goal"]) == 99 and int(Rules.MORTUOS_BELL[2]["goal"]) == 100 and int(Rules.MORTUOS_BELL[3]["goal"]) == 101, "the mortuos goals stay 98, 99, 100, and 101")
+	check(String(Rules.VENTURUS_BELL[0]["name"]) == "Hildur Valevag" and String(Rules.VENTURUS_BELL[0]["form_name"]) == "Dauber Toll", "Hildur Valevag still brings Dauber Toll")
+	check(String(Rules.VENTURUS_BELL[1]["name"]) == "Ranhild Sveio" and String(Rules.VENTURUS_BELL[1]["form_name"]) == "Acanthus Fill", "Ranhild Sveio still brings Acanthus Fill")
+	check(String(Rules.VENTURUS_BELL[2]["name"]) == "Torgunn Olen" and String(Rules.VENTURUS_BELL[2]["form_name"]) == "Enamel Pay", "Torgunn Olen still brings Enamel Pay")
+	check(String(Rules.VENTURUS_BELL[3]["name"]) == "Vilborg Tysnes" and String(Rules.VENTURUS_BELL[3]["form_name"]) == "Acanthus Blank", "Vilborg Tysnes still brings Acanthus Blank")
+	check(int(Rules.VENTURUS_BELL[0]["goal"]) == 94 and int(Rules.VENTURUS_BELL[1]["goal"]) == 95 and int(Rules.VENTURUS_BELL[2]["goal"]) == 96 and int(Rules.VENTURUS_BELL[3]["goal"]) == 97, "the venturus goals stay 94, 95, 96, and 97")
+	check(String(Rules.CRUCIFIXUS_BELL[0]["name"]) == "Valdis Husnes" and String(Rules.CRUCIFIXUS_BELL[0]["form_name"]) == "Tampon Toll", "Valdis Husnes still brings Tampon Toll")
+	check(String(Rules.CRUCIFIXUS_BELL[1]["name"]) == "Asa Skanevik" and String(Rules.CRUCIFIXUS_BELL[1]["form_name"]) == "Anthemion Fill", "Asa Skanevik still brings Anthemion Fill")
+	check(String(Rules.CRUCIFIXUS_BELL[2]["name"]) == "Sigbjorg Valen" and String(Rules.CRUCIFIXUS_BELL[2]["form_name"]) == "Chasing Pay", "Sigbjorg Valen still brings Chasing Pay")
+	check(String(Rules.CRUCIFIXUS_BELL[3]["name"]) == "Arnfrid Aenes" and String(Rules.CRUCIFIXUS_BELL[3]["form_name"]) == "Anthemion Blank", "Arnfrid Aenes still brings Anthemion Blank")
+	check(int(Rules.CRUCIFIXUS_BELL[0]["goal"]) == 90 and int(Rules.CRUCIFIXUS_BELL[1]["goal"]) == 91 and int(Rules.CRUCIFIXUS_BELL[2]["goal"]) == 92 and int(Rules.CRUCIFIXUS_BELL[3]["goal"]) == 93, "the crucifixus goals stay 90, 91, 92, and 93")
+	check(String(Rules.SEPULTUS_BELL[0]["name"]) == "Gyda Moster" and String(Rules.SEPULTUS_BELL[0]["form_name"]) == "Jigger Toll", "Gyda Moster still brings Jigger Toll")
+	check(String(Rules.SEPULTUS_BELL[1]["name"]) == "Sigvor Svortland" and String(Rules.SEPULTUS_BELL[1]["form_name"]) == "Guilloche Fill", "Sigvor Svortland still brings Guilloche Fill")
+	check(String(Rules.SEPULTUS_BELL[2]["name"]) == "Hallbjorg Halsnoy" and String(Rules.SEPULTUS_BELL[2]["form_name"]) == "Repousse Pay", "Hallbjorg Halsnoy still brings Repousse Pay")
+	check(String(Rules.SEPULTUS_BELL[3]["name"]) == "Ingebjorg Leirvik" and String(Rules.SEPULTUS_BELL[3]["form_name"]) == "Guilloche Blank", "Ingebjorg Leirvik still brings Guilloche Blank")
+	check(int(Rules.SEPULTUS_BELL[0]["goal"]) == 86 and int(Rules.SEPULTUS_BELL[1]["goal"]) == 87 and int(Rules.SEPULTUS_BELL[2]["goal"]) == 88 and int(Rules.SEPULTUS_BELL[3]["goal"]) == 89, "the sepultus goals stay 86, 87, 88, and 89")
+	check(String(Rules.VISIBILIUM_BELL[0]["name"]) == "Olaug Seljestad" and String(Rules.VISIBILIUM_BELL[0]["form_name"]) == "Crible Toll", "Olaug Seljestad still brings Crible Toll")
+	check(String(Rules.VISIBILIUM_BELL[1]["name"]) == "Eiliv Tyssedal" and String(Rules.VISIBILIUM_BELL[1]["form_name"]) == "Fluting Fill", "Eiliv Tyssedal still brings Fluting Fill")
+	check(String(Rules.VISIBILIUM_BELL[2]["name"]) == "Asborg Austevoll" and String(Rules.VISIBILIUM_BELL[2]["form_name"]) == "Granulation Pay", "Asborg Austevoll still brings Granulation Pay")
+	check(String(Rules.VISIBILIUM_BELL[3]["name"]) == "Unnveig Bremnes" and String(Rules.VISIBILIUM_BELL[3]["form_name"]) == "Fluting Blank", "Unnveig Bremnes still brings Fluting Blank")
+	check(String(Rules.PECCATA_BELL[0]["name"]) == "Oline Etne" and String(Rules.PECCATA_BELL[0]["form_name"]) == "Dabber Toll", "Oline Etne still brings Dabber Toll")
+	check(String(Rules.PECCATA_BELL[1]["name"]) == "Asgjerd Vikebygd" and String(Rules.PECCATA_BELL[1]["form_name"]) == "Bolection Fill", "Asgjerd Vikebygd still brings Bolection Fill")
+	check(String(Rules.PECCATA_BELL[2]["name"]) == "Bergit Fjaera" and String(Rules.PECCATA_BELL[2]["form_name"]) == "Niello Pay", "Bergit Fjaera still brings Niello Pay")
+	check(String(Rules.PECCATA_BELL[3]["name"]) == "Torborg Alsaker" and String(Rules.PECCATA_BELL[3]["form_name"]) == "Bolection Blank", "Torborg Alsaker still brings Bolection Blank")
+	check(String(Rules.MUNDI_BELL[0]["name"]) == "Eldbjog Torsnes" and String(Rules.MUNDI_BELL[0]["form_name"]) == "Foulbite Toll", "Eldbjog Torsnes still brings Foulbite Toll")
+	check(String(Rules.MUNDI_BELL[1]["name"]) == "Ane Alvik" and String(Rules.MUNDI_BELL[1]["form_name"]) == "Cable Fill", "Ane Alvik still brings Cable Fill")
+	check(String(Rules.MUNDI_BELL[2]["name"]) == "Helga Vikoy" and String(Rules.MUNDI_BELL[2]["form_name"]) == "Filigree Pay", "Helga Vikoy still brings Filigree Pay")
+	check(String(Rules.MUNDI_BELL[3]["name"]) == "Kirsten Roldal" and String(Rules.MUNDI_BELL[3]["form_name"]) == "Cable Blank", "Kirsten Roldal still brings Cable Blank")
+	check(String(Rules.FACTA_BELL[0]["name"]) == "Jorun Rosendal" and String(Rules.FACTA_BELL[0]["form_name"]) == "Tarlatan Toll", "Jorun Rosendal still brings Tarlatan Toll")
+	check(String(Rules.FACTA_BELL[1]["name"]) == "Astri Herand" and String(Rules.FACTA_BELL[1]["form_name"]) == "Apophyge Fill", "Astri Herand still brings Apophyge Fill")
+	check(String(Rules.FACTA_BELL[2]["name"]) == "Trude Dimmelsvik" and String(Rules.FACTA_BELL[2]["form_name"]) == "Vintage Pay", "Trude Dimmelsvik still brings Vintage Pay")
+	check(String(Rules.FACTA_BELL[3]["name"]) == "Aud Mundheim" and String(Rules.FACTA_BELL[3]["form_name"]) == "Apophyge Blank", "Aud Mundheim still brings Apophyge Blank")
+	check(String(Rules.OMNIA_BELL[0]["name"]) == "Turid Kinsarvik" and String(Rules.OMNIA_BELL[0]["form_name"]) == "Stylus Toll", "Turid Kinsarvik still brings Stylus Toll")
+	check(String(Rules.OMNIA_BELL[1]["name"]) == "Oddlaug Lofthus" and String(Rules.OMNIA_BELL[1]["form_name"]) == "Sima Fill", "Oddlaug Lofthus still brings Sima Fill")
+	check(String(Rules.OMNIA_BELL[2]["name"]) == "Gunnbjorg Utne" and String(Rules.OMNIA_BELL[2]["form_name"]) == "Geometric Pay", "Gunnbjorg Utne still brings Geometric Pay")
+	check(String(Rules.OMNIA_BELL[3]["name"]) == "Hallveig Oystese" and String(Rules.OMNIA_BELL[3]["form_name"]) == "Sima Blank", "Hallveig Oystese still brings Sima Blank")
+	check(String(Rules.SAECULA_BELL[0]["name"]) == "Malfrid Ulvik" and String(Rules.SAECULA_BELL[0]["form_name"]) == "Angle Toll", "Malfrid Ulvik still brings Angle Toll")
+	check(String(Rules.SAECULA_BELL[1]["name"]) == "Ragnfrid Granvin" and String(Rules.SAECULA_BELL[1]["form_name"]) == "Thumb Fill", "Ragnfrid Granvin still brings Thumb Fill")
+	check(String(Rules.SAECULA_BELL[2]["name"]) == "Agot Jondal" and String(Rules.SAECULA_BELL[2]["form_name"]) == "Freeform Pay", "Agot Jondal still brings Freeform Pay")
+	check(String(Rules.SAECULA_BELL[3]["name"]) == "Hallfrid Norheimsund" and String(Rules.SAECULA_BELL[3]["form_name"]) == "Thumb Blank", "Hallfrid Norheimsund still brings Thumb Blank")
+	check(String(Rules.PATRE_BELL[0]["name"]) == "Ingegjerd Undredal" and String(Rules.PATRE_BELL[0]["form_name"]) == "Chisel Toll", "Ingegjerd Undredal still brings Chisel Toll")
+	check(String(Rules.PATRE_BELL[1]["name"]) == "Yngvild Eidfjord" and String(Rules.PATRE_BELL[1]["form_name"]) == "Staff Fill", "Yngvild Eidfjord still brings Staff Fill")
+	check(String(Rules.PATRE_BELL[2]["name"]) == "Froydis Ullensvang" and String(Rules.PATRE_BELL[2]["form_name"]) == "Swirl Pay", "Froydis Ullensvang still brings Swirl Pay")
+	check(String(Rules.PATRE_BELL[3]["name"]) == "Gudrid Odda" and String(Rules.PATRE_BELL[3]["form_name"]) == "Staff Blank", "Gudrid Odda still brings Staff Blank")
+	check(String(Rules.FILIUM_BELL[0]["name"]) == "Dagfrid Hoyanger" and String(Rules.FILIUM_BELL[0]["form_name"]) == "Liner Toll", "Dagfrid Hoyanger still brings Liner Toll")
+	check(String(Rules.FILIUM_BELL[1]["name"]) == "Eydis Leikanger" and String(Rules.FILIUM_BELL[1]["form_name"]) == "Billet Fill", "Eydis Leikanger still brings Billet Fill")
+	check(String(Rules.FILIUM_BELL[2]["name"]) == "Hallgjerd Aurland" and String(Rules.FILIUM_BELL[2]["form_name"]) == "Bypass Pay", "Hallgjerd Aurland still brings Bypass Pay")
+	check(String(Rules.FILIUM_BELL[3]["name"]) == "Herborg Laerdal" and String(Rules.FILIUM_BELL[3]["form_name"]) == "Billet Blank", "Herborg Laerdal still brings Billet Blank")
+	check(String(Rules.UNIGENITE_BELL[0]["name"]) == "Gudbjorg Arna" and String(Rules.UNIGENITE_BELL[0]["form_name"]) == "Stitch Toll", "Gudbjorg Arna still brings Stitch Toll")
+	check(String(Rules.UNIGENITE_BELL[1]["name"]) == "Solvi Radoy" and String(Rules.UNIGENITE_BELL[1]["form_name"]) == "Reglet Fill", "Solvi Radoy still brings Reglet Fill")
+	check(String(Rules.UNIGENITE_BELL[2]["name"]) == "Alvdis Eivindvik" and String(Rules.UNIGENITE_BELL[2]["form_name"]) == "Invisible Pay", "Alvdis Eivindvik still brings Invisible Pay")
+	check(String(Rules.UNIGENITE_BELL[3]["name"]) == "Audgunn Hyllestad" and String(Rules.UNIGENITE_BELL[3]["form_name"]) == "Reglet Blank", "Audgunn Hyllestad still brings Reglet Blank")
+	check(String(Rules.PROPTER_BELL[0]["name"]) == "Sylvi Aksdal" and String(Rules.PROPTER_BELL[0]["form_name"]) == "Threader Toll", "Sylvi Aksdal still brings Threader Toll")
+	check(String(Rules.PROPTER_BELL[1]["name"]) == "Ranveig Skjold" and String(Rules.PROPTER_BELL[1]["form_name"]) == "Baguette Fill", "Ranveig Skjold still brings Baguette Fill")
+	check(String(Rules.PROPTER_BELL[2]["name"]) == "Mildrid Os" and String(Rules.PROPTER_BELL[2]["form_name"]) == "Tube Pay", "Mildrid Os still brings Tube Pay")
+	check(String(Rules.PROPTER_BELL[3]["name"]) == "Modgunn Osteroy" and String(Rules.PROPTER_BELL[3]["form_name"]) == "Baguette Blank", "Modgunn Osteroy still brings Baguette Blank")
+	check(String(Rules.GLORIFICAMUS_BELL[0]["name"]) == "Solfrid Eikrem" and String(Rules.GLORIFICAMUS_BELL[0]["form_name"]) == "Wriggler Toll", "Solfrid Eikrem still brings Wriggler Toll")
+	check(String(Rules.GLORIFICAMUS_BELL[1]["name"]) == "Asbjorg Litlabo" and String(Rules.GLORIFICAMUS_BELL[1]["form_name"]) == "Taenia Fill", "Asbjorg Litlabo still brings Taenia Fill")
+	check(String(Rules.GLORIFICAMUS_BELL[2]["name"]) == "Audhild Seim" and String(Rules.GLORIFICAMUS_BELL[2]["form_name"]) == "Coronet Pay", "Audhild Seim still brings Coronet Pay")
+	check(String(Rules.GLORIFICAMUS_BELL[3]["name"]) == "Oddbjorg Fitjar" and String(Rules.GLORIFICAMUS_BELL[3]["form_name"]) == "Taenia Blank", "Oddbjorg Fitjar still brings Taenia Blank")
+	check(String(Rules.ADORAMUS_BELL[0]["name"]) == "Eldrid Fimland" and String(Rules.ADORAMUS_BELL[0]["form_name"]) == "Florentine Toll", "Eldrid Fimland still brings Florentine Toll")
+	check(String(Rules.ADORAMUS_BELL[1]["name"]) == "Haldis Hustad" and String(Rules.ADORAMUS_BELL[1]["form_name"]) == "Necking Fill", "Haldis Hustad still brings Necking Fill")
+	check(String(Rules.ADORAMUS_BELL[2]["name"]) == "Kristiane Lote" and String(Rules.ADORAMUS_BELL[2]["form_name"]) == "Fishtail Pay", "Kristiane Lote still brings Fishtail Pay")
+	check(String(Rules.ADORAMUS_BELL[3]["name"]) == "Alvhild Skage" and String(Rules.ADORAMUS_BELL[3]["form_name"]) == "Necking Blank", "Alvhild Skage still brings Necking Blank")
+	check(String(Rules.HOMINIBUS_BELL[0]["name"]) == "Otelie Ulleland" and String(Rules.HOMINIBUS_BELL[0]["form_name"]) == "Bullsticker Toll", "Otelie Ulleland still brings Bullsticker Toll")
+	check(String(Rules.HOMINIBUS_BELL[1]["name"]) == "Pernille Vassenden" and String(Rules.HOMINIBUS_BELL[1]["form_name"]) == "Listel Fill", "Pernille Vassenden still brings Listel Fill")
+	check(String(Rules.HOMINIBUS_BELL[2]["name"]) == "Renate Wiken" and String(Rules.HOMINIBUS_BELL[2]["form_name"]) == "Martini Pay", "Renate Wiken still brings Martini Pay")
+	check(String(Rules.HOMINIBUS_BELL[3]["name"]) == "Dagrun Egge" and String(Rules.HOMINIBUS_BELL[3]["form_name"]) == "Listel Blank", "Dagrun Egge still brings Listel Blank")
+	check(String(Rules.TERRA_BELL[0]["name"]) == "Cecilie Grimstad" and String(Rules.TERRA_BELL[0]["form_name"]) == "Knife Toll", "Cecilie Grimstad still brings Knife Toll")
+	check(String(Rules.TERRA_BELL[1]["name"]) == "Gro Lervik" and String(Rules.TERRA_BELL[1]["form_name"]) == "Annulet Fill", "Gro Lervik still brings Annulet Fill")
+	check(String(Rules.TERRA_BELL[2]["name"]) == "Lene Ramsvik" and String(Rules.TERRA_BELL[2]["form_name"]) == "Buttercup Pay", "Lene Ramsvik still brings Buttercup Pay")
+	check(String(Rules.TERRA_BELL[3]["name"]) == "Mille Skaale" and String(Rules.TERRA_BELL[3]["form_name"]) == "Annulet Blank", "Mille Skaale still brings Annulet Blank")
+	check(String(Rules.SUNT_BELL[0]["name"]) == "Hjordis Melhus" and String(Rules.SUNT_BELL[0]["form_name"]) == "Elliptical Toll", "Hjordis Melhus still brings Elliptical Toll")
+	check(String(Rules.SUNT_BELL[1]["name"]) == "Lovise Okland" and String(Rules.SUNT_BELL[1]["form_name"]) == "Echinus Fill", "Lovise Okland still brings Echinus Fill")
+	check(String(Rules.SUNT_BELL[2]["name"]) == "Nanna Sandal" and String(Rules.SUNT_BELL[2]["form_name"]) == "Illusion Pay", "Nanna Sandal still brings Illusion Pay")
+	check(String(Rules.SUNT_BELL[3]["name"]) == "Tora Wergeland" and String(Rules.SUNT_BELL[3]["form_name"]) == "Echinus Blank", "Tora Wergeland still brings Echinus Blank")
+	check(String(Rules.PLENI_BELL[0]["name"]) == "Dagny Toft" and String(Rules.PLENI_BELL[0]["form_name"]) == "Lining Toll", "Dagny Toft still brings Lining Toll")
+	check(String(Rules.PLENI_BELL[1]["name"]) == "Goro Ulvestad" and String(Rules.PLENI_BELL[1]["form_name"]) == "Abacus Fill", "Goro Ulvestad still brings Abacus Fill")
+	check(String(Rules.PLENI_BELL[2]["name"]) == "Nina Vestby" and String(Rules.PLENI_BELL[2]["form_name"]) == "Gypsy Pay", "Nina Vestby still brings Gypsy Pay")
+	check(String(Rules.PLENI_BELL[3]["name"]) == "Bente Aamot" and String(Rules.PLENI_BELL[3]["form_name"]) == "Abacus Blank", "Bente Aamot still brings Abacus Blank")
+	check(String(Rules.EXCELSIS_BELL[0]["name"]) == "Laila Oftedal" and String(Rules.EXCELSIS_BELL[0]["form_name"]) == "Spitsticker Toll", "Laila Oftedal still brings Spitsticker Toll")
+	check(String(Rules.EXCELSIS_BELL[1]["name"]) == "Mona Paus" and String(Rules.EXCELSIS_BELL[1]["form_name"]) == "Archivolt Fill", "Mona Paus still brings Archivolt Fill")
+	check(String(Rules.EXCELSIS_BELL[2]["name"]) == "Vibeke Qvam" and String(Rules.EXCELSIS_BELL[2]["form_name"]) == "Solitaire Pay", "Vibeke Qvam still brings Solitaire Pay")
+	check(String(Rules.EXCELSIS_BELL[3]["name"]) == "Wenche Ringstad" and String(Rules.EXCELSIS_BELL[3]["form_name"]) == "Archivolt Blank", "Wenche Ringstad still brings Archivolt Blank")
+	check(String(Rules.SABAOTH_BELL[0]["name"]) == "Marthe Gravdal" and String(Rules.SABAOTH_BELL[0]["form_name"]) == "Onglette Toll", "Marthe Gravdal still brings Onglette Toll")
+	check(String(Rules.SABAOTH_BELL[1]["name"]) == "Kristin Hestnes" and String(Rules.SABAOTH_BELL[1]["form_name"]) == "Architrave Fill", "Kristin Hestnes still brings Architrave Fill")
+	check(String(Rules.SABAOTH_BELL[2]["name"]) == "Synnove Langeland" and String(Rules.SABAOTH_BELL[2]["form_name"]) == "Cathedral Pay", "Synnove Langeland still brings Cathedral Pay")
+	check(String(Rules.SABAOTH_BELL[3]["name"]) == "Gudny Nordli" and String(Rules.SABAOTH_BELL[3]["form_name"]) == "Architrave Blank", "Gudny Nordli still brings Architrave Blank")
+	check(String(Rules.DEO_BELL[0]["name"]) == "Oddny Hovden" and String(Rules.DEO_BELL[0]["form_name"]) == "Mattoir Toll", "Oddny Hovden still brings Mattoir Toll")
+	check(String(Rules.DEO_BELL[1]["name"]) == "Gerd Brenden" and String(Rules.DEO_BELL[1]["form_name"]) == "Impost Fill", "Gerd Brenden still brings Impost Fill")
+	check(String(Rules.DEO_BELL[2]["name"]) == "Malin Krogh" and String(Rules.DEO_BELL[2]["form_name"]) == "Tension Pay", "Malin Krogh still brings Tension Pay")
+	check(String(Rules.DEO_BELL[3]["name"]) == "Ronja Fossli" and String(Rules.DEO_BELL[3]["form_name"]) == "Impost Blank", "Ronja Fossli still brings Impost Blank")
+	check(String(Rules.HOSANNA_BELL[0]["name"]) == "Anita Kleiven" and String(Rules.HOSANNA_BELL[0]["form_name"]) == "Lozenge Toll", "Anita Kleiven still brings Lozenge Toll")
+	check(String(Rules.HOSANNA_BELL[1]["name"]) == "Jorid Runde" and String(Rules.HOSANNA_BELL[1]["form_name"]) == "Threshold Fill", "Jorid Runde still brings Threshold Fill")
+	check(String(Rules.HOSANNA_BELL[2]["name"]) == "Camilla Melbye" and String(Rules.HOSANNA_BELL[2]["form_name"]) == "Cluster Pay", "Camilla Melbye still brings Cluster Pay")
+	check(String(Rules.HOSANNA_BELL[3]["name"]) == "Heidi Stokke" and String(Rules.HOSANNA_BELL[3]["form_name"]) == "Threshold Blank", "Heidi Stokke still brings Threshold Blank")
+	check(String(Rules.ALLELUIA_BELL[0]["name"]) == "Tonje Ellingsen" and String(Rules.ALLELUIA_BELL[0]["form_name"]) == "Echoppe Toll", "Tonje Ellingsen still brings Echoppe Toll")
+	check(String(Rules.ALLELUIA_BELL[1]["name"]) == "Guri Hovland" and String(Rules.ALLELUIA_BELL[1]["form_name"]) == "Cill Fill", "Guri Hovland still brings Cill Fill")
+	check(String(Rules.ALLELUIA_BELL[2]["name"]) == "Hege Engen" and String(Rules.ALLELUIA_BELL[2]["form_name"]) == "Tiffany Pay", "Hege Engen still brings Tiffany Pay")
+	check(String(Rules.ALLELUIA_BELL[3]["name"]) == "Kine Myklebust" and String(Rules.ALLELUIA_BELL[3]["form_name"]) == "Cill Blank", "Kine Myklebust still brings Cill Blank")
+	check(String(Rules.DOMINUS_BELL[0]["name"]) == "Valborg Evjen" and String(Rules.DOMINUS_BELL[0]["form_name"]) == "Needle Toll", "Valborg Evjen still brings Needle Toll")
+	check(String(Rules.DOMINUS_BELL[1]["name"]) == "Arnhild Odegard" and String(Rules.DOMINUS_BELL[1]["form_name"]) == "Larmier Fill", "Arnhild Odegard still brings Larmier Fill")
+	check(String(Rules.DOMINUS_BELL[2]["name"]) == "Mette Berntsen" and String(Rules.DOMINUS_BELL[2]["form_name"]) == "Basket Pay", "Mette Berntsen still brings Basket Pay")
+	check(String(Rules.DOMINUS_BELL[3]["name"]) == "Eldbjorg Sandvik" and String(Rules.DOMINUS_BELL[3]["form_name"]) == "Larmier Blank", "Eldbjorg Sandvik still brings Larmier Blank")
+	check(String(Rules.GRATIAS_BELL[0]["name"]) == "Gudveig Haaland" and String(Rules.GRATIAS_BELL[0]["form_name"]) == "Scraper Toll", "Gudveig Haaland still brings Scraper Toll")
+	check(String(Rules.GRATIAS_BELL[1]["name"]) == "Hallvard Andresen" and String(Rules.GRATIAS_BELL[1]["form_name"]) == "Throat Fill", "Hallvard Andresen still brings Throat Fill")
+	check(String(Rules.GRATIAS_BELL[2]["name"]) == "Asmund Kristoffersen" and String(Rules.GRATIAS_BELL[2]["form_name"]) == "Halo Pay", "Asmund Kristoffersen still brings Halo Pay")
+	check(String(Rules.GRATIAS_BELL[3]["name"]) == "Snefrid Sivertsen" and String(Rules.GRATIAS_BELL[3]["form_name"]) == "Throat Blank", "Snefrid Sivertsen still brings Throat Blank")
+	check(String(Rules.OREMUS_BELL[0]["name"]) == "Norunn Kristiansen" and String(Rules.OREMUS_BELL[0]["form_name"]) == "Burnisher Toll", "Norunn Kristiansen still brings Burnisher Toll")
+	check(String(Rules.OREMUS_BELL[1]["name"]) == "Oddrun Gulbrandsen" and String(Rules.OREMUS_BELL[1]["form_name"]) == "Hood Fill", "Oddrun Gulbrandsen still brings Hood Fill")
+	check(String(Rules.OREMUS_BELL[2]["name"]) == "Signy Lien" and String(Rules.OREMUS_BELL[2]["form_name"]) == "Pave Pay", "Signy Lien still brings Pave Pay")
+	check(String(Rules.OREMUS_BELL[3]["name"]) == "Torhild Birkeland" and String(Rules.OREMUS_BELL[3]["form_name"]) == "Hood Blank", "Torhild Birkeland still brings Hood Blank")
+	check(String(Rules.BENEDICAMUS_BELL[0]["name"]) == "Gunvor Iversen" and String(Rules.BENEDICAMUS_BELL[0]["form_name"]) == "Rocker Toll", "Gunvor Iversen still brings Rocker Toll")
+	check(String(Rules.BENEDICAMUS_BELL[1]["name"]) == "Ingvild Thorsen" and String(Rules.BENEDICAMUS_BELL[1]["form_name"]) == "Beak Fill", "Ingvild Thorsen still brings Beak Fill")
+	check(String(Rules.BENEDICAMUS_BELL[2]["name"]) == "Herdis Arnesen" and String(Rules.BENEDICAMUS_BELL[2]["form_name"]) == "Millegrain Pay", "Herdis Arnesen still brings Millegrain Pay")
+	check(String(Rules.BENEDICAMUS_BELL[3]["name"]) == "Vigdis Antonsen" and String(Rules.BENEDICAMUS_BELL[3]["form_name"]) == "Beak Blank", "Vigdis Antonsen still brings Beak Blank")
+	check(String(Rules.ITE_BELL[0]["name"]) == "Ashild Jacobsen" and String(Rules.ITE_BELL[0]["form_name"]) == "Sugarlift Toll", "Ashild Jacobsen still brings Sugarlift Toll")
+	check(String(Rules.ITE_BELL[1]["name"]) == "Gjertrud Tangen" and String(Rules.ITE_BELL[1]["form_name"]) == "Drip Fill", "Gjertrud Tangen still brings Drip Fill")
+	check(String(Rules.ITE_BELL[2]["name"]) == "Alfhild Svendsen" and String(Rules.ITE_BELL[2]["form_name"]) == "Gallery Pay", "Alfhild Svendsen still brings Gallery Pay")
+	check(String(Rules.ITE_BELL[3]["name"]) == "Rannveig Gundersen" and String(Rules.ITE_BELL[3]["form_name"]) == "Drip Blank", "Rannveig Gundersen still brings Drip Blank")
+	check(String(Rules.PAX_BELL[0]["name"]) == "Asbjorn Karlsen" and String(Rules.PAX_BELL[0]["form_name"]) == "Spitbite Toll", "Asbjorn Karlsen still brings Spitbite Toll")
+	check(String(Rules.PAX_BELL[1]["name"]) == "Oddveig Sather" and String(Rules.PAX_BELL[1]["form_name"]) == "Soffit Fill", "Oddveig Sather still brings Soffit Fill")
+	check(String(Rules.PAX_BELL[2]["name"]) == "Torbjorg Wold" and String(Rules.PAX_BELL[2]["form_name"]) == "Bail Pay", "Torbjorg Wold still brings Bail Pay")
+	check(String(Rules.PAX_BELL[3]["name"]) == "Magnhild Amundsen" and String(Rules.PAX_BELL[3]["form_name"]) == "Soffit Blank", "Magnhild Amundsen still brings Soffit Blank")
+	check(String(Rules.CREDO_BELL[0]["name"]) == "Kjell Opdal" and String(Rules.CREDO_BELL[0]["form_name"]) == "Softground Toll", "Kjell Opdal still brings Softground Toll")
+	check(String(Rules.CREDO_BELL[1]["name"]) == "Bergljot Reiten" and String(Rules.CREDO_BELL[1]["form_name"]) == "Fascia Fill", "Bergljot Reiten still brings Fascia Fill")
+	check(String(Rules.CREDO_BELL[2]["name"]) == "Svanhild Skaar" and String(Rules.CREDO_BELL[2]["form_name"]) == "Claw Pay", "Svanhild Skaar still brings Claw Pay")
+	check(String(Rules.CREDO_BELL[3]["name"]) == "Olga Pedersen" and String(Rules.CREDO_BELL[3]["form_name"]) == "Fascia Blank", "Olga Pedersen still brings Fascia Blank")
+	check(String(Rules.GLORIA_BELL[0]["name"]) == "Borgny Haugland" and String(Rules.GLORIA_BELL[0]["form_name"]) == "Etching Toll", "Borgny Haugland still brings Etching Toll")
+	check(String(Rules.GLORIA_BELL[1]["name"]) == "Torunn Berglund" and String(Rules.GLORIA_BELL[1]["form_name"]) == "Cyma Fill", "Torunn Berglund still brings Cyma Fill")
+	check(String(Rules.GLORIA_BELL[2]["name"]) == "Halldis Solvang" and String(Rules.GLORIA_BELL[2]["form_name"]) == "Prong Pay", "Halldis Solvang still brings Prong Pay")
+	check(String(Rules.GLORIA_BELL[3]["name"]) == "Gudrun Helle" and String(Rules.GLORIA_BELL[3]["form_name"]) == "Cyma Blank", "Gudrun Helle still brings Cyma Blank")
+	check(String(Rules.KYRIE_BELL[0]["name"]) == "Tordis Skoglund" and String(Rules.KYRIE_BELL[0]["form_name"]) == "Crayon Toll", "Tordis Skoglund still brings Crayon Toll")
+	check(String(Rules.KYRIE_BELL[1]["name"]) == "Aslaug Borge" and String(Rules.KYRIE_BELL[1]["form_name"]) == "Bead Fill", "Aslaug Borge still brings Bead Fill")
+	check(String(Rules.KYRIE_BELL[2]["name"]) == "Ingunn Paulsen" and String(Rules.KYRIE_BELL[2]["form_name"]) == "Chaton Pay", "Ingunn Paulsen still brings Chaton Pay")
+	check(String(Rules.KYRIE_BELL[3]["name"]) == "Jorunn Fjeldstad" and String(Rules.KYRIE_BELL[3]["form_name"]) == "Bead Blank", "Jorunn Fjeldstad still brings Bead Blank")
+	check(String(Rules.AGNUS_BELL[0]["name"]) == "Ragnhild Orvik" and String(Rules.AGNUS_BELL[0]["form_name"]) == "Roulette Toll", "Ragnhild Orvik still brings Roulette Toll")
+	check(String(Rules.AGNUS_BELL[1]["name"]) == "Sigrun Tveit" and String(Rules.AGNUS_BELL[1]["form_name"]) == "Corona Fill", "Sigrun Tveit still brings Corona Fill")
+	check(String(Rules.AGNUS_BELL[2]["name"]) == "Gunnhild Hjelle" and String(Rules.AGNUS_BELL[2]["form_name"]) == "Bezel Pay", "Gunnhild Hjelle still brings Bezel Pay")
+	check(String(Rules.AGNUS_BELL[3]["name"]) == "Reidun Knutsen" and String(Rules.AGNUS_BELL[3]["form_name"]) == "Corona Blank", "Reidun Knutsen still brings Corona Blank")
+	check(String(Rules.BENEDICTUS_BELL[0]["name"]) == "Idun Klepp" and String(Rules.BENEDICTUS_BELL[0]["form_name"]) == "Stipple Toll", "Idun Klepp still brings Stipple Toll")
+	check(String(Rules.BENEDICTUS_BELL[1]["name"]) == "Unni Johansen" and String(Rules.BENEDICTUS_BELL[1]["form_name"]) == "Cavetto Fill", "Unni Johansen still brings Cavetto Fill")
+	check(String(Rules.BENEDICTUS_BELL[2]["name"]) == "Torill Larsen" and String(Rules.BENEDICTUS_BELL[2]["form_name"]) == "Collet Pay", "Torill Larsen still brings Collet Pay")
+	check(String(Rules.BENEDICTUS_BELL[3]["name"]) == "Berit Andersen" and String(Rules.BENEDICTUS_BELL[3]["form_name"]) == "Cavetto Blank", "Berit Andersen still brings Cavetto Blank")
+	check(String(Rules.SANCTUS_BELL[0]["name"]) == "Borghild Skar" and String(Rules.SANCTUS_BELL[0]["form_name"]) == "Aquatint Toll", "Borghild Skar still brings Aquatint Toll")
+	check(String(Rules.SANCTUS_BELL[1]["name"]) == "Petter Vinje" and String(Rules.SANCTUS_BELL[1]["form_name"]) == "Ovolo Fill", "Petter Vinje still brings Ovolo Fill")
+	check(String(Rules.SANCTUS_BELL[2]["name"]) == "Aase Riise" and String(Rules.SANCTUS_BELL[2]["form_name"]) == "Bushing Pay", "Aase Riise still brings Bushing Pay")
+	check(String(Rules.SANCTUS_BELL[3]["name"]) == "Harald Sund" and String(Rules.SANCTUS_BELL[3]["form_name"]) == "Ovolo Blank", "Harald Sund still brings Ovolo Blank")
+	check(String(Rules.COMMUNION_BELL[0]["name"]) == "Marit Holme" and String(Rules.COMMUNION_BELL[0]["form_name"]) == "Mezzotint Toll", "Marit Holme still brings Mezzotint Toll")
+	check(String(Rules.COMMUNION_BELL[1]["name"]) == "Trond Kvam" and String(Rules.COMMUNION_BELL[1]["form_name"]) == "Splay Fill", "Trond Kvam still brings Splay Fill")
+	check(String(Rules.COMMUNION_BELL[2]["name"]) == "Synne Groven" and String(Rules.COMMUNION_BELL[2]["form_name"]) == "Thimble Pay", "Synne Groven still brings Thimble Pay")
+	check(String(Rules.COMMUNION_BELL[3]["name"]) == "Dag Loken" and String(Rules.COMMUNION_BELL[3]["form_name"]) == "Splay Blank", "Dag Loken still brings Splay Blank")
+	check(String(Rules.OFFERTORY_BELL[0]["name"]) == "Anders Fjell" and String(Rules.OFFERTORY_BELL[0]["form_name"]) == "Drypoint Toll", "Anders Fjell still brings Drypoint Toll")
+	check(String(Rules.OFFERTORY_BELL[1]["name"]) == "Elise Myhre" and String(Rules.OFFERTORY_BELL[1]["form_name"]) == "Fillet Fill", "Elise Myhre still brings Fillet Fill")
+	check(String(Rules.OFFERTORY_BELL[2]["name"]) == "Johan Saether" and String(Rules.OFFERTORY_BELL[2]["form_name"]) == "Ferrule Pay", "Johan Saether still brings Ferrule Pay")
+	check(String(Rules.OFFERTORY_BELL[3]["name"]) == "Randi Evensen" and String(Rules.OFFERTORY_BELL[3]["form_name"]) == "Fillet Blank", "Randi Evensen still brings Fillet Blank")
+	check(String(Rules.SEQUENCE_BELL[0]["name"]) == "Odin Brevik" and String(Rules.SEQUENCE_BELL[0]["form_name"]) == "Burin Toll", "Odin Brevik still brings Burin Toll")
+	check(String(Rules.SEQUENCE_BELL[1]["name"]) == "Mia Fosse" and String(Rules.SEQUENCE_BELL[1]["form_name"]) == "Arris Fill", "Mia Fosse still brings Arris Fill")
+	check(String(Rules.SEQUENCE_BELL[2]["name"]) == "Kasper Berge" and String(Rules.SEQUENCE_BELL[2]["form_name"]) == "Rove Pay", "Kasper Berge still brings Rove Pay")
+	check(String(Rules.SEQUENCE_BELL[3]["name"]) == "Inger Halvorsen" and String(Rules.SEQUENCE_BELL[3]["form_name"]) == "Arris Blank", "Inger Halvorsen still brings Arris Blank")
+	check(String(Rules.RESPONSORY_BELL[0]["name"]) == "Sverre Eng" and String(Rules.RESPONSORY_BELL[0]["form_name"]) == "Scorper Toll", "Sverre Eng still brings Scorper Toll")
+	check(String(Rules.RESPONSORY_BELL[1]["name"]) == "Live Ask" and String(Rules.RESPONSORY_BELL[1]["form_name"]) == "Quirk Fill", "Live Ask still brings Quirk Fill")
+	check(String(Rules.RESPONSORY_BELL[2]["name"]) == "Tobias Nygard" and String(Rules.RESPONSORY_BELL[2]["form_name"]) == "Grommet Pay", "Tobias Nygard still brings Grommet Pay")
+	check(String(Rules.RESPONSORY_BELL[3]["name"]) == "Mikkel Brekke" and String(Rules.RESPONSORY_BELL[3]["form_name"]) == "Quirk Blank", "Mikkel Brekke still brings Quirk Blank")
+	check(String(Rules.TRACT_BELL[0]["name"]) == "Trygve Viken" and String(Rules.TRACT_BELL[0]["form_name"]) == "Graver Toll", "Trygve Viken still brings Graver Toll")
+	check(String(Rules.TRACT_BELL[1]["name"]) == "Sofie Haug" and String(Rules.TRACT_BELL[1]["form_name"]) == "Feather Fill", "Sofie Haug still brings Feather Fill")
+	check(String(Rules.TRACT_BELL[2]["name"]) == "Emma Skei" and String(Rules.TRACT_BELL[2]["form_name"]) == "Staple Pay", "Emma Skei still brings Staple Pay")
+	check(String(Rules.TRACT_BELL[3]["name"]) == "Joakim Strom" and String(Rules.TRACT_BELL[3]["form_name"]) == "Feather Blank", "Joakim Strom still brings Feather Blank")
+	check(String(Rules.GRADUAL_BELL[0]["name"]) == "Kjetil Fjeld" and String(Rules.GRADUAL_BELL[0]["form_name"]) == "Scribe Toll", "Kjetil Fjeld still brings Scribe Toll")
+	check(String(Rules.GRADUAL_BELL[1]["name"]) == "Ingeborg Dal" and String(Rules.GRADUAL_BELL[1]["form_name"]) == "Plow Fill", "Ingeborg Dal still brings Plow Fill")
+	check(String(Rules.GRADUAL_BELL[2]["name"]) == "Simen Roe" and String(Rules.GRADUAL_BELL[2]["form_name"]) == "Lag Pay", "Simen Roe still brings Lag Pay")
+	check(String(Rules.GRADUAL_BELL[3]["name"]) == "Hedvig Qvale" and String(Rules.GRADUAL_BELL[3]["form_name"]) == "Plow Blank", "Hedvig Qvale still brings Plow Blank")
+	check(String(Rules.INTROIT_BELL[0]["name"]) == "Eirik Ostby" and String(Rules.INTROIT_BELL[0]["form_name"]) == "Prick Toll", "Eirik Ostby still brings Prick Toll")
+	check(String(Rules.INTROIT_BELL[1]["name"]) == "Vetle Aune" and String(Rules.INTROIT_BELL[1]["form_name"]) == "Dado Fill", "Vetle Aune still brings Dado Fill")
+	check(String(Rules.INTROIT_BELL[2]["name"]) == "Marte Bergstrom" and String(Rules.INTROIT_BELL[2]["form_name"]) == "Screw Pay", "Marte Bergstrom still brings Screw Pay")
+	check(String(Rules.INTROIT_BELL[3]["name"]) == "Henrik Lievik" and String(Rules.INTROIT_BELL[3]["form_name"]) == "Dado Blank", "Henrik Lievik still brings Dado Blank")
+	check(String(Rules.ANTIPHON_BELL[0]["name"]) == "Ivar Bye" and String(Rules.ANTIPHON_BELL[0]["form_name"]) == "Punch Toll", "Ivar Bye still brings Punch Toll")
+	check(String(Rules.ANTIPHON_BELL[1]["name"]) == "Sindre Aas" and String(Rules.ANTIPHON_BELL[1]["form_name"]) == "Rebate Fill", "Sindre Aas still brings Rebate Fill")
+	check(String(Rules.ANTIPHON_BELL[2]["name"]) == "Tuva Dalen" and String(Rules.ANTIPHON_BELL[2]["form_name"]) == "Nut Pay", "Tuva Dalen still brings Nut Pay")
+	check(String(Rules.ANTIPHON_BELL[3]["name"]) == "Aksel Bergum" and String(Rules.ANTIPHON_BELL[3]["form_name"]) == "Rebate Blank", "Aksel Bergum still brings Rebate Blank")
+	check(String(Rules.REQUIEM_BELL[0]["name"]) == "Tor Eik" and String(Rules.REQUIEM_BELL[0]["form_name"]) == "Die Toll", "Tor Eik still brings Die Toll")
+	check(String(Rules.REQUIEM_BELL[1]["name"]) == "Njal Vold" and String(Rules.REQUIEM_BELL[1]["form_name"]) == "Chase Fill", "Njal Vold still brings Chase Fill")
+	check(String(Rules.REQUIEM_BELL[2]["name"]) == "Vilde Lie" and String(Rules.REQUIEM_BELL[2]["form_name"]) == "Washer Pay", "Vilde Lie still brings Washer Pay")
+	check(String(Rules.REQUIEM_BELL[3]["name"]) == "Rasmus Rye" and String(Rules.REQUIEM_BELL[3]["form_name"]) == "Chase Blank", "Rasmus Rye still brings Chase Blank")
+	check(String(Rules.DIRGE_BELL[0]["form_name"]) == "Tap Toll" and String(Rules.OCTAVE_BELL[0]["form_name"]) == "Bit Toll" and String(Rules.VIGIL_BELL[0]["form_name"]) == "Awl Toll" and String(Rules.SEXT_BELL[0]["form_name"]) == "Auger Toll", "Tap, Bit, Awl, and Auger stay in place")
+	check(Rules._is_rouleau_count(178) and Rules._is_rouleau_count(181), "Rouleau Toll drops when the filled-cell count is 178 or 181")
+	check(not Rules._is_rouleau_count(166) and not Rules._is_rouleau_count(169), "one hundred seventy and one hundred seventy-three do not drop for Rouleau Toll")
+	check(Rules._is_brayer_count(166) and Rules._is_brayer_count(169) and not Rules._is_rouleau_count(166), "Brayer Toll still drops on one hundred seventy and one hundred seventy-three")
+	check(not Rules._is_brayer_count(170) and not Rules._is_brayer_count(173), "one hundred seventy-four and one hundred seventy-four-seven do not drop for Brayer Toll")
+	check(not Rules._is_rouleau_count(162) and not Rules._is_rouleau_count(165), "one hundred sixty-four and one hundred sixty-five do not drop for Rouleau Toll")
+	check(Rules._is_dauber_count(162) and Rules._is_dauber_count(165) and not Rules._is_rouleau_count(162), "Dauber Toll still drops on one hundred sixty-four and one hundred sixty-five")
+	check(not Rules._is_dauber_count(166) and not Rules._is_dauber_count(169), "one hundred seventy and one hundred seventy-three do not drop for Dauber Toll")
+	check(not Rules._is_rouleau_count(158) and not Rules._is_rouleau_count(161), "one hundred fifty-eight and one hundred sixty-one do not drop for Rouleau Toll")
+	check(Rules._is_tampon_count(158) and Rules._is_tampon_count(161) and not Rules._is_rouleau_count(158), "Tampon Toll still drops on one hundred fifty-eight and one hundred sixty-one")
+	check(not Rules._is_tampon_count(162) and not Rules._is_tampon_count(165), "one hundred sixty-four and one hundred sixty-five do not drop for Tampon Toll")
+	check(Rules._is_jigger_count(154) and Rules._is_jigger_count(157), "Jigger Toll still drops on one hundred fifty-four and one hundred fifty-seven")
+	check(not Rules._is_rouleau_count(154) and not Rules._is_rouleau_count(157), "one hundred fifty-four and one hundred fifty-seven do not drop for Rouleau Toll")
+	check(Rules._is_jigger_count(154) and Rules._is_jigger_count(157) and not Rules._is_rouleau_count(154), "Jigger Toll still drops on one hundred fifty-four and one hundred fifty-seven")
+	check(not Rules._is_rouleau_count(150) and not Rules._is_rouleau_count(153), "one hundred fifty and one hundred fifty-three do not drop for Rouleau Toll")
+	check(Rules._is_crible_count(150) and Rules._is_crible_count(153) and not Rules._is_rouleau_count(150) and not Rules._is_rouleau_count(153), "Crible Toll still drops on one hundred fifty and one hundred fifty-three")
+	check(not Rules._is_rouleau_count(146) and not Rules._is_rouleau_count(149), "one hundred forty-six and one hundred forty-nine do not drop for Rouleau Toll")
+	check(Rules._is_dabber_count(146) and Rules._is_dabber_count(149) and not Rules._is_rouleau_count(146) and not Rules._is_rouleau_count(149), "Dabber Toll still drops on one hundred forty-six and one hundred forty-nine")
+	check(not Rules._is_rouleau_count(142) and not Rules._is_rouleau_count(145), "one hundred forty-two and one hundred forty-five do not drop for Rouleau Toll")
+	check(Rules._is_foulbite_count(142) and Rules._is_foulbite_count(145) and not Rules._is_rouleau_count(142) and not Rules._is_rouleau_count(145), "Foulbite Toll still drops on one hundred forty-two and one hundred forty-five")
+	check(not Rules._is_rouleau_count(138) and not Rules._is_rouleau_count(141), "one hundred thirty-eight and one hundred forty-one do not drop for Rouleau Toll")
+	check(Rules._is_tarlatan_count(138) and Rules._is_tarlatan_count(141) and not Rules._is_rouleau_count(138) and not Rules._is_rouleau_count(141), "Tarlatan Toll still drops on one hundred thirty-eight and one hundred forty-one")
+	check(not Rules._is_rouleau_count(134) and not Rules._is_rouleau_count(137), "one hundred thirty-four and one hundred thirty-seven do not drop for Rouleau Toll")
+	check(Rules._is_stylus_count(134) and Rules._is_stylus_count(137) and not Rules._is_rouleau_count(134) and not Rules._is_rouleau_count(137), "Stylus Toll still drops on one hundred thirty-four and one hundred thirty-seven")
+	check(not Rules._is_rouleau_count(130) and not Rules._is_rouleau_count(133), "one hundred thirty and one hundred thirty-three do not drop for Rouleau Toll")
+	check(Rules._is_angle_count(130) and Rules._is_angle_count(133) and not Rules._is_rouleau_count(130) and not Rules._is_rouleau_count(133), "Angle Toll still drops on one hundred thirty and one hundred thirty-three")
+	check(not Rules._is_rouleau_count(126) and not Rules._is_rouleau_count(129), "one hundred twenty-six and one hundred twenty-nine do not drop for Rouleau Toll")
+	check(Rules._is_chisel_count(126) and Rules._is_chisel_count(129) and not Rules._is_rouleau_count(126) and not Rules._is_rouleau_count(129), "Chisel Toll still drops on one hundred twenty-six and one hundred twenty-nine")
+	check(not Rules._is_rouleau_count(122) and not Rules._is_rouleau_count(125), "one hundred twenty-two and one hundred twenty-five do not drop for Rouleau Toll")
+	check(Rules._is_liner_count(122) and Rules._is_liner_count(125) and not Rules._is_rouleau_count(122) and not Rules._is_rouleau_count(125), "Liner Toll still drops on one hundred twenty-two and one hundred twenty-five")
+	check(not Rules._is_rouleau_count(118) and not Rules._is_rouleau_count(121), "one hundred eighteen and one hundred twenty-one do not drop for Rouleau Toll")
+	check(Rules._is_stitch_count(118) and Rules._is_stitch_count(121) and not Rules._is_rouleau_count(118) and not Rules._is_rouleau_count(121), "Stitch Toll still drops on one hundred eighteen and one hundred twenty-one")
+	check(not Rules._is_rouleau_count(114) and not Rules._is_rouleau_count(117), "one hundred fourteen and one hundred seventeen do not drop for Rouleau Toll")
+	check(Rules._is_threader_count(114) and Rules._is_threader_count(117) and not Rules._is_rouleau_count(114) and not Rules._is_rouleau_count(117), "Threader Toll still drops on one hundred fourteen and one hundred seventeen")
+	check(not Rules._is_rouleau_count(110) and not Rules._is_rouleau_count(113), "one hundred ten and one hundred thirteen do not drop for Rouleau Toll")
+	check(Rules._is_wriggler_count(110) and Rules._is_wriggler_count(113) and not Rules._is_rouleau_count(110) and not Rules._is_rouleau_count(113), "Wriggler Toll still drops on one hundred ten and one hundred thirteen")
+	check(not Rules._is_rouleau_count(106) and not Rules._is_rouleau_count(109), "one hundred six and one hundred nine do not drop for Rouleau Toll")
+	check(Rules._is_florentine_count(106) and Rules._is_florentine_count(109) and not Rules._is_rouleau_count(106) and not Rules._is_rouleau_count(109), "Florentine Toll still drops on one hundred six and one hundred nine")
+	check(not Rules._is_rouleau_count(102) and not Rules._is_rouleau_count(105), "one hundred two and one hundred five do not drop for Rouleau Toll")
+	check(Rules._is_bullsticker_count(102) and Rules._is_bullsticker_count(105) and not Rules._is_rouleau_count(102) and not Rules._is_rouleau_count(105), "Bullsticker Toll still drops on one hundred two and one hundred five")
+	check(not Rules._is_rouleau_count(98) and not Rules._is_rouleau_count(101), "ninety-eight and one hundred one do not drop for Rouleau Toll")
+	check(Rules._is_knife_count(98) and Rules._is_knife_count(101) and not Rules._is_rouleau_count(98) and not Rules._is_rouleau_count(101), "Knife Toll still drops on ninety-eight and one hundred one")
+	check(not Rules._is_rouleau_count(94) and not Rules._is_rouleau_count(97), "ninety-four and ninety-seven do not drop for Rouleau Toll")
+	check(Rules._is_elliptical_count(94) and Rules._is_elliptical_count(97) and not Rules._is_rouleau_count(94) and not Rules._is_rouleau_count(97), "Elliptical Toll still drops on ninety-four and ninety-seven")
+	check(not Rules._is_rouleau_count(90) and not Rules._is_rouleau_count(93), "ninety and ninety-three do not drop for Rouleau Toll")
+	check(Rules._is_lining_count(90) and Rules._is_lining_count(93) and not Rules._is_rouleau_count(90) and not Rules._is_rouleau_count(93), "Lining Toll still drops on ninety and ninety-three")
+	check(not Rules._is_rouleau_count(86) and not Rules._is_rouleau_count(89), "eighty-six and eighty-nine do not drop for Rouleau Toll")
+	check(Rules._is_spitsticker_count(86) and Rules._is_spitsticker_count(89) and not Rules._is_rouleau_count(86) and not Rules._is_rouleau_count(89), "Spitsticker Toll still drops on eighty-six and eighty-nine")
+	check(not Rules._is_rouleau_count(82) and not Rules._is_rouleau_count(85), "eighty-two and eighty-five do not drop for Rouleau Toll")
+	check(Rules._is_onglette_count(82) and Rules._is_onglette_count(85) and not Rules._is_rouleau_count(82) and not Rules._is_rouleau_count(85), "Onglette Toll still drops on eighty-two and eighty-five")
+	check(not Rules._is_rouleau_count(78) and not Rules._is_rouleau_count(81), "seventy-eight and eighty-one do not drop for Rouleau Toll")
+	check(Rules._is_mattoir_count(78) and Rules._is_mattoir_count(81) and not Rules._is_rouleau_count(78) and not Rules._is_rouleau_count(81), "Mattoir Toll still drops on seventy-eight and eighty-one")
+	check(not Rules._is_rouleau_count(74) and not Rules._is_rouleau_count(77), "seventy-four and seventy-seven do not drop for Rouleau Toll")
+	check(Rules._is_lozenge_count(74) and Rules._is_lozenge_count(77) and not Rules._is_rouleau_count(74) and not Rules._is_rouleau_count(77), "Lozenge Toll still drops on seventy-four and seventy-seven")
+	check(not Rules._is_rouleau_count(70) and not Rules._is_rouleau_count(73), "seventy and seventy-three do not drop for Rouleau Toll")
+	check(Rules._is_echoppe_count(70) and Rules._is_echoppe_count(73) and not Rules._is_rouleau_count(70) and not Rules._is_rouleau_count(73), "Echoppe Toll still drops on seventy and seventy-three")
+	check(not Rules._is_rouleau_count(66) and not Rules._is_rouleau_count(69), "sixty-six and sixty-nine do not drop for Rouleau Toll")
+	check(Rules._is_needle_count(66) and Rules._is_needle_count(69) and not Rules._is_rouleau_count(66) and not Rules._is_rouleau_count(69), "Needle Toll still drops on sixty-six and sixty-nine")
+	check(not Rules._is_rouleau_count(62) and not Rules._is_rouleau_count(65), "sixty-four and sixty-five do not drop for Rouleau Toll")
+	check(Rules._is_scraper_count(62) and Rules._is_scraper_count(65) and not Rules._is_rouleau_count(62) and not Rules._is_rouleau_count(65), "Scraper Toll still drops on sixty-four and sixty-five")
+	check(not Rules._is_rouleau_count(58) and not Rules._is_rouleau_count(61), "fifty-eight and sixty-one do not drop for Rouleau Toll")
+	check(Rules._is_burnisher_count(58) and Rules._is_burnisher_count(61) and not Rules._is_rouleau_count(58) and not Rules._is_rouleau_count(61), "Burnisher Toll still drops on fifty-eight and sixty-one")
+	check(not Rules._is_rouleau_count(54) and not Rules._is_rouleau_count(57), "fifty-four and fifty-seven do not drop for Rouleau Toll")
+	check(Rules._is_rocker_count(54) and Rules._is_rocker_count(57) and not Rules._is_rouleau_count(54) and not Rules._is_rouleau_count(57), "Rocker Toll still drops on fifty-four and fifty-eight")
+	check(not Rules._is_rouleau_count(50) and not Rules._is_rouleau_count(53), "fifty and fifty-three do not drop for Rouleau Toll")
+	check(Rules._is_sugarlift_count(50) and Rules._is_sugarlift_count(53) and not Rules._is_rouleau_count(50) and not Rules._is_rouleau_count(53), "Sugarlift Toll still drops on fifty and fifty-three")
+	check(not Rules._is_rouleau_count(46) and not Rules._is_rouleau_count(49), "forty-six and forty-nine do not drop for Rouleau Toll")
+	check(Rules._is_spitbite_count(46) and Rules._is_spitbite_count(49) and not Rules._is_rouleau_count(46) and not Rules._is_rouleau_count(49), "Spitbite Toll still drops on forty-six and forty-nine")
+	check(not Rules._is_rouleau_count(45) and not Rules._is_rouleau_count(48), "forty-five and forty-eight do not drop for Rouleau Toll")
+	check(Rules._is_softground_count(45) and Rules._is_softground_count(48) and not Rules._is_rouleau_count(45) and not Rules._is_rouleau_count(48), "Softground Toll still drops on forty-five and forty-eight")
+	check(not Rules._is_rouleau_count(44) and not Rules._is_rouleau_count(47), "forty-four and forty-seven do not drop for Rouleau Toll")
+	check(Rules._is_etching_count(44) and Rules._is_etching_count(47) and not Rules._is_rouleau_count(44) and not Rules._is_rouleau_count(47), "Etching Toll still drops on forty-four and forty-seven")
+	check(not Rules._is_rouleau_count(40) and not Rules._is_rouleau_count(43), "forty and forty-three do not drop for Rouleau Toll")
+	check(Rules._is_crayon_count(40) and Rules._is_crayon_count(43) and not Rules._is_rouleau_count(40) and not Rules._is_rouleau_count(43), "Crayon Toll still drops on forty and forty-three")
+	check(not Rules._is_rouleau_count(39) and not Rules._is_rouleau_count(42), "thirty-nine and forty-two do not drop for Rouleau Toll")
+	check(Rules._is_roulette_count(39) and Rules._is_roulette_count(42) and not Rules._is_rouleau_count(39) and not Rules._is_rouleau_count(42), "Roulette Toll still drops on thirty-nine and forty-two")
+	check(not Rules._is_rouleau_count(38) and not Rules._is_rouleau_count(41), "thirty-eight and forty-one do not drop for Rouleau Toll")
+	check(Rules._is_stipple_count(38) and Rules._is_stipple_count(41) and not Rules._is_rouleau_count(38) and not Rules._is_rouleau_count(41), "Stipple Toll still drops on thirty-eight and forty-one")
+	check(not Rules._is_rouleau_count(35) and not Rules._is_rouleau_count(34) and not Rules._is_rouleau_count(37), "thirty-five, thirty-four, and thirty-seven do not drop for Rouleau Toll")
+	check(Rules._is_aquatint_count(34) and Rules._is_aquatint_count(37) and not Rules._is_rouleau_count(34) and not Rules._is_rouleau_count(37), "Aquatint Toll still drops on thirty-four and thirty-seven")
+	check(Rules._is_drypoint_count(35) and not Rules._is_rouleau_count(35), "Drypoint Toll still drops on thirty-five")
+	check(not Rules._is_rouleau_count(33) and not Rules._is_rouleau_count(36), "thirty-three and thirty-six do not drop for Rouleau Toll")
+	check(Rules._is_mezzotint_count(33) and Rules._is_mezzotint_count(36) and not Rules._is_rouleau_count(33) and not Rules._is_rouleau_count(36), "Mezzotint Toll still drops on thirty-three and thirty-six")
+	check(not Rules._is_rouleau_count(32) and not Rules._is_rouleau_count(35), "thirty-two and thirty-five do not drop for Rouleau Toll")
+	check(Rules._is_drypoint_count(32) and Rules._is_drypoint_count(35) and not Rules._is_rouleau_count(32), "Drypoint Toll still drops on thirty-two and thirty-five")
+	check(Rules._is_scorper_count(31) and Rules._is_scorper_count(34) and not Rules._is_rouleau_count(31) and not Rules._is_rouleau_count(34), "Scorper Toll still drops on thirty-one and thirty-four")
+	check(not Rules._is_rouleau_count(27) and not Rules._is_rouleau_count(30), "twenty-seven and thirty do not drop for Rouleau Toll")
+	check(Rules._is_burin_count(27) and Rules._is_burin_count(30) and not Rules._is_rouleau_count(27), "Burin Toll still drops on twenty-seven and thirty")
+	check(not Rules._is_rouleau_count(26) and not Rules._is_rouleau_count(29), "twenty-six and twenty-nine do not drop for Rouleau Toll")
+	check(Rules._is_graver_count(26) and Rules._is_graver_count(29) and not Rules._is_rouleau_count(26), "Graver Toll still drops on twenty-six and twenty-nine")
+	check(not Rules._is_rouleau_count(25) and not Rules._is_rouleau_count(28), "twenty-five and twenty-eight do not drop for Rouleau Toll")
+	check(Rules._is_scribe_count(25) and Rules._is_scribe_count(28) and not Rules._is_rouleau_count(25), "Scribe Toll still drops on twenty-five and twenty-eight")
+	check(not Rules._is_rouleau_count(21) and not Rules._is_rouleau_count(24), "twenty-one and twenty-four do not drop for Rouleau Toll")
+	check(Rules._is_prick_count(21) and Rules._is_prick_count(24) and not Rules._is_rouleau_count(21), "Prick Toll still drops on twenty-one and twenty-four")
+	check(not Rules._is_rouleau_count(20) and not Rules._is_rouleau_count(23), "twenty and twenty-three do not drop for Rouleau Toll")
+	check(Rules._is_punch_count(20) and Rules._is_punch_count(23) and not Rules._is_rouleau_count(20), "Punch Toll still drops on twenty and twenty-three")
+	check(not Rules._is_rouleau_count(19) and not Rules._is_rouleau_count(22), "nineteen and twenty-two do not drop for Rouleau Toll")
+	check(not Rules._is_rouleau_count(15) and not Rules._is_rouleau_count(18), "fifteen and eighteen do not drop for Rouleau Toll")
+	check(not Rules._is_rouleau_count(14) and not Rules._is_rouleau_count(17), "fourteen and seventeen do not drop for Rouleau Toll")
+	check(not Rules._is_rouleau_count(13) and not Rules._is_rouleau_count(16), "thirteen and sixteen do not drop for Rouleau Toll")
+	check(not Rules._is_rouleau_count(12) and not Rules._is_rouleau_count(11), "twelve and eleven do not drop for Rouleau Toll")
+	check(not Rules._is_rouleau_count(10) and not Rules._is_rouleau_count(9) and not Rules._is_rouleau_count(8) and not Rules._is_rouleau_count(6), "ten, nine, eight, and six do not drop for Rouleau Toll")
+	check(Rules._is_die_count(19) and Rules._is_die_count(22) and not Rules._is_die_count(20), "Die Toll still drops on nineteen and twenty-two")
+	check(Rules._is_tap_count(15) and Rules._is_tap_count(18) and not Rules._is_tap_count(23), "Tap Toll still drops on fifteen and eighteen")
+	check(Rules._is_bit_count(14) and Rules._is_bit_count(17) and not Rules._is_bit_count(20), "Bit Toll still drops on fourteen and seventeen")
+	check(Rules._is_awl_count(13) and Rules._is_awl_count(16) and not Rules._is_awl_count(23), "Awl Toll still drops on thirteen and sixteen")
+	check(Rules._is_auger_count(11) and Rules._is_auger_count(14) and not Rules._is_auger_count(20), "Auger Toll still drops on eleven and fourteen")
+	check(Rules._is_drift_count(9) and Rules._is_drift_count(12), "Drift Toll still drops on nine and twelve")
+
+	var empty = Rules.scripted_encounter(72, 0, [], 0, Rules.SHIFT_SPIRITUM)
+	Rules.end_turn(empty)
+	check(empty.last_patience_loss == 1, "an empty form does not drop for Rouleau Toll")
+	var six = Rules.scripted_encounter(72, 0, ["entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark"], 6, Rules.SHIFT_SPIRITUM)
+	for cell in [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2]]:
+		check(play_named(six, "entry_mark", cell[0], cell[1]), "Sigrid fills a six-count cell")
+	check(six.last_patience_loss == 1, "six filled cells do not drop for Rouleau Toll")
+	var burr_six = Rules.scripted_encounter(72, 0, ["entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark"], 6, Rules.SHIFT_AUBADE)
+	for cell in [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2]]:
+		check(play_named(burr_six, "entry_mark", cell[0], cell[1]), "Vidar fills a six-count cell")
+	check(burr_six.last_patience_loss == 2, "Burr Toll still drops on six")
+	var eight = Rules.scripted_encounter(72, 0, ["entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark"], 8, Rules.SHIFT_SPIRITUM)
+	for cell in [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1]]:
+		check(play_named(eight, "entry_mark", cell[0], cell[1]), "Sigrid fills an eight-count cell")
+	check(eight.last_patience_loss == 1, "eight filled cells do not drop for Rouleau Toll")
+	var broach_eight = Rules.scripted_encounter(72, 0, ["entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark"], 8, Rules.SHIFT_LAUDS)
+	for cell in [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1]]:
+		check(play_named(broach_eight, "entry_mark", cell[0], cell[1]), "Ragna fills an eight-count cell")
+	check(broach_eight.last_patience_loss == 2, "Broach Toll still drops on eight")
+	var nine_cards = ["echo", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark"]
+	var nine_cells = [[2, 2], [0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1]]
+	var nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_SPIRITUM)
+	for i in nine_cells.size():
+		check(play_named(nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Sigrid fills a nine-count cell")
+	check(nine.last_progress_gained == 17 and nine.last_patience_loss == 1 and nine.patience == 4 and nine.phase == "play", "nine filled cells do not drop for Rouleau Toll")
+	var drift_nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_PRIME)
+	for i in nine_cells.size():
+		check(play_named(drift_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Siv fills a nine-count cell")
+	check(drift_nine.last_patience_loss == 2, "Drift Toll still drops on nine")
+	var punch_nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_ANTIPHON)
+	for i in nine_cells.size():
+		check(play_named(punch_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Ivar fills a nine-count cell")
+	check(punch_nine.last_patience_loss == 1, "Punch Toll does not drop on nine")
+	var prick_nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_INTROIT)
+	for i in nine_cells.size():
+		check(play_named(prick_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Eirik fills a nine-count cell")
+	check(prick_nine.last_patience_loss == 1, "Prick Toll does not drop on nine")
+	var scribe_nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_GRADUAL)
+	for i in nine_cells.size():
+		check(play_named(scribe_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Kjetil fills a nine-count cell")
+	check(scribe_nine.last_patience_loss == 1, "Scribe Toll does not drop on nine")
+	var graver_nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_TRACT)
+	for i in nine_cells.size():
+		check(play_named(graver_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Trygve fills a nine-count cell")
+	check(graver_nine.last_patience_loss == 1, "Graver Toll does not drop on nine")
+	var scorper_nine = Rules.scripted_encounter(71, 0, nine_cards, 9, Rules.SHIFT_RESPONSORY)
+	for i in nine_cells.size():
+		check(play_named(scorper_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Sverre fills a nine-count cell")
+	check(scorper_nine.last_patience_loss == 1, "Scorper Toll does not drop on nine")
+	var burin_nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_SEQUENCE)
+	for i in nine_cells.size():
+		check(play_named(burin_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Odin fills a nine-count cell")
+	check(burin_nine.last_patience_loss == 1, "Burin Toll does not drop on nine")
+	var die_nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_REQUIEM)
+	for i in nine_cells.size():
+		check(play_named(die_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Tor fills a nine-count cell")
+	check(die_nine.last_patience_loss == 1, "Die Toll does not drop on nine")
+	var tap_nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_DIRGE)
+	for i in nine_cells.size():
+		check(play_named(tap_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Siri fills a nine-count cell")
+	check(tap_nine.last_patience_loss == 1, "Tap Toll does not drop on nine")
+	var bit_nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_OCTAVE)
+	for i in nine_cells.size():
+		check(play_named(bit_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Anne fills a nine-count cell")
+	check(bit_nine.last_patience_loss == 1, "Bit Toll does not drop on nine")
+	var awl_nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_VIGIL)
+	for i in nine_cells.size():
+		check(play_named(awl_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Tone fills a nine-count cell")
+	check(awl_nine.last_patience_loss == 1, "Awl Toll does not drop on nine")
+	var auger_nine = Rules.scripted_encounter(72, 0, nine_cards, 9, Rules.SHIFT_SEXT)
+	for i in nine_cells.size():
+		check(play_named(auger_nine, String(nine_cards[i]), nine_cells[i][0], nine_cells[i][1]), "Sondre fills a nine-count cell")
+	check(auger_nine.last_patience_loss == 1, "Auger Toll does not drop on nine")
+	var spared = Rules.scripted_encounter(72, 0, ["exemption", "waiver"], 2, Rules.SHIFT_SPIRITUM)
+	check(play_named(spared, "exemption", 1, 0) and play_named(spared, "waiver", 2, 2), "Kirsti's cancelled waiver")
+	check(spared.last_progress_gained == 6, "a middle-row exemption cancels Rouleau Toll")
+	var opened = Rules.scripted_encounter(72, 0, ["exemption", "waiver"], 2, Rules.SHIFT_SPIRITUM)
+	check(play_named(opened, "exemption", 0, 1) and play_named(opened, "waiver", 0, 0), "Kirsti's open waiver")
+	check(opened.last_progress_gained == 3, "an exemption off the top row does not cancel Rouleau Toll")
+	var held = Rules.scripted_encounter(72, 0, ["hold", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark"], 7, Rules.SHIFT_SPIRITUM)
+	check(play_named(held, "hold", 0, 0), "Kirsti's hold")
+	for cell in [[0, 1], [0, 2], [1, 1], [1, 2], [2, 1], [2, 2]]:
+		check(play_named(held, "entry_mark", cell[0], cell[1]), "Kirsti's held stamp")
+	check(held.last_patience_loss == 0, "hold in column 1 comes first")
+	var missed = Rules.scripted_encounter(72, 0, ["hold", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark"], 7, Rules.SHIFT_SPIRITUM)
+	check(play_named(missed, "hold", 0, 1), "Kirsti's missed hold")
+	for cell in [[0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1]]:
+		check(play_named(missed, "entry_mark", cell[0], cell[1]), "Kirsti's missed stamp")
+	check(missed.last_patience_loss == 1, "hold in another column does not delay Kirsti")
+
+	var open_cards = ["entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark"]
+	var open_board = Rules.scripted_encounter(72, 1, open_cards, 20, Rules.SHIFT_SPIRITUM)
+	for cell in [[0, 0], [0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1], [2, 2]]:
+		check(play_named(open_board, "entry_mark", cell[0], cell[1]), "Astrid keeps a filled form open")
+	check(open_board.phase == "play", "an open cell and ink left keep the form from resolving")
+	for cell in [[0, 0], [0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1], [2, 2]]:
+		check(not Rules._sixty_four_back(open_board, cell[0], cell[1]), "no filled cell has a cell sixty-four places before it")
+		check(not Rules._ogee_fill(open_board, cell[0], cell[1]), "a missing sixty-four-before offset never doubles Ogee Fill")
+		check(not Rules._acanthus_fill(open_board, cell[0], cell[1]), "Acanthus Fill still needs a sixty-before offset")
+		check(not Rules._fleuron_fill(open_board, cell[0], cell[1]), "Fleuron Fill still needs a sixty-one-before offset")
+		check(not Rules._anthemion_fill(open_board, cell[0], cell[1]), "Anthemion Fill still needs a fifty-nine-before offset")
+		check(not Rules._guilloche_fill(open_board, cell[0], cell[1]), "Guilloche Fill still needs a fifty-eight-before offset")
+		check(not Rules._fluting_fill(open_board, cell[0], cell[1]), "Fluting Fill still needs a fifty-seven-before offset")
+		check(not Rules._sixteen_back(open_board, cell[0], cell[1]), "no filled cell has a cell sixteen places before it")
+		check(not Rules._fifteen_back(open_board, cell[0], cell[1]), "no filled cell has a cell fifteen places before it")
+		check(not Rules._fourteen_back(open_board, cell[0], cell[1]), "no filled cell has a cell fourteen places before it")
+		check(not Rules._thirteen_back(open_board, cell[0], cell[1]), "no filled cell has a cell thirteen places before it")
+		check(not Rules._twelve_back(open_board, cell[0], cell[1]), "no filled cell has a cell twelve places before it")
+		check(not Rules._eleven_back(open_board, cell[0], cell[1]), "no filled cell has a cell eleven places before it")
+		check(not Rules._decade_back(open_board, cell[0], cell[1]), "no filled cell has a cell ten places before it")
+	check(not Rules._chase_fill(open_board, 2, 2), "a sixteen-before offset is Chase and does not double Ogee Fill")
+	check(not Rules._splay_fill(open_board, 2, 2), "a twenty-four-before offset is Splay and does not double Ogee Fill")
+	check(not Rules._bolection_fill(open_board, 2, 2), "a fifty-six-before offset is Bolection and does not double Ogee Fill")
+	check(not Rules._cable_fill(open_board, 2, 2), "a fifty-five-before offset is Cable and does not double Ogee Fill")
+	check(not Rules._apophyge_fill(open_board, 2, 2), "a fifty-four-before offset is Apophyge and does not double Ogee Fill")
+	check(not Rules._sima_fill(open_board, 2, 2), "a fifty-three-before offset is Sima and does not double Ogee Fill")
+	check(not Rules._thumb_fill(open_board, 2, 2), "a fifty-two-before offset is Thumb and does not double Ogee Fill")
+	check(not Rules._staff_fill(open_board, 2, 2), "a fifty-one-before offset is Staff and does not double Ogee Fill")
+	check(not Rules._billet_fill(open_board, 2, 2), "a fifty-before offset is Billet and does not double Ogee Fill")
+	check(not Rules._reglet_fill(open_board, 2, 2), "a forty-nine-before offset is Reglet and does not double Ogee Fill")
+	check(not Rules._baguette_fill(open_board, 2, 2), "a forty-eight-before offset is Baguette and does not double Ogee Fill")
+	check(not Rules._taenia_fill(open_board, 2, 2), "a forty-seven-before offset is Taenia and does not double Ogee Fill")
+	check(not Rules._necking_fill(open_board, 2, 2), "a forty-six-before offset is Necking and does not double Ogee Fill")
+	check(not Rules._listel_fill(open_board, 2, 2), "a forty-five-before offset is Listel and does not double Ogee Fill")
+	check(not Rules._annulet_fill(open_board, 2, 2), "a forty-four-before offset is Annulet and does not double Ogee Fill")
+	check(not Rules._echinus_fill(open_board, 2, 2), "a forty-three-before offset is Echinus and does not double Ogee Fill")
+	check(not Rules._abacus_fill(open_board, 2, 2), "a forty-two-before offset is Abacus and does not double Ogee Fill")
+	check(not Rules._archivolt_fill(open_board, 2, 2), "a forty-one-before offset is Archivolt and does not double Ogee Fill")
+	check(not Rules._architrave_fill(open_board, 2, 2), "a forty-before offset is Architrave and does not double Ogee Fill")
+	check(not Rules._impost_fill(open_board, 2, 2), "a thirty-nine-before offset is Impost and does not double Ogee Fill")
+	check(not Rules._threshold_fill(open_board, 2, 2), "a thirty-eight-before offset is Threshold and does not double Ogee Fill")
+	check(not Rules._cill_fill(open_board, 2, 2), "a thirty-seven-before offset is Cill and does not double Ogee Fill")
+	check(not Rules._larmier_fill(open_board, 2, 2), "a thirty-six-before offset is Larmier and does not double Ogee Fill")
+	check(not Rules._throat_fill(open_board, 2, 2), "a thirty-five-before offset is Throat and does not double Ogee Fill")
+	check(not Rules._hood_fill(open_board, 2, 2), "a thirty-four-before offset is Hood and does not double Ogee Fill")
+	check(not Rules._beak_fill(open_board, 2, 2), "a thirty-three-before offset is Beak and does not double Ogee Fill")
+	check(not Rules._drip_fill(open_board, 2, 2), "a thirty-two-before offset is Drip and does not double Ogee Fill")
+	check(not Rules._soffit_fill(open_board, 2, 2), "a thirty-one-before offset is Soffit and does not double Ogee Fill")
+	check(not Rules._fascia_fill(open_board, 2, 2), "a thirty-before offset is Fascia and does not double Ogee Fill")
+	check(not Rules._cyma_fill(open_board, 2, 2), "a twenty-nine-before offset is Cyma and does not double Ogee Fill")
+	check(not Rules._bead_fill(open_board, 2, 2), "a twenty-eight-before offset is Bead and does not double Ogee Fill")
+	check(not Rules._corona_fill(open_board, 2, 2), "a twenty-seven-before offset is Corona and does not double Ogee Fill")
+	check(not Rules._cavetto_fill(open_board, 2, 2), "a twenty-six-before offset is Cavetto and does not double Ogee Fill")
+	check(not Rules._ovolo_fill(open_board, 2, 2), "a twenty-five-before offset is Ovolo and does not double Ogee Fill")
+	check(not Rules._ogee_fill(open_board, 2, 2) and not Rules._rebate_fill(open_board, 2, 2), "a seventeen-before offset is Rebate and does not double Ogee Fill")
+	check(not Rules._dado_fill(open_board, 2, 2), "an eighteen-before offset is Dado and does not double Ogee Fill")
+	check(not Rules._plow_fill(open_board, 2, 2), "a nineteen-before offset is Plow and does not double Ogee Fill")
+	check(not Rules._feather_fill(open_board, 2, 2), "a twenty-before offset is Feather and does not double Ogee Fill")
+	check(not Rules._quirk_fill(open_board, 2, 2), "a twenty-two-before offset is Quirk and does not double Ogee Fill")
+	check(not Rules._fillet_fill(open_board, 2, 2), "a twenty-three-before offset is Fillet and does not double Ogee Fill")
+	check(not Rules._arris_fill(open_board, 2, 2), "a twenty-one-before offset is Arris and does not double Ogee Fill")
+	check(not Rules._rut_fill(open_board, 2, 2), "a fifteen-before offset is Rut and does not double Ogee Fill")
+	check(not Rules._furrow_fill(open_board, 2, 2), "a fourteen-before offset is Furrow and does not double Ogee Fill")
+	check(not Rules._groove_fill(open_board, 2, 2), "a thirteen-before offset is Groove and does not double Ogee Fill")
+	check(not Rules._flute_fill(open_board, 2, 2), "a twelve-before offset is Flute and does not double Ogee Fill")
+	check(not Rules._wave_fill(open_board, 2, 2), "an eleven-before offset is Wave and does not double Ogee Fill")
+	check(not Rules._crimp_fill(open_board, 2, 2), "a ten-before offset is Crimp and does not double Ogee Fill")
+	check(Rules._reach_back(open_board, 2, 2) and not Rules._ogee_fill(open_board, 2, 2), "an eight-before offset is Jog and does not double Ogee Fill")
+	var trio = Rules.scripted_encounter(72, 1, ["entry_mark", "entry_mark", "entry_mark"], 3, Rules.SHIFT_SPIRITUM)
+	check(play_named(trio, "entry_mark", 0, 0) and play_named(trio, "entry_mark", 2, 1) and play_named(trio, "entry_mark", 2, 2), "Astrid receives the seven-before trio")
+	check(trio.last_progress_gained == 6, "one place after and seven places before do not double Ogee Fill")
+	var nick_same = Rules.scripted_encounter(72, 1, ["entry_mark", "entry_mark", "entry_mark"], 3, Rules.SHIFT_MATINS)
+	check(play_named(nick_same, "entry_mark", 0, 0) and play_named(nick_same, "entry_mark", 2, 1) and play_named(nick_same, "entry_mark", 2, 2), "Signe receives the seven-before trio")
+	check(nick_same.last_progress_gained == 8, "Nick Fill still doubles one place after plus seven places before")
+	var chase_same = Rules.scripted_encounter(72, 1, ["entry_mark", "entry_mark", "entry_mark"], 3, Rules.SHIFT_REQUIEM)
+	check(play_named(chase_same, "entry_mark", 0, 0) and play_named(chase_same, "entry_mark", 2, 1) and play_named(chase_same, "entry_mark", 2, 2), "Njal receives the seven-before trio")
+	check(chase_same.last_progress_gained == 6, "Chase Fill does not double one place after plus seven places before")
+	var all_cells = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]]
+	for cell in all_cells:
+		var edge = Rules.scripted_encounter(72, 1, ["entry_mark"], 1, Rules.SHIFT_SPIRITUM)
+		check(play_named(edge, "entry_mark", cell[0], cell[1]), "Astrid receives a stamp")
+		check(edge.last_progress_gained == 2, "every cell is missing the cell sixty-four places before it, so Ogee Fill does not double")
+	var fill_on = Rules.scripted_encounter(72, 1, ["exemption", "waiver"], 2, Rules.SHIFT_SPIRITUM)
+	check(play_named(fill_on, "exemption", 0, 1) and play_named(fill_on, "waiver", 0, 0), "Unni's cancelled waiver")
+	check(fill_on.last_progress_gained == 6, "a top-row exemption cancels Ogee Fill")
+	var fill_off = Rules.scripted_encounter(72, 1, ["exemption", "waiver"], 2, Rules.SHIFT_SPIRITUM)
+	check(play_named(fill_off, "exemption", 2, 0) and play_named(fill_off, "waiver", 2, 2), "Unni's open waiver")
+	check(fill_off.last_progress_gained == 3, "an exemption off the top row does not cancel Ogee Fill")
+	var fill_held = Rules.scripted_encounter(72, 1, ["hold", "entry_mark", "entry_mark"], 3, Rules.SHIFT_SPIRITUM)
+	check(play_named(fill_held, "hold", 0, 1) and play_named(fill_held, "entry_mark", 0, 2) and play_named(fill_held, "entry_mark", 2, 2), "Unni's held stamps")
+	check(fill_held.last_progress_gained == 5 and fill_held.last_patience_loss == 0, "hold in column 2 delays Unni")
+	var fill_missed = Rules.scripted_encounter(72, 1, ["hold", "entry_mark", "entry_mark"], 3, Rules.SHIFT_SPIRITUM)
+	check(play_named(fill_missed, "hold", 0, 0) and play_named(fill_missed, "entry_mark", 0, 2) and play_named(fill_missed, "entry_mark", 2, 2), "Unni's missed stamps")
+	check(fill_missed.last_progress_gained == 5 and fill_missed.last_patience_loss == 1, "hold in another column does not delay Unni")
+	var fill_echo = Rules.scripted_encounter(72, 1, ["echo", "entry_mark", "entry_mark", "entry_mark"], 4, Rules.SHIFT_SPIRITUM)
+	check(play_named(fill_echo, "echo", 1, 1) and play_named(fill_echo, "entry_mark", 0, 0) and play_named(fill_echo, "entry_mark", 2, 1) and play_named(fill_echo, "entry_mark", 2, 2), "Unni's echoed stamps")
+	check(fill_echo.last_progress_gained == 9 and fill_echo.last_chain_count == 1, "a retrigger does not invent a Ogee Fill double")
+	var fill_wax = Rules.scripted_encounter(72, 1, ["wax_seal", "wax_seal", "wax_seal"], 6, Rules.SHIFT_SPIRITUM)
+	check(play_named(fill_wax, "wax_seal", 0, 0) and play_named(fill_wax, "wax_seal", 2, 1) and play_named(fill_wax, "wax_seal", 2, 2), "Unni's wax")
+	check(fill_wax.last_progress_gained == 18 and fill_wax.phase == "play", "Ogee Fill wax does not clear Astrid")
+	var nick_wax = Rules.scripted_encounter(72, 1, ["wax_seal", "wax_seal", "wax_seal"], 6, Rules.SHIFT_MATINS)
+	check(play_named(nick_wax, "wax_seal", 0, 0) and play_named(nick_wax, "wax_seal", 2, 1) and play_named(nick_wax, "wax_seal", 2, 2), "Signe's wax on the same cells")
+	check(nick_wax.last_progress_gained == 24 and nick_wax.phase == "relic", "Nick Fill still clears the same wax seals")
+
+	var full_cards = ["hold", "hold", "hold", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark", "entry_mark"]
+	var full_cells = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]]
+	var champleve_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_SPIRITUM)
+	for i in full_cells.size():
+		check(play_named(champleve_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Ingrid receives a full-board stamp")
+	check(champleve_full.last_progress_gained == 15 and champleve_full.phase == "play", "four corners and four sides do not pay +2 for Savoy Pay")
+	var side_board = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_SPIRITUM)
+	for i in 8:
+		check(play_named(side_board, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Ingrid fills eight cells")
+	var side_max = 0
+	for cell in all_cells:
+		var sides = Rules.orthogonal_count(side_board, int(cell[0]), int(cell[1]))
+		if sides > side_max:
+			side_max = sides
+	check(side_max == 4, "no cell has sixty-two side neighbors")
+	check(not Rules._savoy_pay(side_board, 1, 1), "four sides do not trigger Savoy Pay")
+	check(not Rules._enamel_pay(side_board, 1, 1), "Enamel Pay still needs fifty-eight sides and misses four")
+	check(not Rules._cloisonne_pay(side_board, 1, 1), "Cloisonne Pay still needs fifty-nine sides and misses four")
+	check(not Rules._chasing_pay(side_board, 1, 1), "Chasing Pay still needs fifty-seven sides and misses four")
+	check(not Rules._repousse_pay(side_board, 1, 1), "Repousse Pay still needs fifty-six sides and misses four")
+	check(not Rules._granulation_pay(side_board, 1, 1), "Granulation Pay still needs fifty-five sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._niello_pay(side_board, 1, 1), "Niello Pay still needs fifty-four sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._filigree_pay(side_board, 1, 1), "Filigree Pay still needs fifty-three sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._vintage_pay(side_board, 1, 1), "Vintage Pay still needs fifty-two sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._geometric_pay(side_board, 1, 1), "Geometric Pay still needs fifty-one sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._freeform_pay(side_board, 1, 1), "Freeform Pay still needs fifty sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._swirl_pay(side_board, 1, 1), "Swirl Pay still needs forty-nine sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._bypass_pay(side_board, 1, 1), "Bypass Pay still needs forty-eight sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._invisible_pay(side_board, 1, 1), "Invisible Pay still needs forty-seven sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._tube_pay(side_board, 1, 1), "Tube Pay still needs forty-six sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._coronet_pay(side_board, 1, 1), "Coronet Pay still needs forty-five sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._fishtail_pay(side_board, 1, 1), "Fishtail Pay still needs forty-four sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._martini_pay(side_board, 1, 1), "Martini Pay still needs forty-three sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._buttercup_pay(side_board, 1, 1), "Buttercup Pay still needs forty-two sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._illusion_pay(side_board, 1, 1), "Illusion Pay still needs forty-one sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._gypsy_pay(side_board, 1, 1), "Gypsy Pay still needs forty sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._solitaire_pay(side_board, 1, 1), "Solitaire Pay still needs thirty-nine sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._cathedral_pay(side_board, 1, 1), "Cathedral Pay still needs thirty-eight sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._tension_pay(side_board, 1, 1), "Tension Pay still needs thirty-seven sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._cluster_pay(side_board, 1, 1), "Cluster Pay still needs thirty-six sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._tiffany_pay(side_board, 1, 1), "Tiffany Pay still needs thirty-five sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._basket_pay(side_board, 1, 1), "Basket Pay still needs thirty-four sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._halo_pay(side_board, 1, 1), "Halo Pay still needs thirty-three sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._pave_pay(side_board, 1, 1), "Pave Pay still needs thirty-two sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._millegrain_pay(side_board, 1, 1), "Millegrain Pay still needs thirty-one sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._gallery_pay(side_board, 1, 1), "Gallery Pay still needs thirty sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._bail_pay(side_board, 1, 1), "Bail Pay still needs twenty-nine sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._claw_pay(side_board, 1, 1), "Claw Pay still needs twenty-eight sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._prong_pay(side_board, 1, 1), "Prong Pay still needs twenty-seven sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._chaton_pay(side_board, 1, 1), "Chaton Pay still needs twenty-six sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._bezel_pay(side_board, 1, 1), "Bezel Pay still needs twenty-five sides and misses four")
+	check(Rules.orthogonal_count(side_board, 1, 1) == 4 and not Rules._collet_pay(side_board, 1, 1), "Collet Pay still needs twenty-four sides and misses four")
+	var niello_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_PECCATA)
+	for i in full_cells.size():
+		check(play_named(niello_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Bergit receives the full board")
+	check(niello_still.last_progress_gained == 15, "Niello Pay still does not add 2 for four corners and four sides")
+	var filigree_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_MUNDI)
+	for i in full_cells.size():
+		check(play_named(filigree_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Helga receives the full board")
+	check(filigree_still.last_progress_gained == 15, "Filigree Pay still does not add 2 for four corners and four sides")
+	var vintage_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_FACTA)
+	for i in full_cells.size():
+		check(play_named(vintage_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Trude receives the full board")
+	check(vintage_still.last_progress_gained == 15, "Vintage Pay still does not add 2 for four corners and four sides")
+	var geometric_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_OMNIA)
+	for i in full_cells.size():
+		check(play_named(geometric_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Gunnbjorg receives the full board")
+	check(geometric_still.last_progress_gained == 15, "Geometric Pay still does not add 2 for four corners and four sides")
+	var freeform_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_SAECULA)
+	for i in full_cells.size():
+		check(play_named(freeform_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Agot receives the full board")
+	check(freeform_still.last_progress_gained == 15, "Freeform Pay still does not add 2 for four corners and four sides")
+	var swirl_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_PATRE)
+	for i in full_cells.size():
+		check(play_named(swirl_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Froydis receives the full board")
+	check(swirl_still.last_progress_gained == 15, "Swirl Pay still does not add 2 for four corners and four sides")
+	var bypass_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_FILIUM)
+	for i in full_cells.size():
+		check(play_named(bypass_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Hallgjerd receives the full board")
+	check(bypass_still.last_progress_gained == 15, "Bypass Pay still does not add 2 for four corners and four sides")
+	var invisible_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_UNIGENITE)
+	for i in full_cells.size():
+		check(play_named(invisible_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Alvdis receives the full board")
+	check(invisible_still.last_progress_gained == 15, "Invisible Pay still does not add 2 for four corners and four sides")
+	var tube_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_PROPTER)
+	for i in full_cells.size():
+		check(play_named(tube_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Mildrid receives the full board")
+	check(tube_still.last_progress_gained == 15, "Tube Pay still does not add 2 for four corners and four sides")
+	var coronet_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_GLORIFICAMUS)
+	for i in full_cells.size():
+		check(play_named(coronet_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Audhild receives the full board")
+	check(coronet_still.last_progress_gained == 15, "Coronet Pay still does not add 2 for four corners and four sides")
+	var fishtail_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_ADORAMUS)
+	for i in full_cells.size():
+		check(play_named(fishtail_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Kristiane receives the full board")
+	check(fishtail_still.last_progress_gained == 15, "Fishtail Pay still does not add 2 for four corners and four sides")
+	var martini_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_HOMINIBUS)
+	for i in full_cells.size():
+		check(play_named(martini_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Renate receives the full board")
+	check(martini_still.last_progress_gained == 15, "Martini Pay still does not add 2 for four corners and four sides")
+	var buttercup_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_TERRA)
+	for i in full_cells.size():
+		check(play_named(buttercup_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Lene receives the full board")
+	check(buttercup_still.last_progress_gained == 15, "Buttercup Pay still does not add 2 for four corners and four sides")
+	var illusion_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_SUNT)
+	for i in full_cells.size():
+		check(play_named(illusion_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Nanna receives the full board")
+	check(illusion_still.last_progress_gained == 15, "Illusion Pay still does not add 2 for four corners and four sides")
+	var gypsy_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_PLENI)
+	for i in full_cells.size():
+		check(play_named(gypsy_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Nina receives the full board")
+	check(gypsy_still.last_progress_gained == 15, "Gypsy Pay still does not add 2 for four corners and four sides")
+	var solitaire_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_EXCELSIS)
+	for i in full_cells.size():
+		check(play_named(solitaire_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Vibeke receives the full board")
+	check(solitaire_still.last_progress_gained == 15, "Solitaire Pay still does not add 2 for four corners and four sides")
+	var cathedral_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_SABAOTH)
+	for i in full_cells.size():
+		check(play_named(cathedral_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Synnove receives the full board")
+	check(cathedral_still.last_progress_gained == 15, "Cathedral Pay still does not add 2 for four corners and four sides")
+	var tension_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_DEO)
+	for i in full_cells.size():
+		check(play_named(tension_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Malin receives the full board")
+	check(tension_still.last_progress_gained == 15, "Tension Pay still does not add 2 for four corners and four sides")
+	var cluster_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_HOSANNA)
+	for i in full_cells.size():
+		check(play_named(cluster_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Camilla receives the full board")
+	check(cluster_still.last_progress_gained == 15, "Cluster Pay still does not add 2 for four corners and four sides")
+	var tiffany_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_ALLELUIA)
+	for i in full_cells.size():
+		check(play_named(tiffany_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Hege receives the full board")
+	check(tiffany_still.last_progress_gained == 15, "Tiffany Pay still does not add 2 for four corners and four sides")
+	var basket_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_DOMINUS)
+	for i in full_cells.size():
+		check(play_named(basket_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Valborg receives the full board")
+	check(basket_still.last_progress_gained == 15, "Basket Pay still does not add 2 for four corners and four sides")
+	var halo_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_GRATIAS)
+	for i in full_cells.size():
+		check(play_named(halo_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Gudveig receives the full board")
+	check(halo_still.last_progress_gained == 15, "Halo Pay still does not add 2 for four corners and four sides")
+	var pave_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_OREMUS)
+	for i in full_cells.size():
+		check(play_named(pave_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Norunn receives the full board")
+	check(pave_still.last_progress_gained == 15, "Pave Pay still does not add 2 for four corners and four sides")
+	var millegrain_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_BENEDICAMUS)
+	for i in full_cells.size():
+		check(play_named(millegrain_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Gunvor receives the full board")
+	check(millegrain_still.last_progress_gained == 15, "Millegrain Pay still does not add 2 for four corners and four sides")
+	var gallery_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_ITE)
+	for i in full_cells.size():
+		check(play_named(gallery_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Ashild receives the full board")
+	check(gallery_still.last_progress_gained == 15, "Gallery Pay still does not add 2 for four corners and four sides")
+	var bail_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_PAX)
+	for i in full_cells.size():
+		check(play_named(bail_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Torbjorg receives the full board")
+	check(bail_still.last_progress_gained == 15, "Bail Pay still does not add 2 for four corners and four sides")
+	var claw_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_CREDO)
+	for i in full_cells.size():
+		check(play_named(claw_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Svanhild receives the full board")
+	check(claw_still.last_progress_gained == 15, "Claw Pay still does not add 2 for four corners and four sides")
+	var prong_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_GLORIA)
+	for i in full_cells.size():
+		check(play_named(prong_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Halldis receives the full board")
+	check(prong_still.last_progress_gained == 15, "Prong Pay still does not add 2 for four corners and four sides")
+	var chaton_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_KYRIE)
+	for i in full_cells.size():
+		check(play_named(chaton_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Ingunn receives the full board")
+	check(chaton_still.last_progress_gained == 15, "Chaton Pay still does not add 2 for four corners and four sides")
+	var bezel_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_AGNUS)
+	for i in full_cells.size():
+		check(play_named(bezel_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Gunnhild receives the full board")
+	check(bezel_still.last_progress_gained == 15, "Bezel Pay still does not add 2 for four corners and four sides")
+	var collet_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_BENEDICTUS)
+	for i in full_cells.size():
+		check(play_named(collet_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Torill receives the full board")
+	check(collet_still.last_progress_gained == 15, "Collet Pay still does not add 2 for four corners and four sides")
+	var bushing_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_SANCTUS)
+	for i in full_cells.size():
+		check(play_named(bushing_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Aase receives the full board")
+	check(bushing_still.last_progress_gained == 15, "Bushing Pay still does not add 2 for four corners and four sides")
+	var thimble_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_COMMUNION)
+	for i in full_cells.size():
+		check(play_named(thimble_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Synne receives the full board")
+	check(thimble_still.last_progress_gained == 15, "Thimble Pay still does not add 2 for four corners and four sides")
+	var ferrule_still = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_OFFERTORY)
+	for i in full_cells.size():
+		check(play_named(ferrule_still, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Johan receives the full board")
+	check(ferrule_still.last_progress_gained == 15, "Ferrule Pay still does not add 2 for four corners and four sides")
+	var clench_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_AUBADE)
+	for i in full_cells.size():
+		check(play_named(clench_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Hanne receives the full board")
+	check(clench_full.last_progress_gained == 17 and clench_full.phase == "draft", "Clench Pay still adds 2 for four corners and four sides")
+	var washer_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_REQUIEM)
+	for i in full_cells.size():
+		check(play_named(washer_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Vilde receives the full board")
+	check(washer_full.last_progress_gained == 15, "Washer Pay still does not add 2 for four corners and four sides")
+	var nut_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_ANTIPHON)
+	for i in full_cells.size():
+		check(play_named(nut_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Tuva receives the full board")
+	check(nut_full.last_progress_gained == 15, "Nut Pay still does not add 2 for four corners and four sides")
+	var screw_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_INTROIT)
+	for i in full_cells.size():
+		check(play_named(screw_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Marte receives the full board")
+	check(screw_full.last_progress_gained == 15, "Screw Pay still does not add 2 for four corners and four sides")
+	var lag_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_GRADUAL)
+	for i in full_cells.size():
+		check(play_named(lag_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Simen receives the full board")
+	check(lag_full.last_progress_gained == 15, "Lag Pay still does not add 2 for four corners and four sides")
+	var staple_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_TRACT)
+	for i in full_cells.size():
+		check(play_named(staple_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Emma receives the full board")
+	check(staple_full.last_progress_gained == 15, "Staple Pay still does not add 2 for four corners and four sides")
+	var grommet_full = Rules.scripted_encounter(71, 2, full_cards, 9, Rules.SHIFT_RESPONSORY)
+	for i in full_cells.size():
+		check(play_named(grommet_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Tobias receives the full board")
+	check(grommet_full.last_progress_gained == 15, "Grommet Pay still does not add 2 for four corners and four sides")
+	var rove_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_SEQUENCE)
+	for i in full_cells.size():
+		check(play_named(rove_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Kasper receives the full board")
+	check(rove_full.last_progress_gained == 15, "Rove Pay still does not add 2 for four corners and four sides")
+	var stud_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_DIRGE)
+	for i in full_cells.size():
+		check(play_named(stud_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Magnus receives the full board")
+	check(stud_full.last_progress_gained == 15, "Stud Pay still does not add 2 for four corners and four sides")
+	var spike_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_OCTAVE)
+	for i in full_cells.size():
+		check(play_named(spike_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Jon receives the full board")
+	check(spike_full.last_progress_gained == 15, "Spike Pay still does not add 2 for four corners and four sides")
+	var sprig_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_VIGIL)
+	for i in full_cells.size():
+		check(play_named(sprig_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Grete receives the full board")
+	check(sprig_full.last_progress_gained == 15, "Sprig Pay still does not add 2 for four corners and four sides")
+	var tack_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_NONE)
+	for i in full_cells.size():
+		check(play_named(tack_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Sigurd receives the full board")
+	check(tack_full.last_progress_gained == 15, "Tack Pay still does not add 2 for four corners and four sides")
+	var nail_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_SEXT)
+	for i in full_cells.size():
+		check(play_named(nail_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Unn receives the full board")
+	check(nail_full.last_progress_gained == 15, "Nail Pay still does not add 2 for four corners and four sides")
+	var cotter_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_TERCE)
+	for i in full_cells.size():
+		check(play_named(cotter_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Frida receives the full board")
+	check(cotter_full.last_progress_gained == 15, "Cotter Pay still does not add 2 for four corners and four sides")
+	var set_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_PRIME)
+	for i in full_cells.size():
+		check(play_named(set_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Eira receives the full board")
+	check(set_full.last_progress_gained == 15, "Set Pay still does not add 2 for four corners and four sides")
+	var peen_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_LAUDS)
+	for i in full_cells.size():
+		check(play_named(peen_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Birgit receives the full board")
+	check(peen_full.last_progress_gained == 15, "Peen Pay still does not add 2 for four corners and four sides")
+	var stake_full = Rules.scripted_encounter(72, 2, full_cards, 9, Rules.SHIFT_MATINS)
+	for i in full_cells.size():
+		check(play_named(stake_full, String(full_cards[i]), full_cells[i][0], full_cells[i][1]), "Knut receives the full board")
+	check(stake_full.last_progress_gained == 15, "Stake Pay still does not add 2 for four corners and four sides")
+	var champleve_lone = Rules.scripted_encounter(72, 2, ["entry_mark"], 1, Rules.SHIFT_SPIRITUM)
+	check(play_named(champleve_lone, "entry_mark", 1, 1), "Ingrid receives a lone stamp")
+	check(champleve_lone.last_progress_gained == 2, "a lone stamp scores its own number")
+	var pay_on = Rules.scripted_encounter(72, 2, ["exemption", "waiver"], 2, Rules.SHIFT_SPIRITUM)
+	check(play_named(pay_on, "exemption", 1, 2) and play_named(pay_on, "waiver", 2, 1), "Borghild's cancelled waiver")
+	check(pay_on.last_progress_gained == 6, "a middle-row exemption cancels Savoy Pay")
+	var pay_off = Rules.scripted_encounter(72, 2, ["exemption", "waiver"], 2, Rules.SHIFT_SPIRITUM)
+	check(play_named(pay_off, "exemption", 0, 1) and play_named(pay_off, "waiver", 0, 0), "Borghild's open waiver")
+	check(pay_off.last_progress_gained == 3, "an exemption off the middle row does not cancel Savoy Pay")
+	var pay_held = Rules.scripted_encounter(72, 2, ["hold", "entry_mark", "entry_mark"], 3, Rules.SHIFT_SPIRITUM)
+	check(play_named(pay_held, "hold", 0, 2) and play_named(pay_held, "entry_mark", 0, 0) and play_named(pay_held, "entry_mark", 2, 0), "Borghild's held stamps")
+	check(pay_held.last_progress_gained == 5 and pay_held.last_patience_loss == 0, "hold in column 3 delays Borghild")
+	var pay_missed = Rules.scripted_encounter(72, 2, ["hold", "entry_mark", "entry_mark"], 3, Rules.SHIFT_SPIRITUM)
+	check(play_named(pay_missed, "hold", 0, 0) and play_named(pay_missed, "entry_mark", 1, 1) and play_named(pay_missed, "entry_mark", 2, 2), "Borghild's missed stamps")
+	check(pay_missed.last_progress_gained == 5 and pay_missed.last_patience_loss == 1, "hold in another column does not delay Borghild")
+	var pay_wax = Rules.scripted_encounter(72, 2, ["wax_seal", "wax_seal", "wax_seal"], 6, Rules.SHIFT_SPIRITUM)
+	check(play_named(pay_wax, "wax_seal", 1, 1) and play_named(pay_wax, "wax_seal", 0, 0) and play_named(pay_wax, "wax_seal", 0, 2), "Borghild's three wax seals")
+	check(pay_wax.last_progress_gained == 18 and pay_wax.phase == "play", "three wax seals do not clear Savoy Pay")
+
+	for cell in all_cells:
+		var blank_edge = Rules.scripted_encounter(72, 3, ["entry_mark"], 1, Rules.SHIFT_SPIRITUM)
+		check(play_named(blank_edge, "entry_mark", cell[0], cell[1]), "Eldrid receives a stamp")
+		check(blank_edge.last_progress_gained == 2, "every cell is missing the cell sixty-four places before it, so Ogee Blank does not double")
+	var blank_open = Rules.scripted_encounter(72, 3, open_cards, 20, Rules.SHIFT_SPIRITUM)
+	for cell in [[0, 0], [0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1], [2, 2]]:
+		check(play_named(blank_open, "entry_mark", cell[0], cell[1]), "Eldrid keeps a filled form open")
+	check(blank_open.phase == "play", "Gunhild's open cell keeps the form from resolving")
+	for cell in [[0, 0], [0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1], [2, 2]]:
+		check(not Rules._sixty_four_gap(blank_open, cell[0], cell[1]), "no filled cell has an empty cell sixty-four places before it")
+		check(not Rules._ogee_blank(blank_open, cell[0], cell[1]), "a missing sixty-four-before offset never doubles Ogee Blank")
+		check(not Rules._acanthus_blank(blank_open, cell[0], cell[1]), "Acanthus Blank still needs a sixty-before offset")
+		check(not Rules._fleuron_blank(blank_open, cell[0], cell[1]), "Fleuron Blank still needs a sixty-one-before offset")
+		check(not Rules._anthemion_blank(blank_open, cell[0], cell[1]), "Anthemion Blank still needs a fifty-nine-before offset")
+		check(not Rules._guilloche_blank(blank_open, cell[0], cell[1]), "Guilloche Blank still needs a fifty-eight-before offset")
+		check(not Rules._fluting_blank(blank_open, cell[0], cell[1]), "Fluting Blank still needs a fifty-seven-before offset")
+		check(not Rules._sixteen_gap(blank_open, cell[0], cell[1]), "a sixteen-before offset is Chase Blank and is missing")
+		check(not Rules._fifteen_gap(blank_open, cell[0], cell[1]), "a fifteen-before offset is Rut Blank and is missing")
+		check(not Rules._fourteen_gap(blank_open, cell[0], cell[1]), "a fourteen-before offset is Furrow Blank and is missing")
+		check(not Rules._thirteen_gap(blank_open, cell[0], cell[1]), "a thirteen-before offset is Groove Blank and is missing")
+		check(not Rules._twelve_gap(blank_open, cell[0], cell[1]), "a twelve-before offset is Flute Blank and is missing")
+		check(not Rules._eleven_gap(blank_open, cell[0], cell[1]), "an eleven-before offset is Wave Blank and is missing")
+		check(not Rules._decade_gap(blank_open, cell[0], cell[1]), "a ten-before offset is Crimp Blank and is missing")
+	check(not Rules._chase_blank(blank_open, 2, 2), "Chase Blank does not double without its sixteen-before cell")
+	check(not Rules._splay_blank(blank_open, 2, 2), "Splay Blank does not double without its twenty-four-before cell")
+	check(not Rules._bolection_blank(blank_open, 2, 2), "Bolection Blank does not double without its fifty-six-before cell")
+	check(not Rules._cable_blank(blank_open, 2, 2), "Cable Blank does not double without its fifty-five-before cell")
+	check(not Rules._apophyge_blank(blank_open, 2, 2), "Apophyge Blank does not double without its fifty-four-before cell")
+	check(not Rules._sima_blank(blank_open, 2, 2), "Sima Blank does not double without its fifty-three-before cell")
+	check(not Rules._thumb_blank(blank_open, 2, 2), "Thumb Blank does not double without its fifty-two-before cell")
+	check(not Rules._staff_blank(blank_open, 2, 2), "Staff Blank does not double without its fifty-one-before cell")
+	check(not Rules._billet_blank(blank_open, 2, 2), "Billet Blank does not double without its fifty-before cell")
+	check(not Rules._reglet_blank(blank_open, 2, 2), "Reglet Blank does not double without its forty-nine-before cell")
+	check(not Rules._baguette_blank(blank_open, 2, 2), "Baguette Blank does not double without its forty-eight-before cell")
+	check(not Rules._taenia_blank(blank_open, 2, 2), "Taenia Blank does not double without its forty-seven-before cell")
+	check(not Rules._necking_blank(blank_open, 2, 2), "Necking Blank does not double without its forty-six-before cell")
+	check(not Rules._listel_blank(blank_open, 2, 2), "Listel Blank does not double without its forty-five-before cell")
+	check(not Rules._annulet_blank(blank_open, 2, 2), "Annulet Blank does not double without its forty-four-before cell")
+	check(not Rules._echinus_blank(blank_open, 2, 2), "Echinus Blank does not double without its forty-three-before cell")
+	check(not Rules._abacus_blank(blank_open, 2, 2), "Abacus Blank does not double without its forty-two-before cell")
+	check(not Rules._archivolt_blank(blank_open, 2, 2), "Archivolt Blank does not double without its forty-one-before cell")
+	check(not Rules._architrave_blank(blank_open, 2, 2), "Architrave Blank does not double without its forty-before cell")
+	check(not Rules._impost_blank(blank_open, 2, 2), "Impost Blank does not double without its thirty-nine-before cell")
+	check(not Rules._threshold_blank(blank_open, 2, 2), "Threshold Blank does not double without its thirty-eight-before cell")
+	check(not Rules._cill_blank(blank_open, 2, 2), "Cill Blank does not double without its thirty-seven-before cell")
+	check(not Rules._larmier_blank(blank_open, 2, 2), "Larmier Blank does not double without its thirty-six-before cell")
+	check(not Rules._throat_blank(blank_open, 2, 2), "Throat Blank does not double without its thirty-five-before cell")
+	check(not Rules._hood_blank(blank_open, 2, 2), "Hood Blank does not double without its thirty-four-before cell")
+	check(not Rules._beak_blank(blank_open, 2, 2), "Beak Blank does not double without its thirty-three-before cell")
+	check(not Rules._drip_blank(blank_open, 2, 2), "Drip Blank does not double without its thirty-two-before cell")
+	check(not Rules._soffit_blank(blank_open, 2, 2), "Soffit Blank does not double without its thirty-one-before cell")
+	check(not Rules._fascia_blank(blank_open, 2, 2), "Fascia Blank does not double without its thirty-before cell")
+	check(not Rules._cyma_blank(blank_open, 2, 2), "Cyma Blank does not double without its twenty-nine-before cell")
+	check(not Rules._bead_blank(blank_open, 2, 2), "Bead Blank does not double without its twenty-eight-before cell")
+	check(not Rules._corona_blank(blank_open, 2, 2), "Corona Blank does not double without its twenty-seven-before cell")
+	check(not Rules._cavetto_blank(blank_open, 2, 2), "Cavetto Blank does not double without its twenty-six-before cell")
+	check(not Rules._ovolo_blank(blank_open, 2, 2), "Ovolo Blank does not double without its twenty-five-before cell")
+	check(not Rules._ogee_blank(blank_open, 2, 2) and not Rules._rebate_blank(blank_open, 2, 2), "Rebate Blank does not double without its seventeen-before cell")
+	check(not Rules._dado_blank(blank_open, 2, 2), "Dado Blank does not double without its eighteen-before cell")
+	check(not Rules._plow_blank(blank_open, 2, 2), "Plow Blank does not double without its nineteen-before cell")
+	check(not Rules._feather_blank(blank_open, 2, 2), "Feather Blank does not double without its twenty-before cell")
+	check(not Rules._quirk_blank(blank_open, 2, 2), "Quirk Blank does not double without its twenty-two-before cell")
+	check(not Rules._fillet_blank(blank_open, 2, 2), "Fillet Blank does not double without its twenty-three-before cell")
+	check(not Rules._arris_blank(blank_open, 2, 2), "Arris Blank does not double without its twenty-one-before cell")
+	check(not Rules._rut_blank(blank_open, 2, 2), "Rut Blank does not double without its fifteen-before cell")
+	check(not Rules._furrow_blank(blank_open, 2, 2), "Furrow Blank does not double without its fourteen-before cell")
+	check(not Rules._groove_blank(blank_open, 2, 2), "Groove Blank does not double without its thirteen-before cell")
+	check(not Rules._flute_blank(blank_open, 2, 2), "Flute Blank does not double without its twelve-before cell")
+	check(not Rules._wave_blank(blank_open, 2, 2), "Wave Blank does not double without its eleven-before cell")
+	check(not Rules._crimp_blank(blank_open, 2, 2), "Crimp Blank does not double without its ten-before cell")
+	var nick_mid = Rules.scripted_encounter(72, 3, ["entry_mark"], 1, Rules.SHIFT_MATINS)
+	check(play_named(nick_mid, "entry_mark", 2, 1), "Yrsa receives a lone bottom-middle stamp")
+	check(nick_mid.last_progress_gained == 4, "Nick Blank still doubles a lone bottom-middle stamp")
+	var blank_on = Rules.scripted_encounter(72, 3, ["exemption", "waiver"], 2, Rules.SHIFT_SPIRITUM)
+	check(play_named(blank_on, "exemption", 2, 2) and play_named(blank_on, "waiver", 0, 0), "Gunhild's cancelled waiver")
+	check(blank_on.last_progress_gained == 6, "a bottom-row exemption cancels Ogee Blank")
+	var blank_off = Rules.scripted_encounter(72, 3, ["exemption", "waiver"], 2, Rules.SHIFT_SPIRITUM)
+	check(play_named(blank_off, "exemption", 0, 0) and play_named(blank_off, "waiver", 1, 2), "Gunhild's open waiver")
+	check(blank_off.last_progress_gained == 3, "an exemption off the bottom row does not cancel Ogee Blank")
+	var blank_held = Rules.scripted_encounter(72, 3, ["hold", "entry_mark", "entry_mark"], 3, Rules.SHIFT_SPIRITUM)
+	check(play_named(blank_held, "hold", 0, 2) and play_named(blank_held, "entry_mark", 0, 0) and play_named(blank_held, "entry_mark", 2, 0), "Gunhild's held stamps")
+	check(blank_held.last_progress_gained == 5 and blank_held.last_patience_loss == 0, "hold in column 3 delays Gunhild")
+	var blank_missed = Rules.scripted_encounter(72, 3, ["hold", "entry_mark", "entry_mark"], 3, Rules.SHIFT_SPIRITUM)
+	check(play_named(blank_missed, "hold", 0, 0) and play_named(blank_missed, "entry_mark", 1, 2) and play_named(blank_missed, "entry_mark", 2, 2), "Gunhild's missed stamps")
+	check(blank_missed.last_progress_gained == 5 and blank_missed.last_patience_loss == 1, "hold in another column does not delay Gunhild")
+	var blank_echo = Rules.scripted_encounter(72, 3, ["echo", "entry_mark"], 2, Rules.SHIFT_SPIRITUM)
+	check(play_named(blank_echo, "echo", 1, 1) and play_named(blank_echo, "entry_mark", 2, 1), "Gunhild's echoed bottom-middle")
+	check(blank_echo.last_progress_gained == 5 and blank_echo.last_chain_count == 1, "a retrigger does not invent a Ogee Blank double")
+	var blank_wax = Rules.scripted_encounter(72, 3, ["wax_seal", "wax_seal", "wax_seal"], 6, Rules.SHIFT_SPIRITUM)
+	check(play_named(blank_wax, "wax_seal", 0, 1) and play_named(blank_wax, "wax_seal", 1, 1) and play_named(blank_wax, "wax_seal", 2, 1), "Gunhild's wax")
+	check(blank_wax.last_progress_gained == 18 and blank_wax.phase == "play", "Ogee Blank wax does not clear Eldrid")
+	var nick_wax_blank = Rules.scripted_encounter(72, 3, ["wax_seal", "wax_seal", "wax_seal"], 6, Rules.SHIFT_MATINS)
+	check(play_named(nick_wax_blank, "wax_seal", 0, 1) and play_named(nick_wax_blank, "wax_seal", 1, 1) and play_named(nick_wax_blank, "wax_seal", 2, 1), "Yrsa's wax on the same cells")
+	check(nick_wax_blank.last_progress_gained == 24 and nick_wax_blank.phase == "victory", "Nick Blank still clears the same wax seals")
+
+
+
+func test_spiritum_bell_opens() -> void:
+	check(Rules.SHIFT_SPIRITUM == 112, "the spiritum bell is night 113")
+	check(Rules.SHIFT_REGNI == 111, "the regni bell stays night 112")
+	check(Rules.SHIFT_CUIUS == 110, "the cuius bell stays night 111")
+	check(Rules.SHIFT_MORTUOS == 109, "the mortuos bell stays night 110")
+	check(Rules.SHIFT_VENTURUS == 108, "the venturus bell stays night 109")
+	check(Rules.SHIFT_CRUCIFIXUS == 107, "the crucifixus bell stays night 108")
+	check(Rules.SHIFT_SEPULTUS == 106, "the sepultus bell stays night 107")
+	check(Rules.SHIFT_VISIBILIUM == 105, "the visibilium bell stays night 106")
+	check(Rules.SHIFT_PECCATA == 104, "the peccata bell stays night 105")
+	check(Rules.SHIFT_MUNDI == 103, "the mundi bell stays night 104")
+	check(Rules.SHIFT_FACTA == 102, "the facta bell stays night 103")
+	check(Rules.SHIFT_OMNIA == 101, "the omnia bell stays night 102")
+	check(Rules.SHIFT_SAECULA == 100, "the saecula bell stays night 101")
+	check(Rules.SHIFT_PATRE == 99, "the patre bell stays night 100")
+	check(Rules.SHIFT_FILIUM == 98, "the filium bell stays night 99")
+	check(Rules.SHIFT_UNIGENITE == 97, "the unigenite bell stays night 98")
+	check(Rules.SHIFT_PROPTER == 96, "the propter bell stays night 97")
+	check(Rules.SHIFT_GLORIFICAMUS == 95, "the glorificamus bell stays night 96")
+	check(Rules.SHIFT_ADORAMUS == 94, "the adoramus bell stays night 95")
+	check(Rules.SHIFT_HOMINIBUS == 93, "the hominibus bell stays night 94")
+	check(Rules.SHIFT_TERRA == 92, "the terra bell stays night 93")
+	check(Rules.SHIFT_SUNT == 91, "the sunt bell stays night 92")
+	check(Rules.SHIFT_PLENI == 90, "the pleni bell stays night 91")
+	check(Rules.SHIFT_EXCELSIS == 89, "the excelsis bell stays night 90")
+	check(Rules.SHIFT_SABAOTH == 88, "the sabaoth bell stays night 89")
+	check(Rules.SHIFT_DEO == 87, "the deo bell stays night 88")
+	check(Rules.SHIFT_HOSANNA == 86, "the hosanna bell stays night 87")
+	check(Rules.SHIFT_ALLELUIA == 85, "the alleluia bell stays night 86")
+	check(Rules.SHIFT_DOMINUS == 84, "the dominus bell stays night 85")
+	check(Rules.SHIFT_GRATIAS == 83, "the gratias bell stays night 84")
+	check(Rules.SHIFT_OREMUS == 82, "the oremus bell stays night 83")
+	check(Rules.SHIFT_BENEDICAMUS == 81, "the benedicamus bell stays night 82")
+	check(Rules.SHIFT_ITE == 80, "the ite bell stays night 81")
+	check(Rules.SHIFT_PAX == 79, "the pax bell stays night 80")
+	check(Rules.SHIFT_CREDO == 78, "the credo bell stays night 79")
+	check(Rules.SHIFT_GLORIA == 77, "the gloria bell stays night 78")
+	check(Rules.SHIFT_KYRIE == 76, "the kyrie bell stays night 77")
+	check(Rules.SHIFT_AGNUS == 75, "the agnus bell stays night 76")
+	check(Rules.SHIFT_BENEDICTUS == 74, "the benedictus bell stays night 75")
+	check(Rules.SHIFT_SANCTUS == 73, "the sanctus bell stays night 74")
+	check(Rules.SHIFT_COMMUNION == 72, "the communion bell stays night 73")
+	check(Rules.SHIFT_OFFERTORY == 71, "the offertory bell stays night 72")
+	check(Rules.SHIFT_RESPONSORY == 70, "the responsory bell stays night 71")
+	check(Rules.SHIFT_SEQUENCE == 69, "the sequence bell stays night 70")
+	check(Rules.SHIFT_TRACT == 68, "the tract bell stays night 69")
+	check(Rules.SHIFT_GRADUAL == 67, "the gradual bell stays night 68")
+	check(Rules.SHIFT_INTROIT == 66, "the introit bell stays night 67")
+	check(Rules.SHIFT_ANTIPHON == 65, "the antiphon bell stays night 66")
+	check(Rules.SHIFT_REQUIEM == 64, "the requiem bell stays night 65")
+	check(Rules.SHIFT_DIRGE == 63, "the dirge bell stays night 64")
+	check(Rules.SHIFT_OCTAVE == 62, "the octave bell stays night 63")
+	check(Rules.SHIFT_VIGIL == 61, "the vigil bell stays night 62")
+	check(Rules.SHIFT_NONE == 60, "the none bell stays night 61")
+	check(Rules.SHIFT_SEXT == 59, "the sext bell stays night 60")
+	check(Rules.SHIFT_TERCE == 58, "the terce bell stays night 59")
+	check(Rules.SHIFT_PRIME == 57, "the prime bell stays night 58")
+	check(Rules.SHIFT_LAUDS == 56, "the lauds bell stays night 57")
+	check(Rules.SHIFT_MATINS == 55, "the matins bell stays night 56")
+	check(Rules.SHIFT_AUBADE == 54, "the aubade bell stays night 55")
+	check(Rules.SHIFT_VESPERS == 53, "the vespers bell stays night 54")
+	check(Rules.SHIFT_COMPLINE == 52, "the compline bell stays night 53")
+	check(Rules.SHIFT_NOCTURNE == 51, "the nocturne bell stays night 52")
+	check(Rules.SHIFT_RECESSIONAL == 50, "the recessional bell stays night 51")
+	check(Rules.SHIFT_VALEDICTION == 49, "the valediction bell stays night 50")
+	check(Rules.SHIFT_CORRIGENDA == 41, "the corrigenda bell stays night 42")
+	check(Rules.SHIFT_ENVOI == 40, "the envoi bell stays night 41")
+	check(Rules.SHIFT_ADDENDA == 39, "the addenda bell stays night 40")
+	check(Rules.SPIRITUM_BELL.size() == 4, "the spiritum bell has four travelers")
+	check(String(Rules.SPIRITUM_BELL[0]["name"]) == "Kirsti Modalen", "the spiritum bell begins with Kirsti Modalen")
+	check(String(Rules.SPIRITUM_BELL[1]["name"]) == "Unni Hareid", "the spiritum bell's second traveler is Unni Hareid")
+	check(String(Rules.SPIRITUM_BELL[2]["name"]) == "Borghild Stord", "the spiritum bell's third traveler is Borghild Stord")
+	check(String(Rules.SPIRITUM_BELL[3]["name"]) == "Gunhild Austrheim", "the spiritum bell ends with Gunhild Austrheim")
+	check(int(Rules.SPIRITUM_BELL[0]["goal"]) == 110 and int(Rules.SPIRITUM_BELL[1]["goal"]) == 111 and int(Rules.SPIRITUM_BELL[2]["goal"]) == 112 and int(Rules.SPIRITUM_BELL[3]["goal"]) == 113, "the regni goals are 110, 111, 112, and 113")
+	check(Rules.CORRIGENDA_BELL.size() == 4 and String(Rules.CORRIGENDA_BELL[0]["name"]) == "Vera Hale", "the corrigenda bell still begins with Vera Hale")
+	check(String(Rules.CORRIGENDA_BELL[1]["name"]) == "Felix Voss" and String(Rules.CORRIGENDA_BELL[2]["name"]) == "Rhea Brant" and String(Rules.CORRIGENDA_BELL[3]["name"]) == "Jasper Okell", "the corrigenda bell still ends with Jasper Okell")
+	var spiritum_run = Rules.new_run(89, Rules.SHIFT_SPIRITUM)
+	check(spiritum_run.shift == Rules.SHIFT_SPIRITUM, "the spiritum bell is a separate night")
+	check(Rules.shift_label(spiritum_run) == "Spiritum bell", "the spiritum bell keeps its name")
+	check(String(Rules.traveler(spiritum_run)["name"]) == "Kirsti Modalen", "the spiritum bell begins with Kirsti Modalen")
+	check(spiritum_run.hand.size() == Rules.HAND_SIZE, "the spiritum bell draws 5")
+	check(spiritum_run.ink == Rules.BASE_INK, "the spiritum bell starts at 3 ink")
+	check(spiritum_run.library.size() == Rules.STARTING_DECK.size(), "the spiritum bell deals the starting deck")
+	check(spiritum_run.relic_id == "", "an earlier night's relic does not carry")
+	check(spiritum_run.phase == "play", "the spiritum bell opens in play")
+	var dealt: Array = []
+	for iid in spiritum_run.hand:
+		dealt.append(Rules.card_id_of(spiritum_run, int(iid)))
+	var before = spiritum_run.library.size()
+	spiritum_run.progress = 4
+	spiritum_run.patience = 1
+	Rules.restart_encounter(spiritum_run)
+	check(spiritum_run.shift == Rules.SHIFT_SPIRITUM and spiritum_run.traveler_index == 0, "restart encounter stays on the spiritum bell")
+	check(spiritum_run.progress == 0 and spiritum_run.patience == int(Rules.SPIRITUM_BELL[0]["patience"]), "restart encounter resets Sigrid")
+	check(spiritum_run.library.size() == before and spiritum_run.hand.size() == 5 and spiritum_run.phase == "play", "restart keeps the regni-bell deck and deals a hand")
+	var redealt: Array = []
+	for iid in spiritum_run.hand:
+		redealt.append(Rules.card_id_of(spiritum_run, int(iid)))
+	check(redealt == dealt, "restart deals Sigrid the same hand")
+
+	var packed = load("res://game/main.tscn")
+	var desk = packed.instantiate()
+	root.add_child(desk)
+	if desk.state == null:
+		desk._ready()
+	check(desk.state.shift == Rules.SHIFT_FIRST, "the desk still opens on Act 1")
+	check(Rules.SHIFT_EPILOGUE == 42, "the epilogue bell stays night 43")
+	check(Rules.SHIFT_CODA == 43, "the coda bell stays night 44")
+	check(Rules.SHIFT_EPODE == 48, "the epode bell stays night 49")
+	check(Rules.SHIFT_FINALE == 47, "the finale bell stays night 48")
+	check(Rules.SHIFT_ENVOY == 46, "the envoy bell stays night 47")
+	check(Rules.SHIFT_FINIS == 45, "the finis bell stays night 46")
+	check(desk.cuius_button != desk.peccata_button, "the cuius button does not replace the peccata button")
+	check(desk.cuius_button != desk.visibilium_button, "the cuius button does not replace the visibilium button")
+	check(desk.cuius_button != desk.sepultus_button, "the cuius button does not replace the sepultus button")
+	check(desk.cuius_button != desk.crucifixus_button, "the cuius button does not replace the crucifixus button")
+	check(desk.cuius_button != desk.venturus_button, "the cuius button does not replace the venturus button")
+	check(desk.cuius_button != desk.mortuos_button, "the cuius button does not replace the mortuos button")
+	check(desk.responsory_button.text == "Responsory bell", "the desk still offers the responsory bell")
+	check(desk.sequence_button.text == "Sequence bell", "the desk still offers the sequence bell")
+	check(desk.tract_button.text == "Tract bell", "the desk still offers the tract bell")
+	check(desk.gradual_button.text == "Gradual bell", "the desk still offers the gradual bell")
+	check(desk.introit_button.text == "Introit bell", "the desk still offers the introit bell")
+	check(desk.antiphon_button.text == "Antiphon bell", "the desk still offers the antiphon bell")
+	check(desk.requiem_button.text == "Requiem bell", "the desk still offers the requiem bell")
+	check(desk.dirge_button.text == "Dirge bell", "the desk still offers the dirge bell")
+	check(desk.octave_button.text == "Octave bell", "the desk still offers the octave bell")
+	check(desk.vigil_button.text == "Vigil bell", "the desk still offers the vigil bell")
+	check(desk.none_button.text == "None bell", "the desk still offers the none bell")
+	check(desk.sext_button.text == "Sext bell", "the desk still offers the sext bell")
+	check(desk.terce_button.text == "Terce bell", "the desk still offers the terce bell")
+	check(desk.prime_button.text == "Prime bell", "the desk still offers the prime bell")
+	check(desk.lauds_button.text == "Lauds bell", "the desk still offers the lauds bell")
+	check(desk.matins_button.text == "Matins bell", "the desk still offers the matins bell")
+	check(desk.aubade_button.text == "Aubade bell", "the desk still offers the aubade bell")
+	check(desk.vespers_button.text == "Vespers bell", "the desk still offers the vespers bell")
+	check(desk.compline_button.text == "Compline bell", "the desk still offers the compline bell")
+	check(desk.nocturne_button.text == "Nocturne bell", "the desk still offers the nocturne bell")
+	check(desk.spiritum_button.text == "Spiritum bell", "the desk offers the spiritum bell")
+	check(desk.cuius_button.text == "Cuius bell", "the desk still offers the cuius bell")
+	check(desk.venturus_button.text == "Venturus bell", "the desk still offers the venturus bell")
+	check(desk.crucifixus_button.text == "Crucifixus bell", "the desk still offers the crucifixus bell")
+	check(desk.sepultus_button.text == "Sepultus bell", "the desk still offers the sepultus bell")
+	check(desk.visibilium_button.text == "Visibilium bell", "the desk still offers the visibilium bell")
+	check(desk.peccata_button.text == "Peccata bell", "the desk still offers the peccata bell")
+	check(desk.mundi_button.text == "Mundi bell", "the desk still offers the mundi bell")
+	check(desk.facta_button.text == "Facta bell", "the desk still offers the facta bell")
+	check(desk.omnia_button.text == "Omnia bell", "the desk still offers the omnia bell")
+	check(desk.saecula_button.text == "Saecula bell", "the desk still offers the saecula bell")
+	check(desk.patre_button.text == "Patre bell", "the desk still offers the patre bell")
+	check(desk.filium_button.text == "Filium bell", "the desk still offers the filium bell")
+	check(desk.unigenite_button.text == "Unigenite bell", "the desk still offers the unigenite bell")
+	check(desk.propter_button.text == "Propter bell", "the desk still offers the propter bell")
+	check(desk.glorificamus_button.text == "Glorificamus bell", "the desk still offers the glorificamus bell")
+	check(desk.adoramus_button.text == "Adoramus bell", "the desk still offers the adoramus bell")
+	check(desk.hominibus_button.text == "Hominibus bell", "the desk still offers the hominibus bell")
+	check(desk.terra_button.text == "Terra bell", "the desk still offers the terra bell")
+	check(desk.sunt_button.text == "Sunt bell", "the desk still offers the sunt bell")
+	check(desk.pleni_button.text == "Pleni bell", "the desk still offers the pleni bell")
+	check(desk.excelsis_button.text == "Excelsis bell", "the desk still offers the excelsis bell")
+	check(desk.sabaoth_button.text == "Sabaoth bell", "the desk still offers the sabaoth bell")
+	check(desk.deo_button.text == "Deo bell", "the desk still offers the deo bell")
+	check(desk.hosanna_button.text == "Hosanna bell", "the desk still offers the hosanna bell")
+	check(desk.alleluia_button.text == "Alleluia bell", "the desk still offers the alleluia bell")
+	check(desk.dominus_button.text == "Dominus bell", "the desk still offers the dominus bell")
+	check(desk.gratias_button.text == "Gratias bell", "the desk still offers the gratias bell")
+	check(desk.oremus_button.text == "Oremus bell", "the desk still offers the oremus bell")
+	check(desk.benedicamus_button.text == "Benedicamus bell", "the desk still offers the benedicamus bell")
+	check(desk.ite_button.text == "Ite bell", "the desk still offers the ite bell")
+	check(desk.pax_button.text == "Pax bell", "the desk still offers the pax bell")
+	check(desk.credo_button.text == "Credo bell", "the desk still offers the credo bell")
+	check(desk.gloria_button.text == "Gloria bell", "the desk still offers the gloria bell")
+	check(desk.kyrie_button.text == "Kyrie bell", "the desk still offers the kyrie bell")
+	check(desk.agnus_button.text == "Agnus bell", "the desk still offers the agnus bell")
+	check(desk.benedictus_button.text == "Benedictus bell", "the desk still offers the benedictus bell")
+	check(desk.sanctus_button.text == "Sanctus bell", "the desk still offers the sanctus bell")
+	check(desk.communion_button.text == "Communion bell", "the desk still offers the communion bell")
+	check(desk.offertory_button.text == "Offertory bell", "the desk still offers the offertory bell")
+	check(desk.recessional_button.text == "Recessional bell", "the desk still offers the recessional bell")
+	check(desk.valediction_button.text == "Valediction bell", "the desk still offers the valediction bell")
+	check(desk.epode_button.text == "Epode bell", "the desk still offers the epode bell")
+	check(desk.cuius_button.get_index() + 1 == desk.regni_button.get_index(), "the regni button sits immediately right of cuius")
+	check(desk.peccata_button.get_index() + 1 == desk.visibilium_button.get_index(), "peccata stays left of visibilium")
+	check(desk.visibilium_button.get_index() + 1 == desk.sepultus_button.get_index(), "visibilium stays left of sepultus")
+	check(desk.sepultus_button.get_index() + 1 == desk.crucifixus_button.get_index(), "sepultus stays left of crucifixus")
+	check(desk.crucifixus_button.get_index() + 1 == desk.venturus_button.get_index(), "crucifixus stays left of venturus")
+	check(desk.venturus_button.get_index() + 1 == desk.mortuos_button.get_index(), "venturus stays left of mortuos")
+	check(desk.cuius_button.get_index() + 1 == desk.regni_button.get_index(), "cuius stays left of regni")
+	check(desk.regni_button.get_index() + 1 == desk.spiritum_button.get_index(), "regni stays left of spiritum")
+	check(desk.mundi_button.get_index() + 1 == desk.peccata_button.get_index(), "mundi stays left of peccata")
+	check(desk.facta_button.get_index() + 1 == desk.mundi_button.get_index(), "facta stays left of mundi")
+	check(desk.omnia_button.get_index() + 1 == desk.facta_button.get_index(), "omnia stays left of facta")
+	check(desk.saecula_button.get_index() + 1 == desk.omnia_button.get_index(), "saecula stays left of omnia")
+	check(desk.patre_button.get_index() + 1 == desk.saecula_button.get_index(), "patre stays left of saecula")
+	check(desk.filium_button.get_index() + 1 == desk.patre_button.get_index(), "filium stays left of patre")
+	check(desk.unigenite_button.get_index() + 1 == desk.filium_button.get_index(), "unigenite stays left of filium")
+	check(desk.propter_button.get_index() + 1 == desk.unigenite_button.get_index(), "propter stays left of unigenite")
+	check(desk.deo_button.get_index() + 1 == desk.sabaoth_button.get_index(), "deo stays left of sabaoth")
+	check(desk.hosanna_button.get_index() + 1 == desk.deo_button.get_index(), "hosanna stays left of deo")
+	check(desk.alleluia_button.get_index() + 1 == desk.hosanna_button.get_index(), "alleluia stays left of hosanna")
+	check(desk.dominus_button.get_index() + 1 == desk.alleluia_button.get_index(), "dominus stays left of alleluia")
+	check(desk.gratias_button.get_index() + 1 == desk.dominus_button.get_index(), "gratias stays left of dominus")
+	check(desk.oremus_button.get_index() + 1 == desk.gratias_button.get_index(), "oremus stays left of gratias")
+	check(desk.benedicamus_button.get_index() + 1 == desk.oremus_button.get_index(), "benedicamus stays left of oremus")
+	check(desk.ite_button.get_index() + 1 == desk.benedicamus_button.get_index(), "ite stays left of benedicamus")
+	check(desk.pax_button.get_index() + 1 == desk.ite_button.get_index(), "pax stays left of ite")
+	check(desk.credo_button.get_index() + 1 == desk.pax_button.get_index(), "credo stays left of pax")
+	check(desk.gloria_button.get_index() + 1 == desk.credo_button.get_index(), "gloria stays left of credo")
+	check(desk.kyrie_button.get_index() + 1 == desk.gloria_button.get_index(), "kyrie stays left of gloria")
+	check(desk.agnus_button.get_index() + 1 == desk.kyrie_button.get_index(), "agnus stays left of kyrie")
+	check(desk.benedictus_button.get_index() + 1 == desk.agnus_button.get_index(), "benedictus stays left of agnus")
+	check(desk.sanctus_button.get_index() + 1 == desk.benedictus_button.get_index(), "sanctus stays left of benedictus")
+	check(desk.communion_button.get_index() + 1 == desk.sanctus_button.get_index(), "communion stays left of sanctus")
+	check(desk.offertory_button.get_index() + 1 == desk.communion_button.get_index(), "offertory stays left of communion")
+	check(desk.responsory_button.get_index() + 1 == desk.offertory_button.get_index(), "responsory stays left of offertory")
+	check(desk.tract_button.get_index() + 1 == desk.sequence_button.get_index(), "sequence stays left of responsory")
+	check(desk.gradual_button.get_index() + 1 == desk.tract_button.get_index(), "tract stays left of sequence")
+	check(desk.introit_button.get_index() + 1 == desk.gradual_button.get_index(), "gradual stays left of tract")
+	check(desk.antiphon_button.get_index() + 1 == desk.introit_button.get_index(), "introit stays left of gradual")
+	check(desk.requiem_button.get_index() + 1 == desk.antiphon_button.get_index(), "antiphon stays left of introit")
+	check(desk.dirge_button.get_index() + 1 == desk.requiem_button.get_index(), "requiem stays left of antiphon")
+	check(desk.octave_button.get_index() + 1 == desk.dirge_button.get_index(), "dirge stays left of requiem")
+	check(desk.vigil_button.get_index() + 1 == desk.octave_button.get_index(), "octave stays left of dirge")
+	check(desk.none_button.get_index() + 1 == desk.vigil_button.get_index(), "vigil stays left of octave")
+	check(desk.sext_button.get_index() + 1 == desk.none_button.get_index(), "none stays left of vigil")
+	check(desk.terce_button.get_index() + 1 == desk.sext_button.get_index(), "sext stays left of none")
+	check(desk.prime_button.get_index() + 1 == desk.terce_button.get_index(), "terce stays left of sext")
+	check(desk.lauds_button.get_index() + 1 == desk.prime_button.get_index(), "prime stays left of terce")
+	check(desk.matins_button.get_index() + 1 == desk.lauds_button.get_index(), "lauds stays left of prime")
+	check(desk.aubade_button.get_index() + 1 == desk.matins_button.get_index(), "aubade stays left of matins")
+	check(desk.vespers_button.get_index() + 1 == desk.aubade_button.get_index(), "vespers stays left of aubade")
+	check(desk.compline_button.get_index() + 1 == desk.vespers_button.get_index(), "compline stays left of vespers")
+	check(desk.nocturne_button.get_index() + 1 == desk.compline_button.get_index(), "nocturne stays left of compline")
+	check(desk.recessional_button.get_index() + 1 == desk.nocturne_button.get_index(), "recessional stays left of nocturne")
+	check(desk.valediction_button.get_index() + 1 == desk.recessional_button.get_index(), "valediction stays left of recessional")
+	check(desk.epode_button.get_index() + 1 == desk.valediction_button.get_index(), "epode stays left of valediction")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM, "the desk can open the spiritum bell")
+	check(String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "the open desk shows Sigrid")
+	check(String(desk.desk_label.text).begins_with("Spiritum bell"), "the desk title follows the spiritum bell")
+	check(desk.meta_label.text.contains("Rouleau Toll"), "the desk shows Sigrid's form")
+	check(desk.spiritum_button.text == "First bell", "the spiritum bell can return to the first bell")
+	check(desk.recessional_button.text == "Recessional bell", "the recessional bell stays available from the spiritum bell")
+	check(desk.valediction_button.text == "Valediction bell", "the valediction bell stays available from the spiritum bell")
+	desk.recessional_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_RECESSIONAL and String(Rules.traveler(desk.state)["name"]) == "Peder Hale", "from the spiritum bell the recessional button opens the recessional bell")
+	check(desk.spiritum_button.text == "Spiritum bell", "the recessional desk still offers the spiritum bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the recessional desk the cuius button opens the spiritum bell")
+	desk.nocturne_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_NOCTURNE and String(Rules.traveler(desk.state)["name"]) == "Halvar Hale", "from the spiritum bell the nocturne button opens the nocturne bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the nocturne desk the cuius button opens the spiritum bell")
+	desk.compline_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_COMPLINE and String(Rules.traveler(desk.state)["name"]) == "Arvid Hale", "from the spiritum bell the compline button opens the compline bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the compline desk the cuius button opens the spiritum bell")
+	desk.vespers_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_VESPERS and String(Rules.traveler(desk.state)["name"]) == "Gunnar Hale", "from the spiritum bell the vespers button opens the vespers bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the vespers desk the cuius button opens the spiritum bell")
+	desk.aubade_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_AUBADE and String(Rules.traveler(desk.state)["name"]) == "Vidar Hale", "from the spiritum bell the aubade button opens the aubade bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the aubade desk the cuius button opens the spiritum bell")
+	desk.matins_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_MATINS and String(Rules.traveler(desk.state)["name"]) == "Astrid Holm", "from the spiritum bell the matins button opens the matins bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the matins desk the cuius button opens the spiritum bell")
+	desk.lauds_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_LAUDS and String(Rules.traveler(desk.state)["name"]) == "Ragna Moe", "from the spiritum bell the lauds button opens the lauds bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the lauds desk the cuius button opens the spiritum bell")
+	desk.prime_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_PRIME and String(Rules.traveler(desk.state)["name"]) == "Siv Moen", "from the spiritum bell the prime button opens the prime bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the prime desk the cuius button opens the spiritum bell")
+	desk.terce_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_TERCE and String(Rules.traveler(desk.state)["name"]) == "Torsten Bjerke", "from the spiritum bell the terce button opens the terce bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the terce desk the cuius button opens the spiritum bell")
+	desk.sext_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SEXT and String(Rules.traveler(desk.state)["name"]) == "Sondre Eide", "from the spiritum bell the sext button opens the sext bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the sext desk the cuius button opens the spiritum bell")
+	desk.none_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_NONE and String(Rules.traveler(desk.state)["name"]) == "Kåre Holmen", "from the spiritum bell the none button opens the none bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the none desk the cuius button opens the spiritum bell")
+	desk.vigil_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_VIGIL and String(Rules.traveler(desk.state)["name"]) == "Tone Nilsen", "from the spiritum bell the vigil button opens the vigil bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the vigil desk the cuius button opens the spiritum bell")
+	desk.octave_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_OCTAVE and String(Rules.traveler(desk.state)["name"]) == "Anne Bakke", "from the spiritum bell the octave button opens the octave bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the octave desk the cuius button opens the spiritum bell")
+	desk.dirge_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_DIRGE and String(Rules.traveler(desk.state)["name"]) == "Siri Nes", "from the spiritum bell the dirge button opens the dirge bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the dirge desk the cuius button opens the spiritum bell")
+	desk.requiem_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_REQUIEM and String(Rules.traveler(desk.state)["name"]) == "Tor Eik", "from the spiritum bell the requiem button opens the requiem bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the requiem desk the cuius button opens the spiritum bell")
+	desk.antiphon_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_ANTIPHON and String(Rules.traveler(desk.state)["name"]) == "Ivar Bye", "from the spiritum bell the antiphon button opens the antiphon bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the antiphon desk the cuius button opens the spiritum bell")
+	desk.introit_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_INTROIT and String(Rules.traveler(desk.state)["name"]) == "Eirik Ostby", "from the spiritum bell the introit button opens the introit bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the introit desk the cuius button opens the spiritum bell")
+	desk.gradual_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_GRADUAL and String(Rules.traveler(desk.state)["name"]) == "Kjetil Fjeld", "from the spiritum bell the gradual button opens the gradual bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the gradual desk the cuius button opens the spiritum bell")
+	desk.tract_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_TRACT and String(Rules.traveler(desk.state)["name"]) == "Trygve Viken", "from the spiritum bell the tract button opens the tract bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the tract desk the cuius button opens the spiritum bell")
+	desk.sequence_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SEQUENCE and String(Rules.traveler(desk.state)["name"]) == "Odin Brevik", "from the spiritum bell the sequence button opens the sequence bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the sequence desk the cuius button opens the spiritum bell")
+	desk.responsory_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_RESPONSORY and String(Rules.traveler(desk.state)["name"]) == "Sverre Eng", "from the spiritum bell the responsory button opens the responsory bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the responsory desk the cuius button opens the spiritum bell")
+	desk.offertory_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_OFFERTORY and String(Rules.traveler(desk.state)["name"]) == "Anders Fjell", "from the spiritum bell the offertory button opens the offertory bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the offertory desk the cuius button opens the spiritum bell")
+	desk.communion_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_COMMUNION and String(Rules.traveler(desk.state)["name"]) == "Marit Holme", "from the spiritum bell the communion button opens the communion bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the communion desk the cuius button opens the spiritum bell")
+	desk.sanctus_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SANCTUS and String(Rules.traveler(desk.state)["name"]) == "Borghild Skar", "from the spiritum bell the sanctus button opens the sanctus bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the sanctus desk the cuius button opens the spiritum bell")
+	desk.benedictus_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_BENEDICTUS and String(Rules.traveler(desk.state)["name"]) == "Idun Klepp", "from the spiritum bell the benedictus button opens the benedictus bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the benedictus desk the cuius button opens the spiritum bell")
+	desk.agnus_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_AGNUS and String(Rules.traveler(desk.state)["name"]) == "Ragnhild Orvik", "from the spiritum bell the agnus button opens the agnus bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the agnus desk the cuius button opens the spiritum bell")
+	desk.kyrie_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_KYRIE and String(Rules.traveler(desk.state)["name"]) == "Tordis Skoglund", "from the spiritum bell the kyrie button opens the kyrie bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the kyrie desk the cuius button opens the spiritum bell")
+	desk.gloria_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_GLORIA and String(Rules.traveler(desk.state)["name"]) == "Borgny Haugland", "from the spiritum bell the gloria button opens the gloria bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the gloria desk the cuius button opens the spiritum bell")
+	desk.credo_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_CREDO and String(Rules.traveler(desk.state)["name"]) == "Kjell Opdal", "from the spiritum bell the credo button opens the credo bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the credo desk the cuius button opens the spiritum bell")
+	desk.pax_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_PAX and String(Rules.traveler(desk.state)["name"]) == "Asbjorn Karlsen", "from the spiritum bell the pax button opens the pax bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the pax desk the cuius button opens the spiritum bell")
+	desk.ite_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_ITE and String(Rules.traveler(desk.state)["name"]) == "Ashild Jacobsen", "from the spiritum bell the ite button opens the ite bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the ite desk the cuius button opens the spiritum bell")
+	desk.benedicamus_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_BENEDICAMUS and String(Rules.traveler(desk.state)["name"]) == "Gunvor Iversen", "from the spiritum bell the benedicamus button opens the benedicamus bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the benedicamus desk the cuius button opens the spiritum bell")
+	desk.oremus_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_OREMUS and String(Rules.traveler(desk.state)["name"]) == "Norunn Kristiansen", "from the spiritum bell the oremus button opens the oremus bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the oremus desk the cuius button opens the spiritum bell")
+	desk.gratias_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_GRATIAS and String(Rules.traveler(desk.state)["name"]) == "Gudveig Haaland", "from the spiritum bell the gratias button opens the gratias bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the gratias desk the cuius button opens the spiritum bell")
+	desk.dominus_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_DOMINUS and String(Rules.traveler(desk.state)["name"]) == "Valborg Evjen", "from the spiritum bell the dominus button opens the dominus bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the dominus desk the cuius button opens the spiritum bell")
+	desk.alleluia_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_ALLELUIA and String(Rules.traveler(desk.state)["name"]) == "Tonje Ellingsen", "from the spiritum bell the alleluia button opens the alleluia bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the alleluia desk the cuius button opens the spiritum bell")
+	desk.hosanna_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_HOSANNA and String(Rules.traveler(desk.state)["name"]) == "Anita Kleiven", "from the spiritum bell the hosanna button opens the hosanna bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the hosanna desk the cuius button opens the spiritum bell")
+	desk.deo_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_DEO and String(Rules.traveler(desk.state)["name"]) == "Oddny Hovden", "from the spiritum bell the deo button opens the deo bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the deo desk the cuius button opens the spiritum bell")
+	desk.sabaoth_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SABAOTH and String(Rules.traveler(desk.state)["name"]) == "Marthe Gravdal", "from the spiritum bell the sabaoth button opens the sabaoth bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the sabaoth desk the cuius button opens the spiritum bell")
+	desk.excelsis_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_EXCELSIS and String(Rules.traveler(desk.state)["name"]) == "Laila Oftedal", "from the spiritum bell the excelsis button opens the excelsis bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the excelsis desk the cuius button opens the spiritum bell")
+	desk.peccata_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_PECCATA and String(Rules.traveler(desk.state)["name"]) == "Oline Etne", "from the spiritum bell the peccata button opens the peccata bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the peccata desk the cuius button opens the spiritum bell")
+	desk.mundi_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_MUNDI and String(Rules.traveler(desk.state)["name"]) == "Eldbjog Torsnes", "from the spiritum bell the mundi button opens the mundi bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the mundi desk the cuius button opens the spiritum bell")
+	desk.facta_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_FACTA and String(Rules.traveler(desk.state)["name"]) == "Jorun Rosendal", "from the spiritum bell the facta button opens the facta bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the facta desk the cuius button opens the spiritum bell")
+	desk.omnia_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_OMNIA and String(Rules.traveler(desk.state)["name"]) == "Turid Kinsarvik", "from the spiritum bell the omnia button opens the omnia bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the omnia desk the cuius button opens the spiritum bell")
+	desk.saecula_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SAECULA and String(Rules.traveler(desk.state)["name"]) == "Malfrid Ulvik", "from the spiritum bell the saecula button opens the saecula bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the saecula desk the cuius button opens the spiritum bell")
+	desk.patre_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_PATRE and String(Rules.traveler(desk.state)["name"]) == "Ingegjerd Undredal", "from the spiritum bell the patre button opens the patre bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the patre desk the cuius button opens the spiritum bell")
+	desk.filium_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_FILIUM and String(Rules.traveler(desk.state)["name"]) == "Dagfrid Hoyanger", "from the spiritum bell the filium button opens the filium bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the filium desk the cuius button opens the spiritum bell")
+	desk.unigenite_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_UNIGENITE and String(Rules.traveler(desk.state)["name"]) == "Gudbjorg Arna", "from the spiritum bell the unigenite button opens the unigenite bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the unigenite desk the cuius button opens the spiritum bell")
+	desk.propter_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_PROPTER and String(Rules.traveler(desk.state)["name"]) == "Sylvi Aksdal", "from the spiritum bell the propter button opens the propter bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the propter desk the cuius button opens the spiritum bell")
+	desk.glorificamus_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_GLORIFICAMUS and String(Rules.traveler(desk.state)["name"]) == "Solfrid Eikrem", "from the spiritum bell the glorificamus button opens the glorificamus bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the glorificamus desk the cuius button opens the spiritum bell")
+	desk.adoramus_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_ADORAMUS and String(Rules.traveler(desk.state)["name"]) == "Eldrid Fimland", "from the spiritum bell the adoramus button opens the adoramus bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the adoramus desk the cuius button opens the spiritum bell")
+	desk.hominibus_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_HOMINIBUS and String(Rules.traveler(desk.state)["name"]) == "Otelie Ulleland", "from the spiritum bell the hominibus button opens the hominibus bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the hominibus desk the cuius button opens the spiritum bell")
+	desk.terra_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_TERRA and String(Rules.traveler(desk.state)["name"]) == "Cecilie Grimstad", "from the spiritum bell the terra button opens the terra bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the terra desk the cuius button opens the spiritum bell")
+	desk.sunt_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SUNT and String(Rules.traveler(desk.state)["name"]) == "Hjordis Melhus", "from the spiritum bell the sunt button opens the sunt bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the sunt desk the cuius button opens the spiritum bell")
+	desk.pleni_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_PLENI and String(Rules.traveler(desk.state)["name"]) == "Dagny Toft", "from the spiritum bell the pleni button opens the pleni bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "from the pleni desk the cuius button opens the spiritum bell")
+	desk.valediction_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_VALEDICTION and String(Rules.traveler(desk.state)["name"]) == "Theo Hale", "from the spiritum bell the valediction button opens the valediction bell")
+	desk._begin_spiritum_bell()
+	desk._refresh_ui()
+	desk.epode_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_EPODE and String(Rules.traveler(desk.state)["name"]) == "Alma Hale", "from the spiritum bell the epode button opens the epode bell")
+	desk._begin_spiritum_bell()
+	desk._refresh_ui()
+	desk._restart_act()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "restart act replays the spiritum bell")
+	desk.spiritum_button.pressed.emit()
+	desk._refresh_ui()
+	check(desk.state.shift == Rules.SHIFT_FIRST and String(Rules.traveler(desk.state)["name"]) == "Ada Quill", "the spiritum bell returns to Ada")
+	check(desk.spiritum_button.text == "Spiritum bell", "the first bell offers the spiritum bell again")
+	var doors = [
+		["_begin_late_shift", "Nell Parr", "the late shift"],
+		["_begin_closing_bell", "Moss Quen", "the closing bell"],
+		["_begin_ash_watch", "Orla Fen", "the ash watch"],
+		["_begin_gutter_lamp", "Ivo Dane", "the gutter lamp"],
+		["_begin_vellum_bell", "Edda Voss", "the vellum bell"],
+		["_begin_quire_watch", "Tess Quern", "the quire watch"],
+		["_begin_salt_watch", "Pell Voss", "the salt watch"],
+		["_begin_quay_bell", "Mara Quill", "the quay bell"],
+		["_begin_folio_bell", "Ness Hart", "the folio bell"],
+		["_begin_wick_bell", "Odell Voss", "the wick bell"],
+		["_begin_margin_bell", "Nim Voss", "the margin bell"],
+		["_begin_index_bell", "Len Quill", "the index bell"],
+		["_begin_ledger_bell", "Nell Voss", "the ledger bell"],
+		["_begin_spine_bell", "Wynn Quill", "the spine bell"],
+		["_begin_headband_bell", "Len Hart", "the headband bell"],
+		["_begin_clasp_bell", "Noll Hart", "the clasp bell"],
+		["_begin_signature_bell", "Dory Hart", "the signature bell"],
+		["_begin_catchword_bell", "Gwyn Brant", "the catchword bell"],
+		["_begin_colophon_bell", "Nia Soren", "the colophon bell"],
+		["_begin_errata_bell", "Una Pell", "the errata bell"],
+		["_begin_frontispiece_bell", "Soren Hale", "the frontispiece bell"],
+		["_begin_flyleaf_bell", "Hollin Voss", "the flyleaf bell"],
+		["_begin_endpaper_bell", "Isla Voss", "the endpaper bell"],
+		["_begin_halftitle_bell", "Tamsin Keel", "the half-title bell"],
+		["_begin_titlepage_bell", "Nessa Voss", "the title-page bell"],
+		["_begin_copyright_bell", "Merrick Hale", "the copyright bell"],
+		["_begin_dedication_bell", "Maud Hale", "the dedication bell"],
+		["_begin_epigraph_bell", "Enid Hale", "the epigraph bell"],
+		["_begin_preface_bell", "Neve Hale", "the preface bell"],
+		["_begin_foreword_bell", "Shay Hale", "the foreword bell"],
+		["_begin_contents_bell", "Ross Hale", "the contents bell"],
+		["_begin_introduction_bell", "Quin Hale", "the introduction bell"],
+		["_begin_prologue_bell", "Nola Hale", "the prologue bell"],
+		["_begin_acknowledgments_bell", "Maris Hale", "the acknowledgments bell"],
+		["_begin_glossary_bell", "Sybil Hale", "the glossary bell"],
+		["_begin_appendix_bell", "Briony Hale", "the appendix bell"],
+		["_begin_afterword_bell", "Catrin Hale", "the afterword bell"],
+		["_begin_postscript_bell", "Isolde Hale", "the postscript bell"],
+		["_begin_addenda_bell", "Freya Hale", "the addenda bell"],
+		["_begin_envoi_bell", "Elspeth Hale", "the envoi bell"],
+		["_begin_corrigenda_bell", "Vera Hale", "the corrigenda bell"],
+		["_begin_epilogue_bell", "Sigrid Hale", "the epilogue bell"],
+		["_begin_coda_bell", "Kira Hale", "the coda bell"],
+		["_begin_explicit_bell", "Edgar Hale", "the explicit bell"],
+		["_begin_finis_bell", "Ruth Hale", "the finis bell"],
+		["_begin_envoy_bell", "Agnes Hale", "the envoy bell"],
+		["_begin_finale_bell", "Cedric Hale", "the finale bell"],
+		["_begin_epode_bell", "Alma Hale", "the epode bell"],
+		["_begin_valediction_bell", "Theo Hale", "the valediction bell"],
+		["_begin_recessional_bell", "Peder Hale", "the recessional bell"],
+		["_begin_nocturne_bell", "Halvar Hale", "the nocturne bell"],
+		["_begin_compline_bell", "Arvid Hale", "the compline bell"],
+		["_begin_vespers_bell", "Gunnar Hale", "the vespers bell"],
+		["_begin_aubade_bell", "Vidar Hale", "the aubade bell"],
+		["_begin_matins_bell", "Astrid Holm", "the matins bell"],
+		["_begin_lauds_bell", "Ragna Moe", "the lauds bell"],
+		["_begin_prime_bell", "Siv Moen", "the prime bell"],
+		["_begin_terce_bell", "Torsten Bjerke", "the terce bell"],
+		["_begin_sext_bell", "Sondre Eide", "the sext bell"],
+		["_begin_none_bell", "Kåre Holmen", "the none bell"],
+		["_begin_vigil_bell", "Tone Nilsen", "the vigil bell"],
+		["_begin_octave_bell", "Anne Bakke", "the octave bell"],
+		["_begin_dirge_bell", "Siri Nes", "the dirge bell"],
+		["_begin_requiem_bell", "Tor Eik", "the requiem bell"],
+		["_begin_antiphon_bell", "Ivar Bye", "the antiphon bell"],
+		["_begin_introit_bell", "Eirik Ostby", "the introit bell"],
+		["_begin_gradual_bell", "Kjetil Fjeld", "the gradual bell"],
+		["_begin_tract_bell", "Trygve Viken", "the tract bell"],
+		["_begin_sequence_bell", "Odin Brevik", "the sequence bell"],
+		["_begin_responsory_bell", "Sverre Eng", "the responsory bell"],
+		["_begin_offertory_bell", "Anders Fjell", "the offertory bell"],
+		["_begin_communion_bell", "Marit Holme", "the communion bell"],
+		["_begin_sanctus_bell", "Borghild Skar", "the sanctus bell"],
+		["_begin_benedictus_bell", "Idun Klepp", "the benedictus bell"],
+		["_begin_agnus_bell", "Ragnhild Orvik", "the agnus bell"],
+		["_begin_kyrie_bell", "Tordis Skoglund", "the kyrie bell"],
+		["_begin_gloria_bell", "Borgny Haugland", "the gloria bell"],
+		["_begin_credo_bell", "Kjell Opdal", "the credo bell"],
+		["_begin_pax_bell", "Asbjorn Karlsen", "the pax bell"],
+		["_begin_ite_bell", "Ashild Jacobsen", "the ite bell"],
+		["_begin_benedicamus_bell", "Gunvor Iversen", "the benedicamus bell"],
+		["_begin_oremus_bell", "Norunn Kristiansen", "the oremus bell"],
+		["_begin_gratias_bell", "Gudveig Haaland", "the gratias bell"],
+		["_begin_dominus_bell", "Valborg Evjen", "the dominus bell"],
+		["_begin_alleluia_bell", "Tonje Ellingsen", "the alleluia bell"],
+		["_begin_hosanna_bell", "Anita Kleiven", "the hosanna bell"],
+		["_begin_deo_bell", "Oddny Hovden", "the deo bell"],
+		["_begin_sabaoth_bell", "Marthe Gravdal", "the sabaoth bell"],
+		["_begin_excelsis_bell", "Laila Oftedal", "the excelsis bell"],
+		["_begin_pleni_bell", "Dagny Toft", "the pleni bell"],
+		["_begin_sunt_bell", "Hjordis Melhus", "the sunt bell"],
+		["_begin_terra_bell", "Cecilie Grimstad", "the terra bell"],
+		["_begin_hominibus_bell", "Otelie Ulleland", "the hominibus bell"],
+		["_begin_adoramus_bell", "Eldrid Fimland", "the adoramus bell"],
+		["_begin_glorificamus_bell", "Solfrid Eikrem", "the glorificamus bell"],
+		["_begin_propter_bell", "Sylvi Aksdal", "the propter bell"],
+		["_begin_unigenite_bell", "Gudbjorg Arna", "the unigenite bell"],
+		["_begin_filium_bell", "Dagfrid Hoyanger", "the filium bell"],
+		["_begin_peccata_bell", "Oline Etne", "the peccata bell"],
+		["_begin_mundi_bell", "Eldbjog Torsnes", "the mundi bell"],
+		["_begin_facta_bell", "Jorun Rosendal", "the facta bell"],
+		["_begin_omnia_bell", "Turid Kinsarvik", "the omnia bell"],
+		["_begin_saecula_bell", "Malfrid Ulvik", "the saecula bell"],
+		["_begin_patre_bell", "Ingegjerd Undredal", "the patre bell"],
+	]
+	for door in doors:
+		desk.call(String(door[0]))
+		desk._refresh_ui()
+		check(desk.state.shift != Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == String(door[1]), "%s still opens" % String(door[2]))
+		check(desk.spiritum_button.text == "Spiritum bell", "%s offers the spiritum bell" % String(door[2]))
+		desk._begin_spiritum_bell()
+		desk._refresh_ui()
+		check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "%s can open the spiritum bell" % String(door[2]))
+	var victories = [
+		[Rules.SHIFT_FIRST, "Act 1"],
+		[Rules.SHIFT_LATE, "the late shift"],
+		[Rules.SHIFT_CLOSING, "the closing bell"],
+		[Rules.SHIFT_ASH, "the ash watch"],
+		[Rules.SHIFT_GUTTER, "the gutter lamp"],
+		[Rules.SHIFT_VELLUM, "the vellum bell"],
+		[Rules.SHIFT_QUIRE, "the quire watch"],
+		[Rules.SHIFT_SALT, "the salt watch"],
+		[Rules.SHIFT_QUAY, "the quay bell"],
+		[Rules.SHIFT_FOLIO, "the folio bell"],
+		[Rules.SHIFT_WICK, "the wick bell"],
+		[Rules.SHIFT_MARGIN, "the margin bell"],
+		[Rules.SHIFT_INDEX, "the index bell"],
+		[Rules.SHIFT_LEDGER, "the ledger bell"],
+		[Rules.SHIFT_SPINE, "the spine bell"],
+		[Rules.SHIFT_HEADBAND, "the headband bell"],
+		[Rules.SHIFT_CLASP, "the clasp bell"],
+		[Rules.SHIFT_SIGNATURE, "the signature bell"],
+		[Rules.SHIFT_CATCHWORD, "the catchword bell"],
+		[Rules.SHIFT_COLOPHON, "the colophon bell"],
+		[Rules.SHIFT_ERRATA, "the errata bell"],
+		[Rules.SHIFT_FRONTISPIECE, "the frontispiece bell"],
+		[Rules.SHIFT_FLYLEAF, "the flyleaf bell"],
+		[Rules.SHIFT_ENDPAPER, "the endpaper bell"],
+		[Rules.SHIFT_HALFTITLE, "the half-title bell"],
+		[Rules.SHIFT_TITLEPAGE, "the title-page bell"],
+		[Rules.SHIFT_COPYRIGHT, "the copyright bell"],
+		[Rules.SHIFT_DEDICATION, "the dedication bell"],
+		[Rules.SHIFT_EPIGRAPH, "the epigraph bell"],
+		[Rules.SHIFT_PREFACE, "the preface bell"],
+		[Rules.SHIFT_FOREWORD, "the foreword bell"],
+		[Rules.SHIFT_CONTENTS, "the contents bell"],
+		[Rules.SHIFT_INTRODUCTION, "the introduction bell"],
+		[Rules.SHIFT_PROLOGUE, "the prologue bell"],
+		[Rules.SHIFT_ACKNOWLEDGMENTS, "the acknowledgments bell"],
+		[Rules.SHIFT_GLOSSARY, "the glossary bell"],
+		[Rules.SHIFT_APPENDIX, "the appendix bell"],
+		[Rules.SHIFT_AFTERWORD, "the afterword bell"],
+		[Rules.SHIFT_POSTSCRIPT, "the postscript bell"],
+		[Rules.SHIFT_ADDENDA, "the addenda bell"],
+		[Rules.SHIFT_ENVOI, "the envoi bell"],
+		[Rules.SHIFT_CORRIGENDA, "the corrigenda bell"],
+		[Rules.SHIFT_EPILOGUE, "the epilogue bell"],
+		[Rules.SHIFT_CODA, "the coda bell"],
+		[Rules.SHIFT_EXPLICIT, "the explicit bell"],
+		[Rules.SHIFT_FINIS, "the finis bell"],
+		[Rules.SHIFT_ENVOY, "the envoy bell"],
+		[Rules.SHIFT_FINALE, "the finale bell"],
+		[Rules.SHIFT_EPODE, "the epode bell"],
+		[Rules.SHIFT_VALEDICTION, "the valediction bell"],
+		[Rules.SHIFT_RECESSIONAL, "the recessional bell"],
+		[Rules.SHIFT_NOCTURNE, "the nocturne bell"],
+		[Rules.SHIFT_COMPLINE, "the compline bell"],
+		[Rules.SHIFT_VESPERS, "the vespers bell"],
+		[Rules.SHIFT_AUBADE, "the aubade bell"],
+		[Rules.SHIFT_MATINS, "the matins bell"],
+		[Rules.SHIFT_LAUDS, "the lauds bell"],
+		[Rules.SHIFT_PRIME, "the prime bell"],
+		[Rules.SHIFT_TERCE, "the terce bell"],
+		[Rules.SHIFT_SEXT, "the sext bell"],
+		[Rules.SHIFT_NONE, "the none bell"],
+		[Rules.SHIFT_VIGIL, "the vigil bell"],
+		[Rules.SHIFT_OCTAVE, "the octave bell"],
+		[Rules.SHIFT_DIRGE, "the dirge bell"],
+		[Rules.SHIFT_REQUIEM, "the requiem bell"],
+		[Rules.SHIFT_ANTIPHON, "the antiphon bell"],
+		[Rules.SHIFT_INTROIT, "the introit bell"],
+		[Rules.SHIFT_GRADUAL, "the gradual bell"],
+		[Rules.SHIFT_TRACT, "the tract bell"],
+		[Rules.SHIFT_SEQUENCE, "the sequence bell"],
+		[Rules.SHIFT_RESPONSORY, "the responsory bell"],
+		[Rules.SHIFT_OFFERTORY, "the offertory bell"],
+		[Rules.SHIFT_COMMUNION, "the communion bell"],
+		[Rules.SHIFT_SANCTUS, "the sanctus bell"],
+		[Rules.SHIFT_BENEDICTUS, "the benedictus bell"],
+		[Rules.SHIFT_AGNUS, "the agnus bell"],
+		[Rules.SHIFT_KYRIE, "the kyrie bell"],
+		[Rules.SHIFT_GLORIA, "the gloria bell"],
+		[Rules.SHIFT_CREDO, "the credo bell"],
+		[Rules.SHIFT_PAX, "the pax bell"],
+		[Rules.SHIFT_ITE, "the ite bell"],
+		[Rules.SHIFT_BENEDICAMUS, "the benedicamus bell"],
+		[Rules.SHIFT_OREMUS, "the oremus bell"],
+		[Rules.SHIFT_GRATIAS, "the gratias bell"],
+		[Rules.SHIFT_DOMINUS, "the dominus bell"],
+		[Rules.SHIFT_ALLELUIA, "the alleluia bell"],
+		[Rules.SHIFT_HOSANNA, "the hosanna bell"],
+		[Rules.SHIFT_DEO, "the deo bell"],
+		[Rules.SHIFT_SABAOTH, "the sabaoth bell"],
+		[Rules.SHIFT_EXCELSIS, "the excelsis bell"],
+		[Rules.SHIFT_PLENI, "the pleni bell"],
+		[Rules.SHIFT_SUNT, "the sunt bell"],
+		[Rules.SHIFT_TERRA, "the terra bell"],
+		[Rules.SHIFT_HOMINIBUS, "the hominibus bell"],
+		[Rules.SHIFT_ADORAMUS, "the adoramus bell"],
+		[Rules.SHIFT_GLORIFICAMUS, "the glorificamus bell"],
+		[Rules.SHIFT_PROPTER, "the propter bell"],
+		[Rules.SHIFT_UNIGENITE, "the unigenite bell"],
+		[Rules.SHIFT_FILIUM, "the filium bell"],
+		[Rules.SHIFT_PECCATA, "the peccata bell"],
+		[Rules.SHIFT_MUNDI, "the mundi bell"],
+		[Rules.SHIFT_FACTA, "the facta bell"],
+		[Rules.SHIFT_OMNIA, "the omnia bell"],
+		[Rules.SHIFT_SAECULA, "the saecula bell"],
+		[Rules.SHIFT_PATRE, "the patre bell"],
+	]
+	for victory in victories:
+		desk._open_shift(int(victory[0]), desk.state.seed)
+		desk._refresh_ui()
+		desk.state.phase = "victory"
+		desk._refresh_ui()
+		var victory_epilogue = _button_named(desk, "Open the spiritum bell")
+		check(victory_epilogue != null, "%s's victory desk offers the spiritum bell" % String(victory[1]))
+		if victory_epilogue != null:
+			victory_epilogue.pressed.emit()
+			desk._refresh_ui()
+			check(desk.state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(desk.state)["name"]) == "Kirsti Modalen", "%s's victory desk opens the spiritum bell" % String(victory[1]))
+	var earlier = [
+		["Open the peccata bell", Rules.SHIFT_PECCATA, "Oline Etne", "the peccata bell"],
+		["Open the mundi bell", Rules.SHIFT_MUNDI, "Eldbjog Torsnes", "the mundi bell"],
+		["Open the facta bell", Rules.SHIFT_FACTA, "Jorun Rosendal", "the facta bell"],
+		["Open the omnia bell", Rules.SHIFT_OMNIA, "Turid Kinsarvik", "the omnia bell"],
+		["Open the saecula bell", Rules.SHIFT_SAECULA, "Malfrid Ulvik", "the saecula bell"],
+		["Open the patre bell", Rules.SHIFT_PATRE, "Ingegjerd Undredal", "the patre bell"],
+		["Open the filium bell", Rules.SHIFT_FILIUM, "Dagfrid Hoyanger", "the filium bell"],
+		["Open the unigenite bell", Rules.SHIFT_UNIGENITE, "Gudbjorg Arna", "the unigenite bell"],
+		["Open the propter bell", Rules.SHIFT_PROPTER, "Sylvi Aksdal", "the propter bell"],
+		["Open the glorificamus bell", Rules.SHIFT_GLORIFICAMUS, "Solfrid Eikrem", "the glorificamus bell"],
+		["Open the adoramus bell", Rules.SHIFT_ADORAMUS, "Eldrid Fimland", "the adoramus bell"],
+		["Open the hominibus bell", Rules.SHIFT_HOMINIBUS, "Otelie Ulleland", "the hominibus bell"],
+		["Open the terra bell", Rules.SHIFT_TERRA, "Cecilie Grimstad", "the terra bell"],
+		["Open the sunt bell", Rules.SHIFT_SUNT, "Hjordis Melhus", "the sunt bell"],
+		["Open the pleni bell", Rules.SHIFT_PLENI, "Dagny Toft", "the pleni bell"],
+		["Open the excelsis bell", Rules.SHIFT_EXCELSIS, "Laila Oftedal", "the excelsis bell"],
+		["Open the sabaoth bell", Rules.SHIFT_SABAOTH, "Marthe Gravdal", "the sabaoth bell"],
+		["Open the deo bell", Rules.SHIFT_DEO, "Oddny Hovden", "the deo bell"],
+		["Open the hosanna bell", Rules.SHIFT_HOSANNA, "Anita Kleiven", "the hosanna bell"],
+		["Open the alleluia bell", Rules.SHIFT_ALLELUIA, "Tonje Ellingsen", "the alleluia bell"],
+		["Open the dominus bell", Rules.SHIFT_DOMINUS, "Valborg Evjen", "the dominus bell"],
+		["Open the gratias bell", Rules.SHIFT_GRATIAS, "Gudveig Haaland", "the gratias bell"],
+		["Open the oremus bell", Rules.SHIFT_OREMUS, "Norunn Kristiansen", "the oremus bell"],
+		["Open the benedicamus bell", Rules.SHIFT_BENEDICAMUS, "Gunvor Iversen", "the benedicamus bell"],
+		["Open the ite bell", Rules.SHIFT_ITE, "Ashild Jacobsen", "the ite bell"],
+		["Open the pax bell", Rules.SHIFT_PAX, "Asbjorn Karlsen", "the pax bell"],
+		["Open the credo bell", Rules.SHIFT_CREDO, "Kjell Opdal", "the credo bell"],
+		["Open the gloria bell", Rules.SHIFT_GLORIA, "Borgny Haugland", "the gloria bell"],
+		["Open the kyrie bell", Rules.SHIFT_KYRIE, "Tordis Skoglund", "the kyrie bell"],
+		["Open the agnus bell", Rules.SHIFT_AGNUS, "Ragnhild Orvik", "the agnus bell"],
+		["Open the benedictus bell", Rules.SHIFT_BENEDICTUS, "Idun Klepp", "the benedictus bell"],
+		["Open the sanctus bell", Rules.SHIFT_SANCTUS, "Borghild Skar", "the sanctus bell"],
+		["Open the communion bell", Rules.SHIFT_COMMUNION, "Marit Holme", "the communion bell"],
+		["Open the offertory bell", Rules.SHIFT_OFFERTORY, "Anders Fjell", "the offertory bell"],
+		["Open the responsory bell", Rules.SHIFT_RESPONSORY, "Sverre Eng", "the responsory bell"],
+		["Open the sequence bell", Rules.SHIFT_SEQUENCE, "Odin Brevik", "the sequence bell"],
+		["Open the tract bell", Rules.SHIFT_TRACT, "Trygve Viken", "the tract bell"],
+		["Open the gradual bell", Rules.SHIFT_GRADUAL, "Kjetil Fjeld", "the gradual bell"],
+		["Open the introit bell", Rules.SHIFT_INTROIT, "Eirik Ostby", "the introit bell"],
+		["Open the antiphon bell", Rules.SHIFT_ANTIPHON, "Ivar Bye", "the antiphon bell"],
+		["Open the requiem bell", Rules.SHIFT_REQUIEM, "Tor Eik", "the requiem bell"],
+		["Open the dirge bell", Rules.SHIFT_DIRGE, "Siri Nes", "the dirge bell"],
+		["Open the octave bell", Rules.SHIFT_OCTAVE, "Anne Bakke", "the octave bell"],
+		["Open the vigil bell", Rules.SHIFT_VIGIL, "Tone Nilsen", "the vigil bell"],
+		["Open the none bell", Rules.SHIFT_NONE, "Kåre Holmen", "the none bell"],
+		["Open the sext bell", Rules.SHIFT_SEXT, "Sondre Eide", "the sext bell"],
+		["Open the terce bell", Rules.SHIFT_TERCE, "Torsten Bjerke", "the terce bell"],
+		["Open the prime bell", Rules.SHIFT_PRIME, "Siv Moen", "the prime bell"],
+		["Open the lauds bell", Rules.SHIFT_LAUDS, "Ragna Moe", "the lauds bell"],
+		["Open the matins bell", Rules.SHIFT_MATINS, "Astrid Holm", "the matins bell"],
+		["Open the aubade bell", Rules.SHIFT_AUBADE, "Vidar Hale", "the aubade bell"],
+		["Open the vespers bell", Rules.SHIFT_VESPERS, "Gunnar Hale", "the vespers bell"],
+		["Open the compline bell", Rules.SHIFT_COMPLINE, "Arvid Hale", "the compline bell"],
+		["Open the nocturne bell", Rules.SHIFT_NOCTURNE, "Halvar Hale", "the nocturne bell"],
+		["Open the recessional bell", Rules.SHIFT_RECESSIONAL, "Peder Hale", "the recessional bell"],
+		["Open the valediction bell", Rules.SHIFT_VALEDICTION, "Theo Hale", "the valediction bell"],
+		["Open the epode bell", Rules.SHIFT_EPODE, "Alma Hale", "the epode bell"],
+		["Open the finale bell", Rules.SHIFT_FINALE, "Cedric Hale", "the finale bell"],
+		["Open the envoy bell", Rules.SHIFT_ENVOY, "Agnes Hale", "the envoy bell"],
+		["Open the finis bell", Rules.SHIFT_FINIS, "Ruth Hale", "the finis bell"],
+		["Open the explicit bell", Rules.SHIFT_EXPLICIT, "Edgar Hale", "the explicit bell"],
+		["Open the coda bell", Rules.SHIFT_CODA, "Kira Hale", "the coda bell"],
+		["Open the epilogue bell", Rules.SHIFT_EPILOGUE, "Sigrid Hale", "the epilogue bell"],
+		["Open the corrigenda bell", Rules.SHIFT_CORRIGENDA, "Vera Hale", "the corrigenda bell"],
+		["Open the envoi bell", Rules.SHIFT_ENVOI, "Elspeth Hale", "the envoi bell"],
+		["Open the addenda bell", Rules.SHIFT_ADDENDA, "Freya Hale", "the addenda bell"],
+		["Open the postscript bell", Rules.SHIFT_POSTSCRIPT, "Isolde Hale", "the postscript bell"],
+		["Open the afterword bell", Rules.SHIFT_AFTERWORD, "Catrin Hale", "the afterword bell"],
+		["Open the appendix bell", Rules.SHIFT_APPENDIX, "Briony Hale", "the appendix bell"],
+		["Open the glossary bell", Rules.SHIFT_GLOSSARY, "Sybil Hale", "the glossary bell"],
+		["Open the acknowledgments bell", Rules.SHIFT_ACKNOWLEDGMENTS, "Maris Hale", "the acknowledgments bell"],
+		["Open the prologue bell", Rules.SHIFT_PROLOGUE, "Nola Hale", "the prologue bell"],
+		["Open the introduction bell", Rules.SHIFT_INTRODUCTION, "Quin Hale", "the introduction bell"],
+		["Open the contents bell", Rules.SHIFT_CONTENTS, "Ross Hale", "the contents bell"],
+		["Open the foreword bell", Rules.SHIFT_FOREWORD, "Shay Hale", "the foreword bell"],
+		["Open the preface bell", Rules.SHIFT_PREFACE, "Neve Hale", "the preface bell"],
+		["Open the epigraph bell", Rules.SHIFT_EPIGRAPH, "Enid Hale", "the epigraph bell"],
+		["Open the dedication bell", Rules.SHIFT_DEDICATION, "Maud Hale", "the dedication bell"],
+		["Open the copyright bell", Rules.SHIFT_COPYRIGHT, "Merrick Hale", "the copyright bell"],
+		["Open the title-page bell", Rules.SHIFT_TITLEPAGE, "Nessa Voss", "the title-page bell"],
+		["Open the half-title bell", Rules.SHIFT_HALFTITLE, "Tamsin Keel", "the half-title bell"],
+		["Open the endpaper bell", Rules.SHIFT_ENDPAPER, "Isla Voss", "the endpaper bell"],
+		["Open the flyleaf bell", Rules.SHIFT_FLYLEAF, "Hollin Voss", "the flyleaf bell"],
+		["Open the frontispiece bell", Rules.SHIFT_FRONTISPIECE, "Soren Hale", "the frontispiece bell"],
+		["Open the errata bell", Rules.SHIFT_ERRATA, "Una Pell", "the errata bell"],
+		["Open the colophon bell", Rules.SHIFT_COLOPHON, "Nia Soren", "the colophon bell"],
+		["Open the catchword bell", Rules.SHIFT_CATCHWORD, "Gwyn Brant", "the catchword bell"],
+		["Open the signature bell", Rules.SHIFT_SIGNATURE, "Dory Hart", "the signature bell"],
+		["Open the clasp bell", Rules.SHIFT_CLASP, "Noll Hart", "the clasp bell"],
+		["Open the headband bell", Rules.SHIFT_HEADBAND, "Len Hart", "the headband bell"],
+		["Open the spine bell", Rules.SHIFT_SPINE, "Wynn Quill", "the spine bell"],
+		["Open the ledger bell", Rules.SHIFT_LEDGER, "Nell Voss", "the ledger bell"],
+		["Open the index bell", Rules.SHIFT_INDEX, "Len Quill", "the index bell"],
+		["Open the margin bell", Rules.SHIFT_MARGIN, "Nim Voss", "the margin bell"],
+		["Open the wick bell", Rules.SHIFT_WICK, "Odell Voss", "the wick bell"],
+		["Open the folio bell", Rules.SHIFT_FOLIO, "Ness Hart", "the folio bell"],
+		["Open the quay bell", Rules.SHIFT_QUAY, "Mara Quill", "the quay bell"],
+		["Open the salt watch", Rules.SHIFT_SALT, "Pell Voss", "the salt watch"],
+		["Open the quire watch", Rules.SHIFT_QUIRE, "Tess Quern", "the quire watch"],
+		["Open the vellum bell", Rules.SHIFT_VELLUM, "Edda Voss", "the vellum bell"],
+		["Open the gutter lamp", Rules.SHIFT_GUTTER, "Ivo Dane", "the gutter lamp"],
+		["Open the ash watch", Rules.SHIFT_ASH, "Orla Fen", "the ash watch"],
+		["Open the closing bell", Rules.SHIFT_CLOSING, "Moss Quen", "the closing bell"],
+		["Open the late shift", Rules.SHIFT_LATE, "Nell Parr", "the late shift"],
+		["Open the first bell", Rules.SHIFT_FIRST, "Ada Quill", "the first bell"],
+	]
+	for night in earlier:
+		desk._begin_spiritum_bell()
+		desk._refresh_ui()
+		desk.state.phase = "victory"
+		desk._refresh_ui()
+		var opener = _button_named(desk, String(night[0]))
+		check(opener != null, "the spiritum bell victory desk offers %s" % String(night[3]))
+		check(_button_named(desk, "Open the spiritum bell") == null, "the spiritum bell victory desk does not offer itself")
+		check(_button_named(desk, "Open the mortuos bell") != null, "the spiritum bell victory desk offers the mortuos bell")
+		check(_button_named(desk, "Open the venturus bell") != null, "the spiritum bell victory desk offers the venturus bell")
+		check(_button_named(desk, "Open the crucifixus bell") != null, "the spiritum bell victory desk offers the crucifixus bell")
+		if opener != null:
+			opener.pressed.emit()
+			desk._refresh_ui()
+			check(desk.state.shift == int(night[1]) and String(Rules.traveler(desk.state)["name"]) == String(night[2]), "the spiritum bell victory desk opens %s" % String(night[3]))
+	root.remove_child(desk)
+	desk.free()
+
+
+
+
+
+
+
+
+func test_policy_clears_spiritum_bell() -> void:
+	var started = Time.get_ticks_msec()
+	var state = Rules.new_run(12345, Rules.SHIFT_SPIRITUM)
+	var steps = 0
+	var seen = 0
+	while state.phase != "victory":
+		steps += 1
+		if steps > 500 or state.phase == "defeat":
+			check(false, "policy lost or stalled on the spiritum bell, seed 12345: " + Rules.debug_summary(state))
+			return
+		var action = Policy.choose(state)
+		if not Rules.apply_action(state, action):
+			check(false, "regni-bell policy action was rejected: %s / %s" % [str(action), Rules.debug_summary(state)])
+			return
+		if state.encounters_cleared != seen:
+			seen = state.encounters_cleared
+			print("cleared regni encounter %d after %d actions" % [seen, steps])
+	var elapsed = Time.get_ticks_msec() - started
+	check(state.encounters_cleared == 4, "policy cleared all 4 regni-bell encounters on seed 12345")
+	check(state.phase == "victory", "spiritum bell ends in victory")
+	check(state.shift == Rules.SHIFT_SPIRITUM, "the clear stayed on the spiritum bell")
+	check(steps == 154, "seed 12345 clears the spiritum bell in 154 actions")
+
 
 
 func test_regni_bell_rules() -> void:
@@ -1281,7 +3141,6 @@ func test_regni_bell_rules() -> void:
 	var nick_wax_blank = Rules.scripted_encounter(72, 3, ["wax_seal", "wax_seal", "wax_seal"], 6, Rules.SHIFT_MATINS)
 	check(play_named(nick_wax_blank, "wax_seal", 0, 1) and play_named(nick_wax_blank, "wax_seal", 1, 1) and play_named(nick_wax_blank, "wax_seal", 2, 1), "Yrsa's wax on the same cells")
 	check(nick_wax_blank.last_progress_gained == 24 and nick_wax_blank.phase == "victory", "Nick Blank still clears the same wax seals")
-
 
 
 func test_regni_bell_opens() -> void:
@@ -2229,6 +4088,716 @@ func test_regni_bell_opens() -> void:
 			opener.pressed.emit()
 			desk._refresh_ui()
 			check(desk.state.shift == int(night[1]) and String(Rules.traveler(desk.state)["name"]) == String(night[2]), "the regni bell victory desk opens %s" % String(night[3]))
+	var window_width := int(ProjectSettings.get_setting("display/window/size/viewport_width"))
+	var window_height := int(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	check(window_height == 800, "the window height stays 800")
+	desk = _layout_desk
+	var header: HBoxContainer = desk.halftitle_button.get_parent()
+	var fly: Button = desk.flyleaf_button
+	var endpaper: Button = desk.endpaper_button
+	var halftitle: Button = desk.halftitle_button
+	var titlepage: Button = desk.titlepage_button
+	var copyright: Button = desk.copyright_button
+	var dedication: Button = desk.dedication_button
+	var epigraph: Button = desk.epigraph_button
+	var preface: Button = desk.preface_button
+	var foreword: Button = desk.foreword_button
+	var contents: Button = desk.contents_button
+	var introduction: Button = desk.introduction_button
+	var prologue: Button = desk.prologue_button
+	var acknowledgments: Button = desk.acknowledgments_button
+	var glossary: Button = desk.glossary_button
+	var appendix: Button = desk.appendix_button
+	var afterword: Button = desk.afterword_button
+	var postscript: Button = desk.postscript_button
+	var addenda: Button = desk.addenda_button
+	var envoi: Button = desk.envoi_button
+	var corrigenda: Button = desk.corrigenda_button
+	var epilogue: Button = desk.epilogue_button
+	var coda: Button = desk.coda_button
+	var explicit_bell: Button = desk.explicit_button
+	var finis_bell: Button = desk.finis_button
+	var envoy_bell: Button = desk.envoy_button
+	var finale_bell: Button = desk.finale_button
+	var epode_bell: Button = desk.epode_button
+	var valediction_bell: Button = desk.valediction_button
+	var recessional_bell: Button = desk.recessional_button
+	var nocturne_bell: Button = desk.nocturne_button
+	var compline_bell: Button = desk.compline_button
+	var vespers_bell: Button = desk.vespers_button
+	var aubade_bell: Button = desk.aubade_button
+	var matins_bell: Button = desk.matins_button
+	var lauds_bell: Button = desk.lauds_button
+	var prime_bell: Button = desk.prime_button
+	var terce_bell: Button = desk.terce_button
+	var sext_bell: Button = desk.sext_button
+	var none_bell: Button = desk.none_button
+	var vigil_bell: Button = desk.vigil_button
+	var octave_bell: Button = desk.octave_button
+	var dirge_bell: Button = desk.dirge_button
+	var requiem_bell: Button = desk.requiem_button
+	var antiphon_bell: Button = desk.antiphon_button
+	var introit_bell: Button = desk.introit_button
+	var gradual_bell: Button = desk.gradual_button
+	var tract_bell: Button = desk.tract_button
+	var sequence_bell: Button = desk.sequence_button
+	var responsory_bell: Button = desk.responsory_button
+	var offertory_bell: Button = desk.offertory_button
+	var communion_bell: Button = desk.communion_button
+	var sanctus_bell: Button = desk.sanctus_button
+	var benedictus_bell: Button = desk.benedictus_button
+	var agnus_bell: Button = desk.agnus_button
+	var kyrie_bell: Button = desk.kyrie_button
+	var gloria_bell: Button = desk.gloria_button
+	var credo_bell: Button = desk.credo_button
+	var pax_bell: Button = desk.pax_button
+	var ite_bell: Button = desk.ite_button
+	var benedicamus_bell: Button = desk.benedicamus_button
+	var oremus_bell: Button = desk.oremus_button
+	var gratias_bell: Button = desk.gratias_button
+	var dominus_bell: Button = desk.dominus_button
+	var alleluia_bell: Button = desk.alleluia_button
+	var hosanna_bell: Button = desk.hosanna_button
+	var deo_bell: Button = desk.deo_button
+	var sabaoth_bell: Button = desk.sabaoth_button
+	var excelsis_bell: Button = desk.excelsis_button
+	var pleni_bell: Button = desk.pleni_button
+	var sunt_bell: Button = desk.sunt_button
+	var terra_bell: Button = desk.terra_button
+	var hominibus_bell: Button = desk.hominibus_button
+	var adoramus_bell: Button = desk.adoramus_button
+	var glorificamus_bell: Button = desk.glorificamus_button
+	var propter_bell: Button = desk.propter_button
+	var unigenite_bell: Button = desk.unigenite_button
+	var filium_bell: Button = desk.filium_button
+	var patre_bell: Button = desk.patre_button
+	var saecula_bell: Button = desk.saecula_button
+	var omnia_bell: Button = desk.omnia_button
+	var facta_bell: Button = desk.facta_button
+	var mundi_bell: Button = desk.mundi_button
+	var peccata_bell: Button = desk.peccata_button
+	var visibilium_bell: Button = desk.visibilium_button
+	var sepultus_bell: Button = desk.sepultus_button
+	var crucifixus_bell: Button = desk.crucifixus_button
+	var venturus_bell: Button = desk.venturus_button
+	var mortuos_bell: Button = desk.mortuos_button
+	check(header == fly.get_parent() and header == endpaper.get_parent() and header == halftitle.get_parent() and header == titlepage.get_parent() and header == copyright.get_parent() and header == dedication.get_parent() and header == epigraph.get_parent() and header == preface.get_parent() and header == foreword.get_parent() and header == contents.get_parent() and header == introduction.get_parent() and header == prologue.get_parent() and header == acknowledgments.get_parent() and header == glossary.get_parent() and header == appendix.get_parent() and header == afterword.get_parent() and header == postscript.get_parent() and header == addenda.get_parent() and header == envoi.get_parent() and header == corrigenda.get_parent() and header == epilogue.get_parent() and header == coda.get_parent() and header == explicit_bell.get_parent() and header == finis_bell.get_parent() and header == envoy_bell.get_parent() and header == finale_bell.get_parent() and header == epode_bell.get_parent() and header == valediction_bell.get_parent() and header == recessional_bell.get_parent() and header == nocturne_bell.get_parent() and header == compline_bell.get_parent() and header == vespers_bell.get_parent() and header == aubade_bell.get_parent() and header == matins_bell.get_parent() and header == lauds_bell.get_parent() and header == prime_bell.get_parent() and header == terce_bell.get_parent() and header == sext_bell.get_parent() and header == none_bell.get_parent() and header == vigil_bell.get_parent() and header == octave_bell.get_parent() and header == dirge_bell.get_parent() and header == requiem_bell.get_parent() and header == antiphon_bell.get_parent() and header == introit_bell.get_parent() and header == gradual_bell.get_parent() and header == tract_bell.get_parent() and header == sequence_bell.get_parent() and header == responsory_bell.get_parent() and header == offertory_bell.get_parent() and header == communion_bell.get_parent() and header == sanctus_bell.get_parent() and header == benedictus_bell.get_parent() and header == agnus_bell.get_parent() and header == kyrie_bell.get_parent() and header == gloria_bell.get_parent() and header == credo_bell.get_parent() and header == pax_bell.get_parent() and header == ite_bell.get_parent() and header == benedicamus_bell.get_parent() and header == oremus_bell.get_parent() and header == gratias_bell.get_parent() and header == dominus_bell.get_parent() and header == alleluia_bell.get_parent() and header == hosanna_bell.get_parent() and header == deo_bell.get_parent() and header == sabaoth_bell.get_parent() and header == excelsis_bell.get_parent() and header == pleni_bell.get_parent() and header == sunt_bell.get_parent() and header == terra_bell.get_parent() and header == hominibus_bell.get_parent() and header == adoramus_bell.get_parent() and header == glorificamus_bell.get_parent() and header == propter_bell.get_parent() and header == unigenite_bell.get_parent() and header == filium_bell.get_parent() and header == patre_bell.get_parent() and header == saecula_bell.get_parent() and header == omnia_bell.get_parent() and header == visibilium_bell.get_parent() and header == sepultus_bell.get_parent() and header == crucifixus_bell.get_parent() and header == venturus_bell.get_parent() and header == mortuos_bell.get_parent() and header == peccata_bell.get_parent() and header == mundi_bell.get_parent() and header == facta_bell.get_parent(), "the mortuos, venturus, crucifixus, sepultus, visibilium, peccata, mundi, facta, omnia, saecula, patre, filium, unigenite, propter, glorificamus, adoramus, hominibus, terra, sunt, pleni, excelsis, sabaoth, deo, hosanna, alleluia, dominus, gratias, oremus, benedicamus, ite, pax, credo, gloria, kyrie, agnus, benedictus, sanctus, communion, offertory, responsory, sequence, tract, gradual, introit, antiphon, requiem, dirge, octave, vigil, none, sext, terce, prime, lauds, matins, aubade, vespers, compline, nocturne, recessional, valediction, epode, finale, envoy, finis, explicit, coda, epilogue, corrigenda, envoi, addenda, postscript, afterword, appendix, glossary, acknowledgments, prologue, introduction, contents, foreword, preface, epigraph, dedication, copyright, title-page, half-title, and endpaper buttons stay on the night row")
+	check(fly.text == "Flyleaf bell", "the laid-out desk still shows the flyleaf button")
+	check(endpaper.text == "Endpaper bell", "the laid-out desk still shows the endpaper button")
+	check(halftitle.text == "Half-title bell", "the laid-out desk still shows the half-title button")
+	check(titlepage.text == "Title-page bell", "the laid-out desk shows the title-page button")
+	check(copyright.text == "Copyright bell", "the laid-out desk shows the copyright button")
+	check(dedication.text == "Dedication bell", "the laid-out desk shows the dedication button")
+	check(epigraph.text == "Epigraph bell", "the laid-out desk shows the epigraph button")
+	check(preface.text == "Preface bell", "the laid-out desk shows the preface button")
+	check(foreword.text == "Foreword bell", "the laid-out desk shows the foreword button")
+	check(contents.text == "Contents bell", "the laid-out desk shows the contents button")
+	check(introduction.text == "Introduction bell", "the laid-out desk shows the introduction button")
+	check(prologue.text == "Prologue bell", "the laid-out desk shows the prologue button")
+	check(acknowledgments.text == "Acknowledgments bell", "the laid-out desk shows the acknowledgments button")
+	check(glossary.text == "Glossary bell", "the laid-out desk shows the glossary button")
+	check(appendix.text == "Appendix bell", "the laid-out desk shows the appendix button")
+	check(afterword.text == "Afterword bell", "the laid-out desk shows the afterword button")
+	check(postscript.text == "Postscript bell", "the laid-out desk shows the postscript button")
+	check(addenda.text == "Addenda bell", "the laid-out desk shows the addenda button")
+	check(envoi.text == "Envoi bell", "the laid-out desk shows the envoi button")
+	check(corrigenda.text == "Corrigenda bell", "the laid-out desk shows the corrigenda button")
+	check(epilogue.text == "Epilogue bell", "the laid-out desk shows the epilogue button")
+	check(coda.text == "Coda bell", "the laid-out desk shows the coda button")
+	check(explicit_bell.text == "Explicit bell", "the laid-out desk shows the explicit button")
+	check(finis_bell.text == "Finis bell", "the laid-out desk shows the finis button")
+	check(envoy_bell.text == "Envoy bell", "the laid-out desk shows the envoy button")
+	check(finale_bell.text == "Finale bell", "the laid-out desk shows the finale button")
+	check(epode_bell.text == "Epode bell", "the laid-out desk shows the epode button")
+	check(valediction_bell.text == "Valediction bell", "the laid-out desk shows the valediction button")
+	check(recessional_bell.text == "Recessional bell", "the laid-out desk shows the recessional button")
+	check(nocturne_bell.text == "Nocturne bell", "the laid-out desk shows the nocturne button")
+	check(compline_bell.text == "Compline bell", "the laid-out desk shows the compline button")
+	check(vespers_bell.text == "Vespers bell", "the laid-out desk shows the vespers button")
+	check(aubade_bell.text == "Aubade bell", "the laid-out desk shows the aubade button")
+	check(matins_bell.text == "Matins bell", "the laid-out desk shows the matins button")
+	check(lauds_bell.text == "Lauds bell", "the laid-out desk shows the lauds button")
+	check(prime_bell.text == "Prime bell", "the laid-out desk shows the prime button")
+	check(terce_bell.text == "Terce bell", "the laid-out desk shows the terce button")
+	check(sext_bell.text == "Sext bell", "the laid-out desk shows the sext button")
+	check(none_bell.text == "None bell", "the laid-out desk shows the none button")
+	check(vigil_bell.text == "Vigil bell", "the laid-out desk shows the vigil button")
+	check(octave_bell.text == "Octave bell", "the laid-out desk shows the octave button")
+	check(dirge_bell.text == "Dirge bell", "the laid-out desk shows the dirge button")
+	check(requiem_bell.text == "Requiem bell", "the laid-out desk shows the requiem button")
+	check(antiphon_bell.text == "Antiphon bell", "the laid-out desk shows the antiphon button")
+	check(introit_bell.text == "Introit bell", "the laid-out desk shows the introit button")
+	check(gradual_bell.text == "Gradual bell", "the laid-out desk shows the gradual button")
+	check(tract_bell.text == "Tract bell", "the laid-out desk shows the tract button")
+	check(sequence_bell.text == "Sequence bell", "the laid-out desk shows the sequence button")
+	check(responsory_bell.text == "Responsory bell", "the laid-out desk shows the responsory button")
+	check(offertory_bell.text == "Offertory bell", "the laid-out desk shows the offertory button")
+	check(communion_bell.text == "Communion bell", "the laid-out desk shows the communion button")
+	check(sanctus_bell.text == "Sanctus bell", "the laid-out desk shows the sanctus button")
+	check(benedictus_bell.text == "Benedictus bell", "the laid-out desk shows the benedictus button")
+	check(agnus_bell.text == "Agnus bell", "the laid-out desk shows the agnus button")
+	check(kyrie_bell.text == "Kyrie bell", "the laid-out desk shows the kyrie button")
+	check(gloria_bell.text == "Gloria bell", "the laid-out desk shows the gloria button")
+	check(credo_bell.text == "Credo bell", "the laid-out desk shows the credo button")
+	check(pax_bell.text == "Pax bell", "the laid-out desk shows the pax button")
+	check(ite_bell.text == "Ite bell", "the laid-out desk shows the ite button")
+	check(benedicamus_bell.text == "Benedicamus bell", "the laid-out desk shows the benedicamus button")
+	check(oremus_bell.text == "Oremus bell", "the laid-out desk shows the oremus button")
+	check(gratias_bell.text == "Gratias bell", "the laid-out desk shows the gratias button")
+	check(dominus_bell.text == "Dominus bell", "the laid-out desk shows the dominus button")
+	check(alleluia_bell.text == "Alleluia bell", "the laid-out desk shows the alleluia button")
+	check(hosanna_bell.text == "Hosanna bell", "the laid-out desk shows the hosanna button")
+	check(deo_bell.text == "Deo bell", "the laid-out desk shows the deo button")
+	check(sabaoth_bell.text == "Sabaoth bell", "the laid-out desk shows the sabaoth button")
+	check(excelsis_bell.text == "Excelsis bell", "the laid-out desk shows the excelsis button")
+	check(pleni_bell.text == "Pleni bell", "the laid-out desk shows the pleni button")
+	check(sunt_bell.text == "Sunt bell", "the laid-out desk shows the sunt button")
+	check(terra_bell.text == "Terra bell", "the laid-out desk shows the terra button")
+	check(hominibus_bell.text == "Hominibus bell", "the laid-out desk shows the hominibus button")
+	check(adoramus_bell.text == "Adoramus bell", "the laid-out desk shows the adoramus button")
+	check(glorificamus_bell.text == "Glorificamus bell", "the laid-out desk shows the glorificamus button")
+	check(propter_bell.text == "Propter bell", "the laid-out desk shows the propter button")
+	check(unigenite_bell.text == "Unigenite bell", "the laid-out desk shows the unigenite button")
+	check(filium_bell.text == "Filium bell", "the laid-out desk shows the filium button")
+	check(patre_bell.text == "Patre bell", "the laid-out desk shows the patre button")
+	check(saecula_bell.text == "Saecula bell", "the laid-out desk shows the saecula button")
+	check(omnia_bell.text == "Omnia bell", "the laid-out desk shows the omnia button")
+	check(facta_bell.text == "Facta bell", "the laid-out desk shows the facta button")
+	check(mundi_bell.text == "Mundi bell", "the laid-out desk shows the mundi button")
+	check(peccata_bell.text == "Peccata bell", "the laid-out desk shows the peccata button")
+	check(visibilium_bell.text == "Visibilium bell", "the laid-out desk shows the visibilium button")
+	check(fly.size.x + 0.5 >= fly.get_combined_minimum_size().x, "the flyleaf button is not squeezed")
+	check(endpaper.size.x + 0.5 >= endpaper.get_combined_minimum_size().x, "the endpaper button is not squeezed")
+	check(halftitle.size.x + 0.5 >= halftitle.get_combined_minimum_size().x, "the half-title button is not squeezed")
+	check(titlepage.size.x + 0.5 >= titlepage.get_combined_minimum_size().x, "the title-page button is not squeezed")
+	check(copyright.size.x + 0.5 >= copyright.get_combined_minimum_size().x, "the copyright button is not squeezed")
+	check(dedication.size.x + 0.5 >= dedication.get_combined_minimum_size().x, "the dedication button is not squeezed")
+	check(epigraph.size.x + 0.5 >= epigraph.get_combined_minimum_size().x, "the epigraph button is not squeezed")
+	check(preface.size.x + 0.5 >= preface.get_combined_minimum_size().x, "the preface button is not squeezed")
+	check(foreword.size.x + 0.5 >= foreword.get_combined_minimum_size().x, "the foreword button is not squeezed")
+	check(contents.size.x + 0.5 >= contents.get_combined_minimum_size().x, "the contents button is not squeezed")
+	check(introduction.size.x + 0.5 >= introduction.get_combined_minimum_size().x, "the introduction button is not squeezed")
+	check(prologue.size.x + 0.5 >= prologue.get_combined_minimum_size().x, "the prologue button is not squeezed")
+	check(acknowledgments.size.x + 0.5 >= acknowledgments.get_combined_minimum_size().x, "the acknowledgments button is not squeezed")
+	check(glossary.size.x + 0.5 >= glossary.get_combined_minimum_size().x, "the glossary button is not squeezed")
+	check(appendix.size.x + 0.5 >= appendix.get_combined_minimum_size().x, "the appendix button is not squeezed")
+	check(afterword.size.x + 0.5 >= afterword.get_combined_minimum_size().x, "the afterword button is not squeezed")
+	check(postscript.size.x + 0.5 >= postscript.get_combined_minimum_size().x, "the postscript button is not squeezed")
+	check(addenda.size.x + 0.5 >= addenda.get_combined_minimum_size().x, "the addenda button is not squeezed")
+	check(envoi.size.x + 0.5 >= envoi.get_combined_minimum_size().x, "the envoi button is not squeezed")
+	check(corrigenda.size.x + 0.5 >= corrigenda.get_combined_minimum_size().x, "the corrigenda button is not squeezed")
+	check(epilogue.size.x + 0.5 >= epilogue.get_combined_minimum_size().x, "the epilogue button is not squeezed")
+	check(coda.size.x + 0.5 >= coda.get_combined_minimum_size().x, "the coda button is not squeezed")
+	check(explicit_bell.size.x + 0.5 >= explicit_bell.get_combined_minimum_size().x, "the explicit button is not squeezed")
+	check(finis_bell.size.x + 0.5 >= finis_bell.get_combined_minimum_size().x, "the finis button is not squeezed")
+	check(envoy_bell.size.x + 0.5 >= envoy_bell.get_combined_minimum_size().x, "the envoy button is not squeezed")
+	check(finale_bell.size.x + 0.5 >= finale_bell.get_combined_minimum_size().x, "the finale button is not squeezed")
+	check(epode_bell.size.x + 0.5 >= epode_bell.get_combined_minimum_size().x, "the epode button is not squeezed")
+	check(valediction_bell.size.x + 0.5 >= valediction_bell.get_combined_minimum_size().x, "the valediction button is not squeezed")
+	check(recessional_bell.size.x + 0.5 >= recessional_bell.get_combined_minimum_size().x, "the recessional button is not squeezed")
+	check(nocturne_bell.size.x + 0.5 >= nocturne_bell.get_combined_minimum_size().x, "the nocturne button is not squeezed")
+	check(compline_bell.size.x + 0.5 >= compline_bell.get_combined_minimum_size().x, "the compline button is not squeezed")
+	check(vespers_bell.size.x + 0.5 >= vespers_bell.get_combined_minimum_size().x, "the vespers button is not squeezed")
+	check(aubade_bell.size.x + 0.5 >= aubade_bell.get_combined_minimum_size().x, "the aubade button is not squeezed")
+	check(matins_bell.size.x + 0.5 >= matins_bell.get_combined_minimum_size().x, "the matins button is not squeezed")
+	check(lauds_bell.size.x + 0.5 >= lauds_bell.get_combined_minimum_size().x, "the lauds button is not squeezed")
+	check(prime_bell.size.x + 0.5 >= prime_bell.get_combined_minimum_size().x, "the prime button is not squeezed")
+	check(terce_bell.size.x + 0.5 >= terce_bell.get_combined_minimum_size().x, "the terce button is not squeezed")
+	check(sext_bell.size.x + 0.5 >= sext_bell.get_combined_minimum_size().x, "the sext button is not squeezed")
+	check(none_bell.size.x + 0.5 >= none_bell.get_combined_minimum_size().x, "the none button is not squeezed")
+	check(vigil_bell.size.x + 0.5 >= vigil_bell.get_combined_minimum_size().x, "the vigil button is not squeezed")
+	check(octave_bell.size.x + 0.5 >= octave_bell.get_combined_minimum_size().x, "the octave button is not squeezed")
+	check(dirge_bell.size.x + 0.5 >= dirge_bell.get_combined_minimum_size().x, "the dirge button is not squeezed")
+	check(requiem_bell.size.x + 0.5 >= requiem_bell.get_combined_minimum_size().x, "the requiem button is not squeezed")
+	check(antiphon_bell.size.x + 0.5 >= antiphon_bell.get_combined_minimum_size().x, "the antiphon button is not squeezed")
+	check(introit_bell.size.x + 0.5 >= introit_bell.get_combined_minimum_size().x, "the introit button is not squeezed")
+	check(gradual_bell.size.x + 0.5 >= gradual_bell.get_combined_minimum_size().x, "the gradual button is not squeezed")
+	check(tract_bell.size.x + 0.5 >= tract_bell.get_combined_minimum_size().x, "the tract button is not squeezed")
+	check(sequence_bell.size.x + 0.5 >= sequence_bell.get_combined_minimum_size().x, "the sequence button is not squeezed")
+	check(responsory_bell.size.x + 0.5 >= responsory_bell.get_combined_minimum_size().x, "the responsory button is not squeezed")
+	check(offertory_bell.size.x + 0.5 >= offertory_bell.get_combined_minimum_size().x, "the offertory button is not squeezed")
+	check(communion_bell.size.x + 0.5 >= communion_bell.get_combined_minimum_size().x, "the communion button is not squeezed")
+	check(sanctus_bell.size.x + 0.5 >= sanctus_bell.get_combined_minimum_size().x, "the sanctus button is not squeezed")
+	check(benedictus_bell.size.x + 0.5 >= benedictus_bell.get_combined_minimum_size().x, "the benedictus button is not squeezed")
+	check(agnus_bell.size.x + 0.5 >= agnus_bell.get_combined_minimum_size().x, "the agnus button is not squeezed")
+	check(kyrie_bell.size.x + 0.5 >= kyrie_bell.get_combined_minimum_size().x, "the kyrie button is not squeezed")
+	check(gloria_bell.size.x + 0.5 >= gloria_bell.get_combined_minimum_size().x, "the gloria button is not squeezed")
+	check(credo_bell.size.x + 0.5 >= credo_bell.get_combined_minimum_size().x, "the credo button is not squeezed")
+	check(pax_bell.size.x + 0.5 >= pax_bell.get_combined_minimum_size().x, "the pax button is not squeezed")
+	check(ite_bell.size.x + 0.5 >= ite_bell.get_combined_minimum_size().x, "the ite button is not squeezed")
+	check(benedicamus_bell.size.x + 0.5 >= benedicamus_bell.get_combined_minimum_size().x, "the benedicamus button is not squeezed")
+	check(oremus_bell.size.x + 0.5 >= oremus_bell.get_combined_minimum_size().x, "the oremus button is not squeezed")
+	check(gratias_bell.size.x + 0.5 >= gratias_bell.get_combined_minimum_size().x, "the gratias button is not squeezed")
+	check(dominus_bell.size.x + 0.5 >= dominus_bell.get_combined_minimum_size().x, "the dominus button is not squeezed")
+	check(alleluia_bell.size.x + 0.5 >= alleluia_bell.get_combined_minimum_size().x, "the alleluia button is not squeezed")
+	check(hosanna_bell.size.x + 0.5 >= hosanna_bell.get_combined_minimum_size().x, "the hosanna button is not squeezed")
+	check(deo_bell.size.x + 0.5 >= deo_bell.get_combined_minimum_size().x, "the deo button is not squeezed")
+	check(sabaoth_bell.size.x + 0.5 >= sabaoth_bell.get_combined_minimum_size().x, "the sabaoth button is not squeezed")
+	check(excelsis_bell.size.x + 0.5 >= excelsis_bell.get_combined_minimum_size().x, "the excelsis button is not squeezed")
+	check(pleni_bell.size.x + 0.5 >= pleni_bell.get_combined_minimum_size().x, "the pleni button is not squeezed")
+	check(sunt_bell.size.x + 0.5 >= sunt_bell.get_combined_minimum_size().x, "the sunt button is not squeezed")
+	check(terra_bell.size.x + 0.5 >= terra_bell.get_combined_minimum_size().x, "the terra button is not squeezed")
+	check(hominibus_bell.size.x + 0.5 >= hominibus_bell.get_combined_minimum_size().x, "the hominibus button is not squeezed")
+	check(adoramus_bell.size.x + 0.5 >= adoramus_bell.get_combined_minimum_size().x, "the adoramus button is not squeezed")
+	check(glorificamus_bell.size.x + 0.5 >= glorificamus_bell.get_combined_minimum_size().x, "the glorificamus button is not squeezed")
+	check(propter_bell.size.x + 0.5 >= propter_bell.get_combined_minimum_size().x, "the propter button is not squeezed")
+	check(unigenite_bell.size.x + 0.5 >= unigenite_bell.get_combined_minimum_size().x, "the unigenite button is not squeezed")
+	check(filium_bell.size.x + 0.5 >= filium_bell.get_combined_minimum_size().x, "the filium button is not squeezed")
+	check(patre_bell.size.x + 0.5 >= patre_bell.get_combined_minimum_size().x, "the patre button is not squeezed")
+	check(saecula_bell.size.x + 0.5 >= saecula_bell.get_combined_minimum_size().x, "the saecula button is not squeezed")
+	check(omnia_bell.size.x + 0.5 >= omnia_bell.get_combined_minimum_size().x, "the omnia button is not squeezed")
+	check(facta_bell.size.x + 0.5 >= facta_bell.get_combined_minimum_size().x, "the facta button is not squeezed")
+	check(mundi_bell.size.x + 0.5 >= mundi_bell.get_combined_minimum_size().x, "the mundi button is not squeezed")
+	check(peccata_bell.size.x + 0.5 >= peccata_bell.get_combined_minimum_size().x, "the peccata button is not squeezed")
+	check(visibilium_bell.size.x + 0.5 >= visibilium_bell.get_combined_minimum_size().x, "the visibilium button is not squeezed")
+	check(fly.global_position.x + fly.size.x <= float(window_width), "the flyleaf button is inside the window")
+	check(endpaper.global_position.x + endpaper.size.x <= float(window_width), "the endpaper button is inside the window")
+	check(halftitle.global_position.x + halftitle.size.x <= float(window_width), "the half-title button is inside the window")
+	check(titlepage.global_position.x + titlepage.size.x <= float(window_width), "the title-page button is inside the window")
+	check(copyright.global_position.x + copyright.size.x <= float(window_width), "the copyright button is inside the window")
+	check(dedication.global_position.x + dedication.size.x <= float(window_width), "the dedication button is inside the window")
+	check(epigraph.global_position.x + epigraph.size.x <= float(window_width), "the epigraph button is inside the window")
+	check(preface.global_position.x + preface.size.x <= float(window_width) - 28.0, "the preface button keeps at least 28 pixels of spare on the right")
+	check(foreword.global_position.x + foreword.size.x <= float(window_width) - 28.0, "the foreword button keeps at least 28 pixels of spare on the right")
+	check(contents.global_position.x + contents.size.x <= float(window_width) - 28.0, "the contents button keeps at least 28 pixels of spare on the right")
+	check(introduction.global_position.x + introduction.size.x <= float(window_width) - 28.0, "the introduction button keeps at least 28 pixels of spare on the right")
+	check(prologue.global_position.x + prologue.size.x <= float(window_width) - 28.0, "the prologue button keeps at least 28 pixels of spare on the right")
+	check(acknowledgments.global_position.x + acknowledgments.size.x <= float(window_width) - 28.0, "the acknowledgments button keeps at least 28 pixels of spare on the right")
+	check(glossary.global_position.x + glossary.size.x <= float(window_width) - 28.0, "the glossary button keeps at least 28 pixels of spare on the right")
+	check(appendix.global_position.x + appendix.size.x <= float(window_width) - 28.0, "the appendix button keeps at least 28 pixels of spare on the right")
+	check(afterword.global_position.x + afterword.size.x <= float(window_width) - 28.0, "the afterword button keeps at least 28 pixels of spare on the right")
+	check(postscript.global_position.x + postscript.size.x <= float(window_width) - 28.0, "the postscript button keeps at least 28 pixels of spare on the right")
+	check(addenda.global_position.x + addenda.size.x <= float(window_width) - 28.0, "the addenda button keeps at least 28 pixels of spare on the right")
+	check(envoi.global_position.x + envoi.size.x <= float(window_width) - 28.0, "the envoi button keeps at least 28 pixels of spare on the right")
+	check(corrigenda.global_position.x + corrigenda.size.x <= float(window_width) - 28.0, "the corrigenda button keeps at least 28 pixels of spare on the right")
+	check(epilogue.global_position.x + epilogue.size.x <= float(window_width) - 28.0, "the epilogue button keeps at least 28 pixels of spare on the right")
+	check(coda.global_position.x + coda.size.x <= float(window_width) - 28.0, "the coda button keeps at least 28 pixels of spare on the right")
+	check(explicit_bell.global_position.x + explicit_bell.size.x <= float(window_width) - 28.0, "the explicit button keeps at least 28 pixels of spare on the right")
+	check(finis_bell.global_position.x + finis_bell.size.x <= float(window_width) - 28.0, "the finis button keeps at least 28 pixels of spare on the right")
+	check(envoy_bell.global_position.x + envoy_bell.size.x <= float(window_width) - 28.0, "the envoy button keeps at least 28 pixels of spare on the right")
+	check(finale_bell.global_position.x + finale_bell.size.x <= float(window_width) - 28.0, "the finale button keeps at least 28 pixels of spare on the right")
+	check(epode_bell.global_position.x + epode_bell.size.x <= float(window_width) - 28.0, "the epode button keeps at least 28 pixels of spare on the right")
+	check(valediction_bell.global_position.x + valediction_bell.size.x <= float(window_width) - 28.0, "the valediction button keeps at least 28 pixels of spare on the right")
+	check(recessional_bell.global_position.x + recessional_bell.size.x <= float(window_width) - 28.0, "the recessional button keeps at least 28 pixels of spare on the right")
+	check(nocturne_bell.global_position.x + nocturne_bell.size.x <= float(window_width) - 28.0, "the nocturne button keeps at least 28 pixels of spare on the right")
+	check(compline_bell.global_position.x + compline_bell.size.x <= float(window_width) - 28.0, "the compline button keeps at least 28 pixels of spare on the right")
+	check(vespers_bell.global_position.x + vespers_bell.size.x <= float(window_width) - 28.0, "the vespers button keeps at least 28 pixels of spare on the right")
+	check(aubade_bell.global_position.x + aubade_bell.size.x <= float(window_width) - 28.0, "the aubade button keeps at least 28 pixels of spare on the right")
+	check(matins_bell.global_position.x + matins_bell.size.x <= float(window_width) - 28.0, "the matins button keeps at least 28 pixels of spare on the right")
+	check(lauds_bell.global_position.x + lauds_bell.size.x <= float(window_width) - 28.0, "the lauds button keeps at least 28 pixels of spare on the right")
+	check(prime_bell.global_position.x + prime_bell.size.x <= float(window_width) - 28.0, "the prime button keeps at least 28 pixels of spare on the right")
+	check(terce_bell.global_position.x + terce_bell.size.x <= float(window_width) - 28.0, "the terce button keeps at least 28 pixels of spare on the right")
+	check(sext_bell.global_position.x + sext_bell.size.x <= float(window_width) - 28.0, "the sext button keeps at least 28 pixels of spare on the right")
+	check(none_bell.global_position.x + none_bell.size.x <= float(window_width) - 28.0, "the none button keeps at least 28 pixels of spare on the right")
+	check(vigil_bell.global_position.x + vigil_bell.size.x <= float(window_width) - 28.0, "the vigil button keeps at least 28 pixels of spare on the right")
+	check(octave_bell.global_position.x + octave_bell.size.x <= float(window_width) - 28.0, "the octave button keeps at least 28 pixels of spare on the right")
+	check(dirge_bell.global_position.x + dirge_bell.size.x <= float(window_width) - 28.0, "the dirge button keeps at least 28 pixels of spare on the right")
+	check(requiem_bell.global_position.x + requiem_bell.size.x <= float(window_width) - 28.0, "the requiem button keeps at least 28 pixels of spare on the right")
+	check(antiphon_bell.global_position.x + antiphon_bell.size.x <= float(window_width) - 28.0, "the antiphon button keeps at least 28 pixels of spare on the right")
+	check(introit_bell.global_position.x + introit_bell.size.x <= float(window_width) - 28.0, "the introit button keeps at least 28 pixels of spare on the right")
+	check(gradual_bell.global_position.x + gradual_bell.size.x <= float(window_width) - 28.0, "the gradual button keeps at least 28 pixels of spare on the right")
+	check(tract_bell.global_position.x + tract_bell.size.x <= float(window_width) - 28.0, "the tract button keeps at least 28 pixels of spare on the right")
+	check(sequence_bell.global_position.x + sequence_bell.size.x <= float(window_width) - 28.0, "the sequence button keeps at least 28 pixels of spare on the right")
+	check(responsory_bell.global_position.x + responsory_bell.size.x <= float(window_width) - 28.0, "the responsory button keeps at least 28 pixels of spare on the right")
+	check(communion_bell.global_position.x + communion_bell.size.x <= float(window_width) - 28.0, "the communion button keeps at least 28 pixels of spare on the right")
+	check(sanctus_bell.global_position.x + sanctus_bell.size.x <= float(window_width) - 28.0, "the sanctus button keeps at least 28 pixels of spare on the right")
+	check(benedictus_bell.global_position.x + benedictus_bell.size.x <= float(window_width) - 28.0, "the benedictus button keeps at least 28 pixels of spare on the right")
+	check(agnus_bell.global_position.x + agnus_bell.size.x <= float(window_width) - 28.0, "the agnus button keeps at least 28 pixels of spare on the right")
+	check(kyrie_bell.global_position.x + kyrie_bell.size.x <= float(window_width) - 28.0, "the kyrie button keeps at least 28 pixels of spare on the right")
+	check(gloria_bell.global_position.x + gloria_bell.size.x <= float(window_width) - 28.0, "the gloria button keeps at least 28 pixels of spare on the right")
+	check(credo_bell.global_position.x + credo_bell.size.x <= float(window_width) - 28.0, "the credo button keeps at least 28 pixels of spare on the right")
+	check(pax_bell.global_position.x + pax_bell.size.x <= float(window_width) - 28.0, "the pax button keeps at least 28 pixels of spare on the right")
+	check(ite_bell.global_position.x + ite_bell.size.x <= float(window_width) - 28.0, "the ite button keeps at least 28 pixels of spare on the right")
+	check(benedicamus_bell.global_position.x + benedicamus_bell.size.x <= float(window_width) - 28.0, "the benedicamus button keeps at least 28 pixels of spare on the right")
+	check(oremus_bell.global_position.x + oremus_bell.size.x <= float(window_width) - 28.0, "the oremus button keeps at least 28 pixels of spare on the right")
+	check(gratias_bell.global_position.x + gratias_bell.size.x <= float(window_width) - 28.0, "the gratias button keeps at least 28 pixels of spare on the right")
+	check(dominus_bell.global_position.x + dominus_bell.size.x <= float(window_width) - 28.0, "the dominus button keeps at least 28 pixels of spare on the right")
+	check(alleluia_bell.global_position.x + alleluia_bell.size.x <= float(window_width) - 28.0, "the alleluia button keeps at least 28 pixels of spare on the right")
+	check(hosanna_bell.global_position.x + hosanna_bell.size.x <= float(window_width) - 28.0, "the hosanna button keeps at least 28 pixels of spare on the right")
+	check(deo_bell.global_position.x + deo_bell.size.x <= float(window_width) - 28.0, "the deo button keeps at least 28 pixels of spare on the right")
+	check(sabaoth_bell.global_position.x + sabaoth_bell.size.x <= float(window_width) - 28.0, "the sabaoth button keeps at least 28 pixels of spare on the right")
+	check(excelsis_bell.global_position.x + excelsis_bell.size.x <= float(window_width) - 28.0, "the excelsis button keeps at least 28 pixels of spare on the right")
+	check(pleni_bell.global_position.x + pleni_bell.size.x <= float(window_width) - 28.0, "the pleni button keeps at least 28 pixels of spare on the right")
+	check(sunt_bell.global_position.x + sunt_bell.size.x <= float(window_width) - 28.0, "the sunt button keeps at least 28 pixels of spare on the right")
+	check(terra_bell.global_position.x + terra_bell.size.x <= float(window_width) - 28.0, "the terra button keeps at least 28 pixels of spare on the right")
+	check(hominibus_bell.global_position.x + hominibus_bell.size.x <= float(window_width) - 28.0, "the hominibus button keeps at least 28 pixels of spare on the right")
+	check(adoramus_bell.global_position.x + adoramus_bell.size.x <= float(window_width) - 28.0, "the adoramus button keeps at least 28 pixels of spare on the right")
+	check(glorificamus_bell.global_position.x + glorificamus_bell.size.x <= float(window_width) - 28.0, "the glorificamus button keeps at least 28 pixels of spare on the right")
+	check(propter_bell.global_position.x + propter_bell.size.x <= float(window_width) - 28.0, "the propter button keeps at least 28 pixels of spare on the right")
+	check(unigenite_bell.global_position.x + unigenite_bell.size.x <= float(window_width) - 28.0, "the unigenite button keeps at least 28 pixels of spare on the right")
+	check(filium_bell.global_position.x + filium_bell.size.x <= float(window_width) - 28.0, "the filium button keeps at least 28 pixels of spare on the right")
+	check(patre_bell.global_position.x + patre_bell.size.x <= float(window_width) - 28.0, "the patre button keeps at least 28 pixels of spare on the right")
+	check(saecula_bell.global_position.x + saecula_bell.size.x <= float(window_width) - 28.0, "the saecula button keeps at least 28 pixels of spare on the right")
+	check(omnia_bell.global_position.x + omnia_bell.size.x <= float(window_width) - 28.0, "the omnia button keeps at least 28 pixels of spare on the right")
+	check(facta_bell.global_position.x + facta_bell.size.x <= float(window_width) - 28.0, "the facta button keeps at least 28 pixels of spare on the right")
+	check(mundi_bell.global_position.x + mundi_bell.size.x <= float(window_width) - 28.0, "the mundi button keeps at least 28 pixels of spare on the right")
+	check(peccata_bell.global_position.x + peccata_bell.size.x <= float(window_width) - 28.0, "the peccata button keeps at least 28 pixels of spare on the right")
+	check(visibilium_bell.global_position.x + visibilium_bell.size.x <= float(window_width) - 28.0, "the visibilium button keeps at least 28 pixels of spare on the right")
+	check(offertory_bell.global_position.x + offertory_bell.size.x <= float(window_width) - 28.0, "the offertory button keeps at least 28 pixels of spare on the right")
+	check(dedication.global_position.x >= 0.0 and dedication.size.y > 0.0, "the dedication button is visible")
+	check(epigraph.global_position.x >= 0.0 and epigraph.size.y > 0.0, "the epigraph button is visible")
+	check(preface.global_position.x >= 0.0 and preface.size.y > 0.0, "the preface button is visible")
+	check(foreword.global_position.x >= 0.0 and foreword.size.y > 0.0, "the foreword button is visible")
+	check(contents.global_position.x >= 0.0 and contents.size.y > 0.0, "the contents button is visible")
+	check(introduction.global_position.x >= 0.0 and introduction.size.y > 0.0, "the introduction button is visible")
+	check(prologue.global_position.x >= 0.0 and prologue.size.y > 0.0, "the prologue button is visible")
+	check(acknowledgments.global_position.x >= 0.0 and acknowledgments.size.y > 0.0, "the acknowledgments button is visible")
+	check(glossary.global_position.x >= 0.0 and glossary.size.y > 0.0, "the glossary button is visible")
+	check(appendix.global_position.x >= 0.0 and appendix.size.y > 0.0, "the appendix button is visible")
+	check(afterword.global_position.x >= 0.0 and afterword.size.y > 0.0, "the afterword button is visible")
+	check(postscript.global_position.x >= 0.0 and postscript.size.y > 0.0, "the postscript button is visible")
+	check(addenda.global_position.x >= 0.0 and addenda.size.y > 0.0, "the addenda button is visible")
+	check(envoi.global_position.x >= 0.0 and envoi.size.y > 0.0, "the envoi button is visible")
+	check(corrigenda.global_position.x >= 0.0 and corrigenda.size.y > 0.0, "the corrigenda button is visible")
+	check(epilogue.global_position.x >= 0.0 and epilogue.size.y > 0.0, "the epilogue button is visible")
+	check(coda.global_position.x >= 0.0 and coda.size.y > 0.0, "the coda button is visible")
+	check(explicit_bell.global_position.x >= 0.0 and explicit_bell.size.y > 0.0, "the explicit button is visible")
+	check(finis_bell.global_position.x >= 0.0 and finis_bell.size.y > 0.0, "the finis button is visible")
+	check(envoy_bell.global_position.x >= 0.0 and envoy_bell.size.y > 0.0, "the envoy button is visible")
+	check(finale_bell.global_position.x >= 0.0 and finale_bell.size.y > 0.0, "the finale button is visible")
+	check(epode_bell.global_position.x >= 0.0 and epode_bell.size.y > 0.0, "the epode button is visible")
+	check(valediction_bell.global_position.x >= 0.0 and valediction_bell.size.y > 0.0, "the valediction button is visible")
+	check(recessional_bell.global_position.x >= 0.0 and recessional_bell.size.y > 0.0, "the recessional button is visible")
+	check(nocturne_bell.global_position.x >= 0.0 and nocturne_bell.size.y > 0.0, "the nocturne button is visible")
+	check(compline_bell.global_position.x >= 0.0 and compline_bell.size.y > 0.0, "the compline button is visible")
+	check(vespers_bell.global_position.x >= 0.0 and vespers_bell.size.y > 0.0, "the vespers button is visible")
+	check(aubade_bell.global_position.x >= 0.0 and aubade_bell.size.y > 0.0, "the aubade button is visible")
+	check(matins_bell.global_position.x >= 0.0 and matins_bell.size.y > 0.0, "the matins button is visible")
+	check(lauds_bell.global_position.x >= 0.0 and lauds_bell.size.y > 0.0, "the lauds button is visible")
+	check(prime_bell.global_position.x >= 0.0 and prime_bell.size.y > 0.0, "the prime button is visible")
+	check(terce_bell.global_position.x >= 0.0 and terce_bell.size.y > 0.0, "the terce button is visible")
+	check(sext_bell.global_position.x >= 0.0 and sext_bell.size.y > 0.0, "the sext button is visible")
+	check(none_bell.global_position.x >= 0.0 and none_bell.size.y > 0.0, "the none button is visible")
+	check(vigil_bell.global_position.x >= 0.0 and vigil_bell.size.y > 0.0, "the vigil button is visible")
+	check(octave_bell.global_position.x >= 0.0 and octave_bell.size.y > 0.0, "the octave button is visible")
+	check(dirge_bell.global_position.x >= 0.0 and dirge_bell.size.y > 0.0, "the dirge button is visible")
+	check(requiem_bell.global_position.x >= 0.0 and requiem_bell.size.y > 0.0, "the requiem button is visible")
+	check(antiphon_bell.global_position.x >= 0.0 and antiphon_bell.size.y > 0.0, "the antiphon button is visible")
+	check(introit_bell.global_position.x >= 0.0 and introit_bell.size.y > 0.0, "the introit button is visible")
+	check(gradual_bell.global_position.x >= 0.0 and gradual_bell.size.y > 0.0, "the gradual button is visible")
+	check(tract_bell.global_position.x >= 0.0 and tract_bell.size.y > 0.0, "the tract button is visible")
+	check(sequence_bell.global_position.x >= 0.0 and sequence_bell.size.y > 0.0, "the sequence button is visible")
+	check(responsory_bell.global_position.x >= 0.0 and responsory_bell.size.y > 0.0, "the responsory button is visible")
+	check(offertory_bell.global_position.x >= 0.0 and offertory_bell.size.y > 0.0, "the offertory button is visible")
+	check(communion_bell.global_position.x >= 0.0 and communion_bell.size.y > 0.0, "the communion button is visible")
+	check(sanctus_bell.global_position.x >= 0.0 and sanctus_bell.size.y > 0.0, "the sanctus button is visible")
+	check(benedictus_bell.global_position.x >= 0.0 and benedictus_bell.size.y > 0.0, "the benedictus button is visible")
+	check(agnus_bell.global_position.x >= 0.0 and agnus_bell.size.y > 0.0, "the agnus button is visible")
+	check(kyrie_bell.global_position.x >= 0.0 and kyrie_bell.size.y > 0.0, "the kyrie button is visible")
+	check(gloria_bell.global_position.x >= 0.0 and gloria_bell.size.y > 0.0, "the gloria button is visible")
+	check(credo_bell.global_position.x >= 0.0 and credo_bell.size.y > 0.0, "the credo button is visible")
+	check(pax_bell.global_position.x >= 0.0 and pax_bell.size.y > 0.0, "the pax button is visible")
+	check(ite_bell.global_position.x >= 0.0 and ite_bell.size.y > 0.0, "the ite button is visible")
+	check(benedicamus_bell.global_position.x >= 0.0 and benedicamus_bell.size.y > 0.0, "the benedicamus button is visible")
+	check(oremus_bell.global_position.x >= 0.0 and oremus_bell.size.y > 0.0, "the oremus button is visible")
+	check(gratias_bell.global_position.x >= 0.0 and gratias_bell.size.y > 0.0, "the gratias button is visible")
+	check(dominus_bell.global_position.x >= 0.0 and dominus_bell.size.y > 0.0, "the dominus button is visible")
+	check(alleluia_bell.global_position.x >= 0.0 and alleluia_bell.size.y > 0.0, "the alleluia button is visible")
+	check(hosanna_bell.global_position.x >= 0.0 and hosanna_bell.size.y > 0.0, "the hosanna button is visible")
+	check(deo_bell.global_position.x >= 0.0 and deo_bell.size.y > 0.0, "the deo button is visible")
+	check(sabaoth_bell.global_position.x >= 0.0 and sabaoth_bell.size.y > 0.0, "the sabaoth button is visible")
+	check(excelsis_bell.global_position.x >= 0.0 and excelsis_bell.size.y > 0.0, "the excelsis button is visible")
+	check(pleni_bell.global_position.x >= 0.0 and pleni_bell.size.y > 0.0, "the pleni button is visible")
+	check(sunt_bell.global_position.x >= 0.0 and sunt_bell.size.y > 0.0, "the sunt button is visible")
+	check(terra_bell.global_position.x >= 0.0 and terra_bell.size.y > 0.0, "the terra button is visible")
+	check(hominibus_bell.global_position.x >= 0.0 and hominibus_bell.size.y > 0.0, "the hominibus button is visible")
+	check(adoramus_bell.global_position.x >= 0.0 and adoramus_bell.size.y > 0.0, "the adoramus button is visible")
+	check(glorificamus_bell.global_position.x >= 0.0 and glorificamus_bell.size.y > 0.0, "the glorificamus button is visible")
+	check(propter_bell.global_position.x >= 0.0 and propter_bell.size.y > 0.0, "the propter button is visible")
+	check(unigenite_bell.global_position.x >= 0.0 and unigenite_bell.size.y > 0.0, "the unigenite button is visible")
+	check(filium_bell.global_position.x >= 0.0 and filium_bell.size.y > 0.0, "the filium button is visible")
+	check(patre_bell.global_position.x >= 0.0 and patre_bell.size.y > 0.0, "the patre button is visible")
+	check(saecula_bell.global_position.x >= 0.0 and saecula_bell.size.y > 0.0, "the saecula button is visible")
+	check(omnia_bell.global_position.x >= 0.0 and omnia_bell.size.y > 0.0, "the omnia button is visible")
+	check(facta_bell.global_position.x >= 0.0 and facta_bell.size.y > 0.0, "the facta button is visible")
+	check(mundi_bell.global_position.x >= 0.0 and mundi_bell.size.y > 0.0, "the mundi button is visible")
+	check(peccata_bell.global_position.x >= 0.0 and peccata_bell.size.y > 0.0, "the peccata button is visible")
+	check(visibilium_bell.global_position.x >= 0.0 and visibilium_bell.size.y > 0.0, "the visibilium button is visible")
+	check(endpaper.global_position.x + endpaper.size.x <= halftitle.global_position.x, "the endpaper button stays left of the half-title button")
+	check(halftitle.global_position.x + halftitle.size.x <= titlepage.global_position.x, "the half-title button stays left of the title-page button")
+	check(titlepage.global_position.x + titlepage.size.x <= copyright.global_position.x, "the title-page button stays left of the copyright button")
+	check(copyright.global_position.x + copyright.size.x <= dedication.global_position.x, "the copyright button stays left of the dedication button")
+	check(dedication.global_position.x + dedication.size.x <= epigraph.global_position.x, "the epigraph button stays to the right of the dedication button")
+	check(epigraph.global_position.x + epigraph.size.x <= preface.global_position.x, "the preface button stays to the right of the epigraph button")
+	check(preface.global_position.x + preface.size.x <= foreword.global_position.x, "the foreword button stays to the right of the preface button")
+	check(foreword.global_position.x + foreword.size.x <= contents.global_position.x, "the contents button stays to the right of the foreword button")
+	check(contents.global_position.x + contents.size.x <= introduction.global_position.x, "the introduction button stays to the right of the contents button")
+	check(introduction.global_position.x + introduction.size.x <= prologue.global_position.x, "the prologue button stays to the right of the introduction button")
+	check(prologue.global_position.x + prologue.size.x <= acknowledgments.global_position.x, "the acknowledgments button stays to the right of the prologue button")
+	check(acknowledgments.global_position.x + acknowledgments.size.x <= glossary.global_position.x, "the glossary button stays immediately right of the acknowledgments button")
+	check(acknowledgments.get_index() + 1 == glossary.get_index(), "no night button sits between acknowledgments and glossary")
+	check(glossary.global_position.x + glossary.size.x <= appendix.global_position.x, "the appendix button stays immediately right of the glossary button")
+	check(glossary.get_index() + 1 == appendix.get_index(), "no night button sits between glossary and appendix")
+	check(appendix.global_position.x + appendix.size.x <= afterword.global_position.x, "the afterword button stays immediately right of the appendix button")
+	check(appendix.get_index() + 1 == afterword.get_index(), "no night button sits between appendix and afterword")
+	check(afterword.global_position.x + afterword.size.x <= postscript.global_position.x, "the postscript button stays immediately right of the afterword button")
+	check(afterword.get_index() + 1 == postscript.get_index(), "no night button sits between afterword and postscript")
+	check(postscript.global_position.x + postscript.size.x <= addenda.global_position.x, "the addenda button stays immediately right of the postscript button")
+	check(postscript.get_index() + 1 == addenda.get_index(), "no night button sits between postscript and addenda")
+	check(addenda.global_position.x + addenda.size.x <= envoi.global_position.x, "the envoi button stays immediately right of the addenda button")
+	check(addenda.get_index() + 1 == envoi.get_index(), "no night button sits between addenda and envoi")
+	check(envoi.global_position.x + envoi.size.x <= corrigenda.global_position.x, "the corrigenda button stays immediately right of the envoi button")
+	check(envoi.get_index() + 1 == corrigenda.get_index(), "no night button sits between envoi and corrigenda")
+	check(corrigenda.global_position.x + corrigenda.size.x <= epilogue.global_position.x, "the epilogue button stays immediately right of the corrigenda button")
+	check(corrigenda.get_index() + 1 == epilogue.get_index(), "no night button sits between corrigenda and epilogue")
+	check(epilogue.global_position.x + epilogue.size.x <= coda.global_position.x, "the coda button stays immediately right of the epilogue button")
+	check(epilogue.get_index() + 1 == coda.get_index(), "no night button sits between epilogue and coda")
+	check(coda.global_position.x + coda.size.x <= explicit_bell.global_position.x, "the explicit button stays immediately right of the coda button")
+	check(coda.get_index() + 1 == explicit_bell.get_index(), "no night button sits between coda and explicit")
+	check(explicit_bell.global_position.x + explicit_bell.size.x <= finis_bell.global_position.x, "the finis button stays immediately right of the explicit button")
+	check(explicit_bell.get_index() + 1 == finis_bell.get_index(), "no night button sits between explicit and finis")
+	check(finis_bell.global_position.x + finis_bell.size.x <= envoy_bell.global_position.x, "the envoy button stays immediately right of the finis button")
+	check(finis_bell.get_index() + 1 == envoy_bell.get_index(), "no night button sits between finis and envoy")
+	check(envoy_bell.global_position.x + envoy_bell.size.x <= finale_bell.global_position.x, "the finale button stays immediately right of the envoy button")
+	check(envoy_bell.get_index() + 1 == finale_bell.get_index(), "no night button sits between envoy and finale")
+	check(finale_bell.global_position.x + finale_bell.size.x <= epode_bell.global_position.x, "the epode button stays immediately right of the finale button")
+	check(finale_bell.get_index() + 1 == epode_bell.get_index(), "no night button sits between finale and epode")
+	check(epode_bell.global_position.x + epode_bell.size.x <= valediction_bell.global_position.x, "the valediction button stays immediately right of the epode button")
+	check(epode_bell.get_index() + 1 == valediction_bell.get_index(), "no night button sits between epode and valediction")
+	check(valediction_bell.global_position.x + valediction_bell.size.x <= recessional_bell.global_position.x, "the recessional button stays immediately right of the valediction button")
+	check(valediction_bell.get_index() + 1 == recessional_bell.get_index(), "no night button sits between valediction and recessional")
+	check(recessional_bell.global_position.x + recessional_bell.size.x <= nocturne_bell.global_position.x, "the nocturne button stays immediately right of the recessional button")
+	check(recessional_bell.get_index() + 1 == nocturne_bell.get_index(), "no night button sits between recessional and nocturne")
+	check(nocturne_bell.global_position.x + nocturne_bell.size.x <= compline_bell.global_position.x, "the compline button stays immediately right of the nocturne button")
+	check(nocturne_bell.get_index() + 1 == compline_bell.get_index(), "no night button sits between nocturne and compline")
+	check(compline_bell.global_position.x + compline_bell.size.x <= vespers_bell.global_position.x, "the vespers button stays immediately right of the compline button")
+	check(compline_bell.get_index() + 1 == vespers_bell.get_index(), "no night button sits between compline and vespers")
+	check(vespers_bell.global_position.x + vespers_bell.size.x <= aubade_bell.global_position.x, "the aubade button stays immediately right of the vespers button")
+	check(vespers_bell.get_index() + 1 == aubade_bell.get_index(), "no night button sits between vespers and aubade")
+	check(aubade_bell.global_position.x + aubade_bell.size.x <= matins_bell.global_position.x, "the matins button stays immediately right of the aubade button")
+	check(aubade_bell.get_index() + 1 == matins_bell.get_index(), "no night button sits between aubade and matins")
+	check(matins_bell.global_position.x + matins_bell.size.x <= lauds_bell.global_position.x, "the lauds button stays immediately right of the matins button")
+	check(matins_bell.get_index() + 1 == lauds_bell.get_index(), "no night button sits between matins and lauds")
+	check(lauds_bell.global_position.x + lauds_bell.size.x <= prime_bell.global_position.x, "the prime button stays immediately right of the lauds button")
+	check(lauds_bell.get_index() + 1 == prime_bell.get_index(), "no night button sits between lauds and prime")
+	check(prime_bell.global_position.x + prime_bell.size.x <= terce_bell.global_position.x, "the terce button stays immediately right of the prime button")
+	check(prime_bell.get_index() + 1 == terce_bell.get_index(), "no night button sits between prime and terce")
+	check(terce_bell.global_position.x + terce_bell.size.x <= sext_bell.global_position.x, "the sext button stays immediately right of the terce button")
+	check(terce_bell.get_index() + 1 == sext_bell.get_index(), "no night button sits between terce and sext")
+	check(sext_bell.global_position.x + sext_bell.size.x <= none_bell.global_position.x, "the none button stays immediately right of the sext button")
+	check(sext_bell.get_index() + 1 == none_bell.get_index(), "no night button sits between sext and none")
+	check(none_bell.global_position.x + none_bell.size.x <= vigil_bell.global_position.x, "the vigil button stays immediately right of the none button")
+	check(none_bell.get_index() + 1 == vigil_bell.get_index(), "no night button sits between none and vigil")
+	check(vigil_bell.global_position.x + vigil_bell.size.x <= octave_bell.global_position.x, "the octave button stays immediately right of the vigil button")
+	check(vigil_bell.get_index() + 1 == octave_bell.get_index(), "no night button sits between vigil and octave")
+	check(octave_bell.global_position.x + octave_bell.size.x <= dirge_bell.global_position.x, "the dirge button stays immediately right of the octave button")
+	check(octave_bell.get_index() + 1 == dirge_bell.get_index(), "no night button sits between octave and dirge")
+	check(dirge_bell.global_position.x + dirge_bell.size.x <= requiem_bell.global_position.x, "the requiem button stays immediately right of the dirge button")
+	check(dirge_bell.get_index() + 1 == requiem_bell.get_index(), "no night button sits between dirge and requiem")
+	check(requiem_bell.global_position.x + requiem_bell.size.x <= antiphon_bell.global_position.x, "the antiphon button stays immediately right of the requiem button")
+	check(requiem_bell.get_index() + 1 == antiphon_bell.get_index(), "no night button sits between requiem and antiphon")
+	check(antiphon_bell.global_position.x + antiphon_bell.size.x <= introit_bell.global_position.x, "the introit button stays immediately right of the antiphon button")
+	check(antiphon_bell.get_index() + 1 == introit_bell.get_index(), "no night button sits between antiphon and introit")
+	check(introit_bell.global_position.x + introit_bell.size.x <= gradual_bell.global_position.x, "the gradual button stays immediately right of the introit button")
+	check(introit_bell.get_index() + 1 == gradual_bell.get_index(), "no night button sits between introit and gradual")
+	check(gradual_bell.global_position.x + gradual_bell.size.x <= tract_bell.global_position.x, "the tract button stays immediately right of the gradual button")
+	check(gradual_bell.get_index() + 1 == tract_bell.get_index(), "no night button sits between gradual and tract")
+	check(tract_bell.global_position.x + tract_bell.size.x <= sequence_bell.global_position.x, "the sequence button stays immediately right of the tract button")
+	check(tract_bell.get_index() + 1 == sequence_bell.get_index(), "no night button sits between tract and sequence")
+	check(sequence_bell.global_position.x + sequence_bell.size.x <= responsory_bell.global_position.x, "the responsory button stays immediately right of the sequence button")
+	check(sequence_bell.get_index() + 1 == responsory_bell.get_index(), "no night button sits between sequence and responsory")
+	check(responsory_bell.global_position.x + responsory_bell.size.x <= offertory_bell.global_position.x, "the offertory button stays immediately right of the responsory button")
+	check(offertory_bell.global_position.x + offertory_bell.size.x <= communion_bell.global_position.x, "the communion button stays immediately right of the offertory button")
+	check(communion_bell.global_position.x + communion_bell.size.x <= sanctus_bell.global_position.x, "the sanctus button stays immediately right of the communion button")
+	check(sanctus_bell.global_position.x + sanctus_bell.size.x <= benedictus_bell.global_position.x, "the benedictus button stays immediately right of the sanctus button")
+	check(benedictus_bell.global_position.x + benedictus_bell.size.x <= agnus_bell.global_position.x, "the agnus button stays immediately right of the benedictus button")
+	check(agnus_bell.global_position.x + agnus_bell.size.x <= kyrie_bell.global_position.x, "the kyrie button stays immediately right of the agnus button")
+	check(kyrie_bell.global_position.x + kyrie_bell.size.x <= gloria_bell.global_position.x, "the gloria button stays immediately right of the kyrie button")
+	check(gloria_bell.global_position.x + gloria_bell.size.x <= credo_bell.global_position.x, "the credo button stays immediately right of the gloria button")
+	check(credo_bell.global_position.x + credo_bell.size.x <= pax_bell.global_position.x, "the pax button stays immediately right of the credo button")
+	check(pax_bell.global_position.x + pax_bell.size.x <= ite_bell.global_position.x, "the ite button stays immediately right of the pax button")
+	check(ite_bell.global_position.x + ite_bell.size.x <= benedicamus_bell.global_position.x, "the benedicamus button stays immediately right of the ite button")
+	check(benedicamus_bell.global_position.x + benedicamus_bell.size.x <= oremus_bell.global_position.x, "the oremus button stays immediately right of the benedicamus button")
+	check(oremus_bell.global_position.x + oremus_bell.size.x <= gratias_bell.global_position.x, "the gratias button stays immediately right of the oremus button")
+	check(gratias_bell.global_position.x + gratias_bell.size.x <= dominus_bell.global_position.x, "the dominus button stays immediately right of the gratias button")
+	check(dominus_bell.global_position.x + dominus_bell.size.x <= alleluia_bell.global_position.x, "the alleluia button stays immediately right of the dominus button")
+	check(alleluia_bell.global_position.x + alleluia_bell.size.x <= hosanna_bell.global_position.x, "the hosanna button stays immediately right of the alleluia button")
+	check(hosanna_bell.global_position.x + hosanna_bell.size.x <= deo_bell.global_position.x, "the deo button stays immediately right of the hosanna button")
+	check(deo_bell.global_position.x + deo_bell.size.x <= sabaoth_bell.global_position.x, "the sabaoth button stays immediately right of the deo button")
+	check(sabaoth_bell.global_position.x + sabaoth_bell.size.x <= excelsis_bell.global_position.x, "the excelsis button stays immediately right of the sabaoth button")
+	check(excelsis_bell.global_position.x + excelsis_bell.size.x <= pleni_bell.global_position.x, "the pleni button stays immediately right of the excelsis button")
+	check(pleni_bell.global_position.x + pleni_bell.size.x <= sunt_bell.global_position.x, "the sunt button stays immediately right of the pleni button")
+	check(sunt_bell.global_position.x + sunt_bell.size.x <= terra_bell.global_position.x, "the terra button stays immediately right of the sunt button")
+	check(terra_bell.global_position.x + terra_bell.size.x <= hominibus_bell.global_position.x, "the hominibus button stays immediately right of the terra button")
+	check(hominibus_bell.global_position.x + hominibus_bell.size.x <= adoramus_bell.global_position.x, "the adoramus button stays immediately right of the hominibus button")
+	check(adoramus_bell.global_position.x + adoramus_bell.size.x <= glorificamus_bell.global_position.x, "the glorificamus button stays immediately right of the adoramus button")
+	check(glorificamus_bell.global_position.x + glorificamus_bell.size.x <= propter_bell.global_position.x, "the propter button stays immediately right of the glorificamus button")
+	check(propter_bell.global_position.x + propter_bell.size.x <= unigenite_bell.global_position.x, "the unigenite button stays immediately right of the propter button")
+	check(unigenite_bell.global_position.x + unigenite_bell.size.x <= filium_bell.global_position.x, "the filium button stays immediately right of the unigenite button")
+	check(filium_bell.global_position.x + filium_bell.size.x <= patre_bell.global_position.x, "the patre button stays immediately right of the filium button")
+	check(patre_bell.global_position.x + patre_bell.size.x <= saecula_bell.global_position.x, "the saecula button stays immediately right of the patre button")
+	check(saecula_bell.global_position.x + saecula_bell.size.x <= omnia_bell.global_position.x, "the omnia button stays immediately right of the saecula button")
+	check(omnia_bell.global_position.x + omnia_bell.size.x <= facta_bell.global_position.x, "the facta button stays immediately right of the omnia button")
+	check(facta_bell.global_position.x + facta_bell.size.x <= mundi_bell.global_position.x, "the mundi button stays immediately right of the facta button")
+	check(mundi_bell.global_position.x + mundi_bell.size.x <= peccata_bell.global_position.x, "the peccata button stays immediately right of the mundi button")
+	check(peccata_bell.global_position.x + peccata_bell.size.x <= visibilium_bell.global_position.x, "the visibilium button stays immediately right of the peccata button")
+	check(responsory_bell.get_index() + 1 == offertory_bell.get_index(), "no night button sits between responsory and offertory")
+	check(offertory_bell.get_index() + 1 == communion_bell.get_index(), "no night button sits between offertory and communion")
+	check(communion_bell.get_index() + 1 == sanctus_bell.get_index(), "no night button sits between communion and sanctus")
+	check(sanctus_bell.get_index() + 1 == benedictus_bell.get_index(), "no night button sits between sanctus and benedictus")
+	check(benedictus_bell.get_index() + 1 == agnus_bell.get_index(), "no night button sits between benedictus and agnus")
+	check(agnus_bell.get_index() + 1 == kyrie_bell.get_index(), "no night button sits between agnus and kyrie")
+	check(kyrie_bell.get_index() + 1 == gloria_bell.get_index(), "no night button sits between kyrie and gloria")
+	check(gloria_bell.get_index() + 1 == credo_bell.get_index(), "no night button sits between gloria and credo")
+	check(credo_bell.get_index() + 1 == pax_bell.get_index(), "no night button sits between credo and pax")
+	check(pax_bell.get_index() + 1 == ite_bell.get_index(), "no night button sits between pax and ite")
+	check(ite_bell.get_index() + 1 == benedicamus_bell.get_index(), "no night button sits between ite and benedicamus")
+	check(benedicamus_bell.get_index() + 1 == oremus_bell.get_index(), "no night button sits between benedicamus and oremus")
+	check(oremus_bell.get_index() + 1 == gratias_bell.get_index(), "no night button sits between oremus and gratias")
+	check(gratias_bell.get_index() + 1 == dominus_bell.get_index(), "no night button sits between gratias and dominus")
+	check(dominus_bell.get_index() + 1 == alleluia_bell.get_index(), "no night button sits between dominus and alleluia")
+	check(alleluia_bell.get_index() + 1 == hosanna_bell.get_index(), "no night button sits between alleluia and hosanna")
+	check(hosanna_bell.get_index() + 1 == deo_bell.get_index(), "no night button sits between hosanna and deo")
+	check(deo_bell.get_index() + 1 == sabaoth_bell.get_index(), "no night button sits between deo and sabaoth")
+	check(sabaoth_bell.get_index() + 1 == excelsis_bell.get_index(), "no night button sits between sabaoth and excelsis")
+	check(excelsis_bell.get_index() + 1 == pleni_bell.get_index(), "no night button sits between excelsis and pleni")
+	check(pleni_bell.get_index() + 1 == sunt_bell.get_index(), "no night button sits between pleni and sunt")
+	check(sunt_bell.get_index() + 1 == terra_bell.get_index(), "no night button sits between sunt and terra")
+	check(terra_bell.get_index() + 1 == hominibus_bell.get_index(), "no night button sits between terra and hominibus")
+	check(hominibus_bell.get_index() + 1 == adoramus_bell.get_index(), "no night button sits between hominibus and adoramus")
+	check(adoramus_bell.get_index() + 1 == glorificamus_bell.get_index(), "no night button sits between adoramus and glorificamus")
+	check(glorificamus_bell.get_index() + 1 == propter_bell.get_index(), "no night button sits between glorificamus and propter")
+	check(propter_bell.get_index() + 1 == unigenite_bell.get_index(), "no night button sits between propter and unigenite")
+	check(unigenite_bell.get_index() + 1 == filium_bell.get_index(), "no night button sits between unigenite and filium")
+	check(filium_bell.get_index() + 1 == patre_bell.get_index(), "no night button sits between filium and patre")
+	check(patre_bell.get_index() + 1 == saecula_bell.get_index(), "no night button sits between patre and saecula")
+	check(saecula_bell.get_index() + 1 == omnia_bell.get_index(), "no night button sits between saecula and omnia")
+	check(omnia_bell.get_index() + 1 == facta_bell.get_index(), "no night button sits between omnia and facta")
+	check(facta_bell.get_index() + 1 == mundi_bell.get_index(), "no night button sits between facta and mundi")
+	check(mundi_bell.get_index() + 1 == peccata_bell.get_index(), "no night button sits between mundi and peccata")
+	check(peccata_bell.get_index() + 1 == visibilium_bell.get_index(), "no night button sits between peccata and visibilium")
+	check(visibilium_bell.get_index() + 1 == sepultus_bell.get_index(), "no night button sits between visibilium and sepultus")
+	check(sepultus_bell.get_index() + 1 == crucifixus_bell.get_index(), "no night button sits between sepultus and crucifixus")
+	check(crucifixus_bell.get_index() + 1 == venturus_bell.get_index(), "no night button sits between crucifixus and venturus")
+	check(venturus_bell.get_index() + 1 == mortuos_bell.get_index(), "no night button sits between venturus and mortuos")
+	var spare := int(header.global_position.x * 2.0)
+	var openers = [
+		"_begin_first_bell",
+		"_begin_late_shift",
+		"_begin_closing_bell",
+		"_begin_ash_watch",
+		"_begin_gutter_lamp",
+		"_begin_vellum_bell",
+		"_begin_quire_watch",
+		"_begin_salt_watch",
+		"_begin_quay_bell",
+		"_begin_folio_bell",
+		"_begin_wick_bell",
+		"_begin_margin_bell",
+		"_begin_index_bell",
+		"_begin_ledger_bell",
+		"_begin_spine_bell",
+		"_begin_headband_bell",
+		"_begin_clasp_bell",
+		"_begin_signature_bell",
+		"_begin_catchword_bell",
+		"_begin_colophon_bell",
+		"_begin_errata_bell",
+		"_begin_frontispiece_bell",
+		"_begin_flyleaf_bell",
+		"_begin_endpaper_bell",
+		"_begin_halftitle_bell",
+		"_begin_titlepage_bell",
+		"_begin_copyright_bell",
+		"_begin_dedication_bell",
+		"_begin_epigraph_bell",
+		"_begin_preface_bell",
+		"_begin_foreword_bell",
+		"_begin_contents_bell",
+		"_begin_introduction_bell",
+		"_begin_prologue_bell",
+		"_begin_acknowledgments_bell",
+		"_begin_glossary_bell",
+		"_begin_appendix_bell",
+		"_begin_afterword_bell",
+		"_begin_postscript_bell",
+		"_begin_addenda_bell",
+		"_begin_envoi_bell",
+		"_begin_corrigenda_bell",
+		"_begin_epilogue_bell",
+		"_begin_coda_bell",
+		"_begin_explicit_bell",
+		"_begin_finis_bell",
+		"_begin_envoy_bell",
+		"_begin_finale_bell",
+		"_begin_epode_bell",
+		"_begin_valediction_bell",
+		"_begin_recessional_bell",
+		"_begin_nocturne_bell",
+		"_begin_compline_bell",
+		"_begin_vespers_bell",
+		"_begin_aubade_bell",
+		"_begin_matins_bell",
+		"_begin_lauds_bell",
+		"_begin_prime_bell",
+		"_begin_terce_bell",
+		"_begin_sext_bell",
+		"_begin_none_bell",
+		"_begin_vigil_bell",
+		"_begin_octave_bell",
+		"_begin_dirge_bell",
+		"_begin_requiem_bell",
+		"_begin_antiphon_bell",
+		"_begin_introit_bell",
+		"_begin_gradual_bell",
+		"_begin_tract_bell",
+		"_begin_sequence_bell",
+		"_begin_responsory_bell",
+		"_begin_offertory_bell",
+		"_begin_communion_bell",
+		"_begin_sanctus_bell",
+		"_begin_benedictus_bell",
+		"_begin_agnus_bell",
+		"_begin_kyrie_bell",
+		"_begin_gloria_bell",
+		"_begin_credo_bell",
+		"_begin_pax_bell",
+		"_begin_ite_bell",
+		"_begin_benedicamus_bell",
+		"_begin_oremus_bell",
+		"_begin_gratias_bell",
+		"_begin_dominus_bell",
+		"_begin_alleluia_bell",
+		"_begin_hosanna_bell",
+		"_begin_deo_bell",
+		"_begin_sabaoth_bell",
+		"_begin_excelsis_bell",
+		"_begin_pleni_bell",
+		"_begin_sunt_bell",
+		"_begin_terra_bell",
+		"_begin_hominibus_bell",
+		"_begin_adoramus_bell",
+		"_begin_glorificamus_bell",
+		"_begin_propter_bell",
+		"_begin_unigenite_bell",
+		"_begin_filium_bell",
+		"_begin_patre_bell",
+		"_begin_saecula_bell",
+		"_begin_omnia_bell",
+		"_begin_facta_bell",
+		"_begin_mundi_bell",
+		"_begin_peccata_bell",
+		"_begin_visibilium_bell",
+		"_begin_sepultus_bell",
+		"_begin_crucifixus_bell",
+		"_begin_venturus_bell",
+		"_begin_mortuos_bell",
+		"_begin_cuius_bell",
+		"_begin_regni_bell",
+	]
+	var widest := 0
+	for opener in openers:
+		desk.call(String(opener))
+		desk._refresh_ui()
+		var row_width := int(header.get_combined_minimum_size().x)
+		if row_width > widest:
+			widest = row_width
+		check(row_width + spare <= window_width, "%s header fits (%d + %d <= %d)" % [opener, row_width, spare, window_width])
+	check(widest == 13776, "the header row's minimum is 13776 (%d)" % widest)
+	check(spare == 56, "the header row's spare inside the window is 56")
+	check(spare / 2 >= 28, "each side keeps at least 28 pixels of spare")
+	check(window_width >= widest + spare, "the window is at least the row minimum plus that spare")
+	check(window_width == 13832, "the window width is 13832")
 	root.remove_child(desk)
 	desk.free()
 
@@ -16550,6 +19119,7 @@ func test_halftitle_header_row() -> void:
 		"_begin_mortuos_bell",
 		"_begin_cuius_bell",
 		"_begin_regni_bell",
+		"_begin_spiritum_bell",
 	]
 	var widest := 0
 	for opener in openers:
@@ -16559,11 +19129,11 @@ func test_halftitle_header_row() -> void:
 		if row_width > widest:
 			widest = row_width
 		check(row_width + spare <= window_width, "%s header fits (%d + %d <= %d)" % [opener, row_width, spare, window_width])
-	check(widest == 13776, "the header row's minimum is 13776 (%d)" % widest)
+	check(widest == 13903, "the header row's minimum is 13903 (%d)" % widest)
 	check(spare == 56, "the header row's spare inside the window is 56")
 	check(spare / 2 >= 28, "each side keeps at least 28 pixels of spare")
 	check(window_width >= widest + spare, "the window is at least the row minimum plus that spare")
-	check(window_width == 13832, "the window width is 13832")
+	check(window_width == 13959, "the window width is 13959")
 	desk._begin_epigraph_bell()
 	desk._refresh_ui()
 	var rule: Label = desk.rule_label

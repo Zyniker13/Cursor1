@@ -23,6 +23,7 @@ static var _sepultus_plan: Array = []
 static var _crucifixus_plan: Array = []
 static var _venturus_plan: Array = []
 static var _mortuos_plan: Array = []
+static var _spiritum_plan: Array = []
 static var _regni_plan: Array = []
 static var _cuius_plan: Array = []
 static var _vis_nodes := 0
@@ -47,6 +48,8 @@ static func _width(state) -> int:
 	if state.shift == Rules.SHIFT_VENTURUS:
 		return 8
 	if state.shift == Rules.SHIFT_MORTUOS:
+		return 8
+	if state.shift == Rules.SHIFT_SPIRITUM:
 		return 8
 	if state.shift == Rules.SHIFT_REGNI:
 		return 8
@@ -85,6 +88,94 @@ static func choose(state) -> Dictionary:
 		return {"type": "relic", "id": Rules.RELIC_DEEP_WELL}
 	if state.phase != "play":
 		return {"type": "end"}
+	if state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(state)["rule"]) == "drop_if_rouleau_count":
+		var regni_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if regni_fresh:
+			_spiritum_plan = _spiritum_toll_script()
+		if not _spiritum_plan.is_empty():
+			var regni_step = _spiritum_plan[0]
+			if String(regni_step[0]) == "end":
+				_spiritum_plan.pop_front()
+				return {"type": "end"}
+			var regni_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(regni_step[0]):
+					regni_index = index
+					break
+			if regni_index >= 0:
+				_spiritum_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": regni_index,
+					"row": int(regni_step[1]),
+					"col": int(regni_step[2]),
+				}
+	if state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(state)["rule"]) == "double_ogee_fill":
+		var regni_fill_fresh = state.traveler_index == 1 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if regni_fill_fresh:
+			_spiritum_plan = _spiritum_fill_script()
+		if not _spiritum_plan.is_empty():
+			var ogee_step = _spiritum_plan[0]
+			if String(ogee_step[0]) == "end":
+				_spiritum_plan.pop_front()
+				return {"type": "end"}
+			var ogee_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(ogee_step[0]):
+					ogee_index = index
+					break
+			if ogee_index >= 0:
+				_spiritum_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": ogee_index,
+					"row": int(ogee_step[1]),
+					"col": int(ogee_step[2]),
+				}
+	if state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(state)["rule"]) == "yield_savoy_pay":
+		var regni_pay_fresh = state.traveler_index == 2 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if regni_pay_fresh:
+			_spiritum_plan = _spiritum_pay_script()
+		if not _spiritum_plan.is_empty():
+			var savoy_step = _spiritum_plan[0]
+			if String(savoy_step[0]) == "end":
+				_spiritum_plan.pop_front()
+				return {"type": "end"}
+			var savoy_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(savoy_step[0]):
+					savoy_index = index
+					break
+			if savoy_index >= 0:
+				_spiritum_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": savoy_index,
+					"row": int(savoy_step[1]),
+					"col": int(savoy_step[2]),
+				}
+	if state.shift == Rules.SHIFT_SPIRITUM and String(Rules.traveler(state)["rule"]) == "double_ogee_blank":
+		var regni_blank_fresh = state.traveler_index == 3 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if regni_blank_fresh:
+			_spiritum_plan = _spiritum_blank_script()
+		if not _spiritum_plan.is_empty():
+			var gap_step = _spiritum_plan[0]
+			if String(gap_step[0]) == "end":
+				_spiritum_plan.pop_front()
+				return {"type": "end"}
+			var gap_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(gap_step[0]):
+					gap_index = index
+					break
+			if gap_index >= 0:
+				_spiritum_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": gap_index,
+					"row": int(gap_step[1]),
+					"col": int(gap_step[2]),
+				}
 	if state.shift == Rules.SHIFT_REGNI and String(Rules.traveler(state)["rule"]) == "drop_if_pounce_count":
 		var regni_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
 		if regni_fresh:
@@ -781,6 +872,22 @@ static func _best_draft(state) -> int:
 			return visibilium_hold
 	return best_index
 
+
+
+static func _spiritum_toll_script() -> Array:
+	return _regni_toll_script()
+
+
+static func _spiritum_fill_script() -> Array:
+	return _regni_fill_script()
+
+
+static func _spiritum_pay_script() -> Array:
+	return _regni_pay_script()
+
+
+static func _spiritum_blank_script() -> Array:
+	return _regni_blank_script()
 
 
 static func _regni_toll_script() -> Array:
@@ -1688,7 +1795,7 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		"entry_mark", "ripple":
 			guess = 2
 		"hold":
-			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA or state.shift == Rules.SHIFT_VISIBILIUM or state.shift == Rules.SHIFT_SEPULTUS or state.shift == Rules.SHIFT_CRUCIFIXUS or state.shift == Rules.SHIFT_VENTURUS or state.shift == Rules.SHIFT_MORTUOS or state.shift == Rules.SHIFT_CUIUS or state.shift == Rules.SHIFT_REGNI) and col == int(Rules.traveler(state)["lane"]):
+			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA or state.shift == Rules.SHIFT_VISIBILIUM or state.shift == Rules.SHIFT_SEPULTUS or state.shift == Rules.SHIFT_CRUCIFIXUS or state.shift == Rules.SHIFT_VENTURUS or state.shift == Rules.SHIFT_MORTUOS or state.shift == Rules.SHIFT_CUIUS or state.shift == Rules.SHIFT_REGNI or state.shift == Rules.SHIFT_SPIRITUM) and col == int(Rules.traveler(state)["lane"]):
 				guess = 8
 		"visa_dot":
 			guess = 3
