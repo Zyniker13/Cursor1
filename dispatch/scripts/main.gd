@@ -8,6 +8,7 @@ const HEADER_H := 168.0
 const PANEL_W := 438.0
 const MARGIN := 18.0
 const FRAME_SEC := 0.36
+const PLAYBACK_BUDGET := 12.0
 
 const INK := Color("#f3ead8")
 const MUTED := Color("#b3a894")
@@ -26,7 +27,10 @@ var _hover := Vector2i(-1, -1)
 var _frames: Array = []
 var _frame_i := 0
 var _frame_t := 0.0
+var _frame_step := FRAME_SEC
 var _playing := false
+var _route_styled := false
+var _tool_key := ""
 var _last_result: Dictionary = {}
 var _banner_up := false
 var _grid_origin := Vector2.ZERO
@@ -67,6 +71,7 @@ func get_puzzle() -> Dictionary:
 func select_puzzle(index: int) -> void:
 	if index < 0 or index >= _puzzles.size():
 		return
+	var previous := _index
 	_index = index
 	_puzzle = _puzzles[index]
 	_placed = {}
@@ -74,6 +79,7 @@ func select_puzzle(index: int) -> void:
 	_frames = []
 	_frame_i = 0
 	_frame_t = 0.0
+	_frame_step = FRAME_SEC
 	_last_result = {}
 	_ghost_dir = 0
 	_hover = Vector2i(-1, -1)
@@ -85,9 +91,18 @@ func select_puzzle(index: int) -> void:
 	_hide_banner()
 	_layout()
 	_refresh_copy()
-	_rebuild_tools()
+	var tool_key := _unlock_key(unlocked)
+	if tool_key != _tool_key:
+		_tool_key = tool_key
+		_rebuild_tools()
 	_rebuild_order()
-	_style_puzzle_buttons()
+	if not _route_styled:
+		_style_puzzle_buttons()
+		_route_styled = true
+	else:
+		if previous != _index:
+			_style_puzzle_button(previous)
+		_style_puzzle_button(_index)
 	_sync_facing()
 	_sync_placed()
 	_sync_tick()
@@ -102,13 +117,20 @@ func _process(delta: float) -> void:
 	if not _playing:
 		return
 	_frame_t += delta
-	if _frame_t >= FRAME_SEC:
-		_frame_t -= FRAME_SEC
+	var stepped := false
+	var guard := 0
+	while _playing and _frame_t >= _frame_step and guard < 8:
+		guard += 1
+		_frame_t -= _frame_step
 		_frame_i += 1
+		stepped = true
 		if _frame_i >= _frames.size() - 1:
 			_frame_i = maxi(_frames.size() - 1, 0)
 			_playing = false
+			_frame_t = 0.0
 			_reveal()
+			break
+	if stepped:
 		_sync_tick()
 		_sync_order()
 	queue_redraw()
@@ -172,14 +194,9 @@ func _submit() -> void:
 		graph.append(item)
 	_last_result = Sim.run(_puzzle, graph)
 	_frames = _last_result["frames"]
-	if _frames.size() > 36:
-		var shortened: Array = []
-		for i in range(24):
-			shortened.append(_frames[i])
-		shortened.append(_frames[_frames.size() - 1])
-		_frames = shortened
 	_frame_i = 0
 	_frame_t = 0.0
+	_frame_step = _playback_step()
 	_hide_banner()
 	_playing = _frames.size() > 1
 	if not _playing:
@@ -580,6 +597,52 @@ func _building_mark_name(building: int) -> String:
 			return "BuildingSixtyOneMark"
 		62:
 			return "BuildingSixtyTwoMark"
+		63:
+			return "BuildingSixtyThreeMark"
+		64:
+			return "BuildingSixtyFourMark"
+		65:
+			return "BuildingSixtyFiveMark"
+		66:
+			return "BuildingSixtySixMark"
+		67:
+			return "BuildingSixtySevenMark"
+		68:
+			return "BuildingSixtyEightMark"
+		69:
+			return "BuildingSixtyNineMark"
+		70:
+			return "BuildingSeventyMark"
+		71:
+			return "BuildingSeventyOneMark"
+		72:
+			return "BuildingSeventyTwoMark"
+		73:
+			return "BuildingSeventyThreeMark"
+		74:
+			return "BuildingSeventyFourMark"
+		75:
+			return "BuildingSeventyFiveMark"
+		76:
+			return "BuildingSeventySixMark"
+		77:
+			return "BuildingSeventySevenMark"
+		78:
+			return "BuildingSeventyEightMark"
+		79:
+			return "BuildingSeventyNineMark"
+		80:
+			return "BuildingEightyMark"
+		81:
+			return "BuildingEightyOneMark"
+		82:
+			return "BuildingEightyTwoMark"
+		83:
+			return "BuildingEightyThreeMark"
+		84:
+			return "BuildingEightyFourMark"
+		85:
+			return "BuildingEightyFiveMark"
 		_:
 			return "Building%dMark" % building
 
@@ -686,11 +749,31 @@ func _choose_paint(color_name: String) -> void:
 
 func _style_puzzle_buttons() -> void:
 	for i in _puzzle_buttons.size():
-		var button: Button = _puzzle_buttons[i]
-		if i == _index:
-			_paint_button(button, AMBER, Color("#1a140e"), Color("#f6e2c2"), 1)
-		else:
-			_paint_button(button, Color("#2c3348"), INK, Color("#4a536c"), 1)
+		_style_puzzle_button(i)
+
+
+func _style_puzzle_button(i: int) -> void:
+	if i < 0 or i >= _puzzle_buttons.size():
+		return
+	var button: Button = _puzzle_buttons[i]
+	if i == _index:
+		_paint_button(button, AMBER, Color("#1a140e"), Color("#f6e2c2"), 1)
+	else:
+		_paint_button(button, Color("#2c3348"), INK, Color("#4a536c"), 1)
+
+
+func _unlock_key(unlocked: Array) -> String:
+	var parts: PackedStringArray = PackedStringArray()
+	for name in unlocked:
+		parts.append(str(name))
+	return ",".join(parts)
+
+
+func _playback_step() -> float:
+	var intervals := maxi(_frames.size() - 1, 1)
+	if _frames.size() <= 36:
+		return FRAME_SEC
+	return maxf(minf(FRAME_SEC, PLAYBACK_BUDGET / float(intervals)), 0.016)
 
 
 func _style_tools() -> void:
@@ -732,7 +815,7 @@ func _sync_facing() -> void:
 			_facing.text = "Facing   counterclockwise"
 		elif _selected == "slide":
 			_facing.text = "Facing   with the parcel"
-		elif _selected == "bin" or _selected == "return" or _selected == "pause" or _selected == "shunt" or _selected == "bias" or _selected == "vault" or _selected == "sling" or _selected == "cant" or _selected == "balk" or _selected == "loft" or _selected == "keel" or _selected == "sheer" or _selected == "strake" or _selected == "wale" or _selected == "garboard" or _selected == "stealer" or _selected == "rabbet" or _selected == "futtock" or _selected == "keelson" or _selected == "stemson" or _selected == "apron" or _selected == "deadwood" or _selected == "gripe" or _selected == "forefoot" or _selected == "knighthead" or _selected == "hawse" or _selected == "breasthook" or _selected == "cathead" or _selected == "gammon" or _selected == "bobstay" or _selected == "bumpkin" or _selected == "dolphin" or _selected == "martingale" or _selected == "jibboom" or _selected == "whisker" or _selected == "cranse" or _selected == "bees" or _selected == "sprit" or _selected == "bumkin" or _selected == "vangs" or _selected == "clew" or _selected == "sheet" or _selected == "tack" or _selected == "cleat" or _selected == "belay" or _selected == "bitt" or _selected == "bollard" or _selected == "samson" or _selected == "kevel" or _selected == "norman" or _selected == "range" or _selected == "cavil" or _selected == "fairlead" or _selected == "pawl":
+		elif _selected == "bin" or _selected == "return" or _selected == "pause" or _selected == "shunt" or _selected == "bias" or _selected == "vault" or _selected == "sling" or _selected == "cant" or _selected == "balk" or _selected == "loft" or _selected == "keel" or _selected == "sheer" or _selected == "strake" or _selected == "wale" or _selected == "garboard" or _selected == "stealer" or _selected == "rabbet" or _selected == "futtock" or _selected == "keelson" or _selected == "stemson" or _selected == "apron" or _selected == "deadwood" or _selected == "gripe" or _selected == "forefoot" or _selected == "knighthead" or _selected == "hawse" or _selected == "breasthook" or _selected == "cathead" or _selected == "gammon" or _selected == "bobstay" or _selected == "bumpkin" or _selected == "dolphin" or _selected == "martingale" or _selected == "jibboom" or _selected == "whisker" or _selected == "cranse" or _selected == "bees" or _selected == "sprit" or _selected == "bumkin" or _selected == "vangs" or _selected == "clew" or _selected == "sheet" or _selected == "tack" or _selected == "cleat" or _selected == "belay" or _selected == "bitt" or _selected == "bollard" or _selected == "samson" or _selected == "kevel" or _selected == "norman" or _selected == "range" or _selected == "cavil" or _selected == "fairlead" or _selected == "pawl" or _selected == "snubber" or _selected == "becket" or _selected == "shackle" or _selected == "deadeye" or _selected == "thimble" or _selected == "lizard" or _selected == "strop" or _selected == "mouse" or _selected == "gasket" or _selected == "seizing" or _selected == "whipping" or _selected == "serving" or _selected == "racking" or _selected == "worming" or _selected == "parceling" or _selected == "keckling" or _selected == "grafting" or _selected == "hitching" or _selected == "marling" or _selected == "splicing" or _selected == "rounding" or _selected == "woolding" or _selected == "pointing":
 			_facing.text = "Facing   none"
 		else:
 			_facing.text = "Facing   %s" % Sim.DIR_NAMES[_ghost_dir]
@@ -1117,6 +1200,52 @@ func _draw_block(block: Dictionary, alpha: float) -> void:
 		_fairlead_mark(rect, ink)
 	elif typ == "pawl":
 		_pawl_mark(rect, ink)
+	elif typ == "snubber":
+		_snubber_mark(rect, ink)
+	elif typ == "becket":
+		_becket_mark(rect, ink)
+	elif typ == "shackle":
+		_shackle_mark(rect, ink)
+	elif typ == "deadeye":
+		_deadeye_mark(rect, ink)
+	elif typ == "thimble":
+		_thimble_mark(rect, ink)
+	elif typ == "lizard":
+		_lizard_mark(rect, ink)
+	elif typ == "strop":
+		_strop_mark(rect, ink)
+	elif typ == "mouse":
+		_mouse_mark(rect, ink)
+	elif typ == "gasket":
+		_gasket_mark(rect, ink)
+	elif typ == "seizing":
+		_seizing_mark(rect, ink)
+	elif typ == "whipping":
+		_whipping_mark(rect, ink)
+	elif typ == "serving":
+		_serving_mark(rect, ink)
+	elif typ == "racking":
+		_racking_mark(rect, ink)
+	elif typ == "worming":
+		_worming_mark(rect, ink)
+	elif typ == "parceling":
+		_parceling_mark(rect, ink)
+	elif typ == "keckling":
+		_keckling_mark(rect, ink)
+	elif typ == "grafting":
+		_grafting_mark(rect, ink)
+	elif typ == "hitching":
+		_hitching_mark(rect, ink)
+	elif typ == "marling":
+		_marling_mark(rect, ink)
+	elif typ == "splicing":
+		_splicing_mark(rect, ink)
+	elif typ == "rounding":
+		_rounding_mark(rect, ink)
+	elif typ == "woolding":
+		_woolding_mark(rect, ink)
+	elif typ == "pointing":
+		_pointing_mark(rect, ink)
 	elif typ == "slide":
 		_slide_mark(rect, ink)
 	elif typ == "bin":
@@ -1156,7 +1285,8 @@ func _shown_parcels() -> Array:
 	var anim := _playing and _frame_i + 1 < _frames.size()
 	if anim:
 		nxt = _frames[_frame_i + 1]
-		var linear := clampf(_frame_t / FRAME_SEC, 0.0, 1.0)
+		var step := _frame_step if _frame_step > 0.0 else FRAME_SEC
+		var linear := clampf(_frame_t / step, 0.0, 1.0)
 		blend = linear * linear * (3.0 - 2.0 * linear)
 	var out: Array = []
 	var next_by_id := {}
@@ -1170,13 +1300,11 @@ func _shown_parcels() -> Array:
 		var color := str(parcel["color"])
 		var count := int(parcel["count"])
 		var facing := int(parcel.get("dir", 0))
+		var ahead = null
 		if anim:
-			var ahead = next_by_id.get(int(parcel["id"]))
+			ahead = next_by_id.get(int(parcel["id"]))
 			if ahead != null:
 				dest = Vector2(int(ahead["x"]), int(ahead["y"]))
-				color = str(ahead["color"])
-				count = int(ahead["count"])
-				facing = int(ahead.get("dir", facing))
 			else:
 				var cell := Vector2i(int(parcel["x"]), int(parcel["y"]))
 				var stood: Dictionary = _placed.get(cell, {})
@@ -1184,7 +1312,14 @@ func _shown_parcels() -> Array:
 				if str(stood.get("type", "")) != "bin":
 					var dock: Dictionary = _puzzle["dock"]
 					dest = Vector2(int(dock["x"]), int(dock["y"]))
+		var dist := maxf(absf(dest.x - origin.x), absf(dest.y - origin.y))
 		var pos := origin.lerp(dest, blend)
+		if dist > 2.01:
+			pos = dest if ahead == null else origin
+		elif ahead != null:
+			color = str(ahead["color"])
+			count = int(ahead["count"])
+			facing = int(ahead.get("dir", facing))
 		out.append({"x": pos.x, "y": pos.y, "color": color, "count": count, "dir": facing, "alpha": alpha})
 	if anim:
 		var seen := {}
@@ -1444,6 +1579,236 @@ func _stealer_mark(rect: Rect2, color: Color) -> void:
 		var back := tip + Vector2(span * 0.16, 0.0)
 		draw_line(back + Vector2(0.0, -span * 0.14), tip, color, 2.5)
 		draw_line(back + Vector2(0.0, span * 0.14), tip, color, 2.5)
+
+
+func _pointing_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 63:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.032, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _woolding_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 62:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.031, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _rounding_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 61:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.030, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _splicing_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 60:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.029, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _marling_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 59:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.028, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _hitching_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 58:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.027, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _grafting_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 57:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.026, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _keckling_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 56:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.025, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _parceling_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 55:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.024, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _worming_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 54:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.023, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _racking_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 53:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.022, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _serving_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 52:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.021, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _whipping_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 51:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.020, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _seizing_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 50:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.019, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _gasket_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 49:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.018, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _mouse_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 48:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.017, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _strop_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 47:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.016, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _lizard_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 46:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.015, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _thimble_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 45:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.014, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _deadeye_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 44:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.013, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _shackle_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 43:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.012, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _becket_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 42:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.004, 0.0)
+		var back := tip + Vector2(span * 0.011, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
+
+
+func _snubber_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 41:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.006, 0.0)
+		var back := tip + Vector2(span * 0.010, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
 
 
 func _pawl_mark(rect: Rect2, color: Color) -> void:
@@ -2035,6 +2400,52 @@ func _tool_color(tool: String) -> Color:
 			return Color("#4a3a6a")
 		"pawl":
 			return Color("#6a4a3a")
+		"snubber":
+			return Color("#8a6a3a")
+		"becket":
+			return Color("#8a5a3a")
+		"shackle":
+			return Color("#8a5a4a")
+		"deadeye":
+			return Color("#8a6a5a")
+		"thimble":
+			return Color("#6a5a4a")
+		"lizard":
+			return Color("#6a5a3a")
+		"strop":
+			return Color("#6a5a2a")
+		"mouse":
+			return Color("#6a5a1a")
+		"gasket":
+			return Color("#6a5a0a")
+		"seizing":
+			return Color("#6a4a0a")
+		"whipping":
+			return Color("#6a3a0a")
+		"serving":
+			return Color("#6a2a0a")
+		"racking":
+			return Color("#6a1a0a")
+		"worming":
+			return Color("#6a0a0a")
+		"parceling":
+			return Color("#6afa0a")
+		"keckling":
+			return Color("#6aea0a")
+		"grafting":
+			return Color("#6ada0a")
+		"hitching":
+			return Color("#6aca0a")
+		"marling":
+			return Color("#6aba0a")
+		"splicing":
+			return Color("#6aaa0a")
+		"rounding":
+			return Color("#6a9a0a")
+		"woolding":
+			return Color("#6a8a0a")
+		"pointing":
+			return Color("#6a7a0a")
 		"slide":
 			return Color("#d06b86")
 		"bin":
@@ -2191,6 +2602,52 @@ func _tool_tip(tool: String) -> String:
 			return "Waits one tick, then jumps a parcel thirty-nine cells forward. The thirty-eight cells in front are not entered, and the parcel keeps the facing it arrived with."
 		"pawl":
 			return "Waits one tick, then jumps a parcel forty cells forward. The thirty-nine cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"snubber":
+			return "Waits one tick, then jumps a parcel forty-one cells forward. The forty cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"becket":
+			return "Waits one tick, then jumps a parcel forty-two cells forward. The forty-one cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"shackle":
+			return "Waits one tick, then jumps a parcel forty-three cells forward. The forty-two cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"deadeye":
+			return "Waits one tick, then jumps a parcel forty-four cells forward. The forty-three cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"thimble":
+			return "Waits one tick, then jumps a parcel forty-five cells forward. The forty-four cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"lizard":
+			return "Waits one tick, then jumps a parcel forty-six cells forward. The forty-five cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"strop":
+			return "Waits one tick, then jumps a parcel forty-seven cells forward. The forty-six cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"mouse":
+			return "Waits one tick, then jumps a parcel forty-eight cells forward. The forty-seven cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"gasket":
+			return "Waits one tick, then jumps a parcel forty-nine cells forward. The forty-eight cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"seizing":
+			return "Waits one tick, then jumps a parcel fifty cells forward. The forty-nine cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"whipping":
+			return "Waits one tick, then jumps a parcel fifty-one cells forward. The fifty cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"serving":
+			return "Waits one tick, then jumps a parcel fifty-two cells forward. The fifty-one cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"racking":
+			return "Waits one tick, then jumps a parcel fifty-three cells forward. The fifty-two cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"worming":
+			return "Waits one tick, then jumps a parcel fifty-four cells forward. The fifty-three cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"parceling":
+			return "Waits one tick, then jumps a parcel fifty-five cells forward. The fifty-four cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"keckling":
+			return "Waits one tick, then jumps a parcel fifty-six cells forward. The fifty-five cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"grafting":
+			return "Waits one tick, then jumps a parcel fifty-seven cells forward. The fifty-six cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"hitching":
+			return "Waits one tick, then jumps a parcel fifty-eight cells forward. The fifty-seven cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"marling":
+			return "Waits one tick, then jumps a parcel fifty-nine cells forward. The fifty-eight cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"splicing":
+			return "Waits one tick, then jumps a parcel sixty cells forward. The fifty-nine cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"rounding":
+			return "Waits one tick, then jumps a parcel sixty-one cells forward. The sixty cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"woolding":
+			return "Waits one tick, then jumps a parcel sixty-two cells forward. The sixty-one cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"pointing":
+			return "Waits one tick, then jumps a parcel sixty-three cells forward. The sixty-two cells in front are not entered, and the parcel keeps the facing it arrived with."
 		"slide":
 			return "Moves a parcel two cells in its facing and does not rotate it. The cell between can be a brick, a belt, or another parcel."
 		"bin":
