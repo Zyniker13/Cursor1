@@ -411,6 +411,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_closer(at, rot)
 		"voussoir":
 			_draw_voussoir(at, rot)
+		"crocket":
+			_draw_crocket(at, rot)
 		"crossette":
 			_draw_crossette(at, rot)
 		"console":
@@ -2791,6 +2793,38 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_crocket(at: Vector2i, rot: int) -> void:
+	# A hooked bud on a stem.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.crocket_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.04, cell * 0.30), center + Vector2(cell * -0.04, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.04, cell * -0.06), center + Vector2(cell * 0.18, cell * -0.24), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.18, cell * -0.24), center + Vector2(cell * 0.26, cell * -0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.26, cell * -0.08), center + Vector2(cell * 0.08, cell * 0.04), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.16, cell * 0.10), center + Vector2(cell * 0.02, cell * -0.02), mark, 2.0)
+	_crocket_tick(center, facing, mark)
+	if flooded:
+		_crocket_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_crocket_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_crocket_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _crocket_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.40, center + outward * cell * 0.52, mark, 2.0)
 
 func _draw_crossette(at: Vector2i, rot: int) -> void:
 	# An architrave ear: a horizontal run with a stepped return.
