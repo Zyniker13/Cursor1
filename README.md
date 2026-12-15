@@ -9,7 +9,7 @@ Playable slices, Godot 4. Steam packaging comes later.
 - [Orchard Surge](orchard-surge/) — a dark-orchard wave game through night 71
 - [Lantern Census](lantern-census/) — a fifty-eight-floor map survey through the Catacomb
 - [Lowball](lowball/) — a sixty-six-week thirty-three-club circle through Siltfen Sandpipers
-- [Casework](casework/) — a seventy-seven-case deduction board through the palmette
+- [Casework](casework/) — a one-hundred-thirty-five-case deduction board through the naiskos
 - [Lampblack](lampblack/) — turn-based museum stealth through the nainsook
 - [Kiln Route](kiln-route/) — a four-hundred-and-eighty-eight-room foundry puzzle through the straightpeen
 
