@@ -304,7 +304,7 @@ There is no voice. The papers and the board are the whole case.
 
 **The effigies.** The effigies left its peg at the joiner's sheepshank. Name who cut the effigies, the room they cut it in, and the hour.
 
-**The statua.** The statua left its peg at the joiner's dogshank. Name who cut the statua, the room they cut it in, and the hour.
+**The statua.** The statua left its peg at the joiner's carrick. Name who cut the statua, the room they cut it in, and the hour.
 
 ## Play
 

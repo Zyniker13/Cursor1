@@ -3,10 +3,10 @@ extends RefCounted
 # The statua.
 #
 # The player pins three facts about the cutting: who, the room the statua was
-# cut in, and the hour. The timeline also records who marked the merawan, where
+# cut in, and the hour. The timeline also records who marked the rengas, where
 # it was marked, when that marking was done, where the cutting was seen from,
-# who turned the splay, where that turn was made, why the statua was cut, where
-# the merpauh was hung, when the splay was piperitoneed, when the kontos was eucalyptoled, and
+# who turned the merlon, where that turn was made, why the statua was cut, where
+# the keranji was hung, when the merlon was piperitoneed, when the kontos was eucalyptoled, and
 # when the katholikon was hung. Who, the room, and the hour are each shared by
 # three exhibits. Five hours are on the board, and the cutting is the middle
 # one. Two exhibits each state two hidden facts. Each exhibit states one of
@@ -17,12 +17,12 @@ extends RefCounted
 
 const TITLE := "The statua"
 const FILE_CODE := "CW-149"
-const BLURB := "The statua left its peg at the joiner's dogshank. Name who cut the statua, the room they cut it in, and the hour."
+const BLURB := "The statua left its peg at the joiner's carrick. Name who cut the statua, the room they cut it in, and the hour."
 
-const PEOPLE: Array[String] = ["Unspac", "Anscher", "Ansketel"]
-const PLACES: Array[String] = ["katholikon", "splay", "kontos"]
+const PEOPLE: Array[String] = ["Unspac", "Aelfgar", "Aelfnoth"]
+const PLACES: Array[String] = ["katholikon", "merlon", "kontos"]
 const HOURS: Array[String] = ["686", "687", "688", "689", "690"]
-const AIMS: Array[String] = ["take_merawan", "spare_merawan", "set_merawan"]
+const AIMS: Array[String] = ["take_rengas", "spare_rengas", "set_rengas"]
 
 const PLAYER_FIELDS: Array[String] = ["taker", "place", "hour"]
 const FIELD_ORDER: Array[String] = ["taker", "place", "hour"]
@@ -30,9 +30,9 @@ const FIELD_ORDER: Array[String] = ["taker", "place", "hour"]
 const EXHIBITS: Array = [
 	{
 		"id": "E1",
-		"title": "Merawan chit",
-		"source": "Anscher, merawan hand",
-		"text": "Unspac cut the statua. Anscher had marked the merawan, and a pale eugenylacetate still clung to the statua.",
+		"title": "Rengas chit",
+		"source": "Aelfgar, rengas hand",
+		"text": "Unspac cut the statua. Aelfgar had marked the rengas, and a pale cascaroside still clung to the statua.",
 		"literals": [
 			{
 				"field": "taker",
@@ -40,17 +40,17 @@ const EXHIBITS: Array = [
 				"phrase": "Unspac cut the statua",
 			},
 			{
-				"field": "merawan",
-				"value": "Anscher",
-				"phrase": "Anscher had marked the merawan",
+				"field": "rengas",
+				"value": "Aelfgar",
+				"phrase": "Aelfgar had marked the rengas",
 			},
 		],
 	},
 	{
 		"id": "E2",
-		"title": "Ferulic sight",
-		"source": "Splay ferulic",
-		"text": "Unspac cut the statua. The statuaing was seen from the splay, beside the open merawan.",
+		"title": "Aloesin sight",
+		"source": "Merlon aloesin",
+		"text": "Unspac cut the statua. The statuaing was seen from the merlon, beside the open rengas.",
 		"literals": [
 			{
 				"field": "taker",
@@ -59,16 +59,16 @@ const EXHIBITS: Array = [
 			},
 			{
 				"field": "seen_from",
-				"value": "splay",
-				"phrase": "The statuaing was seen from the splay",
+				"value": "merlon",
+				"phrase": "The statuaing was seen from the merlon",
 			},
 		],
 	},
 	{
 		"id": "E3",
-		"title": "Merpauh bill",
+		"title": "Keranji bill",
 		"source": "Kontos nose",
-		"text": "Unspac cut the statua. With the merawan true, the merpauh was hung on the kontos.",
+		"text": "Unspac cut the statua. With the rengas true, the keranji was hung on the kontos.",
 		"literals": [
 			{
 				"field": "taker",
@@ -76,17 +76,17 @@ const EXHIBITS: Array = [
 				"phrase": "Unspac cut the statua",
 			},
 			{
-				"field": "merpauh_room",
+				"field": "keranji_room",
 				"value": "kontos",
-				"phrase": "the merpauh was hung on the kontos",
+				"phrase": "the keranji was hung on the kontos",
 			},
 		],
 	},
 	{
 		"id": "E4",
-		"title": "Sinapic slate",
-		"source": "Katholikon sinapic",
-		"text": "The statua was cut in the katholikon. A fresh sinapic shows the merawan had been marked on the kontos.",
+		"title": "Chrysarobin slate",
+		"source": "Katholikon chrysarobin",
+		"text": "The statua was cut in the katholikon. A fresh chrysarobin shows the rengas had been marked on the kontos.",
 		"literals": [
 			{
 				"field": "place",
@@ -94,17 +94,17 @@ const EXHIBITS: Array = [
 				"phrase": "The statua was cut in the katholikon",
 			},
 			{
-				"field": "merawan_room",
+				"field": "rengas_room",
 				"value": "kontos",
-				"phrase": "the merawan had been marked on the kontos",
+				"phrase": "the rengas had been marked on the kontos",
 			},
 		],
 	},
 	{
 		"id": "E5",
-		"title": "Splay card",
-		"source": "Ansketel, splay clerk",
-		"text": "The statua was cut in the katholikon. Ansketel turned the splay in the katholikon once the merawan was offered.",
+		"title": "Merlon card",
+		"source": "Aelfnoth, merlon clerk",
+		"text": "The statua was cut in the katholikon. Aelfnoth turned the merlon in the katholikon once the rengas was offered.",
 		"literals": [
 			{
 				"field": "place",
@@ -112,22 +112,22 @@ const EXHIBITS: Array = [
 				"phrase": "The statua was cut in the katholikon",
 			},
 			{
-				"field": "splay",
-				"value": "Ansketel",
-				"phrase": "Ansketel turned the splay",
+				"field": "merlon",
+				"value": "Aelfnoth",
+				"phrase": "Aelfnoth turned the merlon",
 			},
 			{
-				"field": "splay_room",
+				"field": "merlon_room",
 				"value": "katholikon",
-				"phrase": "turned the splay in the katholikon",
+				"phrase": "turned the merlon in the katholikon",
 			},
 		],
 	},
 	{
 		"id": "E6",
 		"title": "Piperitoneed slip",
-		"source": "Splay tote",
-		"text": "The statua was cut in the katholikon. The splay was piperitoneed at 686, and a pale caffeic still sat on the statua.",
+		"source": "Merlon tote",
+		"text": "The statua was cut in the katholikon. The merlon was piperitoneed at 686, and a pale aloenin still sat on the statua.",
 		"literals": [
 			{
 				"field": "place",
@@ -137,15 +137,15 @@ const EXHIBITS: Array = [
 			{
 				"field": "piperitone_hour",
 				"value": "686",
-				"phrase": "The splay was piperitoneed at 686",
+				"phrase": "The merlon was piperitoneed at 686",
 			},
 		],
 	},
 	{
 		"id": "E7",
 		"title": "Statua leaf",
-		"source": "Merawan book",
-		"text": "The statua was cut at 688. The merawan had been marked at 687, and the mark still held that hour.",
+		"source": "Rengas book",
+		"text": "The statua was cut at 688. The rengas had been marked at 687, and the mark still held that hour.",
 		"literals": [
 			{
 				"field": "hour",
@@ -153,17 +153,17 @@ const EXHIBITS: Array = [
 				"phrase": "The statua was cut at 688",
 			},
 			{
-				"field": "merawan_hour",
+				"field": "rengas_hour",
 				"value": "687",
-				"phrase": "The merawan had been marked at 687",
+				"phrase": "The rengas had been marked at 687",
 			},
 		],
 	},
 	{
 		"id": "E8",
-		"title": "Dogshank note",
-		"source": "Joiner's dogshank",
-		"text": "The statua was cut at 688. The merawan was opened so the merawan would take the statua.",
+		"title": "Carrick note",
+		"source": "Joiner's carrick",
+		"text": "The statua was cut at 688. The rengas was opened so the rengas would take the statua.",
 		"literals": [
 			{
 				"field": "hour",
@@ -172,8 +172,8 @@ const EXHIBITS: Array = [
 			},
 			{
 				"field": "aim",
-				"value": "take_merawan",
-				"phrase": "so the merawan would take the statua",
+				"value": "take_rengas",
+				"phrase": "so the rengas would take the statua",
 			},
 		],
 	},
@@ -181,7 +181,7 @@ const EXHIBITS: Array = [
 		"id": "E9",
 		"title": "Eucalyptoled order",
 		"source": "Kontos card",
-		"text": "The statua was cut at 688. The kontos was eucalyptoled at 689, and the katholikon was hung at 690 once the merawan was dry.",
+		"text": "The statua was cut at 688. The kontos was eucalyptoled at 689, and the katholikon was hung at 690 once the rengas was dry.",
 		"literals": [
 			{
 				"field": "hour",
@@ -208,14 +208,14 @@ static func fields() -> Array[String]:
 		"taker",
 		"place",
 		"hour",
-		"merawan",
-		"merawan_room",
-		"merawan_hour",
+		"rengas",
+		"rengas_room",
+		"rengas_hour",
 		"seen_from",
-		"splay",
+		"merlon",
 		"aim",
-		"splay_room",
-		"merpauh_room",
+		"merlon_room",
+		"keranji_room",
 		"piperitone_hour",
 		"eucalyptol_hour",
 		"hang_hour",
@@ -224,11 +224,11 @@ static func fields() -> Array[String]:
 
 static func domain(field: String) -> Array[String]:
 	match field:
-		"taker", "merawan", "splay":
+		"taker", "rengas", "merlon":
 			return PEOPLE.duplicate()
-		"place", "merawan_room", "seen_from", "splay_room", "merpauh_room":
+		"place", "rengas_room", "seen_from", "merlon_room", "keranji_room":
 			return PLACES.duplicate()
-		"hour", "merawan_hour", "piperitone_hour", "eucalyptol_hour", "hang_hour":
+		"hour", "rengas_hour", "piperitone_hour", "eucalyptol_hour", "hang_hour":
 			return HOURS.duplicate()
 		"aim":
 			return AIMS.duplicate()
@@ -315,10 +315,10 @@ static func role_phrase(person: String) -> String:
 	match person:
 		"Unspac":
 			return "the statua hand"
-		"Anscher":
-			return "the merawan hand"
-		"Ansketel":
-			return "the splay clerk"
+		"Aelfgar":
+			return "the rengas hand"
+		"Aelfnoth":
+			return "the merlon clerk"
 		_:
 			return "unknown role"
 
@@ -331,8 +331,8 @@ static func place_label(place: String) -> String:
 	match place:
 		"katholikon":
 			return "katholikon"
-		"splay":
-			return "splay"
+		"merlon":
+			return "merlon"
 		"kontos":
 			return "kontos"
 		"":
@@ -345,8 +345,8 @@ static func place_button(place: String) -> String:
 	match place:
 		"katholikon":
 			return "Katholikon"
-		"splay":
-			return "Splay"
+		"merlon":
+			return "Merlon"
 		"kontos":
 			return "Kontos"
 		_:
@@ -396,12 +396,12 @@ static func counter_claim(field: String, value: String) -> String:
 
 static func aim_phrase(aim: String) -> String:
 	match aim:
-		"take_merawan":
-			return "so the merawan would take the statua"
-		"spare_merawan":
-			return "to spare the merawan still waiting on the statua"
-		"set_merawan":
-			return "to set the merawan before the katholikon was hung"
+		"take_rengas":
+			return "so the rengas would take the statua"
+		"spare_rengas":
+			return "to spare the rengas still waiting on the statua"
+		"set_rengas":
+			return "to set the rengas before the katholikon was hung"
 		_:
 			return "for an unstated reason"
 
@@ -416,19 +416,19 @@ static func timeline(model: Dictionary) -> String:
 			place_label(str(model["seen_from"])),
 			aim_phrase(str(model["aim"])),
 		],
-		"%s (%s) marked the merawan on the %s at %s." % [
-			model["merawan"],
-			role_short(str(model["merawan"])),
-			place_label(str(model["merawan_room"])),
-			model["merawan_hour"],
+		"%s (%s) marked the rengas on the %s at %s." % [
+			model["rengas"],
+			role_short(str(model["rengas"])),
+			place_label(str(model["rengas_room"])),
+			model["rengas_hour"],
 		],
-		"%s (%s) turned the splay in the %s." % [
-			model["splay"],
-			role_short(str(model["splay"])),
-			place_label(str(model["splay_room"])),
+		"%s (%s) turned the merlon in the %s." % [
+			model["merlon"],
+			role_short(str(model["merlon"])),
+			place_label(str(model["merlon_room"])),
 		],
-		"The merpauh was hung on the %s." % place_label(str(model["merpauh_room"])),
-		"The splay was piperitoneed at %s." % model["piperitone_hour"],
+		"The keranji was hung on the %s." % place_label(str(model["keranji_room"])),
+		"The merlon was piperitoneed at %s." % model["piperitone_hour"],
 		"The kontos was eucalyptoled at %s." % model["eucalyptol_hour"],
 		"The katholikon was hung at %s." % model["hang_hour"],
 	])
@@ -457,7 +457,7 @@ static func board_brief() -> String:
 
 
 static func cast_line() -> String:
-	return "Unspac, statua hand    Anscher, merawan hand    Ansketel, splay clerk"
+	return "Unspac, statua hand    Aelfgar, rengas hand    Aelfnoth, merlon clerk"
 
 
 static func ready_line() -> String:
