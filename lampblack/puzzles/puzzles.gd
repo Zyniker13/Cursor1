@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Seventy-six wings of the closed museum. Each solution is a list of actions the rules
+## Seventy-seven wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -209,6 +209,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 446
 	elif wing == "Cashmere Wing":
 		wing_number = number - 452
+	elif wing == "Serge Wing":
+		wing_number = number - 458
 	return {
 		"number": number,
 		"wing": wing,
@@ -314,6 +316,7 @@ static func _all() -> Array:
 	puzzles.append_array(_delaine_wing())
 	puzzles.append_array(_alpaca_wing())
 	puzzles.append_array(_cashmere_wing())
+	puzzles.append_array(_serge_wing())
 	return puzzles
 
 
@@ -8839,5 +8842,118 @@ static func _cashmere_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Cashmere Wing"
+		),
+	]
+
+static func _serge_wing() -> Array:
+	return [
+		_puzzle(
+			459,
+			"The Dark Serge",
+			"This room is about the rule that the serge starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Go.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Serge Wing"
+		),
+		_puzzle(
+			460,
+			"The Hidden Serge",
+			"This room is about the rule that the guard does not see a lit tile through the dark serge.",
+			PackedStringArray([
+				"#########",
+				"#Go.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..o....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Serge Wing"
+		),
+		_puzzle(
+			461,
+			"The Passed Cavalry",
+			"This room is about the rule that a second lamp's light passes through the dark serge.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Go.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Serge Wing"
+		),
+		_puzzle(
+			462,
+			"The Open Serge",
+			"This room is about the rule that a guard can enter the dark serge.",
+			PackedStringArray([
+				"##########",
+				"#Go.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Serge Wing"
+		),
+		_puzzle(
+			463,
+			"The Cavalry Step",
+			"This room is about the rule that the early step onto the dark serge succeeds and the serge stays dark.",
+			PackedStringArray([
+				"#########",
+				"#Go.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Serge Wing"
+		),
+		_puzzle(
+			464,
+			"The Last Serge",
+			"This room is about the rule that the leaving step succeeds, a dark serge lights, and a lit serge goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Go.....#",
+				"#..#....#",
+				"#.oGS...#",
+				"#X......#",
+				"#.o.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Serge Wing"
 		),
 	]
