@@ -191,6 +191,7 @@ const SWEEP_SEED_44 := 26641
 # game 1. Pellfen Terns are home for game 2. A fixed Lash drill on that seed
 # finishes 45th and does not reach the final.
 const SWEEP_SEED_45 := 26879
+const SWEEP_SEED_46 := 29087
 const THIRD_SEED := 63
 const MISS_SEED := 16067
 const TIE_SEED := 77
@@ -313,6 +314,10 @@ func _run() -> void:
 	_test_forty_five_club()
 	_test_fairness_and_cap()
 	await _test_game_flow_forty_five()
+	Sport.use_season(46)
+	_test_forty_six_club()
+	_test_fairness_and_cap()
+	await _test_game_flow_forty_six()
 	if _failures.is_empty():
 		print("ALL TESTS PASSED")
 		quit(0)
@@ -1606,6 +1611,9 @@ func _test_fairness_and_cap() -> void:
 	var forty_fifth_lash := 0
 	if Sport.CLUB_COUNT > 44:
 		forty_fifth_lash = _sum_stat(sample["rosters"][44], "lash")
+	var forty_sixth_lash := 0
+	if Sport.CLUB_COUNT > 45:
+		forty_sixth_lash = _sum_stat(sample["rosters"][45], "lash")
 	var player_lash := _sum_stat(sample["rosters"][0], "lash")
 	Sport.apply_training(sample["rosters"][0], "lash")
 	_check(_sum_stat(sample["rosters"][0], "lash") == player_lash + Sport.ROSTER_SIZE, "training did not add 1 to each Lumen Reedmice player")
@@ -1672,6 +1680,8 @@ func _test_fairness_and_cap() -> void:
 		_check(_sum_stat(sample["rosters"][43], "lash") == forty_fourth_lash, "training the player changed Shallowfen Jacanas")
 	if Sport.CLUB_COUNT > 44:
 		_check(_sum_stat(sample["rosters"][44], "lash") == forty_fifth_lash, "training the player changed Barkfen Skimmers")
+	if Sport.CLUB_COUNT > 45:
+		_check(_sum_stat(sample["rosters"][45], "lash") == forty_sixth_lash, "training the player changed Rushfen Noddies")
 	var player: Dictionary = sample["player_roster"][0]
 	var untouched := Sport.get_stat(player, "eye")
 	Sport.set_stat(player, "lash", Sport.STAT_CAP + 5)
@@ -10442,6 +10452,381 @@ func _test_game_flow_forty_five() -> void:
 	_check(_count_outcome_token(str(game.result_label.text), "Other match:") == 22, "week 1 did not show the other twenty-two matches")
 	_check(str(game.result_label.text).contains("Barkfen Skimmers"), "week 1 did not show Barkfen Skimmers")
 	_check(str(game.result_label.text).contains("Shallowfen Jacanas"), "week 1 did not show Shallowfen Jacanas")
+	_check(str(game.result_label.text).contains("Heathfen Tattlers"), "week 1 did not show Heathfen Tattlers")
+	game.queue_free()
+	await process_frame
+
+
+
+func _test_forty_six_club() -> void:
+	print("TEST forty-six clubs and the even ring")
+	_check(Sport.CLUB_COUNT == 46, "club count is not forty-six")
+	_check(Sport.CLUB_NAMES.size() == 46, "club list is not forty-six clubs")
+	_check(str(Sport.CLUB_NAMES[36]) == Sport.THIRTY_SEVENTH_CLUB, "Heathfen Tattlers was renamed")
+	_check(str(Sport.CLUB_NAMES[44]) == Sport.FORTY_FIFTH_CLUB, "Barkfen Skimmers was renamed")
+	_check(str(Sport.CLUB_NAMES[45]) == Sport.FORTY_SIXTH_CLUB, "Rushfen Noddies is missing")
+	_check(Sport.FORTY_SIXTH_CLUB == "Rushfen Noddies", "the forty-sixth club drifted")
+	_check(Sport.FORTY_SIXTH_CLUB != Sport.FORTY_FIFTH_CLUB, "Rushfen Noddies reused Barkfen Skimmers")
+	for earlier in range(45):
+		var earlier_name := str(Sport.CLUB_NAMES[earlier])
+		_check(earlier_name != Sport.FORTY_SIXTH_CLUB, "Rushfen Noddies reused an earlier name")
+		_check(not earlier_name.contains("Rushfen"), "Rushfen was already a club name")
+		_check(not earlier_name.contains("Noddies"), "Noddies was already a club name")
+	_check(Sport.SERIES_WEEKS == 90, "series is not ninety weeks")
+	_check(Sport.MATCHES_PER_WEEK == 23, "a week does not hold twenty-three matches")
+	_check(Sport.BYES_EACH == 0, "a club still has a bye")
+	_check(Sport.GAMES_EACH == 90, "a club does not play ninety games")
+	_check(Sport.SCHEDULE_TEXT.contains("twenty-three matches"), "twenty-three matches a week is not described")
+	_check(not Sport.SCHEDULE_TEXT.contains("twenty-two matches"), "the schedule still says twenty-two matches")
+	_check(Sport.SCHEDULE_TEXT.contains("no bye"), "the schedule does not say there is no bye")
+	_check(Sport.SCHEDULE_TEXT.contains("zero byes"), "zero byes is not described")
+	_check(not Sport.SCHEDULE_TEXT.contains("one bye"), "the schedule still says there is one bye")
+	_check(not Sport.SCHEDULE_TEXT.contains("two byes"), "the schedule still says two byes")
+	_check(Sport.FINAL_TEXT.contains("3rd through 46th"), "missing the final does not run through 46th")
+	_check(not Sport.FINAL_TEXT.contains("45th"), "missing the final still stops at 45th")
+	_check(Sport.FINAL_TEXT.contains("week 90"), "the final does not follow week 90")
+	_check(Sport.SEED_RULE.contains("by 46"), "the series seed is not divided by 46")
+	_check(not Sport.SEED_RULE.contains("by 45"), "the series seed is still divided by 45")
+	_check(Sport.SEED_RULE.contains("remainder 45"), "remainder 45 is missing from the seed rule")
+	_check(Sport.SEED_RULE.contains("Rushfen Noddies"), "the seed rule omits Rushfen Noddies")
+	_check(Sport.SEED_RULE.contains("Barkfen Skimmers"), "the seed rule omits Barkfen Skimmers")
+	_check(Sport.SEED_RULE.contains("Heathfen Tattlers"), "the seed rule omits Heathfen Tattlers")
+	_check(Sport.seed_start(0) == 0, "seed 0 did not start with Lumen Reedmice")
+	_check(Sport.seed_start(45) == 45, "seed 45 did not start with Rushfen Noddies")
+	_check(Sport.seed_start(46) == 0, "seed remainder drifted")
+	_check(Sport.seed_start(-1) == 45, "a negative series seed broke the remainder")
+	_check(Sport.seed_order_names(45).begins_with("Rushfen Noddies"), "remainder 45 did not start with Rushfen Noddies")
+	_check(
+		_same_indexes(Sport.RING, [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 17, 15, 13, 6, 7, 8, 9, 10, 11]),
+		"the forty-six-club ring drifted"
+	)
+	_check(int(Sport.RING[0]) == Sport.PLAYER_INDEX, "Lumen Reedmice left the first seat")
+	_check(int(Sport.RING[Sport.RING.size() - 1]) == 11, "Pellfen Terns are not the last seat")
+	_check(not Sport.RING.has(Sport.BYE), "the even ring still has a bye")
+	var noddies_at: int = Sport.RING.find(45)
+	_check(int(Sport.RING[noddies_at - 1]) == 44 and int(Sport.RING[noddies_at + 1]) == 17, "Rushfen Noddies is not between Barkfen Skimmers and Wickfen Dunlins")
+	var skimmers_at: int = Sport.RING.find(44)
+	_check(int(Sport.RING[skimmers_at - 1]) == 43 and int(Sport.RING[skimmers_at + 1]) == 45, "Barkfen Skimmers left the circle")
+	var tattlers_at: int = Sport.RING.find(36)
+	_check(int(Sport.RING[tattlers_at - 1]) == 35 and int(Sport.RING[tattlers_at + 1]) == 37, "Heathfen Tattlers left the circle")
+	var held: Array = Sport.RING.duplicate()
+	Sport.rotate_ring(held)
+	_check(int(held[held.size() - 1]) == 11, "the last seat did not stay put")
+	_check(int(held[0]) == 1, "the other seats did not rotate one place left")
+	_check(int(held[held.size() - 2]) == 0, "the first seat was left out of the rotation")
+	var appended: Array = Sport.APPENDED_RING.duplicate()
+	_check(
+		_same_indexes(appended, [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 17, 15, 13, 6, 7, 8, 9, 10, 11, Sport.BYE, 45]),
+		"the appended ring drifted"
+	)
+	var appended_pairs: Array = Sport.outside_in(appended)
+	_check(int(appended_pairs[0][0]) == 0 and int(appended_pairs[0][1]) == 45, "appending Rushfen Noddies did not send Lumen Reedmice home to them")
+	var opening: Array = Sport.week_fixtures(0)
+	_check(not _same_pair(opening[0], appended_pairs[0]), "appending Rushfen Noddies to the bye ring was used for week 1")
+	var spun: Array = Sport.RING.duplicate()
+	var spun_first = spun[0]
+	spun.remove_at(0)
+	spun.append(spun_first)
+	var second: Array = Sport.week_fixtures(1)
+	_check(not _same_pair(second[0], Sport.outside_in(spun)[0]), "rotating every seat, including the last, was used for week 2")
+	var full_counts := {}
+	var probe: Array = Sport.RING.duplicate()
+	var half := int(Sport.SERIES_WEEKS / 2)
+	for _turn in half:
+		for pair in Sport.outside_in(probe):
+			var key := "%d-%d" % [mini(int(pair[0]), int(pair[1])), maxi(int(pair[0]), int(pair[1]))]
+			full_counts[key] = int(full_counts.get(key, 0)) + 1
+		var first_seat = probe[0]
+		probe.remove_at(0)
+		probe.append(first_seat)
+	_check(full_counts.size() != 1035, "rotating every seat, including the last, was a full round-robin")
+	var expected: Array = [
+		[Sport.PLAYER_CLUB, Sport.TWELFTH_CLUB],
+		[Sport.OPPONENT_CLUB, Sport.ELEVENTH_CLUB],
+		[Sport.THIRD_CLUB, Sport.TENTH_CLUB],
+		[Sport.FOURTH_CLUB, Sport.NINTH_CLUB],
+		[Sport.FIFTH_CLUB, Sport.EIGHTH_CLUB],
+		[Sport.SIXTH_CLUB, Sport.SEVENTH_CLUB],
+		[Sport.THIRTEENTH_CLUB, Sport.FOURTEENTH_CLUB],
+		[Sport.FIFTEENTH_CLUB, Sport.SIXTEENTH_CLUB],
+		[Sport.SEVENTEENTH_CLUB, Sport.EIGHTEENTH_CLUB],
+		[Sport.NINETEENTH_CLUB, Sport.FORTY_SIXTH_CLUB],
+		[Sport.TWENTIETH_CLUB, Sport.FORTY_FIFTH_CLUB],
+		[Sport.TWENTY_FIRST_CLUB, Sport.FORTY_FOURTH_CLUB],
+		[Sport.TWENTY_SECOND_CLUB, Sport.FORTY_THIRD_CLUB],
+		[Sport.TWENTY_THIRD_CLUB, Sport.FORTY_SECOND_CLUB],
+		[Sport.TWENTY_FOURTH_CLUB, Sport.FORTY_FIRST_CLUB],
+		[Sport.TWENTY_FIFTH_CLUB, Sport.FORTIETH_CLUB],
+		[Sport.TWENTY_SIXTH_CLUB, Sport.THIRTY_NINTH_CLUB],
+		[Sport.TWENTY_SEVENTH_CLUB, Sport.THIRTY_EIGHTH_CLUB],
+		[Sport.TWENTY_EIGHTH_CLUB, Sport.THIRTY_SEVENTH_CLUB],
+		[Sport.TWENTY_NINTH_CLUB, Sport.THIRTY_SIXTH_CLUB],
+		[Sport.THIRTIETH_CLUB, Sport.THIRTY_FIFTH_CLUB],
+		[Sport.THIRTY_FIRST_CLUB, Sport.THIRTY_FOURTH_CLUB],
+		[Sport.THIRTY_SECOND_CLUB, Sport.THIRTY_THIRD_CLUB],
+	]
+	_check(opening.size() == 23, "week 1 does not list twenty-three matches")
+	_check(Sport.week_bye(0) == -1, "week 1 still has a bye")
+	_check(not opening[0].has("bye") and not opening[0].has("bye_club"), "week 1 still stores a bye")
+	for slot in expected.size():
+		var pair: Array = expected[slot]
+		_check(str(opening[slot]["home_club"]) == str(pair[0]) and str(opening[slot]["away_club"]) == str(pair[1]), "week 1 match %d drifted" % (slot + 1))
+	_check(str(opening[0]["home_club"]) == "Lumen Reedmice" and str(opening[0]["away_club"]) == "Pellfen Terns", "week 1 does not send Lumen Reedmice home to Pellfen Terns")
+	_check(str(opening[9]["home_club"]) == "Lockfen Snipes" and str(opening[9]["away_club"]) == "Rushfen Noddies", "week 1 does not send Lockfen Snipes home to Rushfen Noddies")
+	_check(str(opening[10]["home_club"]) == "Quaywharf Godwits" and str(opening[10]["away_club"]) == "Barkfen Skimmers", "week 1 does not keep Barkfen Skimmers in the circle")
+	_check(str(opening[11]["home_club"]) == "Tidewharf Whimbrels" and str(opening[11]["away_club"]) == "Shallowfen Jacanas", "week 1 does not keep Shallowfen Jacanas in the circle")
+	_check(str(opening[18]["home_club"]) == "Shoalwharf Turnstones" and str(opening[18]["away_club"]) == "Heathfen Tattlers", "week 1 does not keep Heathfen Tattlers in the circle")
+	_check(str(opening[22]["home_club"]) == "Peatfen Phalaropes" and str(opening[22]["away_club"]) == "Siltfen Sandpipers", "week 1 does not end with Peatfen Phalaropes at home to Siltfen Sandpipers")
+	_check(str(second[0]["home_club"]) == Sport.OPPONENT_CLUB and str(second[0]["away_club"]) == Sport.TWELFTH_CLUB, "week 2 does not send Southspur Glass home to Pellfen Terns")
+	var late: Array = Sport.week_fixtures(half)
+	_check(str(late[0]["home_club"]) == Sport.TWELFTH_CLUB and str(late[0]["away_club"]) == Sport.PLAYER_CLUB, "week 46 did not reverse the opening match")
+	_check(Sport.week_bye(half) == -1, "week 46 still has a bye")
+	for slot in 23:
+		_check(int(late[slot]["home"]) == int(opening[slot]["away"]), "second half did not reverse home")
+		_check(int(late[slot]["away"]) == int(opening[slot]["home"]), "second half did not reverse away")
+	var pair_counts := {}
+	var directed := {}
+	for week_index in Sport.SERIES_WEEKS:
+		var cards: Array = Sport.week_fixtures(week_index)
+		_check(cards.size() == 23, "week %d does not list twenty-three matches" % (week_index + 1))
+		_check(Sport.week_bye(week_index) == -1, "week %d has a bye" % (week_index + 1))
+		var seen := {}
+		for card in cards:
+			var home := int(card["home"])
+			var away := int(card["away"])
+			_check(home != away, "week %d lists a club against itself" % (week_index + 1))
+			_check(not card.has("bye"), "week %d stores a bye" % (week_index + 1))
+			_check(not seen.has(home) and not seen.has(away), "week %d plays a club twice" % (week_index + 1))
+			seen[home] = true
+			seen[away] = true
+			var arrow := "%d>%d" % [home, away]
+			_check(not directed.has(arrow), "home and away repeated for %s" % arrow)
+			directed[arrow] = true
+			var pair_name := _pair_key(card)
+			pair_counts[pair_name] = int(pair_counts.get(pair_name, 0)) + 1
+		_check(seen.size() == 46, "week %d does not play every club" % (week_index + 1))
+	var pair_total := 0
+	for a in Sport.CLUB_COUNT:
+		for b in range(a + 1, Sport.CLUB_COUNT):
+			var pair_name := "%d-%d" % [a, b]
+			_check(int(pair_counts.get(pair_name, 0)) == 2, "pair %s is not played home and away" % pair_name)
+			pair_total += 1
+	_check(pair_total == 1035, "the forty-six clubs are not a full double round-robin")
+	Sport.use_season(45)
+	_check(Sport.CLUB_COUNT == 45, "the forty-five-club season picked up a club")
+	_check(
+		_same_indexes(Sport.RING, [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 17, 15, 13, 6, 7, 8, 9, 10, 11, Sport.BYE]),
+		"the forty-five-club ring changed"
+	)
+	_check(not Sport.RING.has(45), "the forty-five-club ring includes Rushfen Noddies")
+	for club_name in Sport.CLUB_NAMES:
+		_check(not str(club_name).contains("Rushfen"), "the forty-five-club season includes Rushfen Noddies")
+		_check(not str(club_name).contains("Noddies"), "the forty-five-club season includes Noddies")
+	_check(Sport.SERIES_WEEKS == 90, "the forty-five-club season did not stay at ninety weeks")
+	_check(Sport.MATCHES_PER_WEEK == 22, "the forty-five-club week no longer holds twenty-two matches")
+	_check(Sport.BYES_EACH == 2, "the forty-five-club season lost its bye")
+	_check(Sport.GAMES_EACH == 88, "the forty-five-club season no longer plays eighty-eight games")
+	var kept_45: Array = Sport.week_fixtures(0)
+	_check(Sport.week_bye(0) == Sport.PLAYER_INDEX, "the forty-five-club week 1 bye moved")
+	_check(kept_45.size() == 22, "the forty-five-club week 1 no longer lists twenty-two matches")
+	_check(str(kept_45[0]["home_club"]) == "Southspur Glass" and str(kept_45[0]["away_club"]) == "Pellfen Terns", "the forty-five-club week 1 opener changed")
+	_check(str(kept_45[9]["home_club"]) == "Quaywharf Godwits" and str(kept_45[9]["away_club"]) == "Barkfen Skimmers", "the forty-five-club week 1 Barkfen fixture changed")
+	_check(str(kept_45[10]["home_club"]) == "Tidewharf Whimbrels" and str(kept_45[10]["away_club"]) == "Shallowfen Jacanas", "the forty-five-club week 1 Shallowfen fixture changed")
+	_check(str(kept_45[21]["home_club"]) == "Peatfen Phalaropes" and str(kept_45[21]["away_club"]) == "Siltfen Sandpipers", "the forty-five-club week 1 closer changed")
+	var dealt_45: Dictionary = Sport.create_clubs(42)
+	Sport.use_season(44)
+	_check(Sport.CLUB_COUNT == 44, "the forty-four-club season picked up a club")
+	_check(Sport.SERIES_WEEKS == 86, "the forty-four-club season did not stay at eighty-six weeks")
+	_check(Sport.MATCHES_PER_WEEK == 22, "the forty-four-club week no longer holds twenty-two matches")
+	_check(Sport.BYES_EACH == 0, "the forty-four-club season gained a bye")
+	_check(Sport.GAMES_EACH == 86, "the forty-four-club season no longer plays eighty-six games")
+	var kept_44: Array = Sport.week_fixtures(0)
+	_check(Sport.week_bye(0) == -1, "the forty-four-club week 1 gained a bye")
+	_check(kept_44.size() == 22, "the forty-four-club week 1 no longer lists twenty-two matches")
+	_check(str(kept_44[0]["home_club"]) == "Lumen Reedmice" and str(kept_44[0]["away_club"]) == "Pellfen Terns", "the forty-four-club week 1 opener changed")
+	_check(str(kept_44[9]["home_club"]) == "Lockfen Snipes" and str(kept_44[9]["away_club"]) == "Shallowfen Jacanas", "the forty-four-club week 1 Shallowfen fixture changed")
+	_check(str(kept_44[21]["home_club"]) == "Holmfen Dowitchers" and str(kept_44[21]["away_club"]) == "Peatfen Phalaropes", "the forty-four-club week 1 closer changed")
+	Sport.use_season(43)
+	_check(Sport.CLUB_COUNT == 43, "the forty-three-club season picked up a club")
+	_check(Sport.SERIES_WEEKS == 86, "the forty-three-club season did not stay at eighty-six weeks")
+	_check(Sport.MATCHES_PER_WEEK == 21, "the forty-three-club week no longer holds twenty-one matches")
+	_check(Sport.BYES_EACH == 2, "the forty-three-club season lost its bye")
+	_check(Sport.GAMES_EACH == 84, "the forty-three-club season no longer plays eighty-four games")
+	var kept_43: Array = Sport.week_fixtures(0)
+	_check(Sport.week_bye(0) == Sport.PLAYER_INDEX, "the forty-three-club week 1 bye moved")
+	_check(kept_43.size() == 21, "the forty-three-club week 1 no longer lists twenty-one matches")
+	_check(str(kept_43[0]["home_club"]) == "Southspur Glass" and str(kept_43[0]["away_club"]) == "Pellfen Terns", "the forty-three-club week 1 opener changed")
+	_check(str(kept_43[9]["home_club"]) == "Quaywharf Godwits" and str(kept_43[9]["away_club"]) == "Carrfen Seedsnipes", "the forty-three-club week 1 Carrfen fixture changed")
+	Sport.use_season(46)
+	var dealt: Dictionary = Sport.create_clubs(42)
+	for club_index in 45:
+		_check(
+			_stat_order(dealt["rosters"][club_index]) == _stat_order(dealt_45["rosters"][club_index]),
+			"club %d did not keep its stat lines" % club_index
+		)
+	_check(_stat_bag(dealt["rosters"][45]) == _stat_bag(dealt["rosters"][0]), "Rushfen Noddies were not dealt the same stat lines")
+	_check(
+		_stat_order(dealt["rosters"][0]) == "15-11-11-15-12-15,9-15-9-13-9-14,9-9-9-10-12-11,15-9-11-11-9-10,9-13-13-10-10-15,14-9-10-14-13-15",
+		"Lumen Reedmice did not keep their stat lines"
+	)
+	_script_forty_six_final()
+
+
+func _script_forty_six_final() -> void:
+	var sweep = SeriesScript.new(SWEEP_SEED_46)
+	_play_regular(sweep, true)
+	_assert_schedule(sweep, "seed 29087")
+	_check(sweep.place() == 1, "seed 29087 did not finish 1st")
+	_check(sweep.reached_final(), "seed 29087 missed the final")
+	_check(int(sweep.finalist_indices()[0]) == Sport.PLAYER_INDEX, "Lumen Reedmice did not lead the league")
+	_check(int(sweep.finalist_indices()[1]) == 8, "Saltwharf Gulls were not the opponent")
+	_check(sweep.final_home_index(0) == Sport.PLAYER_INDEX, "game 1 did not give Lumen Reedmice home")
+	_check(sweep.final_home_index(1) == 8, "game 2 did not give Saltwharf Gulls home")
+	_check(sweep.final_home_index(2) == Sport.PLAYER_INDEX, "game 3 did not give Lumen Reedmice home")
+	_check(sweep.final_home_index(3) == 8, "game 4 did not give Saltwharf Gulls home")
+	_play_final_game(sweep, Sport.PLAYER_INDEX, "loss", 2, 5, true)
+	_check(not sweep.is_over(), "one loss ended the series")
+	_check(int(sweep.series_win_counts()[Sport.PLAYER_INDEX]) == 0 and int(sweep.series_win_counts()[8]) == 1, "game 1 did not count as one loss")
+	_check(str(sweep.final_games[0]["player_focus"]) == "lash", "game 1 did not drill the lowest stat")
+	var drill_notes: Array = sweep.final_games[0]["training_notes"]
+	_check(drill_notes.size() == Sport.CLUB_COUNT, "game 1 did not drill every club")
+	var left_out := 0
+	for club_index in Sport.CLUB_COUNT:
+		_check((drill_notes[club_index] as Array).size() == Sport.ROSTER_SIZE, "game 1 skipped a player")
+		if club_index != Sport.PLAYER_INDEX and club_index != 8:
+			left_out += 1
+	_check(left_out == 44, "the final did not leave forty-four clubs out")
+	_play_final_game(sweep, 8, "tie", 6, 6, true)
+	_check(not sweep.is_over(), "a tie ended the series")
+	_check(int(sweep.series_win_counts()[Sport.PLAYER_INDEX]) == 0 and int(sweep.series_win_counts()[8]) == 1, "the tie counted as a win")
+	_check(str(sweep.final_games[1]["player_focus"]) == "lash", "game 2 did not drill the lowest stat")
+	_play_final_game(sweep, Sport.PLAYER_INDEX, "win", 7, 6, true)
+	_check(not sweep.is_over(), "a 1-1 series ended before two wins")
+	_check(int(sweep.series_win_counts()[Sport.PLAYER_INDEX]) == 1 and int(sweep.series_win_counts()[8]) == 1, "the series was not 1-1")
+	_check(str(sweep.final_games[2]["player_focus"]) == "lash", "game 3 did not drill the lowest stat")
+	_play_final_game(sweep, 8, "win", 5, 2, true)
+	_check(sweep.is_over(), "two wins did not end the series")
+	_check(sweep.goal_met(), "winning the series missed the goal")
+	_check(sweep.final_games.size() == 4, "the series did not stay open through the tie")
+	_check(sweep.series_winner_index() == Sport.PLAYER_INDEX, "the series winner was not Lumen Reedmice")
+	_check(int(sweep.series_win_counts()[Sport.PLAYER_INDEX]) == 2 and int(sweep.series_win_counts()[8]) == 1, "the series did not end 2-1")
+	_check(str(sweep.final_games[3]["player_focus"]) == "lash", "game 4 did not drill the lowest stat")
+	var fixed = SeriesScript.new(SWEEP_SEED_46)
+	_play_regular(fixed, false)
+	_check(fixed.place() == 46, "a fixed Lash drill did not finish 46th")
+	_check(not fixed.reached_final(), "a fixed Lash drill reached the final")
+	_check(fixed.is_over() and not fixed.goal_met(), "a fixed Lash drill won the series")
+	print("Scripted final: seed 29087 drills the lowest stat, finishes 1st, and beats Saltwharf Gulls 2-1 after 2-5, 6-6, 7-6, and 5-2")
+
+
+func _check_forty_six_rows(game) -> void:
+	var label: Label = game.schedule_label
+	_check(not label.clip_text, "the schedule clips a match")
+	var window_width := int(ProjectSettings.get_setting("display/window/size/viewport_width"))
+	var window_height := int(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	_check(window_width == 1280 and window_height == 1015, "the window is not 1280 by 1015")
+	var expected: Array = [
+		"Lumen Reedmice vs Pellfen Terns",
+		"Southspur Glass vs Ashwharf Swifts",
+		"Pellwick Cinders vs Marrowfen Owls",
+		"Marrowgate Herons vs Saltwharf Gulls",
+		"Saltmere Kites vs Cinderwharf Pikes",
+		"Ashfen Moths vs Reedfen Larks",
+		"Southfen Coots vs Tidefen Grebes",
+		"Brinefen Curlews vs Quayfen Knots",
+		"Millfen Ruffs vs Wickfen Dunlins",
+		"Lockfen Snipes vs Rushfen Noddies",
+		"Quaywharf Godwits vs Barkfen Skimmers",
+		"Tidewharf Whimbrels vs Shallowfen Jacanas",
+		"Brinewharf Avocets vs Carrfen Seedsnipes",
+		"Saltwharf Curlews vs Wetfen Surfbirds",
+		"Mudwharf Knots vs Dykefen Pratincoles",
+		"Reefwharf Dunlins vs Sedgefen Dotterels",
+		"Barwharf Sanderlings vs Mirefen Lapwings",
+		"Spitwharf Stints vs Slackfen Oystercatchers",
+		"Shoalwharf Turnstones vs Heathfen Tattlers",
+		"Skerrywharf Plovers vs Bogfen Yellowlegs",
+		"Creekwharf Willets vs Mossfen Greenshanks",
+		"Holmfen Dowitchers vs Marshfen Redshanks",
+		"Peatfen Phalaropes vs Siltfen Sandpipers",
+	]
+	var lines := str(label.text).split("\n")
+	_check(lines.size() > expected.size(), "week 1 does not list twenty-three matches")
+	var index := 0
+	var twenty_second_bottom := 0.0
+	for i in expected.size():
+		var line := str(lines[i])
+		var last: Rect2 = label.get_character_bounds(index + line.length() - 1)
+		var first: Rect2 = label.get_character_bounds(index)
+		_check(first.size.y > 0.0 and last.size.y > 0.0, "week 1 row %d has no glyphs" % (i + 1))
+		_check(is_equal_approx(first.position.y, last.position.y), "week 1 row %d wrapped off the schedule" % (i + 1))
+		_check(last.position.x + last.size.x <= label.size.x + 1.0, "week 1 row %d is clipped by the schedule" % (i + 1))
+		_check(line.ends_with(str(expected[i])), "week 1 row %d is not %s" % [i + 1, str(expected[i])])
+		_check(not line.contains("bye"), "week 1 still lists a bye")
+		var global_first: Rect2 = label.get_global_transform() * first
+		var global_last: Rect2 = label.get_global_transform() * last
+		var bottom := global_last.position.y + global_last.size.y
+		var right := global_last.position.x + global_last.size.x
+		_check(bottom <= float(window_height) and global_last.position.y >= 0.0, "week 1 row %d ends at %s and does not fit the %d window" % [i + 1, bottom, window_height])
+		_check(right <= float(window_width) and global_last.position.x >= 0.0, "week 1 row %d runs off the window" % (i + 1))
+		var row := Rect2(global_first.position, Vector2(global_last.end.x - global_first.position.x, bottom - global_first.position.y))
+		_check(not _eighth_overlaps_control(game, row), "week 1 row %d overlaps a control" % (i + 1))
+		if i == 21:
+			twenty_second_bottom = bottom
+			_check(is_equal_approx(bottom, 992.0), "the twenty-second match no longer ends at 992")
+		if i == 22:
+			_check(bottom > twenty_second_bottom, "the twenty-third match is not below the twenty-second match")
+			_check(is_equal_approx(bottom, 1015.0), "the twenty-third match does not end at 1015")
+		index += line.length() + 1
+
+
+func _test_game_flow_forty_six() -> void:
+	print("TEST forty-six-club office")
+	var packed: PackedScene = load("res://scenes/main.tscn")
+	var game = packed.instantiate()
+	root.add_child(game)
+	await process_frame
+	await process_frame
+	_check(str(game.week_label.text) == "Week 1 of 90", "office does not open on a ninety-week series")
+	_check(str(game.fixture_title.text) == Sport.TWELFTH_CLUB, "week 1 opponent was not Pellfen Terns")
+	_check(str(game.record_label.text).contains("You bat second."), "week 1 did not give Lumen Reedmice home")
+	_check(str(game.shape_label.text).contains("twenty-three matches"), "the office does not say there are twenty-three matches")
+	_check(not str(game.shape_label.text).contains("twenty-two matches"), "the office still says twenty-two matches")
+	_check(str(game.shape_label.text).contains("no bye"), "the office does not say there is no bye")
+	_check(str(game.shape_label.text).contains("zero byes"), "the office does not say every club has zero byes")
+	_check(not str(game.shape_label.text).contains("one bye"), "the office still says there is one bye")
+	_check(str(game.rule_label.text).contains("by 46"), "the office does not divide the seed by 46")
+	_check(not str(game.rule_label.text).contains("by 45"), "the office still divides the seed by 45")
+	_check(str(game.rule_label.text).contains("Rushfen Noddies"), "the office omits Rushfen Noddies")
+	_check(str(game.rule_label.text).contains("Barkfen Skimmers"), "the office omits Barkfen Skimmers")
+	_check(str(game.rule_label.text).contains("Heathfen Tattlers"), "the office omits Heathfen Tattlers")
+	_check(str(game.rule_label.text).contains("3rd through 46th"), "the office still ends the miss at 45th")
+	_check(not str(game.rule_label.text).contains("45th"), "the office still ends the miss at 45th")
+	_check(str(game.rule_label.text).contains("week 90"), "the office final does not follow week 90")
+	_check(str(game.help_label.text).contains("twenty-three matches"), "the office help does not say twenty-three matches")
+	_check(str(game.help_label.text).contains("no bye"), "the office help does not say there is no bye")
+	_check(str(game.help_label.text).contains("other twenty-two matches"), "the office help does not count the other twenty-two matches")
+	_check(str(game.help_label.text).contains("Ninety weeks means ninety drills"), "the office does not count ninety drills")
+	_check(not str(game.help_label.text).contains("one bye"), "the office help still says there is one bye")
+	var schedule := str(game.schedule_label.text)
+	_check(schedule.contains("Lockfen Snipes vs Rushfen Noddies"), "week 1 does not list Lockfen Snipes against Rushfen Noddies")
+	_check(schedule.contains("Quaywharf Godwits vs Barkfen Skimmers"), "week 1 does not list Quaywharf Godwits against Barkfen Skimmers")
+	_check(schedule.contains("Tidewharf Whimbrels vs Shallowfen Jacanas"), "week 1 does not list Tidewharf Whimbrels against Shallowfen Jacanas")
+	_check(schedule.contains("Lumen Reedmice vs Pellfen Terns"), "week 1 does not list Lumen Reedmice against Pellfen Terns")
+	_check(schedule.contains("Peatfen Phalaropes vs Siltfen Sandpipers"), "week 1 does not list the twenty-third match")
+	_check(_count_outcome_token(schedule, " bye") == 0, "the schedule still lists a bye")
+	_check(_count_outcome_token(schedule, " vs ") == Sport.SERIES_WEEKS * Sport.MATCHES_PER_WEEK, "the schedule does not list twenty-three matches a week")
+	_check(str(game.standings_label.text).contains(Sport.FORTY_SIXTH_CLUB), "the table omits Rushfen Noddies")
+	_check(str(game.standings_label.text).contains(Sport.FORTY_FIFTH_CLUB), "the table omits Barkfen Skimmers")
+	_check(str(game.standings_label.text).contains(Sport.THIRTY_SEVENTH_CLUB), "the table omits Heathfen Tattlers")
+	_check_forty_six_rows(game)
+	game.skip_button.pressed.emit()
+	_check(game.phase == "result", "week 1 skip did not reach the result")
+	_check(game.watch_log.size() == Sport.PAS_PER_MATCH, "week 1 did not watch the match")
+	_check(not str(game.result_label.text).begins_with("Bye."), "week 1 result is a bye")
+	_check(_count_outcome_token(str(game.result_label.text), "Other match:") == 22, "week 1 did not show the other twenty-two matches")
+	_check(str(game.result_label.text).contains("Rushfen Noddies"), "week 1 did not show Rushfen Noddies")
+	_check(str(game.result_label.text).contains("Barkfen Skimmers"), "week 1 did not show Barkfen Skimmers")
 	_check(str(game.result_label.text).contains("Heathfen Tattlers"), "week 1 did not show Heathfen Tattlers")
 	game.queue_free()
 	await process_frame
