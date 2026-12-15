@@ -144,7 +144,7 @@ func _draw() -> void:
 	if _font == null:
 		_font = ThemeDB.fallback_font
 	var layout := _layout()
-	draw_rect(Rect2(Vector2.ZERO, size if size.x > 32.0 else Vector2(11230, 720)), NIGHT)
+	draw_rect(Rect2(Vector2.ZERO, size if size.x > 32.0 else Vector2(11319, 720)), NIGHT)
 	if state == null or state.floor == null:
 		return
 	_draw_view(layout.view)
@@ -155,7 +155,7 @@ func _draw() -> void:
 func _layout() -> Dictionary:
 	var vp := size
 	if vp.x < 200.0:
-		vp = Vector2(11230, 720)
+		vp = Vector2(11319, 720)
 	var margin := 16.0
 	var hud_h := 200.0
 	var sheet_w := minf(488.0, vp.x * 0.38)
@@ -534,10 +534,12 @@ func _draw_view(view: Rect2) -> void:
 			col = Color(0.55, 0.32, 0.24)
 		elif glyph == "Å":
 			col = Color(0.42, 0.48, 0.28)
+		elif glyph == "Æ":
+			col = Color(0.48, 0.30, 0.42)
 		col *= shade
 		if int(hit.side) == 1:
 			col *= 0.74
-		if glyph != "*" and glyph != "+" and glyph != "=" and glyph != "x" and glyph != "R" and glyph != "B" and glyph != "W" and glyph != "D" and glyph != "P" and glyph != "T" and glyph != "Y" and glyph != "K" and glyph != "N" and glyph != "A" and glyph != "C" and glyph != "X" and glyph != "V" and glyph != "U" and glyph != "Q" and glyph != "O" and glyph != "M" and glyph != "J" and glyph != "I" and glyph != "G" and glyph != "F" and glyph != "Z" and glyph != "@" and glyph != "?" and glyph != ">" and glyph != "<" and glyph != "[" and glyph != "{" and glyph != "]" and glyph != "}" and glyph != "~" and glyph != "!" and glyph != "\"" and glyph != "$" and glyph != "%" and glyph != "&" and glyph != "'" and glyph != "(" and glyph != ")" and glyph != "," and glyph != ";" and glyph != ":" and glyph != "-" and glyph != "_" and glyph != "^" and glyph != "/" and glyph != "\\" and glyph != "|" and glyph != "`" and glyph != "a" and glyph != "b" and glyph != "c" and glyph != "d" and glyph != "e" and glyph != "f" and glyph != "g" and glyph != "h" and glyph != "i" and glyph != "j" and glyph != "k" and glyph != "l" and glyph != "m" and glyph != "n" and glyph != "o" and glyph != "p" and glyph != "q" and glyph != "r" and glyph != "s" and glyph != "t" and glyph != "u" and glyph != "v" and glyph != "w" and glyph != "y" and glyph != "0" and glyph != "1" and glyph != "2" and glyph != "3" and glyph != "4" and glyph != "5" and glyph != "6" and glyph != "7" and glyph != "8" and glyph != "9" and glyph != "z" and glyph != "¡" and glyph != "¢" and glyph != "£" and glyph != "¤" and glyph != "¥" and glyph != "¦" and glyph != "§" and glyph != "¨" and glyph != "©" and glyph != "ª" and glyph != "«" and glyph != "¬" and glyph != "®" and glyph != "¯" and glyph != "°" and glyph != "±" and glyph != "²" and glyph != "³" and glyph != "´" and glyph != "µ" and glyph != "¶" and glyph != "·" and glyph != "¸" and glyph != "¹" and glyph != "º" and glyph != "»" and glyph != "¼" and glyph != "½" and glyph != "¾" and glyph != "¿" and glyph != "À" and glyph != "Á" and glyph != "Â" and glyph != "Ã" and glyph != "Ä" and glyph != "Å" and (cell.x + cell.y) % 2 == 0:
+		if glyph != "*" and glyph != "+" and glyph != "=" and glyph != "x" and glyph != "R" and glyph != "B" and glyph != "W" and glyph != "D" and glyph != "P" and glyph != "T" and glyph != "Y" and glyph != "K" and glyph != "N" and glyph != "A" and glyph != "C" and glyph != "X" and glyph != "V" and glyph != "U" and glyph != "Q" and glyph != "O" and glyph != "M" and glyph != "J" and glyph != "I" and glyph != "G" and glyph != "F" and glyph != "Z" and glyph != "@" and glyph != "?" and glyph != ">" and glyph != "<" and glyph != "[" and glyph != "{" and glyph != "]" and glyph != "}" and glyph != "~" and glyph != "!" and glyph != "\"" and glyph != "$" and glyph != "%" and glyph != "&" and glyph != "'" and glyph != "(" and glyph != ")" and glyph != "," and glyph != ";" and glyph != ":" and glyph != "-" and glyph != "_" and glyph != "^" and glyph != "/" and glyph != "\\" and glyph != "|" and glyph != "`" and glyph != "a" and glyph != "b" and glyph != "c" and glyph != "d" and glyph != "e" and glyph != "f" and glyph != "g" and glyph != "h" and glyph != "i" and glyph != "j" and glyph != "k" and glyph != "l" and glyph != "m" and glyph != "n" and glyph != "o" and glyph != "p" and glyph != "q" and glyph != "r" and glyph != "s" and glyph != "t" and glyph != "u" and glyph != "v" and glyph != "w" and glyph != "y" and glyph != "0" and glyph != "1" and glyph != "2" and glyph != "3" and glyph != "4" and glyph != "5" and glyph != "6" and glyph != "7" and glyph != "8" and glyph != "9" and glyph != "z" and glyph != "¡" and glyph != "¢" and glyph != "£" and glyph != "¤" and glyph != "¥" and glyph != "¦" and glyph != "§" and glyph != "¨" and glyph != "©" and glyph != "ª" and glyph != "«" and glyph != "¬" and glyph != "®" and glyph != "¯" and glyph != "°" and glyph != "±" and glyph != "²" and glyph != "³" and glyph != "´" and glyph != "µ" and glyph != "¶" and glyph != "·" and glyph != "¸" and glyph != "¹" and glyph != "º" and glyph != "»" and glyph != "¼" and glyph != "½" and glyph != "¾" and glyph != "¿" and glyph != "À" and glyph != "Á" and glyph != "Â" and glyph != "Ã" and glyph != "Ä" and glyph != "Å" and glyph != "Æ" and (cell.x + cell.y) % 2 == 0:
 			if state.floor.id == "cloister":
 				col = col.lerp(Color(0.42, 0.34, 0.22), 0.22)
 			elif state.floor.id == "crypt":
@@ -786,6 +788,8 @@ func _draw_view(view: Rect2) -> void:
 				col = col.lerp(Color(0.28, 0.14, 0.10), 0.22)
 			elif state.floor.id == "anta":
 				col = col.lerp(Color(0.20, 0.24, 0.12), 0.22)
+			elif state.floor.id == "prodomos":
+				col = col.lerp(Color(0.24, 0.12, 0.20), 0.22)
 			else:
 				col = col.lerp(Color(0.32, 0.20, 0.14), 0.22)
 		var wall_x := origin.y + dist * ray.y if int(hit.side) == 0 else origin.x + dist * ray.x
@@ -1526,6 +1530,13 @@ func _draw_view(view: Rect2) -> void:
 				col = Color(0.42, 0.48, 0.28)
 			else:
 				col = Color(0.20, 0.24, 0.12)
+		if glyph == "Æ":
+			if wall_x > 0.68:
+				col = Color(0.72, 0.50, 0.64)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.48, 0.30, 0.42)
+			else:
+				col = Color(0.24, 0.12, 0.20)
 		if state.oil <= 2:
 			col *= 0.45
 		elif state.oil <= 4:
@@ -2181,6 +2192,11 @@ func _draw_sky_floor(view: Rect2) -> void:
 		sky_lo = Color(0.62, 0.66, 0.42)
 		ground_hi = Color(0.08, 0.10, 0.06)
 		ground_lo = Color(0.30, 0.34, 0.18)
+	elif state.floor.id == "prodomos":
+		sky_hi = Color(0.20, 0.12, 0.18)
+		sky_lo = Color(0.64, 0.46, 0.58)
+		ground_hi = Color(0.10, 0.06, 0.08)
+		ground_lo = Color(0.32, 0.18, 0.26)
 	for i in bands:
 		var t := float(i) / float(bands)
 		var sky := sky_hi.lerp(sky_lo, t)
@@ -2818,6 +2834,12 @@ func _draw_sky_floor(view: Rect2) -> void:
 			draw_rect(Rect2(view.position + antablock, Vector2(12, 18)), Color(0.42, 0.48, 0.28, 0.95))
 			draw_rect(Rect2(view.position + antablock + Vector2(3, 2), Vector2(6, 14)), Color(0.68, 0.72, 0.46, 0.95))
 			draw_rect(Rect2(view.position + antablock + Vector2(-2, -3), Vector2(16, 3)), Color(0.20, 0.24, 0.12, 0.95))
+	elif state.floor.id == "prodomos":
+		var porchblock := Vector2(11, 18)
+		if porchblock.y < half:
+			draw_rect(Rect2(view.position + porchblock, Vector2(20, 10)), Color(0.48, 0.30, 0.42, 0.95))
+			draw_rect(Rect2(view.position + porchblock + Vector2(2, 2), Vector2(16, 4)), Color(0.72, 0.50, 0.64, 0.95))
+			draw_rect(Rect2(view.position + porchblock + Vector2(-2, -3), Vector2(24, 3)), Color(0.24, 0.12, 0.20, 0.95))
 
 func _cast(origin: Vector2, ray_dir: Vector2) -> Dictionary:
 	var map_x := int(floor(origin.x))
@@ -3104,6 +3126,8 @@ func _draw_sprites(view: Rect2, origin: Vector2, dir: Vector2, plane: Vector2, z
 		hazard_kind = "podium"
 	elif state.floor.id == "anta":
 		hazard_kind = "anta"
+	elif state.floor.id == "prodomos":
+		hazard_kind = "prodomos"
 	for hazard in Rules.hazard_cells(state.floor):
 		items.append({"pos": hazard, "kind": hazard_kind})
 	var drawn: Array = []
@@ -3682,6 +3706,10 @@ func _sprite_column(view: Rect2, column: int, col_w: float, top: float, sprite_h
 			if u > 0.22 and u < 0.78:
 				slices.append([0.14, 0.86, Color(0.42, 0.48, 0.28)])
 				slices.append([0.30, 0.58, Color(0.68, 0.72, 0.46)])
+		"prodomos":
+			if u > 0.20 and u < 0.80:
+				slices.append([0.12, 0.88, Color(0.48, 0.30, 0.42)])
+				slices.append([0.28, 0.56, Color(0.72, 0.50, 0.64)])
 		"hazard":
 			if u > 0.22 and u < 0.78:
 				slices.append([0.62, 0.70, Color(0.72, 0.34, 0.14)])
@@ -3985,6 +4013,8 @@ func _draw_sheet(sheet: Rect2) -> void:
 		legend = "Square wall    dot corridor    podium stones"
 	elif state.floor.id == "anta":
 		legend = "Square wall    dot corridor    anta stones"
+	elif state.floor.id == "prodomos":
+		legend = "Square wall    dot corridor    prodomos stones"
 	draw_string(_font, Vector2(sheet.position.x + 16, legend_y), legend, HORIZONTAL_ALIGNMENT_LEFT, sheet.size.x - 32, 14, INK)
 	var swing_note := "Ring is the swing, not ink. Hood is the warden."
 	if state.floor.id == "cistern":
@@ -4302,6 +4332,8 @@ func _draw_hud(hud: Rect2) -> void:
 			lines.append("You are standing on a podium crack.")
 		elif state.floor.id == "anta":
 			lines.append("You are standing on an anta crack.")
+		elif state.floor.id == "prodomos":
+			lines.append("You are standing on a prodomos crack.")
 		else:
 			lines.append("You are standing on a hazard crack.")
 	var y := hud.position.y + 46
