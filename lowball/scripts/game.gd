@@ -61,6 +61,7 @@ const COL_FORTY_NINTH := Color("6A7A5A")
 const COL_FIFTIETH := Color("5A6A7A")
 const COL_FIFTY_FIRST := Color("7A685A")
 const COL_FIFTY_SECOND := Color("5A7A68")
+const COL_FIFTY_THIRD := Color("4A8A6A")
 const COL_BAD := Color("E07A6A")
 const COL_GOOD := Color("8FCB7A")
 
@@ -733,7 +734,9 @@ func _office_help_text() -> String:
 		return "The schedule lists all twenty-five matches every week. There is no bye. Watch and Skip play your match, and the other twenty-four matches are recorded with it. Training still drills. Ninety-eight weeks means ninety-eight drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 50th, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
 	if Sport.CLUB_COUNT == 51:
 		return "The schedule lists twenty-five matches and one bye every week. Watch and Skip play your match, and the other twenty-four matches are recorded with it. On a bye there is no match to watch. The other twenty-five matches are recorded, and training still drills. One hundred two weeks means one hundred two drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 51st, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
-	return "The schedule lists all twenty-six matches every week. There is no bye. Watch and Skip play your match, and the other twenty-five matches are recorded with it. Training still drills. One hundred two weeks means one hundred two drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 52nd, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 52:
+		return "The schedule lists all twenty-six matches every week. There is no bye. Watch and Skip play your match, and the other twenty-five matches are recorded with it. Training still drills. One hundred two weeks means one hundred two drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 52nd, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	return "The schedule lists twenty-six matches and one bye every week. Watch and Skip play your match, and the other twenty-five matches are recorded with it. On a bye there is no match to watch. The other twenty-six matches are recorded, and training still drills. One hundred six weeks means one hundred six drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 53rd, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
 
 
 func _board_intro_text() -> String:
@@ -801,7 +804,9 @@ func _board_intro_text() -> String:
 		return "Ninety-eight-week double round-robin in %s, twenty-five matches a week and no bye, then a best-of-three final." % Sport.TOWN
 	if Sport.CLUB_COUNT == 51:
 		return "One-hundred-two-week double round-robin in %s, twenty-five matches and one bye a week, then a best-of-three final." % Sport.TOWN
-	return "One-hundred-two-week double round-robin in %s, twenty-six matches a week and no bye, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 52:
+		return "One-hundred-two-week double round-robin in %s, twenty-six matches a week and no bye, then a best-of-three final." % Sport.TOWN
+	return "One-hundred-six-week double round-robin in %s, twenty-six matches and one bye a week, then a best-of-three final." % Sport.TOWN
 
 
 func _refresh_season_copy() -> void:
@@ -1573,6 +1578,8 @@ func _club_color(club: String) -> Color:
 		return COL_FIFTY_FIRST
 	if Sport.CLUB_NAMES.size() > 51 and club == str(Sport.CLUB_NAMES[51]):
 		return COL_FIFTY_SECOND
+	if Sport.CLUB_NAMES.size() > 52 and club == str(Sport.CLUB_NAMES[52]):
+		return COL_FIFTY_THIRD
 	return COL_MUTED
 
 
