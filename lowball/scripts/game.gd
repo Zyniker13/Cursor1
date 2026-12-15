@@ -42,6 +42,18 @@ const COL_THIRTIETH := Color("3E5A8A")
 const COL_THIRTY_FIRST := Color("5A4E8A")
 const COL_THIRTY_SECOND := Color("4E7A5A")
 const COL_THIRTY_THIRD := Color("7A5A3E")
+const COL_THIRTY_FOURTH := Color("3E6A7A")
+const COL_THIRTY_FIFTH := Color("7A4E6A")
+const COL_THIRTY_SIXTH := Color("8A6A3E")
+const COL_THIRTY_SEVENTH := Color("5A6A3E")
+const COL_THIRTY_EIGHTH := Color("6A3E5A")
+const COL_THIRTY_NINTH := Color("3E5A6A")
+const COL_FORTIETH := Color("4E3E6A")
+const COL_FORTY_FIRST := Color("5A3E6A")
+const COL_FORTY_SECOND := Color("3A5A4E")
+const COL_FORTY_THIRD := Color("3E4E6A")
+const COL_FORTY_FOURTH := Color("4E6A5A")
+const COL_FORTY_FIFTH := Color("6A4E3A")
 const COL_BAD := Color("E07A6A")
 const COL_GOOD := Color("8FCB7A")
 
@@ -103,6 +115,7 @@ var training_help: Label
 var seed_label: Label
 var help_label: Label
 var board_intro: Label
+var _office_digest := ""
 
 
 func _ready() -> void:
@@ -128,6 +141,7 @@ func start_new_series(series_seed: int) -> void:
 	shown = 0
 	current_match = {}
 	phase = "office"
+	_office_digest = ""
 	if error_label != null:
 		error_label.text = ""
 	if result_label != null:
@@ -242,61 +256,89 @@ func assign_player_to_selected(roster_index: int) -> void:
 	_refresh_office()
 
 
+func _input(event: InputEvent) -> void:
+	# Focus navigation would otherwise consume Left/Right before the lineup sees them.
+	if _apply_game_key(event):
+		_mark_input_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _apply_game_key(event):
+		_mark_input_handled()
+
+
+func _mark_input_handled() -> void:
+	var viewport := get_viewport()
+	if viewport != null:
+		viewport.set_input_as_handled()
+
+
+func _apply_game_key(event: InputEvent) -> bool:
 	if not (event is InputEventKey):
-		return
+		return false
 	var key := event as InputEventKey
-	if not key.pressed or key.echo:
-		return
+	if not key.pressed:
+		return false
 	var code := key.keycode
 	var handled := false
 	if phase == "office":
 		if code == KEY_1 or code == KEY_KP_1:
-			_select_slot(0)
 			handled = true
+			if not key.echo:
+				_select_slot(0)
 		elif code == KEY_2 or code == KEY_KP_2:
-			_select_slot(1)
 			handled = true
+			if not key.echo:
+				_select_slot(1)
 		elif code == KEY_3 or code == KEY_KP_3:
-			_select_slot(2)
 			handled = true
+			if not key.echo:
+				_select_slot(2)
 		elif code == KEY_4 or code == KEY_KP_4:
-			_select_slot(3)
 			handled = true
+			if not key.echo:
+				_select_slot(3)
 		elif code == KEY_LEFT or code == KEY_A:
-			cycle_slot(selected_slot, -1)
 			handled = true
+			if not key.echo:
+				cycle_slot(selected_slot, -1)
 		elif code == KEY_RIGHT or code == KEY_D:
-			cycle_slot(selected_slot, 1)
 			handled = true
+			if not key.echo:
+				cycle_slot(selected_slot, 1)
 		elif code == KEY_T:
-			_cycle_tactic()
 			handled = true
+			if not key.echo:
+				_cycle_tactic()
 		elif code == KEY_Y:
-			_cycle_training()
 			handled = true
+			if not key.echo:
+				_cycle_training()
 		elif code == KEY_W:
-			press_watch()
 			handled = true
+			if not key.echo:
+				press_watch()
 		elif code == KEY_S:
-			press_skip()
 			handled = true
+			if not key.echo:
+				press_skip()
 		elif code == KEY_R:
-			press_restart()
 			handled = true
+			if not key.echo:
+				press_restart()
 	elif phase == "watch" and code == KEY_S:
-		press_skip()
 		handled = true
+		if not key.echo:
+			press_skip()
 	elif phase == "result" and (code == KEY_N or code == KEY_ENTER or code == KEY_KP_ENTER):
-		press_continue()
 		handled = true
+		if not key.echo:
+			press_continue()
 	elif phase == "board" and (code == KEY_R or code == KEY_N or code == KEY_ENTER or code == KEY_KP_ENTER):
-		press_restart()
 		handled = true
-	if handled:
-		var viewport := get_viewport()
-		if viewport != null:
-			viewport.set_input_as_handled()
+		if not key.echo:
+			press_restart()
+	return handled
 
 
 func _build_ui() -> void:
@@ -349,18 +391,23 @@ func _build_ui() -> void:
 	shape_label = _label(Sport.SCHEDULE_TEXT, 13, COL_MUTED)
 	shape_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	schedule_box.add_child(shape_label)
+	var season_scroll_height := _week_one_block_height()
+	var schedule_scroll := _season_scroll(season_scroll_height)
+	schedule_box.add_child(schedule_scroll)
 	schedule_label = _label("", 14, COL_TEXT)
 	schedule_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	schedule_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	schedule_box.add_child(schedule_label)
+	schedule_scroll.add_child(schedule_label)
 	var standings_box := VBoxContainer.new()
 	standings_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	round_row.add_child(standings_box)
 	standings_box.add_child(_label("Table", 16, COL_TEXT))
+	var standings_scroll := _season_scroll(season_scroll_height)
+	standings_box.add_child(standings_scroll)
 	standings_label = _label("", 14, COL_TEXT)
 	standings_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	standings_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	standings_box.add_child(standings_label)
+	standings_scroll.add_child(standings_label)
 
 	var columns := HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 12)
@@ -395,10 +442,12 @@ func _build_ui() -> void:
 	opponent_panel.add_child(opponent_box)
 	fixture_title = _label("This week", 18, COL_AWAY)
 	opponent_box.add_child(fixture_title)
+	var opponent_scroll := _season_scroll(8 * 23)
+	opponent_box.add_child(opponent_scroll)
 	opponent_label = _label("", 14, COL_TEXT)
 	opponent_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	opponent_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	opponent_box.add_child(opponent_label)
+	opponent_scroll.add_child(opponent_label)
 	right_column.add_child(_label("Lineup. Order is also Near, Mid, Far, and Rover.", 15, COL_TEXT))
 	for slot in Sport.LINEUP_SIZE:
 		var row := HBoxContainer.new()
@@ -553,6 +602,23 @@ func _build_ui() -> void:
 	board_box.add_child(_label("Enter or R starts a new series. The new roster uses the next seed.", 14, COL_MUTED))
 
 
+func _week_one_block_height() -> int:
+	var lines := Sport.MATCHES_PER_WEEK
+	if Sport.CLUB_COUNT % 2 == 1:
+		lines += 1
+	# Schedule rows are 14px type on a 23px stride. The last glyph is 20px, plus a little so the scroll does not clip it.
+	return (lines - 1) * 23 + 24
+
+
+func _season_scroll(min_height: int) -> ScrollContainer:
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.custom_minimum_size = Vector2(0, min_height)
+	return scroll
+
+
 func _full_margin() -> MarginContainer:
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -676,7 +742,31 @@ func _office_help_text() -> String:
 		return "The schedule lists fifteen matches and one bye every week. Watch and Skip play your match, and the other fourteen matches are recorded with it. On a bye there is no match to watch. The other fifteen matches are recorded, and training still drills. Sixty-two weeks means sixty-two drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 31st, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
 	if Sport.CLUB_COUNT == 32:
 		return "The schedule lists all sixteen matches every week. There is no bye. Watch and Skip play your match, and the other fifteen matches are recorded with it. Training still drills. Sixty-two weeks means sixty-two drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 32nd, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
-	return "The schedule lists sixteen matches and one bye every week. Watch and Skip play your match, and the other fifteen matches are recorded with it. On a bye there is no match to watch. The other sixteen matches are recorded, and training still drills. Sixty-six weeks means sixty-six drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 33rd, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 33:
+		return "The schedule lists sixteen matches and one bye every week. Watch and Skip play your match, and the other fifteen matches are recorded with it. On a bye there is no match to watch. The other sixteen matches are recorded, and training still drills. Sixty-six weeks means sixty-six drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 33rd, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 34:
+		return "The schedule lists all seventeen matches every week. There is no bye. Watch and Skip play your match, and the other sixteen matches are recorded with it. Training still drills. Sixty-six weeks means sixty-six drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 34th, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 35:
+		return "The schedule lists seventeen matches and one bye every week. Watch and Skip play your match, and the other sixteen matches are recorded with it. On a bye there is no match to watch. The other seventeen matches are recorded, and training still drills. Seventy weeks means seventy drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 35th, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 36:
+		return "The schedule lists all eighteen matches every week. There is no bye. Watch and Skip play your match, and the other seventeen matches are recorded with it. Training still drills. Seventy weeks means seventy drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 36th, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 37:
+		return "The schedule lists eighteen matches and one bye every week. Watch and Skip play your match, and the other seventeen matches are recorded with it. On a bye there is no match to watch. The other eighteen matches are recorded, and training still drills. Seventy-four weeks means seventy-four drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 37th, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 38:
+		return "The schedule lists all nineteen matches every week. There is no bye. Watch and Skip play your match, and the other eighteen matches are recorded with it. Training still drills. Seventy-four weeks means seventy-four drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 38th, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 39:
+		return "The schedule lists nineteen matches and one bye every week. Watch and Skip play your match, and the other eighteen matches are recorded with it. On a bye there is no match to watch. The other nineteen matches are recorded, and training still drills. Seventy-eight weeks means seventy-eight drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 39th, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 40:
+		return "The schedule lists all twenty matches every week. There is no bye. Watch and Skip play your match, and the other nineteen matches are recorded with it. Training still drills. Seventy-eight weeks means seventy-eight drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 40th, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 41:
+		return "The schedule lists twenty matches and one bye every week. Watch and Skip play your match, and the other nineteen matches are recorded with it. On a bye there is no match to watch. The other twenty matches are recorded, and training still drills. Eighty-two weeks means eighty-two drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 41st, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 42:
+		return "The schedule lists all twenty-one matches every week. There is no bye. Watch and Skip play your match, and the other twenty matches are recorded with it. Training still drills. Eighty-two weeks means eighty-two drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 42nd, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 43:
+		return "The schedule lists twenty-one matches and one bye every week. Watch and Skip play your match, and the other twenty matches are recorded with it. On a bye there is no match to watch. The other twenty-one matches are recorded, and training still drills. Eighty-six weeks means eighty-six drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 43rd, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 44:
+		return "The schedule lists all twenty-two matches every week. There is no bye. Watch and Skip play your match, and the other twenty-one matches are recorded with it. Training still drills. Eighty-six weeks means eighty-six drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 44th, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	return "The schedule lists twenty-two matches and one bye every week. Watch and Skip play your match, and the other twenty-one matches are recorded with it. On a bye there is no match to watch. The other twenty-two matches are recorded, and training still drills. Ninety weeks means ninety drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 45th, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
 
 
 func _board_intro_text() -> String:
@@ -706,7 +796,31 @@ func _board_intro_text() -> String:
 		return "Sixty-two-week double round-robin in %s, fifteen matches and one bye a week, then a best-of-three final." % Sport.TOWN
 	if Sport.CLUB_COUNT == 32:
 		return "Sixty-two-week double round-robin in %s, sixteen matches a week and no bye, then a best-of-three final." % Sport.TOWN
-	return "Sixty-six-week double round-robin in %s, sixteen matches and one bye a week, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 33:
+		return "Sixty-six-week double round-robin in %s, sixteen matches and one bye a week, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 34:
+		return "Sixty-six-week double round-robin in %s, seventeen matches a week and no bye, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 35:
+		return "Seventy-week double round-robin in %s, seventeen matches and one bye a week, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 36:
+		return "Seventy-week double round-robin in %s, eighteen matches a week and no bye, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 37:
+		return "Seventy-four-week double round-robin in %s, eighteen matches and one bye a week, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 38:
+		return "Seventy-four-week double round-robin in %s, nineteen matches a week and no bye, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 39:
+		return "Seventy-eight-week double round-robin in %s, nineteen matches and one bye a week, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 40:
+		return "Seventy-eight-week double round-robin in %s, twenty matches a week and no bye, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 41:
+		return "Eighty-two-week double round-robin in %s, twenty matches and one bye a week, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 42:
+		return "Eighty-two-week double round-robin in %s, twenty-one matches a week and no bye, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 43:
+		return "Eighty-six-week double round-robin in %s, twenty-one matches and one bye a week, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 44:
+		return "Eighty-six-week double round-robin in %s, twenty-two matches a week and no bye, then a best-of-three final." % Sport.TOWN
+	return "Ninety-week double round-robin in %s, twenty-two matches and one bye a week, then a best-of-three final." % Sport.TOWN
 
 
 func _refresh_season_copy() -> void:
@@ -769,8 +883,19 @@ func _refresh_office() -> void:
 			int(rec["ties"]),
 			bat_note,
 		]
-	schedule_label.text = _schedule_text()
-	standings_label.text = _standings_text()
+	# The schedule, table, and posted cards stay put while the lineup, tactic, or drill changes.
+	var digest := "%d:%d:%d:%d:%d" % [
+		Sport.CLUB_COUNT,
+		int(series.seed),
+		int(series.week),
+		series.results.size(),
+		series.final_games.size(),
+	]
+	var rebuild_season_view := digest != _office_digest
+	if rebuild_season_view:
+		_office_digest = digest
+		schedule_label.text = _schedule_text()
+		standings_label.text = _standings_text()
 	var card: Dictionary = series.fixture()
 	if on_bye:
 		fixture_title.text = "Bye week"
@@ -818,17 +943,18 @@ func _refresh_office() -> void:
 		]
 	elif on_bye:
 		tactic_help.text = tactic_line + " This week is a bye, so the tactic is not used. There is no match to watch."
-		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else "sixteen")))))
+		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else ("sixteen" if Sport.MATCHES_PER_WEEK == 16 else ("seventeen" if Sport.MATCHES_PER_WEEK == 17 else ("eighteen" if Sport.MATCHES_PER_WEEK == 18 else ("nineteen" if Sport.MATCHES_PER_WEEK == 19 else ("twenty" if Sport.MATCHES_PER_WEEK == 20 else ("twenty-one" if Sport.MATCHES_PER_WEEK == 21 else "twenty-two")))))))))))
 		training_help.text = "After the week, every %s player gains +1 %s, capped at %d. All %d clubs drill every week, including the bye. The other %s matches are recorded." % [
 			Sport.PLAYER_CLUB, Sport.STAT_LABEL[training], Sport.STAT_CAP, Sport.CLUB_COUNT, bye_word,
 		]
 	else:
 		tactic_help.text = tactic_line
-		var other_word: String = "nine" if Sport.MATCHES_PER_WEEK == 10 else ("ten" if Sport.MATCHES_PER_WEEK == 11 else ("eleven" if Sport.MATCHES_PER_WEEK == 12 else ("twelve" if Sport.MATCHES_PER_WEEK == 13 else ("thirteen" if Sport.MATCHES_PER_WEEK == 14 else ("fourteen" if Sport.MATCHES_PER_WEEK == 15 else "fifteen")))))
+		var other_word: String = "nine" if Sport.MATCHES_PER_WEEK == 10 else ("ten" if Sport.MATCHES_PER_WEEK == 11 else ("eleven" if Sport.MATCHES_PER_WEEK == 12 else ("twelve" if Sport.MATCHES_PER_WEEK == 13 else ("thirteen" if Sport.MATCHES_PER_WEEK == 14 else ("fourteen" if Sport.MATCHES_PER_WEEK == 15 else ("fifteen" if Sport.MATCHES_PER_WEEK == 16 else ("sixteen" if Sport.MATCHES_PER_WEEK == 17 else ("seventeen" if Sport.MATCHES_PER_WEEK == 18 else ("eighteen" if Sport.MATCHES_PER_WEEK == 19 else ("nineteen" if Sport.MATCHES_PER_WEEK == 20 else ("twenty" if Sport.MATCHES_PER_WEEK == 21 else "twenty-one")))))))))))
 		training_help.text = "After the week, every %s player gains +1 %s, capped at %d. All %d clubs drill every week. The other %s matches are recorded with yours." % [
 			Sport.PLAYER_CLUB, Sport.STAT_LABEL[training], Sport.STAT_CAP, Sport.CLUB_COUNT, other_word,
 		]
-	opponent_label.text = _opponent_blurb()
+	if rebuild_season_view:
+		opponent_label.text = _opponent_blurb()
 
 
 func _lineup_bits(roster: Array, indices: Array) -> String:
@@ -881,7 +1007,7 @@ func _opponent_blurb() -> String:
 	var card: Dictionary = series.fixture()
 	if bool(card.get("is_bye", false)):
 		var bye_lines: Array = []
-		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else "sixteen")))))
+		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else ("sixteen" if Sport.MATCHES_PER_WEEK == 16 else ("seventeen" if Sport.MATCHES_PER_WEEK == 17 else ("eighteen" if Sport.MATCHES_PER_WEEK == 18 else ("nineteen" if Sport.MATCHES_PER_WEEK == 19 else ("twenty" if Sport.MATCHES_PER_WEEK == 20 else ("twenty-one" if Sport.MATCHES_PER_WEEK == 21 else "twenty-two")))))))))))
 		bye_lines.append("Bye. There is no match to watch. The other %s matches are recorded. No match is recorded for %s." % [bye_word, str(card["bye_club"])])
 		for other in series.other_fixtures():
 			bye_lines.append(_other_fixture_line(other, int(series.week)))
@@ -1210,7 +1336,7 @@ func _result_text(played: Dictionary) -> String:
 		])
 		lines.append(_series_follow(played))
 	elif str(played.get("player_result", "")) == "bye":
-		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else "sixteen")))))
+		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else ("sixteen" if Sport.MATCHES_PER_WEEK == 16 else ("seventeen" if Sport.MATCHES_PER_WEEK == 17 else ("eighteen" if Sport.MATCHES_PER_WEEK == 18 else ("nineteen" if Sport.MATCHES_PER_WEEK == 19 else ("twenty" if Sport.MATCHES_PER_WEEK == 20 else ("twenty-one" if Sport.MATCHES_PER_WEEK == 21 else "twenty-two")))))))))))
 		lines.append("Bye. There is no match to watch. The other %s matches are recorded. No match is recorded for %s." % [bye_word, str(played.get("bye_club", ""))])
 		if played.has("other_matches"):
 			for other in played["other_matches"]:
@@ -1440,6 +1566,30 @@ func _club_color(club: String) -> Color:
 		return COL_THIRTY_SECOND
 	if Sport.CLUB_NAMES.size() > 32 and club == str(Sport.CLUB_NAMES[32]):
 		return COL_THIRTY_THIRD
+	if Sport.CLUB_NAMES.size() > 33 and club == str(Sport.CLUB_NAMES[33]):
+		return COL_THIRTY_FOURTH
+	if Sport.CLUB_NAMES.size() > 34 and club == str(Sport.CLUB_NAMES[34]):
+		return COL_THIRTY_FIFTH
+	if Sport.CLUB_NAMES.size() > 35 and club == str(Sport.CLUB_NAMES[35]):
+		return COL_THIRTY_SIXTH
+	if Sport.CLUB_NAMES.size() > 36 and club == str(Sport.CLUB_NAMES[36]):
+		return COL_THIRTY_SEVENTH
+	if Sport.CLUB_NAMES.size() > 37 and club == str(Sport.CLUB_NAMES[37]):
+		return COL_THIRTY_EIGHTH
+	if Sport.CLUB_NAMES.size() > 38 and club == str(Sport.CLUB_NAMES[38]):
+		return COL_THIRTY_NINTH
+	if Sport.CLUB_NAMES.size() > 39 and club == str(Sport.CLUB_NAMES[39]):
+		return COL_FORTIETH
+	if Sport.CLUB_NAMES.size() > 40 and club == str(Sport.CLUB_NAMES[40]):
+		return COL_FORTY_FIRST
+	if Sport.CLUB_NAMES.size() > 41 and club == str(Sport.CLUB_NAMES[41]):
+		return COL_FORTY_SECOND
+	if Sport.CLUB_NAMES.size() > 42 and club == str(Sport.CLUB_NAMES[42]):
+		return COL_FORTY_THIRD
+	if Sport.CLUB_NAMES.size() > 43 and club == str(Sport.CLUB_NAMES[43]):
+		return COL_FORTY_FOURTH
+	if Sport.CLUB_NAMES.size() > 44 and club == str(Sport.CLUB_NAMES[44]):
+		return COL_FORTY_FIFTH
 	return COL_MUTED
 
 
