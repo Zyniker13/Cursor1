@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Seventy-five wings of the closed museum. Each solution is a list of actions the rules
+## Seventy-six wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -207,6 +207,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 440
 	elif wing == "Alpaca Wing":
 		wing_number = number - 446
+	elif wing == "Cashmere Wing":
+		wing_number = number - 452
 	return {
 		"number": number,
 		"wing": wing,
@@ -311,6 +313,7 @@ static func _all() -> Array:
 	puzzles.append_array(_marocain_wing())
 	puzzles.append_array(_delaine_wing())
 	puzzles.append_array(_alpaca_wing())
+	puzzles.append_array(_cashmere_wing())
 	return puzzles
 
 
@@ -8723,5 +8726,118 @@ static func _alpaca_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Alpaca Wing"
+		),
+	]
+
+static func _cashmere_wing() -> Array:
+	return [
+		_puzzle(
+			453,
+			"The Dark Cashmere",
+			"This room is about the rule that the cashmere starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gn.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Cashmere Wing"
+		),
+		_puzzle(
+			454,
+			"The Hidden Cashmere",
+			"This room is about the rule that the guard does not see a lit tile through the dark cashmere.",
+			PackedStringArray([
+				"#########",
+				"#Gn.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..n....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Cashmere Wing"
+		),
+		_puzzle(
+			455,
+			"The Passed Pashmina",
+			"This room is about the rule that a second lamp's light passes through the dark cashmere.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gn.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Cashmere Wing"
+		),
+		_puzzle(
+			456,
+			"The Open Cashmere",
+			"This room is about the rule that a guard can enter the dark cashmere.",
+			PackedStringArray([
+				"##########",
+				"#Gn.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Cashmere Wing"
+		),
+		_puzzle(
+			457,
+			"The Pashmina Step",
+			"This room is about the rule that the early step onto the dark cashmere succeeds and the cashmere lights.",
+			PackedStringArray([
+				"#########",
+				"#Gn.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Cashmere Wing"
+		),
+		_puzzle(
+			458,
+			"The Last Cashmere",
+			"This room is about the rule that the leaving step succeeds, a dark cashmere stays dark, and a lit cashmere goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gn.....#",
+				"#..#....#",
+				"#.nGS...#",
+				"#X......#",
+				"#.n.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Cashmere Wing"
 		),
 	]
