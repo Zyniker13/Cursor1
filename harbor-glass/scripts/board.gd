@@ -411,6 +411,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_closer(at, rot)
 		"voussoir":
 			_draw_voussoir(at, rot)
+		"heptfoil":
+			_draw_heptfoil(at, rot)
 		"sexfoil":
 			_draw_sexfoil(at, rot)
 		"cinquefoil":
@@ -2861,6 +2863,52 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_heptfoil(at: Vector2i, rot: int) -> void:
+	# A raised heptfoil.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.heptfoil_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var petal_a: Array[Vector2] = [Vector2(0, -0.05), Vector2(-0.04, -0.16), Vector2(0, -0.28), Vector2(0.04, -0.16)]
+	var petal_b: Array[Vector2] = [Vector2(0.045, -0.03), Vector2(0.12, -0.12), Vector2(0.20, -0.16), Vector2(0.11, -0.02)]
+	var petal_c: Array[Vector2] = [Vector2(0.05, 0.02), Vector2(0.16, 0.02), Vector2(0.24, 0.08), Vector2(0.12, 0.09)]
+	var petal_d: Array[Vector2] = [Vector2(0.02, 0.05), Vector2(0.08, 0.14), Vector2(0.06, 0.26), Vector2(-0.01, 0.14)]
+	var petal_e: Array[Vector2] = [Vector2(-0.02, 0.05), Vector2(-0.01, 0.14), Vector2(-0.10, 0.24), Vector2(-0.10, 0.12)]
+	var petal_f: Array[Vector2] = [Vector2(-0.05, 0.02), Vector2(-0.14, 0.08), Vector2(-0.24, 0.04), Vector2(-0.14, -0.01)]
+	var petal_g: Array[Vector2] = [Vector2(-0.045, -0.03), Vector2(-0.12, -0.02), Vector2(-0.20, -0.12), Vector2(-0.10, -0.12)]
+	var hub: Array[Vector2] = [Vector2(0, -0.06), Vector2(0.05, -0.03), Vector2(0.055, 0.02), Vector2(0.02, 0.055), Vector2(-0.03, 0.05), Vector2(-0.055, 0.01), Vector2(-0.04, -0.04)]
+	var petals: Array = [petal_a, petal_b, petal_c, petal_d, petal_e, petal_f, petal_g]
+	for petal_i in petals.size():
+		var petal: Array[Vector2] = petals[petal_i]
+		for i in petal.size():
+			var a: Vector2 = petal[i]
+			var b: Vector2 = petal[(i + 1) % petal.size()]
+			draw_line(center + a * cell, center + b * cell, mark, 2.0)
+	for i in hub.size():
+		var c: Vector2 = hub[i]
+		var d: Vector2 = hub[(i + 1) % hub.size()]
+		draw_line(center + c * cell, center + d * cell, mark, 2.0)
+	_heptfoil_tick(center, facing, mark)
+	if flooded:
+		_heptfoil_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_heptfoil_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_heptfoil_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _heptfoil_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.UP
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.32, center + outward * cell * 0.40, mark, 2.0)
 
 func _draw_sexfoil(at: Vector2i, rot: int) -> void:
 	# A raised sexfoil.
