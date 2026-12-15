@@ -1043,6 +1043,20 @@ extends RefCounted
 ## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
 ## (6,11) stays the branch. (120,15) stays wall.
 ## The survey stays 269 oil because no legal close lowers it.
+## The stereobate keeps that walk. (120,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (120,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 271 oil. Closing (7,11) surveys at 269
+## and stretches the path to 67 steps, so (7,11) stays open.
+## It is the only close that lowers the survey, and no close keeps 19 steps while lowering it.
+## (1,11) stays a crack, so the spur stops at (2,11).
+## (25,3) stays a crack. North is a wall and south is a crack, so the top run cannot end there.
+## No open corridor touches the peristalith ring that is not already on it.
+## The paid ring stays the peristalith ring, 44 cells, ending at (24,3).
+## It is also the clava ring, the souterrain ring, the leacht ring, the fulacht ring, the carnedd ring, the henge ring, the dysse ring, the gallan ring, the sarsen ring, the tolmen ring, the talayot ring, the naveta ring, the broch ring, the nuraghe ring, the tholos ring, the allee ring, the mastaba ring, the dromos ring, the stomion ring, the bothros ring, the stela ring, the baetyl ring, the betyl ring, the cippus ring, the peulvan ring, the galgal ring, the tertre ring, the recumbent ring, the avenue ring, the obelisk ring, the ziggurat ring, the favissa ring, the heroon ring, the naos ring, the serdab ring, the temenos ring, the crepidoma ring, and the stylobate ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (121,15) stays wall.
+## The survey stays 271 oil because no legal close lowers it.
 ## A census is accepted only when every corridor and hazard is marked truly
 ## and no tile is marked as something it is not.
 
@@ -1056,7 +1070,7 @@ const HAZARD_VALUE := 8
 const LOOP_VALUE := 15
 
 const TOWN_LINE := "Arrows turn and step, Q and E strafe, M marks the tile you face, and Space waits out the warden's swing."
-const RATE_CARD := "A true corridor pays 3. A true hazard pays 8. The cellar's east square, the cistern ring, the cloister walk, the crypt ring, the ossuary ring, the reliquary ring, the undercroft ring, the well ring, the scriptorium ring, the binding ring, the chart room ring, the bell loft ring, the clock room ring, the font ring, the apse ring, the choir ring, the rood ring, the crossing ring, the transept ring, the ambulatory ring, the chevet ring, the retrochoir ring, the lady chapel ring, the feretory ring, the chantry ring, the sacristy ring, the pyx ring, the aumbry ring, the piscina ring, the sedilia ring, the credence ring, the reredos ring, the predella ring, the dossal ring, the retable ring, the tester ring, the riddel ring, the frontal ring, the pall ring, the herse ring, the catafalque ring, the bier ring, the cerecloth ring, the hearse ring, the shroud ring, the pyre ring, the cenotaph ring, the winding ring, the charnel ring, the sepulchre ring, the vault ring, the cairn ring, the columbarium ring, the loculus ring, the arcosolium ring, the cubiculum ring, the hypogeum ring, the catacomb ring, the mausoleum ring, the tumulus ring, the barrow ring, the dolmen ring, the cromlech ring, the menhir ring, the trilithon ring, the monolith ring, the orthostat ring, the cist ring, the kistvaen ring, the peristalith ring, the gallerygrave ring, the passagegrave ring, the longbarrow ring, the courtcairn ring, the wedgegrave ring, the portaltomb ring, the hunebed ring, the chamberedcairn ring, the stalledcairn ring, the heelcairn ring, the ringcairn ring, the boulderburial ring, the entrancegrave ring, the courtgrave ring, the quoit ring, the clava ring, the souterrain ring, the leacht ring, the fulacht ring, the carnedd ring, the henge ring, the dysse ring, the gallan ring, the sarsen ring, the tolmen ring, the talayot ring, the naveta ring, the broch ring, the nuraghe ring, the tholos ring, the allee ring, the mastaba ring, the dromos ring, the stomion ring, the bothros ring, the stela ring, the baetyl ring, the betyl ring, the cippus ring, the peulvan ring, the galgal ring, the tertre ring, the recumbent ring, the avenue ring, the obelisk ring, the ziggurat ring, the favissa ring, the heroon ring, the naos ring, the serdab ring, the temenos ring, the crepidoma ring, and the stylobate ring each pay 15 only when every tile of that ring is marked corridor. A false mark pays nothing."
+const RATE_CARD := "A true corridor pays 3. A true hazard pays 8. The cellar's east square, the cistern ring, the cloister walk, the crypt ring, the ossuary ring, the reliquary ring, the undercroft ring, the well ring, the scriptorium ring, the binding ring, the chart room ring, the bell loft ring, the clock room ring, the font ring, the apse ring, the choir ring, the rood ring, the crossing ring, the transept ring, the ambulatory ring, the chevet ring, the retrochoir ring, the lady chapel ring, the feretory ring, the chantry ring, the sacristy ring, the pyx ring, the aumbry ring, the piscina ring, the sedilia ring, the credence ring, the reredos ring, the predella ring, the dossal ring, the retable ring, the tester ring, the riddel ring, the frontal ring, the pall ring, the herse ring, the catafalque ring, the bier ring, the cerecloth ring, the hearse ring, the shroud ring, the pyre ring, the cenotaph ring, the winding ring, the charnel ring, the sepulchre ring, the vault ring, the cairn ring, the columbarium ring, the loculus ring, the arcosolium ring, the cubiculum ring, the hypogeum ring, the catacomb ring, the mausoleum ring, the tumulus ring, the barrow ring, the dolmen ring, the cromlech ring, the menhir ring, the trilithon ring, the monolith ring, the orthostat ring, the cist ring, the kistvaen ring, the peristalith ring, the gallerygrave ring, the passagegrave ring, the longbarrow ring, the courtcairn ring, the wedgegrave ring, the portaltomb ring, the hunebed ring, the chamberedcairn ring, the stalledcairn ring, the heelcairn ring, the ringcairn ring, the boulderburial ring, the entrancegrave ring, the courtgrave ring, the quoit ring, the clava ring, the souterrain ring, the leacht ring, the fulacht ring, the carnedd ring, the henge ring, the dysse ring, the gallan ring, the sarsen ring, the tolmen ring, the talayot ring, the naveta ring, the broch ring, the nuraghe ring, the tholos ring, the allee ring, the mastaba ring, the dromos ring, the stomion ring, the bothros ring, the stela ring, the baetyl ring, the betyl ring, the cippus ring, the peulvan ring, the galgal ring, the tertre ring, the recumbent ring, the avenue ring, the obelisk ring, the ziggurat ring, the favissa ring, the heroon ring, the naos ring, the serdab ring, the temenos ring, the crepidoma ring, the stylobate ring, and the stereobate ring each pay 15 only when every tile of that ring is marked corridor. A false mark pays nothing."
 
 const CELLAR_RECORD := "Record every corridor, both hazard cracks, and the east square."
 const CISTERN_RECORD := "Record every corridor, the three seep cracks, and the cistern ring around the pit."
@@ -1120,6 +1134,7 @@ const MAUSOLEUM_RECORD := "Record every corridor, the fifty-eight mausoleum crac
 const TUMULUS_RECORD := "Record every corridor, the fifty-nine tumulus cracks, and the ring around the tumulus."
 const BARROW_RECORD := "Record every corridor, the sixty barrow cracks, and the ring around the barrow."
 const DOLMEN_RECORD := "Record every corridor, the sixty-one dolmen cracks, and the ring around the dolmen."
+const STEREOBATE_RECORD := "Record every corridor, the one hundred twenty-three stereobate cracks, and the ring around the stereobate."
 const STYLOBATE_RECORD := "Record every corridor, the one hundred twenty-two stylobate cracks, and the ring around the stylobate."
 const CREPIDOMA_RECORD := "Record every corridor, the one hundred twenty-one crepidoma cracks, and the ring around the crepidoma."
 const TEMENOS_RECORD := "Record every corridor, the one hundred twenty temenos cracks, and the ring around the temenos."
@@ -3189,6 +3204,28 @@ const DOLMEN_ROWS: PackedStringArray = [
 ]
 
 
+const STEREOBATE_ROWS: PackedStringArray = [
+	"###############################################################################################################################",
+	"#S#############################################################################################################################",
+	"#.#############################################################################################################################",
+	"#H####...................H#####################################################################################################",
+	"#.####.ÃÃÃÃÃÃÃÃÃÃÃÃÃÃ####H#####################################################################################################",
+	"#H####.ÃÃÃÃÃÃÃÃÃÃÃÃÃÃ####H#####################################################################################################",
+	"#.####.ÃÃÃÃÃÃÃÃÃÃÃÃÃÃ####H#####################################################################################################",
+	"#H####.ÃÃÃÃÃÃÃÃÃÃÃÃÃÃ####H#####################################################################################################",
+	"#.####.ÃÃÃÃÃÃÃÃÃÃÃÃÃÃ####H#####################################################################################################",
+	"#H####.ÃÃÃÃÃÃÃÃÃÃÃÃÃÃ####H#####################################################################################################",
+	"#.####.##################H#####################################################################################################",
+	"#H........L.........#####H#####################################################################################################",
+	"#########E#########H.....H#####################################################################################################",
+	"#########################H#####################################################################################################",
+	"#########################H#####################################################################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#############################################################################################",
+	"###############################################################################################################################",
+	"###############################################################################################################################",
+	"###############################################################################################################################",
+	"###############################################################################################################################"]
 const STYLOBATE_ROWS: PackedStringArray = [
 	"##############################################################################################################################",
 	"#S############################################################################################################################",
@@ -4640,7 +4677,7 @@ static var _floor_list: Array = []
 
 static func floors() -> Array:
 	if _floor_list.is_empty():
-		_floor_list = [_make_cellar(), _make_cistern(), _make_cloister(), _make_crypt(), _make_ossuary(), _make_reliquary(), _make_undercroft(), _make_wellhouse(), _make_scriptorium(), _make_binding(), _make_chartroom(), _make_bellloft(), _make_clockroom(), _make_font(), _make_apse(), _make_choir(), _make_rood(), _make_crossing(), _make_transept(), _make_ambulatory(), _make_chevet(), _make_retrochoir(), _make_ladychapel(), _make_feretory(), _make_chantry(), _make_sacristy(), _make_pyx(), _make_aumbry(), _make_piscina(), _make_sedilia(), _make_credence(), _make_reredos(), _make_predella(), _make_dossal(), _make_retable(), _make_tester(), _make_riddel(), _make_frontal(), _make_pall(), _make_herse(), _make_catafalque(), _make_bier(), _make_cerecloth(), _make_hearse(), _make_shroud(), _make_pyre(), _make_cenotaph(), _make_winding(), _make_charnel(), _make_sepulchre(), _make_vault(), _make_cairn(), _make_columbarium(), _make_loculus(), _make_arcosolium(), _make_cubiculum(), _make_hypogeum(), _make_catacomb(), _make_mausoleum(), _make_tumulus(), _make_barrow(), _make_dolmen(), _make_cromlech(), _make_menhir(), _make_trilithon(), _make_monolith(), _make_orthostat(), _make_cist(), _make_kistvaen(), _make_peristalith(), _make_gallerygrave(), _make_passagegrave(), _make_longbarrow(), _make_courtcairn(), _make_wedgegrave(), _make_portaltomb(), _make_hunebed(), _make_chamberedcairn(), _make_stalledcairn(), _make_heelcairn(), _make_ringcairn(), _make_boulderburial(), _make_entrancegrave(), _make_courtgrave(), _make_quoit(), _make_clava(), _make_souterrain(), _make_leacht(), _make_fulacht(), _make_carnedd(), _make_henge(), _make_dysse(), _make_gallan(), _make_sarsen(), _make_tolmen(), _make_talayot(), _make_naveta(), _make_broch(), _make_nuraghe(), _make_tholos(), _make_allee(), _make_mastaba(), _make_dromos(), _make_stomion(), _make_bothros(), _make_stela(), _make_baetyl(), _make_betyl(), _make_cippus(), _make_peulvan(), _make_galgal(), _make_tertre(), _make_recumbent(), _make_avenue(), _make_obelisk(), _make_ziggurat(), _make_favissa(), _make_heroon(), _make_naos(), _make_serdab(), _make_temenos(), _make_crepidoma(), _make_stylobate()]
+		_floor_list = [_make_cellar(), _make_cistern(), _make_cloister(), _make_crypt(), _make_ossuary(), _make_reliquary(), _make_undercroft(), _make_wellhouse(), _make_scriptorium(), _make_binding(), _make_chartroom(), _make_bellloft(), _make_clockroom(), _make_font(), _make_apse(), _make_choir(), _make_rood(), _make_crossing(), _make_transept(), _make_ambulatory(), _make_chevet(), _make_retrochoir(), _make_ladychapel(), _make_feretory(), _make_chantry(), _make_sacristy(), _make_pyx(), _make_aumbry(), _make_piscina(), _make_sedilia(), _make_credence(), _make_reredos(), _make_predella(), _make_dossal(), _make_retable(), _make_tester(), _make_riddel(), _make_frontal(), _make_pall(), _make_herse(), _make_catafalque(), _make_bier(), _make_cerecloth(), _make_hearse(), _make_shroud(), _make_pyre(), _make_cenotaph(), _make_winding(), _make_charnel(), _make_sepulchre(), _make_vault(), _make_cairn(), _make_columbarium(), _make_loculus(), _make_arcosolium(), _make_cubiculum(), _make_hypogeum(), _make_catacomb(), _make_mausoleum(), _make_tumulus(), _make_barrow(), _make_dolmen(), _make_cromlech(), _make_menhir(), _make_trilithon(), _make_monolith(), _make_orthostat(), _make_cist(), _make_kistvaen(), _make_peristalith(), _make_gallerygrave(), _make_passagegrave(), _make_longbarrow(), _make_courtcairn(), _make_wedgegrave(), _make_portaltomb(), _make_hunebed(), _make_chamberedcairn(), _make_stalledcairn(), _make_heelcairn(), _make_ringcairn(), _make_boulderburial(), _make_entrancegrave(), _make_courtgrave(), _make_quoit(), _make_clava(), _make_souterrain(), _make_leacht(), _make_fulacht(), _make_carnedd(), _make_henge(), _make_dysse(), _make_gallan(), _make_sarsen(), _make_tolmen(), _make_talayot(), _make_naveta(), _make_broch(), _make_nuraghe(), _make_tholos(), _make_allee(), _make_mastaba(), _make_dromos(), _make_stomion(), _make_bothros(), _make_stela(), _make_baetyl(), _make_betyl(), _make_cippus(), _make_peulvan(), _make_galgal(), _make_tertre(), _make_recumbent(), _make_avenue(), _make_obelisk(), _make_ziggurat(), _make_favissa(), _make_heroon(), _make_naos(), _make_serdab(), _make_temenos(), _make_crepidoma(), _make_stylobate(), _make_stereobate()]
 	return _floor_list
 
 
@@ -6065,6 +6102,41 @@ static func _make_dolmen() -> Floor:
 	floor.loop = ring
 	floor.record = DOLMEN_RECORD
 	return floor
+
+static func _make_stereobate() -> Floor:
+	var floor := Floor.new()
+	floor.id = "stereobate"
+	floor.title = "The Stereobate"
+	floor.rows = STEREOBATE_ROWS
+	floor.loop_name = "Stereobate ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = STEREOBATE_RECORD
+	return floor
+
 
 static func _make_stylobate() -> Floor:
 	var floor := Floor.new()
@@ -8817,6 +8889,8 @@ static func ahead_line(state: RunState) -> String:
 				return "Ahead: the crepidoma. It inks as a wall."
 			if glyph_at(n, plan) == "Â":
 				return "Ahead: the stylobate. It inks as a wall."
+			if glyph_at(n, plan) == "Ã":
+				return "Ahead: the stereobate. It inks as a wall."
 			return "Ahead: wall."
 		Tile.HAZARD:
 			if plan != null and plan.id == "cistern":
@@ -9063,6 +9137,8 @@ static func ahead_line(state: RunState) -> String:
 				return "Ahead: a crepidoma crack. Stepping inks it and costs no extra oil."
 			if plan != null and plan.id == "stylobate":
 				return "Ahead: a stylobate crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "stereobate":
+				return "Ahead: a stereobate crack. Stepping inks it and costs no extra oil."
 			return "Ahead: a hazard crack. Stepping inks it and costs no extra oil."
 		Tile.LIFT:
 			return "Ahead: the lift. Stepping on carries the sheet out."
@@ -9380,6 +9456,8 @@ static func step(state: RunState, dir: Vector2i) -> Dictionary:
 				return _pack(state, false, false, false, 0, true, "You tap the crepidoma and ink it if the square was blank.")
 			if glyph_at(target, plan) == "Â":
 				return _pack(state, false, false, false, 0, true, "You tap the stylobate and ink it if the square was blank.")
+			if glyph_at(target, plan) == "Ã":
+				return _pack(state, false, false, false, 0, true, "You tap the stereobate and ink it if the square was blank.")
 			return _pack(state, false, false, false, 0, true, "You tap a wall and ink it if the square was blank.")
 		if target == enemy_pos(plan):
 			return _pack(state, false, false, false, 0, true, "The warden occupies that tile.")
@@ -9645,6 +9723,8 @@ static func step(state: RunState, dir: Vector2i) -> Dictionary:
 			message = "You cross a crepidoma crack. It is inked if the square was blank."
 		elif plan != null and plan.id == "stylobate":
 			message = "You cross a stylobate crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "stereobate":
+			message = "You cross a stereobate crack. It is inked if the square was blank."
 		else:
 			message = "You cross a hazard crack. It is inked if the square was blank."
 	return _pack(state, true, true, hit, MOVE_OIL + (HIT_OIL if hit else 0), false, message)
