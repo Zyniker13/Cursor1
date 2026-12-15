@@ -411,6 +411,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_closer(at, rot)
 		"voussoir":
 			_draw_voussoir(at, rot)
+		"quatrefoil":
+			_draw_quatrefoil(at, rot)
 		"medallion":
 			_draw_medallion(at, rot)
 		"boss":
@@ -2855,6 +2857,49 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_quatrefoil(at: Vector2i, rot: int) -> void:
+	# A raised quatrefoil.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.quatrefoil_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var petal_n: Array[Vector2] = [Vector2(0, -0.08), Vector2(-0.07, -0.16), Vector2(0, -0.24), Vector2(0.07, -0.16)]
+	var petal_e: Array[Vector2] = [Vector2(0.08, 0), Vector2(0.16, 0.07), Vector2(0.24, 0), Vector2(0.16, -0.07)]
+	var petal_s: Array[Vector2] = [Vector2(0, 0.08), Vector2(0.07, 0.16), Vector2(0, 0.24), Vector2(-0.07, 0.16)]
+	var petal_w: Array[Vector2] = [Vector2(-0.08, 0), Vector2(-0.16, -0.07), Vector2(-0.24, 0), Vector2(-0.16, 0.07)]
+	var hub: Array[Vector2] = [Vector2(0.05, 0), Vector2(0.035, 0.035), Vector2(0, 0.05), Vector2(-0.035, 0.035), Vector2(-0.05, 0), Vector2(-0.035, -0.035), Vector2(0, -0.05), Vector2(0.035, -0.035)]
+	var petals: Array = [petal_n, petal_e, petal_s, petal_w]
+	for petal_i in petals.size():
+		var petal: Array[Vector2] = petals[petal_i]
+		for i in petal.size():
+			var a: Vector2 = petal[i]
+			var b: Vector2 = petal[(i + 1) % petal.size()]
+			draw_line(center + a * cell, center + b * cell, mark, 2.0)
+	for i in hub.size():
+		var c: Vector2 = hub[i]
+		var d: Vector2 = hub[(i + 1) % hub.size()]
+		draw_line(center + c * cell, center + d * cell, mark, 2.0)
+	_quatrefoil_tick(center, facing, mark)
+	if flooded:
+		_quatrefoil_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_quatrefoil_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_quatrefoil_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _quatrefoil_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.LEFT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.30, center + outward * cell * 0.38, mark, 2.0)
 
 func _draw_medallion(at: Vector2i, rot: int) -> void:
 	# A raised medallion.
