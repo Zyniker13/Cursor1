@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Seventy-one wings of the closed museum. Each solution is a list of actions the rules
+## Seventy-two wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -199,6 +199,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 416
 	elif wing == "Radzimir Wing":
 		wing_number = number - 422
+	elif wing == "Peau Wing":
+		wing_number = number - 428
 	return {
 		"number": number,
 		"wing": wing,
@@ -299,6 +301,7 @@ static func _all() -> Array:
 	puzzles.append_array(_bombazine_wing())
 	puzzles.append_array(_tussah_wing())
 	puzzles.append_array(_radzimir_wing())
+	puzzles.append_array(_peau_wing())
 	return puzzles
 
 
@@ -8259,5 +8262,118 @@ static func _radzimir_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Radzimir Wing"
+		),
+	]
+
+static func _peau_wing() -> Array:
+	return [
+		_puzzle(
+			429,
+			"The Dark Peau",
+			"This room is about the rule that the peau starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gh.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Peau Wing"
+		),
+		_puzzle(
+			430,
+			"The Hidden Peau",
+			"This room is about the rule that the guard does not see a lit tile through the dark peau.",
+			PackedStringArray([
+				"#########",
+				"#Gh.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..h....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Peau Wing"
+		),
+		_puzzle(
+			431,
+			"The Passed Soie",
+			"This room is about the rule that a second lamp's light passes through the dark peau.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gh.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Peau Wing"
+		),
+		_puzzle(
+			432,
+			"The Open Peau",
+			"This room is about the rule that a guard can enter the dark peau.",
+			PackedStringArray([
+				"##########",
+				"#Gh.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Peau Wing"
+		),
+		_puzzle(
+			433,
+			"The Soie Step",
+			"This room is about the rule that the early step onto the dark peau succeeds and the peau lights.",
+			PackedStringArray([
+				"#########",
+				"#Gh.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Peau Wing"
+		),
+		_puzzle(
+			434,
+			"The Last Peau",
+			"This room is about the rule that the leaving step succeeds, a dark peau stays dark, and a lit peau goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gh.....#",
+				"#..#....#",
+				"#.hGS...#",
+				"#X......#",
+				"#.h.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Peau Wing"
 		),
 	]
