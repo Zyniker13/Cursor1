@@ -7,8 +7,8 @@ const Sim = preload("res://scripts/sim.gd")
 
 const CELL := 42.0
 const MAP_ORIGIN := Vector2(20, 58)
-const PANEL_POS := Vector2(3085, 12)
-const PANEL_SIZE := Vector2(3257, 2531)
+const PANEL_POS := Vector2(3165, 12)
+const PANEL_SIZE := Vector2(3347, 2573)
 
 const SAND := Color("f3e4c4")
 const SHORE := Color("e7d3a4")
@@ -110,7 +110,7 @@ func _draw() -> void:
 	if sim != null and beat == Sim.DRY and not sim.is_over():
 		opening = ticks_left > Sim.DRY_TICK - Sim.TICK_HZ * 3
 	# The cart beat is clear weather. Rain shows for the season changes and the end.
-	if sim != null and beat != Sim.CART and beat != Sim.SHIPPING and beat != Sim.MARKET and beat != Sim.YARDING and beat != Sim.BUNKING and beat != Sim.LOFTING and beat != Sim.GATING and beat != Sim.WAGING and beat != Sim.RELIEVING and beat != Sim.WATCHING and beat != Sim.LAMPING and beat != Sim.BELLING and beat != Sim.HORNING and beat != Sim.FLAGGING and beat != Sim.BANNERING and beat != Sim.PENNANTING and beat != Sim.STANDARDING and beat != Sim.JACKING and beat != Sim.ENSIGNING and beat != Sim.BURGEEING and beat != Sim.CORNETING and beat != Sim.GUIDONING and beat != Sim.FANIONING and beat != Sim.PENNONING and beat != Sim.GONFALONING and beat != Sim.GOREING and beat != Sim.FLANCHING and beat != Sim.BORDUREING and beat != Sim.FLAUNCHING and beat != Sim.TRESSUREING and beat != Sim.ORLEING and beat != Sim.SALTIREING and beat != Sim.CHIEFING and beat != Sim.FESSING and beat != Sim.PILEING and beat != Sim.GYRONING and beat != Sim.PENNONCELING and beat != Sim.SWALLOWTAILING and beat != Sim.BANDEROLEING and beat != Sim.PAVILIONING and beat != Sim.BANNERETING and beat != Sim.COLOURING and beat != Sim.GONFANONING and beat != Sim.ANCIENTING and beat != Sim.WHEFTING and beat != Sim.PENDANTING and beat != Sim.BANNEROLING and beat != Sim.STREAMERING and beat != Sim.SIGNUMING and beat != Sim.LABARUMING and beat != Sim.VEXILLUMING and beat != Sim.ORIFLAMMING and (sim.is_over() or ticks_left < Sim.TICK_HZ * 3 or opening):
+	if sim != null and beat != Sim.CART and beat != Sim.SHIPPING and beat != Sim.MARKET and beat != Sim.YARDING and beat != Sim.BUNKING and beat != Sim.LOFTING and beat != Sim.GATING and beat != Sim.WAGING and beat != Sim.RELIEVING and beat != Sim.WATCHING and beat != Sim.LAMPING and beat != Sim.BELLING and beat != Sim.HORNING and beat != Sim.FLAGGING and beat != Sim.BANNERING and beat != Sim.PENNANTING and beat != Sim.STANDARDING and beat != Sim.JACKING and beat != Sim.ENSIGNING and beat != Sim.BURGEEING and beat != Sim.CORNETING and beat != Sim.GUIDONING and beat != Sim.FANIONING and beat != Sim.PENNONING and beat != Sim.GONFALONING and beat != Sim.GUSSETING and beat != Sim.GOREING and beat != Sim.FLANCHING and beat != Sim.BORDUREING and beat != Sim.FLAUNCHING and beat != Sim.TRESSUREING and beat != Sim.ORLEING and beat != Sim.SALTIREING and beat != Sim.CHIEFING and beat != Sim.FESSING and beat != Sim.PILEING and beat != Sim.GYRONING and beat != Sim.PENNONCELING and beat != Sim.SWALLOWTAILING and beat != Sim.BANDEROLEING and beat != Sim.PAVILIONING and beat != Sim.BANNERETING and beat != Sim.COLOURING and beat != Sim.GONFANONING and beat != Sim.ANCIENTING and beat != Sim.WHEFTING and beat != Sim.PENDANTING and beat != Sim.BANNEROLING and beat != Sim.STREAMERING and beat != Sim.SIGNUMING and beat != Sim.LABARUMING and beat != Sim.VEXILLUMING and beat != Sim.ORIFLAMMING and (sim.is_over() or ticks_left < Sim.TICK_HZ * 3 or opening):
 		_draw_rain(sim.is_over() or opening)
 
 
@@ -121,7 +121,10 @@ func _draw_bars() -> void:
 	var beat := int(sim.get_beat())
 	var span := Sim.RAIN_TICK
 	var rain_color := Color("2f7590")
-	if beat == Sim.GOREING:
+	if beat == Sim.GUSSETING:
+		span = Sim.GUSSET_TICK
+		rain_color = Color("1f4e79")
+	elif beat == Sim.GOREING:
 		span = Sim.GORE_TICK
 		rain_color = Color("8a4b1f")
 	elif beat == Sim.FLANCHING:
@@ -282,7 +285,10 @@ func _draw_bars() -> void:
 		rain_color = Color("c47a3a")
 	var rain_frac := clampf(float(sim.get_ticks_until_rain()) / float(maxi(span, 1)), 0.0, 1.0)
 	var quota_frac := clampf(float(sim.get_stored_salt()) / float(Sim.QUOTA), 0.0, 1.0)
-	if beat == Sim.GOREING:
+	if beat == Sim.GUSSETING:
+		var room := mini(int(sim.get_gore_gemeled()), int(Sim.GUSSET_CAP))
+		quota_frac = 0.0 if room <= 0 else clampf(float(sim.get_gusset_embattled()) / float(room), 0.0, 1.0)
+	elif beat == Sim.GOREING:
 		var room := mini(int(sim.get_flanch_cotised()), int(Sim.GORE_CAP))
 		quota_frac = 0.0 if room <= 0 else clampf(float(sim.get_gore_gemeled()) / float(room), 0.0, 1.0)
 	elif beat == Sim.FLANCHING:
@@ -517,6 +523,8 @@ func _draw_cell(x: int, y: int) -> void:
 			_draw_pennon(rect, sim.get_beat() >= Sim.PENNONING)
 		Sim.GONFALON:
 			_draw_gonfalon(rect, sim.get_beat() >= Sim.GONFALONING)
+		Sim.GUSSET:
+			_draw_gusset(rect, sim.get_beat() >= Sim.GUSSETING)
 		Sim.GORE:
 			_draw_gore(rect, sim.get_beat() >= Sim.GOREING)
 		Sim.FLANCH:
@@ -574,7 +582,7 @@ func _draw_cell(x: int, y: int) -> void:
 	if Vector2i(x, y) == Sim.ANTHILL:
 		_draw_anthill(rect)
 	var salt: Dictionary = sim.get_cell_salt(x, y)
-	_draw_salt(rect, int(salt["loose"]), int(salt["stacked"]), int(salt["covered"]), int(salt["crib"]), int(salt["ship"]), int(salt["stall"]), int(salt["yard"]), int(salt["bunk"]), int(salt["loft"]), int(salt["gate"]), int(salt["wage"]), int(salt["relief"]), int(salt["watch"]), int(salt["lamp"]), int(salt["bell"]), int(salt["horn"]), int(salt["flag"]), int(salt["banner"]), int(salt["pennant"]), int(salt["standard"]), int(salt["jack"]), int(salt["ensign"]), int(salt["burgee"]), int(salt["cornet"]), int(salt["guidon"]), int(salt["fanion"]), int(salt["pennon"]), int(salt["gonfalon"]), int(salt["oriflamme"]), int(salt["vexillum"]), int(salt["labarum"]), int(salt["signum"]), int(salt["streamer"]), int(salt["bannerol"]), int(salt["pendant"]), int(salt["wheft"]), int(salt["ancient"]), int(salt["gonfanon"]), int(salt["colour"]), int(salt["banneret"]), int(salt["pavilion"]), int(salt["banderole"]), int(salt["swallowtail"]), int(salt["pennoncel"]), int(salt["gyron"]), int(salt["pile"]), int(salt["fess"]), int(salt["chief"]), int(salt["saltire"]), int(salt["orle"]), int(salt["tressure"]), int(salt["flaunch"]), int(salt["bordure"]), int(salt["flanch"]), int(salt["gore"]))
+	_draw_salt(rect, int(salt["loose"]), int(salt["stacked"]), int(salt["covered"]), int(salt["crib"]), int(salt["ship"]), int(salt["stall"]), int(salt["yard"]), int(salt["bunk"]), int(salt["loft"]), int(salt["gate"]), int(salt["wage"]), int(salt["relief"]), int(salt["watch"]), int(salt["lamp"]), int(salt["bell"]), int(salt["horn"]), int(salt["flag"]), int(salt["banner"]), int(salt["pennant"]), int(salt["standard"]), int(salt["jack"]), int(salt["ensign"]), int(salt["burgee"]), int(salt["cornet"]), int(salt["guidon"]), int(salt["fanion"]), int(salt["pennon"]), int(salt["gonfalon"]), int(salt["oriflamme"]), int(salt["vexillum"]), int(salt["labarum"]), int(salt["signum"]), int(salt["streamer"]), int(salt["bannerol"]), int(salt["pendant"]), int(salt["wheft"]), int(salt["ancient"]), int(salt["gonfanon"]), int(salt["colour"]), int(salt["banneret"]), int(salt["pavilion"]), int(salt["banderole"]), int(salt["swallowtail"]), int(salt["pennoncel"]), int(salt["gyron"]), int(salt["pile"]), int(salt["fess"]), int(salt["chief"]), int(salt["saltire"]), int(salt["orle"]), int(salt["tressure"]), int(salt["flaunch"]), int(salt["bordure"]), int(salt["flanch"]), int(salt["gore"]), int(salt["gusset"]))
 
 
 func _draw_coast(rect: Rect2, dry: bool) -> void:
@@ -997,6 +1005,31 @@ func _draw_jack(rect: Rect2, open: bool) -> void:
 	draw_polyline(PackedVector2Array([
 		upper[0], upper[1], upper[2], lower[1], lower[0], upper[0],
 	]), edge, 1.5)
+
+
+func _draw_gusset(rect: Rect2, open: bool) -> void:
+	var wood := Color("1a1612") if open else Color("8a8178")
+	var cloth := Color("1f4e79") if open else Color("b7a48a")
+	var edge := Color("c5d8f0") if open else Color("8a8178")
+	var wash := Color(0.12, 0.31, 0.47, 0.22) if open else Color(0.35, 0.32, 0.28, 0.12)
+	draw_rect(rect, wash)
+	var left := rect.position.x
+	var top := rect.position.y
+	# One triangle cut from the lower hoist corner.
+	# Not the gore's two side triangles, not the flanch's straight side pieces,
+	# not the bordure's outer border, not the flaunch's curved flanks,
+	# not the tressure's double inner border, not the orle's single inner border,
+	# not the saltire's diagonal cross, not the chief's top band,
+	# not the fess's middle band, not the pile's triangular heap,
+	# and not the gyron's wedge.
+	var piece := PackedVector2Array([
+		Vector2(left + 4.0, top + 18.0),
+		Vector2(left + 4.0, top + 36.0),
+		Vector2(left + 24.0, top + 36.0),
+	])
+	draw_colored_polygon(piece, cloth)
+	draw_polyline(PackedVector2Array([piece[0], piece[1], piece[2], piece[0]]), edge, 1.5)
+	draw_rect(Rect2(Vector2(left + 28.0, top + 8.0), Vector2(6.0, 6.0)), wood)
 
 
 func _draw_gore(rect: Rect2, open: bool) -> void:
@@ -1790,7 +1823,7 @@ func _draw_anthill(rect: Rect2) -> void:
 	draw_circle(center + Vector2(1, 5), 3.0, Color("1a100c"))
 
 
-func _draw_salt(rect: Rect2, loose: int, stacked: int, covered: int, crib: int, ship: int, stall: int, yard: int, bunk: int, loft: int, gate: int, wage: int, relief: int, watch: int, lamp: int, bell: int, horn: int, flag: int, banner: int, pennant: int, standard: int, jack: int, ensign: int, burgee: int, cornet: int, guidon: int, fanion: int, pennon: int, gonfalon: int, oriflamme: int, vexillum: int, labarum: int, signum: int, streamer: int, bannerol: int, pendant: int, wheft: int, ancient: int, gonfanon: int, colour: int, banneret: int, pavilion: int, banderole: int, swallowtail: int, pennoncel: int, gyron: int, pile: int, fess: int, chief: int, saltire: int, orle: int, tressure: int, flaunch: int, bordure: int, flanch: int, gore: int) -> void:
+func _draw_salt(rect: Rect2, loose: int, stacked: int, covered: int, crib: int, ship: int, stall: int, yard: int, bunk: int, loft: int, gate: int, wage: int, relief: int, watch: int, lamp: int, bell: int, horn: int, flag: int, banner: int, pennant: int, standard: int, jack: int, ensign: int, burgee: int, cornet: int, guidon: int, fanion: int, pennon: int, gonfalon: int, oriflamme: int, vexillum: int, labarum: int, signum: int, streamer: int, bannerol: int, pendant: int, wheft: int, ancient: int, gonfanon: int, colour: int, banneret: int, pavilion: int, banderole: int, swallowtail: int, pennoncel: int, gyron: int, pile: int, fess: int, chief: int, saltire: int, orle: int, tressure: int, flaunch: int, bordure: int, flanch: int, gore: int, gusset: int) -> void:
 	for i in mini(loose, 4):
 		var col := i % 2
 		var row := int(i / 2)
@@ -1901,9 +1934,11 @@ func _draw_salt(rect: Rect2, loose: int, stacked: int, covered: int, crib: int, 
 		_diamond(rect.position + Vector2(12 + i * 10, rect.size.y - 12), 4.2, Color("4c9a72"))
 	for i in mini(gore, 3):
 		_diamond(rect.position + Vector2(12 + i * 10, rect.size.y - 12), 4.2, Color("d4894a"))
+	for i in mini(gusset, 3):
+		_diamond(rect.position + Vector2(12 + i * 10, rect.size.y - 12), 4.2, Color("5b7fbf"))
 	for i in mini(pennoncel, 3):
 		_diamond(rect.position + Vector2(12 + i * 10, rect.size.y - 12), 4.2, Color("8eb4d4"))
-	var total := loose + stacked + covered + crib + ship + stall + yard + bunk + loft + gate + wage + relief + watch + lamp + bell + horn + flag + banner + pennant + standard + jack + ensign + burgee + cornet + guidon + fanion + pennon + gonfalon + oriflamme + vexillum + labarum + signum + streamer + bannerol + pendant + wheft + ancient + gonfanon + colour + banneret + pavilion + banderole + swallowtail + pennoncel + gyron + pile + fess + chief + saltire + orle + tressure + flaunch + bordure + flanch + gore
+	var total := loose + stacked + covered + crib + ship + stall + yard + bunk + loft + gate + wage + relief + watch + lamp + bell + horn + flag + banner + pennant + standard + jack + ensign + burgee + cornet + guidon + fanion + pennon + gonfalon + oriflamme + vexillum + labarum + signum + streamer + bannerol + pendant + wheft + ancient + gonfanon + colour + banneret + pavilion + banderole + swallowtail + pennoncel + gyron + pile + fess + chief + saltire + orle + tressure + flaunch + bordure + flanch + gore + gusset
 	if total > 0:
 		var digits := str(total)
 		var badge := Rect2(rect.position + Vector2(2, 2), Vector2(6.0 + 7.0 * digits.length(), 13))
@@ -2003,7 +2038,7 @@ func _build_hud() -> void:
 	hud.add_child(rain_label)
 
 	var hint_a := _make_label("Drag to paint. Right-click erases. Arrows or WASD move the cursor.", 14, INK)
-	hint_a.position = Vector2(20, 2538)
+	hint_a.position = Vector2(20, 2580)
 	hint_a.size = Vector2(748, 22)
 	hud.add_child(hint_a)
 	# Font size and autowrap are set before the text. Otherwise the label caches
@@ -2011,18 +2046,18 @@ func _build_hud() -> void:
 	# this box, which pushes the last line under the side panel.
 	var hint_b := Label.new()
 	hint_b.name = "HintLine"
-	hint_b.position = Vector2(20, 2562)
+	hint_b.position = Vector2(20, 2604)
 	hint_b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint_b.add_theme_font_size_override("font_size", 14)
 	hint_b.add_theme_color_override("font_color", INK)
 	hint_b.clip_text = true
 	hint_b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint_b.custom_minimum_size = Vector2(3065, 88)
-	hint_b.text = "1 rake, 2 stack, 3 cover, 4 trail, 5 pan, 6 crib, 7 ship,\n8 stall, 9 yard, 0 bunk, B loft, C gate, E wage, F relief,\nG watch, H lamp, I bell, J horn, K flag, L banner,\nM pennant, N standard, O jack, P ensign, Q burgee, T cornet, U guidon, V fanion, X pennon, Y gonfalon, Z oriflamme, ; vexillum, ' labarum, , signum, . streamer, / bannerol, \\ pendant, [ wheft, ] ancient, { gonfanon, } colour, ` banneret, | pavilion, ~ banderole, ¥ swallowtail, § pennoncel, Esc gyron, Tab pile, Backtab fess, Backspace chief, Insert saltire, Delete orle, Pause tressure, Print flaunch, SysReq bordure, Clear flanch, Home gore. Space paints. R restarts."
-	hint_b.size = Vector2(3065, 100)
+	hint_b.custom_minimum_size = Vector2(3145, 88)
+	hint_b.text = "1 rake, 2 stack, 3 cover, 4 trail, 5 pan, 6 crib, 7 ship,\n8 stall, 9 yard, 0 bunk, B loft, C gate, E wage, F relief,\nG watch, H lamp, I bell, J horn, K flag, L banner,\nM pennant, N standard, O jack, P ensign, Q burgee, T cornet, U guidon, V fanion, X pennon, Y gonfalon, Z oriflamme, ; vexillum, ' labarum, , signum, . streamer, / bannerol, \\ pendant, [ wheft, ] ancient, { gonfanon, } colour, ` banneret, | pavilion, ~ banderole, ¥ swallowtail, § pennoncel, Esc gyron, Tab pile, Backtab fess, Backspace chief, Insert saltire, Delete orle, Pause tressure, Print flaunch, SysReq bordure, Clear flanch, Home gore, End gusset. Space paints. R restarts."
+	hint_b.size = Vector2(3145, 100)
 	hint_b.clip_contents = true
 	hud.add_child(hint_b)
-	hint_b.size = Vector2(3065, 100)
+	hint_b.size = Vector2(3145, 100)
 
 	var panel := PanelContainer.new()
 	panel.name = "Panel"
@@ -2047,7 +2082,7 @@ func _build_hud() -> void:
 
 	box.add_child(_make_label("BRINE MARK", 26, PAPER))
 	box.add_child(_make_label("Salt Coast", 16, GOLD))
-	var rules := _make_label("Paint the flats. Workers follow the mark under their feet and are not selectable.\nWet season: rake the shore, stack the loose salt, cover the stacks. The first rain banks covered salt and pulls the brine back. Dry season: shore rakes go idle. Paint pans and workers crystallize salt until the second rain. Then paint a crib. Workers move the banked salt into it. Then paint a ship. Workers load that crib onto it. Then paint a stall. Workers sell that cargo, one coin a unit. Then paint a yard. Workers bank those coins, one at a time. Then paint a bunk. Workers hire from those coins, one hundred a hire. Then paint a loft. Workers move those hires into it, one at a time. Then paint a gate. Workers let ten of those hires through, one at a time. Then paint a wage. Workers pay those hires from the yard, four coins a hire. Then paint a relief. Workers post six of the hires who were already paid, one at a time. Then paint a watch. Workers stand four of the hires who were already posted, one at a time. Then paint a lamp. Workers light three of the hires who were already stood, one at a time. Then paint a bell. Workers ring two of the hires who were already lit, one at a time. Then paint a horn. Workers sound one of the hires who were already rung, one at a time. Then paint a flag. Workers raise one of the hires who were already sounded, one at a time. Then paint a banner. Workers hoist one of the hires who were already raised, one at a time. Then paint a pennant. Workers fly one of the hires who were already hoisted, one at a time. Then paint a standard. Workers carry one of the hires who were already flown, one at a time. Then paint a jack. Workers show one of the hires who were already carried, one at a time. Then paint an ensign. Workers break one of the hires who were already shown, one at a time. Then paint a burgee. Workers strike one of the hires who were already broken, one at a time. Then paint a cornet. Workers dip one of the hires who were already struck, one at a time. Then paint a guidon. Workers salute one of the hires who were already dipped, one at a time. Then paint a fanion. Workers present one of the hires who were already saluted, one at a time. Then paint a pennon. Workers furl one of the hires who were already presented, one at a time. Then paint a gonfalon. Workers dip one of the hires who were already furled, one at a time. Then paint an oriflamme. Workers lower one of the hires who were already dipped, one at a time. Then paint a vexillum. Workers house one of the hires who were already lowered, one at a time. Then paint a labarum. Workers case one of the hires who were already housed, one at a time. Then paint a signum. Workers sleeve one of the hires who were already cased, one at a time. Then paint a streamer. Workers roll one of the hires who were already sleeved, one at a time. Then paint a bannerol. Workers bend one of the hires who were already rolled, one at a time. Then paint a pendant. Workers stop one of the hires who were already bent, one at a time. Then paint a wheft. Workers lace one of the hires who were already stopped, one at a time. Then paint an ancient. Workers tail one of the hires who were already laced, one at a time. Then paint a gonfanon. Workers hem one of the hires who were already tailed, one at a time. Then paint a colour. Workers fringe one of the hires who were already hemmed, one at a time. Then paint a banneret. Workers tassel one of the hires who were already fringed, one at a time. Then paint a pavilion. Workers tuft one of the hires who were already tasseled, one at a time. Then paint a banderole. Workers cord one of the hires who were already tufted, one at a time. Then paint a swallowtail. Workers braid one of the hires who were already corded, one at a time. Then paint a pennoncel. Workers crest one of the hires who were already braided, one at a time. Then paint a gyron. Workers plume one of the hires who were already crested, one at a time. Then paint a pile. Workers crown one of the hires who were already plumed, one at a time. Then paint a fess. Workers tip one of the hires who were already crowned, one at a time. Then paint a chief. Workers band one of the hires who were already tipped, one at a time. Then paint a saltire. Workers edge one of the hires who were already banded, one at a time. Then paint an orle. Workers wreathe one of the hires who were already edged, one at a time. Then paint a tressure. Workers fimbriate one of the hires who were already wreathed, one at a time. Then paint a flaunch. Workers charge one of the hires who were already fimbriated, one at a time. Then paint a bordure. Workers mantle one of the hires who were already charged, one at a time. Then paint a flanch. Workers cotise one of the hires who were already mantled, one at a time. Then paint a gore. Workers gemel one of the hires who were already cotised, one at a time. Trail is how they cross.", 13, PAPER)
+	var rules := _make_label("Paint the flats. Workers follow the mark under their feet and are not selectable.\nWet season: rake the shore, stack the loose salt, cover the stacks. The first rain banks covered salt and pulls the brine back. Dry season: shore rakes go idle. Paint pans and workers crystallize salt until the second rain. Then paint a crib. Workers move the banked salt into it. Then paint a ship. Workers load that crib onto it. Then paint a stall. Workers sell that cargo, one coin a unit. Then paint a yard. Workers bank those coins, one at a time. Then paint a bunk. Workers hire from those coins, one hundred a hire. Then paint a loft. Workers move those hires into it, one at a time. Then paint a gate. Workers let ten of those hires through, one at a time. Then paint a wage. Workers pay those hires from the yard, four coins a hire. Then paint a relief. Workers post six of the hires who were already paid, one at a time. Then paint a watch. Workers stand four of the hires who were already posted, one at a time. Then paint a lamp. Workers light three of the hires who were already stood, one at a time. Then paint a bell. Workers ring two of the hires who were already lit, one at a time. Then paint a horn. Workers sound one of the hires who were already rung, one at a time. Then paint a flag. Workers raise one of the hires who were already sounded, one at a time. Then paint a banner. Workers hoist one of the hires who were already raised, one at a time. Then paint a pennant. Workers fly one of the hires who were already hoisted, one at a time. Then paint a standard. Workers carry one of the hires who were already flown, one at a time. Then paint a jack. Workers show one of the hires who were already carried, one at a time. Then paint an ensign. Workers break one of the hires who were already shown, one at a time. Then paint a burgee. Workers strike one of the hires who were already broken, one at a time. Then paint a cornet. Workers dip one of the hires who were already struck, one at a time. Then paint a guidon. Workers salute one of the hires who were already dipped, one at a time. Then paint a fanion. Workers present one of the hires who were already saluted, one at a time. Then paint a pennon. Workers furl one of the hires who were already presented, one at a time. Then paint a gonfalon. Workers dip one of the hires who were already furled, one at a time. Then paint an oriflamme. Workers lower one of the hires who were already dipped, one at a time. Then paint a vexillum. Workers house one of the hires who were already lowered, one at a time. Then paint a labarum. Workers case one of the hires who were already housed, one at a time. Then paint a signum. Workers sleeve one of the hires who were already cased, one at a time. Then paint a streamer. Workers roll one of the hires who were already sleeved, one at a time. Then paint a bannerol. Workers bend one of the hires who were already rolled, one at a time. Then paint a pendant. Workers stop one of the hires who were already bent, one at a time. Then paint a wheft. Workers lace one of the hires who were already stopped, one at a time. Then paint an ancient. Workers tail one of the hires who were already laced, one at a time. Then paint a gonfanon. Workers hem one of the hires who were already tailed, one at a time. Then paint a colour. Workers fringe one of the hires who were already hemmed, one at a time. Then paint a banneret. Workers tassel one of the hires who were already fringed, one at a time. Then paint a pavilion. Workers tuft one of the hires who were already tasseled, one at a time. Then paint a banderole. Workers cord one of the hires who were already tufted, one at a time. Then paint a swallowtail. Workers braid one of the hires who were already corded, one at a time. Then paint a pennoncel. Workers crest one of the hires who were already braided, one at a time. Then paint a gyron. Workers plume one of the hires who were already crested, one at a time. Then paint a pile. Workers crown one of the hires who were already plumed, one at a time. Then paint a fess. Workers tip one of the hires who were already crowned, one at a time. Then paint a chief. Workers band one of the hires who were already tipped, one at a time. Then paint a saltire. Workers edge one of the hires who were already banded, one at a time. Then paint an orle. Workers wreathe one of the hires who were already edged, one at a time. Then paint a tressure. Workers fimbriate one of the hires who were already wreathed, one at a time. Then paint a flaunch. Workers charge one of the hires who were already fimbriated, one at a time. Then paint a bordure. Workers mantle one of the hires who were already charged, one at a time. Then paint a flanch. Workers cotise one of the hires who were already mantled, one at a time. Then paint a gore. Workers gemel one of the hires who were already cotised, one at a time. Then paint a gusset. Workers embattle one of the hires who were already gemeled, one at a time. Trail is how they cross.", 13, PAPER)
 	rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rules.custom_minimum_size = Vector2(430, 560)
 	rules.name = "RulesNote"
@@ -2136,6 +2171,7 @@ func _build_hud() -> void:
 		["SysReq  Bordure", Sim.BORDURE, Color("e8c9dd")],
 		["Clear  Flanch", Sim.FLANCH, Color("c6e8d6")],
 		["Home  Gore", Sim.GORE, Color("e8c4a2")],
+		["End  Gusset", Sim.GUSSET, Color("b7cbe6")],
 	]))
 
 	cursor_label = _make_label("", 14, PAPER)
@@ -2177,7 +2213,7 @@ func _button_row(specs: Array) -> HBoxContainer:
 		button.text = spec[0]
 		button.focus_mode = Control.FOCUS_NONE
 		var label := String(spec[0])
-		var min_w := 0 if label.contains("Gore") or label.contains("Flanch") or label.contains("Bordure") or label.contains("Flaunch") or label.contains("Tressure") or label.contains("Orle") or label.contains("Saltire") or label.contains("Chief") or label.contains("Fess") or label.contains("Pile") or label.contains("Gyron") or label.contains("Pennoncel") or label.contains("Swallowtail") or label.contains("Banderole") or label.contains("Pavilion") or label.contains("Banneret") or label.contains("Colour") or label.contains("Gonfanon") or label.contains("Ancient") or label.contains("Wheft") or label.contains("Pendant") or label.contains("Bannerol") or label.contains("Streamer") or label.contains("Signum") or label.contains("Labarum") or label.contains("Vexillum") or label.contains("Oriflamme") else 98 if label.contains("Gonfalon") else 88 if label.contains("Guidon") or label.contains("Fanion") or label.contains("Pennon") else 0
+		var min_w := 0 if label.contains("Gusset") or label.contains("Gore") or label.contains("Flanch") or label.contains("Bordure") or label.contains("Flaunch") or label.contains("Tressure") or label.contains("Orle") or label.contains("Saltire") or label.contains("Chief") or label.contains("Fess") or label.contains("Pile") or label.contains("Gyron") or label.contains("Pennoncel") or label.contains("Swallowtail") or label.contains("Banderole") or label.contains("Pavilion") or label.contains("Banneret") or label.contains("Colour") or label.contains("Gonfanon") or label.contains("Ancient") or label.contains("Wheft") or label.contains("Pendant") or label.contains("Bannerol") or label.contains("Streamer") or label.contains("Signum") or label.contains("Labarum") or label.contains("Vexillum") or label.contains("Oriflamme") else 98 if label.contains("Gonfalon") else 88 if label.contains("Guidon") or label.contains("Fanion") or label.contains("Pennon") else 0
 		button.custom_minimum_size = Vector2(min_w, 36)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var mode := int(spec[1])
@@ -2224,7 +2260,10 @@ func _refresh() -> void:
 		return
 	var seconds := 0.0
 	if sim.is_over():
-		if int(sim.get_gore_gemeled()) > 0:
+		if int(sim.get_gusset_embattled()) > 0:
+			rain_label.text = "The crew has embattled the gusset"
+			rain_label.add_theme_color_override("font_color", Color("1f4e79"))
+		elif int(sim.get_gore_gemeled()) > 0:
 			rain_label.text = "The crew has gemeled the gore"
 			rain_label.add_theme_color_override("font_color", Color("8a4b1f"))
 		elif int(sim.get_flanch_cotised()) > 0:
@@ -2388,7 +2427,10 @@ func _refresh() -> void:
 		if seconds < 0.0:
 			seconds = 0.0
 		var urgent := seconds < 10.0
-		if sim.get_beat() == Sim.GOREING:
+		if sim.get_beat() == Sim.GUSSETING:
+			rain_label.text = "Embattle the gusset. %.1fs" % seconds
+			rain_label.add_theme_color_override("font_color", Color("a33b2b") if urgent else Color("1f4e79"))
+		elif sim.get_beat() == Sim.GOREING:
 			rain_label.text = "Gemel the gore. %.1fs" % seconds
 			rain_label.add_theme_color_override("font_color", Color("a33b2b") if urgent else Color("8a4b1f"))
 		elif sim.get_beat() == Sim.FLANCHING:
@@ -2553,6 +2595,8 @@ func _refresh() -> void:
 	var season_name := "wet"
 	if sim.is_over():
 		season_name = "settled"
+	elif sim.get_beat() == Sim.GUSSETING:
+		season_name = "gusset"
 	elif sim.get_beat() == Sim.GOREING:
 		season_name = "gore"
 	elif sim.get_beat() == Sim.FLANCHING:
@@ -2663,7 +2707,11 @@ func _refresh() -> void:
 		season_name, sim.get_stored_salt(), Sim.QUOTA, sim.get_population(), Sim.POP_CAP,
 	]
 	covered_label.text = "Covered salt  %d / %d" % [sim.get_stored_salt(), Sim.QUOTA]
-	if sim.get_beat() == Sim.GOREING or (sim.is_over() and int(sim.get_gore_gemeled()) > 0):
+	if sim.get_beat() == Sim.GUSSETING or (sim.is_over() and int(sim.get_gusset_embattled()) > 0):
+		salt_label.text = "Loose %d    stacked %d    gore %d    embattled %d" % [
+			sim.get_loose_salt(), sim.get_stacked_salt(), sim.get_gore_left(), sim.get_gusset_embattled(),
+		]
+	elif sim.get_beat() == Sim.GOREING or (sim.is_over() and int(sim.get_gore_gemeled()) > 0):
 		salt_label.text = "Loose %d    stacked %d    flanch %d    gemeled %d" % [
 			sim.get_loose_salt(), sim.get_stacked_salt(), sim.get_flanch_left(), sim.get_gore_gemeled(),
 		]
@@ -2877,14 +2925,20 @@ func _refresh() -> void:
 		]
 	ants_label.text = "Ants %d / %d" % [sim.get_population(), Sim.POP_CAP]
 	mode_label.text = "Mark: %s" % _mode_name(current_mode)
-	if sim.get_beat() == Sim.GOREING and not sim.is_over():
+	if sim.get_beat() == Sim.GUSSETING and not sim.is_over():
+		season_label.text = "Gore %d. Embattled %d. Paint a gusset and workers embattle the hires." % [
+			sim.get_gore_left(), sim.get_gusset_embattled(),
+		]
+	elif sim.is_over() and int(sim.get_gusset_embattled()) > 0:
+		season_label.text = "Embattled %d on the gusset. Left %d on the gore." % [
+			sim.get_gusset_embattled(), sim.get_gore_left(),
+		]
+	elif sim.get_beat() == Sim.GOREING and not sim.is_over():
 		season_label.text = "Flanch %d. Gemeled %d. Paint a gore and workers gemel the hires." % [
 			sim.get_flanch_left(), sim.get_gore_gemeled(),
 		]
 	elif sim.is_over() and int(sim.get_gore_gemeled()) > 0:
-		season_label.text = "Gemeled %d on the gore. Left %d on the flanch." % [
-			sim.get_gore_gemeled(), sim.get_flanch_left(),
-		]
+		season_label.text = "The crew was not embattled. A gusset is where workers embattle them."
 	elif sim.get_beat() == Sim.FLANCHING and not sim.is_over():
 		season_label.text = "Bordure %d. Cotised %d. Paint a flanch and workers cotise the hires." % [
 			sim.get_bordure_left(), sim.get_flanch_cotised(),
@@ -3206,6 +3260,9 @@ func _refresh() -> void:
 		var won: bool = sim.get_stored_salt() >= Sim.QUOTA
 		summary_label.add_theme_color_override("font_color", Color("b7e2c2") if won else Color("ffb4a8"))
 		status_label.text = "Restart scenario to mark the flats again."
+	elif sim.get_beat() == Sim.GUSSETING:
+		summary_label.text = "The gore beat has ended. Paint a gusset. Workers embattle the hires who were already gemeled."
+		summary_label.add_theme_color_override("font_color", Color("f0d7b0"))
 	elif sim.get_beat() == Sim.GOREING:
 		summary_label.text = "The flanch beat has ended. Paint a gore. Workers gemel the hires who were already cotised."
 		summary_label.add_theme_color_override("font_color", Color("f0d7b0"))
@@ -3527,6 +3584,8 @@ func _on_key(keycode: Key) -> void:
 			_set_mode(Sim.FLANCH)
 		KEY_HOME:
 			_set_mode(Sim.GORE)
+		KEY_END:
+			_set_mode(Sim.GUSSET)
 		KEY_SPACE, KEY_ENTER, KEY_KP_ENTER:
 			_paint_cell(cursor.x, cursor.y, current_mode)
 		KEY_R:
@@ -3609,6 +3668,8 @@ func _mode_color(mode: int) -> Color:
 			return Color("8d7350")
 		Sim.GONFALON:
 			return Color("7a6848")
+		Sim.GUSSET:
+			return Color("1f4e79")
 		Sim.GORE:
 			return Color("8a4b1f")
 		Sim.FLANCH:
@@ -3729,6 +3790,8 @@ func _mode_name(mode: int) -> String:
 			return "Pennon"
 		Sim.GONFALON:
 			return "Gonfalon"
+		Sim.GUSSET:
+			return "Gusset"
 		Sim.GORE:
 			return "Gore"
 		Sim.FLANCH:
