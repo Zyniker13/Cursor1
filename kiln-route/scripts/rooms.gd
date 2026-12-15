@@ -136,7 +136,7 @@ extends RefCounted
 ## The bick is taught before a later room depends on it.
 ## The pritchel is taught before a later room depends on it.
 ## The mandrel is taught before a later room depends on it.
-## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking, and the upsetting, and the drawing, and the scarfing, and the shouldering, and the riveting, and the welding, and the brazing, and the soldering, and the tempering, and the annealing, and the normalizing, and the quenching, and the carburizing, and the nitriding, and the spheroidizing, and the austempering, and the martempering, and the cyaniding, and the carbonitriding, and the boriding, and the sherardizing, and the calorizing, and the chromizing, and the aluminizing, and the siliconizing, and the vanadizing, and the titanizing, and the niobizing, and the stannizing, and the zirconizing, and the manganizing, and the molybdenizing, and the phosphatizing, and the platinizing, and the palladizing, and the cobaltizing, and the boronizing, and the tantalizing, and the beryllizing, and the berylizing, and the iridizing, and the parkerizing, and the galvanizing, and the sulphidizing, and the ruthenizing, and the anodizing, and the oxidizing, and the graphitizing, and the austenitizing, and the homogenizing, and the cadmizing, and the selenizing, and the tellurizing, and the argentizing, and the aurizing, and the nickelizing, and the columbizing, and the hafnizing, and the rhenizing, and the indiumizing are taught before a later room depends on them.
+## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking, and the upsetting, and the drawing, and the scarfing, and the shouldering, and the riveting, and the welding, and the brazing, and the soldering, and the tempering, and the annealing, and the normalizing, and the quenching, and the carburizing, and the nitriding, and the spheroidizing, and the austempering, and the martempering, and the cyaniding, and the carbonitriding, and the boriding, and the sherardizing, and the calorizing, and the chromizing, and the aluminizing, and the siliconizing, and the vanadizing, and the titanizing, and the niobizing, and the stannizing, and the zirconizing, and the manganizing, and the molybdenizing, and the phosphatizing, and the platinizing, and the palladizing, and the cobaltizing, and the boronizing, and the tantalizing, and the beryllizing, and the berylizing, and the iridizing, and the parkerizing, and the galvanizing, and the sulphidizing, and the ruthenizing, and the anodizing, and the oxidizing, and the graphitizing, and the austenitizing, and the homogenizing, and the cadmizing, and the selenizing, and the tellurizing, and the argentizing, and the aurizing, and the nickelizing, and the columbizing, and the hafnizing, and the rhenizing, and the indiumizing, and the antimonizing are taught before a later room depends on them.
 ## Each solution is a full layout, not a delta from the initial pieces.
 ## Quotas are minimums inside SIM_TICKS.
 
@@ -1340,6 +1340,14 @@ static func all() -> Array:
 		indiumizing_scrap(),
 		indiumizing_bin(),
 		indiumizing_hold(),
+		antimonizing_step(),
+		still_antimonizing(),
+		seat_antimonizing(),
+		antimonizing_gate(),
+		two_antimonizings(),
+		antimonizing_scrap(),
+		antimonizing_bin(),
+		antimonizing_hold(),
 	]
 
 
@@ -42729,6 +42737,406 @@ static func indiumizing_hold() -> Dictionary:
 			piece(rules.Kind.INDIUMIZING, 5, 0, rules.Dir.SOUTH),
 			piece(rules.Kind.BELT, 5, 6, rules.Dir.SOUTH),
 			piece(rules.Kind.KILN, 5, 5, rules.Dir.SOUTH),
+		],
+	}
+
+
+
+static func antimonizing_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1017,
+		"name": "Antimonizing Step",
+		"blurb": "The first item arrives from ahead and leaves forward, through four sources, into a kiln. The plate leaves right, through four sources.",
+		"rule": "The first item is ore. It arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves right. Four cells directly right are only sources, so the plate steps through all four onto the plate bin. The tool faces west, so the ore goes west and the plate goes north. A scarfing steps through two sources on each path and does not take the third. A creaser steps through one source on each path and does not take the second. An anvil steps the ore through one forward source and does not step the plate. A sole does not step the ore through a forward source. A martempering sends the plate left, off the plate path. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + SHERARDIZING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(6, 5, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 1, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 5, [rules.Mat.INGOT]),
+			sink(7, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 6),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.ANTIMONIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.ANTIMONIZING, 7, 5, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 5, rules.Dir.WEST),
+		],
+	}
+
+
+static func still_antimonizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1018,
+		"name": "Still Antimonizing",
+		"blurb": "The tray has one belt, on the crossing. The antimonizing faces west. The first item arrives from ahead and leaves forward, and the later item leaves right.",
+		"rule": "The tray has one belt, on the crossing. The antimonizing faces west and takes the pair from ahead. The ore leaves forward, through four sources, into the kiln, and the plate leaves right through four sources onto the plate bin. The belt carries the ingot off that lane. A filter scraps a side stream. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + SHERARDIZING_MISS + " A belt on the antimonizing cell refuses an arrival from ahead.",
+		"w": 10,
+		"h": 7,
+		"sources": [
+			source(8, 5, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(7, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(9, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 1, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(1, 2, rules.Dir.SOUTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(2, 5, [rules.Mat.INGOT]),
+			sink(9, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(0, 3),
+		],
+		"walls": [
+			cell(9, 6),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.ANTIMONIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.ANTIMONIZING, 9, 5, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 4, 5, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 3, 5, rules.Dir.WEST),
+			piece(rules.Kind.FILTER, 1, 3, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func seat_antimonizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1019,
+		"name": "Seat Antimonizing",
+		"blurb": "The antimonizing starts off the lane. Seat it where the ore arrives from ahead and leaves forward.",
+		"rule": "The antimonizing starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves forward, through four sources, into the kiln, and the plate leaves right through four sources. Leaving it parked misses. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + SHERARDIZING_MISS + "",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(6, 5, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 1, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 5, [rules.Mat.INGOT]),
+			sink(7, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 6),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.ANTIMONIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+			piece(rules.Kind.ANTIMONIZING, 0, 0, rules.Dir.WEST),
+		],
+		"solution": [
+			piece(rules.Kind.ANTIMONIZING, 7, 5, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 5, rules.Dir.WEST),
+		],
+	}
+
+
+static func antimonizing_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1020,
+		"name": "Antimonizing Gate",
+		"blurb": "A wall closes the side. The ore still leaves forward, through four sources, into the kiln, and the plate leaves right.",
+		"rule": "A wall closes the side. The first item arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves right and steps through four sources. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + SHERARDIZING_MISS + "",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(6, 5, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 1, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 5, [rules.Mat.INGOT]),
+			sink(7, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 6),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.ANTIMONIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 59,
+			rules.Mat.PLATE, 60,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.ANTIMONIZING, 7, 5, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 5, rules.Dir.WEST),
+		],
+	}
+
+
+static func two_antimonizings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1021,
+		"name": "Two Antimonizings",
+		"blurb": "Two antimonizings take two lanes from ahead. Each ore leaves forward, through four sources, and each plate leaves left.",
+		"rule": "Two antimonizings take two lanes from ahead. Each first item leaves forward and steps through four sources into its kiln. Each plate leaves right and steps through four sources onto its plate bin. One lane is half. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + SHERARDIZING_MISS + "",
+		"w": 16,
+		"h": 7,
+		"sources": [
+			source(6, 5, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 1, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(14, 5, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(13, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(12, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(11, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(15, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(15, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(15, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(15, 1, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 5, [rules.Mat.INGOT]),
+			sink(7, 0, [rules.Mat.PLATE]),
+			sink(9, 5, [rules.Mat.INGOT]),
+			sink(15, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 6),
+			cell(15, 6),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.ANTIMONIZING, 2,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 118,
+			rules.Mat.PLATE, 120,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.ANTIMONIZING, 7, 5, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 5, rules.Dir.WEST),
+			piece(rules.Kind.ANTIMONIZING, 15, 5, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 10, 5, rules.Dir.WEST),
+		],
+	}
+
+
+static func antimonizing_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1022,
+		"name": "Antimonizing Scrap",
+		"blurb": "The ore leaves forward, away from the scrap, and the plate leaves right.",
+		"rule": "The first item arrives from ahead and leaves forward, through four sources, into the kiln, away from the scrap. The plate leaves right through four sources onto the plate bin. A filter throws its own stream west into the chute. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + SHERARDIZING_MISS + "",
+		"w": 10,
+		"h": 7,
+		"sources": [
+			source(8, 5, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(7, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(9, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 1, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(1, 2, rules.Dir.SOUTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(2, 5, [rules.Mat.INGOT]),
+			sink(9, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(0, 3),
+		],
+		"walls": [
+			cell(9, 6),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.ANTIMONIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.ANTIMONIZING, 9, 5, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 4, 5, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 3, 5, rules.Dir.WEST),
+			piece(rules.Kind.FILTER, 1, 3, rules.Dir.SOUTH),
+		],
+	}
+
+
+static func antimonizing_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1023,
+		"name": "Antimonizing Bin",
+		"blurb": "The ore leaves forward, through four sources, into the split, and the plate leaves right. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves right through four sources onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + SHERARDIZING_MISS + "",
+		"w": 10,
+		"h": 8,
+		"sources": [
+			source(8, 5, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(7, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(9, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 1, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(0, 1, rules.Dir.EAST, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(1, 5, [rules.Mat.INGOT]),
+			sink(9, 0, [rules.Mat.PLATE]),
+			sink(3, 2, [rules.Mat.PLATE]),
+			sink(1, 1, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(9, 6),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 2,
+			rules.Kind.ANTIMONIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 104,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.ANTIMONIZING, 9, 5, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 4, 5, rules.Dir.WEST),
+			piece(rules.Kind.SPLITTER, 3, 5, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 5, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 3, 4, rules.Dir.NORTH),
+			piece(rules.Kind.PRESS, 3, 3, rules.Dir.NORTH),
+		],
+	}
+
+
+static func antimonizing_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1024,
+		"name": "Antimonizing Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter forward and arrival right, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter forward through four sources and the arrival right through four sources, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + SHERARDIZING_HOLD_MISS + "",
+		"w": 9,
+		"h": 7,
+		"sources": [
+			source(7, 5, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(8, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 1, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 5, [rules.Mat.INGOT]),
+			sink(8, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(8, 6),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.ANTIMONIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.ANTIMONIZING, 8, 5, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 5, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 5, rules.Dir.WEST),
 		],
 	}
 
