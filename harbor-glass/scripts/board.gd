@@ -411,6 +411,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_closer(at, rot)
 		"voussoir":
 			_draw_voussoir(at, rot)
+		"rinceau":
+			_draw_rinceau(at, rot)
 		"pelta":
 			_draw_pelta(at, rot)
 		"basketwork":
@@ -2841,6 +2843,41 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_rinceau(at: Vector2i, rot: int) -> void:
+	# A leafy scroll.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.rinceau_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.22, cell * 0.28), center + Vector2(cell * -0.28, cell * 0.06), mark, 3.0)
+	draw_line(center + Vector2(cell * -0.28, cell * 0.06), center + Vector2(cell * -0.10, cell * -0.16), mark, 3.0)
+	draw_line(center + Vector2(cell * -0.10, cell * -0.16), center + Vector2(cell * 0.12, cell * -0.22), mark, 3.0)
+	draw_line(center + Vector2(cell * 0.12, cell * -0.22), center + Vector2(cell * 0.26, cell * -0.04), mark, 3.0)
+	draw_line(center + Vector2(cell * 0.26, cell * -0.04), center + Vector2(cell * 0.14, cell * 0.10), mark, 3.0)
+	draw_line(center + Vector2(cell * 0.14, cell * 0.10), center + Vector2(cell * 0.30, cell * 0.22), mark, 3.0)
+	draw_line(center + Vector2(cell * 0.30, cell * 0.22), center + Vector2(cell * 0.08, cell * 0.24), mark, 3.0)
+	draw_line(center + Vector2(cell * 0.08, cell * 0.24), center + Vector2(cell * 0.14, cell * 0.10), mark, 3.0)
+	_rinceau_tick(center, facing, mark)
+	if flooded:
+		_rinceau_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_rinceau_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_rinceau_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _rinceau_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.LEFT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.36, center + outward * cell * 0.48, mark, 2.0)
 
 func _draw_pelta(at: Vector2i, rot: int) -> void:
 	# A crescent shield.
