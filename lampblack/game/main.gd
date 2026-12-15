@@ -73,7 +73,7 @@ func _build_hud() -> void:
 	layer.add_child(bottom_panel)
 
 	controls_label = Label.new()
-	controls_label.text = "Arrows moveAlt+Shift+F1–F6 orielAlt+Shift+1–6 veilMeta+F19–F24 jeanMeta+Ctrl+F19–F24 linseyMeta+Alt+F19–F24 huckMeta+Shift+F19–F24 dimityMeta+Ctrl+Alt+F19–F24 osnaburgMeta+Ctrl+Shift+F19–F24 nainsookMeta+Alt+Shift+F19–F24 longclothMeta+Ctrl+Alt+Shift+F19–F24 organdyCtrl+Alt+Shift+F19–F24 tarlatanF19–F24 percaleShift+F19–F24 batisteAlt+1–6 southF1–F6 atticF7–F12 cellarKeypad 1–6 galleryShift+F1–F6 courtAlt+F1–F6 naveCtrl+F1–F6 cloisterCtrl+Shift+F1–F6 porchAlt+Shift+F19–F24 chambrayCtrl+F19–F24 seersuckerCtrl+Alt+1–6 shadeCtrl+Shift+1–6 screenCtrl+Alt+Shift+1–6 glazeCtrl+Alt+Shift+F1–F6 micaMeta+Ctrl+Alt+Shift+F1–F6 baizeMeta+Ctrl+Alt+Shift+1–6 scrimMeta+Ctrl+Alt+1–6 gauzeMeta+Alt+1–6 voileMeta+Alt+Shift+1–6 lawnMeta+Shift+1–6 muslinMeta+Alt+Shift+F1–F6 hollandMeta+F13–18buckramMeta+Ctrl+F13–18tickingMeta+Alt+F13–18denimMeta+Shift+F13–18canvasMeta+Ctrl+Alt+F13–18drillMeta+Ctrl+Shift+F13–18twillMeta+Alt+Shift+F13–18duckMeta+Ctrl+Alt+Shift+F13–18nankeenAlt+F19–F24broadclothCtrl+Shift+F19–F24 ginghamCtrl+Alt+F19–F24 shirtingF25–F30 zephyrShift+F25–F30 poplinAlt+F25–F30 sateenAlt+Shift+F25–F30 failleCtrl+F25–F30 grosgrainCtrl+Shift+F25–F30 taffetaCtrl+Alt+F25–F30 organzaCtrl+Alt+Shift+F25–F30 chiffonCtrl+Alt+Shift+Meta+F25–F30 georgetteAlt+Shift+Meta+F25–F30 ninonShift+Meta+F25–F30 charmeuseMeta+F25–F30 tulleMeta+Alt+F25–F30 creponMeta+Ctrl+F25–F30 habotaiMeta+Ctrl+Shift+F25–F30 surahMeta+Ctrl+Alt+F25–F30 foulardF13–F18 pongeeShift+F13–F18 shantungAlt+F13–F18 dupioniAlt+Shift+F13–F18 bombazine"
+	controls_label.text = "Arrows moveAlt+Shift+F1–F6 orielAlt+Shift+1–6 veilMeta+F19–F24 jeanMeta+Ctrl+F19–F24 linseyMeta+Alt+F19–F24 huckMeta+Shift+F19–F24 dimityMeta+Ctrl+Alt+F19–F24 osnaburgMeta+Ctrl+Shift+F19–F24 nainsookMeta+Alt+Shift+F19–F24 longclothMeta+Ctrl+Alt+Shift+F19–F24 organdyCtrl+Alt+Shift+F19–F24 tarlatanF19–F24 percaleShift+F19–F24 batisteAlt+1–6 southF1–F6 atticF7–F12 cellarKeypad 1–6 galleryShift+F1–F6 courtAlt+F1–F6 naveCtrl+F1–F6 cloisterCtrl+Shift+F1–F6 porchAlt+Shift+F19–F24 chambrayCtrl+F19–F24 seersuckerCtrl+Alt+1–6 shadeCtrl+Shift+1–6 screenCtrl+Alt+Shift+1–6 glazeCtrl+Alt+Shift+F1–F6 micaMeta+Ctrl+Alt+Shift+F1–F6 baizeMeta+Ctrl+Alt+Shift+1–6 scrimMeta+Ctrl+Alt+1–6 gauzeMeta+Alt+1–6 voileMeta+Alt+Shift+1–6 lawnMeta+Shift+1–6 muslinMeta+Alt+Shift+F1–F6 hollandMeta+F13–18buckramMeta+Ctrl+F13–18tickingMeta+Alt+F13–18denimMeta+Shift+F13–18canvasMeta+Ctrl+Alt+F13–18drillMeta+Ctrl+Shift+F13–18twillMeta+Alt+Shift+F13–18duckMeta+Ctrl+Alt+Shift+F13–18nankeenAlt+F19–F24broadclothCtrl+Shift+F19–F24 ginghamCtrl+Alt+F19–F24 shirtingF25–F30 zephyrShift+F25–F30 poplinAlt+F25–F30 sateenAlt+Shift+F25–F30 failleCtrl+F25–F30 grosgrainCtrl+Shift+F25–F30 taffetaCtrl+Alt+F25–F30 organzaCtrl+Alt+Shift+F25–F30 chiffonCtrl+Alt+Shift+Meta+F25–F30 georgetteAlt+Shift+Meta+F25–F30 ninonShift+Meta+F25–F30 charmeuseMeta+F25–F30 tulleMeta+Alt+F25–F30 creponMeta+Ctrl+F25–F30 habotaiMeta+Ctrl+Shift+F25–F30 surahMeta+Ctrl+Alt+F25–F30 foulardF13–F18 pongeeShift+F13–F18 shantungAlt+F13–F18 dupioniAlt+Shift+F13–F18 bombazineCtrl+F13–F18 tussah"
 	controls_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	controls_label.add_theme_font_size_override("font_size", 9)
 	controls_label.add_theme_color_override("font_color", MUTED)
@@ -118,7 +118,7 @@ func _build_hud() -> void:
 		row_y += 36.0
 
 	legend_label = Label.new()
-	legend_label.text = "Gold diamond — lamplight, you cannot walk it. Red diamond — a guard is watching. Arrow — that guard's next step. Iron cup — a bell. Iron bars — a grate. Stone sill — a lamp lights it, light stops there, and a guard cannot enter or see through it. Pale sheet — a pane. Dark cloth — a curtain. Dark louver — a shade. Pale lattice — a screen. Ivory sheet, bright cross — a glaze. A lamp lights it, light passes, sight passes while it is lit, you may step on it, and a guard cannot. Pale gray sheet, dark ring — a mica. It stays dark, light passes, sight passes, you may step on it, and a guard cannot. Deep green cloth, pale hem — a baize. It stays dark, light stops, sight passes, you may step on it, and a guard cannot. Pale gold cloth, dark thread — a scrim. A lamp lights it, light stops, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale cloth, open stitches — a gauze. A lamp lights it, a second lamp's light passes, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale sheer, broken slant — a voile. Green field, short blades — a lawn. Cream cloth, loose threads — a muslin. Pale cloth, a fine cross weave — a cambric. Warm linen, a fine rib — a holland. Stiff linen, a close rib — a buckram. Close stripes — a ticking. Blue twill — a denim. Unbleached cloth — a canvas. Khaki twill — a drill. Pale herringbone — a twill. Oatmeal cloth — a duck. Yellow cloth — a nankeen. Faded blue — a jean. Mixed wool — a linsey. Honeycomb — a huck. Raised cord — a dimity. Coarse fleck — an osnaburg. Soft dimple — a nainsook. Fine plain — a longcloth. Crisp sheer — an organdy. Stiff net — a tarlatan. Smooth sheen — a percale. Soft plain — a batiste. Firm plain — a broadcloth. Crossed weave — a chambray. Puckered stripe — a seersucker. Checked cloth — a gingham. Even weave — a shirting. Airy cloth — a zephyr. Ribbed face — a poplin. Lustrous face — a sateen. Crosswise rib — a faille. Corded ribbon — a grosgrain. Crisp rustle — a taffeta. Fine gossamer — an organza. Soft float — a chiffon. Crinkled sheer — a georgette. Open mesh — a ninon. Liquid satin — a charmeuse. Fine net — a tulle. Rippled crepe — a crepon. Plain silk — a habotai. Soft bias — a surah. Soft scarf — a foulard. Wild silk — a pongee. Honan silk — a shantung. Lustrous silk — a dupioni. Mourning cloth — a bombazine."
+	legend_label.text = "Gold diamond — lamplight, you cannot walk it. Red diamond — a guard is watching. Arrow — that guard's next step. Iron cup — a bell. Iron bars — a grate. Stone sill — a lamp lights it, light stops there, and a guard cannot enter or see through it. Pale sheet — a pane. Dark cloth — a curtain. Dark louver — a shade. Pale lattice — a screen. Ivory sheet, bright cross — a glaze. Pale gray sheet, dark ring — a mica. It stays dark, light passes, sight passes, you may step on it, and a guard cannot. Deep green cloth, pale hem — a baize. It stays dark, light stops, sight passes, you may step on it, and a guard cannot. Pale gold cloth, dark thread — a scrim. A lamp lights it, light stops, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale cloth, open stitches — a gauze. A lamp lights it, a second lamp's light passes, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale sheer, broken slant — a voile. Green field, short blades — a lawn. Cream cloth, loose threads — a muslin. Pale cloth, a fine cross weave — a cambric. Warm linen, a fine rib — a holland. Stiff linen, a close rib — a buckram. Close stripes — a ticking. Blue twill — a denim. Unbleached cloth — a canvas. Khaki twill — a drill. Pale herringbone — a twill. Oatmeal cloth — a duck. Yellow cloth — a nankeen. Faded blue — a jean. Mixed wool — a linsey. Honeycomb — a huck. Raised cord — a dimity. Coarse fleck — an osnaburg. Soft dimple — a nainsook. Fine plain — a longcloth. Crisp sheer — an organdy. Stiff net — a tarlatan. Smooth sheen — a percale. Soft plain — a batiste. Firm plain — a broadcloth. Crossed weave — a chambray. Puckered stripe — a seersucker. Checked cloth — a gingham. Even weave — a shirting. Airy cloth — a zephyr. Ribbed face — a poplin. Lustrous face — a sateen. Crosswise rib — a faille. Corded ribbon — a grosgrain. Crisp rustle — a taffeta. Fine gossamer — an organza. Soft float — a chiffon. Crinkled sheer — a georgette. Open mesh — a ninon. Liquid satin — a charmeuse. Fine net — a tulle. Rippled crepe — a crepon. Plain silk — a habotai. Soft bias — a surah. Soft scarf — a foulard. Wild silk — a pongee. Honan silk — a shantung. Lustrous silk — a dupioni. Mourning cloth — a bombazine. Golden cocoon — a tussah."
 	legend_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	legend_label.position = Vector2(20, row_y + 2.0)
 	legend_label.size = Vector2(1240, 260)
@@ -576,6 +576,15 @@ func _puzzle_index_for_key(event: InputEventKey) -> int:
 	var bombazine := _bombazine_index(event)
 	if bombazine >= 0:
 		return 410 + bombazine
+	# Ctrl+F13–F18 without Meta, Alt, or Shift is the tussah.
+	# Alt+Shift+F13–F18 stays the bombazine.
+	# Alt+F13–F18 stays the dupioni.
+	# Shift+F13–F18 stays the shantung.
+	# F13–F18 without modifiers stays the pongee.
+	# Meta+F13–F18 stays the buckram.
+	var tussah := _tussah_index(event)
+	if tussah >= 0:
+		return 416 + tussah
 	var cellar := _cellar_index(event)
 	if cellar >= 0:
 		return 32 + cellar
@@ -989,6 +998,17 @@ func _seersucker_index(event: InputEventKey) -> int:
 	if key < KEY_F19 or key > KEY_F24:
 		return -1
 	return int(key) - int(KEY_F19)
+
+
+func _tussah_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.alt_pressed or event.shift_pressed or not event.ctrl_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F13 or key > KEY_F18:
+		key = event.keycode
+	if key < KEY_F13 or key > KEY_F18:
+		return -1
+	return int(key) - int(KEY_F13)
 
 
 func _bombazine_index(event: InputEventKey) -> int:
@@ -1658,6 +1678,8 @@ func _draw_tile(state: Dictionary, x: int, y: int, lit: Dictionary, watched: Dic
 		_draw_dupioni_cloth(inset, lit.has(cell))
 	if kind == Rules.Tile.BOMBAZINE:
 		_draw_bombazine_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.TUSSAH:
+		_draw_tussah_cloth(inset, lit.has(cell))
 	if kind == Rules.Tile.SILL:
 		_draw_sill(inset)
 	if kind == Rules.Tile.CURTAIN:
@@ -1793,6 +1815,8 @@ func _draw_tile(state: Dictionary, x: int, y: int, lit: Dictionary, watched: Dic
 		_draw_dupioni_lustre(inset, lit.has(cell))
 	if kind == Rules.Tile.BOMBAZINE:
 		_draw_bombazine_mourning(inset, lit.has(cell))
+	if kind == Rules.Tile.TUSSAH:
+		_draw_tussah_cocoon(inset, lit.has(cell))
 	if hover == cell:
 		draw_rect(inset, Color(1, 1, 1, 0.08), false, 2.0)
 
@@ -1977,6 +2001,25 @@ func _draw_seersucker_puckers(inset: Rect2, burning: bool) -> void:
 	var x1 := inset.position.x + inset.size.x * 0.84
 	draw_line(Vector2(x0, y0), Vector2(x1, y0), ink, thick)
 	draw_line(Vector2(x0, y1), Vector2(x1, y1), ink, thick)
+
+
+func _draw_tussah_cloth(inset: Rect2, burning: bool) -> void:
+	# Golden cocoon. The step lights it. A successful leave puts it dark.
+	draw_rect(inset, Color("f3d48a") if burning else Color("24180c"))
+
+
+func _draw_tussah_cocoon(inset: Rect2, burning: bool) -> void:
+	# A small diamond cocoon, not bombazine's ribs and not dupioni's ticks.
+	var ink := Color("a87828") if burning else Color("160e06")
+	var thin := maxf(1.0, inset.size.x * 0.045)
+	var x0 := inset.position.x
+	var y0 := inset.position.y
+	var w := inset.size.x
+	var h := inset.size.y
+	draw_line(Vector2(x0 + w * 0.32, y0 + h * 0.50), Vector2(x0 + w * 0.50, y0 + h * 0.34), ink, thin)
+	draw_line(Vector2(x0 + w * 0.50, y0 + h * 0.34), Vector2(x0 + w * 0.68, y0 + h * 0.50), ink, thin)
+	draw_line(Vector2(x0 + w * 0.32, y0 + h * 0.50), Vector2(x0 + w * 0.50, y0 + h * 0.66), ink, thin)
+	draw_line(Vector2(x0 + w * 0.50, y0 + h * 0.66), Vector2(x0 + w * 0.68, y0 + h * 0.50), ink, thin)
 
 
 func _draw_bombazine_cloth(inset: Rect2, burning: bool) -> void:
