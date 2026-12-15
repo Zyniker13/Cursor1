@@ -72,6 +72,7 @@ const MAUSOLEUM_AWNING := Color(0.62, 0.60, 0.66)
 const TUMULUS_AWNING := Color(0.50, 0.40, 0.22)
 const BARROW_AWNING := Color(0.34, 0.46, 0.26)
 const DOLMEN_AWNING := Color(0.42, 0.46, 0.54)
+const FAVISSA_AWNING := Color(0.44, 0.36, 0.16)
 const ZIGGURAT_AWNING := Color(0.54, 0.32, 0.18)
 const OBELISK_AWNING := Color(0.68, 0.64, 0.50)
 const AVENUE_AWNING := Color(0.64, 0.50, 0.28)
@@ -126,7 +127,7 @@ const MONOLITH_AWNING := Color(0.46, 0.48, 0.54)
 const TRILITHON_AWNING := Color(0.62, 0.42, 0.28)
 const MENHIR_AWNING := Color(0.58, 0.50, 0.34)
 const CROMLECH_AWNING := Color(0.44, 0.48, 0.34)
-const WINDOW_W := 10340.0
+const WINDOW_W := 10429.0
 
 var notice_label: Label
 var purse_label: Label
@@ -464,6 +465,8 @@ func _awning_for(floor_id: String) -> Color:
 		return OBELISK_AWNING
 	if floor_id == "ziggurat":
 		return ZIGGURAT_AWNING
+	if floor_id == "favissa":
+		return FAVISSA_AWNING
 	return CHART_AWNING
 
 
