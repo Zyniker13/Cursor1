@@ -64,6 +64,8 @@ static func stat_lines(kind: int) -> PackedStringArray:
 		lines.append("Cincture: %dpx" % int(round(float(stats["light_radius"]))))
 	elif bool(stats["vimpas_ergot"]):
 		lines.append("Vimpa: %dpx" % int(round(float(stats["light_radius"]))))
+	elif bool(stats["buskins_monilia"]):
+		lines.append("Buskins: %dpx" % int(round(float(stats["light_radius"]))))
 	elif bool(stats["gremials_botrytis"]):
 		lines.append("Gremial: %dpx" % int(round(float(stats["light_radius"]))))
 	elif bool(stats["almuces_anthracnose"]):
@@ -268,4 +270,8 @@ static func stat_lines(kind: int) -> PackedStringArray:
 		lines.append("Botrytis: gremials")
 	else:
 		lines.append("Botrytis: none")
+	if bool(stats["buskins_monilia"]):
+		lines.append("Monilia: buskins")
+	else:
+		lines.append("Monilia: none")
 	return lines
