@@ -136,7 +136,7 @@ extends RefCounted
 ## The bick is taught before a later room depends on it.
 ## The pritchel is taught before a later room depends on it.
 ## The mandrel is taught before a later room depends on it.
-## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking, and the upsetting, and the drawing, and the scarfing, and the shouldering, and the riveting, and the welding, and the brazing, and the soldering, and the tempering, and the annealing, and the normalizing, and the quenching, and the carburizing, and the nitriding, and the spheroidizing, and the austempering, and the martempering, and the cyaniding, and the carbonitriding, and the boriding, and the sherardizing, and the calorizing, and the chromizing, and the aluminizing, and the siliconizing, and the vanadizing, and the titanizing, and the niobizing, and the stannizing, and the zirconizing, and the manganizing, and the molybdenizing, and the phosphatizing, and the platinizing, and the palladizing, and the cobaltizing, and the boronizing, and the tantalizing, and the beryllizing, and the berylizing, and the iridizing, and the parkerizing, and the galvanizing, and the sulphidizing, and the ruthenizing, and the anodizing, and the oxidizing, and the graphitizing, and the austenitizing, and the homogenizing, and the cadmizing, and the selenizing, and the tellurizing, and the argentizing, and the aurizing, and the nickelizing, and the columbizing, and the hafnizing, and the rhenizing, and the indiumizing, and the antimonizing are taught before a later room depends on them.
+## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking, and the upsetting, and the drawing, and the scarfing, and the shouldering, and the riveting, and the welding, and the brazing, and the soldering, and the tempering, and the annealing, and the normalizing, and the quenching, and the carburizing, and the nitriding, and the spheroidizing, and the austempering, and the martempering, and the cyaniding, and the carbonitriding, and the boriding, and the sherardizing, and the calorizing, and the chromizing, and the aluminizing, and the siliconizing, and the vanadizing, and the titanizing, and the niobizing, and the stannizing, and the zirconizing, and the manganizing, and the molybdenizing, and the phosphatizing, and the platinizing, and the palladizing, and the cobaltizing, and the boronizing, and the tantalizing, and the beryllizing, and the berylizing, and the iridizing, and the parkerizing, and the galvanizing, and the sulphidizing, and the ruthenizing, and the anodizing, and the oxidizing, and the graphitizing, and the austenitizing, and the homogenizing, and the cadmizing, and the selenizing, and the tellurizing, and the argentizing, and the aurizing, and the nickelizing, and the columbizing, and the hafnizing, and the rhenizing, and the indiumizing, and the antimonizing, and the bismuthizing are taught before a later room depends on them.
 ## Each solution is a full layout, not a delta from the initial pieces.
 ## Quotas are minimums inside SIM_TICKS.
 
@@ -1348,6 +1348,14 @@ static func all() -> Array:
 		antimonizing_scrap(),
 		antimonizing_bin(),
 		antimonizing_hold(),
+		bismuthizing_step(),
+		still_bismuthizing(),
+		seat_bismuthizing(),
+		bismuthizing_gate(),
+		two_bismuthizings(),
+		bismuthizing_scrap(),
+		bismuthizing_bin(),
+		bismuthizing_hold(),
 	]
 
 
@@ -43137,6 +43145,406 @@ static func antimonizing_hold() -> Dictionary:
 			piece(rules.Kind.ANTIMONIZING, 8, 5, rules.Dir.WEST),
 			piece(rules.Kind.BELT, 2, 5, rules.Dir.WEST),
 			piece(rules.Kind.KILN, 3, 5, rules.Dir.WEST),
+		],
+	}
+
+
+
+static func bismuthizing_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1025,
+		"name": "Bismuthizing Step",
+		"blurb": "The first item arrives from ahead and leaves forward, through four sources, into a kiln. The plate leaves right, through four sources.",
+		"rule": "The first item is ore. It arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves right. Four cells directly right are only sources, so the plate steps through all four onto the plate bin. The tool faces north, so the ore goes north and the plate goes east. A scarfing steps through two sources on each path and does not take the third. A creaser steps through one source on each path and does not take the second. An anvil steps the ore through one forward source and does not step the plate. A sole does not step the ore through a forward source. A martempering sends the plate left, off the plate path. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + CALORIZING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 7,
+		"h": 8,
+		"sources": [
+			source(1, 6, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(1, 5, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(6, 7, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(0, 7),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.BISMUTHIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BISMUTHIZING, 1, 7, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 1, 2, rules.Dir.NORTH),
+		],
+	}
+
+
+static func still_bismuthizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1026,
+		"name": "Still Bismuthizing",
+		"blurb": "The tray has one belt, on the crossing. The bismuthizing faces north. The first item arrives from ahead and leaves forward, and the later item leaves right.",
+		"rule": "The tray has one belt, on the crossing. The bismuthizing faces north and takes the pair from ahead. The ore leaves forward, through four sources, into the kiln, and the plate leaves right through four sources onto the plate bin. The belt carries the ingot off that lane. A filter scraps a side stream. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + CALORIZING_MISS + " A belt on the bismuthizing cell refuses an arrival from ahead.",
+		"w": 7,
+		"h": 10,
+		"sources": [
+			source(1, 8, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(1, 7, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 6, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 5, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.WEST, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(1, 2, [rules.Mat.INGOT]),
+			sink(6, 9, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(3, 0),
+		],
+		"walls": [
+			cell(0, 9),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.BISMUTHIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BISMUTHIZING, 1, 9, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 1, 4, rules.Dir.NORTH),
+			piece(rules.Kind.BELT, 1, 3, rules.Dir.NORTH),
+			piece(rules.Kind.FILTER, 3, 1, rules.Dir.WEST),
+		],
+	}
+
+
+static func seat_bismuthizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1027,
+		"name": "Seat Bismuthizing",
+		"blurb": "The bismuthizing starts off the lane. Seat it where the ore arrives from ahead and leaves forward.",
+		"rule": "The bismuthizing starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves forward, through four sources, into the kiln, and the plate leaves right through four sources. Leaving it parked misses. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + CALORIZING_MISS + "",
+		"w": 7,
+		"h": 8,
+		"sources": [
+			source(1, 6, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(1, 5, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(6, 7, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(0, 7),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.BISMUTHIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+			piece(rules.Kind.BISMUTHIZING, 6, 0, rules.Dir.NORTH),
+		],
+		"solution": [
+			piece(rules.Kind.BISMUTHIZING, 1, 7, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 1, 2, rules.Dir.NORTH),
+		],
+	}
+
+
+static func bismuthizing_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1028,
+		"name": "Bismuthizing Gate",
+		"blurb": "A wall closes the side. The ore still leaves forward, through four sources, into the kiln, and the plate leaves right.",
+		"rule": "A wall closes the side. The first item arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves right and steps through four sources. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + CALORIZING_MISS + "",
+		"w": 7,
+		"h": 8,
+		"sources": [
+			source(1, 6, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(1, 5, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(6, 7, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(0, 7),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.BISMUTHIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 59,
+			rules.Mat.PLATE, 60,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BISMUTHIZING, 1, 7, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 1, 2, rules.Dir.NORTH),
+		],
+	}
+
+
+static func two_bismuthizings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1029,
+		"name": "Two Bismuthizings",
+		"blurb": "Two bismuthizings take two lanes from ahead. Each ore leaves forward, through four sources, and each plate leaves left.",
+		"rule": "Two bismuthizings take two lanes from ahead. Each first item leaves forward and steps through four sources into its kiln. Each plate leaves right and steps through four sources onto its plate bin. One lane is half. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + CALORIZING_MISS + "",
+		"w": 7,
+		"h": 16,
+		"sources": [
+			source(1, 6, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(1, 5, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 7, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(1, 14, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(1, 13, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 12, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 11, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 15, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 15, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 15, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 15, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(6, 7, [rules.Mat.PLATE]),
+			sink(1, 9, [rules.Mat.INGOT]),
+			sink(6, 15, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(0, 7),
+			cell(0, 15),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.BISMUTHIZING, 2,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 118,
+			rules.Mat.PLATE, 120,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BISMUTHIZING, 1, 7, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 1, 2, rules.Dir.NORTH),
+			piece(rules.Kind.BISMUTHIZING, 1, 15, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 1, 10, rules.Dir.NORTH),
+		],
+	}
+
+
+static func bismuthizing_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1030,
+		"name": "Bismuthizing Scrap",
+		"blurb": "The ore leaves forward, away from the scrap, and the plate leaves right.",
+		"rule": "The first item arrives from ahead and leaves forward, through four sources, into the kiln, away from the scrap. The plate leaves right through four sources onto the plate bin. A filter throws its own stream north into the chute. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + CALORIZING_MISS + "",
+		"w": 7,
+		"h": 10,
+		"sources": [
+			source(1, 8, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(1, 7, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 6, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 5, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.WEST, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(1, 2, [rules.Mat.INGOT]),
+			sink(6, 9, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(3, 0),
+		],
+		"walls": [
+			cell(0, 9),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.BISMUTHIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BISMUTHIZING, 1, 9, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 1, 4, rules.Dir.NORTH),
+			piece(rules.Kind.BELT, 1, 3, rules.Dir.NORTH),
+			piece(rules.Kind.FILTER, 3, 1, rules.Dir.WEST),
+		],
+	}
+
+
+static func bismuthizing_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1031,
+		"name": "Bismuthizing Bin",
+		"blurb": "The ore leaves forward, through four sources, into the split, and the plate leaves right. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves right through four sources onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. A scarfing does not step through the third source. A carbonitriding sends the ore behind, so the ore does not stay in the kiln. " + CALORIZING_MISS + "",
+		"w": 8,
+		"h": 10,
+		"sources": [
+			source(2, 8, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(2, 7, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 6, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 5, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(3, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 9, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 0, rules.Dir.SOUTH, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(2, 1, [rules.Mat.INGOT]),
+			sink(7, 9, [rules.Mat.PLATE]),
+			sink(5, 3, [rules.Mat.PLATE]),
+			sink(6, 1, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(1, 9),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 2,
+			rules.Kind.BISMUTHIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 104,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BISMUTHIZING, 2, 9, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 2, 4, rules.Dir.NORTH),
+			piece(rules.Kind.SPLITTER, 2, 3, rules.Dir.NORTH),
+			piece(rules.Kind.BELT, 2, 2, rules.Dir.NORTH),
+			piece(rules.Kind.BELT, 3, 3, rules.Dir.EAST),
+			piece(rules.Kind.PRESS, 4, 3, rules.Dir.EAST),
+		],
+	}
+
+
+static func bismuthizing_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1032,
+		"name": "Bismuthizing Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter forward and arrival right, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter forward through four sources and the arrival right through four sources, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + CALORIZING_HOLD_MISS + "",
+		"w": 7,
+		"h": 9,
+		"sources": [
+			source(1, 7, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(1, 6, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 5, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 8, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 8, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 8, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 8, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(6, 8, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(0, 8),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.BISMUTHIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.BISMUTHIZING, 1, 8, rules.Dir.NORTH),
+			piece(rules.Kind.BELT, 1, 2, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 1, 3, rules.Dir.NORTH),
 		],
 	}
 
