@@ -136,7 +136,7 @@ extends RefCounted
 ## The bick is taught before a later room depends on it.
 ## The pritchel is taught before a later room depends on it.
 ## The mandrel is taught before a later room depends on it.
-## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking, and the upsetting, and the drawing, and the scarfing, and the shouldering, and the riveting, and the welding, and the brazing, and the soldering, and the tempering, and the annealing, and the normalizing, and the quenching, and the carburizing, and the nitriding, and the spheroidizing, and the austempering, and the martempering, and the cyaniding, and the carbonitriding, and the boriding, and the sherardizing, and the calorizing, and the chromizing, and the aluminizing, and the siliconizing, and the vanadizing, and the titanizing, and the niobizing, and the stannizing, and the zirconizing, and the manganizing, and the molybdenizing, and the phosphatizing, and the platinizing, and the palladizing, and the cobaltizing, and the boronizing, and the tantalizing, and the beryllizing, and the berylizing, and the iridizing, and the parkerizing, and the galvanizing, and the sulphidizing, and the ruthenizing, and the anodizing, and the oxidizing, and the graphitizing, and the austenitizing, and the homogenizing, and the cadmizing, and the selenizing, and the tellurizing, and the argentizing, and the aurizing, and the nickelizing, and the columbizing, and the hafnizing, and the rhenizing, and the indiumizing, and the antimonizing, and the bismuthizing, and the wolframizing, and the tungstenizing are taught before a later room depends on them.
+## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking, and the upsetting, and the drawing, and the scarfing, and the shouldering, and the riveting, and the welding, and the brazing, and the soldering, and the tempering, and the annealing, and the normalizing, and the quenching, and the carburizing, and the nitriding, and the spheroidizing, and the austempering, and the martempering, and the cyaniding, and the carbonitriding, and the boriding, and the sherardizing, and the calorizing, and the chromizing, and the aluminizing, and the siliconizing, and the vanadizing, and the titanizing, and the niobizing, and the stannizing, and the zirconizing, and the manganizing, and the molybdenizing, and the phosphatizing, and the platinizing, and the palladizing, and the cobaltizing, and the boronizing, and the tantalizing, and the beryllizing, and the berylizing, and the iridizing, and the parkerizing, and the galvanizing, and the sulphidizing, and the ruthenizing, and the anodizing, and the oxidizing, and the graphitizing, and the austenitizing, and the homogenizing, and the cadmizing, and the selenizing, and the tellurizing, and the argentizing, and the aurizing, and the nickelizing, and the columbizing, and the hafnizing, and the rhenizing, and the indiumizing, and the antimonizing, and the bismuthizing, and the wolframizing, and the tungstenizing, and the germanizing are taught before a later room depends on them.
 ## Each solution is a full layout, not a delta from the initial pieces.
 ## Quotas are minimums inside SIM_TICKS.
 
@@ -1372,6 +1372,14 @@ static func all() -> Array:
 		tungstenizing_scrap(),
 		tungstenizing_bin(),
 		tungstenizing_hold(),
+		germanizing_step(),
+		still_germanizing(),
+		seat_germanizing(),
+		germanizing_gate(),
+		two_germanizings(),
+		germanizing_scrap(),
+		germanizing_bin(),
+		germanizing_hold(),
 	]
 
 
@@ -44372,4 +44380,404 @@ static func tungstenizing_hold() -> Dictionary:
 			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
 		],
 	}
+
+
+static func germanizing_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1049,
+		"name": "Germanizing Step",
+		"blurb": "The first item arrives from ahead and leaves forward, through four sources, into a kiln. The plate leaves left, through four sources.",
+		"rule": "The first item is ore. It arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves left. Four cells directly left are only sources, so the plate steps through all four onto the plate bin. The tool faces west, so the ore goes west and the plate goes south. A carburizing steps through three sources on each path and does not take the fourth. An upsetting steps through two sources on each path and does not take the third. A hardie steps the ore through one forward source and does not step the plate. An embossing steps through one source on each path and does not take the second. A frog does not step the ore through a forward source. An austempering sends the ore left onto the plate bin. " + SILICONIZING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(6, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(7, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.GERMANIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.GERMANIZING, 7, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 1, rules.Dir.WEST),
+		],
+	}
+
+
+static func still_germanizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1050,
+		"name": "Still Germanizing",
+		"blurb": "The tray has one belt, on the crossing. The germanizing faces west. The first item arrives from ahead and leaves forward, and the later item leaves left.",
+		"rule": "The tray has one belt, on the crossing. The germanizing faces west and takes the pair from ahead. The ore leaves forward, through four sources, into the kiln, and the plate leaves left through four sources onto the plate bin. The belt carries the ingot off that lane. A filter scraps a side stream. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + SILICONIZING_MISS + " A belt on the germanizing cell refuses an arrival from ahead.",
+		"w": 9,
+		"h": 7,
+		"sources": [
+			source(7, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(8, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(0, 4, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(8, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(1, 3),
+		],
+		"walls": [
+			cell(8, 0),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.GERMANIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.GERMANIZING, 8, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 1, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 1, rules.Dir.WEST),
+			piece(rules.Kind.FILTER, 0, 3, rules.Dir.NORTH),
+		],
+	}
+
+
+static func seat_germanizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1051,
+		"name": "Seat Germanizing",
+		"blurb": "The germanizing starts off the lane. Seat it where the ore arrives from ahead and leaves forward.",
+		"rule": "The germanizing starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves forward, through four sources, into the kiln, and the plate leaves left through four sources. Leaving it parked misses. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + SILICONIZING_MISS + "",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(6, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(7, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.GERMANIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+			piece(rules.Kind.GERMANIZING, 0, 6, rules.Dir.WEST),
+		],
+		"solution": [
+			piece(rules.Kind.GERMANIZING, 7, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 1, rules.Dir.WEST),
+		],
+	}
+
+
+static func germanizing_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1052,
+		"name": "Germanizing Gate",
+		"blurb": "A wall closes the side. The ore still leaves forward, through four sources, into the kiln, and the plate leaves left.",
+		"rule": "A wall closes the side. The first item arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves left and steps through four sources. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + SILICONIZING_MISS + "",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(6, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(7, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.GERMANIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 59,
+			rules.Mat.PLATE, 60,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.GERMANIZING, 7, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 1, rules.Dir.WEST),
+		],
+	}
+
+
+static func two_germanizings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1053,
+		"name": "Two Germanizings",
+		"blurb": "Two germanizings take two lanes from ahead. Each ore leaves forward, through four sources, and each plate leaves left.",
+		"rule": "Two germanizings take two lanes from ahead. Each first item leaves forward and steps through four sources into its kiln. Each plate leaves left and steps through four sources onto its plate bin. One lane is half. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + SILICONIZING_MISS + "",
+		"w": 16,
+		"h": 7,
+		"sources": [
+			source(6, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(14, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(13, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(12, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(11, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(15, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(15, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(15, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(15, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(7, 6, [rules.Mat.PLATE]),
+			sink(9, 1, [rules.Mat.INGOT]),
+			sink(15, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 0),
+			cell(15, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.GERMANIZING, 2,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 118,
+			rules.Mat.PLATE, 120,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.GERMANIZING, 7, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 1, rules.Dir.WEST),
+			piece(rules.Kind.GERMANIZING, 15, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 10, 1, rules.Dir.WEST),
+		],
+	}
+
+
+static func germanizing_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1054,
+		"name": "Germanizing Scrap",
+		"blurb": "The ore leaves forward, away from the scrap, and the plate leaves left.",
+		"rule": "The first item arrives from ahead and leaves forward, through four sources, into the kiln, away from the scrap. The plate leaves left through four sources onto the plate bin. A filter throws its own stream east into the chute. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + SILICONIZING_MISS + "",
+		"w": 9,
+		"h": 7,
+		"sources": [
+			source(7, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(8, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(0, 4, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(8, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(1, 3),
+		],
+		"walls": [
+			cell(8, 0),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.GERMANIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.GERMANIZING, 8, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 1, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 1, rules.Dir.WEST),
+			piece(rules.Kind.FILTER, 0, 3, rules.Dir.NORTH),
+		],
+	}
+
+
+static func germanizing_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1055,
+		"name": "Germanizing Bin",
+		"blurb": "The ore leaves forward, through four sources, into the split, and the plate leaves left. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves left through four sources onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + SILICONIZING_MISS + "",
+		"w": 10,
+		"h": 8,
+		"sources": [
+			source(8, 2, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(7, 2, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(6, 2, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(5, 2, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(9, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 6, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(0, 6, rules.Dir.EAST, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(1, 2, [rules.Mat.INGOT]),
+			sink(9, 7, [rules.Mat.PLATE]),
+			sink(5, 1, [rules.Mat.PLATE]),
+			sink(1, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(9, 1),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 2,
+			rules.Kind.GERMANIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 104,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.GERMANIZING, 9, 2, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 4, 2, rules.Dir.WEST),
+			piece(rules.Kind.SPLITTER, 3, 2, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 2, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 3, 1, rules.Dir.EAST),
+			piece(rules.Kind.PRESS, 4, 1, rules.Dir.EAST),
+		],
+	}
+
+
+static func germanizing_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1056,
+		"name": "Germanizing Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter forward and arrival left, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter forward through four sources and the arrival left through four sources, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + SILICONIZING_HOLD_MISS + "",
+		"w": 9,
+		"h": 7,
+		"sources": [
+			source(7, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(8, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(8, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(8, 0),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.GERMANIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.GERMANIZING, 8, 1, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 1, rules.Dir.WEST),
+		],
+	}
+
 
