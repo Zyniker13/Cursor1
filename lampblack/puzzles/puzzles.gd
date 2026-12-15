@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Sixty-seven wings of the closed museum. Each solution is a list of actions the rules
+## Sixty-eight wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -191,6 +191,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 392
 	elif wing == "Shantung Wing":
 		wing_number = number - 398
+	elif wing == "Dupioni Wing":
+		wing_number = number - 404
 	return {
 		"number": number,
 		"wing": wing,
@@ -287,6 +289,7 @@ static func _all() -> Array:
 	puzzles.append_array(_foulard_wing())
 	puzzles.append_array(_pongee_wing())
 	puzzles.append_array(_shantung_wing())
+	puzzles.append_array(_dupioni_wing())
 	return puzzles
 
 
@@ -7795,5 +7798,118 @@ static func _shantung_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Shantung Wing"
+		),
+	]
+
+static func _dupioni_wing() -> Array:
+	return [
+		_puzzle(
+			405,
+			"The Dark Dupioni",
+			"This room is about the rule that the dupioni starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gd.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Dupioni Wing"
+		),
+		_puzzle(
+			406,
+			"The Hidden Dupioni",
+			"This room is about the rule that the guard does not see a lit tile through the dark dupioni.",
+			PackedStringArray([
+				"#########",
+				"#Gd.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..d....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Dupioni Wing"
+		),
+		_puzzle(
+			407,
+			"The Passed Lustre",
+			"This room is about the rule that a second lamp's light passes through the dark dupioni.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gd.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Dupioni Wing"
+		),
+		_puzzle(
+			408,
+			"The Open Dupioni",
+			"This room is about the rule that a guard can enter the dark dupioni.",
+			PackedStringArray([
+				"##########",
+				"#Gd.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Dupioni Wing"
+		),
+		_puzzle(
+			409,
+			"The Lustre Step",
+			"This room is about the rule that the early step onto the dark dupioni succeeds and the dupioni lights.",
+			PackedStringArray([
+				"#########",
+				"#Gd.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Dupioni Wing"
+		),
+		_puzzle(
+			410,
+			"The Last Dupioni",
+			"This room is about the rule that the leaving step succeeds, a dark dupioni stays dark, and a lit dupioni goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gd.....#",
+				"#..#....#",
+				"#.dGS...#",
+				"#X......#",
+				"#.d.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Dupioni Wing"
 		),
 	]
