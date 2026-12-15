@@ -248,6 +248,8 @@ func _run() -> void:
 	test_dart_book()
 	test_egg_rule()
 	test_egg_book()
+	test_fleuron_rule()
+	test_fleuron_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -507,7 +509,8 @@ func test_charts() -> void:
 	check(Charts.crocket().size() == 8, "crocket adds eight charts")
 	check(Charts.dart().size() == 8, "dart adds eight charts")
 	check(Charts.egg().size() == 8, "egg adds eight charts")
-	check(book.size() == 910, "nine hundred ten charts")
+	check(Charts.fleuron().size() == 8, "fleuron adds eight charts")
+	check(book.size() == 918, "nine hundred eighteen charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -733,6 +736,8 @@ func test_charts() -> void:
 	check(str(book[901]["id"]) == "902" and str(book[901]["title"]) == "The Dart Line", "chart 902 stays the dart capstone")
 	check(str(book[902]["title"]) == "The Dry Egg", "chart 903 opens the egg")
 	check(str(book[909]["id"]) == "910" and str(book[909]["title"]) == "The Egg Line", "chart 910 stays the egg capstone")
+	check(str(book[910]["title"]) == "The Dry Fleuron", "chart 911 opens the fleuron")
+	check(str(book[917]["id"]) == "918" and str(book[917]["title"]) == "The Fleuron Line", "chart 918 stays the fleuron capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -15486,6 +15491,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.dart_passes(rot, dir)
 		"egg":
 			return Tracer.egg_passes(rot, dir)
+		"fleuron":
+			return Tracer.fleuron_passes(rot, dir)
 		_:
 			return false
 
@@ -19934,6 +19941,450 @@ func _crossette_flood_of(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.console_flood_passes(rot, dir)
 		_:
 			return false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func test_fleuron_rule() -> void:
+	check(Tracer.fleuron_facing(0) == "S" and Tracer.fleuron_facing(90) == "W" and Tracer.fleuron_facing(180) == "N" and Tracer.fleuron_facing(270) == "E", "fleuron facing follows the quarter turn")
+	check(Tracer.fleuron_facing(0) != "W", "the fleuron does not face west at the first stop")
+	check(Tracer.fleuron_passes(0, "S") and Tracer.fleuron_passes(0, "E") and Tracer.fleuron_passes(0, "W") and not Tracer.fleuron_passes(0, "N"), "a dry south fleuron passes south, east, and west and stops north")
+	check(Tracer.fleuron_passes(90, "W") and Tracer.fleuron_passes(90, "N") and Tracer.fleuron_passes(90, "S") and not Tracer.fleuron_passes(90, "E"), "one click faces the dry fleuron west and north, south, and west pass")
+	check(Tracer.fleuron_passes(180, "N") and Tracer.fleuron_passes(180, "E") and Tracer.fleuron_passes(180, "W") and not Tracer.fleuron_passes(180, "S"), "a dry north fleuron passes north, east, and west and stops south")
+	check(Tracer.fleuron_passes(270, "E") and Tracer.fleuron_passes(270, "N") and Tracer.fleuron_passes(270, "S") and not Tracer.fleuron_passes(270, "W"), "a dry east fleuron passes east, north, and south and stops west")
+	check(Tracer.fleuron_flood_passes(0, "S") and Tracer.fleuron_flood_passes(0, "N") and not Tracer.fleuron_flood_passes(0, "E") and not Tracer.fleuron_flood_passes(0, "W"), "a flooded south fleuron passes south and north and stops east and west")
+	check(Tracer.fleuron_flood_passes(90, "W") and Tracer.fleuron_flood_passes(90, "E") and not Tracer.fleuron_flood_passes(90, "N") and not Tracer.fleuron_flood_passes(90, "S"), "one click faces the flooded fleuron west and west and east pass")
+	check(Tracer.fleuron_flood_passes(180, "N") and Tracer.fleuron_flood_passes(180, "S") and not Tracer.fleuron_flood_passes(180, "E"), "a flooded north fleuron passes north and south")
+	check(Tracer.fleuron_flood_passes(270, "E") and Tracer.fleuron_flood_passes(270, "W") and not Tracer.fleuron_flood_passes(270, "N"), "a flooded east fleuron passes east and west")
+	check(Tracer.fleuron_passes(0, "E") and not Tracer.egg_passes(0, "E") and not Tracer.fleuron_passes(0, "N") and Tracer.egg_passes(0, "N"), "the first stop is not the egg pair")
+	check(Tracer.fleuron_passes(0, "S") and not Tracer.dart_passes(0, "S") and not Tracer.fleuron_passes(0, "N") and Tracer.dart_passes(0, "N"), "the first stop is not the dart pair")
+	check(Tracer.fleuron_passes(0, "W") and not Tracer.crocket_passes(0, "W") and not Tracer.fleuron_passes(0, "N") and Tracer.crocket_passes(0, "N"), "the first stop is not the crocket pair")
+	check(Tracer.fleuron_passes(0, "W") and not Tracer.corbel_passes(0, "W") and not Tracer.fleuron_passes(0, "N") and Tracer.corbel_passes(0, "N"), "the first stop is not the corbel pair")
+	check(Tracer.fleuron_passes(0, "W") and not Tracer.intrados_passes(0, "W") and not Tracer.fleuron_passes(0, "N") and Tracer.intrados_passes(0, "N"), "the first stop is not the intrados pair")
+	check(Tracer.fleuron_passes(0, "W") and not Tracer.spandrel_passes(0, "W") and not Tracer.fleuron_passes(0, "N") and Tracer.spandrel_passes(0, "N"), "the first stop is not the spandrel pair")
+	check(Tracer.fleuron_passes(0, "E") and not Tracer.console_passes(0, "E") and not Tracer.fleuron_passes(0, "N") and Tracer.console_passes(0, "N"), "the first stop is not the console pair")
+	check(Tracer.fleuron_passes(0, "E") and not Tracer.keystone_passes(0, "E") and not Tracer.fleuron_passes(0, "N") and Tracer.keystone_passes(0, "N"), "the first stop is not the keystone pair")
+	check(Tracer.fleuron_passes(0, "E") and not Tracer.respond_passes(0, "E") and not Tracer.fleuron_passes(0, "N") and Tracer.respond_passes(0, "N"), "the first stop is not the respond pair")
+	check(Tracer.fleuron_passes(0, "E") and not Tracer.skewback_passes(0, "E") and not Tracer.fleuron_passes(0, "N") and Tracer.skewback_passes(0, "N"), "the first stop is not the skewback pair")
+	check(Tracer.fleuron_passes(0, "S") and not Tracer.cartouche_passes(0, "S") and not Tracer.fleuron_passes(0, "N") and Tracer.cartouche_passes(0, "N"), "the first stop is not the cartouche pair")
+	check(Tracer.fleuron_passes(0, "S") and not Tracer.tympanum_passes(0, "S") and not Tracer.fleuron_passes(0, "N") and Tracer.tympanum_passes(0, "N"), "the first stop is not the tympanum pair")
+	check(Tracer.fleuron_passes(0, "S") and not Tracer.extrados_passes(0, "S") and not Tracer.fleuron_passes(0, "N") and Tracer.extrados_passes(0, "N"), "the first stop is not the extrados pair")
+	check(Tracer.fleuron_passes(0, "S") and not Tracer.kneeler_passes(0, "S") and not Tracer.fleuron_passes(0, "N") and Tracer.kneeler_passes(0, "N"), "the first stop is not the kneeler pair")
+	check(_fleuron_mask_same("cordon", 0, true) and _fleuron_mask_same("cordon", 0, false), "the first stop is the cordon pair")
+	check(_fleuron_mask_same("crossette", 0, true) and _fleuron_mask_same("crossette", 0, false), "the first stop is the crossette pair")
+	check(_fleuron_mask_same("dosseret", 0, true) and _fleuron_mask_same("dosseret", 0, false), "the first stop is the dosseret pair")
+	check(_fleuron_mask_same("springer", 0, true) and _fleuron_mask_same("springer", 0, false), "the first stop is the springer pair")
+	check(Tracer.egg_facing(0) == "W" and Tracer.egg_passes(0, "W") and Tracer.egg_passes(0, "N") and Tracer.egg_passes(0, "S") and not Tracer.egg_passes(0, "E"), "the egg still faces west and keeps the dry mask")
+	check(Tracer.egg_flood_passes(0, "W") and Tracer.egg_flood_passes(0, "E") and not Tracer.egg_flood_passes(0, "N") and not Tracer.egg_flood_passes(0, "S"), "the egg flooded mask still passes west and east")
+	check(_egg_mask_same("console", 0, true) and _egg_mask_same("console", 0, false) and _egg_mask_same("keystone", 0, true) and _egg_mask_same("keystone", 0, false) and _egg_mask_same("respond", 0, true) and _egg_mask_same("respond", 0, false) and _egg_mask_same("skewback", 0, true) and _egg_mask_same("skewback", 0, false), "the egg first stop is still the console, keystone, respond, and skewback")
+	check(Tracer.dart_facing(0) == "N" and Tracer.dart_passes(0, "N") and Tracer.dart_passes(0, "E") and Tracer.dart_passes(0, "W") and not Tracer.dart_passes(0, "S"), "the dart still faces north and keeps the dry mask")
+	check(Tracer.dart_flood_passes(0, "N") and Tracer.dart_flood_passes(0, "S") and not Tracer.dart_flood_passes(0, "E") and not Tracer.dart_flood_passes(0, "W"), "the dart flooded mask still passes north and south")
+	check(Tracer.crocket_facing(0) == "E" and Tracer.crocket_passes(0, "E") and Tracer.crocket_passes(0, "N") and Tracer.crocket_passes(0, "S") and not Tracer.crocket_passes(0, "W"), "the crocket still faces east and keeps the dry mask")
+	check(Tracer.crocket_flood_passes(0, "E") and Tracer.crocket_flood_passes(0, "W") and not Tracer.crocket_flood_passes(0, "N") and not Tracer.crocket_flood_passes(0, "S"), "the crocket flooded mask still passes east and west")
+	check(Tracer.crossette_facing(0) == "S" and Tracer.crossette_passes(0, "S") and Tracer.crossette_passes(0, "E") and Tracer.crossette_passes(0, "W") and not Tracer.crossette_passes(0, "N"), "the crossette still faces south and keeps the dry mask")
+	check(Tracer.crossette_flood_passes(0, "S") and Tracer.crossette_flood_passes(0, "N") and not Tracer.crossette_flood_passes(0, "E") and not Tracer.crossette_flood_passes(0, "W"), "the crossette flooded mask still passes south and north")
+	check(Tracer.console_facing(0) == "W" and Tracer.console_passes(0, "W") and Tracer.console_passes(0, "N") and Tracer.console_passes(0, "S") and not Tracer.console_passes(0, "E"), "the console still faces west and keeps the dry mask")
+	check(Tracer.console_flood_passes(0, "W") and Tracer.console_flood_passes(0, "E") and not Tracer.console_flood_passes(0, "N") and not Tracer.console_flood_passes(0, "S"), "the console flooded mask still passes west and east")
+	check(Tracer.cartouche_facing(0) == "N" and Tracer.cartouche_passes(0, "N") and Tracer.cartouche_passes(0, "E") and Tracer.cartouche_passes(0, "W") and not Tracer.cartouche_passes(0, "S"), "the cartouche still faces north and keeps the dry mask")
+	check(Tracer.cartouche_flood_passes(0, "N") and Tracer.cartouche_flood_passes(0, "S") and not Tracer.cartouche_flood_passes(0, "E") and not Tracer.cartouche_flood_passes(0, "W"), "the cartouche flooded mask still passes north and south")
+	check(Tracer.corbel_facing(0) == "E" and Tracer.corbel_passes(0, "E") and Tracer.corbel_passes(0, "N") and Tracer.corbel_passes(0, "S") and not Tracer.corbel_passes(0, "W"), "the corbel still faces east and keeps the dry mask")
+	check(Tracer.corbel_flood_passes(0, "E") and Tracer.corbel_flood_passes(0, "W") and not Tracer.corbel_flood_passes(0, "N") and not Tracer.corbel_flood_passes(0, "S"), "the corbel flooded mask still passes east and west")
+	check(Tracer.cordon_facing(0) == "S" and Tracer.cordon_passes(0, "S") and Tracer.cordon_passes(0, "E") and Tracer.cordon_passes(0, "W") and not Tracer.cordon_passes(0, "N"), "the cordon still faces south and keeps the dry mask")
+	check(Tracer.cordon_flood_passes(0, "S") and Tracer.cordon_flood_passes(0, "N") and not Tracer.cordon_flood_passes(0, "E") and not Tracer.cordon_flood_passes(0, "W"), "the cordon flooded mask still passes south and north")
+	check(Tracer.respond_facing(0) == "W" and Tracer.respond_passes(0, "W") and Tracer.respond_passes(0, "N") and Tracer.respond_passes(0, "S") and not Tracer.respond_passes(0, "E"), "the respond still faces west and keeps the dry mask")
+	check(Tracer.respond_flood_passes(0, "W") and Tracer.respond_flood_passes(0, "E") and not Tracer.respond_flood_passes(0, "N") and not Tracer.respond_flood_passes(0, "S"), "the respond flooded mask still passes west and east")
+	check(Tracer.tympanum_facing(0) == "N" and Tracer.tympanum_passes(0, "N") and Tracer.tympanum_passes(0, "E") and Tracer.tympanum_passes(0, "W") and not Tracer.tympanum_passes(0, "S"), "the tympanum still faces north and keeps the dry mask")
+	check(Tracer.spandrel_facing(0) == "E" and Tracer.spandrel_passes(0, "E") and Tracer.spandrel_passes(0, "N") and Tracer.spandrel_passes(0, "S") and not Tracer.spandrel_passes(0, "W"), "the spandrel still faces east and keeps the dry mask")
+	check(Tracer.dosseret_facing(0) == "S" and Tracer.dosseret_passes(0, "S") and Tracer.dosseret_passes(0, "E") and Tracer.dosseret_passes(0, "W") and not Tracer.dosseret_passes(0, "N"), "the dosseret still faces south and keeps the dry mask")
+	check(Tracer.keystone_facing(0) == "W" and Tracer.keystone_passes(0, "W") and Tracer.keystone_passes(0, "N") and Tracer.keystone_passes(0, "S") and not Tracer.keystone_passes(0, "E"), "the keystone still faces west and keeps the dry mask")
+	check(Tracer.extrados_facing(0) == "N" and Tracer.extrados_passes(0, "N") and Tracer.extrados_passes(0, "E") and Tracer.extrados_passes(0, "W") and not Tracer.extrados_passes(0, "S"), "the extrados still faces north and keeps the dry mask")
+	check(Tracer.intrados_facing(0) == "E" and Tracer.intrados_passes(0, "E") and Tracer.intrados_passes(0, "N") and Tracer.intrados_passes(0, "S") and not Tracer.intrados_passes(0, "W"), "the intrados still faces east and keeps the dry mask")
+	check(Tracer.springer_facing(0) == "S" and Tracer.springer_passes(0, "S") and Tracer.springer_passes(0, "E") and Tracer.springer_passes(0, "W") and not Tracer.springer_passes(0, "N"), "the springer still faces south and keeps the dry mask")
+	check(Tracer.skewback_facing(0) == "W" and Tracer.skewback_passes(0, "W") and Tracer.skewback_passes(0, "N") and Tracer.skewback_passes(0, "S") and not Tracer.skewback_passes(0, "E"), "the skewback still faces west and keeps the dry mask")
+	check(_fleuron_mask_same("cartouche", 180, true) and _fleuron_mask_same("cartouche", 180, false), "a south-facing cartouche matches both fleuron masks")
+	check(_fleuron_mask_same("console", 270, true) and _fleuron_mask_same("console", 270, false), "a south-facing console matches both fleuron masks")
+	check(_fleuron_mask_same("corbel", 90, true) and _fleuron_mask_same("corbel", 90, false), "a south-facing corbel matches both fleuron masks")
+	check(_fleuron_mask_same("cordon", 0, true) and _fleuron_mask_same("cordon", 0, false), "a south-facing cordon matches both fleuron masks")
+	check(_fleuron_mask_same("crocket", 90, true) and _fleuron_mask_same("crocket", 90, false), "a south-facing crocket matches both fleuron masks")
+	check(_fleuron_mask_same("crossette", 0, true) and _fleuron_mask_same("crossette", 0, false), "a south-facing crossette matches both fleuron masks")
+	check(_fleuron_mask_same("dart", 180, true) and _fleuron_mask_same("dart", 180, false), "a south-facing dart matches both fleuron masks")
+	check(_fleuron_mask_same("dosseret", 0, true) and _fleuron_mask_same("dosseret", 0, false), "a south-facing dosseret matches both fleuron masks")
+	check(_fleuron_mask_same("egg", 270, true) and _fleuron_mask_same("egg", 270, false), "a south-facing egg matches both fleuron masks")
+	check(_fleuron_mask_same("extrados", 180, true) and _fleuron_mask_same("extrados", 180, false), "a south-facing extrados matches both fleuron masks")
+	check(_fleuron_mask_same("intrados", 90, true) and _fleuron_mask_same("intrados", 90, false), "a south-facing intrados matches both fleuron masks")
+	check(_fleuron_mask_same("keystone", 270, true) and _fleuron_mask_same("keystone", 270, false), "a south-facing keystone matches both fleuron masks")
+	check(_fleuron_mask_same("kneeler", 180, true) and _fleuron_mask_same("kneeler", 180, false), "a south-facing kneeler matches both fleuron masks")
+	check(_fleuron_mask_same("respond", 270, true) and _fleuron_mask_same("respond", 270, false), "a south-facing respond matches both fleuron masks")
+	check(_fleuron_mask_same("skewback", 270, true) and _fleuron_mask_same("skewback", 270, false), "a south-facing skewback matches both fleuron masks")
+	check(_fleuron_mask_same("spandrel", 90, true) and _fleuron_mask_same("spandrel", 90, false), "a south-facing spandrel matches both fleuron masks")
+	check(_fleuron_mask_same("springer", 0, true) and _fleuron_mask_same("springer", 0, false), "a south-facing springer matches both fleuron masks")
+	check(_fleuron_mask_same("tympanum", 180, true) and _fleuron_mask_same("tympanum", 180, false), "a south-facing tympanum matches both fleuron masks")
+	check(_fleuron_mask_same("annulet", 180, true) and not _fleuron_mask_same("annulet", 180, false), "a south-facing annulet shares only the dry mask")
+	check(_fleuron_mask_same("beak", 270, true) and not _fleuron_mask_same("beak", 270, false), "a west-facing beak shares only the dry mask")
+	check(_fleuron_mask_same("cavetto", 180, true) and not _fleuron_mask_same("cavetto", 180, false), "a south-facing cavetto shares only the dry mask")
+	check(_fleuron_mask_same("drip", 90, true) and not _fleuron_mask_same("drip", 90, false), "an east-facing drip shares only the dry mask")
+	check(_fleuron_mask_same("echinus", 180, true) and not _fleuron_mask_same("echinus", 180, false), "a south-facing echinus shares only the dry mask")
+	check(_fleuron_mask_same("fascia", 270, true) and not _fleuron_mask_same("fascia", 270, false), "a west-facing fascia shares only the dry mask")
+	check(_fleuron_mask_same("hood", 0, true) and not _fleuron_mask_same("hood", 0, false), "a north-facing hood shares only the dry mask")
+	check(_fleuron_mask_same("modillion", 0, true) and not _fleuron_mask_same("modillion", 0, false), "a north-facing modillion shares only the dry mask")
+	check(_fleuron_mask_same("ovolo", 0, true) and not _fleuron_mask_same("ovolo", 0, false), "a north-facing ovolo shares only the dry mask")
+	check(_fleuron_mask_same("soffit", 90, true) and not _fleuron_mask_same("soffit", 90, false), "an east-facing soffit shares only the dry mask")
+	check(_fleuron_mask_same("throat", 180, true) and not _fleuron_mask_same("throat", 180, false), "a south-facing throat shares only the dry mask")
+	check(not _fleuron_mask_same("archivolt", 90, true) and _fleuron_mask_same("archivolt", 90, false), "an east-facing archivolt shares only the flooded mask")
+	check(not _fleuron_mask_same("archivolt", 270, true) and _fleuron_mask_same("archivolt", 270, false), "a west-facing archivolt shares only the flooded mask")
+	check(not _fleuron_mask_same("cartouche", 0, true) and _fleuron_mask_same("cartouche", 0, false), "a north-facing cartouche shares only the flooded mask")
+	check(not _fleuron_mask_same("cill", 90, true) and _fleuron_mask_same("cill", 90, false), "an east-facing cill shares only the flooded mask")
+	check(not _fleuron_mask_same("cill", 270, true) and _fleuron_mask_same("cill", 270, false), "a west-facing cill shares only the flooded mask")
+	check(not _fleuron_mask_same("console", 90, true) and _fleuron_mask_same("console", 90, false), "a north-facing console shares only the flooded mask")
+	check(not _fleuron_mask_same("corbel", 270, true) and _fleuron_mask_same("corbel", 270, false), "a north-facing corbel shares only the flooded mask")
+	check(not _fleuron_mask_same("cordon", 180, true) and _fleuron_mask_same("cordon", 180, false), "a north-facing cordon shares only the flooded mask")
+	check(not _fleuron_mask_same("crocket", 270, true) and _fleuron_mask_same("crocket", 270, false), "a north-facing crocket shares only the flooded mask")
+	check(not _fleuron_mask_same("crossette", 180, true) and _fleuron_mask_same("crossette", 180, false), "a north-facing crossette shares only the flooded mask")
+	check(not _fleuron_mask_same("dart", 0, true) and _fleuron_mask_same("dart", 0, false), "a north-facing dart shares only the flooded mask")
+	check(not _fleuron_mask_same("dentil", 0, true) and _fleuron_mask_same("dentil", 0, false), "a north-facing dentil shares only the flooded mask")
+	check(not _fleuron_mask_same("dentil", 180, true) and _fleuron_mask_same("dentil", 180, false), "a south-facing dentil shares only the flooded mask")
+	check(not _fleuron_mask_same("dosseret", 180, true) and _fleuron_mask_same("dosseret", 180, false), "a north-facing dosseret shares only the flooded mask")
+	check(not _fleuron_mask_same("egg", 90, true) and _fleuron_mask_same("egg", 90, false), "a north-facing egg shares only the flooded mask")
+	check(not _fleuron_mask_same("embrasure", 0, true) and _fleuron_mask_same("embrasure", 0, false), "a north-facing embrasure shares only the flooded mask")
+	check(not _fleuron_mask_same("embrasure", 180, true) and _fleuron_mask_same("embrasure", 180, false), "a south-facing embrasure shares only the flooded mask")
+	check(not _fleuron_mask_same("extrados", 0, true) and _fleuron_mask_same("extrados", 0, false), "a north-facing extrados shares only the flooded mask")
+	check(not _fleuron_mask_same("gutta", 90, true) and _fleuron_mask_same("gutta", 90, false), "an east-facing gutta shares only the flooded mask")
+	check(not _fleuron_mask_same("gutta", 270, true) and _fleuron_mask_same("gutta", 270, false), "a west-facing gutta shares only the flooded mask")
+	check(not _fleuron_mask_same("intrados", 270, true) and _fleuron_mask_same("intrados", 270, false), "a north-facing intrados shares only the flooded mask")
+	check(not _fleuron_mask_same("keystone", 90, true) and _fleuron_mask_same("keystone", 90, false), "a north-facing keystone shares only the flooded mask")
+	check(not _fleuron_mask_same("kneeler", 0, true) and _fleuron_mask_same("kneeler", 0, false), "a north-facing kneeler shares only the flooded mask")
+	check(not _fleuron_mask_same("larmier", 0, true) and _fleuron_mask_same("larmier", 0, false), "a north-facing larmier shares only the flooded mask")
+	check(not _fleuron_mask_same("larmier", 180, true) and _fleuron_mask_same("larmier", 180, false), "a south-facing larmier shares only the flooded mask")
+	check(not _fleuron_mask_same("plinth", 0, true) and _fleuron_mask_same("plinth", 0, false), "a north-facing plinth shares only the flooded mask")
+	check(not _fleuron_mask_same("plinth", 180, true) and _fleuron_mask_same("plinth", 180, false), "a south-facing plinth shares only the flooded mask")
+	check(not _fleuron_mask_same("respond", 90, true) and _fleuron_mask_same("respond", 90, false), "a north-facing respond shares only the flooded mask")
+	check(not _fleuron_mask_same("skewback", 90, true) and _fleuron_mask_same("skewback", 90, false), "a north-facing skewback shares only the flooded mask")
+	check(not _fleuron_mask_same("spandrel", 270, true) and _fleuron_mask_same("spandrel", 270, false), "a north-facing spandrel shares only the flooded mask")
+	check(not _fleuron_mask_same("splay", 90, true) and _fleuron_mask_same("splay", 90, false), "an east-facing splay shares only the flooded mask")
+	check(not _fleuron_mask_same("splay", 270, true) and _fleuron_mask_same("splay", 270, false), "a west-facing splay shares only the flooded mask")
+	check(not _fleuron_mask_same("springer", 180, true) and _fleuron_mask_same("springer", 180, false), "a north-facing springer shares only the flooded mask")
+	check(not _fleuron_mask_same("taenia", 0, true) and _fleuron_mask_same("taenia", 0, false), "a north-facing taenia shares only the flooded mask")
+	check(not _fleuron_mask_same("taenia", 180, true) and _fleuron_mask_same("taenia", 180, false), "a south-facing taenia shares only the flooded mask")
+	check(not _fleuron_mask_same("tympanum", 0, true) and _fleuron_mask_same("tympanum", 0, false), "a north-facing tympanum shares only the flooded mask")
+	check(not _fleuron_mask_same("egg", 0, true) and not _fleuron_mask_same("egg", 0, false), "a west-facing egg misses both fleuron masks")
+	check(not _fleuron_mask_same("egg", 180, true) and not _fleuron_mask_same("egg", 180, false), "an east-facing egg misses both fleuron masks")
+	check(not _fleuron_mask_same("mullion", 0, true) and not _fleuron_mask_same("mullion", 0, false), "a mullion misses both fleuron masks")
+	check(not _fleuron_mask_same("transom", 0, true) and not _fleuron_mask_same("transom", 0, false), "a transom misses both fleuron masks")
+	check(not _fleuron_mask_same("lintel", 0, true) and not _fleuron_mask_same("lintel", 0, false), "a lintel misses both fleuron masks")
+	check(not _fleuron_mask_same("quoin", 0, true) and not _fleuron_mask_same("quoin", 0, false), "a first quoin rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("quoin", 90, true) and not _fleuron_mask_same("quoin", 90, false), "a second quoin rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("quoin", 180, true) and not _fleuron_mask_same("quoin", 180, false), "a third quoin rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("quoin", 270, true) and not _fleuron_mask_same("quoin", 270, false), "a fourth quoin rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("perpend", 0, true) and not _fleuron_mask_same("perpend", 0, false), "a first perpend rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("perpend", 90, true) and not _fleuron_mask_same("perpend", 90, false), "a second perpend rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("perpend", 180, true) and not _fleuron_mask_same("perpend", 180, false), "a third perpend rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("perpend", 270, true) and not _fleuron_mask_same("perpend", 270, false), "a fourth perpend rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("closer", 0, true) and not _fleuron_mask_same("closer", 0, false), "a first closer rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("closer", 90, true) and not _fleuron_mask_same("closer", 90, false), "a second closer rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("closer", 180, true) and not _fleuron_mask_same("closer", 180, false), "a third closer rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("closer", 270, true) and not _fleuron_mask_same("closer", 270, false), "a fourth closer rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("voussoir", 0, true) and not _fleuron_mask_same("voussoir", 0, false), "a first voussoir rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("voussoir", 90, true) and not _fleuron_mask_same("voussoir", 90, false), "a second voussoir rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("voussoir", 180, true) and not _fleuron_mask_same("voussoir", 180, false), "a third voussoir rotation misses both fleuron masks")
+	check(not _fleuron_mask_same("voussoir", 270, true) and not _fleuron_mask_same("voussoir", 270, false), "a fourth voussoir rotation misses both fleuron masks")
+	check(Tracer.closer_passes(0, "N") and not Tracer.closer_passes(0, "E") and not Tracer.fleuron_passes(0, "N") and Tracer.fleuron_passes(0, "E") and Tracer.closer_flood_passes(0, "E") and not Tracer.fleuron_flood_passes(0, "E") and not Tracer.closer_flood_passes(0, "N") and Tracer.fleuron_flood_passes(0, "N"), "a south closer is the slot swap and misses both fleuron masks")
+	check(not _fleuron_mask_same("closer", 0, true) and not _fleuron_mask_same("closer", 0, false), "a south-facing closer matches neither fleuron mask")
+	for kind in ["thumb", "staff", "reed", "casement", "cyma", "fillet", "bead", "quirk", "lintel", "abacus", "rebate", "metope", "listel", "acroterion", "necking", "astragal", "antepagment", "chamfer", "girdle", "trochilus", "scotia", "talon", "bellcast", "bolection", "nosing", "ingo", "scontion", "ogee", "torus", "apophyge", "cymatium", "regula", "ashlar", "baguette", "reveal", "threshold", "lining", "backband", "billet", "chambranle", "sima", "jamb", "quoin", "triglyph", "mullion", "arris", "dwang", "impost", "mutule", "nogging", "roll", "closer", "voussoir", "perpend", "transom", "corona", "architrave", "antefix", "cripple", "diazoma", "reglet", "scoinson", "drip", "soffit", "annulet", "cavetto", "echinus", "throat", "console", "keystone", "respond", "skewback", "beak", "fascia", "archivolt", "cill", "corbel", "crocket", "gutta", "intrados", "spandrel", "splay", "egg"]:
+		var dry_same := _fleuron_mask_same(str(kind), 0, true)
+		var flood_same := _fleuron_mask_same(str(kind), 0, false)
+		check(not dry_same and not flood_same, "a first-stop %s misses both fleuron masks" % str(kind))
+
+
+func test_fleuron_book() -> void:
+	var book := Charts.fleuron()
+	check(book.size() == 8, "the fleuron book has eight charts")
+	var titles := ["The Dry Fleuron", "The Turned Fleuron", "The North Fleuron", "The East Fleuron", "The South Annulet", "The North Dart", "The South Crocket", "The Fleuron Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.FLEURON, "chart %s belongs to the fleuron" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		check(int(chart["start_tide_index"]) == 0, "chart %s opens while dry" % str(chart["id"]))
+		_expect_fleuron_misses(chart)
+		_expect_fleuron_rotations(chart)
+	var dry_teach := str(book[0]["teach"]).to_lower()
+	check(dry_teach.contains("south") and dry_teach.contains("cordon") and dry_teach.contains("crossette") and dry_teach.contains("dosseret") and dry_teach.contains("springer") and dry_teach.contains("hood") and dry_teach.contains("dart") and dry_teach.contains("closer"), "chart 911 names the south facing and the moldings that share a mask")
+	var hinted: Dictionary = book[0]
+	var solved_hint := Charts.make_state(hinted, true)
+	check(not Hints.wrong_pieces(hinted, solved_hint).has("O"), "a hint accepts the held south fleuron")
+	var opposite_hint := Charts.duplicate_state(solved_hint)
+	opposite_hint["pieces"]["O"]["rot"] = 180
+	check(Hints.wrong_pieces(hinted, opposite_hint).has("O") and not Tracer.is_cleared(hinted, opposite_hint), "the opposite fleuron facing stops, and the hint keeps the held facing")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("wide-dry") and line_teach.contains("faces south") and line_teach.contains("both neighbors") and line_teach.contains("opposite heading") and line_teach.contains("south-facing cordon matches both at the first stop") and line_teach.contains("south-facing crossette matches both at the first stop") and line_teach.contains("south-facing dosseret matches both at the first stop") and line_teach.contains("south-facing springer matches both at the first stop") and line_teach.contains("south-facing cartouche matches both") and line_teach.contains("south-facing console matches both") and line_teach.contains("south-facing corbel matches both") and line_teach.contains("south-facing crocket matches both") and line_teach.contains("south-facing dart matches both") and line_teach.contains("south-facing egg matches both") and line_teach.contains("south-facing extrados matches both") and line_teach.contains("south-facing intrados matches both") and line_teach.contains("south-facing keystone matches both") and line_teach.contains("south-facing kneeler matches both") and line_teach.contains("south-facing respond matches both") and line_teach.contains("south-facing skewback matches both") and line_teach.contains("south-facing spandrel matches both") and line_teach.contains("south-facing tympanum matches both") and line_teach.contains("north-facing hood shares only the dry") and line_teach.contains("north-facing modillion shares only the dry") and line_teach.contains("north-facing ovolo shares only the dry") and line_teach.contains("south-facing annulet shares only the dry") and line_teach.contains("west-facing beak shares only the dry") and line_teach.contains("west-facing fascia shares only the dry") and line_teach.contains("north-facing dart shares only the flooded") and line_teach.contains("north-facing cartouche shares only the flooded") and line_teach.contains("south-facing closer is the slot swap") and line_teach.contains("west-facing egg misses both") and line_teach.contains("transom misses both") and line_teach.contains("mullion misses both") and line_teach.contains("lintel misses both") and line_teach.contains("is the cordon pair") and line_teach.contains("is the crossette pair") and line_teach.contains("is the dosseret pair") and line_teach.contains("is the springer pair") and line_teach.contains("not the egg pair") and line_teach.contains("not the dart pair") and line_teach.contains("not the crocket pair") and line_teach.contains("not the corbel pair") and line_teach.contains("not the intrados pair") and line_teach.contains("not the spandrel pair") and line_teach.contains("not the console pair") and line_teach.contains("not the keystone pair") and line_teach.contains("not the respond pair") and line_teach.contains("not the skewback pair") and line_teach.contains("not the cartouche pair") and line_teach.contains("not the tympanum pair") and line_teach.contains("not the extrados pair") and line_teach.contains("not the kneeler pair") and line_teach.contains("nogging pair") and line_teach.contains("scotia") and line_teach.contains("drip") and line_teach.contains("annulet") and line_teach.contains("antefix") and not line_teach.contains("it faces north") and not line_teach.contains("it faces east") and not line_teach.contains("it faces west") and not line_teach.contains("not the cordon pair") and not line_teach.contains("not the crossette pair") and not line_teach.contains("not the dosseret pair") and not line_teach.contains("not the springer pair"), "chart 918 names the wide-dry neighbors")
+	check(line_teach.contains("scotia") and line_teach.contains("drip") and line_teach.contains("annulet") and line_teach.contains("antefix"), "chart 918 names the moldings that miss")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the fleuron line keeps the hull dark")
+	var high: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	high["tide_index"] = 1
+	var high_trace: Dictionary = Tracer.trace(line, high)
+	check(bool(high_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, high), "high water lights the fleuron hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_fleuron_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	var start_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+			start_rot = int(piece["start_rot"])
+	check(start_rot != sol_rot, "chart %s starts off the solving facing" % str(chart["id"]))
+	for rot in [0, 90, 180, 270]:
+		if rot == sol_rot:
+			_expect_fleuron_same(chart, "O", "fleuron", rot, "chart %s fleuron rotation %d shares the dry headings" % [str(chart["id"]), rot])
+		else:
+			_expect_fleuron_miss(chart, "O", "fleuron", rot, "chart %s fleuron rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_fleuron_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth", "mutule", "modillion", "triglyph", "acroterion", "antefix", "metope", "antepagment", "diazoma", "sima", "chamfer", "girdle", "trochilus", "talon", "bellcast", "bolection", "nosing", "embrasure", "splay", "reveal", "arris", "ingo", "scontion", "scoinson", "lining", "backband", "nogging", "chambranle", "dwang", "cripple", "ashlar", "quoin", "perpend", "closer", "voussoir", "kneeler", "skewback", "springer", "intrados", "extrados", "keystone", "dosseret", "spandrel", "tympanum", "respond", "cordon", "corbel", "cartouche", "console", "crossette", "crocket", "dart", "egg"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _fleuron_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_fleuron_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_fleuron_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 29, "chart %s shares its dry docks with twenty-nine fleuron rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _fleuron_same_dry(kind: String, rot: int, fleuron_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.fleuron_passes(fleuron_rot, dir):
+			return false
+	return true
+
+
+func _fleuron_mask_same(kind: String, rot: int, dry: bool) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		var theirs := _kind_dry_passes(kind, rot, dir) if dry else _fleuron_flood_of(kind, rot, dir)
+		var ours := Tracer.fleuron_passes(0, dir) if dry else Tracer.fleuron_flood_passes(0, dir)
+		if theirs != ours:
+			return false
+	return true
+
+
+func _expect_fleuron_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_fleuron_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _fleuron_flood_of(kind: String, rot: int, dir: String) -> bool:
+	match kind:
+		"necking":
+			return Tracer.necking_flood_passes(rot, dir)
+		"regula":
+			return Tracer.regula_flood_passes(rot, dir)
+		"listel":
+			return Tracer.listel_flood_passes(rot, dir)
+		"staff":
+			return Tracer.staff_flood_passes(rot, dir)
+		"thumb":
+			return Tracer.thumb_flood_passes(rot, dir)
+		"cymatium":
+			return Tracer.cymatium_flood_passes(rot, dir)
+		"apophyge":
+			return Tracer.apophyge_flood_passes(rot, dir)
+		"acroterion":
+			return Tracer.acroterion_flood_passes(rot, dir)
+		"impost":
+			return Tracer.impost_flood_passes(rot, dir)
+		"gutta":
+			return Tracer.gutta_flood_passes(rot, dir)
+		"dentil":
+			return Tracer.dentil_flood_passes(rot, dir)
+		"throat":
+			return Tracer.throat_flood_passes(rot, dir)
+		"rebate":
+			return Tracer.rebate_flood_passes(rot, dir)
+		"larmier":
+			return Tracer.larmier_flood_passes(rot, dir)
+		"architrave":
+			return Tracer.architrave_flood_passes(rot, dir)
+		"archivolt":
+			return Tracer.archivolt_flood_passes(rot, dir)
+		"drip":
+			return Tracer.drip_flood_passes(rot, dir)
+		"beak":
+			return Tracer.beak_flood_passes(rot, dir)
+		"hood":
+			return Tracer.hood_flood_passes(rot, dir)
+		"cill":
+			return Tracer.cill_flood_passes(rot, dir)
+		"reed":
+			return Tracer.reed_flood_passes(rot, dir)
+		"threshold":
+			return Tracer.threshold_flood_passes(rot, dir)
+		"baguette":
+			return Tracer.baguette_flood_passes(rot, dir)
+		"reglet":
+			return Tracer.reglet_flood_passes(rot, dir)
+		"billet":
+			return Tracer.billet_flood_passes(rot, dir)
+		"roll":
+			return Tracer.roll_flood_passes(rot, dir)
+		"mutule":
+			return Tracer.mutule_flood_passes(rot, dir)
+		"modillion":
+			return Tracer.modillion_flood_passes(rot, dir)
+		"antepagment":
+			return Tracer.antepagment_flood_passes(rot, dir)
+		"diazoma":
+			return Tracer.diazoma_flood_passes(rot, dir)
+		"sima":
+			return Tracer.sima_flood_passes(rot, dir)
+		"triglyph":
+			return Tracer.triglyph_flood_passes(rot, dir)
+		"chamfer":
+			return Tracer.chamfer_flood_passes(rot, dir)
+		"girdle":
+			return Tracer.girdle_flood_passes(rot, dir)
+		"trochilus":
+			return Tracer.trochilus_flood_passes(rot, dir)
+		"talon":
+			return Tracer.talon_flood_passes(rot, dir)
+		"bellcast":
+			return Tracer.bellcast_flood_passes(rot, dir)
+		"bolection":
+			return Tracer.bolection_flood_passes(rot, dir)
+		"nosing":
+			return Tracer.nosing_flood_passes(rot, dir)
+		"embrasure":
+			return Tracer.embrasure_flood_passes(rot, dir)
+		"splay":
+			return Tracer.splay_flood_passes(rot, dir)
+		"annulet":
+			return Tracer.annulet_flood_passes(rot, dir)
+		"antefix":
+			return Tracer.antefix_flood_passes(rot, dir)
+		"echinus":
+			return Tracer.echinus_flood_passes(rot, dir)
+		"abacus":
+			return Tracer.abacus_flood_passes(rot, dir)
+		"metope":
+			return Tracer.metope_flood_passes(rot, dir)
+		"taenia":
+			return Tracer.taenia_flood_passes(rot, dir)
+		"plinth":
+			return Tracer.plinth_flood_passes(rot, dir)
+		"reveal":
+			return Tracer.reveal_flood_passes(rot, dir)
+		"arris":
+			return Tracer.arris_flood_passes(rot, dir)
+		"ingo":
+			return Tracer.ingo_flood_passes(rot, dir)
+		"scontion":
+			return Tracer.scontion_flood_passes(rot, dir)
+		"scoinson":
+			return Tracer.scoinson_flood_passes(rot, dir)
+		"lining":
+			return Tracer.lining_flood_passes(rot, dir)
+		"backband":
+			return Tracer.backband_flood_passes(rot, dir)
+		"nogging":
+			return Tracer.nogging_flood_passes(rot, dir)
+		"chambranle":
+			return Tracer.chambranle_flood_passes(rot, dir)
+		"dwang":
+			return Tracer.dwang_flood_passes(rot, dir)
+		"cripple":
+			return Tracer.cripple_flood_passes(rot, dir)
+		"ashlar":
+			return Tracer.ashlar_flood_passes(rot, dir)
+		"quoin":
+			return Tracer.quoin_flood_passes(rot, dir)
+		"perpend":
+			return Tracer.perpend_flood_passes(rot, dir)
+		"closer":
+			return Tracer.closer_flood_passes(rot, dir)
+		"voussoir":
+			return Tracer.voussoir_flood_passes(rot, dir)
+		"kneeler":
+			return Tracer.kneeler_flood_passes(rot, dir)
+		"skewback":
+			return Tracer.skewback_flood_passes(rot, dir)
+		"springer":
+			return Tracer.springer_flood_passes(rot, dir)
+		"intrados":
+			return Tracer.intrados_flood_passes(rot, dir)
+		"extrados":
+			return Tracer.extrados_flood_passes(rot, dir)
+		"keystone":
+			return Tracer.keystone_flood_passes(rot, dir)
+		"dosseret":
+			return Tracer.dosseret_flood_passes(rot, dir)
+		"spandrel":
+			return Tracer.spandrel_flood_passes(rot, dir)
+		"tympanum":
+			return Tracer.tympanum_flood_passes(rot, dir)
+		"respond":
+			return Tracer.respond_flood_passes(rot, dir)
+		"cordon":
+			return Tracer.cordon_flood_passes(rot, dir)
+		"corbel":
+			return Tracer.corbel_flood_passes(rot, dir)
+		"cartouche":
+			return Tracer.cartouche_flood_passes(rot, dir)
+		"console":
+			return Tracer.console_flood_passes(rot, dir)
+		"crossette":
+			return Tracer.crossette_flood_passes(rot, dir)
+		"crocket":
+			return Tracer.crocket_flood_passes(rot, dir)
+		"dart":
+			return Tracer.dart_flood_passes(rot, dir)
+		"egg":
+			return Tracer.egg_flood_passes(rot, dir)
+		_:
+			return false
+
+
+
+
 
 
 
@@ -34757,8 +35208,56 @@ func test_smoke() -> void:
 	await process_frame
 	check(str(main.chart["id"]) == "903", "Egg returns to The Dry Egg")
 	check(_chart_row_fits(main.egg_grid, main._side), "the egg chart row fits in the window")
+	var fleuron_rect: Rect2 = main.fleuron_book_button.get_global_rect()
+	var kneeler_fleuron_rect: Rect2 = main.kneeler_book_button.get_global_rect()
+	var fleuron_side: Rect2 = main._side.get_global_rect()
+	if not fleuron_side.grow(1.0).encloses(fleuron_rect):
+		var fleuron_scroll: ScrollContainer = main._side.get_child(0)
+		if fleuron_rect.position.y < fleuron_side.position.y:
+			fleuron_scroll.scroll_vertical -= int(fleuron_side.position.y - fleuron_rect.position.y + 4)
+		else:
+			fleuron_scroll.scroll_vertical += int(fleuron_rect.end.y - fleuron_side.end.y + 4)
+		await process_frame
+		fleuron_rect = main.fleuron_book_button.get_global_rect()
+		kneeler_fleuron_rect = main.kneeler_book_button.get_global_rect()
+	check(fleuron_side.grow(1.0).encloses(fleuron_rect), "the fleuron book button sits inside the side panel")
+	check(not fleuron_rect.intersects(kneeler_fleuron_rect), "the fleuron book button stays off the kneeler")
+	check(fleuron_rect.size.x + 0.5 >= main.fleuron_book_button.get_minimum_size().x, "the fleuron label has room")
+	check(kneeler_fleuron_rect.size.x + 0.5 >= main.kneeler_book_button.get_minimum_size().x, "the kneeler label still has room beside the fleuron")
+	main.unlocked[910] = false
+	main._refresh_chrome()
+	check(main.fleuron_book_button.disabled, "the fleuron stays locked until the egg line is held")
+	main.unlocked[909] = true
+	check(main.select_chart(909), "chart 910 opens when unlocked")
+	check(main.fleuron_book_button.disabled, "opening the egg line does not unlock the fleuron")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[910], "holding the egg line opens the fleuron")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "911", "next chart from the egg line enters The Dry Fleuron")
+	check(main.fleuron_grid.visible and not main.egg_grid.visible and not main.dart_grid.visible, "the fleuron grid opens with The Dry Fleuron")
+	check(str(main.harbor_label.text) == Charts.FLEURON, "the harbor name follows the fleuron")
+	check(str(main.tide_readout.text).to_lower().contains("fleuron") and str(main.tide_readout.text).to_lower().contains("south"), "chart 911 names the south fleuron in the water readout")
+	var fleuron_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 911 starts one turn from south")
+	check(int(main.state["tide_index"]) == 0, "chart 911 opens while dry")
+	_click_cell(main, fleuron_cell.x, fleuron_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the fleuron from west to north")
+	var fleuron_status := str(main.status_label.text).to_lower()
+	check(fleuron_status.contains("south") and fleuron_status.contains("the facing and both neighbors") and fleuron_status.contains("the facing and the opposite heading") and not fleuron_status.contains("counterclockwise") and not fleuron_status.contains("next clockwise") and not fleuron_status.contains("it faces north") and not fleuron_status.contains("it faces east") and not fleuron_status.contains("it faces west") and not fleuron_status.contains("only the opposite") and not fleuron_status.contains("only the facing") and not fleuron_status.contains("every heading except"), "the fleuron says it faces south, the facing and both neighbors pass while dry, and the facing and the opposite heading pass under water")
+	_click_cell(main, fleuron_cell.x, fleuron_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the fleuron east")
+	_click_cell(main, fleuron_cell.x, fleuron_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the fleuron south")
+	_click_cell(main, fleuron_cell.x, fleuron_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the west facing")
+	main._on_book_pressed(114)
+	await process_frame
+	check(str(main.chart["id"]) == "911", "Fleuron returns to The Dry Fleuron")
+	check(_chart_row_fits(main.fleuron_grid, main._side), "the fleuron chart row fits in the window")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible and not main.perpend_grid.visible and not main.closer_grid.visible and not main.voussoir_grid.visible and not main.kneeler_grid.visible and not main.skewback_grid.visible and not main.springer_grid.visible and not main.intrados_grid.visible and not main.extrados_grid.visible and not main.keystone_grid.visible and not main.dosseret_grid.visible and not main.spandrel_grid.visible and not main.tympanum_grid.visible and not main.respond_grid.visible and not main.cordon_grid.visible and not main.corbel_grid.visible and not main.cartouche_grid.visible and not main.console_grid.visible and not main.crossette_grid.visible and not main.crocket_grid.visible and not main.dart_grid.visible and not main.egg_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible and not main.perpend_grid.visible and not main.closer_grid.visible and not main.voussoir_grid.visible and not main.kneeler_grid.visible and not main.skewback_grid.visible and not main.springer_grid.visible and not main.intrados_grid.visible and not main.extrados_grid.visible and not main.keystone_grid.visible and not main.dosseret_grid.visible and not main.spandrel_grid.visible and not main.tympanum_grid.visible and not main.respond_grid.visible and not main.cordon_grid.visible and not main.corbel_grid.visible and not main.cartouche_grid.visible and not main.console_grid.visible and not main.crossette_grid.visible and not main.crocket_grid.visible and not main.dart_grid.visible and not main.egg_grid.visible and not main.fleuron_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -34925,8 +35424,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# A crocket has four facings. Rot zero faces east. Dry, the facing and both neighbors pass. Flooded, the facing and the opposite heading pass. Opposite facings do not share the dry set. An east-facing corbel owns both masks.
 	# A dart has four facings. Rot zero faces north. Dry, the facing and both neighbors pass. Flooded, the facing and the opposite heading pass. Opposite facings do not share the dry set. A north-facing cartouche owns both masks.
 	# An egg has four facings. Rot zero faces west. Dry, the facing and both neighbors pass. Flooded, the facing and the opposite heading pass. Opposite facings do not share the dry set. A west-facing console owns both masks.
+	# A fleuron has four facings. Rot zero faces south. Dry, the facing and both neighbors pass. Flooded, the facing and the opposite heading pass. Opposite facings do not share the dry set. A south-facing cordon owns both masks.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend" or kind == "closer" or kind == "voussoir" or kind == "kneeler" or kind == "skewback" or kind == "springer" or kind == "intrados" or kind == "extrados" or kind == "keystone" or kind == "dosseret" or kind == "spandrel" or kind == "tympanum" or kind == "respond" or kind == "cordon" or kind == "corbel" or kind == "cartouche" or kind == "console" or kind == "crossette" or kind == "crocket" or kind == "dart" or kind == "egg":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend" or kind == "closer" or kind == "voussoir" or kind == "kneeler" or kind == "skewback" or kind == "springer" or kind == "intrados" or kind == "extrados" or kind == "keystone" or kind == "dosseret" or kind == "spandrel" or kind == "tympanum" or kind == "respond" or kind == "cordon" or kind == "corbel" or kind == "cartouche" or kind == "console" or kind == "crossette" or kind == "crocket" or kind == "dart" or kind == "egg" or kind == "fleuron":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
