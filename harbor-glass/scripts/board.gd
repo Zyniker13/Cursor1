@@ -411,6 +411,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_closer(at, rot)
 		"voussoir":
 			_draw_voussoir(at, rot)
+		"fusarole":
+			_draw_fusarole(at, rot)
 		"frieze":
 			_draw_frieze(at, rot)
 		"fret":
@@ -2803,6 +2805,37 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_fusarole(at: Vector2i, rot: int) -> void:
+	# A bead of straight chords.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.fusarole_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.24, cell * 0.08), center + Vector2(cell * -0.12, cell * -0.10), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.12, cell * -0.10), center + Vector2(cell * 0.12, cell * -0.10), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.12, cell * -0.10), center + Vector2(cell * 0.24, cell * 0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.24, cell * 0.08), center + Vector2(cell * 0.24, cell * 0.08), mark, 2.0)
+	_fusarole_tick(center, facing, mark)
+	if flooded:
+		_fusarole_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_fusarole_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_fusarole_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _fusarole_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.34, center + outward * cell * 0.46, mark, 2.0)
 
 func _draw_frieze(at: Vector2i, rot: int) -> void:
 	# A horizontal band of straight runs.
