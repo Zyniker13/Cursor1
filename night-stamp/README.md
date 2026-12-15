@@ -1,6 +1,6 @@
 # Night Stamp
 
-A border-desk deckbuilder across one hundred nineteen nights. Travelers arrive with a written rule. You spend ink to press stamps onto a 3×3 form. The cell matters as much as the card. When the turn ends, the form resolves from the top row downward.
+A border-desk deckbuilder across one hundred twenty nights. Travelers arrive with a written rule. You spend ink to press stamps onto a 3×3 form. The cell matters as much as the card. When the turn ends, the form resolves from the top row downward.
 
 This folder is a Godot 4 project. It was built against Godot 4.7.2.
 
@@ -1163,6 +1163,18 @@ Venturus was free as a whole word and as an identifier, and it does not sit insi
 - Vilborg Tysnes, Acanthus Blank, goal 97, column 1, middle exemption. A stamp doubles only when the next cell is empty and the cell sixty places before it is empty. No cell has that earlier cell.
 
 Seed 12345 clears the venturus bell in 123 actions. The header needs 13442 pixels. With the 56-pixel spare, the window is 13498×800.
+
+
+## Simul bell
+
+Simul was free as a whole word and as an identifier, and it does not sit inside an existing bell name, so this chapter uses it. It is the next free word of the Credo after procedit. Qui is already night 116. Cum is already a word. Patre is already night 100. Et is already a word. Filioque is night 118 and is not Filium. Filium is already night 99. Dominum is already a night. Procedit is night 119. Sanctum, Spiritum, Regni, Cuius, Mortuos, Venturus, and the other catalog bells are already nights. Oline, Asgjerd, Bergit, Torborg, and the earlier reserved travelers were already travelers, and so were Etne, Vikebygd, Fjaera, Alsaker, and the earlier places. The night uses Olaug Seljestad, Eiliv Tyssedal, Asborg Austevoll, and Unnveig Bremnes. Seljestad, Tyssedal, Austevoll, and Bremnes continue the place catalog after Alsaker. Polisher Toll, Gutta Fill, Vintage Pay, and Gutta Blank stay the same as on the procedit bell. The goals move off 134, 135, 136, and 137 to the next unowned numbers 138, 139, 140, and 141. The columns step forward to 2, 3, 1, and 1. The exemptions step forward to bottom, middle, bottom, and top. Patience stays 5. Polisher Toll drops patience by 2 when the filled-cell count is 182 or 185. Gutta Fill and Gutta Blank use the cell one place after and the cell sixty-five places before. Vintage Pay scores +2 once for exactly four corner neighbors and exactly sixty-three side neighbors.
+
+- Olaug Seljestad, Polisher Toll, goal 138, column 2, bottom exemption. Patience drops by 2 when one hundred eighty-two or one hundred eighty-five cells are filled. One hundred seventy-eight and one hundred eighty-one do not drop it.
+- Eiliv Tyssedal, Gutta Fill, goal 139, column 3, middle exemption. A stamp doubles only when the next cell is filled and the cell sixty-five places before it is filled. No cell has that earlier cell.
+- Asborg Austevoll, Vintage Pay, goal 140, column 1, bottom exemption. The +2 needs exactly four corner neighbors and exactly sixty-three side neighbors. Four corners with four sides score their own number.
+- Unnveig Bremnes, Gutta Blank, goal 141, column 1, top exemption. A stamp doubles only when the next cell is empty and the cell sixty-five places before it is empty. No cell has that earlier cell.
+
+Seed 12345 clears the simul bell in 154 actions. The header needs 14707 pixels. With the 56-pixel spare, the window is 14763×800.
 
 
 ## Procedit bell
