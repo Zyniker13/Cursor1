@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Sixty-three wings of the closed museum. Each solution is a list of actions the rules
+## Sixty-four wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -183,6 +183,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 368
 	elif wing == "Habotai Wing":
 		wing_number = number - 374
+	elif wing == "Surah Wing":
+		wing_number = number - 380
 	return {
 		"number": number,
 		"wing": wing,
@@ -275,6 +277,7 @@ static func _all() -> Array:
 	puzzles.append_array(_tulle_wing())
 	puzzles.append_array(_crepon_wing())
 	puzzles.append_array(_habotai_wing())
+	puzzles.append_array(_surah_wing())
 	return puzzles
 
 
@@ -7331,5 +7334,118 @@ static func _habotai_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Habotai Wing"
+		),
+	]
+
+static func _surah_wing() -> Array:
+	return [
+		_puzzle(
+			381,
+			"The Dark Surah",
+			"This room is about the rule that the surah starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gu.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Surah Wing"
+		),
+		_puzzle(
+			382,
+			"The Hidden Surah",
+			"This room is about the rule that the guard does not see a lit tile through the dark surah.",
+			PackedStringArray([
+				"#########",
+				"#Gu.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..u....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Surah Wing"
+		),
+		_puzzle(
+			383,
+			"The Passed Bias",
+			"This room is about the rule that a second lamp's light passes through the dark surah.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gu.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Surah Wing"
+		),
+		_puzzle(
+			384,
+			"The Open Surah",
+			"This room is about the rule that a guard can enter the dark surah.",
+			PackedStringArray([
+				"##########",
+				"#Gu.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Surah Wing"
+		),
+		_puzzle(
+			385,
+			"The Bias Step",
+			"This room is about the rule that the early step onto the dark surah succeeds and the surah lights.",
+			PackedStringArray([
+				"#########",
+				"#Gu.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Surah Wing"
+		),
+		_puzzle(
+			386,
+			"The Last Surah",
+			"This room is about the rule that the leaving step succeeds, a dark surah stays dark, and a lit surah goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gu.....#",
+				"#..#....#",
+				"#.uGS...#",
+				"#X......#",
+				"#.u.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Surah Wing"
 		),
 	]
