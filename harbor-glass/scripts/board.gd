@@ -411,6 +411,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_closer(at, rot)
 		"voussoir":
 			_draw_voussoir(at, rot)
+		"medallion":
+			_draw_medallion(at, rot)
 		"boss":
 			_draw_boss(at, rot)
 		"roundel":
@@ -2853,6 +2855,43 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_medallion(at: Vector2i, rot: int) -> void:
+	# A raised medallion.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.medallion_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var ring: Array[Vector2] = [Vector2(0.22, 0.0), Vector2(0.203, 0.084), Vector2(0.156, 0.156), Vector2(0.084, 0.203), Vector2(0.0, 0.22), Vector2(-0.084, 0.203), Vector2(-0.156, 0.156), Vector2(-0.203, 0.084), Vector2(-0.22, 0.0), Vector2(-0.203, -0.084), Vector2(-0.156, -0.156), Vector2(-0.084, -0.203), Vector2(0.0, -0.22), Vector2(0.084, -0.203), Vector2(0.156, -0.156), Vector2(0.203, -0.084)]
+	var inner: Array[Vector2] = [Vector2(0.10, 0.0), Vector2(0.092, 0.038), Vector2(0.071, 0.071), Vector2(0.038, 0.092), Vector2(0.0, 0.10), Vector2(-0.038, 0.092), Vector2(-0.071, 0.071), Vector2(-0.092, 0.038), Vector2(-0.10, 0.0), Vector2(-0.092, -0.038), Vector2(-0.071, -0.071), Vector2(-0.038, -0.092), Vector2(0.0, -0.10), Vector2(0.038, -0.092), Vector2(0.071, -0.071), Vector2(0.092, -0.038)]
+	for i in ring.size():
+		var a: Vector2 = ring[i]
+		var b: Vector2 = ring[(i + 1) % ring.size()]
+		draw_line(center + a * cell, center + b * cell, mark, 2.0)
+	for i in inner.size():
+		var c: Vector2 = inner[i]
+		var d: Vector2 = inner[(i + 1) % inner.size()]
+		draw_line(center + c * cell, center + d * cell, mark, 2.0)
+	_medallion_tick(center, facing, mark)
+	if flooded:
+		_medallion_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_medallion_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_medallion_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _medallion_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.LEFT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.26, center + outward * cell * 0.36, mark, 2.0)
 
 func _draw_boss(at: Vector2i, rot: int) -> void:
 	# A raised boss.
