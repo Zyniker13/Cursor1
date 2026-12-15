@@ -411,6 +411,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_closer(at, rot)
 		"voussoir":
 			_draw_voussoir(at, rot)
+		"cinquefoil":
+			_draw_cinquefoil(at, rot)
 		"quatrefoil":
 			_draw_quatrefoil(at, rot)
 		"medallion":
@@ -2857,6 +2859,50 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_cinquefoil(at: Vector2i, rot: int) -> void:
+	# A raised cinquefoil.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.cinquefoil_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var petal_a: Array[Vector2] = [Vector2(0, -0.08), Vector2(-0.055, -0.15), Vector2(0, -0.22), Vector2(0.055, -0.15)]
+	var petal_b: Array[Vector2] = [Vector2(0.076, -0.025), Vector2(0.15, -0.07), Vector2(0.21, -0.02), Vector2(0.13, 0.035)]
+	var petal_c: Array[Vector2] = [Vector2(0.047, 0.065), Vector2(0.09, 0.14), Vector2(0.03, 0.20), Vector2(-0.015, 0.13)]
+	var petal_d: Array[Vector2] = [Vector2(-0.047, 0.065), Vector2(-0.015, 0.13), Vector2(-0.09, 0.18), Vector2(-0.12, 0.09)]
+	var petal_e: Array[Vector2] = [Vector2(-0.076, -0.025), Vector2(-0.15, -0.07), Vector2(-0.19, 0.0), Vector2(-0.12, 0.04)]
+	var hub: Array[Vector2] = [Vector2(0, -0.045), Vector2(0.043, -0.014), Vector2(0.026, 0.036), Vector2(-0.026, 0.036), Vector2(-0.043, -0.014)]
+	var petals: Array = [petal_a, petal_b, petal_c, petal_d, petal_e]
+	for petal_i in petals.size():
+		var petal: Array[Vector2] = petals[petal_i]
+		for i in petal.size():
+			var a: Vector2 = petal[i]
+			var b: Vector2 = petal[(i + 1) % petal.size()]
+			draw_line(center + a * cell, center + b * cell, mark, 2.0)
+	for i in hub.size():
+		var c: Vector2 = hub[i]
+		var d: Vector2 = hub[(i + 1) % hub.size()]
+		draw_line(center + c * cell, center + d * cell, mark, 2.0)
+	_cinquefoil_tick(center, facing, mark)
+	if flooded:
+		_cinquefoil_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_cinquefoil_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_cinquefoil_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _cinquefoil_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.UP
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.28, center + outward * cell * 0.36, mark, 2.0)
 
 func _draw_quatrefoil(at: Vector2i, rot: int) -> void:
 	# A raised quatrefoil.
