@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Seventy-four wings of the closed museum. Each solution is a list of actions the rules
+## Seventy-five wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -205,6 +205,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 434
 	elif wing == "Delaine Wing":
 		wing_number = number - 440
+	elif wing == "Alpaca Wing":
+		wing_number = number - 446
 	return {
 		"number": number,
 		"wing": wing,
@@ -308,6 +310,7 @@ static func _all() -> Array:
 	puzzles.append_array(_peau_wing())
 	puzzles.append_array(_marocain_wing())
 	puzzles.append_array(_delaine_wing())
+	puzzles.append_array(_alpaca_wing())
 	return puzzles
 
 
@@ -8607,5 +8610,118 @@ static func _delaine_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Delaine Wing"
+		),
+	]
+
+static func _alpaca_wing() -> Array:
+	return [
+		_puzzle(
+			447,
+			"The Dark Alpaca",
+			"This room is about the rule that the alpaca starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gm.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Alpaca Wing"
+		),
+		_puzzle(
+			448,
+			"The Hidden Alpaca",
+			"This room is about the rule that the guard does not see a lit tile through the dark alpaca.",
+			PackedStringArray([
+				"#########",
+				"#Gm.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..m....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Alpaca Wing"
+		),
+		_puzzle(
+			449,
+			"The Passed Suri",
+			"This room is about the rule that a second lamp's light passes through the dark alpaca.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gm.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Alpaca Wing"
+		),
+		_puzzle(
+			450,
+			"The Open Alpaca",
+			"This room is about the rule that a guard can enter the dark alpaca.",
+			PackedStringArray([
+				"##########",
+				"#Gm.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Alpaca Wing"
+		),
+		_puzzle(
+			451,
+			"The Suri Step",
+			"This room is about the rule that the early step onto the dark alpaca succeeds and the alpaca stays dark.",
+			PackedStringArray([
+				"#########",
+				"#Gm.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Alpaca Wing"
+		),
+		_puzzle(
+			452,
+			"The Last Alpaca",
+			"This room is about the rule that the leaving step succeeds, a dark alpaca lights, and a lit alpaca goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gm.....#",
+				"#..#....#",
+				"#.mGS...#",
+				"#X......#",
+				"#.m.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Alpaca Wing"
 		),
 	]
