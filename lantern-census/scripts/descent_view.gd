@@ -144,7 +144,7 @@ func _draw() -> void:
 	if _font == null:
 		_font = ThemeDB.fallback_font
 	var layout := _layout()
-	draw_rect(Rect2(Vector2.ZERO, size if size.x > 32.0 else Vector2(4424, 720)), NIGHT)
+	draw_rect(Rect2(Vector2.ZERO, size if size.x > 32.0 else Vector2(8560, 720)), NIGHT)
 	if state == null or state.floor == null:
 		return
 	_draw_view(layout.view)
@@ -155,7 +155,7 @@ func _draw() -> void:
 func _layout() -> Dictionary:
 	var vp := size
 	if vp.x < 200.0:
-		vp = Vector2(4424, 720)
+		vp = Vector2(8560, 720)
 	var margin := 16.0
 	var hud_h := 200.0
 	var sheet_w := minf(488.0, vp.x * 0.38)
@@ -398,10 +398,86 @@ func _draw_view(view: Rect2) -> void:
 			col = Color(0.55, 0.66, 0.60)
 		elif glyph == "c":
 			col = Color(0.62, 0.48, 0.36)
+		elif glyph == "d":
+			col = Color(0.74, 0.72, 0.66)
+		elif glyph == "e":
+			col = Color(0.62, 0.50, 0.28)
+		elif glyph == "f":
+			col = Color(0.40, 0.55, 0.32)
+		elif glyph == "g":
+			col = Color(0.55, 0.58, 0.64)
+		elif glyph == "h":
+			col = Color(0.52, 0.56, 0.42)
+		elif glyph == "i":
+			col = Color(0.70, 0.64, 0.48)
+		elif glyph == "j":
+			col = Color(0.64, 0.46, 0.32)
+		elif glyph == "k":
+			col = Color(0.48, 0.50, 0.54)
+		elif glyph == "l":
+			col = Color(0.72, 0.58, 0.40)
+		elif glyph == "m":
+			col = Color(0.42, 0.56, 0.48)
+		elif glyph == "n":
+			col = Color(0.62, 0.44, 0.28)
+		elif glyph == "o":
+			col = Color(0.50, 0.54, 0.60)
+		elif glyph == "p":
+			col = Color(0.40, 0.48, 0.42)
+		elif glyph == "q":
+			col = Color(0.55, 0.38, 0.28)
+		elif glyph == "r":
+			col = Color(0.62, 0.58, 0.42)
+		elif glyph == "s":
+			col = Color(0.48, 0.52, 0.46)
+		elif glyph == "t":
+			col = Color(0.56, 0.48, 0.40)
+		elif glyph == "u":
+			col = Color(0.42, 0.50, 0.58)
+		elif glyph == "v":
+			col = Color(0.50, 0.46, 0.40)
+		elif glyph == "w":
+			col = Color(0.34, 0.42, 0.32)
+		elif glyph == "y":
+			col = Color(0.52, 0.38, 0.28)
+		elif glyph == "0":
+			col = Color(0.40, 0.48, 0.44)
+		elif glyph == "1":
+			col = Color(0.62, 0.46, 0.28)
+		elif glyph == "2":
+			col = Color(0.50, 0.52, 0.56)
+		elif glyph == "3":
+			col = Color(0.36, 0.48, 0.40)
+		elif glyph == "4":
+			col = Color(0.58, 0.36, 0.34)
+		elif glyph == "5":
+			col = Color(0.34, 0.46, 0.62)
+		elif glyph == "6":
+			col = Color(0.56, 0.36, 0.50)
+		elif glyph == "7":
+			col = Color(0.45, 0.38, 0.22)
+		elif glyph == "8":
+			col = Color(0.32, 0.42, 0.40)
+		elif glyph == "9":
+			col = Color(0.55, 0.28, 0.14)
+		elif glyph == "z":
+			col = Color(0.42, 0.48, 0.36)
+		elif glyph == "¡":
+			col = Color(0.32, 0.38, 0.48)
+		elif glyph == "¢":
+			col = Color(0.52, 0.40, 0.24)
+		elif glyph == "£":
+			col = Color(0.38, 0.46, 0.40)
+		elif glyph == "¤":
+			col = Color(0.62, 0.34, 0.18)
+		elif glyph == "¥":
+			col = Color(0.22, 0.40, 0.46)
+		elif glyph == "¦":
+			col = Color(0.72, 0.66, 0.48)
 		col *= shade
 		if int(hit.side) == 1:
 			col *= 0.74
-		if glyph != "*" and glyph != "+" and glyph != "=" and glyph != "x" and glyph != "R" and glyph != "B" and glyph != "W" and glyph != "D" and glyph != "P" and glyph != "T" and glyph != "Y" and glyph != "K" and glyph != "N" and glyph != "A" and glyph != "C" and glyph != "X" and glyph != "V" and glyph != "U" and glyph != "Q" and glyph != "O" and glyph != "M" and glyph != "J" and glyph != "I" and glyph != "G" and glyph != "F" and glyph != "Z" and glyph != "@" and glyph != "?" and glyph != ">" and glyph != "<" and glyph != "[" and glyph != "{" and glyph != "]" and glyph != "}" and glyph != "~" and glyph != "!" and glyph != "\"" and glyph != "$" and glyph != "%" and glyph != "&" and glyph != "'" and glyph != "(" and glyph != ")" and glyph != "," and glyph != ";" and glyph != ":" and glyph != "-" and glyph != "_" and glyph != "^" and glyph != "/" and glyph != "\\" and glyph != "|" and glyph != "`" and glyph != "a" and glyph != "b" and glyph != "c" and (cell.x + cell.y) % 2 == 0:
+		if glyph != "*" and glyph != "+" and glyph != "=" and glyph != "x" and glyph != "R" and glyph != "B" and glyph != "W" and glyph != "D" and glyph != "P" and glyph != "T" and glyph != "Y" and glyph != "K" and glyph != "N" and glyph != "A" and glyph != "C" and glyph != "X" and glyph != "V" and glyph != "U" and glyph != "Q" and glyph != "O" and glyph != "M" and glyph != "J" and glyph != "I" and glyph != "G" and glyph != "F" and glyph != "Z" and glyph != "@" and glyph != "?" and glyph != ">" and glyph != "<" and glyph != "[" and glyph != "{" and glyph != "]" and glyph != "}" and glyph != "~" and glyph != "!" and glyph != "\"" and glyph != "$" and glyph != "%" and glyph != "&" and glyph != "'" and glyph != "(" and glyph != ")" and glyph != "," and glyph != ";" and glyph != ":" and glyph != "-" and glyph != "_" and glyph != "^" and glyph != "/" and glyph != "\\" and glyph != "|" and glyph != "`" and glyph != "a" and glyph != "b" and glyph != "c" and glyph != "d" and glyph != "e" and glyph != "f" and glyph != "g" and glyph != "h" and glyph != "i" and glyph != "j" and glyph != "k" and glyph != "l" and glyph != "m" and glyph != "n" and glyph != "o" and glyph != "p" and glyph != "q" and glyph != "r" and glyph != "s" and glyph != "t" and glyph != "u" and glyph != "v" and glyph != "w" and glyph != "y" and glyph != "0" and glyph != "1" and glyph != "2" and glyph != "3" and glyph != "4" and glyph != "5" and glyph != "6" and glyph != "7" and glyph != "8" and glyph != "9" and glyph != "z" and glyph != "¡" and glyph != "¢" and glyph != "£" and glyph != "¤" and glyph != "¥" and glyph != "¦" and (cell.x + cell.y) % 2 == 0:
 			if state.floor.id == "cloister":
 				col = col.lerp(Color(0.42, 0.34, 0.22), 0.22)
 			elif state.floor.id == "crypt":
@@ -514,6 +590,82 @@ func _draw_view(view: Rect2) -> void:
 				col = col.lerp(Color(0.24, 0.34, 0.30), 0.22)
 			elif state.floor.id == "catacomb":
 				col = col.lerp(Color(0.36, 0.24, 0.16), 0.22)
+			elif state.floor.id == "mausoleum":
+				col = col.lerp(Color(0.40, 0.38, 0.36), 0.22)
+			elif state.floor.id == "tumulus":
+				col = col.lerp(Color(0.42, 0.34, 0.18), 0.22)
+			elif state.floor.id == "barrow":
+				col = col.lerp(Color(0.28, 0.40, 0.22), 0.22)
+			elif state.floor.id == "dolmen":
+				col = col.lerp(Color(0.36, 0.40, 0.46), 0.22)
+			elif state.floor.id == "cromlech":
+				col = col.lerp(Color(0.34, 0.40, 0.28), 0.22)
+			elif state.floor.id == "menhir":
+				col = col.lerp(Color(0.46, 0.40, 0.28), 0.22)
+			elif state.floor.id == "trilithon":
+				col = col.lerp(Color(0.42, 0.28, 0.18), 0.22)
+			elif state.floor.id == "monolith":
+				col = col.lerp(Color(0.32, 0.34, 0.38), 0.22)
+			elif state.floor.id == "orthostat":
+				col = col.lerp(Color(0.48, 0.36, 0.22), 0.22)
+			elif state.floor.id == "cist":
+				col = col.lerp(Color(0.28, 0.38, 0.32), 0.22)
+			elif state.floor.id == "kistvaen":
+				col = col.lerp(Color(0.40, 0.26, 0.16), 0.22)
+			elif state.floor.id == "peristalith":
+				col = col.lerp(Color(0.34, 0.36, 0.40), 0.22)
+			elif state.floor.id == "gallerygrave":
+				col = col.lerp(Color(0.26, 0.32, 0.28), 0.22)
+			elif state.floor.id == "passagegrave":
+				col = col.lerp(Color(0.36, 0.22, 0.16), 0.22)
+			elif state.floor.id == "longbarrow":
+				col = col.lerp(Color(0.40, 0.36, 0.24), 0.22)
+			elif state.floor.id == "courtcairn":
+				col = col.lerp(Color(0.28, 0.32, 0.26), 0.22)
+			elif state.floor.id == "wedgegrave":
+				col = col.lerp(Color(0.34, 0.28, 0.22), 0.22)
+			elif state.floor.id == "portaltomb":
+				col = col.lerp(Color(0.24, 0.30, 0.36), 0.22)
+			elif state.floor.id == "hunebed":
+				col = col.lerp(Color(0.32, 0.28, 0.22), 0.22)
+			elif state.floor.id == "chamberedcairn":
+				col = col.lerp(Color(0.20, 0.28, 0.18), 0.22)
+			elif state.floor.id == "stalledcairn":
+				col = col.lerp(Color(0.34, 0.22, 0.16), 0.22)
+			elif state.floor.id == "heelcairn":
+				col = col.lerp(Color(0.22, 0.30, 0.26), 0.22)
+			elif state.floor.id == "ringcairn":
+				col = col.lerp(Color(0.40, 0.28, 0.16), 0.22)
+			elif state.floor.id == "boulderburial":
+				col = col.lerp(Color(0.32, 0.34, 0.38), 0.22)
+			elif state.floor.id == "entrancegrave":
+				col = col.lerp(Color(0.20, 0.28, 0.22), 0.22)
+			elif state.floor.id == "courtgrave":
+				col = col.lerp(Color(0.34, 0.22, 0.22), 0.22)
+			elif state.floor.id == "quoit":
+				col = col.lerp(Color(0.18, 0.24, 0.34), 0.22)
+			elif state.floor.id == "clava":
+				col = col.lerp(Color(0.32, 0.18, 0.28), 0.22)
+			elif state.floor.id == "souterrain":
+				col = col.lerp(Color(0.28, 0.22, 0.12), 0.22)
+			elif state.floor.id == "leacht":
+				col = col.lerp(Color(0.18, 0.26, 0.24), 0.22)
+			elif state.floor.id == "fulacht":
+				col = col.lerp(Color(0.32, 0.16, 0.08), 0.22)
+			elif state.floor.id == "carnedd":
+				col = col.lerp(Color(0.24, 0.28, 0.18), 0.22)
+			elif state.floor.id == "henge":
+				col = col.lerp(Color(0.18, 0.22, 0.30), 0.22)
+			elif state.floor.id == "dysse":
+				col = col.lerp(Color(0.32, 0.22, 0.12), 0.22)
+			elif state.floor.id == "gallan":
+				col = col.lerp(Color(0.20, 0.28, 0.22), 0.22)
+			elif state.floor.id == "sarsen":
+				col = col.lerp(Color(0.36, 0.18, 0.10), 0.22)
+			elif state.floor.id == "tolmen":
+				col = col.lerp(Color(0.12, 0.26, 0.30), 0.22)
+			elif state.floor.id == "talayot":
+				col = col.lerp(Color(0.42, 0.38, 0.24), 0.22)
 			else:
 				col = col.lerp(Color(0.32, 0.20, 0.14), 0.22)
 		var wall_x := origin.y + dist * ray.y if int(hit.side) == 0 else origin.x + dist * ray.x
@@ -778,6 +930,272 @@ func _draw_view(view: Rect2) -> void:
 				col = Color(0.52, 0.34, 0.24)
 			else:
 				col = Color(0.28, 0.16, 0.12)
+		if glyph == "d":
+			if wall_x > 0.68:
+				col = Color(0.86, 0.84, 0.78)
+			elif int(wall_x * 4.0) % 2 == 0:
+				col = Color(0.62, 0.60, 0.56)
+			else:
+				col = Color(0.36, 0.34, 0.32)
+		if glyph == "e":
+			if wall_x > 0.68:
+				col = Color(0.78, 0.64, 0.36)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.52, 0.40, 0.22)
+			else:
+				col = Color(0.30, 0.22, 0.12)
+		if glyph == "f":
+			if wall_x > 0.68:
+				col = Color(0.70, 0.82, 0.48)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.42, 0.56, 0.30)
+			else:
+				col = Color(0.22, 0.32, 0.16)
+		if glyph == "g":
+			if wall_x > 0.68:
+				col = Color(0.78, 0.80, 0.84)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.50, 0.54, 0.60)
+			else:
+				col = Color(0.28, 0.30, 0.36)
+		if glyph == "h":
+			if wall_x > 0.68:
+				col = Color(0.74, 0.76, 0.58)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.48, 0.54, 0.36)
+			else:
+				col = Color(0.26, 0.32, 0.20)
+		if glyph == "i":
+			if wall_x > 0.68:
+				col = Color(0.86, 0.78, 0.56)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.62, 0.54, 0.36)
+			else:
+				col = Color(0.36, 0.30, 0.18)
+		if glyph == "j":
+			if wall_x > 0.68:
+				col = Color(0.82, 0.62, 0.42)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.58, 0.40, 0.26)
+			else:
+				col = Color(0.32, 0.20, 0.14)
+		if glyph == "k":
+			if wall_x > 0.68:
+				col = Color(0.78, 0.80, 0.84)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.50, 0.52, 0.56)
+			else:
+				col = Color(0.28, 0.30, 0.34)
+		if glyph == "l":
+			if wall_x > 0.68:
+				col = Color(0.88, 0.74, 0.50)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.64, 0.50, 0.32)
+			else:
+				col = Color(0.38, 0.28, 0.16)
+		if glyph == "m":
+			if wall_x > 0.68:
+				col = Color(0.70, 0.82, 0.74)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.42, 0.56, 0.48)
+			else:
+				col = Color(0.22, 0.32, 0.26)
+		if glyph == "n":
+			if wall_x > 0.68:
+				col = Color(0.84, 0.66, 0.42)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.58, 0.40, 0.24)
+			else:
+				col = Color(0.32, 0.20, 0.12)
+		if glyph == "o":
+			if wall_x > 0.68:
+				col = Color(0.78, 0.80, 0.84)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.50, 0.54, 0.58)
+			else:
+				col = Color(0.28, 0.30, 0.34)
+		if glyph == "p":
+			if wall_x > 0.68:
+				col = Color(0.70, 0.78, 0.72)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.42, 0.52, 0.46)
+			else:
+				col = Color(0.22, 0.30, 0.26)
+		if glyph == "q":
+			if wall_x > 0.68:
+				col = Color(0.78, 0.58, 0.42)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.52, 0.34, 0.24)
+			else:
+				col = Color(0.30, 0.18, 0.12)
+		if glyph == "r":
+			if wall_x > 0.68:
+				col = Color(0.82, 0.78, 0.62)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.58, 0.52, 0.36)
+			else:
+				col = Color(0.32, 0.28, 0.18)
+		if glyph == "s":
+			if wall_x > 0.68:
+				col = Color(0.74, 0.78, 0.70)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.46, 0.52, 0.44)
+			else:
+				col = Color(0.24, 0.28, 0.22)
+		if glyph == "t":
+			if wall_x > 0.68:
+				col = Color(0.78, 0.70, 0.58)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.52, 0.44, 0.34)
+			else:
+				col = Color(0.30, 0.24, 0.18)
+		if glyph == "u":
+			if wall_x > 0.68:
+				col = Color(0.70, 0.78, 0.84)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.42, 0.50, 0.58)
+			else:
+				col = Color(0.22, 0.28, 0.34)
+		if glyph == "v":
+			if wall_x > 0.68:
+				col = Color(0.74, 0.70, 0.62)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.50, 0.46, 0.38)
+			else:
+				col = Color(0.28, 0.24, 0.20)
+		if glyph == "w":
+			if wall_x > 0.68:
+				col = Color(0.66, 0.72, 0.58)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.34, 0.42, 0.32)
+			else:
+				col = Color(0.16, 0.22, 0.16)
+		if glyph == "y":
+			if wall_x > 0.68:
+				col = Color(0.78, 0.62, 0.46)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.52, 0.38, 0.28)
+			else:
+				col = Color(0.30, 0.20, 0.14)
+		if glyph == "0":
+			if wall_x > 0.68:
+				col = Color(0.70, 0.78, 0.72)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.40, 0.48, 0.44)
+			else:
+				col = Color(0.18, 0.24, 0.20)
+		if glyph == "1":
+			if wall_x > 0.68:
+				col = Color(0.86, 0.70, 0.46)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.62, 0.46, 0.28)
+			else:
+				col = Color(0.34, 0.22, 0.12)
+		if glyph == "2":
+			if wall_x > 0.68:
+				col = Color(0.82, 0.84, 0.88)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.50, 0.52, 0.56)
+			else:
+				col = Color(0.26, 0.28, 0.32)
+		if glyph == "3":
+			if wall_x > 0.68:
+				col = Color(0.66, 0.78, 0.68)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.36, 0.48, 0.40)
+			else:
+				col = Color(0.16, 0.24, 0.18)
+		if glyph == "4":
+			if wall_x > 0.68:
+				col = Color(0.84, 0.62, 0.58)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.58, 0.36, 0.34)
+			else:
+				col = Color(0.32, 0.16, 0.16)
+		if glyph == "5":
+			if wall_x > 0.68:
+				col = Color(0.72, 0.82, 0.90)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.34, 0.46, 0.62)
+			else:
+				col = Color(0.16, 0.22, 0.32)
+		if glyph == "6":
+			if wall_x > 0.68:
+				col = Color(0.86, 0.70, 0.80)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.56, 0.36, 0.50)
+			else:
+				col = Color(0.30, 0.16, 0.26)
+		if glyph == "7":
+			if wall_x > 0.68:
+				col = Color(0.78, 0.70, 0.48)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.45, 0.38, 0.22)
+			else:
+				col = Color(0.24, 0.18, 0.10)
+		if glyph == "8":
+			if wall_x > 0.68:
+				col = Color(0.70, 0.78, 0.74)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.32, 0.42, 0.40)
+			else:
+				col = Color(0.16, 0.24, 0.22)
+		if glyph == "9":
+			if wall_x > 0.68:
+				col = Color(0.78, 0.52, 0.32)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.55, 0.28, 0.14)
+			else:
+				col = Color(0.28, 0.12, 0.06)
+		if glyph == "z":
+			if wall_x > 0.68:
+				col = Color(0.72, 0.76, 0.64)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.42, 0.48, 0.36)
+			else:
+				col = Color(0.20, 0.24, 0.16)
+		if glyph == "¡":
+			if wall_x > 0.68:
+				col = Color(0.68, 0.72, 0.78)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.32, 0.38, 0.48)
+			else:
+				col = Color(0.14, 0.16, 0.22)
+		if glyph == "¢":
+			if wall_x > 0.68:
+				col = Color(0.78, 0.66, 0.46)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.52, 0.40, 0.24)
+			else:
+				col = Color(0.26, 0.18, 0.10)
+		if glyph == "£":
+			if wall_x > 0.68:
+				col = Color(0.70, 0.76, 0.68)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.38, 0.46, 0.40)
+			else:
+				col = Color(0.16, 0.22, 0.18)
+		if glyph == "¤":
+			if wall_x > 0.68:
+				col = Color(0.86, 0.62, 0.40)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.62, 0.34, 0.18)
+			else:
+				col = Color(0.30, 0.14, 0.08)
+		if glyph == "¥":
+			if wall_x > 0.68:
+				col = Color(0.58, 0.74, 0.76)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.22, 0.40, 0.46)
+			else:
+				col = Color(0.08, 0.18, 0.22)
+		if glyph == "¦":
+			if wall_x > 0.68:
+				col = Color(0.88, 0.84, 0.70)
+			elif int(wall_x * 5.0) % 2 == 0:
+				col = Color(0.72, 0.66, 0.48)
+			else:
+				col = Color(0.36, 0.32, 0.20)
 		if state.oil <= 2:
 			col *= 0.45
 		elif state.oil <= 4:
@@ -1093,6 +1511,196 @@ func _draw_sky_floor(view: Rect2) -> void:
 		sky_lo = Color(0.48, 0.32, 0.22)
 		ground_hi = Color(0.10, 0.08, 0.06)
 		ground_lo = Color(0.40, 0.28, 0.18)
+	elif state.floor.id == "mausoleum":
+		sky_hi = Color(0.16, 0.16, 0.18)
+		sky_lo = Color(0.52, 0.50, 0.48)
+		ground_hi = Color(0.12, 0.11, 0.10)
+		ground_lo = Color(0.42, 0.40, 0.36)
+	elif state.floor.id == "tumulus":
+		sky_hi = Color(0.18, 0.14, 0.08)
+		sky_lo = Color(0.52, 0.40, 0.22)
+		ground_hi = Color(0.14, 0.11, 0.06)
+		ground_lo = Color(0.40, 0.32, 0.16)
+	elif state.floor.id == "barrow":
+		sky_hi = Color(0.12, 0.16, 0.10)
+		sky_lo = Color(0.40, 0.52, 0.28)
+		ground_hi = Color(0.10, 0.12, 0.08)
+		ground_lo = Color(0.32, 0.42, 0.22)
+	elif state.floor.id == "dolmen":
+		sky_hi = Color(0.14, 0.16, 0.20)
+		sky_lo = Color(0.48, 0.52, 0.58)
+		ground_hi = Color(0.12, 0.12, 0.14)
+		ground_lo = Color(0.36, 0.38, 0.42)
+	elif state.floor.id == "cromlech":
+		sky_hi = Color(0.16, 0.18, 0.12)
+		sky_lo = Color(0.46, 0.50, 0.34)
+		ground_hi = Color(0.12, 0.14, 0.10)
+		ground_lo = Color(0.34, 0.40, 0.26)
+	elif state.floor.id == "menhir":
+		sky_hi = Color(0.20, 0.16, 0.10)
+		sky_lo = Color(0.58, 0.50, 0.32)
+		ground_hi = Color(0.16, 0.12, 0.08)
+		ground_lo = Color(0.42, 0.36, 0.22)
+	elif state.floor.id == "trilithon":
+		sky_hi = Color(0.18, 0.12, 0.08)
+		sky_lo = Color(0.56, 0.38, 0.24)
+		ground_hi = Color(0.14, 0.10, 0.08)
+		ground_lo = Color(0.40, 0.26, 0.16)
+	elif state.floor.id == "monolith":
+		sky_hi = Color(0.12, 0.14, 0.18)
+		sky_lo = Color(0.42, 0.46, 0.52)
+		ground_hi = Color(0.10, 0.12, 0.14)
+		ground_lo = Color(0.32, 0.34, 0.38)
+	elif state.floor.id == "orthostat":
+		sky_hi = Color(0.22, 0.16, 0.10)
+		sky_lo = Color(0.62, 0.48, 0.30)
+		ground_hi = Color(0.16, 0.12, 0.08)
+		ground_lo = Color(0.46, 0.34, 0.20)
+	elif state.floor.id == "cist":
+		sky_hi = Color(0.10, 0.16, 0.14)
+		sky_lo = Color(0.36, 0.50, 0.42)
+		ground_hi = Color(0.08, 0.12, 0.10)
+		ground_lo = Color(0.28, 0.36, 0.30)
+	elif state.floor.id == "kistvaen":
+		sky_hi = Color(0.18, 0.12, 0.08)
+		sky_lo = Color(0.52, 0.36, 0.22)
+		ground_hi = Color(0.14, 0.10, 0.08)
+		ground_lo = Color(0.40, 0.26, 0.16)
+	elif state.floor.id == "peristalith":
+		sky_hi = Color(0.14, 0.16, 0.18)
+		sky_lo = Color(0.42, 0.46, 0.50)
+		ground_hi = Color(0.12, 0.13, 0.15)
+		ground_lo = Color(0.32, 0.34, 0.38)
+	elif state.floor.id == "gallerygrave":
+		sky_hi = Color(0.10, 0.14, 0.12)
+		sky_lo = Color(0.36, 0.46, 0.40)
+		ground_hi = Color(0.08, 0.12, 0.10)
+		ground_lo = Color(0.24, 0.32, 0.28)
+	elif state.floor.id == "passagegrave":
+		sky_hi = Color(0.16, 0.10, 0.08)
+		sky_lo = Color(0.48, 0.30, 0.20)
+		ground_hi = Color(0.12, 0.08, 0.06)
+		ground_lo = Color(0.34, 0.20, 0.14)
+	elif state.floor.id == "longbarrow":
+		sky_hi = Color(0.18, 0.16, 0.12)
+		sky_lo = Color(0.52, 0.48, 0.36)
+		ground_hi = Color(0.14, 0.12, 0.08)
+		ground_lo = Color(0.40, 0.36, 0.24)
+	elif state.floor.id == "courtcairn":
+		sky_hi = Color(0.12, 0.14, 0.12)
+		sky_lo = Color(0.42, 0.48, 0.42)
+		ground_hi = Color(0.10, 0.12, 0.10)
+		ground_lo = Color(0.30, 0.34, 0.28)
+	elif state.floor.id == "wedgegrave":
+		sky_hi = Color(0.16, 0.14, 0.12)
+		sky_lo = Color(0.48, 0.40, 0.32)
+		ground_hi = Color(0.12, 0.10, 0.08)
+		ground_lo = Color(0.36, 0.28, 0.20)
+	elif state.floor.id == "portaltomb":
+		sky_hi = Color(0.12, 0.14, 0.18)
+		sky_lo = Color(0.36, 0.44, 0.52)
+		ground_hi = Color(0.08, 0.10, 0.12)
+		ground_lo = Color(0.24, 0.30, 0.36)
+	elif state.floor.id == "hunebed":
+		sky_hi = Color(0.18, 0.16, 0.14)
+		sky_lo = Color(0.46, 0.42, 0.36)
+		ground_hi = Color(0.12, 0.10, 0.08)
+		ground_lo = Color(0.32, 0.28, 0.22)
+	elif state.floor.id == "chamberedcairn":
+		sky_hi = Color(0.12, 0.16, 0.14)
+		sky_lo = Color(0.38, 0.48, 0.36)
+		ground_hi = Color(0.08, 0.12, 0.10)
+		ground_lo = Color(0.20, 0.28, 0.18)
+	elif state.floor.id == "stalledcairn":
+		sky_hi = Color(0.20, 0.14, 0.12)
+		sky_lo = Color(0.52, 0.38, 0.30)
+		ground_hi = Color(0.14, 0.10, 0.08)
+		ground_lo = Color(0.34, 0.22, 0.16)
+	elif state.floor.id == "heelcairn":
+		sky_hi = Color(0.14, 0.18, 0.16)
+		sky_lo = Color(0.46, 0.54, 0.48)
+		ground_hi = Color(0.10, 0.14, 0.12)
+		ground_lo = Color(0.22, 0.30, 0.26)
+	elif state.floor.id == "ringcairn":
+		sky_hi = Color(0.24, 0.16, 0.10)
+		sky_lo = Color(0.62, 0.46, 0.28)
+		ground_hi = Color(0.16, 0.10, 0.06)
+		ground_lo = Color(0.40, 0.28, 0.16)
+	elif state.floor.id == "boulderburial":
+		sky_hi = Color(0.18, 0.20, 0.24)
+		sky_lo = Color(0.52, 0.56, 0.62)
+		ground_hi = Color(0.12, 0.14, 0.16)
+		ground_lo = Color(0.30, 0.32, 0.36)
+	elif state.floor.id == "entrancegrave":
+		sky_hi = Color(0.12, 0.18, 0.14)
+		sky_lo = Color(0.40, 0.54, 0.44)
+		ground_hi = Color(0.08, 0.12, 0.10)
+		ground_lo = Color(0.22, 0.32, 0.26)
+	elif state.floor.id == "courtgrave":
+		sky_hi = Color(0.18, 0.10, 0.12)
+		sky_lo = Color(0.52, 0.32, 0.34)
+		ground_hi = Color(0.12, 0.06, 0.08)
+		ground_lo = Color(0.32, 0.18, 0.20)
+	elif state.floor.id == "quoit":
+		sky_hi = Color(0.10, 0.14, 0.22)
+		sky_lo = Color(0.34, 0.46, 0.62)
+		ground_hi = Color(0.06, 0.08, 0.12)
+		ground_lo = Color(0.18, 0.24, 0.32)
+	elif state.floor.id == "clava":
+		sky_hi = Color(0.18, 0.10, 0.16)
+		sky_lo = Color(0.50, 0.32, 0.46)
+		ground_hi = Color(0.10, 0.06, 0.10)
+		ground_lo = Color(0.28, 0.16, 0.24)
+	elif state.floor.id == "souterrain":
+		sky_hi = Color(0.16, 0.12, 0.06)
+		sky_lo = Color(0.42, 0.34, 0.18)
+		ground_hi = Color(0.08, 0.06, 0.04)
+		ground_lo = Color(0.22, 0.16, 0.08)
+	elif state.floor.id == "leacht":
+		sky_hi = Color(0.08, 0.14, 0.14)
+		sky_lo = Color(0.28, 0.40, 0.38)
+		ground_hi = Color(0.06, 0.08, 0.08)
+		ground_lo = Color(0.16, 0.22, 0.20)
+	elif state.floor.id == "fulacht":
+		sky_hi = Color(0.16, 0.06, 0.03)
+		sky_lo = Color(0.42, 0.20, 0.10)
+		ground_hi = Color(0.08, 0.04, 0.02)
+		ground_lo = Color(0.22, 0.10, 0.05)
+	elif state.floor.id == "carnedd":
+		sky_hi = Color(0.10, 0.12, 0.08)
+		sky_lo = Color(0.36, 0.40, 0.28)
+		ground_hi = Color(0.06, 0.08, 0.05)
+		ground_lo = Color(0.18, 0.20, 0.14)
+	elif state.floor.id == "henge":
+		sky_hi = Color(0.06, 0.08, 0.12)
+		sky_lo = Color(0.26, 0.30, 0.38)
+		ground_hi = Color(0.04, 0.05, 0.08)
+		ground_lo = Color(0.12, 0.14, 0.18)
+	elif state.floor.id == "dysse":
+		sky_hi = Color(0.14, 0.08, 0.04)
+		sky_lo = Color(0.42, 0.30, 0.16)
+		ground_hi = Color(0.08, 0.05, 0.02)
+		ground_lo = Color(0.22, 0.14, 0.08)
+	elif state.floor.id == "gallan":
+		sky_hi = Color(0.06, 0.10, 0.08)
+		sky_lo = Color(0.28, 0.36, 0.30)
+		ground_hi = Color(0.04, 0.06, 0.05)
+		ground_lo = Color(0.14, 0.18, 0.14)
+	elif state.floor.id == "sarsen":
+		sky_hi = Color(0.16, 0.08, 0.04)
+		sky_lo = Color(0.48, 0.28, 0.14)
+		ground_hi = Color(0.10, 0.04, 0.02)
+		ground_lo = Color(0.24, 0.12, 0.06)
+	elif state.floor.id == "tolmen":
+		sky_hi = Color(0.04, 0.10, 0.14)
+		sky_lo = Color(0.20, 0.36, 0.40)
+		ground_hi = Color(0.02, 0.06, 0.08)
+		ground_lo = Color(0.10, 0.18, 0.20)
+	elif state.floor.id == "talayot":
+		sky_hi = Color(0.18, 0.16, 0.10)
+		sky_lo = Color(0.52, 0.46, 0.30)
+		ground_hi = Color(0.10, 0.08, 0.04)
+		ground_lo = Color(0.28, 0.24, 0.14)
 	for i in bands:
 		var t := float(i) / float(bands)
 		var sky := sky_hi.lerp(sky_lo, t)
@@ -1322,6 +1930,234 @@ func _draw_sky_floor(view: Rect2) -> void:
 			draw_rect(Rect2(view.position + gallery, Vector2(18, 24)), Color(0.36, 0.22, 0.16, 0.95))
 			draw_rect(Rect2(view.position + gallery + Vector2(24, 0), Vector2(18, 24)), Color(0.52, 0.34, 0.24, 0.95))
 			draw_rect(Rect2(view.position + gallery + Vector2(48, 0), Vector2(18, 24)), Color(0.28, 0.16, 0.12, 0.95))
+	elif state.floor.id == "mausoleum":
+		var tomb := Vector2(160, 18)
+		if tomb.y < half:
+			draw_rect(Rect2(view.position + tomb, Vector2(72, 28)), Color(0.48, 0.46, 0.42, 0.95))
+			draw_rect(Rect2(view.position + tomb + Vector2(10, 6), Vector2(52, 16)), Color(0.70, 0.68, 0.62, 0.95))
+			draw_rect(Rect2(view.position + tomb + Vector2(28, -10), Vector2(16, 10)), Color(0.86, 0.84, 0.78, 0.95))
+	elif state.floor.id == "tumulus":
+		var mound := Vector2(150, 28)
+		if mound.y < half:
+			draw_rect(Rect2(view.position + mound, Vector2(88, 18)), Color(0.46, 0.36, 0.18, 0.95))
+			draw_rect(Rect2(view.position + mound + Vector2(16, -12), Vector2(56, 14)), Color(0.62, 0.50, 0.26, 0.95))
+			draw_rect(Rect2(view.position + mound + Vector2(34, -20), Vector2(20, 10)), Color(0.78, 0.66, 0.36, 0.95))
+	elif state.floor.id == "barrow":
+		var turf := Vector2(146, 30)
+		if turf.y < half:
+			draw_rect(Rect2(view.position + turf, Vector2(96, 16)), Color(0.30, 0.42, 0.20, 0.95))
+			draw_rect(Rect2(view.position + turf + Vector2(18, -14), Vector2(60, 16)), Color(0.46, 0.60, 0.30, 0.95))
+			draw_rect(Rect2(view.position + turf + Vector2(36, -22), Vector2(24, 10)), Color(0.62, 0.74, 0.40, 0.95))
+	elif state.floor.id == "dolmen":
+		var stone := Vector2(154, 24)
+		if stone.y < half:
+			draw_rect(Rect2(view.position + stone, Vector2(16, 28)), Color(0.46, 0.50, 0.56, 0.95))
+			draw_rect(Rect2(view.position + stone + Vector2(48, 0), Vector2(16, 28)), Color(0.40, 0.44, 0.50, 0.95))
+			draw_rect(Rect2(view.position + stone + Vector2(-4, -10), Vector2(72, 12)), Color(0.70, 0.74, 0.78, 0.95))
+	elif state.floor.id == "cromlech":
+		var circle := Vector2(146, 30)
+		if circle.y < half:
+			draw_rect(Rect2(view.position + circle, Vector2(10, 22)), Color(0.42, 0.48, 0.32, 0.95))
+			draw_rect(Rect2(view.position + circle + Vector2(22, -8), Vector2(10, 26)), Color(0.56, 0.60, 0.42, 0.95))
+			draw_rect(Rect2(view.position + circle + Vector2(46, -6), Vector2(10, 24)), Color(0.50, 0.54, 0.36, 0.95))
+			draw_rect(Rect2(view.position + circle + Vector2(68, 2), Vector2(10, 20)), Color(0.36, 0.42, 0.28, 0.95))
+	elif state.floor.id == "menhir":
+		var pillar := Vector2(168, 18)
+		if pillar.y < half:
+			draw_rect(Rect2(view.position + pillar, Vector2(18, 40)), Color(0.48, 0.42, 0.28, 0.95))
+			draw_rect(Rect2(view.position + pillar + Vector2(4, -8), Vector2(10, 10)), Color(0.78, 0.70, 0.48, 0.95))
+	elif state.floor.id == "trilithon":
+		var lintel := Vector2(150, 22)
+		if lintel.y < half:
+			draw_rect(Rect2(view.position + lintel, Vector2(14, 30)), Color(0.50, 0.34, 0.22, 0.95))
+			draw_rect(Rect2(view.position + lintel + Vector2(42, 0), Vector2(14, 30)), Color(0.44, 0.28, 0.18, 0.95))
+			draw_rect(Rect2(view.position + lintel + Vector2(-4, -10), Vector2(64, 12)), Color(0.74, 0.54, 0.34, 0.95))
+	elif state.floor.id == "monolith":
+		var slab := Vector2(172, 16)
+		if slab.y < half:
+			draw_rect(Rect2(view.position + slab, Vector2(22, 44)), Color(0.36, 0.38, 0.42, 0.95))
+			draw_rect(Rect2(view.position + slab + Vector2(4, -6), Vector2(14, 8)), Color(0.70, 0.72, 0.76, 0.95))
+	elif state.floor.id == "orthostat":
+		var uprights := Vector2(148, 20)
+		if uprights.y < half:
+			draw_rect(Rect2(view.position + uprights, Vector2(12, 32)), Color(0.58, 0.44, 0.28, 0.95))
+			draw_rect(Rect2(view.position + uprights + Vector2(22, -8), Vector2(12, 40)), Color(0.74, 0.58, 0.36, 0.95))
+			draw_rect(Rect2(view.position + uprights + Vector2(44, -2), Vector2(12, 34)), Color(0.50, 0.36, 0.22, 0.95))
+	elif state.floor.id == "cist":
+		var stonebox := Vector2(160, 22)
+		if stonebox.y < half:
+			draw_rect(Rect2(view.position + stonebox, Vector2(36, 22)), Color(0.34, 0.46, 0.40, 0.95))
+			draw_rect(Rect2(view.position + stonebox + Vector2(4, -8), Vector2(28, 8)), Color(0.62, 0.74, 0.66, 0.95))
+			draw_rect(Rect2(view.position + stonebox + Vector2(14, -14), Vector2(8, 6)), Color(0.78, 0.86, 0.80, 0.95))
+	elif state.floor.id == "kistvaen":
+		var stonechest := Vector2(154, 24)
+		if stonechest.y < half:
+			draw_rect(Rect2(view.position + stonechest, Vector2(40, 18)), Color(0.48, 0.32, 0.18, 0.95))
+			draw_rect(Rect2(view.position + stonechest + Vector2(3, -7), Vector2(34, 8)), Color(0.74, 0.56, 0.32, 0.95))
+			draw_rect(Rect2(view.position + stonechest + Vector2(16, -12), Vector2(8, 5)), Color(0.90, 0.74, 0.46, 0.95))
+	elif state.floor.id == "peristalith":
+		var ringstones := Vector2(140, 20)
+		if ringstones.y < half:
+			draw_rect(Rect2(view.position + ringstones, Vector2(10, 28)), Color(0.46, 0.50, 0.54, 0.95))
+			draw_rect(Rect2(view.position + ringstones + Vector2(18, -6), Vector2(10, 34)), Color(0.62, 0.66, 0.70, 0.95))
+			draw_rect(Rect2(view.position + ringstones + Vector2(36, -2), Vector2(10, 30)), Color(0.40, 0.44, 0.48, 0.95))
+			draw_rect(Rect2(view.position + ringstones + Vector2(54, -8), Vector2(10, 36)), Color(0.70, 0.74, 0.78, 0.95))
+	elif state.floor.id == "gallerygrave":
+		var sidestones := Vector2(136, 18)
+		if sidestones.y < half:
+			draw_rect(Rect2(view.position + sidestones, Vector2(8, 36)), Color(0.36, 0.46, 0.40, 0.95))
+			draw_rect(Rect2(view.position + sidestones + Vector2(28, 0), Vector2(8, 36)), Color(0.28, 0.36, 0.32, 0.95))
+			draw_rect(Rect2(view.position + sidestones + Vector2(4, -8), Vector2(36, 8)), Color(0.62, 0.70, 0.64, 0.95))
+	elif state.floor.id == "passagegrave":
+		var earthposts := Vector2(128, 16)
+		if earthposts.y < half:
+			draw_rect(Rect2(view.position + earthposts, Vector2(10, 40)), Color(0.46, 0.30, 0.20, 0.95))
+			draw_rect(Rect2(view.position + earthposts + Vector2(46, 0), Vector2(10, 40)), Color(0.34, 0.20, 0.14, 0.95))
+			draw_rect(Rect2(view.position + earthposts + Vector2(6, -8), Vector2(54, 8)), Color(0.70, 0.50, 0.34, 0.95))
+	elif state.floor.id == "longbarrow":
+		var moundstones := Vector2(120, 28)
+		if moundstones.y < half:
+			draw_rect(Rect2(view.position + moundstones, Vector2(72, 18)), Color(0.58, 0.52, 0.36, 0.95))
+			draw_rect(Rect2(view.position + moundstones + Vector2(8, -16), Vector2(56, 16)), Color(0.74, 0.68, 0.48, 0.95))
+			draw_rect(Rect2(view.position + moundstones + Vector2(30, -24), Vector2(12, 10)), Color(0.88, 0.82, 0.62, 0.95))
+	elif state.floor.id == "courtcairn":
+		var courtstones := Vector2(112, 22)
+		if courtstones.y < half:
+			draw_rect(Rect2(view.position + courtstones, Vector2(8, 34)), Color(0.46, 0.52, 0.44, 0.95))
+			draw_rect(Rect2(view.position + courtstones + Vector2(48, 0), Vector2(8, 34)), Color(0.34, 0.40, 0.34, 0.95))
+			draw_rect(Rect2(view.position + courtstones + Vector2(4, -8), Vector2(56, 8)), Color(0.70, 0.76, 0.66, 0.95))
+	elif state.floor.id == "wedgegrave":
+		var wedgestones := Vector2(118, 26)
+		if wedgestones.y < half:
+			draw_rect(Rect2(view.position + wedgestones, Vector2(64, 10)), Color(0.52, 0.44, 0.34, 0.95))
+			draw_rect(Rect2(view.position + wedgestones + Vector2(10, -12), Vector2(44, 12)), Color(0.68, 0.58, 0.44, 0.95))
+			draw_rect(Rect2(view.position + wedgestones + Vector2(24, -22), Vector2(16, 10)), Color(0.82, 0.72, 0.56, 0.95))
+	elif state.floor.id == "portaltomb":
+		var portalstones := Vector2(86, 40)
+		if portalstones.y < half:
+			draw_rect(Rect2(view.position + portalstones, Vector2(8, 28)), Color(0.42, 0.50, 0.58, 0.95))
+			draw_rect(Rect2(view.position + portalstones + Vector2(48, 0), Vector2(8, 28)), Color(0.34, 0.42, 0.50, 0.95))
+			draw_rect(Rect2(view.position + portalstones + Vector2(0, -8), Vector2(56, 8)), Color(0.62, 0.74, 0.84, 0.95))
+	elif state.floor.id == "hunebed":
+		var hunestones := Vector2(104, 48)
+		if hunestones.y < half:
+			draw_rect(Rect2(view.position + hunestones, Vector2(10, 22)), Color(0.44, 0.40, 0.34, 0.95))
+			draw_rect(Rect2(view.position + hunestones + Vector2(46, 0), Vector2(10, 22)), Color(0.36, 0.32, 0.28, 0.95))
+			draw_rect(Rect2(view.position + hunestones + Vector2(-2, -10), Vector2(60, 10)), Color(0.68, 0.62, 0.52, 0.95))
+	elif state.floor.id == "chamberedcairn":
+		var chamberposts := Vector2(88, 40)
+		if chamberposts.y < half:
+			draw_rect(Rect2(view.position + chamberposts, Vector2(12, 28)), Color(0.28, 0.36, 0.26, 0.95))
+			draw_rect(Rect2(view.position + chamberposts + Vector2(52, 0), Vector2(12, 28)), Color(0.22, 0.30, 0.20, 0.95))
+			draw_rect(Rect2(view.position + chamberposts + Vector2(-4, -12), Vector2(72, 12)), Color(0.66, 0.72, 0.58, 0.95))
+	elif state.floor.id == "stalledcairn":
+		var stallstones := Vector2(120, 36)
+		if stallstones.y < half:
+			draw_rect(Rect2(view.position + stallstones, Vector2(14, 26)), Color(0.46, 0.32, 0.22, 0.95))
+			draw_rect(Rect2(view.position + stallstones + Vector2(40, 4), Vector2(14, 22)), Color(0.36, 0.24, 0.16, 0.95))
+			draw_rect(Rect2(view.position + stallstones + Vector2(-6, -8), Vector2(66, 10)), Color(0.74, 0.58, 0.40, 0.95))
+	elif state.floor.id == "heelcairn":
+		var heelstones := Vector2(136, 44)
+		if heelstones.y < half:
+			draw_rect(Rect2(view.position + heelstones, Vector2(16, 24)), Color(0.34, 0.42, 0.38, 0.95))
+			draw_rect(Rect2(view.position + heelstones + Vector2(22, 6), Vector2(28, 12)), Color(0.28, 0.36, 0.32, 0.95))
+			draw_rect(Rect2(view.position + heelstones + Vector2(-4, -8), Vector2(58, 10)), Color(0.62, 0.72, 0.66, 0.95))
+	elif state.floor.id == "ringcairn":
+		var kerbstones := Vector2(160, 32)
+		if kerbstones.y < half:
+			draw_rect(Rect2(view.position + kerbstones, Vector2(8, 30)), Color(0.72, 0.56, 0.34, 0.95))
+			draw_rect(Rect2(view.position + kerbstones + Vector2(16, -4), Vector2(8, 34)), Color(0.58, 0.42, 0.24, 0.95))
+			draw_rect(Rect2(view.position + kerbstones + Vector2(32, 2), Vector2(8, 26)), Color(0.80, 0.64, 0.40, 0.95))
+	elif state.floor.id == "boulderburial":
+		var burialstones := Vector2(148, 56)
+		if burialstones.y < half:
+			draw_rect(Rect2(view.position + burialstones, Vector2(22, 18)), Color(0.46, 0.48, 0.52, 0.95))
+			draw_rect(Rect2(view.position + burialstones + Vector2(28, 4), Vector2(18, 14)), Color(0.34, 0.36, 0.40, 0.95))
+			draw_rect(Rect2(view.position + burialstones + Vector2(-6, -10), Vector2(54, 12)), Color(0.72, 0.74, 0.78, 0.95))
+	elif state.floor.id == "entrancegrave":
+		var entrancestones := Vector2(124, 44)
+		if entrancestones.y < half:
+			draw_rect(Rect2(view.position + entrancestones, Vector2(10, 36)), Color(0.30, 0.42, 0.34, 0.95))
+			draw_rect(Rect2(view.position + entrancestones + Vector2(28, 0), Vector2(10, 36)), Color(0.22, 0.32, 0.26, 0.95))
+			draw_rect(Rect2(view.position + entrancestones + Vector2(6, -8), Vector2(26, 8)), Color(0.58, 0.70, 0.60, 0.95))
+	elif state.floor.id == "courtgrave":
+		var courtposts := Vector2(96, 52)
+		if courtposts.y < half:
+			draw_rect(Rect2(view.position + courtposts, Vector2(8, 28)), Color(0.58, 0.36, 0.34, 0.95))
+			draw_rect(Rect2(view.position + courtposts + Vector2(24, 0), Vector2(8, 28)), Color(0.42, 0.24, 0.22, 0.95))
+			draw_rect(Rect2(view.position + courtposts + Vector2(4, -6), Vector2(24, 6)), Color(0.84, 0.62, 0.58, 0.95))
+	elif state.floor.id == "quoit":
+		var capstones := Vector2(112, 44)
+		if capstones.y < half:
+			draw_rect(Rect2(view.position + capstones, Vector2(8, 30)), Color(0.34, 0.46, 0.62, 0.95))
+			draw_rect(Rect2(view.position + capstones + Vector2(26, 0), Vector2(8, 30)), Color(0.22, 0.32, 0.46, 0.95))
+			draw_rect(Rect2(view.position + capstones + Vector2(2, -8), Vector2(30, 8)), Color(0.72, 0.82, 0.90, 0.95))
+	elif state.floor.id == "clava":
+		var clavastones := Vector2(88, 48)
+		if clavastones.y < half:
+			draw_rect(Rect2(view.position + clavastones, Vector2(8, 32)), Color(0.56, 0.36, 0.50, 0.95))
+			draw_rect(Rect2(view.position + clavastones + Vector2(22, 0), Vector2(8, 32)), Color(0.36, 0.20, 0.32, 0.95))
+			draw_rect(Rect2(view.position + clavastones + Vector2(0, -8), Vector2(30, 8)), Color(0.86, 0.70, 0.80, 0.95))
+	elif state.floor.id == "souterrain":
+		var passagebars := Vector2(96, 40)
+		if passagebars.y < half:
+			draw_rect(Rect2(view.position + passagebars, Vector2(34, 6)), Color(0.45, 0.38, 0.22, 0.95))
+			draw_rect(Rect2(view.position + passagebars + Vector2(0, 14), Vector2(34, 6)), Color(0.28, 0.22, 0.12, 0.95))
+			draw_rect(Rect2(view.position + passagebars + Vector2(0, 28), Vector2(34, 6)), Color(0.78, 0.70, 0.48, 0.95))
+	elif state.floor.id == "leacht":
+		var slatebars := Vector2(72, 44)
+		if slatebars.y < half:
+			draw_rect(Rect2(view.position + slatebars, Vector2(28, 8)), Color(0.32, 0.42, 0.40, 0.95))
+			draw_rect(Rect2(view.position + slatebars + Vector2(0, 16), Vector2(28, 8)), Color(0.18, 0.26, 0.24, 0.95))
+			draw_rect(Rect2(view.position + slatebars + Vector2(0, -8), Vector2(28, 6)), Color(0.70, 0.78, 0.74, 0.95))
+	elif state.floor.id == "fulacht":
+		var burntbars := Vector2(64, 52)
+		if burntbars.y < half:
+			draw_rect(Rect2(view.position + burntbars, Vector2(30, 8)), Color(0.55, 0.28, 0.14, 0.95))
+			draw_rect(Rect2(view.position + burntbars + Vector2(0, 16), Vector2(30, 8)), Color(0.32, 0.16, 0.08, 0.95))
+			draw_rect(Rect2(view.position + burntbars + Vector2(0, -8), Vector2(30, 6)), Color(0.78, 0.52, 0.32, 0.95))
+	elif state.floor.id == "carnedd":
+		var lichenbars := Vector2(58, 36)
+		if lichenbars.y < half:
+			draw_rect(Rect2(view.position + lichenbars, Vector2(26, 8)), Color(0.42, 0.48, 0.36, 0.95))
+			draw_rect(Rect2(view.position + lichenbars + Vector2(0, 16), Vector2(26, 8)), Color(0.24, 0.28, 0.18, 0.95))
+			draw_rect(Rect2(view.position + lichenbars + Vector2(0, -8), Vector2(26, 6)), Color(0.72, 0.76, 0.64, 0.95))
+	elif state.floor.id == "henge":
+		var postbars := Vector2(52, 28)
+		if postbars.y < half:
+			draw_rect(Rect2(view.position + postbars, Vector2(22, 8)), Color(0.32, 0.38, 0.48, 0.95))
+			draw_rect(Rect2(view.position + postbars + Vector2(0, 16), Vector2(22, 8)), Color(0.18, 0.22, 0.30, 0.95))
+			draw_rect(Rect2(view.position + postbars + Vector2(0, -8), Vector2(22, 6)), Color(0.68, 0.72, 0.78, 0.95))
+	elif state.floor.id == "dysse":
+		var tablebars := Vector2(44, 22)
+		if tablebars.y < half:
+			draw_rect(Rect2(view.position + tablebars, Vector2(28, 8)), Color(0.52, 0.40, 0.24, 0.95))
+			draw_rect(Rect2(view.position + tablebars + Vector2(0, 16), Vector2(28, 8)), Color(0.32, 0.22, 0.12, 0.95))
+			draw_rect(Rect2(view.position + tablebars + Vector2(0, -8), Vector2(28, 6)), Color(0.78, 0.66, 0.46, 0.95))
+	elif state.floor.id == "gallan":
+		var standingstones := Vector2(36, 14)
+		if standingstones.y < half:
+			draw_rect(Rect2(view.position + standingstones, Vector2(16, 12)), Color(0.38, 0.46, 0.40, 0.95))
+			draw_rect(Rect2(view.position + standingstones + Vector2(0, 20), Vector2(16, 8)), Color(0.20, 0.28, 0.22, 0.95))
+			draw_rect(Rect2(view.position + standingstones + Vector2(0, -8), Vector2(16, 6)), Color(0.70, 0.76, 0.68, 0.95))
+	elif state.floor.id == "sarsen":
+		var rustbars := Vector2(28, 12)
+		if rustbars.y < half:
+			draw_rect(Rect2(view.position + rustbars, Vector2(20, 10)), Color(0.62, 0.34, 0.18, 0.95))
+			draw_rect(Rect2(view.position + rustbars + Vector2(0, 18), Vector2(20, 8)), Color(0.36, 0.18, 0.10, 0.95))
+			draw_rect(Rect2(view.position + rustbars + Vector2(0, -8), Vector2(20, 6)), Color(0.86, 0.62, 0.40, 0.95))
+	elif state.floor.id == "tolmen":
+		var holeposts := Vector2(22, 10)
+		if holeposts.y < half:
+			draw_rect(Rect2(view.position + holeposts, Vector2(18, 14)), Color(0.22, 0.40, 0.46, 0.95))
+			draw_rect(Rect2(view.position + holeposts + Vector2(6, 4), Vector2(6, 6)), Color(0.04, 0.10, 0.14, 0.95))
+			draw_rect(Rect2(view.position + holeposts + Vector2(0, -6), Vector2(18, 4)), Color(0.58, 0.74, 0.76, 0.95))
+	elif state.floor.id == "talayot":
+		var towerbars := Vector2(18, 8)
+		if towerbars.y < half:
+			draw_rect(Rect2(view.position + towerbars, Vector2(22, 16)), Color(0.72, 0.66, 0.48, 0.95))
+			draw_rect(Rect2(view.position + towerbars + Vector2(8, 4), Vector2(6, 8)), Color(0.18, 0.16, 0.10, 0.95))
+			draw_rect(Rect2(view.position + towerbars + Vector2(0, -6), Vector2(22, 4)), Color(0.88, 0.84, 0.70, 0.95))
 
 
 func _cast(origin: Vector2, ray_dir: Vector2) -> Dictionary:
@@ -1473,6 +2309,82 @@ func _draw_sprites(view: Rect2, origin: Vector2, dir: Vector2, plane: Vector2, z
 		hazard_kind = "hypogeum"
 	elif state.floor.id == "catacomb":
 		hazard_kind = "catacomb"
+	elif state.floor.id == "mausoleum":
+		hazard_kind = "mausoleum"
+	elif state.floor.id == "tumulus":
+		hazard_kind = "tumulus"
+	elif state.floor.id == "barrow":
+		hazard_kind = "barrow"
+	elif state.floor.id == "dolmen":
+		hazard_kind = "dolmen"
+	elif state.floor.id == "cromlech":
+		hazard_kind = "cromlech"
+	elif state.floor.id == "menhir":
+		hazard_kind = "menhir"
+	elif state.floor.id == "trilithon":
+		hazard_kind = "trilithon"
+	elif state.floor.id == "monolith":
+		hazard_kind = "monolith"
+	elif state.floor.id == "orthostat":
+		hazard_kind = "orthostat"
+	elif state.floor.id == "cist":
+		hazard_kind = "cist"
+	elif state.floor.id == "kistvaen":
+		hazard_kind = "kistvaen"
+	elif state.floor.id == "peristalith":
+		hazard_kind = "peristalith"
+	elif state.floor.id == "gallerygrave":
+		hazard_kind = "gallerygrave"
+	elif state.floor.id == "passagegrave":
+		hazard_kind = "passagegrave"
+	elif state.floor.id == "longbarrow":
+		hazard_kind = "longbarrow"
+	elif state.floor.id == "courtcairn":
+		hazard_kind = "courtcairn"
+	elif state.floor.id == "wedgegrave":
+		hazard_kind = "wedgegrave"
+	elif state.floor.id == "portaltomb":
+		hazard_kind = "portaltomb"
+	elif state.floor.id == "hunebed":
+		hazard_kind = "hunebed"
+	elif state.floor.id == "chamberedcairn":
+		hazard_kind = "chamberedcairn"
+	elif state.floor.id == "stalledcairn":
+		hazard_kind = "stalledcairn"
+	elif state.floor.id == "heelcairn":
+		hazard_kind = "heelcairn"
+	elif state.floor.id == "ringcairn":
+		hazard_kind = "ringcairn"
+	elif state.floor.id == "boulderburial":
+		hazard_kind = "boulderburial"
+	elif state.floor.id == "entrancegrave":
+		hazard_kind = "entrancegrave"
+	elif state.floor.id == "courtgrave":
+		hazard_kind = "courtgrave"
+	elif state.floor.id == "quoit":
+		hazard_kind = "quoit"
+	elif state.floor.id == "clava":
+		hazard_kind = "clava"
+	elif state.floor.id == "souterrain":
+		hazard_kind = "souterrain"
+	elif state.floor.id == "leacht":
+		hazard_kind = "leacht"
+	elif state.floor.id == "fulacht":
+		hazard_kind = "fulacht"
+	elif state.floor.id == "carnedd":
+		hazard_kind = "carnedd"
+	elif state.floor.id == "henge":
+		hazard_kind = "henge"
+	elif state.floor.id == "dysse":
+		hazard_kind = "dysse"
+	elif state.floor.id == "gallan":
+		hazard_kind = "gallan"
+	elif state.floor.id == "sarsen":
+		hazard_kind = "sarsen"
+	elif state.floor.id == "tolmen":
+		hazard_kind = "tolmen"
+	elif state.floor.id == "talayot":
+		hazard_kind = "talayot"
 	for hazard in Rules.hazard_cells(state.floor):
 		items.append({"pos": hazard, "kind": hazard_kind})
 	var drawn: Array = []
@@ -1779,6 +2691,158 @@ func _sprite_column(view: Rect2, column: int, col_w: float, top: float, sprite_h
 			if u > 0.18 and u < 0.82:
 				slices.append([0.34, 0.76, Color(0.40, 0.26, 0.18)])
 				slices.append([0.18, 0.32, Color(0.72, 0.52, 0.36)])
+		"mausoleum":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.38, 0.78, Color(0.50, 0.48, 0.44)])
+				slices.append([0.20, 0.34, Color(0.84, 0.82, 0.74)])
+		"tumulus":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.40, 0.78, Color(0.46, 0.36, 0.18)])
+				slices.append([0.22, 0.36, Color(0.78, 0.66, 0.36)])
+		"barrow":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.42, 0.78, Color(0.34, 0.48, 0.22)])
+				slices.append([0.22, 0.36, Color(0.66, 0.78, 0.42)])
+		"dolmen":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.40, 0.78, Color(0.42, 0.46, 0.52)])
+				slices.append([0.18, 0.32, Color(0.74, 0.78, 0.82)])
+		"cromlech":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.38, 0.78, Color(0.40, 0.48, 0.30)])
+				slices.append([0.20, 0.34, Color(0.70, 0.74, 0.52)])
+		"menhir":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.34, 0.82, Color(0.52, 0.44, 0.28)])
+				slices.append([0.16, 0.30, Color(0.84, 0.76, 0.52)])
+		"trilithon":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.36, 0.80, Color(0.48, 0.32, 0.20)])
+				slices.append([0.16, 0.30, Color(0.78, 0.58, 0.36)])
+		"monolith":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.30, 0.84, Color(0.40, 0.42, 0.46)])
+				slices.append([0.14, 0.26, Color(0.76, 0.78, 0.82)])
+		"orthostat":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.34, 0.82, Color(0.56, 0.42, 0.26)])
+				slices.append([0.16, 0.30, Color(0.84, 0.70, 0.46)])
+		"cist":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.28, 0.78, Color(0.36, 0.48, 0.42)])
+				slices.append([0.18, 0.32, Color(0.72, 0.84, 0.76)])
+		"kistvaen":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.32, 0.80, Color(0.52, 0.34, 0.18)])
+				slices.append([0.16, 0.30, Color(0.86, 0.68, 0.40)])
+		"peristalith":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.22, 0.78, Color(0.42, 0.46, 0.50)])
+				slices.append([0.12, 0.28, Color(0.74, 0.76, 0.80)])
+		"gallerygrave":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.24, 0.76, Color(0.34, 0.44, 0.38)])
+				slices.append([0.14, 0.28, Color(0.66, 0.76, 0.68)])
+		"passagegrave":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.26, 0.74, Color(0.48, 0.30, 0.20)])
+				slices.append([0.14, 0.26, Color(0.74, 0.54, 0.36)])
+		"longbarrow":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.30, 0.72, Color(0.56, 0.50, 0.34)])
+				slices.append([0.16, 0.28, Color(0.82, 0.76, 0.56)])
+		"courtcairn":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.28, 0.74, Color(0.40, 0.46, 0.38)])
+				slices.append([0.14, 0.28, Color(0.70, 0.76, 0.64)])
+		"wedgegrave":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.32, 0.76, Color(0.50, 0.40, 0.30)])
+				slices.append([0.16, 0.30, Color(0.78, 0.68, 0.52)])
+		"portaltomb":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.30, 0.74, Color(0.34, 0.42, 0.50)])
+				slices.append([0.14, 0.28, Color(0.62, 0.74, 0.84)])
+		"hunebed":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.34, 0.78, Color(0.44, 0.40, 0.34)])
+				slices.append([0.16, 0.30, Color(0.72, 0.66, 0.54)])
+		"chamberedcairn":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.32, 0.76, Color(0.28, 0.36, 0.26)])
+				slices.append([0.14, 0.28, Color(0.70, 0.74, 0.58)])
+		"stalledcairn":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.30, 0.74, Color(0.46, 0.32, 0.22)])
+				slices.append([0.14, 0.28, Color(0.78, 0.62, 0.46)])
+		"heelcairn":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.28, 0.72, Color(0.34, 0.42, 0.38)])
+				slices.append([0.14, 0.26, Color(0.70, 0.78, 0.72)])
+		"ringcairn":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.26, 0.70, Color(0.62, 0.46, 0.28)])
+				slices.append([0.12, 0.24, Color(0.86, 0.70, 0.46)])
+		"boulderburial":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.24, 0.68, Color(0.50, 0.52, 0.56)])
+				slices.append([0.12, 0.22, Color(0.82, 0.84, 0.88)])
+		"entrancegrave":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.22, 0.66, Color(0.36, 0.48, 0.40)])
+				slices.append([0.10, 0.20, Color(0.66, 0.78, 0.68)])
+		"courtgrave":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.20, 0.64, Color(0.58, 0.36, 0.34)])
+				slices.append([0.08, 0.18, Color(0.84, 0.62, 0.58)])
+		"quoit":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.16, 0.60, Color(0.34, 0.46, 0.62)])
+				slices.append([0.06, 0.16, Color(0.72, 0.82, 0.90)])
+		"clava":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.18, 0.62, Color(0.56, 0.36, 0.50)])
+				slices.append([0.08, 0.18, Color(0.86, 0.70, 0.80)])
+		"souterrain":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.22, 0.58, Color(0.45, 0.38, 0.22)])
+				slices.append([0.10, 0.18, Color(0.78, 0.70, 0.48)])
+		"leacht":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.24, 0.56, Color(0.32, 0.42, 0.40)])
+				slices.append([0.12, 0.22, Color(0.70, 0.78, 0.74)])
+		"fulacht":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.26, 0.52, Color(0.55, 0.28, 0.14)])
+				slices.append([0.14, 0.26, Color(0.78, 0.52, 0.32)])
+		"carnedd":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.28, 0.50, Color(0.42, 0.48, 0.36)])
+				slices.append([0.16, 0.28, Color(0.72, 0.76, 0.64)])
+		"henge":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.30, 0.52, Color(0.32, 0.38, 0.48)])
+				slices.append([0.14, 0.28, Color(0.68, 0.72, 0.78)])
+		"dysse":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.22, 0.48, Color(0.52, 0.40, 0.24)])
+				slices.append([0.12, 0.24, Color(0.78, 0.66, 0.46)])
+		"gallan":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.34, 0.58, Color(0.38, 0.46, 0.40)])
+				slices.append([0.16, 0.30, Color(0.70, 0.76, 0.68)])
+		"sarsen":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.28, 0.52, Color(0.62, 0.34, 0.18)])
+				slices.append([0.14, 0.28, Color(0.86, 0.62, 0.40)])
+		"tolmen":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.30, 0.56, Color(0.22, 0.40, 0.46)])
+				slices.append([0.18, 0.32, Color(0.58, 0.74, 0.76)])
+		"talayot":
+			if u > 0.18 and u < 0.82:
+				slices.append([0.26, 0.54, Color(0.72, 0.66, 0.48)])
+				slices.append([0.12, 0.28, Color(0.88, 0.84, 0.70)])
 		"hazard":
 			if u > 0.22 and u < 0.78:
 				slices.append([0.62, 0.70, Color(0.72, 0.34, 0.14)])
@@ -1946,6 +3010,82 @@ func _draw_sheet(sheet: Rect2) -> void:
 		legend = "Square wall    dot corridor    rock chamber"
 	elif state.floor.id == "catacomb":
 		legend = "Square wall    dot corridor    burial gallery"
+	elif state.floor.id == "mausoleum":
+		legend = "Square wall    dot corridor    stone tomb"
+	elif state.floor.id == "tumulus":
+		legend = "Square wall    dot corridor    earth mound"
+	elif state.floor.id == "barrow":
+		legend = "Square wall    dot corridor    turf barrow"
+	elif state.floor.id == "dolmen":
+		legend = "Square wall    dot corridor    stone dolmen"
+	elif state.floor.id == "cromlech":
+		legend = "Square wall    dot corridor    stone circle"
+	elif state.floor.id == "menhir":
+		legend = "Square wall    dot corridor    standing stone"
+	elif state.floor.id == "trilithon":
+		legend = "Square wall    dot corridor    stone lintel"
+	elif state.floor.id == "monolith":
+		legend = "Square wall    dot corridor    single slab"
+	elif state.floor.id == "orthostat":
+		legend = "Square wall    dot corridor    upright stones"
+	elif state.floor.id == "cist":
+		legend = "Square wall    dot corridor    stone box"
+	elif state.floor.id == "kistvaen":
+		legend = "Square wall    dot corridor    stone chest"
+	elif state.floor.id == "peristalith":
+		legend = "Square wall    dot corridor    stone ring"
+	elif state.floor.id == "gallerygrave":
+		legend = "Square wall    dot corridor    gallery walls"
+	elif state.floor.id == "passagegrave":
+		legend = "Square wall    dot corridor    earth passage"
+	elif state.floor.id == "longbarrow":
+		legend = "Square wall    dot corridor    chalk mound"
+	elif state.floor.id == "courtcairn":
+		legend = "Square wall    dot corridor    court stones"
+	elif state.floor.id == "wedgegrave":
+		legend = "Square wall    dot corridor    wedge stones"
+	elif state.floor.id == "portaltomb":
+		legend = "Square wall    dot corridor    portal stones"
+	elif state.floor.id == "hunebed":
+		legend = "Square wall    dot corridor    hune stones"
+	elif state.floor.id == "chamberedcairn":
+		legend = "Square wall    dot corridor    chamber posts"
+	elif state.floor.id == "stalledcairn":
+		legend = "Square wall    dot corridor    stalled stones"
+	elif state.floor.id == "heelcairn":
+		legend = "Square wall    dot corridor    heel stones"
+	elif state.floor.id == "ringcairn":
+		legend = "Square wall    dot corridor    ring stones"
+	elif state.floor.id == "boulderburial":
+		legend = "Square wall    dot corridor    boulder stones"
+	elif state.floor.id == "entrancegrave":
+		legend = "Square wall    dot corridor    entrance stones"
+	elif state.floor.id == "courtgrave":
+		legend = "Square wall    dot corridor    court stones"
+	elif state.floor.id == "quoit":
+		legend = "Square wall    dot corridor    quoit stones"
+	elif state.floor.id == "clava":
+		legend = "Square wall    dot corridor    clava stones"
+	elif state.floor.id == "souterrain":
+		legend = "Square wall    dot corridor    souterrain stones"
+	elif state.floor.id == "leacht":
+		legend = "Square wall    dot corridor    leacht stones"
+	elif state.floor.id == "fulacht":
+		legend = "Square wall    dot corridor    fulacht stones"
+	elif state.floor.id == "carnedd":
+		legend = "Square wall    dot corridor    carnedd stones"
+	elif state.floor.id == "henge":
+		legend = "Square wall    dot corridor    henge stones"
+	elif state.floor.id == "dysse":
+		legend = "Square wall    dot corridor    dysse stones"
+	elif state.floor.id == "gallan":
+		legend = "Square wall    dot corridor    gallan stones"
+	elif state.floor.id == "sarsen":
+		legend = "Square wall    dot corridor    sarsen stones"
+	elif state.floor.id == "tolmen":
+		legend = "Square wall    dot corridor    tolmen stones"
+	elif state.floor.id == "talayot":
+		legend = "Square wall    dot corridor    talayot stones"
 	draw_string(_font, Vector2(sheet.position.x + 16, legend_y), legend, HORIZONTAL_ALIGNMENT_LEFT, sheet.size.x - 32, 14, INK)
 	var swing_note := "Ring is the swing, not ink. Hood is the warden."
 	if state.floor.id == "cistern":
@@ -2127,6 +3267,82 @@ func _draw_hud(hud: Rect2) -> void:
 			lines.append("You are standing on a hypogeum crack.")
 		elif state.floor.id == "catacomb":
 			lines.append("You are standing on a catacomb crack.")
+		elif state.floor.id == "mausoleum":
+			lines.append("You are standing on a mausoleum crack.")
+		elif state.floor.id == "tumulus":
+			lines.append("You are standing on a tumulus crack.")
+		elif state.floor.id == "barrow":
+			lines.append("You are standing on a barrow crack.")
+		elif state.floor.id == "dolmen":
+			lines.append("You are standing on a dolmen crack.")
+		elif state.floor.id == "cromlech":
+			lines.append("You are standing on a cromlech crack.")
+		elif state.floor.id == "menhir":
+			lines.append("You are standing on a menhir crack.")
+		elif state.floor.id == "trilithon":
+			lines.append("You are standing on a trilithon crack.")
+		elif state.floor.id == "monolith":
+			lines.append("You are standing on a monolith crack.")
+		elif state.floor.id == "orthostat":
+			lines.append("You are standing on an orthostat crack.")
+		elif state.floor.id == "cist":
+			lines.append("You are standing on a cist crack.")
+		elif state.floor.id == "kistvaen":
+			lines.append("You are standing on a kistvaen crack.")
+		elif state.floor.id == "peristalith":
+			lines.append("You are standing on a peristalith crack.")
+		elif state.floor.id == "gallerygrave":
+			lines.append("You are standing on a gallerygrave crack.")
+		elif state.floor.id == "passagegrave":
+			lines.append("You are standing on a passagegrave crack.")
+		elif state.floor.id == "longbarrow":
+			lines.append("You are standing on a longbarrow crack.")
+		elif state.floor.id == "courtcairn":
+			lines.append("You are standing on a courtcairn crack.")
+		elif state.floor.id == "wedgegrave":
+			lines.append("You are standing on a wedgegrave crack.")
+		elif state.floor.id == "portaltomb":
+			lines.append("You are standing on a portaltomb crack.")
+		elif state.floor.id == "hunebed":
+			lines.append("You are standing on a hunebed crack.")
+		elif state.floor.id == "chamberedcairn":
+			lines.append("You are standing on a chamberedcairn crack.")
+		elif state.floor.id == "stalledcairn":
+			lines.append("You are standing on a stalledcairn crack.")
+		elif state.floor.id == "heelcairn":
+			lines.append("You are standing on a heelcairn crack.")
+		elif state.floor.id == "ringcairn":
+			lines.append("You are standing on a ringcairn crack.")
+		elif state.floor.id == "boulderburial":
+			lines.append("You are standing on a boulderburial crack.")
+		elif state.floor.id == "entrancegrave":
+			lines.append("You are standing on an entrancegrave crack.")
+		elif state.floor.id == "courtgrave":
+			lines.append("You are standing on a courtgrave crack.")
+		elif state.floor.id == "quoit":
+			lines.append("You are standing on a quoit crack.")
+		elif state.floor.id == "clava":
+			lines.append("You are standing on a clava crack.")
+		elif state.floor.id == "souterrain":
+			lines.append("You are standing on a souterrain crack.")
+		elif state.floor.id == "leacht":
+			lines.append("You are standing on a leacht crack.")
+		elif state.floor.id == "fulacht":
+			lines.append("You are standing on a fulacht crack.")
+		elif state.floor.id == "carnedd":
+			lines.append("You are standing on a carnedd crack.")
+		elif state.floor.id == "henge":
+			lines.append("You are standing on a henge crack.")
+		elif state.floor.id == "dysse":
+			lines.append("You are standing on a dysse crack.")
+		elif state.floor.id == "gallan":
+			lines.append("You are standing on a gallan crack.")
+		elif state.floor.id == "sarsen":
+			lines.append("You are standing on a sarsen crack.")
+		elif state.floor.id == "tolmen":
+			lines.append("You are standing on a tolmen crack.")
+		elif state.floor.id == "talayot":
+			lines.append("You are standing on a talayot crack.")
 		else:
 			lines.append("You are standing on a hazard crack.")
 	var y := hud.position.y + 46
