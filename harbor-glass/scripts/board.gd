@@ -411,6 +411,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_closer(at, rot)
 		"voussoir":
 			_draw_voussoir(at, rot)
+		"roundel":
+			_draw_roundel(at, rot)
 		"rosette":
 			_draw_rosette(at, rot)
 		"patera":
@@ -2849,6 +2851,46 @@ func _draw_bellcast(at: Vector2i, rot: int) -> void:
 		return
 	_bellcast_tick(center, facing, mark)
 	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_roundel(at: Vector2i, rot: int) -> void:
+	# A round disk.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.roundel_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var ring: Array[Vector2] = [Vector2(0.32, 0.0), Vector2(0.277, 0.16), Vector2(0.16, 0.277), Vector2(0.0, 0.32), Vector2(-0.16, 0.277), Vector2(-0.277, 0.16), Vector2(-0.32, 0.0), Vector2(-0.277, -0.16), Vector2(-0.16, -0.277), Vector2(0.0, -0.32), Vector2(0.16, -0.277), Vector2(0.277, -0.16)]
+	var inner: Array[Vector2] = [Vector2(0.12, 0.0), Vector2(0.104, 0.06), Vector2(0.06, 0.104), Vector2(0.0, 0.12), Vector2(-0.06, 0.104), Vector2(-0.104, 0.06), Vector2(-0.12, 0.0), Vector2(-0.104, -0.06), Vector2(-0.06, -0.104), Vector2(0.0, -0.12), Vector2(0.06, -0.104), Vector2(0.104, -0.06)]
+	for i in ring.size():
+		var a: Vector2 = ring[i]
+		var b: Vector2 = ring[(i + 1) % ring.size()]
+		draw_line(center + a * cell, center + b * cell, mark, 2.0)
+		var c: Vector2 = inner[i]
+		var d: Vector2 = inner[(i + 1) % inner.size()]
+		draw_line(center + c * cell, center + d * cell, mark, 2.0)
+	draw_line(center + Vector2(cell * -0.04, cell * -0.04), center + Vector2(cell * 0.04, cell * -0.04), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.04, cell * -0.04), center + Vector2(cell * 0.04, cell * 0.04), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.04, cell * 0.04), center + Vector2(cell * -0.04, cell * 0.04), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.04, cell * 0.04), center + Vector2(cell * -0.04, cell * -0.04), mark, 2.0)
+	_roundel_tick(center, facing, mark)
+	if flooded:
+		_roundel_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_roundel_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_roundel_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _roundel_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.LEFT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.36, center + outward * cell * 0.48, mark, 2.0)
 
 func _draw_rosette(at: Vector2i, rot: int) -> void:
 	# A ring of petals.
