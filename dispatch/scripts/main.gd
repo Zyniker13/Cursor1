@@ -648,6 +648,8 @@ func _building_mark_name(building: int) -> String:
 			return "BuildingNinetyFiveMark"
 		96:
 			return "BuildingNinetySixMark"
+		97:
+			return "BuildingNinetySevenMark"
 		_:
 			return "Building%dMark" % building
 
@@ -800,7 +802,7 @@ func _sync_facing() -> void:
 			_facing.text = "Facing   counterclockwise"
 		elif _selected == "slide":
 			_facing.text = "Facing   with the parcel"
-		elif _selected == "bin" or _selected == "return" or _selected == "pause" or _selected == "shunt" or _selected == "bias" or _selected == "vault" or _selected == "sling" or _selected == "cant" or _selected == "balk" or _selected == "loft" or _selected == "keel" or _selected == "sheer" or _selected == "strake" or _selected == "wale" or _selected == "garboard" or _selected == "stealer" or _selected == "rabbet" or _selected == "futtock" or _selected == "keelson" or _selected == "stemson" or _selected == "apron" or _selected == "deadwood" or _selected == "gripe" or _selected == "forefoot" or _selected == "knighthead" or _selected == "hawse" or _selected == "breasthook" or _selected == "cathead" or _selected == "gammon" or _selected == "bobstay" or _selected == "bumpkin" or _selected == "dolphin" or _selected == "martingale" or _selected == "jibboom" or _selected == "whisker" or _selected == "cranse" or _selected == "bees" or _selected == "sprit" or _selected == "bumkin" or _selected == "vangs" or _selected == "clew" or _selected == "sheet" or _selected == "tack" or _selected == "cleat" or _selected == "belay" or _selected == "bitt" or _selected == "bollard" or _selected == "samson" or _selected == "kevel" or _selected == "norman" or _selected == "range" or _selected == "cavil" or _selected == "fairlead" or _selected == "pawl" or _selected == "snubber" or _selected == "becket" or _selected == "shackle" or _selected == "deadeye" or _selected == "thimble" or _selected == "lizard" or _selected == "strop" or _selected == "mouse" or _selected == "gasket" or _selected == "seizing" or _selected == "whipping" or _selected == "serving" or _selected == "racking" or _selected == "worming" or _selected == "parceling" or _selected == "keckling" or _selected == "grafting" or _selected == "hitching" or _selected == "marling" or _selected == "splicing" or _selected == "rounding" or _selected == "woolding" or _selected == "pointing" or _selected == "lashing" or _selected == "crowning" or _selected == "reeving" or _selected == "stopping" or _selected == "bending" or _selected == "nettling" or _selected == "foxing" or _selected == "mousing" or _selected == "walling" or _selected == "dogging" or _selected == "frapping":
+		elif _selected == "bin" or _selected == "return" or _selected == "pause" or _selected == "shunt" or _selected == "bias" or _selected == "vault" or _selected == "sling" or _selected == "cant" or _selected == "balk" or _selected == "loft" or _selected == "keel" or _selected == "sheer" or _selected == "strake" or _selected == "wale" or _selected == "garboard" or _selected == "stealer" or _selected == "rabbet" or _selected == "futtock" or _selected == "keelson" or _selected == "stemson" or _selected == "apron" or _selected == "deadwood" or _selected == "gripe" or _selected == "forefoot" or _selected == "knighthead" or _selected == "hawse" or _selected == "breasthook" or _selected == "cathead" or _selected == "gammon" or _selected == "bobstay" or _selected == "bumpkin" or _selected == "dolphin" or _selected == "martingale" or _selected == "jibboom" or _selected == "whisker" or _selected == "cranse" or _selected == "bees" or _selected == "sprit" or _selected == "bumkin" or _selected == "vangs" or _selected == "clew" or _selected == "sheet" or _selected == "tack" or _selected == "cleat" or _selected == "belay" or _selected == "bitt" or _selected == "bollard" or _selected == "samson" or _selected == "kevel" or _selected == "norman" or _selected == "range" or _selected == "cavil" or _selected == "fairlead" or _selected == "pawl" or _selected == "snubber" or _selected == "becket" or _selected == "shackle" or _selected == "deadeye" or _selected == "thimble" or _selected == "lizard" or _selected == "strop" or _selected == "mouse" or _selected == "gasket" or _selected == "seizing" or _selected == "whipping" or _selected == "serving" or _selected == "racking" or _selected == "worming" or _selected == "parceling" or _selected == "keckling" or _selected == "grafting" or _selected == "hitching" or _selected == "marling" or _selected == "splicing" or _selected == "rounding" or _selected == "woolding" or _selected == "pointing" or _selected == "lashing" or _selected == "crowning" or _selected == "reeving" or _selected == "stopping" or _selected == "bending" or _selected == "nettling" or _selected == "foxing" or _selected == "mousing" or _selected == "walling" or _selected == "dogging" or _selected == "frapping" or _selected == "rattling":
 			_facing.text = "Facing   none"
 		else:
 			_facing.text = "Facing   %s" % Sim.DIR_NAMES[_ghost_dir]
@@ -1253,6 +1255,8 @@ func _draw_block(block: Dictionary, alpha: float) -> void:
 		_dogging_mark(rect, ink)
 	elif typ == "frapping":
 		_frapping_mark(rect, ink)
+	elif typ == "rattling":
+		_rattling_mark(rect, ink)
 	elif typ == "slide":
 		_slide_mark(rect, ink)
 	elif typ == "bin":
@@ -1580,6 +1584,16 @@ func _stealer_mark(rect: Rect2, color: Color) -> void:
 		var back := tip + Vector2(span * 0.16, 0.0)
 		draw_line(back + Vector2(0.0, -span * 0.14), tip, color, 2.5)
 		draw_line(back + Vector2(0.0, span * 0.14), tip, color, 2.5)
+
+
+func _rattling_mark(rect: Rect2, color: Color) -> void:
+	var center := rect.get_center()
+	var span := rect.size.x
+	for i in 75:
+		var tip := center + Vector2(-span * 0.50 + float(i) * span * 0.002, 0.0)
+		var back := tip + Vector2(span * 0.044, 0.0)
+		draw_line(back + Vector2(0.0, -span * 0.08), tip, color, 2.5)
+		draw_line(back + Vector2(0.0, span * 0.08), tip, color, 2.5)
 
 
 func _frapping_mark(rect: Rect2, color: Color) -> void:
@@ -2579,6 +2593,8 @@ func _tool_color(tool: String) -> Color:
 			return Color("#69da0a")
 		"frapping":
 			return Color("#69ca0a")
+		"rattling":
+			return Color("#69ba0a")
 		"slide":
 			return Color("#d06b86")
 		"bin":
@@ -2803,6 +2819,8 @@ func _tool_tip(tool: String) -> String:
 			return "Waits one tick, then jumps a parcel seventy-three cells forward. The seventy-two cells in front are not entered, and the parcel keeps the facing it arrived with."
 		"frapping":
 			return "Waits one tick, then jumps a parcel seventy-four cells forward. The seventy-three cells in front are not entered, and the parcel keeps the facing it arrived with."
+		"rattling":
+			return "Waits one tick, then jumps a parcel seventy-five cells forward. The seventy-four cells in front are not entered, and the parcel keeps the facing it arrived with."
 		"slide":
 			return "Moves a parcel two cells in its facing and does not rotate it. The cell between can be a brick, a belt, or another parcel."
 		"bin":
