@@ -31,6 +31,7 @@ const KEY_F56 := 4194387
 const KEY_F57 := 4194388
 const KEY_F58 := 4194389
 const KEY_F59 := 4194390
+const KEY_F60 := 4194391
 
 var passed := 0
 var failed := 0
@@ -480,6 +481,10 @@ func _run() -> void:
 	_test_palladizing_refuses_left_right_and_behind()
 	_test_palladizing_blocked_does_not_spill()
 	_test_wing102_lessons()
+	_test_cobaltizing_splits_left_and_behind()
+	_test_cobaltizing_refuses_left_right_and_behind()
+	_test_cobaltizing_blocked_does_not_spill()
+	_test_wing103_lessons()
 	_test_game_object()
 
 
@@ -1334,7 +1339,7 @@ func _arm_lane(pattern: Array) -> Dictionary:
 
 func _test_rooms() -> void:
 	var catalog := Rooms.all()
-	check(catalog.size() == 816, "one hundred two wings have 816 rooms")
+	check(catalog.size() == 824, "one hundred three wings have 824 rooms")
 	check(catalog[0].name == "Haul" and catalog[7].name == "Two Orders", "rooms 1 through 8 stay the first wing")
 	check(catalog[8].name == "Straight" and catalog[15].name == "Balance", "rooms 9 through 16 are the second wing")
 	check(catalog[16].name == "Span" and catalog[23].name == "Ledger", "rooms 17 through 24 are the third wing")
@@ -1437,6 +1442,7 @@ func _test_rooms() -> void:
 	check(catalog[792].name == "Phosphatizing Step" and catalog[799].name == "Phosphatizing Hold", "rooms 793 through 800 are the hundredth wing")
 	check(catalog[800].name == "Platinizing Step" and catalog[807].name == "Platinizing Hold", "rooms 801 through 808 are the hundred-and-first wing")
 	check(catalog[808].name == "Palladizing Step" and catalog[815].name == "Palladizing Hold", "rooms 809 through 816 are the hundred-and-second wing")
+	check(catalog[816].name == "Cobaltizing Step" and catalog[823].name == "Cobaltizing Hold", "rooms 817 through 824 are the hundred-and-third wing")
 	for index in catalog.size():
 		var bridge_count := int(catalog[index].budget.get(Rules.Kind.BRIDGE, 0))
 		var grate_count := int(catalog[index].budget.get(Rules.Kind.GRATE, 0))
@@ -1538,26 +1544,34 @@ func _test_rooms() -> void:
 		var phosphatizing_count := int(catalog[index].budget.get(Rules.Kind.PHOSPHATIZING, 0))
 		var platinizing_count := int(catalog[index].budget.get(Rules.Kind.PLATINIZING, 0))
 		var palladizing_count := int(catalog[index].budget.get(Rules.Kind.PALLADIZING, 0))
+		var cobaltizing_count := int(catalog[index].budget.get(Rules.Kind.COBALTIZING, 0))
+		if index < 816:
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 		if index < 808:
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 		if index < 800:
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 		if index < 792:
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 		if index < 784:
 			check(molybdenizing_count == 0, "room %d does not use the molybdenizing" % (index + 1))
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 		if index < 776:
 			check(manganizing_count == 0, "room %d does not use the manganizing" % (index + 1))
 			check(molybdenizing_count == 0, "room %d does not use the molybdenizing" % (index + 1))
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 		if index < 768:
 			check(zirconizing_count == 0, "room %d does not use the zirconizing" % (index + 1))
 			check(manganizing_count == 0, "room %d does not use the manganizing" % (index + 1))
@@ -1565,6 +1579,7 @@ func _test_rooms() -> void:
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 		if index < 760:
 			check(stannizing_count == 0, "room %d does not use the stannizing" % (index + 1))
 			check(zirconizing_count == 0, "room %d does not use the zirconizing" % (index + 1))
@@ -1573,6 +1588,7 @@ func _test_rooms() -> void:
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 		if index < 752:
 			check(niobizing_count == 0, "room %d does not use the niobizing" % (index + 1))
 		if index < 744:
@@ -5872,6 +5888,7 @@ func _test_rooms() -> void:
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 			check(siliconizing_count == 0, "room %d does not use the siliconizing" % (index + 1))
 			check(aluminizing_count == 0, "room %d does not use the aluminizing" % (index + 1))
 			check(chromizing_count == 0, "room %d does not use the chromizing" % (index + 1))
@@ -5970,6 +5987,7 @@ func _test_rooms() -> void:
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 			check(vanadizing_count == 0, "room %d does not use the vanadizing" % (index + 1))
 			check(siliconizing_count == 0, "room %d does not use the siliconizing" % (index + 1))
 			check(aluminizing_count == 0, "room %d does not use the aluminizing" % (index + 1))
@@ -6068,6 +6086,7 @@ func _test_rooms() -> void:
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 			check(titanizing_count == 0, "room %d does not use the titanizing" % (index + 1))
 			check(vanadizing_count == 0, "room %d does not use the vanadizing" % (index + 1))
 			check(siliconizing_count == 0, "room %d does not use the siliconizing" % (index + 1))
@@ -6166,6 +6185,7 @@ func _test_rooms() -> void:
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 			check(niobizing_count == 0, "room %d does not use the niobizing" % (index + 1))
 			check(titanizing_count == 0, "room %d does not use the titanizing" % (index + 1))
 			check(vanadizing_count == 0, "room %d does not use the vanadizing" % (index + 1))
@@ -6264,6 +6284,7 @@ func _test_rooms() -> void:
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 			check(stannizing_count == 0, "room %d does not use the stannizing" % (index + 1))
 			check(niobizing_count == 0, "room %d does not use the niobizing" % (index + 1))
 			check(titanizing_count == 0, "room %d does not use the titanizing" % (index + 1))
@@ -6362,6 +6383,7 @@ func _test_rooms() -> void:
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 			check(zirconizing_count == 0, "room %d does not use the zirconizing" % (index + 1))
 			check(stannizing_count == 0, "room %d does not use the stannizing" % (index + 1))
 			check(niobizing_count == 0, "room %d does not use the niobizing" % (index + 1))
@@ -6460,6 +6482,7 @@ func _test_rooms() -> void:
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 			check(manganizing_count == 0, "room %d does not use the manganizing" % (index + 1))
 			check(zirconizing_count == 0, "room %d does not use the zirconizing" % (index + 1))
 			check(stannizing_count == 0, "room %d does not use the stannizing" % (index + 1))
@@ -6558,6 +6581,7 @@ func _test_rooms() -> void:
 			check(phosphatizing_count >= 1, "room %d depends on the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 			check(molybdenizing_count == 0, "room %d does not use the molybdenizing" % (index + 1))
 			check(manganizing_count == 0, "room %d does not use the manganizing" % (index + 1))
 			check(zirconizing_count == 0, "room %d does not use the zirconizing" % (index + 1))
@@ -6656,6 +6680,107 @@ func _test_rooms() -> void:
 		elif index < 808:
 			check(platinizing_count >= 1, "room %d depends on the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
+			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
+			check(molybdenizing_count == 0, "room %d does not use the molybdenizing" % (index + 1))
+			check(manganizing_count == 0, "room %d does not use the manganizing" % (index + 1))
+			check(zirconizing_count == 0, "room %d does not use the zirconizing" % (index + 1))
+			check(stannizing_count == 0, "room %d does not use the stannizing" % (index + 1))
+			check(niobizing_count == 0, "room %d does not use the niobizing" % (index + 1))
+			check(titanizing_count == 0, "room %d does not use the titanizing" % (index + 1))
+			check(vanadizing_count == 0, "room %d does not use the vanadizing" % (index + 1))
+			check(siliconizing_count == 0, "room %d does not use the siliconizing" % (index + 1))
+			check(aluminizing_count == 0, "room %d does not use the aluminizing" % (index + 1))
+			check(chromizing_count == 0, "room %d does not use the chromizing" % (index + 1))
+			check(calorizing_count == 0, "room %d does not use the calorizing" % (index + 1))
+			check(sherardizing_count == 0, "room %d does not use the sherardizing" % (index + 1))
+			check(boriding_count == 0, "room %d does not use the boriding" % (index + 1))
+			check(carbonitriding_count == 0, "room %d does not use the carbonitriding" % (index + 1))
+			check(cyaniding_count == 0, "room %d does not use the cyaniding" % (index + 1))
+			check(martempering_count == 0, "room %d does not use the martempering" % (index + 1))
+			check(austempering_count == 0, "room %d does not use the austempering" % (index + 1))
+			check(spheroidizing_count == 0, "room %d does not use the spheroidizing" % (index + 1))
+			check(nitriding_count == 0, "room %d does not use the nitriding" % (index + 1))
+			check(carburizing_count == 0, "room %d does not use the carburizing" % (index + 1))
+			check(quenching_count == 0, "room %d does not use the quenching" % (index + 1))
+			check(normalizing_count == 0, "room %d does not use the normalizing" % (index + 1))
+			check(annealing_count == 0, "room %d does not use the annealing" % (index + 1))
+			check(tempering_count == 0, "room %d does not use the tempering" % (index + 1))
+			check(soldering_count == 0, "room %d does not use the soldering" % (index + 1))
+			check(brazing_count == 0, "room %d does not use the brazing" % (index + 1))
+			check(welding_count == 0, "room %d does not use the welding" % (index + 1))
+			check(riveting_count == 0, "room %d does not use the riveting" % (index + 1))
+			check(shouldering_count == 0, "room %d does not use the shouldering" % (index + 1))
+			check(scarfing_count == 0, "room %d does not use the scarfing" % (index + 1))
+			check(drawing_count == 0, "room %d does not use the drawing" % (index + 1))
+			check(upsetting_count == 0, "room %d does not use the upsetting" % (index + 1))
+			check(sinking_count == 0, "room %d does not use the sinking" % (index + 1))
+			check(chasing_count == 0, "room %d does not use the chasing" % (index + 1))
+			check(fluting_count == 0, "room %d does not use the fluting" % (index + 1))
+			check(embossing_count == 0, "room %d does not use the embossing" % (index + 1))
+			check(planishing_count == 0, "room %d does not use the planishing" % (index + 1))
+			check(raising_count == 0, "room %d does not use the raising" % (index + 1))
+			check(straightpeen_count == 0, "room %d does not use the straightpeen" % (index + 1))
+			check(ballpeen_count == 0, "room %d does not use the ballpeen" % (index + 1))
+			check(sethammer_count == 0, "room %d does not use the sethammer" % (index + 1))
+			check(crosspeen_count == 0, "room %d does not use the crosspeen" % (index + 1))
+			check(header_count == 0, "room %d does not use the header" % (index + 1))
+			check(rounder_count == 0, "room %d does not use the rounder" % (index + 1))
+			check(creaser_count == 0, "room %d does not use the creaser" % (index + 1))
+			check(stake_count == 0, "room %d does not use the stake" % (index + 1))
+			check(mandrel_count == 0, "room %d does not use the mandrel" % (index + 1))
+			check(pritchel_count == 0, "room %d does not use the pritchel" % (index + 1))
+			check(bick_count == 0, "room %d does not use the bick" % (index + 1))
+			check(sledge_count == 0, "room %d does not use the sledge" % (index + 1))
+			check(anvil_count == 0, "room %d does not use the anvil" % (index + 1))
+			check(snap_count == 0, "room %d does not use the snap" % (index + 1))
+			check(bolster_count == 0, "room %d does not use the bolster" % (index + 1))
+			check(sett_count == 0, "room %d does not use the sett" % (index + 1))
+			check(punch_count == 0, "room %d does not use the punch" % (index + 1))
+			check(drift_count == 0, "room %d does not use the drift" % (index + 1))
+			check(flatter_count == 0, "room %d does not use the flatter" % (index + 1))
+			check(swage_count == 0, "room %d does not use the swage" % (index + 1))
+			check(fuller_count == 0, "room %d does not use the fuller" % (index + 1))
+			check(hardie_count == 0, "room %d does not use the hardie" % (index + 1))
+			check(breast_count == 0, "room %d does not use the breast" % (index + 1))
+			check(gauge_count == 0, "room %d does not use the gauge" % (index + 1))
+			check(trashboard_count == 0, "room %d does not use the trashboard" % (index + 1))
+			check(bridle_count == 0, "room %d does not use the bridle" % (index + 1))
+			check(jointer_count == 0, "room %d does not use the jointer" % (index + 1))
+			check(wrest_count == 0, "room %d does not use the wrest" % (index + 1))
+			check(throat_count == 0, "room %d does not use the throat" % (index + 1))
+			check(point_count == 0, "room %d does not use the point" % (index + 1))
+			check(shin_count == 0, "room %d does not use the shin" % (index + 1))
+			check(frog_count == 0, "room %d does not use the frog" % (index + 1))
+			check(sole_count == 0, "room %d does not use the sole" % (index + 1))
+			check(hake_count == 0, "room %d does not use the hake" % (index + 1))
+			check(beam_count == 0, "room %d does not use the beam" % (index + 1))
+			check(clevis_count == 0, "room %d does not use the clevis" % (index + 1))
+			check(stilt_count == 0, "room %d does not use the stilt" % (index + 1))
+			check(heel_count == 0, "room %d does not use the heel" % (index + 1))
+			check(slade_count == 0, "room %d does not use the slade" % (index + 1))
+			check(landside_count == 0, "room %d does not use the landside" % (index + 1))
+			check(moldboard_count == 0, "room %d does not use the moldboard" % (index + 1))
+			check(coulter_count == 0, "room %d does not use the coulter" % (index + 1))
+			check(share_count == 0, "room %d does not use the share" % (index + 1))
+			check(prong_count == 0, "room %d does not use the prong" % (index + 1))
+			check(fork_count == 0, "room %d does not use the fork" % (index + 1))
+			check(harrow_count == 0, "room %d does not use the harrow" % (index + 1))
+			check(hoe_count == 0, "room %d does not use the hoe" % (index + 1))
+			check(rake_count == 0, "room %d does not use the rake" % (index + 1))
+			check(shed_count == 0, "room %d does not use the shed" % (index + 1))
+			check(slip_count == 0, "room %d does not use the slip" % (index + 1))
+			check(pass_count == 0, "room %d does not use the pass" % (index + 1))
+			check(twin_count == 0, "room %d does not use the twin" % (index + 1))
+			check(dwell_count == 0, "room %d does not use the dwell" % (index + 1))
+			check(lift_count == 0, "room %d does not use the lift" % (index + 1))
+			check(drop_count == 0, "room %d does not use the drop" % (index + 1))
+			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
+			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
+		elif index < 816:
+			check(palladizing_count >= 1, "room %d depends on the palladizing" % (index + 1))
+			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
+			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(molybdenizing_count == 0, "room %d does not use the molybdenizing" % (index + 1))
 			check(manganizing_count == 0, "room %d does not use the manganizing" % (index + 1))
@@ -6753,7 +6878,8 @@ func _test_rooms() -> void:
 			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
 			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
 		else:
-			check(palladizing_count >= 1, "room %d depends on the palladizing" % (index + 1))
+			check(cobaltizing_count >= 1, "room %d depends on the cobaltizing" % (index + 1))
+			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(molybdenizing_count == 0, "room %d does not use the molybdenizing" % (index + 1))
@@ -9425,6 +9551,272 @@ func _test_wing102_lessons() -> void:
 	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.PALLADIZING, Rules.Kind.SETT)).quota_ok, "palladizing hold's sett misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
 
 
+func _test_cobaltizing_splits_left_and_behind() -> void:
+	var open := {
+		"id": 0, "name": "open cobaltizing", "blurb": "", "rule": "", "w": 18, "h": 10,
+		"sources": [Rooms.source(7, 6, Rules.Dir.NORTH, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(7, 6, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(6, 5, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(8, 5, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(7, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(7, 7, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(5, 5, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(7, 3, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(9, 5, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var sent := World.simulate(open, [Rooms.piece(Rules.Kind.COBALTIZING, 7, 5, Rules.Dir.SOUTH)], 8)
+	check(_trace(sent) == "5:8,5:0|5:7,4:1", "an open cobaltizing sends the waiter left and the arrival behind, got %s" % _trace(sent))
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.AUSTEMPERING, 7, 5, Rules.Dir.SOUTH)], 8)) == "5:8,5:0|5:7,4:1", "an open austempering shares the left and behind lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.ALUMINIZING, 7, 5, Rules.Dir.SOUTH)], 8)) == "5:8,5:0|5:7,4:1", "an open aluminizing shares the left and behind lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.NIOBIZING, 7, 5, Rules.Dir.SOUTH)], 8)) == "5:8,5:0|5:7,4:1", "an open niobizing shares the left and behind lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.MOLYBDENIZING, 7, 5, Rules.Dir.SOUTH)], 8)) == "5:8,5:0|5:7,4:1", "an open molybdenizing shares the left and behind lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.CYANIDING, 7, 5, Rules.Dir.SOUTH)], 8)) == "5:6,5:0|5:7,6:1", "an open cyaniding keeps the right and forward lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.NITRIDING, 7, 5, Rules.Dir.SOUTH)], 8)) == "5:6,5:0|5:7,6:1", "an open nitriding keeps the right and forward lane")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.QUENCHING, 7, 5, Rules.Dir.SOUTH)], 8)) == "5:8,5:0|5:7,4:1", "an open quenching shares the left and behind lane and does not take a fourth source")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.DRAWING, 7, 5, Rules.Dir.SOUTH)], 8)) == "5:8,5:0|5:7,4:1", "an open drawing shares the left and behind lane and does not take a third source")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.BOLSTER, 7, 5, Rules.Dir.SOUTH)], 8)) == "5:8,5:0|5:7,4:1", "an open bolster shares the left and behind lane and does not step the arrival through a source")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.RAISING, 7, 5, Rules.Dir.SOUTH)], 8)) == "5:8,5:0|5:7,4:1", "an open raising shares the left and behind lane and does not take a second source")
+	check(_trace(World.simulate(open, [Rooms.piece(Rules.Kind.BRIDLE, 7, 5, Rules.Dir.SOUTH)], 8)) == "5:8,5:0|5:7,4:1", "an open bridle shares the left and behind lane and does not step the waiter through a source")
+	var step := {
+		"id": 0, "name": "step cobaltizing", "blurb": "", "rule": "", "w": 8, "h": 11,
+		"sources": [
+			Rooms.source(2, 10, Rules.Dir.NORTH, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(3, 9, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(4, 9, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(5, 9, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(6, 9, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(2, 8, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(2, 7, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(2, 6, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(2, 5, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(7, 9, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(2, 4, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var stepped := World.simulate(step, [Rooms.piece(Rules.Kind.COBALTIZING, 2, 9, Rules.Dir.SOUTH)], 8)
+	var again := World.simulate(step, [Rooms.piece(Rules.Kind.COBALTIZING, 2, 9, Rules.Dir.SOUTH)], 16)
+	check(_trace(stepped) == "5:7,9:0|5:2,4:1", "a cobaltizing steps the waiter through four left sources and the arrival through four behind sources, got %s" % _trace(stepped))
+	check(_trace(again) == "5:7,9:0|5:2,4:1|13:7,9:0|13:2,4:1", "the stepped cobaltizing repeats on the next pair, got %s" % _trace(again))
+	check(_trace(World.simulate(step, [Rooms.piece(Rules.Kind.AUSTEMPERING, 2, 9, Rules.Dir.SOUTH)], 8)) == "5:7,9:0|5:2,4:1", "an austempering shares the stepped left and behind lane")
+	check(_trace(World.simulate(step, [Rooms.piece(Rules.Kind.ALUMINIZING, 2, 9, Rules.Dir.SOUTH)], 8)) == "5:7,9:0|5:2,4:1", "an aluminizing shares the stepped left and behind lane")
+	check(_trace(World.simulate(step, [Rooms.piece(Rules.Kind.NIOBIZING, 2, 9, Rules.Dir.SOUTH)], 8)) == "5:7,9:0|5:2,4:1", "a niobizing shares the stepped left and behind lane")
+	check(_trace(World.simulate(step, [Rooms.piece(Rules.Kind.MOLYBDENIZING, 2, 9, Rules.Dir.SOUTH)], 8)) == "5:7,9:0|5:2,4:1", "a molybdenizing shares the stepped left and behind lane")
+	check(_trace(World.simulate(step, [Rooms.piece(Rules.Kind.CYANIDING, 2, 9, Rules.Dir.SOUTH)], 8)).is_empty(), "a cyaniding delivers an empty trace on the cobaltizing stepped lane")
+	check(_trace(World.simulate(step, [Rooms.piece(Rules.Kind.NITRIDING, 2, 9, Rules.Dir.SOUTH)], 8)).is_empty(), "a nitriding delivers an empty trace on the cobaltizing stepped lane")
+	for kind in [Rules.Kind.DROP, Rules.Kind.BEAM, Rules.Kind.HAKE, Rules.Kind.SOLE, Rules.Kind.FROG, Rules.Kind.SHIN, Rules.Kind.POINT, Rules.Kind.THROAT, Rules.Kind.WREST, Rules.Kind.JOINTER, Rules.Kind.BRIDLE, Rules.Kind.TRASHBOARD, Rules.Kind.GAUGE, Rules.Kind.BREAST, Rules.Kind.HARDIE, Rules.Kind.FULLER, Rules.Kind.SWAGE, Rules.Kind.FLATTER, Rules.Kind.DRIFT, Rules.Kind.PUNCH, Rules.Kind.SETT, Rules.Kind.BOLSTER, Rules.Kind.SNAP, Rules.Kind.ANVIL, Rules.Kind.SLEDGE, Rules.Kind.BICK, Rules.Kind.PRITCHEL, Rules.Kind.MANDREL, Rules.Kind.STAKE, Rules.Kind.CREASER, Rules.Kind.ROUNDER, Rules.Kind.HEADER, Rules.Kind.CROSSPEEN, Rules.Kind.SETHAMMER, Rules.Kind.BALLPEEN, Rules.Kind.STRAIGHTPEEN, Rules.Kind.RAISING, Rules.Kind.PLANISHING, Rules.Kind.EMBOSSING, Rules.Kind.FLUTING, Rules.Kind.CHASING, Rules.Kind.SINKING, Rules.Kind.UPSETTING, Rules.Kind.DRAWING, Rules.Kind.SCARFING, Rules.Kind.SHOULDERING, Rules.Kind.RIVETING, Rules.Kind.WELDING, Rules.Kind.BRAZING, Rules.Kind.SOLDERING, Rules.Kind.TEMPERING, Rules.Kind.ANNEALING, Rules.Kind.NORMALIZING, Rules.Kind.QUENCHING, Rules.Kind.CARBURIZING, Rules.Kind.NITRIDING, Rules.Kind.SPHEROIDIZING, Rules.Kind.MARTEMPERING, Rules.Kind.CYANIDING, Rules.Kind.CARBONITRIDING, Rules.Kind.BORIDING, Rules.Kind.SHERARDIZING, Rules.Kind.CALORIZING, Rules.Kind.CHROMIZING, Rules.Kind.SILICONIZING, Rules.Kind.VANADIZING, Rules.Kind.TITANIZING, Rules.Kind.STANNIZING, Rules.Kind.ZIRCONIZING, Rules.Kind.MANGANIZING, Rules.Kind.PHOSPHATIZING, Rules.Kind.PLATINIZING, Rules.Kind.PALLADIZING]:
+		var held := World.simulate(step, [Rooms.piece(kind, 2, 9, Rules.Dir.SOUTH)], 8)
+		check(_trace(held).is_empty() and held.world.machines[Vector2i(2, 9)].hold == Rules.Mat.ORE and int(held.world.sources[0].pending) == Rules.Mat.INGOT, "%s holds on the cobaltizing stepped lane" % Rules.KIND_NAME[kind])
+	var lone := {
+		"id": 0, "name": "lone cobaltizing", "blurb": "", "rule": "", "w": 4, "h": 4,
+		"sources": [Rooms.source(1, 2, Rules.Dir.NORTH, [Rules.Mat.ORE], 4)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var stayed := World.simulate(lone, [Rooms.piece(Rules.Kind.COBALTIZING, 1, 1, Rules.Dir.SOUTH)], 3)
+	check(stayed.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and stayed.trace.is_empty(), "a lone cobaltizing ore stays")
+	var same := {
+		"id": 0, "name": "same cobaltizing", "blurb": "", "rule": "", "w": 4, "h": 4,
+		"sources": [Rooms.source(1, 2, Rules.Dir.NORTH, [Rules.Mat.ORE, Rules.Mat.ORE], 1)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var kept := World.simulate(same, [Rooms.piece(Rules.Kind.COBALTIZING, 1, 1, Rules.Dir.SOUTH)], 6)
+	check(kept.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and int(kept.world.sources[0].pending) == Rules.Mat.ORE, "the same material does not release a cobaltizing")
+	var past := World.simulate(Rooms.all()[816], Rooms.all()[816].solution, 121)
+	check(int(past.counts[Rules.Mat.INGOT]) == 30 and int(past.counts[Rules.Mat.PLATE]) == 30, "the extra cobaltizing ingot arrives at tick 121, past the minute (%s)" % past.text)
+
+
+func _test_cobaltizing_refuses_left_right_and_behind() -> void:
+	var left_side := {
+		"id": 0, "name": "left", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(1, 2, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var belt_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.SOUTH)], 4)
+	var board_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.COBALTIZING, 1, 1, Rules.Dir.SOUTH)], 4)
+	check(int(belt_left.counts[Rules.Mat.PLATE]) == 3, "a belt accepts a plate from the left")
+	check(int(board_left.counts[Rules.Mat.PLATE]) == 0 and int(board_left.world.sources[0].pending) == Rules.Mat.PLATE, "a cobaltizing refuses a plate from the left")
+	var right_side := {
+		"id": 0, "name": "right", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(0, 1, Rules.Dir.EAST, [Rules.Mat.INGOT], 1)],
+		"sinks": [Rooms.sink(1, 2, [Rules.Mat.INGOT])],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var belt_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.SOUTH)], 4)
+	var board_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.COBALTIZING, 1, 1, Rules.Dir.SOUTH)], 4)
+	check(int(belt_right.counts[Rules.Mat.INGOT]) == 3, "a belt accepts an ingot from the right")
+	check(int(board_right.counts[Rules.Mat.INGOT]) == 0 and int(board_right.world.sources[0].pending) == Rules.Mat.INGOT, "a cobaltizing refuses an ingot from the right")
+	var behind := {
+		"id": 0, "name": "behind", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 0, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(0, 1, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var belt_behind := World.simulate(behind, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.WEST)], 4)
+	var board_behind := World.simulate(behind, [Rooms.piece(Rules.Kind.COBALTIZING, 1, 1, Rules.Dir.SOUTH)], 4)
+	check(int(belt_behind.counts[Rules.Mat.PLATE]) == 3, "a belt accepts a plate from behind")
+	check(int(board_behind.counts[Rules.Mat.PLATE]) == 0 and int(board_behind.world.sources[0].pending) == Rules.Mat.PLATE, "a cobaltizing refuses a plate from behind")
+
+
+func _test_cobaltizing_blocked_does_not_spill() -> void:
+	var fourth_bin := {
+		"id": 0, "name": "blocked cobaltizing", "blurb": "", "rule": "", "w": 9, "h": 11,
+		"sources": [
+			Rooms.source(3, 8, Rules.Dir.NORTH, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(4, 7, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(5, 7, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(6, 7, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(3, 6, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(3, 5, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(3, 4, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(7, 7, [Rules.Mat.PLATE]),
+			Rooms.sink(3, 3, [Rules.Mat.PLATE]),
+			Rooms.sink(2, 7, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 9, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(8, 7, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(3, 10, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var blocked := World.simulate(fourth_bin, [Rooms.piece(Rules.Kind.COBALTIZING, 3, 7, Rules.Dir.SOUTH)], 8)
+	var spilled := World.simulate(fourth_bin, [Rooms.piece(Rules.Kind.ANNEALING, 3, 7, Rules.Dir.SOUTH)], 8)
+	check(_trace(blocked).is_empty() and blocked.world.machines[Vector2i(3, 7)].hold == Rules.Mat.ORE and int(blocked.world.sources[0].pending) == Rules.Mat.INGOT, "a blocked fourth exit leaves both items in place")
+	check(_trace(spilled) == "5:2,7:0|5:3,9:1", "an annealing spills the pair the cobaltizing holds, got %s" % _trace(spilled))
+
+
+func _test_wing103_lessons() -> void:
+	var wrong_kinds := [
+		Rules.Kind.BELT, Rules.Kind.DWELL, Rules.Kind.TWIN, Rules.Kind.PASS, Rules.Kind.SLIP,
+		Rules.Kind.SHED, Rules.Kind.HOOK, Rules.Kind.RAKE, Rules.Kind.HOE, Rules.Kind.HARROW,
+		Rules.Kind.FLATTER, Rules.Kind.PUNCH, Rules.Kind.THROAT, Rules.Kind.FULLER, Rules.Kind.DRIFT,
+		Rules.Kind.SWAGE, Rules.Kind.HARDIE, Rules.Kind.GAUGE, Rules.Kind.TRASHBOARD, Rules.Kind.BRIDLE,
+		Rules.Kind.JOINTER, Rules.Kind.WREST, Rules.Kind.SHIN, Rules.Kind.FROG, Rules.Kind.SOLE,
+		Rules.Kind.HAKE, Rules.Kind.BEAM, Rules.Kind.CLEVIS, Rules.Kind.STILT, Rules.Kind.HEEL,
+		Rules.Kind.SLADE, Rules.Kind.LANDSIDE, Rules.Kind.MOLDBOARD, Rules.Kind.COULTER, Rules.Kind.SHARE,
+		Rules.Kind.FORK, Rules.Kind.PRONG, Rules.Kind.SETT, Rules.Kind.BOLSTER, Rules.Kind.SNAP,
+		Rules.Kind.ANVIL, Rules.Kind.SLEDGE, Rules.Kind.BREAST, Rules.Kind.BICK, Rules.Kind.PRITCHEL,
+		Rules.Kind.MANDREL, Rules.Kind.STAKE, Rules.Kind.CREASER, Rules.Kind.ROUNDER, Rules.Kind.HEADER,
+		Rules.Kind.CROSSPEEN, Rules.Kind.SETHAMMER, Rules.Kind.BALLPEEN, Rules.Kind.STRAIGHTPEEN,
+		Rules.Kind.RAISING, Rules.Kind.PLANISHING, Rules.Kind.EMBOSSING, Rules.Kind.FLUTING,
+		Rules.Kind.CHASING, Rules.Kind.SINKING, Rules.Kind.UPSETTING, Rules.Kind.DRAWING,
+		Rules.Kind.SCARFING, Rules.Kind.SHOULDERING, Rules.Kind.RIVETING, Rules.Kind.WELDING,
+		Rules.Kind.BRAZING, Rules.Kind.SOLDERING, Rules.Kind.TEMPERING, Rules.Kind.ANNEALING,
+		Rules.Kind.NORMALIZING, Rules.Kind.QUENCHING, Rules.Kind.CARBURIZING, Rules.Kind.SILICONIZING,
+		Rules.Kind.VANADIZING, Rules.Kind.CYANIDING, Rules.Kind.NITRIDING, Rules.Kind.TITANIZING,
+		Rules.Kind.SPHEROIDIZING, Rules.Kind.CARBONITRIDING, Rules.Kind.CHROMIZING, Rules.Kind.CALORIZING,
+		Rules.Kind.SHERARDIZING, Rules.Kind.BORIDING, Rules.Kind.MARTEMPERING, Rules.Kind.STANNIZING,
+		Rules.Kind.ZIRCONIZING, Rules.Kind.MANGANIZING,
+		Rules.Kind.PHOSPHATIZING, Rules.Kind.PLATINIZING, Rules.Kind.PALLADIZING,
+	]
+	for index in range(816, 824):
+		var room: Dictionary = Rooms.all()[index]
+		var solved: Dictionary = World.simulate(room, room.solution)
+		check(solved.quota_ok and solved.error == "", "room %d cobaltizing clears (%s)" % [room.id, solved.text])
+		for kind in wrong_kinds:
+			var missed: Dictionary = World.simulate(room, _swap_kind(room.solution, Rules.Kind.COBALTIZING, kind))
+			check(not missed.quota_ok, "%s misses room %d (%s)" % [Rules.KIND_NAME[kind], room.id, missed.text])
+	var still: Dictionary = Rooms.all()[817]
+	var belt_still: Dictionary = World.simulate(still, _swap_kind(still.solution, Rules.Kind.COBALTIZING, Rules.Kind.BELT), 2)
+	check(belt_still.world.machines[Vector2i(8, 5)].hold < 0 and int(belt_still.world.sources[0].pending) == Rules.Mat.ORE, "still cobaltizing's belt leaves the first ore on the source")
+	var seat: Dictionary = Rooms.all()[818]
+	var parked := []
+	for piece in seat.solution:
+		if int(piece.kind) != Rules.Kind.COBALTIZING:
+			parked.append(piece)
+	parked.append(Rooms.piece(Rules.Kind.COBALTIZING, 0, 6, Rules.Dir.SOUTH))
+	var left: Dictionary = World.simulate(seat, parked)
+	check(not left.quota_ok, "leaving the seat cobaltizing parked misses (%s)" % left.text)
+	var gate: Dictionary = Rooms.all()[819]
+	var gate_run: Dictionary = World.simulate(gate, gate.solution)
+	check(int(gate_run.counts[Rules.Mat.INGOT]) == 59 and int(gate_run.counts[Rules.Mat.PLATE]) == 60, "cobaltizing gate is the one-tick pair (%s)" % gate_run.text)
+	var two: Dictionary = Rooms.all()[820]
+	var one := []
+	for piece in two.solution:
+		if int(piece.x) < 8:
+			one.append(piece)
+	var lane: Dictionary = World.simulate(two, one)
+	check(int(lane.counts[Rules.Mat.INGOT]) == 59 and int(lane.counts[Rules.Mat.PLATE]) == 60 and not lane.success, "one cobaltizing lane is half of two cobaltizings (%s)" % lane.text)
+	var scrap: Dictionary = Rooms.all()[821]
+	var scrap_run: Dictionary = World.simulate(scrap, scrap.solution)
+	check(int(scrap_run.discarded) > 0 and int(scrap_run.counts[Rules.Mat.INGOT]) == 29 and int(scrap_run.counts[Rules.Mat.PLATE]) == 30, "cobaltizing scrap discards the extra stream (%s)" % scrap_run.text)
+	var bin: Dictionary = Rooms.all()[822]
+	var lower := []
+	for piece in bin.solution:
+		if int(piece.x) != 2 or int(piece.y) != 5:
+			lower.append(piece)
+	var stream: Dictionary = World.simulate(bin, lower)
+	check(int(stream.counts[Rules.Mat.INGOT]) == 0 and int(stream.counts[Rules.Mat.PLATE]) == 30 and not stream.success, "the lower stream is not the cobaltizing bin quota (%s)" % stream.text)
+	var pressed: Dictionary = World.simulate(bin, [
+		Rooms.piece(Rules.Kind.COBALTIZING, 2, 5, Rules.Dir.SOUTH),
+		Rooms.piece(Rules.Kind.KILN, 7, 5, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.BELT, 8, 5, Rules.Dir.SOUTH),
+		Rooms.piece(Rules.Kind.BELT, 9, 5, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.BELT, 8, 6, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.PRESS, 7, 6, Rules.Dir.WEST),
+	])
+	check(int(pressed.counts[Rules.Mat.INGOT]) == 0 and int(pressed.counts[Rules.Mat.PLATE]) == 118 and not pressed.success, "pressing every ingot misses the cobaltizing bin (%s)" % pressed.text)
+	var held_room: Dictionary = Rooms.all()[823]
+	var waiting: Dictionary = World.simulate(held_room, held_room.solution, 2)
+	var leaving: Dictionary = World.simulate(held_room, held_room.solution, 3)
+	var finished: Dictionary = World.simulate(held_room, held_room.solution)
+	var later: Dictionary = World.simulate(held_room, held_room.solution, 121)
+	var belt_early: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.BELT), 2)
+	check(waiting.world.machines[Vector2i(2, 5)].hold == Rules.Mat.ORE and waiting.trace.is_empty(), "cobaltizing hold keeps the first ore through the empty tick")
+	check(leaving.world.machines[Vector2i(2, 5)].hold < 0 and _trace(leaving) == "3:2,0:2", "cobaltizing hold leaves on the arrival tick and the cell is empty, got %s" % _trace(leaving))
+	check(belt_early.world.machines[Vector2i(8, 5)].hold < 0 and int(belt_early.world.sources[0].pending) == Rules.Mat.ORE, "a belt refuses the ahead arrival, so the first ore stays on the source")
+	check(int(finished.counts[Rules.Mat.INGOT]) == 29 and int(finished.counts[Rules.Mat.PLATE]) == 30, "cobaltizing hold feeds the kiln and the plate bin (%s)" % finished.text)
+	check(int(later.counts[Rules.Mat.INGOT]) == 29 and int(later.counts[Rules.Mat.PLATE]) == 30, "cobaltizing hold stays 29 and 30 at tick 121 (%s)" % later.text)
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.CHASING)).quota_ok, "cobaltizing hold's chasing misses because it does not step the ore through the third behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.BALLPEEN)).quota_ok, "cobaltizing hold's ballpeen misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.FLUTING)).quota_ok, "cobaltizing hold's fluting misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.ROUNDER)).quota_ok, "cobaltizing hold's rounder misses because it does not step the ore through the second left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.STAKE)).quota_ok, "cobaltizing hold's stake misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.EMBOSSING)).quota_ok, "cobaltizing hold's embossing misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.PLANISHING)).quota_ok, "cobaltizing hold's planishing misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.SNAP)).quota_ok, "cobaltizing hold's snap misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.RAISING)).quota_ok, "cobaltizing hold's raising misses because it does not step the ore through the second left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.HARDIE)).quota_ok, "cobaltizing hold's hardie misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.STRAIGHTPEEN)).quota_ok, "cobaltizing hold's straightpeen misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.GAUGE)).quota_ok, "cobaltizing hold's gauge misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.SETHAMMER)).quota_ok, "cobaltizing hold's sethammer misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.BICK)).quota_ok, "cobaltizing hold's bick misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.BREAST)).quota_ok, "cobaltizing hold's breast misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.CROSSPEEN)).quota_ok, "cobaltizing hold's crosspeen misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.HEADER)).quota_ok, "cobaltizing hold's header misses because it does not step the ore through the second left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.CREASER)).quota_ok, "cobaltizing hold's creaser misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.ANVIL)).quota_ok, "cobaltizing hold's anvil misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.PUNCH)).quota_ok, "cobaltizing hold's punch misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.MANDREL)).quota_ok, "cobaltizing hold's mandrel misses because it does not step the ore through the second left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.PRITCHEL)).quota_ok, "cobaltizing hold's pritchel misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.SINKING)).quota_ok, "cobaltizing hold's sinking misses because it does not step the ore through the third left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.UPSETTING)).quota_ok, "cobaltizing hold's upsetting misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.SCARFING)).quota_ok, "cobaltizing hold's scarfing misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.DRAWING)).quota_ok, "cobaltizing hold's drawing misses because it does not step the ore through the third left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.SHOULDERING)).quota_ok, "cobaltizing hold's shouldering misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.RIVETING)).quota_ok, "cobaltizing hold's riveting misses because it does not step the ore through the third behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.WELDING)).quota_ok, "cobaltizing hold's welding misses because it does not step the ore through the third left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.BRAZING)).quota_ok, "cobaltizing hold's brazing misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.SOLDERING)).quota_ok, "cobaltizing hold's soldering misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.TEMPERING)).quota_ok, "cobaltizing hold's tempering misses because it does not step the ore through the third behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.ANNEALING)).quota_ok, "cobaltizing hold's annealing misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.NORMALIZING)).quota_ok, "cobaltizing hold's normalizing misses because it does not step the ore through the fourth behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.QUENCHING)).quota_ok, "cobaltizing hold's quenching misses because it does not step the ore through the fourth left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.CARBURIZING)).quota_ok, "cobaltizing hold's carburizing misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.NITRIDING)).quota_ok, "cobaltizing hold's nitriding misses because it sends the ore right into the wall, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.SPHEROIDIZING)).quota_ok, "cobaltizing hold's spheroidizing misses because it sends the ore behind onto the plate bin, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.SLEDGE)).quota_ok, "cobaltizing hold's sledge misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.HAKE)).quota_ok, "cobaltizing hold's hake misses because it does not step the ore through the behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.SETT)).quota_ok, "cobaltizing hold's sett misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.BOLSTER)).quota_ok, "cobaltizing hold's bolster misses because it does not step the ore through the second left source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.COBALTIZING, Rules.Kind.BRIDLE)).quota_ok, "cobaltizing hold's bridle misses because it does not step the ore through the left source, so the ore does not stay in the kiln")
+
 func _test_game_object() -> void:
 	var packed: PackedScene = load("res://scenes/main.tscn")
 	var main = packed.instantiate()
@@ -11172,6 +11564,11 @@ func _test_game_object() -> void:
 	check(main._kind_for_key(KEY_F57) == Rules.Kind.PHOSPHATIZING, "F57 selects the phosphatizing")
 	check(main._kind_for_key(KEY_F58) == Rules.Kind.PLATINIZING, "F58 selects the platinizing")
 	check(main._kind_for_key(KEY_F59) == Rules.Kind.PALLADIZING, "F59 selects the palladizing")
+	check(main._kind_for_key(KEY_F60) == Rules.Kind.COBALTIZING, "F60 selects the cobaltizing")
+	check(main._key_label(Rules.Kind.COBALTIZING) == "F60", "cobaltizing key is F60")
+	check(Rules.KIND_NAME[Rules.Kind.COBALTIZING] == "Cobaltizing", "the tray labels the cobaltizing")
+	check(main._tray_count_line(Rules.Kind.COBALTIZING, 1) == "1 ahead", "the cobaltizing count reads 1 ahead")
+	check(main._key_label(Rules.Kind.COBALTIZING) != "F59", "cobaltizing does not take the palladizing key")
 	check(main._key_label(Rules.Kind.PALLADIZING) == "F59", "palladizing key is F59")
 	check(Rules.KIND_NAME[Rules.Kind.PALLADIZING] == "Palladizing", "the tray labels the palladizing")
 	check(main._tray_count_line(Rules.Kind.PALLADIZING, 1) == "1 ahead", "the palladizing count reads 1 ahead")
@@ -11755,7 +12152,11 @@ func _test_game_object() -> void:
 			check(not main.is_unlocked(810), "room 810 stays locked until room 809 is cleared")
 		if index == 815:
 			check(main.is_unlocked(816), "clearing room 815 unlocks room 816")
-			check(not main.is_unlocked(817), "there is no room 817")
+			check(main.is_unlocked(817), "clearing room 816 unlocks room 817")
+			check(not main.is_unlocked(818), "room 818 stays locked until room 817 is cleared")
+		if index == 823:
+			check(main.is_unlocked(824), "clearing room 823 unlocks room 824")
+			check(not main.is_unlocked(825), "there is no room 825")
 	check(main.is_unlocked(72), "clearing room 71 unlocks room 72")
 	check(main.is_unlocked(80), "clearing room 79 unlocks room 80")
 	check(main.is_unlocked(88), "clearing room 87 unlocks room 88")
@@ -11937,8 +12338,10 @@ func _test_game_object() -> void:
 	check(main.is_unlocked(808), "clearing room 807 unlocks room 808")
 	check(main.is_unlocked(809), "clearing room 808 unlocks room 809")
 	check(main.is_unlocked(816), "clearing room 815 unlocks room 816")
-	check(not main.is_unlocked(817), "there is no room 817 to unlock")
-	check(not main.testing_select(816), "room select rejects an unknown room")
+	check(main.is_unlocked(817), "clearing room 816 unlocks room 817")
+	check(main.is_unlocked(824), "clearing room 823 unlocks room 824")
+	check(not main.is_unlocked(825), "there is no room 825 to unlock")
+	check(not main.testing_select(824), "room select rejects an unknown room")
 	_check_window(main)
 	main.queue_free()
 
@@ -12645,7 +13048,7 @@ func _check_window(main) -> void:
 	check(main.testing_select(103), "select the shed side bin to measure the window")
 	var shed_lay: Dictionary = main._layout()
 	var size: Vector2 = shed_lay.size
-	check(size.x == 2548.0 and size.y == 720.0, "the window is 2548 by 720 (%s)" % size)
+	check(size.x == 2574.0 and size.y == 720.0, "the window is 2574 by 720 (%s)" % size)
 	_check_tray_fits(shed_lay, "shed side bin")
 	var shed_tab: Rect2 = shed_lay.tabs[103]
 	check(shed_tab.position.y + shed_tab.size.y < (shed_lay.play as Rect2).position.y, "the shed room tab stays above the board")
@@ -12829,7 +13232,7 @@ func _check_window(main) -> void:
 	var sole_tab: Rect2 = sole_lay.tabs[224]
 	check(sole_tab.position.y + sole_tab.size.y < (sole_lay.play as Rect2).position.y, "the sole room tab stays above the board")
 	check(hake_held_tab.position.y + hake_held_tab.size.y < (sole_lay.play as Rect2).position.y, "the hake held pair tab stays above the board beside the sole")
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip has 44 rows")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip has 44 rows")
 	check(absf(sole_tab.size.y - 7.0) < 0.01, "the sole tab stays 7 px tall (%s)" % sole_tab.size.y)
 	check(main.testing_pickup(2, 1), "pickup returns the room 225 sole")
 	check(main.testing_tray(Rules.Kind.SOLE) == 1, "room 225 tray holds one sole")
@@ -12848,7 +13251,7 @@ func _check_window(main) -> void:
 	var frog_tab: Rect2 = frog_lay.tabs[232]
 	check(frog_tab.position.y + frog_tab.size.y < (frog_lay.play as Rect2).position.y, "the frog room tab stays above the board")
 	check(sole_held_tab.position.y + sole_held_tab.size.y < (frog_lay.play as Rect2).position.y, "the sole held pair tab stays above the board beside the frog")
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip still has 44 rows")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip still has 44 rows")
 	check(absf(frog_tab.size.y - 7.0) < 0.01, "the frog tab stays 7 px tall (%s)" % frog_tab.size.y)
 	check(main.testing_pickup(2, 2), "pickup returns the room 233 frog")
 	check(main.testing_tray(Rules.Kind.FROG) == 1, "room 233 tray holds one frog")
@@ -12940,7 +13343,7 @@ func _check_window(main) -> void:
 	check(jointer_tab.position.y + jointer_tab.size.y < (jointer_lay.play as Rect2).position.y, "the jointer room tab stays above the board")
 	check(wrest_held_tab.position.y + wrest_held_tab.size.y < (jointer_lay.play as Rect2).position.y, "the wrest held pair tab stays above the board beside the jointer")
 	check(absf(jointer_tab.size.y - 7.0) < 0.01, "the jointer tab stays 7 px tall (%s)" % jointer_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip still has 44 rows beside the jointer")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip still has 44 rows beside the jointer")
 	check(main.testing_pickup(2, 1), "pickup returns the room 273 jointer")
 	check(main.testing_tray(Rules.Kind.JOINTER) == 1, "room 273 tray holds one jointer")
 	check(Rules.KIND_NAME[Rules.Kind.JOINTER] == "Jointer", "room 273 tray labels the jointer")
@@ -12959,7 +13362,7 @@ func _check_window(main) -> void:
 	check(bridle_tab.position.y + bridle_tab.size.y < (bridle_lay.play as Rect2).position.y, "the bridle room tab stays above the board")
 	check(jointer_held_tab.position.y + jointer_held_tab.size.y < (bridle_lay.play as Rect2).position.y, "the jointer held pair tab stays above the board beside the bridle")
 	check(absf(bridle_tab.size.y - 7.0) < 0.01, "the bridle tab stays 7 px tall (%s)" % bridle_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip still has 44 rows beside the bridle")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip still has 44 rows beside the bridle")
 	check(main.testing_pickup(2, 2), "pickup returns the room 281 bridle")
 	check(main.testing_tray(Rules.Kind.BRIDLE) == 1, "room 281 tray holds one bridle")
 	check(Rules.KIND_NAME[Rules.Kind.BRIDLE] == "Bridle", "room 281 tray labels the bridle")
@@ -12978,7 +13381,7 @@ func _check_window(main) -> void:
 	check(trashboard_tab.position.y + trashboard_tab.size.y < (trashboard_lay.play as Rect2).position.y, "the trashboard room tab stays above the board")
 	check(bridle_held_tab.position.y + bridle_held_tab.size.y < (trashboard_lay.play as Rect2).position.y, "the bridle held pair tab stays above the board beside the trashboard")
 	check(absf(trashboard_tab.size.y - 7.0) < 0.01, "the trashboard tab stays 7 px tall (%s)" % trashboard_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip still has 44 rows beside the trashboard")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip still has 44 rows beside the trashboard")
 	check(main.testing_pickup(2, 2), "pickup returns the room 289 trashboard")
 	check(main.testing_tray(Rules.Kind.TRASHBOARD) == 1, "room 289 tray holds one trashboard")
 	check(Rules.KIND_NAME[Rules.Kind.TRASHBOARD] == "Trashboard", "room 289 tray labels the trashboard")
@@ -12997,7 +13400,7 @@ func _check_window(main) -> void:
 	check(gauge_tab.position.y + gauge_tab.size.y < (gauge_lay.play as Rect2).position.y, "the gauge room tab stays above the board")
 	check(trashboard_held_tab.position.y + trashboard_held_tab.size.y < (gauge_lay.play as Rect2).position.y, "the trashboard held pair tab stays above the board beside the gauge")
 	check(absf(gauge_tab.size.y - 7.0) < 0.01, "the gauge tab stays 7 px tall (%s)" % gauge_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip has 44 rows beside the gauge")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip has 44 rows beside the gauge")
 	check(main.testing_pickup(1, 2), "pickup returns the room 297 gauge")
 	check(main.testing_tray(Rules.Kind.GAUGE) == 1, "room 297 tray holds one gauge")
 	check(Rules.KIND_NAME[Rules.Kind.GAUGE] == "Gauge", "room 297 tray labels the gauge")
@@ -13019,7 +13422,7 @@ func _check_window(main) -> void:
 	check(breast_tab.position.y + breast_tab.size.y < (breast_lay.play as Rect2).position.y, "the breast room tab stays above the board")
 	check(gauge_held_tab.position.y + gauge_held_tab.size.y < (breast_lay.play as Rect2).position.y, "the gauge held pair tab stays above the board beside the breast")
 	check(absf(breast_tab.size.y - 7.0) < 0.01, "the breast tab stays 7 px tall (%s)" % breast_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip has 44 rows beside the breast")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip has 44 rows beside the breast")
 	check(main.testing_pickup(2, 2), "pickup returns the room 305 breast")
 	check(main.testing_tray(Rules.Kind.BREAST) == 1, "room 305 tray holds one breast")
 	check(Rules.KIND_NAME[Rules.Kind.BREAST] == "Breast", "room 305 tray labels the breast")
@@ -13041,7 +13444,7 @@ func _check_window(main) -> void:
 	check(hardie_tab.position.y + hardie_tab.size.y < (hardie_lay.play as Rect2).position.y, "the hardie room tab stays above the board")
 	check(breast_held_tab.position.y + breast_held_tab.size.y < (hardie_lay.play as Rect2).position.y, "the breast held pair tab stays above the board beside the hardie")
 	check(absf(hardie_tab.size.y - 7.0) < 0.01, "the hardie tab stays 7 px tall (%s)" % hardie_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip has 44 rows beside the hardie")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip has 44 rows beside the hardie")
 	check(main.testing_pickup(1, 2), "pickup returns the room 313 hardie")
 	check(main.testing_tray(Rules.Kind.HARDIE) == 1, "room 313 tray holds one hardie")
 	check(Rules.KIND_NAME[Rules.Kind.HARDIE] == "Hardie", "room 313 tray labels the hardie")
@@ -13063,7 +13466,7 @@ func _check_window(main) -> void:
 	check(fuller_tab.position.y + fuller_tab.size.y < (fuller_lay.play as Rect2).position.y, "the fuller room tab stays above the board")
 	check(hardie_held_tab.position.y + hardie_held_tab.size.y < (fuller_lay.play as Rect2).position.y, "the hardie held pair tab stays above the board beside the fuller")
 	check(absf(fuller_tab.size.y - 7.0) < 0.01, "the fuller tab stays 7 px tall (%s)" % fuller_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip has 44 rows beside the fuller")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip has 44 rows beside the fuller")
 	check(main.testing_pickup(2, 2), "pickup returns the room 321 fuller")
 	check(main.testing_tray(Rules.Kind.FULLER) == 1, "room 321 tray holds one fuller")
 	check(Rules.KIND_NAME[Rules.Kind.FULLER] == "Fuller", "room 321 tray labels the fuller")
@@ -13085,7 +13488,7 @@ func _check_window(main) -> void:
 	check(swage_tab.position.y + swage_tab.size.y < (swage_lay.play as Rect2).position.y, "the swage room tab stays above the board")
 	check(fuller_held_tab.position.y + fuller_held_tab.size.y < (swage_lay.play as Rect2).position.y, "the fuller wait tick tab stays above the board beside the swage")
 	check(absf(swage_tab.size.y - 7.0) < 0.01, "the swage tab stays 7 px tall (%s)" % swage_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip has 44 rows beside the swage")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip has 44 rows beside the swage")
 	check(main.testing_pickup(2, 2), "pickup returns the room 329 swage")
 	check(main.testing_tray(Rules.Kind.SWAGE) == 1, "room 329 tray holds one swage")
 	check(Rules.KIND_NAME[Rules.Kind.SWAGE] == "Swage", "room 329 tray labels the swage")
@@ -13107,7 +13510,7 @@ func _check_window(main) -> void:
 	check(flatter_tab.position.y + flatter_tab.size.y < (flatter_lay.play as Rect2).position.y, "the flatter room tab stays above the board")
 	check(swage_held_tab.position.y + swage_held_tab.size.y < (flatter_lay.play as Rect2).position.y, "the swage held tick tab stays above the board beside the flatter")
 	check(absf(flatter_tab.size.y - 7.0) < 0.01, "the flatter tab stays 7 px tall (%s)" % flatter_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip has 44 rows beside the flatter")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip has 44 rows beside the flatter")
 	check(main.testing_pickup(2, 2), "pickup returns the room 337 flatter")
 	check(main.testing_tray(Rules.Kind.FLATTER) == 1, "room 337 tray holds one flatter")
 	check(Rules.KIND_NAME[Rules.Kind.FLATTER] == "Flatter", "room 337 tray labels the flatter")
@@ -13129,7 +13532,7 @@ func _check_window(main) -> void:
 	check(drift_tab.position.y + drift_tab.size.y < (drift_lay.play as Rect2).position.y, "the drift room tab stays above the board")
 	check(flatter_held_tab.position.y + flatter_held_tab.size.y < (drift_lay.play as Rect2).position.y, "the flatter hold back tab stays above the board beside the drift")
 	check(absf(drift_tab.size.y - 7.0) < 0.01, "the drift tab stays 7 px tall (%s)" % drift_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the room strip has 44 rows beside the drift")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the room strip has 44 rows beside the drift")
 	check(main.testing_pickup(2, 3), "pickup returns the room 345 drift")
 	check(main.testing_tray(Rules.Kind.DRIFT) == 1, "room 345 tray holds one drift")
 	check(Rules.KIND_NAME[Rules.Kind.DRIFT] == "Drift", "room 345 tray labels the drift")
@@ -13151,7 +13554,7 @@ func _check_window(main) -> void:
 	check(punch_tab.position.y + punch_tab.size.y < (punch_lay.play as Rect2).position.y, "the punch room tab stays above the board")
 	check(drift_held_tab.position.y + drift_held_tab.size.y < (punch_lay.play as Rect2).position.y, "the drift left tick tab stays above the board beside the punch")
 	check(absf(punch_tab.size.y - 7.0) < 0.01, "the punch tab stays 7 px tall (%s)" % punch_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the forty-fifth wing fills the room strip at 44 rows")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the forty-fifth wing fills the room strip at 44 rows")
 	check(main.testing_pickup(2, 1), "pickup returns the room 353 punch")
 	check(main.testing_tray(Rules.Kind.PUNCH) == 1, "room 353 tray holds one punch")
 	check(Rules.KIND_NAME[Rules.Kind.PUNCH] == "Punch", "room 353 tray labels the punch")
@@ -13173,7 +13576,7 @@ func _check_window(main) -> void:
 	check(sett_tab.position.y + sett_tab.size.y < (sett_lay.play as Rect2).position.y, "the sett room tab stays above the board")
 	check(punch_held_tab.position.y + punch_held_tab.size.y < (sett_lay.play as Rect2).position.y, "the punch right tick tab stays above the board beside the sett")
 	check(absf(sett_tab.size.y - 7.0) < 0.01, "the sett tab is 7 px tall (%s)" % sett_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the forty-sixth wing adds a thirty-seventh row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the forty-sixth wing adds a thirty-seventh row")
 	check(main.testing_pickup(3, 1), "pickup returns the room 361 sett")
 	check(main.testing_tray(Rules.Kind.SETT) == 1, "room 361 tray holds one sett")
 	check(Rules.KIND_NAME[Rules.Kind.SETT] == "Sett", "room 361 tray labels the sett")
@@ -13195,7 +13598,7 @@ func _check_window(main) -> void:
 	check(bolster_tab.position.y + bolster_tab.size.y < (bolster_lay.play as Rect2).position.y, "the bolster room tab stays above the board")
 	check(sett_held_tab.position.y + sett_held_tab.size.y < (bolster_lay.play as Rect2).position.y, "the sett behind tick tab stays above the board beside the bolster")
 	check(absf(bolster_tab.size.y - 7.0) < 0.01, "the bolster tab is 7 px tall (%s)" % bolster_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the forty-seventh wing adds a thirty-eighth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the forty-seventh wing adds a thirty-eighth row")
 	check(main.testing_pickup(2, 3), "pickup returns the room 369 bolster")
 	check(main.testing_tray(Rules.Kind.BOLSTER) == 1, "room 369 tray holds one bolster")
 	check(Rules.KIND_NAME[Rules.Kind.BOLSTER] == "Bolster", "room 369 tray labels the bolster")
@@ -13217,7 +13620,7 @@ func _check_window(main) -> void:
 	check(snap_tab.position.y + snap_tab.size.y < (snap_lay.play as Rect2).position.y, "the snap room tab stays above the board")
 	check(bolster_held_tab.position.y + bolster_held_tab.size.y < (snap_lay.play as Rect2).position.y, "the bolster left hold tab stays above the board beside the snap")
 	check(absf(snap_tab.size.y - 7.0) < 0.01, "the snap tab is 7 px tall (%s)" % snap_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the forty-eighth wing adds a thirty-ninth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the forty-eighth wing adds a thirty-ninth row")
 	check(main.testing_pickup(2, 1), "pickup returns the room 377 snap")
 	check(main.testing_tray(Rules.Kind.SNAP) == 1, "room 377 tray holds one snap")
 	check(Rules.KIND_NAME[Rules.Kind.SNAP] == "Snap", "room 377 tray labels the snap")
@@ -13240,7 +13643,7 @@ func _check_window(main) -> void:
 	check(anvil_tab.position.y + anvil_tab.size.y < (anvil_lay.play as Rect2).position.y, "the anvil room tab stays above the board")
 	check(snap_held_tab.position.y + snap_held_tab.size.y < (anvil_lay.play as Rect2).position.y, "the snap hold tab stays above the board beside the anvil")
 	check(absf(anvil_tab.size.y - 7.0) < 0.01, "the anvil tab is 7 px tall (%s)" % anvil_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the forty-ninth wing adds a fortieth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the forty-ninth wing adds a fortieth row")
 	check(main.testing_pickup(2, 1), "pickup returns the room 385 anvil")
 	check(main.testing_tray(Rules.Kind.ANVIL) == 1, "room 385 tray holds one anvil")
 	check(Rules.KIND_NAME[Rules.Kind.ANVIL] == "Anvil", "room 385 tray labels the anvil")
@@ -13263,7 +13666,7 @@ func _check_window(main) -> void:
 	check(sledge_tab.position.y + sledge_tab.size.y < (sledge_lay.play as Rect2).position.y, "the sledge room tab stays above the board")
 	check(anvil_held_tab.position.y + anvil_held_tab.size.y < (sledge_lay.play as Rect2).position.y, "the anvil hold tab stays above the board beside the sledge")
 	check(absf(sledge_tab.size.y - 7.0) < 0.01, "the sledge tab is 7 px tall (%s)" % sledge_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the fiftieth wing fills the fortieth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the fiftieth wing fills the fortieth row")
 	check(main.testing_pickup(3, 1), "pickup returns the room 393 sledge")
 	check(main.testing_tray(Rules.Kind.SLEDGE) == 1, "room 393 tray holds one sledge")
 	check(Rules.KIND_NAME[Rules.Kind.SLEDGE] == "Sledge", "room 393 tray labels the sledge")
@@ -13286,7 +13689,7 @@ func _check_window(main) -> void:
 	check(bick_tab.position.y + bick_tab.size.y < (bick_lay.play as Rect2).position.y, "the bick room tab stays above the board")
 	check(sledge_held_tab.position.y + sledge_held_tab.size.y < (bick_lay.play as Rect2).position.y, "the sledge hold tab stays above the board beside the bick")
 	check(absf(bick_tab.size.y - 7.0) < 0.01, "the bick tab is 7 px tall (%s)" % bick_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the fifty-first wing adds a forty-first row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the fifty-first wing adds a forty-first row")
 	check(main.testing_pickup(3, 1), "pickup returns the room 401 bick")
 	check(main.testing_tray(Rules.Kind.BICK) == 1, "room 401 tray holds one bick")
 	check(Rules.KIND_NAME[Rules.Kind.BICK] == "Bick", "room 401 tray labels the bick")
@@ -13309,7 +13712,7 @@ func _check_window(main) -> void:
 	check(pritchel_tab.position.y + pritchel_tab.size.y < (pritchel_lay.play as Rect2).position.y, "the pritchel room tab stays above the board")
 	check(bick_held_tab.position.y + bick_held_tab.size.y < (pritchel_lay.play as Rect2).position.y, "the bick hold tab stays above the board beside the pritchel")
 	check(absf(pritchel_tab.size.y - 7.0) < 0.01, "the pritchel tab is 7 px tall (%s)" % pritchel_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the fifty-second wing adds a forty-second row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the fifty-second wing adds a forty-second row")
 	check(main.testing_pickup(3, 1), "pickup returns the room 409 pritchel")
 	check(main.testing_tray(Rules.Kind.PRITCHEL) == 1, "room 409 tray holds one pritchel")
 	check(Rules.KIND_NAME[Rules.Kind.PRITCHEL] == "Pritchel", "room 409 tray labels the pritchel")
@@ -13332,7 +13735,7 @@ func _check_window(main) -> void:
 	check(mandrel_tab.position.y + mandrel_tab.size.y < (mandrel_lay.play as Rect2).position.y, "the mandrel room tab stays above the board")
 	check(pritchel_held_tab.position.y + pritchel_held_tab.size.y < (mandrel_lay.play as Rect2).position.y, "the pritchel hold tab stays above the board beside the mandrel")
 	check(absf(mandrel_tab.size.y - 7.0) < 0.01, "the mandrel tab is 7 px tall (%s)" % mandrel_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the fifty-third wing adds a forty-third row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the fifty-third wing adds a forty-third row")
 	check(main.testing_pickup(3, 3), "pickup returns the room 417 mandrel")
 	check(main.testing_tray(Rules.Kind.MANDREL) == 1, "room 417 tray holds one mandrel")
 	check(Rules.KIND_NAME[Rules.Kind.MANDREL] == "Mandrel", "room 417 tray labels the mandrel")
@@ -13355,7 +13758,7 @@ func _check_window(main) -> void:
 	check(stake_tab.position.y + stake_tab.size.y < (stake_lay.play as Rect2).position.y, "the stake room tab stays above the board")
 	check(mandrel_held_tab.position.y + mandrel_held_tab.size.y < (stake_lay.play as Rect2).position.y, "the mandrel hold tab stays above the board beside the stake")
 	check(absf(stake_tab.size.y - 7.0) < 0.01, "the stake tab is 7 px tall (%s)" % stake_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the fifty-fourth wing adds a forty-fourth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the fifty-fourth wing adds a forty-fourth row")
 	check(main.testing_pickup(3, 1), "pickup returns the room 425 stake")
 	check(main.testing_tray(Rules.Kind.STAKE) == 1, "room 425 tray holds one stake")
 	check(Rules.KIND_NAME[Rules.Kind.STAKE] == "Stake", "room 425 tray labels the stake")
@@ -13378,7 +13781,7 @@ func _check_window(main) -> void:
 	check(creaser_tab.position.y + creaser_tab.size.y < (creaser_lay.play as Rect2).position.y, "the creaser room tab stays above the board")
 	check(stake_held_tab.position.y + stake_held_tab.size.y < (creaser_lay.play as Rect2).position.y, "the stake hold tab stays above the board beside the creaser")
 	check(absf(creaser_tab.size.y - 7.0) < 0.01, "the creaser tab is 7 px tall (%s)" % creaser_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the fifty-fifth wing fills the forty-fourth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the fifty-fifth wing fills the forty-fourth row")
 	check(main.testing_pickup(2, 2), "pickup returns the room 433 creaser")
 	check(main.testing_tray(Rules.Kind.CREASER) == 1, "room 433 tray holds one creaser")
 	check(Rules.KIND_NAME[Rules.Kind.CREASER] == "Creaser", "room 433 tray labels the creaser")
@@ -13401,7 +13804,7 @@ func _check_window(main) -> void:
 	check(rounder_tab.position.y + rounder_tab.size.y < (rounder_lay.play as Rect2).position.y, "the rounder room tab stays above the board")
 	check(creaser_held_tab.position.y + creaser_held_tab.size.y < (rounder_lay.play as Rect2).position.y, "the creaser hold tab stays above the board beside the rounder")
 	check(absf(rounder_tab.size.y - 7.0) < 0.01, "the rounder tab is 7 px tall (%s)" % rounder_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the fifty-sixth wing adds a forty-fifth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the fifty-sixth wing adds a forty-fifth row")
 	check(main.testing_pickup(3, 3), "pickup returns the room 441 rounder")
 	check(main.testing_tray(Rules.Kind.ROUNDER) == 1, "room 441 tray holds one rounder")
 	check(Rules.KIND_NAME[Rules.Kind.ROUNDER] == "Rounder", "room 441 tray labels the rounder")
@@ -13424,7 +13827,7 @@ func _check_window(main) -> void:
 	check(header_tab.position.y + header_tab.size.y < (header_lay.play as Rect2).position.y, "the header room tab stays above the board")
 	check(rounder_held_tab.position.y + rounder_held_tab.size.y < (header_lay.play as Rect2).position.y, "the rounder hold tab stays above the board beside the header")
 	check(absf(header_tab.size.y - 7.0) < 0.01, "the header tab is 7 px tall (%s)" % header_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the fifty-seventh wing adds a forty-sixth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the fifty-seventh wing adds a forty-sixth row")
 	check(main.testing_pickup(3, 3), "pickup returns the room 449 header")
 	check(main.testing_tray(Rules.Kind.HEADER) == 1, "room 449 tray holds one header")
 	check(Rules.KIND_NAME[Rules.Kind.HEADER] == "Header", "room 449 tray labels the header")
@@ -13447,7 +13850,7 @@ func _check_window(main) -> void:
 	check(crosspeen_tab.position.y + crosspeen_tab.size.y < (crosspeen_lay.play as Rect2).position.y, "the crosspeen room tab stays above the board")
 	check(header_held_tab.position.y + header_held_tab.size.y < (crosspeen_lay.play as Rect2).position.y, "the header hold tab stays above the board beside the crosspeen")
 	check(absf(crosspeen_tab.size.y - 7.0) < 0.01, "the crosspeen tab is 7 px tall (%s)" % crosspeen_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the fifty-eighth wing adds a forty-seventh row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the fifty-eighth wing adds a forty-seventh row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 457 crosspeen")
 	check(main.testing_tray(Rules.Kind.CROSSPEEN) == 1, "room 457 tray holds one crosspeen")
 	check(Rules.KIND_NAME[Rules.Kind.CROSSPEEN] == "Crosspeen", "room 457 tray labels the crosspeen")
@@ -13470,7 +13873,7 @@ func _check_window(main) -> void:
 	check(sethammer_tab.position.y + sethammer_tab.size.y < (sethammer_lay.play as Rect2).position.y, "the sethammer room tab stays above the board")
 	check(crosspeen_held_tab.position.y + crosspeen_held_tab.size.y < (sethammer_lay.play as Rect2).position.y, "the crosspeen hold tab stays above the board beside the sethammer")
 	check(absf(sethammer_tab.size.y - 7.0) < 0.01, "the sethammer tab is 7 px tall (%s)" % sethammer_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the fifty-ninth wing adds a forty-eighth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the fifty-ninth wing adds a forty-eighth row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 465 sethammer")
 	check(main.testing_tray(Rules.Kind.SETHAMMER) == 1, "room 465 tray holds one sethammer")
 	check(Rules.KIND_NAME[Rules.Kind.SETHAMMER] == "Sethammer", "room 465 tray labels the sethammer")
@@ -13493,7 +13896,7 @@ func _check_window(main) -> void:
 	check(ballpeen_tab.position.y + ballpeen_tab.size.y < (ballpeen_lay.play as Rect2).position.y, "the ballpeen room tab stays above the board")
 	check(sethammer_held_tab.position.y + sethammer_held_tab.size.y < (ballpeen_lay.play as Rect2).position.y, "the sethammer hold tab stays above the board beside the ballpeen")
 	check(absf(ballpeen_tab.size.y - 7.0) < 0.01, "the ballpeen tab is 7 px tall (%s)" % ballpeen_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the sixtieth wing fills the forty-eighth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the sixtieth wing fills the forty-eighth row")
 	check(main.testing_select(480), "select straightpeen step to measure the straightpeen window")
 	var straight_lay: Dictionary = main._layout()
 	_check_tray_fits(straight_lay, "straightpeen step")
@@ -13501,7 +13904,7 @@ func _check_window(main) -> void:
 	check(straight_tab.position.y + straight_tab.size.y < (straight_lay.play as Rect2).position.y, "the straightpeen room tab stays above the board")
 	check(ballpeen_tab.position.y + ballpeen_tab.size.y < (straight_lay.play as Rect2).position.y, "the ballpeen step tab stays above the board beside the straightpeen")
 	check(absf(straight_tab.size.y - 7.0) < 0.01, "the straightpeen tab is 7 px tall (%s)" % straight_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the sixty-first wing fills the forty-ninth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the sixty-first wing fills the forty-ninth row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 481 straightpeen")
 	check(main.testing_tray(Rules.Kind.STRAIGHTPEEN) == 1, "room 481 tray holds one straightpeen")
 	check(Rules.KIND_NAME[Rules.Kind.STRAIGHTPEEN] == "Straightpeen", "room 481 tray labels the straightpeen")
@@ -13524,7 +13927,7 @@ func _check_window(main) -> void:
 	check(raising_tab.position.y + raising_tab.size.y < (raising_lay.play as Rect2).position.y, "the raising room tab stays above the board")
 	check(straight_tab.position.y + straight_tab.size.y < (raising_lay.play as Rect2).position.y, "the straightpeen step tab stays above the board beside the raising")
 	check(absf(raising_tab.size.y - 7.0) < 0.01, "the raising tab is 7 px tall (%s)" % raising_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the sixty-second wing fills the fiftieth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the sixty-second wing fills the fiftieth row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 489 raising")
 	check(main.testing_tray(Rules.Kind.RAISING) == 1, "room 489 tray holds one raising")
 	check(Rules.KIND_NAME[Rules.Kind.RAISING] == "Raising", "room 489 tray labels the raising")
@@ -13547,7 +13950,7 @@ func _check_window(main) -> void:
 	check(planish_tab.position.y + planish_tab.size.y < (planish_lay.play as Rect2).position.y, "the planishing room tab stays above the board")
 	check(raising_tab.position.y + raising_tab.size.y < (planish_lay.play as Rect2).position.y, "the raising step tab stays above the board beside the planishing")
 	check(absf(planish_tab.size.y - 7.0) < 0.01, "the planishing tab is 7 px tall (%s)" % planish_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the sixty-third wing fills the fifty-first row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the sixty-third wing fills the fifty-first row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 497 planishing")
 	check(main.testing_tray(Rules.Kind.PLANISHING) == 1, "room 497 tray holds one planishing")
 	check(Rules.KIND_NAME[Rules.Kind.PLANISHING] == "Planishing", "room 497 tray labels the planishing")
@@ -13570,7 +13973,7 @@ func _check_window(main) -> void:
 	check(emboss_tab.position.y + emboss_tab.size.y < (emboss_lay.play as Rect2).position.y, "the embossing room tab stays above the board")
 	check(planish_tab.position.y + planish_tab.size.y < (emboss_lay.play as Rect2).position.y, "the planishing step tab stays above the board beside the embossing")
 	check(absf(emboss_tab.size.y - 7.0) < 0.01, "the embossing tab is 7 px tall (%s)" % emboss_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the sixty-fourth wing fills the fifty-second row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the sixty-fourth wing fills the fifty-second row")
 	check(main.testing_pickup(3, 2), "pickup returns the room 505 embossing")
 	check(main.testing_tray(Rules.Kind.EMBOSSING) == 1, "room 505 tray holds one embossing")
 	check(Rules.KIND_NAME[Rules.Kind.EMBOSSING] == "Embossing", "room 505 tray labels the embossing")
@@ -13593,7 +13996,7 @@ func _check_window(main) -> void:
 	check(flute_tab.position.y + flute_tab.size.y < (flute_lay.play as Rect2).position.y, "the fluting room tab stays above the board")
 	check(emboss_tab.position.y + emboss_tab.size.y < (flute_lay.play as Rect2).position.y, "the embossing step tab stays above the board beside the fluting")
 	check(absf(flute_tab.size.y - 7.0) < 0.01, "the fluting tab is 7 px tall (%s)" % flute_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the sixty-fifth wing fills the fifty-second row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the sixty-fifth wing fills the fifty-second row")
 	check(main.testing_pickup(2, 4), "pickup returns the room 513 fluting")
 	check(main.testing_tray(Rules.Kind.FLUTING) == 1, "room 513 tray holds one fluting")
 	check(Rules.KIND_NAME[Rules.Kind.FLUTING] == "Fluting", "room 513 tray labels the fluting")
@@ -13616,7 +14019,7 @@ func _check_window(main) -> void:
 	check(chase_tab.position.y + chase_tab.size.y < (chase_lay.play as Rect2).position.y, "the chasing room tab stays above the board")
 	check(flute_tab.position.y + flute_tab.size.y < (chase_lay.play as Rect2).position.y, "the fluting step tab stays above the board beside the chasing")
 	check(absf(chase_tab.size.y - 7.0) < 0.01, "the chasing tab is 7 px tall (%s)" % chase_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the sixty-sixth wing adds the fifty-third row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the sixty-sixth wing adds the fifty-third row")
 	check(main.testing_pickup(4, 2), "pickup returns the room 521 chasing")
 	check(main.testing_tray(Rules.Kind.CHASING) == 1, "room 521 tray holds one chasing")
 	check(Rules.KIND_NAME[Rules.Kind.CHASING] == "Chasing", "room 521 tray labels the chasing")
@@ -13639,7 +14042,7 @@ func _check_window(main) -> void:
 	check(sink_tab.position.y + sink_tab.size.y < (sink_lay.play as Rect2).position.y, "the sinking room tab stays above the board")
 	check(chase_tab.position.y + chase_tab.size.y < (sink_lay.play as Rect2).position.y, "the chasing step tab stays above the board beside the sinking")
 	check(absf(sink_tab.size.y - 7.0) < 0.01, "the sinking tab is 7 px tall (%s)" % sink_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the sixty-seventh wing fills two seats on row 53 and adds the fifty-fourth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the sixty-seventh wing fills two seats on row 53 and adds the fifty-fourth row")
 	check(main.testing_pickup(2, 2), "pickup returns the room 529 sinking")
 	check(main.testing_tray(Rules.Kind.SINKING) == 1, "room 529 tray holds one sinking")
 	check(Rules.KIND_NAME[Rules.Kind.SINKING] == "Sinking", "room 529 tray labels the sinking")
@@ -13662,7 +14065,7 @@ func _check_window(main) -> void:
 	check(upset_tab.position.y + upset_tab.size.y < (upset_lay.play as Rect2).position.y, "the upsetting room tab stays above the board")
 	check(sink_tab.position.y + sink_tab.size.y < (upset_lay.play as Rect2).position.y, "the sinking step tab stays above the board beside the upsetting")
 	check(absf(upset_tab.size.y - 7.0) < 0.01, "the upsetting tab is 7 px tall (%s)" % upset_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the sixty-eighth wing fills four seats on row 54 and adds the fifty-fifth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the sixty-eighth wing fills four seats on row 54 and adds the fifty-fifth row")
 	check(main.testing_pickup(2, 3), "pickup returns the room 537 upsetting")
 	check(main.testing_tray(Rules.Kind.UPSETTING) == 1, "room 537 tray holds one upsetting")
 	check(Rules.KIND_NAME[Rules.Kind.UPSETTING] == "Upsetting", "room 537 tray labels the upsetting")
@@ -13685,7 +14088,7 @@ func _check_window(main) -> void:
 	check(draw_tab.position.y + draw_tab.size.y < (draw_lay.play as Rect2).position.y, "the drawing room tab stays above the board")
 	check(upset_tab.position.y + upset_tab.size.y < (draw_lay.play as Rect2).position.y, "the upsetting step tab stays above the board beside the drawing")
 	check(absf(draw_tab.size.y - 7.0) < 0.01, "the drawing tab is 7 px tall (%s)" % draw_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the sixty-ninth wing fills six seats on row 55 and adds the fifty-sixth row")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the sixty-ninth wing fills six seats on row 55 and adds the fifty-sixth row")
 	check(main.testing_pickup(2, 3), "pickup returns the room 545 drawing")
 	check(main.testing_tray(Rules.Kind.DRAWING) == 1, "room 545 tray holds one drawing")
 	check(Rules.KIND_NAME[Rules.Kind.DRAWING] == "Drawing", "room 545 tray labels the drawing")
@@ -13708,7 +14111,7 @@ func _check_window(main) -> void:
 	check(scarf_tab.position.y + scarf_tab.size.y < (scarf_lay.play as Rect2).position.y, "the scarfing room tab stays above the board")
 	check(draw_tab.position.y + draw_tab.size.y < (scarf_lay.play as Rect2).position.y, "the drawing step tab stays above the board beside the scarfing")
 	check(absf(scarf_tab.size.y - 7.0) < 0.01, "the scarfing tab is 7 px tall (%s)" % scarf_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the seventieth wing fills eight seats on row 56 and the strip stays 56 rows")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the seventieth wing fills eight seats on row 56 and the strip stays 56 rows")
 	check(main.testing_pickup(2, 2), "pickup returns the room 553 scarfing")
 	check(main.testing_tray(Rules.Kind.SCARFING) == 1, "room 553 tray holds one scarfing")
 	check(Rules.KIND_NAME[Rules.Kind.SCARFING] == "Scarfing", "room 553 tray labels the scarfing")
@@ -13731,7 +14134,7 @@ func _check_window(main) -> void:
 	check(shoulder_tab.position.y + shoulder_tab.size.y < (shoulder_lay.play as Rect2).position.y, "the shouldering room tab stays above the board")
 	check(scarf_tab.position.y + scarf_tab.size.y < (shoulder_lay.play as Rect2).position.y, "the scarfing step tab stays above the board beside the shouldering")
 	check(absf(shoulder_tab.size.y - 7.0) < 0.01, "the shouldering tab is 7 px tall (%s)" % shoulder_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the seventy-first wing opens row 57")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the seventy-first wing opens row 57")
 	check(main.testing_pickup(2, 2), "pickup returns the room 561 shouldering")
 	check(main.testing_tray(Rules.Kind.SHOULDERING) == 1, "room 561 tray holds one shouldering")
 	check(Rules.KIND_NAME[Rules.Kind.SHOULDERING] == "Shouldering", "room 561 tray labels the shouldering")
@@ -13754,7 +14157,7 @@ func _check_window(main) -> void:
 	check(rivet_tab.position.y + rivet_tab.size.y < (rivet_lay.play as Rect2).position.y, "the riveting room tab stays above the board")
 	check(shoulder_tab.position.y + shoulder_tab.size.y < (rivet_lay.play as Rect2).position.y, "the shouldering step tab stays above the board beside the riveting")
 	check(absf(rivet_tab.size.y - 7.0) < 0.01, "the riveting tab is 7 px tall (%s)" % rivet_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the seventy-second wing fills two seats on row 57 and opens row 58")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the seventy-second wing fills two seats on row 57 and opens row 58")
 	check(main.testing_pickup(2, 2), "pickup returns the room 569 riveting")
 	check(main.testing_tray(Rules.Kind.RIVETING) == 1, "room 569 tray holds one riveting")
 	check(Rules.KIND_NAME[Rules.Kind.RIVETING] == "Riveting", "room 569 tray labels the riveting")
@@ -13777,7 +14180,7 @@ func _check_window(main) -> void:
 	check(weld_tab.position.y + weld_tab.size.y < (weld_lay.play as Rect2).position.y, "the welding room tab stays above the board")
 	check(rivet_tab.position.y + rivet_tab.size.y < (weld_lay.play as Rect2).position.y, "the riveting step tab stays above the board beside the welding")
 	check(absf(weld_tab.size.y - 7.0) < 0.01, "the welding tab is 7 px tall (%s)" % weld_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the seventy-third wing fills four seats on row 58 and opens row 59")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the seventy-third wing fills four seats on row 58 and opens row 59")
 	check(main.testing_pickup(3, 2), "pickup returns the room 577 welding")
 	check(main.testing_tray(Rules.Kind.WELDING) == 1, "room 577 tray holds one welding")
 	check(Rules.KIND_NAME[Rules.Kind.WELDING] == "Welding", "room 577 tray labels the welding")
@@ -13800,7 +14203,7 @@ func _check_window(main) -> void:
 	check(braze_tab.position.y + braze_tab.size.y < (braze_lay.play as Rect2).position.y, "the brazing room tab stays above the board")
 	check(weld_tab.position.y + weld_tab.size.y < (braze_lay.play as Rect2).position.y, "the welding step tab stays above the board beside the brazing")
 	check(absf(braze_tab.size.y - 7.0) < 0.01, "the brazing tab is 7 px tall (%s)" % braze_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the seventy-fourth wing fills six seats on row 59 and opens row 60")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the seventy-fourth wing fills six seats on row 59 and opens row 60")
 	check(main.testing_pickup(3, 2), "pickup returns the room 585 brazing")
 	check(main.testing_tray(Rules.Kind.BRAZING) == 1, "room 585 tray holds one brazing")
 	check(Rules.KIND_NAME[Rules.Kind.BRAZING] == "Brazing", "room 585 tray labels the brazing")
@@ -13823,7 +14226,7 @@ func _check_window(main) -> void:
 	check(solder_tab.position.y + solder_tab.size.y < (solder_lay.play as Rect2).position.y, "the soldering room tab stays above the board")
 	check(braze_tab.position.y + braze_tab.size.y < (solder_lay.play as Rect2).position.y, "the brazing step tab stays above the board beside the soldering")
 	check(absf(solder_tab.size.y - 7.0) < 0.01, "the soldering tab is 7 px tall (%s)" % solder_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the seventy-fifth wing fills the eight seats on row 60")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the seventy-fifth wing fills the eight seats on row 60")
 	check(main.testing_pickup(3, 2), "pickup returns the room 593 soldering")
 	check(main.testing_tray(Rules.Kind.SOLDERING) == 1, "room 593 tray holds one soldering")
 	check(Rules.KIND_NAME[Rules.Kind.SOLDERING] == "Soldering", "room 593 tray labels the soldering")
@@ -13846,7 +14249,7 @@ func _check_window(main) -> void:
 	check(temper_tab.position.y + temper_tab.size.y < (temper_lay.play as Rect2).position.y, "the tempering room tab stays above the board")
 	check(solder_tab.position.y + solder_tab.size.y < (temper_lay.play as Rect2).position.y, "the soldering step tab stays above the board beside the tempering")
 	check(absf(temper_tab.size.y - 7.0) < 0.01, "the tempering tab is 7 px tall (%s)" % temper_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the seventy-sixth wing opens row 61 and leaves two seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the seventy-sixth wing opens row 61 and leaves two seats")
 	check(main.testing_pickup(3, 2), "pickup returns the room 601 tempering")
 	check(main.testing_tray(Rules.Kind.TEMPERING) == 1, "room 601 tray holds one tempering")
 	check(Rules.KIND_NAME[Rules.Kind.TEMPERING] == "Tempering", "room 601 tray labels the tempering")
@@ -13869,7 +14272,7 @@ func _check_window(main) -> void:
 	check(anneal_tab.position.y + anneal_tab.size.y < (anneal_lay.play as Rect2).position.y, "the annealing room tab stays above the board")
 	check(temper_tab.position.y + temper_tab.size.y < (anneal_lay.play as Rect2).position.y, "the tempering step tab stays above the board beside the annealing")
 	check(absf(anneal_tab.size.y - 7.0) < 0.01, "the annealing tab is 7 px tall (%s)" % anneal_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the seventy-seventh wing opens row 62 and leaves four seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the seventy-seventh wing opens row 62 and leaves four seats")
 	check(main.testing_pickup(2, 4), "pickup returns the room 609 annealing")
 	check(main.testing_tray(Rules.Kind.ANNEALING) == 1, "room 609 tray holds one annealing")
 	check(Rules.KIND_NAME[Rules.Kind.ANNEALING] == "Annealing", "room 609 tray labels the annealing")
@@ -13892,7 +14295,7 @@ func _check_window(main) -> void:
 	check(norm_tab.position.y + norm_tab.size.y < (norm_lay.play as Rect2).position.y, "the normalizing room tab stays above the board")
 	check(anneal_tab.position.y + anneal_tab.size.y < (norm_lay.play as Rect2).position.y, "the annealing step tab stays above the board beside the normalizing")
 	check(absf(norm_tab.size.y - 7.0) < 0.01, "the normalizing tab is 7 px tall (%s)" % norm_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the seventy-eighth wing opens row 63 and leaves six seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the seventy-eighth wing opens row 63 and leaves six seats")
 	check(main.testing_pickup(6, 1), "pickup returns the room 617 normalizing")
 	check(main.testing_tray(Rules.Kind.NORMALIZING) == 1, "room 617 tray holds one normalizing")
 	check(Rules.KIND_NAME[Rules.Kind.NORMALIZING] == "Normalizing", "room 617 tray labels the normalizing")
@@ -13915,7 +14318,7 @@ func _check_window(main) -> void:
 	check(quench_tab.position.y + quench_tab.size.y < (quench_lay.play as Rect2).position.y, "the quenching room tab stays above the board")
 	check(norm_tab.position.y + norm_tab.size.y < (quench_lay.play as Rect2).position.y, "the normalizing step tab stays above the board beside the quenching")
 	check(absf(quench_tab.size.y - 7.0) < 0.01, "the quenching tab is 7 px tall (%s)" % quench_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the seventy-ninth wing opens row 64 and leaves eight seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the seventy-ninth wing opens row 64 and leaves eight seats")
 	check(main.testing_pickup(2, 4), "pickup returns the room 625 quenching")
 	check(main.testing_tray(Rules.Kind.QUENCHING) == 1, "room 625 tray holds one quenching")
 	check(Rules.KIND_NAME[Rules.Kind.QUENCHING] == "Quenching", "room 625 tray labels the quenching")
@@ -13938,7 +14341,7 @@ func _check_window(main) -> void:
 	check(carb_tab.position.y + carb_tab.size.y < (carb_lay.play as Rect2).position.y, "the carburizing room tab stays above the board")
 	check(quench_tab.position.y + quench_tab.size.y < (carb_lay.play as Rect2).position.y, "the quenching step tab stays above the board beside the carburizing")
 	check(absf(carb_tab.size.y - 7.0) < 0.01, "the carburizing tab is 7 px tall (%s)" % carb_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the eightieth wing fills row 64 and leaves zero seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the eightieth wing fills row 64 and leaves zero seats")
 	check(main.testing_pickup(6, 1), "pickup returns the room 633 carburizing")
 	check(main.testing_tray(Rules.Kind.CARBURIZING) == 1, "room 633 tray holds one carburizing")
 	check(Rules.KIND_NAME[Rules.Kind.CARBURIZING] == "Carburizing", "room 633 tray labels the carburizing")
@@ -13961,8 +14364,8 @@ func _check_window(main) -> void:
 	check(nit_tab.position.y + nit_tab.size.y < (nit_lay.play as Rect2).position.y, "the nitriding room tab stays above the board")
 	check(carb_tab.position.y + carb_tab.size.y < (nit_lay.play as Rect2).position.y, "the carburizing step tab stays above the board beside the nitriding")
 	check(absf(nit_tab.size.y - 7.0) < 0.01, "the nitriding tab is 7 px tall (%s)" % nit_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the eighty-first wing opens row 65 and leaves two seats")
-	check(Rooms.all().size() - 65 * 10 == 166, "row 65 leaves two seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the eighty-first wing opens row 65 and leaves two seats")
+	check(Rooms.all().size() - 65 * 10 == 174, "row 65 leaves two seats")
 	check(main.testing_pickup(2, 5), "pickup returns the room 641 nitriding")
 	check(main.testing_tray(Rules.Kind.NITRIDING) == 1, "room 641 tray holds one nitriding")
 	check(Rules.KIND_NAME[Rules.Kind.NITRIDING] == "Nitriding", "room 641 tray labels the nitriding")
@@ -13985,8 +14388,8 @@ func _check_window(main) -> void:
 	check(sph_tab.position.y + sph_tab.size.y < (sph_lay.play as Rect2).position.y, "the spheroidizing room tab stays above the board")
 	check(nit_tab.position.y + nit_tab.size.y < (sph_lay.play as Rect2).position.y, "the nitriding step tab stays above the board beside the spheroidizing")
 	check(absf(sph_tab.size.y - 7.0) < 0.01, "the spheroidizing tab is 7 px tall (%s)" % sph_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the eighty-second wing opens row 66 and leaves four seats")
-	check(Rooms.all().size() - 66 * 10 == 156, "row 66 leaves four seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the eighty-second wing opens row 66 and leaves four seats")
+	check(Rooms.all().size() - 66 * 10 == 164, "row 66 leaves four seats")
 	check(main.testing_pickup(6, 0), "pickup returns the room 649 spheroidizing")
 	check(main.testing_tray(Rules.Kind.SPHEROIDIZING) == 1, "room 649 tray holds one spheroidizing")
 	check(Rules.KIND_NAME[Rules.Kind.SPHEROIDIZING] == "Spheroidizing", "room 649 tray labels the spheroidizing")
@@ -14008,8 +14411,8 @@ func _check_window(main) -> void:
 	check(aus_tab.position.y + aus_tab.size.y < (aus_lay.play as Rect2).position.y, "the austempering room tab stays above the board")
 	check(sph_tab.position.y + sph_tab.size.y < (aus_lay.play as Rect2).position.y, "the spheroidizing step tab stays above the board beside the austempering")
 	check(absf(aus_tab.size.y - 7.0) < 0.01, "the austempering tab is 7 px tall (%s)" % aus_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the eighty-third wing opens row 67 and leaves six seats")
-	check(Rooms.all().size() - 67 * 10 == 146, "row 67 leaves six seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the eighty-third wing opens row 67 and leaves six seats")
+	check(Rooms.all().size() - 67 * 10 == 154, "row 67 leaves six seats")
 	check(main.testing_pickup(1, 5), "pickup returns the room 657 austempering")
 	check(main.testing_tray(Rules.Kind.AUSTEMPERING) == 1, "room 657 tray holds one austempering")
 	check(Rules.KIND_NAME[Rules.Kind.AUSTEMPERING] == "Austempering", "room 657 tray labels the austempering")
@@ -14030,8 +14433,8 @@ func _check_window(main) -> void:
 	check(mar_tab.position.y + mar_tab.size.y < (mar_lay.play as Rect2).position.y, "the martempering room tab stays above the board")
 	check(aus_tab.position.y + aus_tab.size.y < (mar_lay.play as Rect2).position.y, "the austempering step tab stays above the board beside the martempering")
 	check(absf(mar_tab.size.y - 7.0) < 0.01, "the martempering tab is 7 px tall (%s)" % mar_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the eighty-fourth wing opens row 68 and leaves eight seats")
-	check(68 * 10 - Rooms.all().size() == -136, "row 68 leaves eight seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the eighty-fourth wing opens row 68 and leaves eight seats")
+	check(68 * 10 - Rooms.all().size() == -144, "row 68 leaves eight seats")
 	check(main.testing_pickup(7, 1), "pickup returns the room 665 martempering")
 	check(main.testing_tray(Rules.Kind.MARTEMPERING) == 1, "room 665 tray holds one martempering")
 	check(Rules.KIND_NAME[Rules.Kind.MARTEMPERING] == "Martempering", "room 665 tray labels the martempering")
@@ -14052,8 +14455,8 @@ func _check_window(main) -> void:
 	check(cya_tab.position.y + cya_tab.size.y < (cya_lay.play as Rect2).position.y, "the cyaniding room tab stays above the board")
 	check(mar_tab.position.y + mar_tab.size.y < (cya_lay.play as Rect2).position.y, "the martempering step tab stays above the board beside the cyaniding")
 	check(absf(cya_tab.size.y - 7.0) < 0.01, "the cyaniding tab is 7 px tall (%s)" % cya_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the eighty-fifth wing fills row 68 and leaves zero seats")
-	check(Rooms.all().size() == 76 * 10 + 56, "row 68 has no seats left")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the eighty-fifth wing fills row 68 and leaves zero seats")
+	check(Rooms.all().size() == 76 * 10 + 64, "row 68 has no seats left")
 	check(main.testing_pickup(2, 5), "pickup returns the room 673 cyaniding")
 	check(main.testing_tray(Rules.Kind.CYANIDING) == 1, "room 673 tray holds one cyaniding")
 	check(Rules.KIND_NAME[Rules.Kind.CYANIDING] == "Cyaniding", "room 673 tray labels the cyaniding")
@@ -14074,8 +14477,8 @@ func _check_window(main) -> void:
 	check(crr_tab.position.y + crr_tab.size.y < (crr_lay.play as Rect2).position.y, "the carbonitriding room tab stays above the board")
 	check(cya_tab.position.y + cya_tab.size.y < (crr_lay.play as Rect2).position.y, "the cyaniding step tab stays above the board beside the carbonitriding")
 	check(absf(crr_tab.size.y - 7.0) < 0.01, "the carbonitriding tab is 7 px tall (%s)" % crr_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the eighty-sixth wing opens row 69 and leaves two seats")
-	check(69 * 10 - Rooms.all().size() == -126, "row 69 leaves two seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the eighty-sixth wing opens row 69 and leaves two seats")
+	check(69 * 10 - Rooms.all().size() == -134, "row 69 leaves two seats")
 	check(main.testing_pickup(6, 0), "pickup returns the room 681 carbonitriding")
 	check(main.testing_tray(Rules.Kind.CARBONITRIDING) == 1, "room 681 tray holds one carbonitriding")
 	check(Rules.KIND_NAME[Rules.Kind.CARBONITRIDING] == "Carbonitriding", "room 681 tray labels the carbonitriding")
@@ -14096,8 +14499,8 @@ func _check_window(main) -> void:
 	check(bor_tab.position.y + bor_tab.size.y < (bor_lay.play as Rect2).position.y, "the boriding room tab stays above the board")
 	check(crr_tab.position.y + crr_tab.size.y < (bor_lay.play as Rect2).position.y, "the carbonitriding step tab stays above the board beside the boriding")
 	check(absf(bor_tab.size.y - 7.0) < 0.01, "the boriding tab is 7 px tall (%s)" % bor_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the eighty-seventh wing opens row 70 and leaves four seats")
-	check(70 * 10 - Rooms.all().size() == -116, "row 70 has no seats left")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the eighty-seventh wing opens row 70 and leaves four seats")
+	check(70 * 10 - Rooms.all().size() == -124, "row 70 has no seats left")
 	check(main.testing_pickup(5, 0), "pickup returns the room 689 boriding")
 	check(main.testing_tray(Rules.Kind.BORIDING) == 1, "room 689 tray holds one boriding")
 	check(Rules.KIND_NAME[Rules.Kind.BORIDING] == "Boriding", "room 689 tray labels the boriding")
@@ -14118,8 +14521,8 @@ func _check_window(main) -> void:
 	check(shr_tab.position.y + shr_tab.size.y < (shr_lay.play as Rect2).position.y, "the sherardizing room tab stays above the board")
 	check(bor_tab.position.y + bor_tab.size.y < (shr_lay.play as Rect2).position.y, "the boriding step tab stays above the board beside the sherardizing")
 	check(absf(shr_tab.size.y - 7.0) < 0.01, "the sherardizing tab is 7 px tall (%s)" % shr_tab.size.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the eighty-eighth wing opens row 71 and leaves six seats")
-	check(71 * 10 - Rooms.all().size() == -106, "row 71 has no seats left")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the eighty-eighth wing opens row 71 and leaves six seats")
+	check(71 * 10 - Rooms.all().size() == -114, "row 71 has no seats left")
 	check(main.testing_pickup(7, 5), "pickup returns the room 697 sherardizing")
 	check(main.testing_tray(Rules.Kind.SHERARDIZING) == 1, "room 697 tray holds one sherardizing")
 	check(Rules.KIND_NAME[Rules.Kind.SHERARDIZING] == "Sherardizing", "room 697 tray labels the sherardizing")
@@ -14142,8 +14545,8 @@ func _check_window(main) -> void:
 	check(absf(cal_tab.size.y - 7.0) < 0.01, "the calorizing tab is 7 px tall (%s)" % cal_tab.size.y)
 	var cal_strip: Rect2 = cal_lay.tabs[0]
 	check(absf(cal_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 (%s)" % cal_strip.position.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the eighty-ninth wing opens row 72 and leaves eight seats")
-	check(72 * 10 - Rooms.all().size() == -96, "row 72 has no seats left")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the eighty-ninth wing opens row 72 and leaves eight seats")
+	check(72 * 10 - Rooms.all().size() == -104, "row 72 has no seats left")
 	check(main.testing_pickup(1, 7), "pickup returns the room 705 calorizing")
 	check(main.testing_tray(Rules.Kind.CALORIZING) == 1, "room 705 tray holds one calorizing")
 	check(Rules.KIND_NAME[Rules.Kind.CALORIZING] == "Calorizing", "room 705 tray labels the calorizing")
@@ -14166,8 +14569,8 @@ func _check_window(main) -> void:
 	check(absf(chm_tab.size.y - 7.0) < 0.01, "the chromizing tab is 7 px tall (%s)" % chm_tab.size.y)
 	var chm_strip: Rect2 = chm_lay.tabs[0]
 	check(absf(chm_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 (%s)" % chm_strip.position.y)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the ninetieth wing fills row 72 and leaves zero seats")
-	check(72 * 10 - Rooms.all().size() == -96, "row 72 leaves zero seats")
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the ninetieth wing fills row 72 and leaves zero seats")
+	check(72 * 10 - Rooms.all().size() == -104, "row 72 leaves zero seats")
 	check(main.testing_pickup(0, 1), "pickup returns the room 713 chromizing")
 	check(main.testing_tray(Rules.Kind.CHROMIZING) == 1, "room 713 tray holds one chromizing")
 	check(Rules.KIND_NAME[Rules.Kind.CHROMIZING] == "Chromizing", "room 713 tray labels the chromizing")
@@ -14193,9 +14596,9 @@ func _check_window(main) -> void:
 	var alu_first: Rect2 = alu_lay.tabs[0]
 	var alu_next: Rect2 = alu_lay.tabs[10]
 	var alu_gap: float = alu_next.position.y - alu_first.position.y - alu_first.size.y
-	check(absf(alu_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % alu_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the ninety-first wing opens row 73 and leaves two seats")
-	check(73 * 10 - Rooms.all().size() == -86, "row 73 leaves two seats")
+	check(absf(alu_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % alu_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the ninety-first wing opens row 73 and leaves two seats")
+	check(73 * 10 - Rooms.all().size() == -94, "row 73 leaves two seats")
 	check(main.testing_pickup(1, 5), "pickup returns the room 721 aluminizing")
 	check(main.testing_tray(Rules.Kind.ALUMINIZING) == 1, "room 721 tray holds one aluminizing")
 	check(Rules.KIND_NAME[Rules.Kind.ALUMINIZING] == "Aluminizing", "room 721 tray labels the aluminizing")
@@ -14234,9 +14637,9 @@ func _check_window(main) -> void:
 	check(absf(sil_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the siliconizing (%s)" % sil_strip.position.y)
 	var sil_next: Rect2 = sil_lay.tabs[10]
 	var sil_gap: float = sil_next.position.y - sil_strip.position.y - sil_strip.size.y
-	check(absf(sil_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % sil_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the ninety-second wing fills row 73 and opens row 74")
-	check(74 * 10 - Rooms.all().size() == -76, "row 74 leaves four seats")
+	check(absf(sil_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % sil_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the ninety-second wing fills row 73 and opens row 74")
+	check(74 * 10 - Rooms.all().size() == -84, "row 74 leaves four seats")
 	check(main.testing_pickup(7, 1), "pickup returns the room 729 siliconizing")
 	check(main.testing_tray(Rules.Kind.SILICONIZING) == 1, "room 729 tray holds one siliconizing")
 	check(Rules.KIND_NAME[Rules.Kind.SILICONIZING] == "Siliconizing", "room 729 tray labels the siliconizing")
@@ -14259,9 +14662,9 @@ func _check_window(main) -> void:
 	check(absf(van_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the vanadizing (%s)" % van_strip.position.y)
 	var van_next: Rect2 = van_lay.tabs[10]
 	var van_gap: float = van_next.position.y - van_strip.position.y - van_strip.size.y
-	check(absf(van_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % van_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the ninety-third wing fills row 74 and opens row 75")
-	check(75 * 10 - Rooms.all().size() == -66, "row 75 leaves six seats")
+	check(absf(van_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % van_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the ninety-third wing fills row 74 and opens row 75")
+	check(75 * 10 - Rooms.all().size() == -74, "row 75 leaves six seats")
 	check(main.testing_pickup(2, 5), "pickup returns the room 737 vanadizing")
 	check(main.testing_tray(Rules.Kind.VANADIZING) == 1, "room 737 tray holds one vanadizing")
 	check(Rules.KIND_NAME[Rules.Kind.VANADIZING] == "Vanadizing", "room 737 tray labels the vanadizing")
@@ -14284,9 +14687,9 @@ func _check_window(main) -> void:
 	check(absf(tit_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the titanizing (%s)" % tit_strip.position.y)
 	var tit_next: Rect2 = tit_lay.tabs[10]
 	var tit_gap: float = tit_next.position.y - tit_strip.position.y - tit_strip.size.y
-	check(absf(tit_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % tit_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the ninety-fourth wing fills row 75 and opens row 76")
-	check(76 * 10 - Rooms.all().size() == -56, "row 76 leaves eight seats")
+	check(absf(tit_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % tit_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the ninety-fourth wing fills row 75 and opens row 76")
+	check(76 * 10 - Rooms.all().size() == -64, "row 76 leaves eight seats")
 	check(main.testing_pickup(6, 0), "pickup returns the room 745 titanizing")
 	check(main.testing_tray(Rules.Kind.TITANIZING) == 1, "room 745 tray holds one titanizing")
 	check(Rules.KIND_NAME[Rules.Kind.TITANIZING] == "Titanizing", "room 745 tray labels the titanizing")
@@ -14309,9 +14712,9 @@ func _check_window(main) -> void:
 	check(absf(nio_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the niobizing (%s)" % nio_strip.position.y)
 	var nio_next: Rect2 = nio_lay.tabs[10]
 	var nio_gap: float = nio_next.position.y - nio_strip.position.y - nio_strip.size.y
-	check(absf(nio_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % nio_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the ninety-fifth wing fills row 76")
-	check(76 * 10 - Rooms.all().size() == -56, "row 76 leaves zero seats")
+	check(absf(nio_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % nio_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the ninety-fifth wing fills row 76")
+	check(76 * 10 - Rooms.all().size() == -64, "row 76 leaves zero seats")
 	check(main.testing_pickup(1, 5), "pickup returns the room 753 niobizing")
 	check(main.testing_tray(Rules.Kind.NIOBIZING) == 1, "room 753 tray holds one niobizing")
 	check(Rules.KIND_NAME[Rules.Kind.NIOBIZING] == "Niobizing", "room 753 tray labels the niobizing")
@@ -14334,9 +14737,9 @@ func _check_window(main) -> void:
 	check(absf(sta_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the stannizing (%s)" % sta_strip.position.y)
 	var sta_next: Rect2 = sta_lay.tabs[10]
 	var sta_gap: float = sta_next.position.y - sta_strip.position.y - sta_strip.size.y
-	check(absf(sta_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % sta_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the ninety-sixth wing opens row 77")
-	check(77 * 10 - Rooms.all().size() == -46, "row 77 takes eight seats and leaves two")
+	check(absf(sta_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % sta_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the ninety-sixth wing opens row 77")
+	check(77 * 10 - Rooms.all().size() == -54, "row 77 takes eight seats and leaves two")
 	check(main.testing_pickup(7, 1), "pickup returns the room 761 stannizing")
 	check(main.testing_tray(Rules.Kind.STANNIZING) == 1, "room 761 tray holds one stannizing")
 	check(Rules.KIND_NAME[Rules.Kind.STANNIZING] == "Stannizing", "room 761 tray labels the stannizing")
@@ -14359,9 +14762,9 @@ func _check_window(main) -> void:
 	check(absf(zir_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the zirconizing (%s)" % zir_strip.position.y)
 	var zir_next: Rect2 = zir_lay.tabs[10]
 	var zir_gap: float = zir_next.position.y - zir_strip.position.y - zir_strip.size.y
-	check(absf(zir_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % zir_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the ninety-seventh wing opens row 78")
-	check(78 * 10 - Rooms.all().size() == -36, "row 78 takes six seats and leaves four")
+	check(absf(zir_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % zir_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the ninety-seventh wing opens row 78")
+	check(78 * 10 - Rooms.all().size() == -44, "row 78 takes six seats and leaves four")
 	check(main.testing_pickup(2, 5), "pickup returns the room 769 zirconizing")
 	check(main.testing_tray(Rules.Kind.ZIRCONIZING) == 1, "room 769 tray holds one zirconizing")
 	check(Rules.KIND_NAME[Rules.Kind.ZIRCONIZING] == "Zirconizing", "room 769 tray labels the zirconizing")
@@ -14384,9 +14787,9 @@ func _check_window(main) -> void:
 	check(absf(man_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the manganizing (%s)" % man_strip.position.y)
 	var man_next: Rect2 = man_lay.tabs[10]
 	var man_gap: float = man_next.position.y - man_strip.position.y - man_strip.size.y
-	check(absf(man_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % man_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the ninety-eighth wing opens row 79")
-	check(79 * 10 - Rooms.all().size() == -26, "row 79 takes four seats and leaves six")
+	check(absf(man_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % man_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the ninety-eighth wing opens row 79")
+	check(79 * 10 - Rooms.all().size() == -34, "row 79 takes four seats and leaves six")
 	check(main.testing_pickup(6, 0), "pickup returns the room 777 manganizing")
 	check(main.testing_tray(Rules.Kind.MANGANIZING) == 1, "room 777 tray holds one manganizing")
 	check(Rules.KIND_NAME[Rules.Kind.MANGANIZING] == "Manganizing", "room 777 tray labels the manganizing")
@@ -14409,9 +14812,9 @@ func _check_window(main) -> void:
 	check(absf(mol_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the molybdenizing (%s)" % mol_strip.position.y)
 	var mol_next: Rect2 = mol_lay.tabs[10]
 	var mol_gap: float = mol_next.position.y - mol_strip.position.y - mol_strip.size.y
-	check(absf(mol_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % mol_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the ninety-ninth wing opens row 80")
-	check(80 * 10 - Rooms.all().size() == -16, "row 80 takes two seats and leaves eight")
+	check(absf(mol_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % mol_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the ninety-ninth wing opens row 80")
+	check(80 * 10 - Rooms.all().size() == -24, "row 80 takes two seats and leaves eight")
 	check(main.testing_pickup(1, 5), "pickup returns the room 785 molybdenizing")
 	check(main.testing_tray(Rules.Kind.MOLYBDENIZING) == 1, "room 785 tray holds one molybdenizing")
 	check(Rules.KIND_NAME[Rules.Kind.MOLYBDENIZING] == "Molybdenizing", "room 785 tray labels the molybdenizing")
@@ -14434,9 +14837,9 @@ func _check_window(main) -> void:
 	check(absf(pho_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the phosphatizing (%s)" % pho_strip.position.y)
 	var pho_next: Rect2 = pho_lay.tabs[10]
 	var pho_gap: float = pho_next.position.y - pho_strip.position.y - pho_strip.size.y
-	check(absf(pho_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % pho_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the hundredth wing fills row 80 and leaves row 81 closed")
-	check(80 * 10 - Rooms.all().size() == -16, "row 80 fills and leaves zero")
+	check(absf(pho_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % pho_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the hundredth wing fills row 80 and leaves row 81 closed")
+	check(80 * 10 - Rooms.all().size() == -24, "row 80 fills and leaves zero")
 	check(main.testing_pickup(7, 1), "pickup returns the room 793 phosphatizing")
 	check(main.testing_tray(Rules.Kind.PHOSPHATIZING) == 1, "room 793 tray holds one phosphatizing")
 	check(Rules.KIND_NAME[Rules.Kind.PHOSPHATIZING] == "Phosphatizing", "room 793 tray labels the phosphatizing")
@@ -14459,9 +14862,9 @@ func _check_window(main) -> void:
 	check(absf(pla_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the platinizing (%s)" % pla_strip.position.y)
 	var pla_next: Rect2 = pla_lay.tabs[10]
 	var pla_gap: float = pla_next.position.y - pla_strip.position.y - pla_strip.size.y
-	check(absf(pla_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % pla_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the hundred-and-first wing opens row 81")
-	check(81 * 10 - Rooms.all().size() == -6, "row 81 takes eight seats and leaves two")
+	check(absf(pla_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % pla_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the hundred-and-first wing opens row 81")
+	check(81 * 10 - Rooms.all().size() == -14, "row 81 takes eight seats and leaves two")
 	var pla_last: Rect2 = pla_lay.tabs[pla_lay.tabs.size() - 1]
 	check(absf(pla_last.position.y + pla_last.size.y - 500.0) < 0.01, "the last tab ends at 500 (%s)" % (pla_last.position.y + pla_last.size.y))
 	check(absf((pla_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px (%s)" % ((pla_lay.play as Rect2).size.y / 6.0))
@@ -14487,9 +14890,9 @@ func _check_window(main) -> void:
 	check(absf(pal_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the palladizing (%s)" % pal_strip.position.y)
 	var pal_next: Rect2 = pal_lay.tabs[10]
 	var pal_gap: float = pal_next.position.y - pal_strip.position.y - pal_strip.size.y
-	check(absf(pal_gap - (-77.0 / 81.0)) < 0.01, "the row gap is -77/81 (%s)" % pal_gap)
-	check(ceili(float(Rooms.all().size()) / 10.0) == 82, "the hundred-and-second wing fills row 81 and opens row 82")
-	check(82 * 10 - Rooms.all().size() == 4, "row 82 takes six seats and leaves four")
+	check(absf(pal_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % pal_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the hundred-and-second wing fills row 81 and opens row 82")
+	check(82 * 10 - Rooms.all().size() == -4, "row 82 takes six seats and leaves four")
 	var pal_last: Rect2 = pal_lay.tabs[pal_lay.tabs.size() - 1]
 	check(absf(pal_last.position.y + pal_last.size.y - 500.0) < 0.01, "the last tab ends at 500 beside the palladizing (%s)" % (pal_last.position.y + pal_last.size.y))
 	check(absf((pal_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px beside the palladizing (%s)" % ((pal_lay.play as Rect2).size.y / 6.0))
@@ -14507,11 +14910,43 @@ func _check_window(main) -> void:
 	var pal_held_tab: Rect2 = pal_held_lay.tabs[815]
 	check(pal_held_tab.position.y + pal_held_tab.size.y < (pal_held_lay.play as Rect2).position.y, "the palladizing hold tab stays above the board")
 	check(pal_tab.position.y + pal_tab.size.y < (pal_held_lay.play as Rect2).position.y, "the palladizing step tab stays above the board beside the palladizing hold")
-	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	check(main.testing_select(816), "select the cobaltizing step to measure the strip")
+	var cob_lay: Dictionary = main._layout()
+	var cob_tab: Rect2 = cob_lay.tabs[816]
+	check(cob_tab.position.y + cob_tab.size.y < (cob_lay.play as Rect2).position.y, "the cobaltizing room tab stays above the board")
+	var cob_strip: Rect2 = cob_lay.tabs[0]
+	check(absf(cob_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 beside the cobaltizing (%s)" % cob_strip.position.y)
+	var cob_next: Rect2 = cob_lay.tabs[10]
+	var cob_gap: float = cob_next.position.y - cob_strip.position.y - cob_strip.size.y
+	check(absf(cob_gap - (-84.0 / 82.0)) < 0.01, "the row gap is -84/82 (%s)" % cob_gap)
+	check(ceili(float(Rooms.all().size()) / 10.0) == 83, "the hundred-and-third wing fills row 82 and opens row 83")
+	check(83 * 10 - Rooms.all().size() == 6, "row 83 takes four seats and leaves six")
+	var cob_last: Rect2 = cob_lay.tabs[cob_lay.tabs.size() - 1]
+	check(absf(cob_last.position.y + cob_last.size.y - 500.0) < 0.01, "the last tab ends at 500 beside the cobaltizing (%s)" % (cob_last.position.y + cob_last.size.y))
+	check(absf((cob_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px beside the cobaltizing (%s)" % ((cob_lay.play as Rect2).size.y / 6.0))
+	check(main.testing_pickup(1, 5), "pickup returns the room 817 cobaltizing")
+	check(main.testing_tray(Rules.Kind.COBALTIZING) == 1, "room 817 tray holds one cobaltizing")
+	check(Rules.KIND_NAME[Rules.Kind.COBALTIZING] == "Cobaltizing", "room 817 tray labels the cobaltizing")
+	check(main._tray_count_line(Rules.Kind.COBALTIZING, 1) == "1 ahead", "room 817 tray shows 1 ahead")
+	check(main._key_label(Rules.Kind.COBALTIZING) == "F60", "room 817 tray shows the cobaltizing key")
+	check(main.testing_select(817), "select still cobaltizing to measure the strip")
+	var cob_still_lay: Dictionary = main._layout()
+	var cob_still_tab: Rect2 = cob_still_lay.tabs[817]
+	check(cob_still_tab.position.y + cob_still_tab.size.y < (cob_still_lay.play as Rect2).position.y, "the still cobaltizing tab stays above the board")
+	check(main.testing_select(823), "select the cobaltizing hold to measure the window")
+	var cob_held_lay: Dictionary = main._layout()
+	var cob_held_tab: Rect2 = cob_held_lay.tabs[823]
+	check(cob_held_tab.position.y + cob_held_tab.size.y < (cob_held_lay.play as Rect2).position.y, "the cobaltizing hold tab stays above the board")
+	check(cob_tab.position.y + cob_tab.size.y < (cob_held_lay.play as Rect2).position.y, "the cobaltizing step tab stays above the board beside the cobaltizing hold")
+	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F60 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var footer_size: Vector2 = main.font.get_string_size(footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
 	var footer_w := footer_size.x
 	check(footer_w <= size.x - 48.0, "the footer fits the window (%s px)" % footer_w)
-	check(absf(footer_w - 2500.0) < 0.01, "the footer is 2500 px (%s)" % footer_w)
+	check(absf(footer_w - 2526.0) < 0.01, "the footer is 2526 px (%s)" % footer_w)
+	var palladizing_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var palladizing_footer_w: float = main.font.get_string_size(palladizing_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+	check(palladizing_footer_w <= 2548.0 - 48.0, "the palladizing footer still fits in 2548 (%s px)" % palladizing_footer_w)
+	check(absf(palladizing_footer_w - 2500.0) < 0.01, "the palladizing footer is 2500 px (%s)" % palladizing_footer_w)
 	var platinizing_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var platinizing_footer_w: float = main.font.get_string_size(platinizing_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 	check(platinizing_footer_w <= 2523.0 - 48.0, "the platinizing footer still fits in 2523 (%s px)" % platinizing_footer_w)
@@ -14618,7 +15053,7 @@ func _check_window(main) -> void:
 	check(carbonitriding_footer_w <= 2146.0 - 48.0, "the carbonitriding footer still fits in 2146 (%s px)" % carbonitriding_footer_w)
 	check(footer_w > 600.0, "the footer stays readable (%s px)" % footer_w)
 	var tab_w: float = shed_lay.tabs[0].size.x
-	check(absf(tab_w - 242.8) < 0.01, "the room tab is 242.8 px wide (%s)" % tab_w)
+	check(absf(tab_w - 245.4) < 0.01, "the room tab is 245.4 px wide (%s)" % tab_w)
 	var worst := ""
 	var worst_w := 0.0
 	for room in Rooms.all():
@@ -14670,6 +15105,8 @@ func _check_window(main) -> void:
 	check(absf(pla_scrap_w - 102.0) < 0.01, "806 Platinizing Scrap is 102 px (%s)" % pla_scrap_w)
 	var pal_scrap_w: float = main.font.get_string_size("814  Palladizing Scrap", HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 	check(absf(pal_scrap_w - 104.0) < 0.01, "814 Palladizing Scrap is 104 px (%s)" % pal_scrap_w)
+	var cob_scrap_w: float = main.font.get_string_size("822  Cobaltizing Scrap", HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+	check(absf(cob_scrap_w - 106.0) < 0.01, "822 Cobaltizing Scrap is 106 px (%s)" % cob_scrap_w)
 
 
 func _check_tray_fits(lay: Dictionary, label: String) -> void:
@@ -14747,6 +15184,7 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 	var saw_austempering := false
 	var saw_martempering := false
 	var saw_cyaniding := false
+	var saw_cobaltizing := false
 	var saw_palladizing := false
 	var saw_platinizing := false
 	var saw_phosphatizing := false
@@ -14900,6 +15338,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 			saw_tempering = true
 		if int(slot.kind) == Rules.Kind.ANNEALING:
 			saw_annealing = true
+		if int(slot.kind) == Rules.Kind.COBALTIZING:
+			saw_cobaltizing = true
 		if int(slot.kind) == Rules.Kind.PALLADIZING:
 			saw_palladizing = true
 		if int(slot.kind) == Rules.Kind.PLATINIZING:
@@ -15022,6 +15462,8 @@ func _check_tray_fits(lay: Dictionary, label: String) -> void:
 		check(saw_straightpeen, "the straightpeen tray slot is on the straightpeen room")
 	elif label.begins_with("raising"):
 		check(saw_raising, "the raising tray slot is on the raising room")
+	elif label.begins_with("cobaltizing"):
+		check(saw_cobaltizing, "the cobaltizing tray slot is on the cobaltizing room")
 	elif label.begins_with("palladizing"):
 		check(saw_palladizing, "the palladizing tray slot is on the palladizing room")
 	elif label.begins_with("platinizing"):
