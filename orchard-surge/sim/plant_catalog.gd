@@ -55,7 +55,8 @@ const ALMUCE := 46
 const GREMIAL := 47
 const BUSKINS := 48
 const MITRE := 49
-const COUNT := 50
+const SANDALS := 50
+const COUNT := 51
 
 # fire_ticks and slow_ticks are sim ticks of length DT.
 # light_radius, weapon_range, projectile_speed, and splash_radius are pixels.
@@ -106,7 +107,8 @@ const COUNT := 50
 # gremials_botrytis: this plant's radius marks tiles as gremialed. It is not a light.
 # buskins_monilia: this plant's radius marks tiles as buskinsed. It is not a light.
 # mitres_gummosis: this plant's radius marks tiles as mitred. It is not a light.
-# casts_light: false means the radius does not light tiles. The shade, the cowl, the hood, the cloak, the cape, the shawl, the stole, the mantle, the tippet, the wimple, the alb, the amice, the orphrey, the maniple, the chasuble, the dalmatic, the tunicle, the rochet, the cope, the surplice, the cotta, the chimere, the mozzetta, the biretta, the zucchetto, the cincture, the vimpa, the sudarium, the fanon, the orale, the humeral, the apparels, the rational, the almuce, the gremial, the buskins, and the mitre use this.
+# sandals_chlorosis: this plant's radius marks tiles as sandalsed. It is not a light.
+# casts_light: false means the radius does not light tiles. The shade, the cowl, the hood, the cloak, the cape, the shawl, the stole, the mantle, the tippet, the wimple, the alb, the amice, the orphrey, the maniple, the chasuble, the dalmatic, the tunicle, the rochet, the cope, the surplice, the cotta, the chimere, the mozzetta, the biretta, the zucchetto, the cincture, the vimpa, the sudarium, the fanon, the orale, the humeral, the apparels, the rational, the almuce, the gremial, the buskins, the mitre, and the sandals use this.
 const DEFS := [
 	{
 		"name": "Pea",
@@ -165,6 +167,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -224,6 +227,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -283,6 +287,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -342,6 +347,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -401,6 +407,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -460,6 +467,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -519,6 +527,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -578,6 +587,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -637,6 +647,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -696,6 +707,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -755,6 +767,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -814,6 +827,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -873,6 +887,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": true,
 	},
 	{
@@ -932,6 +947,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -991,6 +1007,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1050,6 +1067,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1109,6 +1127,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1168,6 +1187,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1227,6 +1247,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1286,6 +1307,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1345,6 +1367,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1404,6 +1427,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1463,6 +1487,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1522,6 +1547,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1581,6 +1607,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1640,6 +1667,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1699,6 +1727,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1758,6 +1787,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1817,6 +1847,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1876,6 +1907,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1935,6 +1967,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -1994,6 +2027,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2053,6 +2087,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2112,6 +2147,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2171,6 +2207,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2230,6 +2267,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2289,6 +2327,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2348,6 +2387,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2407,6 +2447,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2466,6 +2507,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2525,6 +2567,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2584,6 +2627,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2643,6 +2687,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2702,6 +2747,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2761,6 +2807,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2820,6 +2867,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2879,6 +2927,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2938,6 +2987,7 @@ const DEFS := [
 		"gremials_botrytis": true,
 		"buskins_monilia": false,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -2997,6 +3047,7 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": true,
 		"mitres_gummosis": false,
+		"sandals_chlorosis": false,
 		"casts_light": false,
 	},
 	{
@@ -3056,6 +3107,67 @@ const DEFS := [
 		"gremials_botrytis": false,
 		"buskins_monilia": false,
 		"mitres_gummosis": true,
+		"sandals_chlorosis": false,
+		"casts_light": false,
+	},
+	{
+		"name": "Sandals",
+		"role": "Sandals chlorosis, modest shots, no light.",
+		"damage": 2,
+		"fire_ticks": 258,
+		"light_radius": 816.0,
+		"weapon_range": 12.0,
+		"projectile_speed": 10.0,
+		"slow_factor": 1.0,
+		"slow_ticks": 0,
+		"splash_radius": 0.0,
+		"burns_shroud": false,
+		"cracks_rind": false,
+		"melts_pitch": false,
+		"thaws_frost": false,
+		"cuts_web": false,
+		"cracks_glass": false,
+		"strips_scale": false,
+		"cracks_mail": false,
+		"splits_hide": false,
+		"shades_dusk": false,
+		"cowls_veil": false,
+		"hoods_pall": false,
+		"cloaks_gloom": false,
+		"capes_murk": false,
+		"shawls_dread": false,
+		"stoles_woe": false,
+		"mantles_blight": false,
+		"tippets_rot": false,
+		"wimples_mildew": false,
+		"albs_rust": false,
+		"amices_scab": false,
+		"orphreys_spot": false,
+		"maniples_scald": false,
+		"chasubles_blister": false,
+		"dalmatics_char": false,
+		"tunicles_scorch": false,
+		"rochets_sear": false,
+		"copes_singe": false,
+		"surplices_brand": false,
+		"cottas_scathe": false,
+		"chimeres_cauter": false,
+		"mozzettas_blain": false,
+		"birettas_scurf": false,
+		"zucchettos_smut": false,
+		"cinctures_bunt": false,
+		"vimpas_ergot": false,
+		"sudariums_canker": false,
+		"fanons_wilt": false,
+		"orales_curl": false,
+		"humerals_mosaic": false,
+		"apparels_yellows": false,
+		"rationals_mold": false,
+		"almuces_anthracnose": false,
+		"gremials_botrytis": false,
+		"buskins_monilia": false,
+		"mitres_gummosis": false,
+		"sandals_chlorosis": true,
 		"casts_light": false,
 	},
 ]
