@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Sixty-four wings of the closed museum. Each solution is a list of actions the rules
+## Sixty-five wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -185,6 +185,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 374
 	elif wing == "Surah Wing":
 		wing_number = number - 380
+	elif wing == "Foulard Wing":
+		wing_number = number - 386
 	return {
 		"number": number,
 		"wing": wing,
@@ -278,6 +280,7 @@ static func _all() -> Array:
 	puzzles.append_array(_crepon_wing())
 	puzzles.append_array(_habotai_wing())
 	puzzles.append_array(_surah_wing())
+	puzzles.append_array(_foulard_wing())
 	return puzzles
 
 
@@ -7447,5 +7450,118 @@ static func _surah_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Surah Wing"
+		),
+	]
+
+static func _foulard_wing() -> Array:
+	return [
+		_puzzle(
+			387,
+			"The Dark Foulard",
+			"This room is about the rule that the foulard starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Ga.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Foulard Wing"
+		),
+		_puzzle(
+			388,
+			"The Hidden Foulard",
+			"This room is about the rule that the guard does not see a lit tile through the dark foulard.",
+			PackedStringArray([
+				"#########",
+				"#Ga.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..a....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Foulard Wing"
+		),
+		_puzzle(
+			389,
+			"The Passed Scarf",
+			"This room is about the rule that a second lamp's light passes through the dark foulard.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Ga.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Foulard Wing"
+		),
+		_puzzle(
+			390,
+			"The Open Foulard",
+			"This room is about the rule that a guard can enter the dark foulard.",
+			PackedStringArray([
+				"##########",
+				"#Ga.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Foulard Wing"
+		),
+		_puzzle(
+			391,
+			"The Scarfed Step",
+			"This room is about the rule that the early step onto the dark foulard succeeds and the foulard stays dark.",
+			PackedStringArray([
+				"#########",
+				"#Ga.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Foulard Wing"
+		),
+		_puzzle(
+			392,
+			"The Last Foulard",
+			"This room is about the rule that the leaving step succeeds, a dark foulard lights, and a lit foulard goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Ga.....#",
+				"#..#....#",
+				"#.aGS...#",
+				"#X......#",
+				"#.a.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Foulard Wing"
 		),
 	]
