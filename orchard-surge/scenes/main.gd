@@ -61,6 +61,7 @@ const KIND_COLOR := [
 	Color(0.62, 0.50, 0.14, 1),
 	Color(0.40, 0.48, 0.36, 1),
 	Color(0.55, 0.46, 0.36, 1),
+	Color(0.45, 0.50, 0.58, 1),
 ]
 
 var sim = null
@@ -200,6 +201,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			selected = Catalog.VIMPA
 		elif event.is_action_pressed("plant_underscore"):
 			selected = Catalog.SUDARIUM
+		elif event.is_action_pressed("plant_section"):
+			selected = Catalog.GREMIAL
 		elif event.is_action_pressed("plant_yen"):
 			selected = Catalog.ALMUCE
 		elif event.is_action_pressed("plant_asciitilde"):
@@ -307,6 +310,7 @@ func _bind_keys() -> void:
 	_bind("plant_bracketright", [KEY_BRACKETRIGHT])
 	_bind("plant_asciicircum", [KEY_ASCIICIRCUM])
 	_bind("plant_underscore", [KEY_UNDERSCORE])
+	_bind("plant_section", [KEY_SECTION])
 	_bind("plant_yen", [KEY_YEN])
 	_bind("plant_asciitilde", [KEY_ASCIITILDE])
 	_bind("plant_braceright", [KEY_BRACERIGHT])
@@ -423,7 +427,7 @@ func _build_hud() -> void:
 	hp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(hp_fill)
 
-	seeds_label = _label("Seeds 44", 15, Color("e7d7a4"))
+	seeds_label = _label("Seeds 45", 15, Color("e7d7a4"))
 	seeds_label.position = Vector2(704, 40)
 	seeds_label.size = Vector2(110, 24)
 	layer.add_child(seeds_label)
@@ -447,7 +451,7 @@ func _build_hud() -> void:
 	hint_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint_box.clip_contents = true
 	layer.add_child(hint_box)
-	hint_label = _label("Move: WASD. Plant: 1-9, 0, B, C, E, F, G, H, I, J, K, L, M, N, O, P, Q, T, U, V, X, Y, Z, comma, period, slash, semicolon, apostrophe, backslash, bracketleft, bracketright, asciicircum, underscore, quoteleft, braceleft, bar, braceright, asciitilde, yen. Only a wick burns shroud. Only a briar cracks rind. Only a flare melts pitch. Only a hearth thaws frost. Only a shear cuts web. Only a chime cracks glass. Only a rasp strips scale. Only a maul cracks mail. Only a bill splits hide. Only a shade shades dusk. Only a cowl cowls veil. Only a hood hoods pall. Only a cloak cloaks gloom. Only a cape capes murk. Only a shawl shawls dread. Only a stole stoles woe. Only a mantle mantles blight. Only a tippet tippets rot. Only a wimple wimples mildew. Only an alb albs rust. Only an amice amices scab. Only an orphrey orphreys spot. Only a maniple maniples scald. Only a chasuble chasubles blister. Only a dalmatic dalmatics char. Only a tunicle tunicles scorch. Only a rochet rochets sear. Only a cope copes singe. Only a surplice surplices brand. Only a cotta cottas scathe. Only a chimere chimeres cauter. Only a mozzetta mozzettas blain. Only a biretta birettas scurf. Only a zucchetto zucchettos smut. Only a cincture cinctures bunt. Only a vimpa vimpas ergot. Only a sudarium sudariums canker. Only a fanon fanons wilt. Only an orale orales curl. Only a humeral humerals mosaic. Only an apparels apparels yellows. Only a rational rationals mold. Only an almuce almuces anthracnose.", 4, Color("aeb8a4"))
+	hint_label = _label("Move: WASD. Plant: 1-9, 0, B, C, E, F, G, H, I, J, K, L, M, N, O, P, Q, T, U, V, X, Y, Z, comma, period, slash, semicolon, apostrophe, backslash, bracketleft, bracketright, asciicircum, underscore, quoteleft, braceleft, bar, braceright, asciitilde, yen, section. Only a wick burns shroud. Only a briar cracks rind. Only a flare melts pitch. Only a hearth thaws frost. Only a shear cuts web. Only a chime cracks glass. Only a rasp strips scale. Only a maul cracks mail. Only a bill splits hide. Only a shade shades dusk. Only a cowl cowls veil. Only a hood hoods pall. Only a cloak cloaks gloom. Only a cape capes murk. Only a shawl shawls dread. Only a stole stoles woe. Only a mantle mantles blight. Only a tippet tippets rot. Only a wimple wimples mildew. Only an alb albs rust. Only an amice amices scab. Only an orphrey orphreys spot. Only a maniple maniples scald. Only a chasuble chasubles blister. Only a dalmatic dalmatics char. Only a tunicle tunicles scorch. Only a rochet rochets sear. Only a cope copes singe. Only a surplice surplices brand. Only a cotta cottas scathe. Only a chimere chimeres cauter. Only a mozzetta mozzettas blain. Only a biretta birettas scurf. Only a zucchetto zucchettos smut. Only a cincture cinctures bunt. Only a vimpa vimpas ergot. Only a sudarium sudariums canker. Only a fanon fanons wilt. Only an orale orales curl. Only a humeral humerals mosaic. Only an apparels apparels yellows. Only a rational rationals mold. Only an almuce almuces anthracnose. Only a gremial gremials botrytis.", 4, Color("aeb8a4"))
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hint_label.clip_text = true
@@ -549,7 +553,7 @@ func _refresh_hud() -> void:
 		return
 	overlay.visible = true
 	if sim.outcome == Sim.OUTCOME_WON:
-		outcome_label.text = "The surge breaks.\nEighty-nine nights passed, and the orchard still stands."
+		outcome_label.text = "The surge breaks.\nNinety-one nights passed, and the orchard still stands."
 	else:
 		outcome_label.text = "The lights went out.\nHealth reached zero before the orchard was clear."
 
@@ -619,6 +623,8 @@ func _hotkey_text(kind: int) -> String:
 		return "^"
 	if kind == Catalog.SUDARIUM:
 		return "_"
+	if kind == Catalog.GREMIAL:
+		return "§"
 	if kind == Catalog.ALMUCE:
 		return "¥"
 	if kind == Catalog.RATIONAL:
@@ -660,8 +666,11 @@ func _card_top_for(kind: int) -> float:
 	# The humeral card starts there, y 14794–15134, inside the old 15200 window.
 	# The apparels card starts there, y 15134–15474, inside the old 15540 window.
 	# The rational card starts there, y 15474–15814, inside the old 15880 window.
-	# The almuce card starts there, y 15814–16154, so the 16220 window keeps the same 66px spare.
-	if kind >= Catalog.ALMUCE:
+	# The almuce card starts there, y 15814–16154, inside the old 16220 window.
+	# The gremial card starts there, y 16154–16494, so the 16560 window keeps the same 66px spare.
+	if kind >= Catalog.GREMIAL:
+		y -= CARD_GAP * 30.0
+	elif kind >= Catalog.ALMUCE:
 		y -= CARD_GAP * 29.0
 	elif kind >= Catalog.RATIONAL:
 		y -= CARD_GAP * 28.0
@@ -878,6 +887,8 @@ func _draw_fog() -> void:
 				draw_rect(rect, Color(0.48, 0.54, 0.36, 0.16), true)
 			if sim.tile_vimpas_ergot(tx, ty):
 				draw_rect(rect, Color(0.58, 0.48, 0.68, 0.16), true)
+			if sim.tile_gremials_botrytis(tx, ty):
+				draw_rect(rect, Color(0.52, 0.58, 0.66, 0.16), true)
 			if sim.tile_almuces_anthracnose(tx, ty):
 				draw_rect(rect, Color(0.62, 0.52, 0.40, 0.16), true)
 			if sim.tile_rationals_mold(tx, ty):
@@ -1309,6 +1320,14 @@ func _draw_plant(plant) -> void:
 			draw_rect(Rect2(at + Vector2(-4, -8), Vector2(8, 7)), Color("6e675c"), false, 1.2)
 			var rochet_pulse := 0.55 + 0.45 * sin(float(sim.tick) * 0.018)
 			draw_arc(at + Vector2(0, 4), 9.0, 0.2, PI - 0.2, 8, Color(0.96, 0.94, 0.88, 0.35 + 0.3 * rochet_pulse), 1.3, true)
+		Catalog.GREMIAL:
+			# Two linen gremial bands. Not the almuce's fur.
+			draw_rect(Rect2(at + Vector2(-11, -6), Vector2(22, 5)), Color("b7c0cc"), true)
+			draw_rect(Rect2(at + Vector2(-11, 2), Vector2(22, 5)), Color("b7c0cc"), true)
+			draw_rect(Rect2(at + Vector2(-11, -6), Vector2(22, 5)), Color("3c4654"), false, 1.2)
+			draw_rect(Rect2(at + Vector2(-11, 2), Vector2(22, 5)), Color("3c4654"), false, 1.2)
+			var gremial_pulse := 0.55 + 0.45 * sin(float(sim.tick) * -0.008)
+			draw_arc(at, 14.0, 0.6, PI - 0.5, 10, Color(0.45, 0.50, 0.58, 0.35 + 0.3 * gremial_pulse), 1.2, true)
 		Catalog.ALMUCE:
 			# Two fur almuce bands. Not the rational's olive cloth.
 			draw_rect(Rect2(at + Vector2(-11, -6), Vector2(22, 5)), Color("c4b49a"), true)
@@ -1601,6 +1620,9 @@ func _draw_shot(shot) -> void:
 				at + Vector2(-2, 1),
 			]), Color("ffffff"))
 			draw_line(at + Vector2(-3, 2), at + Vector2(3, 4), Color("f7f4ee"), 1.6)
+		Catalog.GREMIAL:
+			draw_rect(Rect2(at + Vector2(-5, -3), Vector2(10, 2)), Color("b7c0cc"), true)
+			draw_rect(Rect2(at + Vector2(-5, 1), Vector2(10, 2)), Color("3c4654"), false, 1.0)
 		Catalog.ALMUCE:
 			draw_rect(Rect2(at + Vector2(-5, -3), Vector2(10, 2)), Color("c4b49a"), true)
 			draw_rect(Rect2(at + Vector2(-5, 1), Vector2(10, 2)), Color("5a4632"), false, 1.0)
@@ -1660,6 +1682,8 @@ func _draw_shot(shot) -> void:
 func _draw_pest(pest) -> void:
 	var at := _screen(pest.pos)
 	var flutter := sin(float(sim.tick) * 0.45 + float(pest.id)) * 3.0
+	if _botrytis_only(pest):
+		_draw_botrytis_moth(at, pest, flutter)
 	if _anthracnose_only(pest):
 		_draw_anthracnose_moth(at, pest, flutter)
 	if _mold_only(pest):
@@ -1793,7 +1817,7 @@ func _draw_pest(pest) -> void:
 	if pest.slow_ticks > 0:
 		wing = Color("2f6b58")
 		body = Color("21483c")
-		if pest.shrouded or pest.rinded or pest.pitched or pest.frosted or pest.webbed or pest.glassed or pest.scaled or pest.mailed or pest.hided or pest.dusked or pest.veiled or pest.palled or pest.gloomed or pest.murked or pest.dreaded or pest.woed or pest.blighted or pest.rotted or pest.mildewed or pest.rusted or pest.scabbed or pest.spotted or pest.scalded or pest.blistered or pest.charred or pest.scorched or pest.seared or pest.singed or pest.branded or pest.scathed or pest.cautered or pest.blained or pest.scurfed or pest.smutted or pest.bunted or pest.ergoted or pest.cankered or pest.wilted or pest.curled or pest.mosaicked or pest.yellowsed or pest.molded or pest.anthracnosed:
+		if pest.shrouded or pest.rinded or pest.pitched or pest.frosted or pest.webbed or pest.glassed or pest.scaled or pest.mailed or pest.hided or pest.dusked or pest.veiled or pest.palled or pest.gloomed or pest.murked or pest.dreaded or pest.woed or pest.blighted or pest.rotted or pest.mildewed or pest.rusted or pest.scabbed or pest.spotted or pest.scalded or pest.blistered or pest.charred or pest.scorched or pest.seared or pest.singed or pest.branded or pest.scathed or pest.cautered or pest.blained or pest.scurfed or pest.smutted or pest.bunted or pest.ergoted or pest.cankered or pest.wilted or pest.curled or pest.mosaicked or pest.yellowsed or pest.molded or pest.anthracnosed or pest.botrytised:
 			wing = Color("2a4038")
 			body = Color("1c2c28")
 	draw_colored_polygon(PackedVector2Array([
@@ -1905,6 +1929,8 @@ func _draw_pest(pest) -> void:
 		draw_arc(at, 103.0, 2.25, TAU - 3.1, 12, Color(0.72, 0.28, 0.16, 0.95), 1.8, true)
 	if pest.blained:
 		draw_arc(at, 106.0, 2.4, TAU - 3.25, 12, Color(0.42, 0.24, 0.62, 0.95), 1.8, true)
+	if pest.botrytised:
+		draw_arc(at, 142.0, 4.2, TAU - 5.05, 12, Color(0.48, 0.56, 0.68, 0.95), 1.8, true)
 	if pest.anthracnosed:
 		draw_arc(at, 139.0, 4.05, TAU - 4.9, 12, Color(0.62, 0.50, 0.36, 0.95), 1.8, true)
 	if pest.molded:
@@ -1934,47 +1960,63 @@ func _draw_pest(pest) -> void:
 
 
 func _dread_only(pest) -> bool:
-	return pest.dreaded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.dreaded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _woe_only(pest) -> bool:
-	return pest.woed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.woed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _blight_only(pest) -> bool:
-	return pest.blighted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.blighted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _rot_only(pest) -> bool:
-	return pest.rotted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.rotted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _mildew_only(pest) -> bool:
-	return pest.mildewed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.mildewed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
+
+
+func _botrytis_only(pest) -> bool:
+	return pest.botrytised and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _anthracnose_only(pest) -> bool:
-	return pest.anthracnosed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded
+	return pest.anthracnosed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.botrytised
 
 
 func _mold_only(pest) -> bool:
-	return pest.molded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.anthracnosed
+	return pest.molded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.anthracnosed and not pest.botrytised
 
 
 func _yellows_only(pest) -> bool:
-	return pest.yellowsed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.molded and not pest.anthracnosed
+	return pest.yellowsed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _mosaic_only(pest) -> bool:
-	return pest.mosaicked and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.mosaicked and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _curl_only(pest) -> bool:
-	return pest.curled and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.curled and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _wilt_only(pest) -> bool:
-	return pest.wilted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.wilted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
+
+
+func _draw_botrytis_moth(at: Vector2, pest, flutter: float) -> void:
+	# Two linen gremial bands. Not the anthracnose moth's fur.
+	var cloth := Color("b7c0cc")
+	var edge := Color("3c4654")
+	if pest.slow_ticks > 0:
+		cloth = Color("8e96a2")
+	draw_rect(Rect2(at + Vector2(-7, -4), Vector2(14, 3)), cloth, true)
+	draw_rect(Rect2(at + Vector2(-7, 1), Vector2(14, 3)), cloth, true)
+	draw_rect(Rect2(at + Vector2(-7, -4), Vector2(14, 3)), edge, false, 1.1)
+	draw_rect(Rect2(at + Vector2(-7, 1), Vector2(14, 3)), edge, false, 1.1)
 
 
 func _draw_anthracnose_moth(at: Vector2, pest, flutter: float) -> void:
@@ -2063,7 +2105,7 @@ func _draw_wilt_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _canker_only(pest) -> bool:
-	return pest.cankered and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.cankered and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _draw_canker_moth(at: Vector2, pest, flutter: float) -> void:
@@ -2083,7 +2125,7 @@ func _draw_canker_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _ergot_only(pest) -> bool:
-	return pest.ergoted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.ergoted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _draw_ergot_moth(at: Vector2, pest, flutter: float) -> void:
@@ -2103,7 +2145,7 @@ func _draw_ergot_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _bunt_only(pest) -> bool:
-	return pest.bunted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.bunted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _draw_bunt_moth(at: Vector2, pest, flutter: float) -> void:
@@ -2118,7 +2160,7 @@ func _draw_bunt_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _smut_only(pest) -> bool:
-	return pest.smutted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.smutted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _draw_smut_moth(at: Vector2, pest, flutter: float) -> void:
@@ -2133,7 +2175,7 @@ func _draw_smut_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _scurf_only(pest) -> bool:
-	return pest.scurfed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.scurfed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _draw_scurf_moth(at: Vector2, pest, flutter: float) -> void:
@@ -2153,7 +2195,7 @@ func _draw_scurf_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _blain_only(pest) -> bool:
-	return pest.blained and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.blained and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _draw_blain_moth(at: Vector2, pest, flutter: float) -> void:
@@ -2173,7 +2215,7 @@ func _draw_blain_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _cauter_only(pest) -> bool:
-	return pest.cautered and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.cautered and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _draw_cauter_moth(at: Vector2, pest, flutter: float) -> void:
@@ -2199,7 +2241,7 @@ func _draw_cauter_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _scathe_only(pest) -> bool:
-	return pest.scathed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.scathed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _draw_scathe_moth(at: Vector2, pest, flutter: float) -> void:
@@ -2221,7 +2263,7 @@ func _draw_scathe_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _brand_only(pest) -> bool:
-	return pest.branded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.branded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _draw_brand_moth(at: Vector2, pest, flutter: float) -> void:
@@ -2242,7 +2284,7 @@ func _draw_brand_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _singe_only(pest) -> bool:
-	return pest.singed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.singed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _draw_singe_moth(at: Vector2, pest, flutter: float) -> void:
@@ -2273,35 +2315,35 @@ func _draw_singe_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _sear_only(pest) -> bool:
-	return pest.seared and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.seared and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _scorch_only(pest) -> bool:
-	return pest.scorched and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.scorched and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _char_only(pest) -> bool:
-	return pest.charred and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.charred and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _blister_only(pest) -> bool:
-	return pest.blistered and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.blistered and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _scald_only(pest) -> bool:
-	return pest.scalded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.scalded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _spot_only(pest) -> bool:
-	return pest.spotted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.spotted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _scab_only(pest) -> bool:
-	return pest.scabbed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.scabbed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _rust_only(pest) -> bool:
-	return pest.rusted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+	return pest.rusted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed and not pest.botrytised
 
 
 func _draw_sear_moth(at: Vector2, pest, flutter: float) -> void:
