@@ -69,6 +69,53 @@ const START_CELL := Vector2i(7, 5)
 const PROJECTILE_RADIUS := 4.0
 const PROJECTILE_LIFE := 75
 
+# One bit per coverage kind. Rebuilt when a plant is added, then tile queries are a lookup.
+# Bit 0 is ordinary light. The rest follow the single-flag tile queries.
+const COVER_LIGHT := 1 << 0
+const COVER_SHROUD := 1 << 1
+const COVER_RIND := 1 << 2
+const COVER_PITCH := 1 << 3
+const COVER_FROST := 1 << 4
+const COVER_WEB := 1 << 5
+const COVER_GLASS := 1 << 6
+const COVER_SCALE := 1 << 7
+const COVER_MAIL := 1 << 8
+const COVER_HIDE := 1 << 9
+const COVER_DUSK := 1 << 10
+const COVER_VEIL := 1 << 11
+const COVER_PALL := 1 << 12
+const COVER_GLOOM := 1 << 13
+const COVER_MURK := 1 << 14
+const COVER_DREAD := 1 << 15
+const COVER_WOE := 1 << 16
+const COVER_BLIGHT := 1 << 17
+const COVER_ROT := 1 << 18
+const COVER_MILDEW := 1 << 19
+const COVER_RUST := 1 << 20
+const COVER_SCAB := 1 << 21
+const COVER_SPOT := 1 << 22
+const COVER_SCALD := 1 << 23
+const COVER_BLISTER := 1 << 24
+const COVER_CHAR := 1 << 25
+const COVER_SCORCH := 1 << 26
+const COVER_SEAR := 1 << 27
+const COVER_SINGE := 1 << 28
+const COVER_BRAND := 1 << 29
+const COVER_SCATHE := 1 << 30
+const COVER_CAUTER := 1 << 31
+const COVER_BLAIN := 1 << 32
+const COVER_SCURF := 1 << 33
+const COVER_SMUT := 1 << 34
+const COVER_BUNT := 1 << 35
+const COVER_ERGOT := 1 << 36
+const COVER_CANKER := 1 << 37
+const COVER_WILT := 1 << 38
+const COVER_CURL := 1 << 39
+const COVER_MOSAIC := 1 << 40
+const COVER_YELLOWS := 1 << 41
+const COVER_MOLD := 1 << 42
+const COVER_ANTHRACNOSE := 1 << 43
+
 # Nights 1–3 are the original waves. Nights 4 and 5 bring shroud moths, not a boss. Nights 1–79 omit curl_every; a missing key spawns no curl. Nights 1–81 omit mosaic_every; a missing key spawns no mosaic. Nights 1–83 omit yellows_every; a missing key spawns no yellows. Nights 1–85 omit mold_every; a missing key spawns no mold. Nights 1–87 omit anthracnose_every; a missing key spawns no anthracnose. Night 72 stays Bran and carries no curl. Night 73 stays Trub and carries no curl. Night 78 stays Boil, keeps wilt, and carries no curl. Night 79 stays Hop, keeps wilt, and carries no curl.
 # Nights 6 and 7 bring rind moths. Night 7 sends rind and shroud on the same moths.
 # Nights 8 and 9 bring pitch moths. Night 9 sends pitch, rind, and shroud together.
@@ -483,6 +530,8 @@ var plants: Array = []
 var pests: Array = []
 var projectiles: Array = []
 var events: Array = []
+var _coverage := PackedInt64Array()
+var _coverage_plants := -1
 
 var _rng := RandomNumberGenerator.new()
 var _next_pest_id: int = 1
@@ -695,6 +744,230 @@ func tile_fanons_wilt(tx: int, ty: int) -> bool:
 	return _tile_in_light(tx, ty, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true)
 
 
+func tile_coverage(tx: int, ty: int) -> int:
+	if tx < 0 or ty < 0 or tx >= MAP_W or ty >= MAP_H:
+		return 0
+	return _coverage_at(tx, ty)
+
+
+func _coverage_at(tx: int, ty: int) -> int:
+	if _coverage_plants != plants.size():
+		_rebuild_coverage()
+	return _coverage[ty * MAP_W + tx]
+
+
+func _rebuild_coverage() -> void:
+	var next := PackedInt64Array()
+	next.resize(MAP_W * MAP_H)
+	for entry in plants:
+		var grown := entry as Plant
+		if not grown.alive:
+			continue
+		var bits := _plant_coverage_bits(grown)
+		if bits == 0:
+			continue
+		for ty in MAP_H:
+			for tx in MAP_W:
+				if _circle_covers_tile(grown.pos, grown.light_radius, tx, ty):
+					var idx := ty * MAP_W + tx
+					next[idx] = next[idx] | bits
+	_coverage = next
+	_coverage_plants = plants.size()
+
+
+func _plant_coverage_bits(grown: Plant) -> int:
+	var bits := 0
+	if grown.casts_light:
+		bits |= COVER_LIGHT
+	if grown.burns_shroud:
+		bits |= COVER_SHROUD
+	if grown.cracks_rind:
+		bits |= COVER_RIND
+	if grown.melts_pitch:
+		bits |= COVER_PITCH
+	if grown.thaws_frost:
+		bits |= COVER_FROST
+	if grown.cuts_web:
+		bits |= COVER_WEB
+	if grown.cracks_glass:
+		bits |= COVER_GLASS
+	if grown.strips_scale:
+		bits |= COVER_SCALE
+	if grown.cracks_mail:
+		bits |= COVER_MAIL
+	if grown.splits_hide:
+		bits |= COVER_HIDE
+	if grown.shades_dusk:
+		bits |= COVER_DUSK
+	if grown.cowls_veil:
+		bits |= COVER_VEIL
+	if grown.hoods_pall:
+		bits |= COVER_PALL
+	if grown.cloaks_gloom:
+		bits |= COVER_GLOOM
+	if grown.capes_murk:
+		bits |= COVER_MURK
+	if grown.shawls_dread:
+		bits |= COVER_DREAD
+	if grown.stoles_woe:
+		bits |= COVER_WOE
+	if grown.mantles_blight:
+		bits |= COVER_BLIGHT
+	if grown.tippets_rot:
+		bits |= COVER_ROT
+	if grown.wimples_mildew:
+		bits |= COVER_MILDEW
+	if grown.albs_rust:
+		bits |= COVER_RUST
+	if grown.amices_scab:
+		bits |= COVER_SCAB
+	if grown.orphreys_spot:
+		bits |= COVER_SPOT
+	if grown.maniples_scald:
+		bits |= COVER_SCALD
+	if grown.chasubles_blister:
+		bits |= COVER_BLISTER
+	if grown.dalmatics_char:
+		bits |= COVER_CHAR
+	if grown.tunicles_scorch:
+		bits |= COVER_SCORCH
+	if grown.rochets_sear:
+		bits |= COVER_SEAR
+	if grown.copes_singe:
+		bits |= COVER_SINGE
+	if grown.surplices_brand:
+		bits |= COVER_BRAND
+	if grown.cottas_scathe:
+		bits |= COVER_SCATHE
+	if grown.chimeres_cauter:
+		bits |= COVER_CAUTER
+	if grown.mozzettas_blain:
+		bits |= COVER_BLAIN
+	if grown.birettas_scurf:
+		bits |= COVER_SCURF
+	if grown.zucchettos_smut:
+		bits |= COVER_SMUT
+	if grown.cinctures_bunt:
+		bits |= COVER_BUNT
+	if grown.vimpas_ergot:
+		bits |= COVER_ERGOT
+	if grown.sudariums_canker:
+		bits |= COVER_CANKER
+	if grown.fanons_wilt:
+		bits |= COVER_WILT
+	if grown.orales_curl:
+		bits |= COVER_CURL
+	if grown.humerals_mosaic:
+		bits |= COVER_MOSAIC
+	if grown.apparels_yellows:
+		bits |= COVER_YELLOWS
+	if grown.rationals_mold:
+		bits |= COVER_MOLD
+	if grown.almuces_anthracnose:
+		bits |= COVER_ANTHRACNOSE
+	return bits
+
+
+func _circle_covers_tile(source: Vector2, radius: float, tx: int, ty: int) -> bool:
+	var rect_min := Vector2(float(tx) * TILE, float(ty) * TILE)
+	var rect_max := rect_min + Vector2(TILE, TILE)
+	var closest := Vector2(
+		clampf(source.x, rect_min.x, rect_max.x),
+		clampf(source.y, rect_min.y, rect_max.y)
+	)
+	return source.distance_to(closest) <= radius
+
+
+func _coverage_want(shroud_only: bool, rind_only: bool, pitch_only: bool, frost_only: bool, web_only: bool, glass_only: bool, scale_only: bool, mail_only: bool, hide_only: bool, dusk_only: bool, veil_only: bool, pall_only: bool, gloom_only: bool, murk_only: bool, dread_only: bool, woe_only: bool, blight_only: bool, rot_only: bool, mildew_only: bool, rust_only: bool, scab_only: bool, spot_only: bool, scald_only: bool, blister_only: bool, char_only: bool, scorch_only: bool, sear_only: bool, singe_only: bool, brand_only: bool, scathe_only: bool, cauter_only: bool, blain_only: bool, scurf_only: bool, smut_only: bool, bunt_only: bool, ergot_only: bool, canker_only: bool, wilt_only: bool, curl_only: bool, mosaic_only: bool, yellows_only: bool, mold_only: bool, anthracnose_only: bool) -> int:
+	var want := 0
+	if shroud_only:
+		want |= COVER_SHROUD
+	if rind_only:
+		want |= COVER_RIND
+	if pitch_only:
+		want |= COVER_PITCH
+	if frost_only:
+		want |= COVER_FROST
+	if web_only:
+		want |= COVER_WEB
+	if glass_only:
+		want |= COVER_GLASS
+	if scale_only:
+		want |= COVER_SCALE
+	if mail_only:
+		want |= COVER_MAIL
+	if hide_only:
+		want |= COVER_HIDE
+	if dusk_only:
+		want |= COVER_DUSK
+	if veil_only:
+		want |= COVER_VEIL
+	if pall_only:
+		want |= COVER_PALL
+	if gloom_only:
+		want |= COVER_GLOOM
+	if murk_only:
+		want |= COVER_MURK
+	if dread_only:
+		want |= COVER_DREAD
+	if woe_only:
+		want |= COVER_WOE
+	if blight_only:
+		want |= COVER_BLIGHT
+	if rot_only:
+		want |= COVER_ROT
+	if mildew_only:
+		want |= COVER_MILDEW
+	if rust_only:
+		want |= COVER_RUST
+	if scab_only:
+		want |= COVER_SCAB
+	if spot_only:
+		want |= COVER_SPOT
+	if scald_only:
+		want |= COVER_SCALD
+	if blister_only:
+		want |= COVER_BLISTER
+	if char_only:
+		want |= COVER_CHAR
+	if scorch_only:
+		want |= COVER_SCORCH
+	if sear_only:
+		want |= COVER_SEAR
+	if singe_only:
+		want |= COVER_SINGE
+	if brand_only:
+		want |= COVER_BRAND
+	if scathe_only:
+		want |= COVER_SCATHE
+	if cauter_only:
+		want |= COVER_CAUTER
+	if blain_only:
+		want |= COVER_BLAIN
+	if scurf_only:
+		want |= COVER_SCURF
+	if smut_only:
+		want |= COVER_SMUT
+	if bunt_only:
+		want |= COVER_BUNT
+	if ergot_only:
+		want |= COVER_ERGOT
+	if canker_only:
+		want |= COVER_CANKER
+	if wilt_only:
+		want |= COVER_WILT
+	if curl_only:
+		want |= COVER_CURL
+	if mosaic_only:
+		want |= COVER_MOSAIC
+	if yellows_only:
+		want |= COVER_YELLOWS
+	if mold_only:
+		want |= COVER_MOLD
+	if anthracnose_only:
+		want |= COVER_ANTHRACNOSE
+	return want
+
 
 
 
@@ -704,6 +977,13 @@ func tile_fanons_wilt(tx: int, ty: int) -> bool:
 func _tile_in_light(tx: int, ty: int, shroud_only: bool, rind_only: bool, pitch_only: bool, frost_only: bool, web_only: bool, glass_only: bool, scale_only: bool, mail_only: bool, hide_only: bool, dusk_only: bool, veil_only: bool = false, pall_only: bool = false, gloom_only: bool = false, murk_only: bool = false, dread_only: bool = false, woe_only: bool = false, blight_only: bool = false, rot_only: bool = false, mildew_only: bool = false, rust_only: bool = false, scab_only: bool = false, spot_only: bool = false, scald_only: bool = false, blister_only: bool = false, char_only: bool = false, scorch_only: bool = false, sear_only: bool = false, singe_only: bool = false, brand_only: bool = false, scathe_only: bool = false, cauter_only: bool = false, blain_only: bool = false, scurf_only: bool = false, smut_only: bool = false, bunt_only: bool = false, ergot_only: bool = false, canker_only: bool = false, wilt_only: bool = false, curl_only: bool = false, mosaic_only: bool = false, yellows_only: bool = false, mold_only: bool = false, anthracnose_only: bool = false) -> bool:
 	if tx < 0 or ty < 0 or tx >= MAP_W or ty >= MAP_H:
 		return false
+	var want := _coverage_want(shroud_only, rind_only, pitch_only, frost_only, web_only, glass_only, scale_only, mail_only, hide_only, dusk_only, veil_only, pall_only, gloom_only, murk_only, dread_only, woe_only, blight_only, rot_only, mildew_only, rust_only, scab_only, spot_only, scald_only, blister_only, char_only, scorch_only, sear_only, singe_only, brand_only, scathe_only, cauter_only, blain_only, scurf_only, smut_only, bunt_only, ergot_only, canker_only, wilt_only, curl_only, mosaic_only, yellows_only, mold_only, anthracnose_only)
+	# One flag, or ordinary light: any matching plant is enough, so the tile mask matches the scan.
+	if want == 0 or (want & (want - 1)) == 0:
+		var bits := _coverage_at(tx, ty)
+		if want == 0:
+			return (bits & COVER_LIGHT) != 0
+		return (bits & want) != 0
 	var rect_min := Vector2(float(tx) * TILE, float(ty) * TILE)
 	var rect_max := rect_min + Vector2(TILE, TILE)
 	for plant in plants:

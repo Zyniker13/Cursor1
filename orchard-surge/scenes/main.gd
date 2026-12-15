@@ -801,98 +801,99 @@ func _draw_fog() -> void:
 	for ty in Sim.MAP_H:
 		for tx in Sim.MAP_W:
 			var rect := _tile_rect(tx, ty)
-			if sim.tile_burns_shroud(tx, ty):
+			var bits: int = sim.tile_coverage(tx, ty)
+			if (bits & Sim.COVER_SHROUD) != 0:
 				draw_rect(rect, Color(0.9, 0.32, 0.12, 0.12), true)
-				if sim.tile_cracks_rind(tx, ty):
+				if (bits & Sim.COVER_RIND) != 0:
 					draw_rect(rect, Color(0.72, 0.28, 0.4, 0.08), true)
-			elif sim.tile_cracks_rind(tx, ty):
+			elif (bits & Sim.COVER_RIND) != 0:
 				draw_rect(rect, Color(0.72, 0.28, 0.4, 0.12), true)
-			elif sim.tile_lit(tx, ty):
+			elif (bits & Sim.COVER_LIGHT) != 0:
 				draw_rect(rect, Color(0.95, 0.82, 0.45, 0.07), true)
 			else:
 				var alpha := 0.7 if late else 0.58
 				draw_rect(rect, Color(0.015, 0.02, 0.035, alpha), true)
-			if sim.tile_melts_pitch(tx, ty):
+			if (bits & Sim.COVER_PITCH) != 0:
 				draw_rect(rect, Color(0.95, 0.78, 0.28, 0.1), true)
-			if sim.tile_thaws_frost(tx, ty):
+			if (bits & Sim.COVER_FROST) != 0:
 				draw_rect(rect, Color(0.62, 0.86, 0.98, 0.1), true)
-			if sim.tile_cuts_web(tx, ty):
+			if (bits & Sim.COVER_WEB) != 0:
 				draw_rect(rect, Color(0.78, 0.7, 0.95, 0.1), true)
-			if sim.tile_cracks_glass(tx, ty):
+			if (bits & Sim.COVER_GLASS) != 0:
 				draw_rect(rect, Color(0.7, 0.95, 0.88, 0.1), true)
-			if sim.tile_strips_scale(tx, ty):
+			if (bits & Sim.COVER_SCALE) != 0:
 				draw_rect(rect, Color(0.86, 0.62, 0.32, 0.1), true)
-			if sim.tile_cracks_mail(tx, ty):
+			if (bits & Sim.COVER_MAIL) != 0:
 				draw_rect(rect, Color(0.72, 0.78, 0.84, 0.1), true)
-			if sim.tile_shades_dusk(tx, ty):
+			if (bits & Sim.COVER_DUSK) != 0:
 				draw_rect(rect, Color(0.42, 0.34, 0.62, 0.16), true)
-			if sim.tile_cowls_veil(tx, ty):
+			if (bits & Sim.COVER_VEIL) != 0:
 				draw_rect(rect, Color(0.9, 0.86, 0.74, 0.14), true)
-			if sim.tile_hoods_pall(tx, ty):
+			if (bits & Sim.COVER_PALL) != 0:
 				draw_rect(rect, Color(0.72, 0.56, 0.4, 0.14), true)
-			if sim.tile_cloaks_gloom(tx, ty):
+			if (bits & Sim.COVER_GLOOM) != 0:
 				draw_rect(rect, Color(0.36, 0.30, 0.52, 0.16), true)
-			if sim.tile_capes_murk(tx, ty):
+			if (bits & Sim.COVER_MURK) != 0:
 				draw_rect(rect, Color(0.22, 0.42, 0.38, 0.16), true)
-			if sim.tile_shawls_dread(tx, ty):
+			if (bits & Sim.COVER_DREAD) != 0:
 				draw_rect(rect, Color(0.62, 0.32, 0.48, 0.16), true)
-			if sim.tile_stoles_woe(tx, ty):
+			if (bits & Sim.COVER_WOE) != 0:
 				draw_rect(rect, Color(0.86, 0.84, 0.74, 0.16), true)
-			if sim.tile_mantles_blight(tx, ty):
+			if (bits & Sim.COVER_BLIGHT) != 0:
 				draw_rect(rect, Color(0.74, 0.86, 0.76, 0.16), true)
-			if sim.tile_tippets_rot(tx, ty):
+			if (bits & Sim.COVER_ROT) != 0:
 				draw_rect(rect, Color(0.62, 0.5, 0.34, 0.16), true)
-			if sim.tile_wimples_mildew(tx, ty):
+			if (bits & Sim.COVER_MILDEW) != 0:
 				draw_rect(rect, Color(0.58, 0.66, 0.36, 0.16), true)
-			if sim.tile_albs_rust(tx, ty):
+			if (bits & Sim.COVER_RUST) != 0:
 				draw_rect(rect, Color(0.78, 0.46, 0.22, 0.16), true)
-			if sim.tile_amices_scab(tx, ty):
+			if (bits & Sim.COVER_SCAB) != 0:
 				draw_rect(rect, Color(0.62, 0.52, 0.36, 0.16), true)
-			if sim.tile_orphreys_spot(tx, ty):
+			if (bits & Sim.COVER_SPOT) != 0:
 				draw_rect(rect, Color(0.72, 0.42, 0.16, 0.16), true)
-			if sim.tile_maniples_scald(tx, ty):
+			if (bits & Sim.COVER_SCALD) != 0:
 				draw_rect(rect, Color(0.62, 0.16, 0.18, 0.16), true)
-			if sim.tile_chasubles_blister(tx, ty):
+			if (bits & Sim.COVER_BLISTER) != 0:
 				draw_rect(rect, Color(0.74, 0.86, 0.78, 0.16), true)
-			if sim.tile_dalmatics_char(tx, ty):
+			if (bits & Sim.COVER_CHAR) != 0:
 				draw_rect(rect, Color(0.78, 0.70, 0.48, 0.16), true)
-			if sim.tile_tunicles_scorch(tx, ty):
+			if (bits & Sim.COVER_SCORCH) != 0:
 				draw_rect(rect, Color(0.62, 0.74, 0.82, 0.16), true)
-			if sim.tile_rochets_sear(tx, ty):
+			if (bits & Sim.COVER_SEAR) != 0:
 				draw_rect(rect, Color(0.93, 0.90, 0.82, 0.16), true)
-			if sim.tile_copes_singe(tx, ty):
+			if (bits & Sim.COVER_SINGE) != 0:
 				draw_rect(rect, Color(0.45, 0.52, 0.78, 0.16), true)
-			if sim.tile_surplices_brand(tx, ty):
+			if (bits & Sim.COVER_BRAND) != 0:
 				draw_rect(rect, Color(0.93, 0.95, 0.98, 0.18), true)
-			if sim.tile_cottas_scathe(tx, ty):
+			if (bits & Sim.COVER_SCATHE) != 0:
 				draw_rect(rect, Color(0.95, 0.90, 0.74, 0.16), true)
-			if sim.tile_chimeres_cauter(tx, ty):
+			if (bits & Sim.COVER_CAUTER) != 0:
 				draw_rect(rect, Color(0.55, 0.18, 0.16, 0.16), true)
-			if sim.tile_mozzettas_blain(tx, ty):
+			if (bits & Sim.COVER_BLAIN) != 0:
 				draw_rect(rect, Color(0.42, 0.24, 0.58, 0.16), true)
-			if sim.tile_birettas_scurf(tx, ty):
+			if (bits & Sim.COVER_SCURF) != 0:
 				draw_rect(rect, Color(0.28, 0.28, 0.30, 0.16), true)
-			if sim.tile_zucchettos_smut(tx, ty):
+			if (bits & Sim.COVER_SMUT) != 0:
 				draw_rect(rect, Color(0.55, 0.22, 0.30, 0.16), true)
-			if sim.tile_cinctures_bunt(tx, ty):
+			if (bits & Sim.COVER_BUNT) != 0:
 				draw_rect(rect, Color(0.48, 0.54, 0.36, 0.16), true)
-			if sim.tile_vimpas_ergot(tx, ty):
+			if (bits & Sim.COVER_ERGOT) != 0:
 				draw_rect(rect, Color(0.58, 0.48, 0.68, 0.16), true)
-			if sim.tile_almuces_anthracnose(tx, ty):
+			if (bits & Sim.COVER_ANTHRACNOSE) != 0:
 				draw_rect(rect, Color(0.62, 0.52, 0.40, 0.16), true)
-			if sim.tile_rationals_mold(tx, ty):
+			if (bits & Sim.COVER_MOLD) != 0:
 				draw_rect(rect, Color(0.48, 0.58, 0.40, 0.16), true)
-			if sim.tile_apparels_yellows(tx, ty):
+			if (bits & Sim.COVER_YELLOWS) != 0:
 				draw_rect(rect, Color(0.70, 0.58, 0.16, 0.16), true)
-			if sim.tile_humerals_mosaic(tx, ty):
+			if (bits & Sim.COVER_MOSAIC) != 0:
 				draw_rect(rect, Color(0.48, 0.40, 0.62, 0.16), true)
-			if sim.tile_orales_curl(tx, ty):
+			if (bits & Sim.COVER_CURL) != 0:
 				draw_rect(rect, Color(0.70, 0.36, 0.22, 0.16), true)
-			if sim.tile_fanons_wilt(tx, ty):
+			if (bits & Sim.COVER_WILT) != 0:
 				draw_rect(rect, Color(0.84, 0.72, 0.36, 0.16), true)
-			if sim.tile_sudariums_canker(tx, ty):
+			if (bits & Sim.COVER_CANKER) != 0:
 				draw_rect(rect, Color(0.78, 0.70, 0.52, 0.16), true)
-			if sim.tile_splits_hide(tx, ty):
+			if (bits & Sim.COVER_HIDE) != 0:
 				draw_rect(rect, Color(0.86, 0.7, 0.42, 0.1), true)
 
 
@@ -1662,12 +1663,16 @@ func _draw_pest(pest) -> void:
 	var flutter := sin(float(sim.tick) * 0.45 + float(pest.id)) * 3.0
 	if _anthracnose_only(pest):
 		_draw_anthracnose_moth(at, pest, flutter)
+		return
 	if _mold_only(pest):
 		_draw_mold_moth(at, pest, flutter)
+		return
 	if _yellows_only(pest):
 		_draw_yellows_moth(at, pest, flutter)
+		return
 	if _mosaic_only(pest):
 		_draw_mosaic_moth(at, pest, flutter)
+		return
 	if _curl_only(pest):
 		_draw_curl_moth(at, pest, flutter)
 		return
