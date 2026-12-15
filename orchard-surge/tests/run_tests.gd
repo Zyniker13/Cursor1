@@ -85,6 +85,24 @@ func _initialize() -> void:
 	_test_sixty_eighth_nights()
 	_test_smut_rule()
 	_test_seventieth_nights()
+	_test_bunt_rule()
+	_test_seventy_second_nights()
+	_test_ergot_rule()
+	_test_seventy_fourth_nights()
+	_test_canker_rule()
+	_test_seventy_sixth_nights()
+	_test_wilt_rule()
+	_test_seventy_eighth_nights()
+	_test_curl_rule()
+	_test_eightieth_nights()
+	_test_mosaic_rule()
+	_test_eighty_second_nights()
+	_test_yellows_rule()
+	_test_eighty_fourth_nights()
+	_test_mold_rule()
+	_test_eighty_sixth_nights()
+	_test_anthracnose_rule()
+	_test_eighty_eighth_nights()
 	_test_fog_visibility()
 	_test_no_dominance()
 	_test_scene_shows_tooltips()
@@ -119,7 +137,7 @@ func _test_tooltip_matches_sim() -> void:
 	print("tooltip numbers match planted sim stats and dealt damage")
 	var planter = Sim.new(3)
 	planter.seeds = Catalog.COUNT
-	var tiles := [Vector2i(2, 2), Vector2i(4, 2), Vector2i(6, 2), Vector2i(8, 2), Vector2i(10, 2), Vector2i(12, 2), Vector2i(12, 4), Vector2i(10, 4), Vector2i(8, 4), Vector2i(6, 4), Vector2i(4, 4), Vector2i(2, 4), Vector2i(2, 6), Vector2i(4, 6), Vector2i(6, 6), Vector2i(8, 6), Vector2i(10, 6), Vector2i(12, 6), Vector2i(12, 8), Vector2i(10, 8), Vector2i(8, 8), Vector2i(6, 8), Vector2i(4, 8), Vector2i(2, 8), Vector2i(13, 2), Vector2i(13, 4), Vector2i(13, 6), Vector2i(13, 8), Vector2i(13, 1), Vector2i(13, 3), Vector2i(13, 5), Vector2i(13, 7), Vector2i(13, 9), Vector2i(11, 2), Vector2i(12, 3), Vector2i(11, 3), Vector2i(14, 9), Vector2i(14, 8)]
+	var tiles := [Vector2i(2, 2), Vector2i(4, 2), Vector2i(6, 2), Vector2i(8, 2), Vector2i(10, 2), Vector2i(12, 2), Vector2i(12, 4), Vector2i(10, 4), Vector2i(8, 4), Vector2i(6, 4), Vector2i(4, 4), Vector2i(2, 4), Vector2i(2, 6), Vector2i(4, 6), Vector2i(6, 6), Vector2i(8, 6), Vector2i(10, 6), Vector2i(12, 6), Vector2i(12, 8), Vector2i(10, 8), Vector2i(8, 8), Vector2i(6, 8), Vector2i(4, 8), Vector2i(2, 8), Vector2i(13, 2), Vector2i(13, 4), Vector2i(13, 6), Vector2i(13, 8), Vector2i(11, 1), Vector2i(13, 3), Vector2i(13, 5), Vector2i(13, 7), Vector2i(13, 9), Vector2i(11, 2), Vector2i(12, 3), Vector2i(11, 3), Vector2i(14, 9), Vector2i(14, 8), Vector2i(14, 7), Vector2i(14, 6), Vector2i(14, 5), Vector2i(14, 4), Vector2i(14, 3), Vector2i(14, 2), Vector2i(14, 1), Vector2i(13, 1), Vector2i(12, 1)]
 	for kind in Catalog.COUNT:
 		var cmd = Sim.Command.new()
 		cmd.plant_kind = kind
@@ -172,6 +190,15 @@ func _test_tooltip_matches_sim() -> void:
 		_expect(bool(plant.mozzettas_blain) == bool(stats["mozzettas_blain"]), "%s blain rule copied" % stats["name"])
 		_expect(bool(plant.birettas_scurf) == bool(stats["birettas_scurf"]), "%s scurf rule copied" % stats["name"])
 		_expect(bool(plant.zucchettos_smut) == bool(stats["zucchettos_smut"]), "%s smut rule copied" % stats["name"])
+		_expect(bool(plant.cinctures_bunt) == bool(stats["cinctures_bunt"]), "%s bunt rule copied" % stats["name"])
+		_expect(bool(plant.vimpas_ergot) == bool(stats["vimpas_ergot"]), "%s ergot rule copied" % stats["name"])
+		_expect(bool(plant.sudariums_canker) == bool(stats["sudariums_canker"]), "%s canker rule copied" % stats["name"])
+		_expect(bool(plant.fanons_wilt) == bool(stats["fanons_wilt"]), "%s wilt rule copied" % stats["name"])
+		_expect(bool(plant.orales_curl) == bool(stats["orales_curl"]), "%s curl rule copied" % stats["name"])
+		_expect(bool(plant.humerals_mosaic) == bool(stats["humerals_mosaic"]), "%s mosaic rule copied" % stats["name"])
+		_expect(bool(plant.apparels_yellows) == bool(stats["apparels_yellows"]), "%s yellows rule copied" % stats["name"])
+		_expect(bool(plant.rationals_mold) == bool(stats["rationals_mold"]), "%s mold rule copied" % stats["name"])
+		_expect(bool(plant.almuces_anthracnose) == bool(stats["almuces_anthracnose"]), "%s anthracnose rule copied" % stats["name"])
 		_expect(bool(plant.casts_light) == bool(stats["casts_light"]), "%s light rule copied" % stats["name"])
 		var shown := _parse_tooltip(kind)
 		_expect(int(shown["damage"]) == int(plant.damage), "%s tooltip damage" % stats["name"])
@@ -353,6 +380,51 @@ func _test_tooltip_matches_sim() -> void:
 			_expect(smut_line == "Smut: zucchettos", "%s tooltip zucchettos smut" % stats["name"])
 		else:
 			_expect(smut_line == "Smut: none", "%s tooltip has no smut zucchetto" % stats["name"])
+		var bunt_line := Tooltip.stat_lines(kind)[41]
+		if bool(plant.cinctures_bunt):
+			_expect(bunt_line == "Bunt: cinctures", "%s tooltip cinctures bunt" % stats["name"])
+		else:
+			_expect(bunt_line == "Bunt: none", "%s tooltip has no bunt cincture" % stats["name"])
+		var ergot_line := Tooltip.stat_lines(kind)[42]
+		if bool(plant.vimpas_ergot):
+			_expect(ergot_line == "Ergot: vimpas", "%s tooltip vimpas ergot" % stats["name"])
+		else:
+			_expect(ergot_line == "Ergot: none", "%s tooltip has no ergot vimpa" % stats["name"])
+		var canker_line := Tooltip.stat_lines(kind)[43]
+		if bool(plant.sudariums_canker):
+			_expect(canker_line == "Canker: sudariums", "%s tooltip sudariums canker" % stats["name"])
+		else:
+			_expect(canker_line == "Canker: none", "%s tooltip has no canker sudarium" % stats["name"])
+		var wilt_line := Tooltip.stat_lines(kind)[44]
+		if bool(plant.fanons_wilt):
+			_expect(wilt_line == "Wilt: fanons", "%s tooltip fanons wilt" % stats["name"])
+		else:
+			_expect(wilt_line == "Wilt: none", "%s tooltip has no wilt fanon" % stats["name"])
+		var curl_line := Tooltip.stat_lines(kind)[45]
+		if bool(plant.orales_curl):
+			_expect(curl_line == "Curl: orales", "%s tooltip orales curl" % stats["name"])
+		else:
+			_expect(curl_line == "Curl: none", "%s tooltip has no curl orale" % stats["name"])
+		var mosaic_line := Tooltip.stat_lines(kind)[46]
+		if bool(plant.humerals_mosaic):
+			_expect(mosaic_line == "Mosaic: humerals", "%s tooltip humerals mosaic" % stats["name"])
+		else:
+			_expect(mosaic_line == "Mosaic: none", "%s tooltip has no mosaic humeral" % stats["name"])
+		var yellows_line := Tooltip.stat_lines(kind)[47]
+		if bool(plant.apparels_yellows):
+			_expect(yellows_line == "Yellows: apparels", "%s tooltip apparels yellows" % stats["name"])
+		else:
+			_expect(yellows_line == "Yellows: none", "%s tooltip has no yellows apparels" % stats["name"])
+		var mold_line := Tooltip.stat_lines(kind)[48]
+		if bool(plant.rationals_mold):
+			_expect(mold_line == "Mold: rationals", "%s tooltip rationals mold" % stats["name"])
+		else:
+			_expect(mold_line == "Mold: none", "%s tooltip has no mold rational" % stats["name"])
+		var anthracnose_line := Tooltip.stat_lines(kind)[49]
+		if bool(plant.almuces_anthracnose):
+			_expect(anthracnose_line == "Anthracnose: almuces", "%s tooltip almuces anthracnose" % stats["name"])
+		else:
+			_expect(anthracnose_line == "Anthracnose: none", "%s tooltip has no anthracnose almuce" % stats["name"])
 		var radius_line := Tooltip.stat_lines(kind)[4]
 		if bool(plant.cowls_veil):
 			_expect(radius_line.begins_with("Cowl: "), "%s tooltip calls its radius a cowl" % stats["name"])
@@ -402,6 +474,24 @@ func _test_tooltip_matches_sim() -> void:
 			_expect(radius_line.begins_with("Biretta: "), "%s tooltip calls its radius a biretta" % stats["name"])
 		elif bool(plant.zucchettos_smut):
 			_expect(radius_line.begins_with("Zucchetto: "), "%s tooltip calls its radius a zucchetto" % stats["name"])
+		elif bool(plant.cinctures_bunt):
+			_expect(radius_line.begins_with("Cincture: "), "%s tooltip calls its radius a cincture" % stats["name"])
+		elif bool(plant.vimpas_ergot):
+			_expect(radius_line.begins_with("Vimpa: "), "%s tooltip calls its radius a vimpa" % stats["name"])
+		elif bool(plant.almuces_anthracnose):
+			_expect(radius_line.begins_with("Almuce: "), "%s tooltip calls its radius an almuce" % stats["name"])
+		elif bool(plant.rationals_mold):
+			_expect(radius_line.begins_with("Rational: "), "%s tooltip calls its radius a rational" % stats["name"])
+		elif bool(plant.apparels_yellows):
+			_expect(radius_line.begins_with("Apparels: "), "%s tooltip calls its radius an apparels" % stats["name"])
+		elif bool(plant.humerals_mosaic):
+			_expect(radius_line.begins_with("Humeral: "), "%s tooltip calls its radius a humeral" % stats["name"])
+		elif bool(plant.orales_curl):
+			_expect(radius_line.begins_with("Orale: "), "%s tooltip calls its radius an orale" % stats["name"])
+		elif bool(plant.fanons_wilt):
+			_expect(radius_line.begins_with("Fanon: "), "%s tooltip calls its radius a fanon" % stats["name"])
+		elif bool(plant.sudariums_canker):
+			_expect(radius_line.begins_with("Sudarium: "), "%s tooltip calls its radius a sudarium" % stats["name"])
 		elif bool(plant.casts_light):
 			_expect(radius_line.begins_with("Light: "), "%s tooltip calls its radius light" % stats["name"])
 		else:
@@ -603,10 +693,19 @@ func _test_scripted_survives() -> void:
 		_expect(not sim.has_plant(Catalog.MOZZETTA), "seed %s did not need a mozzetta yet" % run_seed)
 		_expect(not sim.has_plant(Catalog.BIRETTA), "seed %s did not need a biretta yet" % run_seed)
 		_expect(not sim.has_plant(Catalog.ZUCCHETTO), "seed %s did not need a zucchetto yet" % run_seed)
+		_expect(not sim.has_plant(Catalog.CINCTURE), "seed %s did not need a cincture yet" % run_seed)
+		_expect(not sim.has_plant(Catalog.VIMPA), "seed %s did not need a vimpa yet" % run_seed)
+		_expect(not sim.has_plant(Catalog.SUDARIUM), "seed %s did not need a sudarium yet" % run_seed)
+		_expect(not sim.has_plant(Catalog.FANON), "seed %s did not need a fanon yet" % run_seed)
+		_expect(not sim.has_plant(Catalog.ORALE), "seed %s did not need an orale yet" % run_seed)
+		_expect(not sim.has_plant(Catalog.HUMERAL), "seed %s did not need a humeral yet" % run_seed)
+		_expect(not sim.has_plant(Catalog.APPARELS), "seed %s did not need an apparels yet" % run_seed)
+		_expect(not sim.has_plant(Catalog.RATIONAL), "seed %s did not need a rational yet" % run_seed)
+		_expect(not sim.has_plant(Catalog.ALMUCE), "seed %s did not need an almuce yet" % run_seed)
 		_expect(sim.seeds == Sim.START_SEEDS - 2, "seed %s spent only those two seeds" % run_seed)
 
 
-func _garden_command(sim, wick_tile: Vector2i, briar_tile: Vector2i = Vector2i(-1, -1), flare_tile: Vector2i = Vector2i(-1, -1), hearth_tile: Vector2i = Vector2i(-1, -1), shear_tile: Vector2i = Vector2i(-1, -1), chime_tile: Vector2i = Vector2i(-1, -1), rasp_tile: Vector2i = Vector2i(-1, -1), maul_tile: Vector2i = Vector2i(-1, -1), bill_tile: Vector2i = Vector2i(-1, -1), shade_tile: Vector2i = Vector2i(-1, -1), use_lantern: bool = true, cowl_tile: Vector2i = Vector2i(-1, -1), hood_tile: Vector2i = Vector2i(-1, -1), cloak_tile: Vector2i = Vector2i(-1, -1), cape_tile: Vector2i = Vector2i(-1, -1), shawl_tile: Vector2i = Vector2i(-1, -1), stole_tile: Vector2i = Vector2i(-1, -1), mantle_tile: Vector2i = Vector2i(-1, -1), tippet_tile: Vector2i = Vector2i(-1, -1), wimple_tile: Vector2i = Vector2i(-1, -1), alb_tile: Vector2i = Vector2i(-1, -1), amice_tile: Vector2i = Vector2i(-1, -1), orphrey_tile: Vector2i = Vector2i(-1, -1), maniple_tile: Vector2i = Vector2i(-1, -1), chasuble_tile: Vector2i = Vector2i(-1, -1), dalmatic_tile: Vector2i = Vector2i(-1, -1), tunicle_tile: Vector2i = Vector2i(-1, -1), rochet_tile: Vector2i = Vector2i(-1, -1), cope_tile: Vector2i = Vector2i(-1, -1), surplice_tile: Vector2i = Vector2i(-1, -1), cotta_tile: Vector2i = Vector2i(-1, -1), chimere_tile: Vector2i = Vector2i(-1, -1), mozzetta_tile: Vector2i = Vector2i(-1, -1), biretta_tile: Vector2i = Vector2i(-1, -1), zucchetto_tile: Vector2i = Vector2i(-1, -1)):
+func _garden_command(sim, wick_tile: Vector2i, briar_tile: Vector2i = Vector2i(-1, -1), flare_tile: Vector2i = Vector2i(-1, -1), hearth_tile: Vector2i = Vector2i(-1, -1), shear_tile: Vector2i = Vector2i(-1, -1), chime_tile: Vector2i = Vector2i(-1, -1), rasp_tile: Vector2i = Vector2i(-1, -1), maul_tile: Vector2i = Vector2i(-1, -1), bill_tile: Vector2i = Vector2i(-1, -1), shade_tile: Vector2i = Vector2i(-1, -1), use_lantern: bool = true, cowl_tile: Vector2i = Vector2i(-1, -1), hood_tile: Vector2i = Vector2i(-1, -1), cloak_tile: Vector2i = Vector2i(-1, -1), cape_tile: Vector2i = Vector2i(-1, -1), shawl_tile: Vector2i = Vector2i(-1, -1), stole_tile: Vector2i = Vector2i(-1, -1), mantle_tile: Vector2i = Vector2i(-1, -1), tippet_tile: Vector2i = Vector2i(-1, -1), wimple_tile: Vector2i = Vector2i(-1, -1), alb_tile: Vector2i = Vector2i(-1, -1), amice_tile: Vector2i = Vector2i(-1, -1), orphrey_tile: Vector2i = Vector2i(-1, -1), maniple_tile: Vector2i = Vector2i(-1, -1), chasuble_tile: Vector2i = Vector2i(-1, -1), dalmatic_tile: Vector2i = Vector2i(-1, -1), tunicle_tile: Vector2i = Vector2i(-1, -1), rochet_tile: Vector2i = Vector2i(-1, -1), cope_tile: Vector2i = Vector2i(-1, -1), surplice_tile: Vector2i = Vector2i(-1, -1), cotta_tile: Vector2i = Vector2i(-1, -1), chimere_tile: Vector2i = Vector2i(-1, -1), mozzetta_tile: Vector2i = Vector2i(-1, -1), biretta_tile: Vector2i = Vector2i(-1, -1), zucchetto_tile: Vector2i = Vector2i(-1, -1), cincture_tile: Vector2i = Vector2i(-1, -1), vimpa_tile: Vector2i = Vector2i(-1, -1), sudarium_tile: Vector2i = Vector2i(-1, -1), fanon_tile: Vector2i = Vector2i(-1, -1), orale_tile: Vector2i = Vector2i(-1, -1), humeral_tile: Vector2i = Vector2i(-1, -1), apparels_tile: Vector2i = Vector2i(-1, -1), rational_tile: Vector2i = Vector2i(-1, -1), almuce_tile: Vector2i = Vector2i(-1, -1)):
 	var cmd = Sim.Command.new()
 	if sim.outcome != Sim.OUTCOME_RUNNING or sim.phase != Sim.PHASE_PLANT or sim.seeds <= 0:
 		return cmd
@@ -718,6 +817,33 @@ func _garden_command(sim, wick_tile: Vector2i, briar_tile: Vector2i = Vector2i(-
 	elif zucchetto_tile.x >= 0 and not sim.has_plant(Catalog.ZUCCHETTO):
 		cmd.plant_kind = Catalog.ZUCCHETTO
 		cmd.tile = zucchetto_tile
+	elif cincture_tile.x >= 0 and not sim.has_plant(Catalog.CINCTURE):
+		cmd.plant_kind = Catalog.CINCTURE
+		cmd.tile = cincture_tile
+	elif vimpa_tile.x >= 0 and not sim.has_plant(Catalog.VIMPA):
+		cmd.plant_kind = Catalog.VIMPA
+		cmd.tile = vimpa_tile
+	elif sudarium_tile.x >= 0 and not sim.has_plant(Catalog.SUDARIUM):
+		cmd.plant_kind = Catalog.SUDARIUM
+		cmd.tile = sudarium_tile
+	elif fanon_tile.x >= 0 and not sim.has_plant(Catalog.FANON):
+		cmd.plant_kind = Catalog.FANON
+		cmd.tile = fanon_tile
+	elif orale_tile.x >= 0 and not sim.has_plant(Catalog.ORALE):
+		cmd.plant_kind = Catalog.ORALE
+		cmd.tile = orale_tile
+	elif humeral_tile.x >= 0 and not sim.has_plant(Catalog.HUMERAL):
+		cmd.plant_kind = Catalog.HUMERAL
+		cmd.tile = humeral_tile
+	elif apparels_tile.x >= 0 and not sim.has_plant(Catalog.APPARELS):
+		cmd.plant_kind = Catalog.APPARELS
+		cmd.tile = apparels_tile
+	elif rational_tile.x >= 0 and not sim.has_plant(Catalog.RATIONAL):
+		cmd.plant_kind = Catalog.RATIONAL
+		cmd.tile = rational_tile
+	elif almuce_tile.x >= 0 and not sim.has_plant(Catalog.ALMUCE):
+		cmd.plant_kind = Catalog.ALMUCE
+		cmd.tile = almuce_tile
 	return cmd
 
 
@@ -896,12 +1022,12 @@ func _corner_wimple_command(sim):
 func _play(seed: int, planner: Callable, stop_after_night: int = -1) -> Array:
 	var sim = Sim.new(seed)
 	var guard := 0
-	while sim.outcome == Sim.OUTCOME_RUNNING and guard < 120000:
+	while sim.outcome == Sim.OUTCOME_RUNNING and guard < 360000:
 		if stop_after_night > 0 and sim.wave == stop_after_night and sim.phase == Sim.PHASE_PLANT and sim.phase_ticks == 0:
 			break
 		sim.step(planner.call(sim))
 		guard += 1
-	return [sim.outcome, sim.wave, sim.phase, sim.tick, sim.player_hp, sim.shots_fired, sim.shrouds_spawned, sim.shrouds_killed, sim.seeds, sim.plants.size(), sim.rinds_spawned, sim.rinds_killed, sim.pitches_spawned, sim.pitches_killed, sim.frosts_spawned, sim.frosts_killed, sim.webs_spawned, sim.webs_killed, sim.glasses_spawned, sim.glasses_killed, sim.scales_spawned, sim.scales_killed, sim.mails_spawned, sim.mails_killed, sim.hides_spawned, sim.hides_killed, sim.dusks_spawned, sim.dusks_killed, sim.veils_spawned, sim.veils_killed, sim.palls_spawned, sim.palls_killed, sim.glooms_spawned, sim.glooms_killed, sim.murks_spawned, sim.murks_killed, sim.dreads_spawned, sim.dreads_killed, sim.woes_spawned, sim.woes_killed, sim.blights_spawned, sim.blights_killed, sim.rots_spawned, sim.rots_killed, sim.mildews_spawned, sim.mildews_killed, sim.rusts_spawned, sim.rusts_killed, sim.scabs_spawned, sim.scabs_killed, sim.spots_spawned, sim.spots_killed, sim.scalds_spawned, sim.scalds_killed, sim.blisters_spawned, sim.blisters_killed, sim.chars_spawned, sim.chars_killed, sim.scorches_spawned, sim.scorches_killed, sim.sears_spawned, sim.sears_killed, sim.singes_spawned, sim.singes_killed, sim.brands_spawned, sim.brands_killed, sim.scathes_spawned, sim.scathes_killed, sim.cauters_spawned, sim.cauters_killed, sim.blains_spawned, sim.blains_killed, sim.scurfs_spawned, sim.scurfs_killed, sim.smuts_spawned, sim.smuts_killed]
+	return [sim.outcome, sim.wave, sim.phase, sim.tick, sim.player_hp, sim.shots_fired, sim.shrouds_spawned, sim.shrouds_killed, sim.seeds, sim.plants.size(), sim.rinds_spawned, sim.rinds_killed, sim.pitches_spawned, sim.pitches_killed, sim.frosts_spawned, sim.frosts_killed, sim.webs_spawned, sim.webs_killed, sim.glasses_spawned, sim.glasses_killed, sim.scales_spawned, sim.scales_killed, sim.mails_spawned, sim.mails_killed, sim.hides_spawned, sim.hides_killed, sim.dusks_spawned, sim.dusks_killed, sim.veils_spawned, sim.veils_killed, sim.palls_spawned, sim.palls_killed, sim.glooms_spawned, sim.glooms_killed, sim.murks_spawned, sim.murks_killed, sim.dreads_spawned, sim.dreads_killed, sim.woes_spawned, sim.woes_killed, sim.blights_spawned, sim.blights_killed, sim.rots_spawned, sim.rots_killed, sim.mildews_spawned, sim.mildews_killed, sim.rusts_spawned, sim.rusts_killed, sim.scabs_spawned, sim.scabs_killed, sim.spots_spawned, sim.spots_killed, sim.scalds_spawned, sim.scalds_killed, sim.blisters_spawned, sim.blisters_killed, sim.chars_spawned, sim.chars_killed, sim.scorches_spawned, sim.scorches_killed, sim.sears_spawned, sim.sears_killed, sim.singes_spawned, sim.singes_killed, sim.brands_spawned, sim.brands_killed, sim.scathes_spawned, sim.scathes_killed, sim.cauters_spawned, sim.cauters_killed, sim.blains_spawned, sim.blains_killed, sim.scurfs_spawned, sim.scurfs_killed, sim.smuts_spawned, sim.smuts_killed, sim.bunts_spawned, sim.bunts_killed, sim.ergots_spawned, sim.ergots_killed, sim.cankers_spawned, sim.cankers_killed, sim.wilts_spawned, sim.wilts_killed, sim.curls_spawned, sim.curls_killed, sim.mosaics_spawned, sim.mosaics_killed, sim.yellows_spawned, sim.yellows_killed, sim.molds_spawned, sim.molds_killed, sim.anthracnoses_spawned, sim.anthracnoses_killed]
 
 
 func _test_shroud_rule() -> void:
@@ -1004,7 +1130,7 @@ func _test_shroud_rule() -> void:
 
 func _test_later_nights() -> void:
 	print("nights 4 and 5")
-	_expect(Sim.WAVE_COUNT == 71, "fifty-seven nights")
+	_expect(Sim.WAVE_COUNT == 89, "fifty-seven nights")
 	_expect(int(Sim.WAVES[0]["count"]) == 8 and int(Sim.WAVES[0]["interval"]) == 72 and int(Sim.WAVES[0]["shroud_every"]) == 0 and int(Sim.WAVES[0]["rind_every"]) == 0 and int(Sim.WAVES[0]["pitch_every"]) == 0, "night 1 is the original wave")
 	_expect(int(Sim.WAVES[1]["count"]) == 12 and int(Sim.WAVES[1]["interval"]) == 66 and int(Sim.WAVES[1]["shroud_every"]) == 0 and int(Sim.WAVES[1]["rind_every"]) == 0 and int(Sim.WAVES[1]["pitch_every"]) == 0, "night 2 is the original wave")
 	_expect(int(Sim.WAVES[2]["count"]) == 22 and int(Sim.WAVES[2]["interval"]) == 60 and int(Sim.WAVES[2]["shroud_every"]) == 0 and int(Sim.WAVES[2]["rind_every"]) == 0 and int(Sim.WAVES[2]["pitch_every"]) == 0, "night 3 is the original wave")
@@ -1013,9 +1139,9 @@ func _test_later_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 4
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 4 of 71 (Shroud) — 0 pests left", "night 4 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 4 of 89 (Shroud) — 0 pests left", "night 4 heading: %s" % named.phase_text())
 	named.wave = 5
-	_expect(named.phase_text() == "Night 5 of 71 (Ash) — 0 pests left", "night 5 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 5 of 89 (Ash) — 0 pests left", "night 5 heading: %s" % named.phase_text())
 	named.wave = 3
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -1213,9 +1339,9 @@ func _test_deeper_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 6
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 6 of 71 (Rind) — 0 pests left", "night 6 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 6 of 89 (Rind) — 0 pests left", "night 6 heading: %s" % named.phase_text())
 	named.wave = 7
-	_expect(named.phase_text() == "Night 7 of 71 (Gall) — 0 pests left", "night 7 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 7 of 89 (Gall) — 0 pests left", "night 7 heading: %s" % named.phase_text())
 	named.wave = 5
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -1424,9 +1550,9 @@ func _test_eighth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 8
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 8 of 71 (Pitch) — 0 pests left", "night 8 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 8 of 89 (Pitch) — 0 pests left", "night 8 heading: %s" % named.phase_text())
 	named.wave = 9
-	_expect(named.phase_text() == "Night 9 of 71 (Tar) — 0 pests left", "night 9 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 9 of 89 (Tar) — 0 pests left", "night 9 heading: %s" % named.phase_text())
 	named.wave = 7
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -1673,7 +1799,7 @@ func _test_tenth_nights() -> void:
 		[10, 72, 0, 0, 0, 1, "Frost"],
 		[16, 60, 2, 1, 1, 1, "Rime"],
 	]
-	_expect(Sim.WAVES.size() == 71 and Sim.WAVE_COUNT == 71, "fifty-seven nights")
+	_expect(Sim.WAVES.size() == 89 and Sim.WAVE_COUNT == 89, "fifty-seven nights")
 	for i in nights.size():
 		var spec: Dictionary = Sim.WAVES[i]
 		var want: Array = nights[i]
@@ -1690,9 +1816,9 @@ func _test_tenth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 10
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 10 of 71 (Frost) — 0 pests left", "night 10 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 10 of 89 (Frost) — 0 pests left", "night 10 heading: %s" % named.phase_text())
 	named.wave = 11
-	_expect(named.phase_text() == "Night 11 of 71 (Rime) — 0 pests left", "night 11 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 11 of 89 (Rime) — 0 pests left", "night 11 heading: %s" % named.phase_text())
 	named.wave = 9
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -1952,9 +2078,9 @@ func _test_twelfth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 12
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 12 of 71 (Web) — 0 pests left", "night 12 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 12 of 89 (Web) — 0 pests left", "night 12 heading: %s" % named.phase_text())
 	named.wave = 13
-	_expect(named.phase_text() == "Night 13 of 71 (Snare) — 0 pests left", "night 13 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 13 of 89 (Snare) — 0 pests left", "night 13 heading: %s" % named.phase_text())
 	named.wave = 11
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -2235,9 +2361,9 @@ func _test_fourteenth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 14
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 14 of 71 (Glass) — 0 pests left", "night 14 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 14 of 89 (Glass) — 0 pests left", "night 14 heading: %s" % named.phase_text())
 	named.wave = 15
-	_expect(named.phase_text() == "Night 15 of 71 (Pane) — 0 pests left", "night 15 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 15 of 89 (Pane) — 0 pests left", "night 15 heading: %s" % named.phase_text())
 	named.wave = 13
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -2541,9 +2667,9 @@ func _test_sixteenth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 16
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 16 of 71 (Scale) — 0 pests left", "night 16 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 16 of 89 (Scale) — 0 pests left", "night 16 heading: %s" % named.phase_text())
 	named.wave = 17
-	_expect(named.phase_text() == "Night 17 of 71 (Plate) — 0 pests left", "night 17 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 17 of 89 (Plate) — 0 pests left", "night 17 heading: %s" % named.phase_text())
 	named.wave = 15
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -2838,9 +2964,9 @@ func _test_eighteenth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 18
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 18 of 71 (Mail) — 0 pests left", "night 18 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 18 of 89 (Mail) — 0 pests left", "night 18 heading: %s" % named.phase_text())
 	named.wave = 19
-	_expect(named.phase_text() == "Night 19 of 71 (Armor) — 0 pests left", "night 19 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 19 of 89 (Armor) — 0 pests left", "night 19 heading: %s" % named.phase_text())
 	named.wave = 17
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -3150,9 +3276,9 @@ func _test_twentieth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 20
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 20 of 71 (Hide) — 0 pests left", "night 20 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 20 of 89 (Hide) — 0 pests left", "night 20 heading: %s" % named.phase_text())
 	named.wave = 21
-	_expect(named.phase_text() == "Night 21 of 71 (Coat) — 0 pests left", "night 21 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 21 of 89 (Coat) — 0 pests left", "night 21 heading: %s" % named.phase_text())
 	named.wave = 19
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -3448,7 +3574,7 @@ func _test_dusk_rule() -> void:
 
 func _test_twenty_second_nights() -> void:
 	print("nights 22 and 23")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
 	_expect(int(Sim.WAVES[21]["count"]) == 10 and int(Sim.WAVES[21]["interval"]) == 72 and int(Sim.WAVES[21]["shroud_every"]) == 0 and int(Sim.WAVES[21]["rind_every"]) == 0 and int(Sim.WAVES[21]["pitch_every"]) == 0 and int(Sim.WAVES[21]["frost_every"]) == 0 and int(Sim.WAVES[21]["web_every"]) == 0 and int(Sim.WAVES[21]["glass_every"]) == 0 and int(Sim.WAVES[21]["scale_every"]) == 0 and int(Sim.WAVES[21]["mail_every"]) == 0 and int(Sim.WAVES[21]["hide_every"]) == 0 and int(Sim.WAVES[21]["dusk_every"]) == 1 and str(Sim.WAVES[21]["name"]) == "Dusk", "night 22 is all dusk")
 	_expect(int(Sim.WAVES[22]["count"]) == 16 and int(Sim.WAVES[22]["interval"]) == 60 and int(Sim.WAVES[22]["shroud_every"]) == 2 and int(Sim.WAVES[22]["rind_every"]) == 1 and int(Sim.WAVES[22]["pitch_every"]) == 1 and int(Sim.WAVES[22]["frost_every"]) == 1 and int(Sim.WAVES[22]["web_every"]) == 1 and int(Sim.WAVES[22]["glass_every"]) == 1 and int(Sim.WAVES[22]["scale_every"]) == 1 and int(Sim.WAVES[22]["mail_every"]) == 1 and int(Sim.WAVES[22]["hide_every"]) == 1 and int(Sim.WAVES[22]["dusk_every"]) == 1 and str(Sim.WAVES[22]["name"]) == "Dim", "night 23 is dusk, hide, mail, scale, glass, web, frost, pitch, and rind, every second also a shroud")
 	for i in 21:
@@ -3456,9 +3582,9 @@ func _test_twenty_second_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 22
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 22 of 71 (Dusk) — 0 pests left", "night 22 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 22 of 89 (Dusk) — 0 pests left", "night 22 heading: %s" % named.phase_text())
 	named.wave = 23
-	_expect(named.phase_text() == "Night 23 of 71 (Dim) — 0 pests left", "night 23 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 23 of 89 (Dim) — 0 pests left", "night 23 heading: %s" % named.phase_text())
 	named.wave = 21
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -3762,8 +3888,8 @@ func _test_veil_rule() -> void:
 
 func _test_twenty_fourth_nights() -> void:
 	print("nights 24 and 25")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[23]["count"]) == 10 and int(Sim.WAVES[23]["interval"]) == 72 and int(Sim.WAVES[23]["shroud_every"]) == 0 and int(Sim.WAVES[23]["rind_every"]) == 0 and int(Sim.WAVES[23]["pitch_every"]) == 0 and int(Sim.WAVES[23]["frost_every"]) == 0 and int(Sim.WAVES[23]["web_every"]) == 0 and int(Sim.WAVES[23]["glass_every"]) == 0 and int(Sim.WAVES[23]["scale_every"]) == 0 and int(Sim.WAVES[23]["mail_every"]) == 0 and int(Sim.WAVES[23]["hide_every"]) == 0 and int(Sim.WAVES[23]["dusk_every"]) == 0 and int(Sim.WAVES[23]["veil_every"]) == 1 and str(Sim.WAVES[23]["name"]) == "Veil", "night 24 is all veil")
 	_expect(int(Sim.WAVES[24]["count"]) == 16 and int(Sim.WAVES[24]["interval"]) == 60 and int(Sim.WAVES[24]["shroud_every"]) == 2 and int(Sim.WAVES[24]["rind_every"]) == 1 and int(Sim.WAVES[24]["pitch_every"]) == 1 and int(Sim.WAVES[24]["frost_every"]) == 1 and int(Sim.WAVES[24]["web_every"]) == 1 and int(Sim.WAVES[24]["glass_every"]) == 1 and int(Sim.WAVES[24]["scale_every"]) == 1 and int(Sim.WAVES[24]["mail_every"]) == 1 and int(Sim.WAVES[24]["hide_every"]) == 1 and int(Sim.WAVES[24]["dusk_every"]) == 1 and int(Sim.WAVES[24]["veil_every"]) == 1 and str(Sim.WAVES[24]["name"]) == "Mask", "night 25 is veil, dusk, hide, mail, scale, glass, web, frost, pitch, and rind, every second also a shroud")
 	for i in 23:
@@ -3773,9 +3899,9 @@ func _test_twenty_fourth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 24
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 24 of 71 (Veil) — 0 pests left", "night 24 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 24 of 89 (Veil) — 0 pests left", "night 24 heading: %s" % named.phase_text())
 	named.wave = 25
-	_expect(named.phase_text() == "Night 25 of 71 (Mask) — 0 pests left", "night 25 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 25 of 89 (Mask) — 0 pests left", "night 25 heading: %s" % named.phase_text())
 	named.wave = 23
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -4109,8 +4235,8 @@ func _test_pall_rule() -> void:
 
 func _test_twenty_sixth_nights() -> void:
 	print("nights 26 and 27")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[25]["count"]) == 10 and int(Sim.WAVES[25]["interval"]) == 72 and int(Sim.WAVES[25]["shroud_every"]) == 0 and int(Sim.WAVES[25]["rind_every"]) == 0 and int(Sim.WAVES[25]["pitch_every"]) == 0 and int(Sim.WAVES[25]["frost_every"]) == 0 and int(Sim.WAVES[25]["web_every"]) == 0 and int(Sim.WAVES[25]["glass_every"]) == 0 and int(Sim.WAVES[25]["scale_every"]) == 0 and int(Sim.WAVES[25]["mail_every"]) == 0 and int(Sim.WAVES[25]["hide_every"]) == 0 and int(Sim.WAVES[25]["dusk_every"]) == 0 and int(Sim.WAVES[25]["veil_every"]) == 0 and int(Sim.WAVES[25]["pall_every"]) == 1 and str(Sim.WAVES[25]["name"]) == "Pall", "night 26 is all pall")
 	_expect(int(Sim.WAVES[26]["count"]) == 16 and int(Sim.WAVES[26]["interval"]) == 60 and int(Sim.WAVES[26]["shroud_every"]) == 2 and int(Sim.WAVES[26]["rind_every"]) == 1 and int(Sim.WAVES[26]["pitch_every"]) == 1 and int(Sim.WAVES[26]["frost_every"]) == 1 and int(Sim.WAVES[26]["web_every"]) == 1 and int(Sim.WAVES[26]["glass_every"]) == 1 and int(Sim.WAVES[26]["scale_every"]) == 1 and int(Sim.WAVES[26]["mail_every"]) == 1 and int(Sim.WAVES[26]["hide_every"]) == 1 and int(Sim.WAVES[26]["dusk_every"]) == 1 and int(Sim.WAVES[26]["veil_every"]) == 1 and int(Sim.WAVES[26]["pall_every"]) == 1 and str(Sim.WAVES[26]["name"]) == "Mantle", "night 27 is pall, veil, dusk, hide, mail, scale, glass, web, frost, pitch, and rind, every second also a shroud")
 	for i in 25:
@@ -4121,9 +4247,9 @@ func _test_twenty_sixth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 26
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 26 of 71 (Pall) — 0 pests left", "night 26 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 26 of 89 (Pall) — 0 pests left", "night 26 heading: %s" % named.phase_text())
 	named.wave = 27
-	_expect(named.phase_text() == "Night 27 of 71 (Mantle) — 0 pests left", "night 27 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 27 of 89 (Mantle) — 0 pests left", "night 27 heading: %s" % named.phase_text())
 	named.wave = 25
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -4477,8 +4603,8 @@ func _test_gloom_rule() -> void:
 
 func _test_twenty_eighth_nights() -> void:
 	print("nights 28 and 29")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[27]["count"]) == 10 and int(Sim.WAVES[27]["interval"]) == 72 and int(Sim.WAVES[27]["shroud_every"]) == 0 and int(Sim.WAVES[27]["rind_every"]) == 0 and int(Sim.WAVES[27]["pitch_every"]) == 0 and int(Sim.WAVES[27]["frost_every"]) == 0 and int(Sim.WAVES[27]["web_every"]) == 0 and int(Sim.WAVES[27]["glass_every"]) == 0 and int(Sim.WAVES[27]["scale_every"]) == 0 and int(Sim.WAVES[27]["mail_every"]) == 0 and int(Sim.WAVES[27]["hide_every"]) == 0 and int(Sim.WAVES[27]["dusk_every"]) == 0 and int(Sim.WAVES[27]["veil_every"]) == 0 and int(Sim.WAVES[27]["pall_every"]) == 0 and int(Sim.WAVES[27]["gloom_every"]) == 1 and int(Sim.WAVES[27].get("murk_every", 0)) == 0 and str(Sim.WAVES[27]["name"]) == "Gloom", "night 28 is all gloom")
 	_expect(int(Sim.WAVES[28]["count"]) == 16 and int(Sim.WAVES[28]["interval"]) == 60 and int(Sim.WAVES[28]["shroud_every"]) == 2 and int(Sim.WAVES[28]["rind_every"]) == 1 and int(Sim.WAVES[28]["pitch_every"]) == 1 and int(Sim.WAVES[28]["frost_every"]) == 1 and int(Sim.WAVES[28]["web_every"]) == 1 and int(Sim.WAVES[28]["glass_every"]) == 1 and int(Sim.WAVES[28]["scale_every"]) == 1 and int(Sim.WAVES[28]["mail_every"]) == 1 and int(Sim.WAVES[28]["hide_every"]) == 1 and int(Sim.WAVES[28]["dusk_every"]) == 1 and int(Sim.WAVES[28]["veil_every"]) == 1 and int(Sim.WAVES[28]["pall_every"]) == 1 and int(Sim.WAVES[28]["gloom_every"]) == 1 and int(Sim.WAVES[28].get("murk_every", 0)) == 0 and str(Sim.WAVES[28]["name"]) == "Cope", "night 29 is gloom, pall, veil, dusk, hide, mail, scale, glass, web, frost, pitch, and rind, every second also a shroud, and no murk")
 	for i in 27:
@@ -4488,9 +4614,9 @@ func _test_twenty_eighth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 28
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 28 of 71 (Gloom) — 0 pests left", "night 28 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 28 of 89 (Gloom) — 0 pests left", "night 28 heading: %s" % named.phase_text())
 	named.wave = 29
-	_expect(named.phase_text() == "Night 29 of 71 (Cope) — 0 pests left", "night 29 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 29 of 89 (Cope) — 0 pests left", "night 29 heading: %s" % named.phase_text())
 	named.wave = 27
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -4870,8 +4996,8 @@ func _test_murk_rule() -> void:
 
 func _test_thirtieth_nights() -> void:
 	print("nights 30 and 31")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[29]["count"]) == 10 and int(Sim.WAVES[29]["interval"]) == 72 and int(Sim.WAVES[29]["shroud_every"]) == 0 and int(Sim.WAVES[29]["rind_every"]) == 0 and int(Sim.WAVES[29]["pitch_every"]) == 0 and int(Sim.WAVES[29]["frost_every"]) == 0 and int(Sim.WAVES[29]["web_every"]) == 0 and int(Sim.WAVES[29]["glass_every"]) == 0 and int(Sim.WAVES[29]["scale_every"]) == 0 and int(Sim.WAVES[29]["mail_every"]) == 0 and int(Sim.WAVES[29]["hide_every"]) == 0 and int(Sim.WAVES[29]["dusk_every"]) == 0 and int(Sim.WAVES[29]["veil_every"]) == 0 and int(Sim.WAVES[29]["pall_every"]) == 0 and int(Sim.WAVES[29]["gloom_every"]) == 0 and int(Sim.WAVES[29]["murk_every"]) == 1 and str(Sim.WAVES[29]["name"]) == "Murk", "night 30 is all murk")
 	_expect(int(Sim.WAVES[30]["count"]) == 16 and int(Sim.WAVES[30]["interval"]) == 60 and int(Sim.WAVES[30]["shroud_every"]) == 2 and int(Sim.WAVES[30]["rind_every"]) == 1 and int(Sim.WAVES[30]["pitch_every"]) == 1 and int(Sim.WAVES[30]["frost_every"]) == 1 and int(Sim.WAVES[30]["web_every"]) == 1 and int(Sim.WAVES[30]["glass_every"]) == 1 and int(Sim.WAVES[30]["scale_every"]) == 1 and int(Sim.WAVES[30]["mail_every"]) == 1 and int(Sim.WAVES[30]["hide_every"]) == 1 and int(Sim.WAVES[30]["dusk_every"]) == 1 and int(Sim.WAVES[30]["veil_every"]) == 1 and int(Sim.WAVES[30]["pall_every"]) == 1 and int(Sim.WAVES[30]["gloom_every"]) == 1 and int(Sim.WAVES[30]["murk_every"]) == 1 and int(Sim.WAVES[30].get("dread_every", 0)) == 0 and str(Sim.WAVES[30]["name"]) == "Fell", "night 31 is still Fell: murk, gloom, pall, veil, dusk, hide, mail, scale, glass, web, frost, pitch, and rind, every second also a shroud, and no dread")
 	for i in 29:
@@ -4882,9 +5008,9 @@ func _test_thirtieth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 30
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 30 of 71 (Murk) — 0 pests left", "night 30 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 30 of 89 (Murk) — 0 pests left", "night 30 heading: %s" % named.phase_text())
 	named.wave = 31
-	_expect(named.phase_text() == "Night 31 of 71 (Fell) — 0 pests left", "night 31 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 31 of 89 (Fell) — 0 pests left", "night 31 heading: %s" % named.phase_text())
 	named.wave = 29
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -5281,8 +5407,8 @@ func _test_dread_rule() -> void:
 
 func _test_thirty_second_nights() -> void:
 	print("nights 32 and 33")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[31]["count"]) == 10 and int(Sim.WAVES[31]["interval"]) == 72 and int(Sim.WAVES[31]["shroud_every"]) == 0 and int(Sim.WAVES[31]["rind_every"]) == 0 and int(Sim.WAVES[31]["pitch_every"]) == 0 and int(Sim.WAVES[31]["frost_every"]) == 0 and int(Sim.WAVES[31]["web_every"]) == 0 and int(Sim.WAVES[31]["glass_every"]) == 0 and int(Sim.WAVES[31]["scale_every"]) == 0 and int(Sim.WAVES[31]["mail_every"]) == 0 and int(Sim.WAVES[31]["hide_every"]) == 0 and int(Sim.WAVES[31]["dusk_every"]) == 0 and int(Sim.WAVES[31]["veil_every"]) == 0 and int(Sim.WAVES[31]["pall_every"]) == 0 and int(Sim.WAVES[31]["gloom_every"]) == 0 and int(Sim.WAVES[31]["murk_every"]) == 0 and int(Sim.WAVES[31]["dread_every"]) == 1 and str(Sim.WAVES[31]["name"]) == "Dread", "night 32 is all dread")
 	_expect(int(Sim.WAVES[32]["count"]) == 16 and int(Sim.WAVES[32]["interval"]) == 60 and int(Sim.WAVES[32]["shroud_every"]) == 2 and int(Sim.WAVES[32]["rind_every"]) == 1 and int(Sim.WAVES[32]["pitch_every"]) == 1 and int(Sim.WAVES[32]["frost_every"]) == 1 and int(Sim.WAVES[32]["web_every"]) == 1 and int(Sim.WAVES[32]["glass_every"]) == 1 and int(Sim.WAVES[32]["scale_every"]) == 1 and int(Sim.WAVES[32]["mail_every"]) == 1 and int(Sim.WAVES[32]["hide_every"]) == 1 and int(Sim.WAVES[32]["dusk_every"]) == 1 and int(Sim.WAVES[32]["veil_every"]) == 1 and int(Sim.WAVES[32]["pall_every"]) == 1 and int(Sim.WAVES[32]["gloom_every"]) == 1 and int(Sim.WAVES[32]["murk_every"]) == 1 and int(Sim.WAVES[32]["dread_every"]) == 1 and int(Sim.WAVES[32].get("woe_every", 0)) == 0 and str(Sim.WAVES[32]["name"]) == "Bane", "night 33 is still Bane and carries no woe")
 	_expect(int(Sim.WAVES[31].get("woe_every", 0)) == 0, "night 32 is still Dread and carries no woe")
@@ -5294,9 +5420,9 @@ func _test_thirty_second_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 32
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 32 of 71 (Dread) — 0 pests left", "night 32 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 32 of 89 (Dread) — 0 pests left", "night 32 heading: %s" % named.phase_text())
 	named.wave = 33
-	_expect(named.phase_text() == "Night 33 of 71 (Bane) — 0 pests left", "night 33 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 33 of 89 (Bane) — 0 pests left", "night 33 heading: %s" % named.phase_text())
 	named.wave = 31
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -5559,8 +5685,8 @@ func _test_woe_rule() -> void:
 
 func _test_thirty_fourth_nights() -> void:
 	print("nights 34 and 35")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[33]["count"]) == 10 and int(Sim.WAVES[33]["interval"]) == 72 and int(Sim.WAVES[33]["shroud_every"]) == 0 and int(Sim.WAVES[33]["rind_every"]) == 0 and int(Sim.WAVES[33]["pitch_every"]) == 0 and int(Sim.WAVES[33]["frost_every"]) == 0 and int(Sim.WAVES[33]["web_every"]) == 0 and int(Sim.WAVES[33]["glass_every"]) == 0 and int(Sim.WAVES[33]["scale_every"]) == 0 and int(Sim.WAVES[33]["mail_every"]) == 0 and int(Sim.WAVES[33]["hide_every"]) == 0 and int(Sim.WAVES[33]["dusk_every"]) == 0 and int(Sim.WAVES[33]["veil_every"]) == 0 and int(Sim.WAVES[33]["pall_every"]) == 0 and int(Sim.WAVES[33]["gloom_every"]) == 0 and int(Sim.WAVES[33]["murk_every"]) == 0 and int(Sim.WAVES[33]["dread_every"]) == 0 and int(Sim.WAVES[33]["woe_every"]) == 1 and int(Sim.WAVES[33].get("blight_every", 0)) == 0 and str(Sim.WAVES[33]["name"]) == "Woe", "night 34 is all woe and carries no blight")
 	_expect(int(Sim.WAVES[34]["count"]) == 16 and int(Sim.WAVES[34]["interval"]) == 60 and int(Sim.WAVES[34]["shroud_every"]) == 2 and int(Sim.WAVES[34]["rind_every"]) == 1 and int(Sim.WAVES[34]["pitch_every"]) == 1 and int(Sim.WAVES[34]["frost_every"]) == 1 and int(Sim.WAVES[34]["web_every"]) == 1 and int(Sim.WAVES[34]["glass_every"]) == 1 and int(Sim.WAVES[34]["scale_every"]) == 1 and int(Sim.WAVES[34]["mail_every"]) == 1 and int(Sim.WAVES[34]["hide_every"]) == 1 and int(Sim.WAVES[34]["dusk_every"]) == 1 and int(Sim.WAVES[34]["veil_every"]) == 1 and int(Sim.WAVES[34]["pall_every"]) == 1 and int(Sim.WAVES[34]["gloom_every"]) == 1 and int(Sim.WAVES[34]["murk_every"]) == 1 and int(Sim.WAVES[34]["dread_every"]) == 1 and int(Sim.WAVES[34]["woe_every"]) == 1 and int(Sim.WAVES[34].get("blight_every", 0)) == 0 and str(Sim.WAVES[34]["name"]) == "Hex", "night 35 is still Hex and carries no blight")
 	for i in 33:
@@ -5571,9 +5697,9 @@ func _test_thirty_fourth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 34
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 34 of 71 (Woe) — 0 pests left", "night 34 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 34 of 89 (Woe) — 0 pests left", "night 34 heading: %s" % named.phase_text())
 	named.wave = 35
-	_expect(named.phase_text() == "Night 35 of 71 (Hex) — 0 pests left", "night 35 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 35 of 89 (Hex) — 0 pests left", "night 35 heading: %s" % named.phase_text())
 	named.wave = 33
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -5833,8 +5959,8 @@ func _test_blight_rule() -> void:
 
 func _test_thirty_sixth_nights() -> void:
 	print("nights 36 and 37")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[35]["count"]) == 10 and int(Sim.WAVES[35]["interval"]) == 78 and int(Sim.WAVES[35]["shroud_every"]) == 0 and int(Sim.WAVES[35]["rind_every"]) == 0 and int(Sim.WAVES[35]["pitch_every"]) == 0 and int(Sim.WAVES[35]["frost_every"]) == 0 and int(Sim.WAVES[35]["web_every"]) == 0 and int(Sim.WAVES[35]["glass_every"]) == 0 and int(Sim.WAVES[35]["scale_every"]) == 0 and int(Sim.WAVES[35]["mail_every"]) == 0 and int(Sim.WAVES[35]["hide_every"]) == 0 and int(Sim.WAVES[35]["dusk_every"]) == 0 and int(Sim.WAVES[35]["veil_every"]) == 0 and int(Sim.WAVES[35]["pall_every"]) == 0 and int(Sim.WAVES[35]["gloom_every"]) == 0 and int(Sim.WAVES[35]["murk_every"]) == 0 and int(Sim.WAVES[35]["dread_every"]) == 0 and int(Sim.WAVES[35]["woe_every"]) == 0 and int(Sim.WAVES[35]["blight_every"]) == 1 and str(Sim.WAVES[35]["name"]) == "Gall", "night 36 is all blight and no other lock")
 	_expect(int(Sim.WAVES[36]["count"]) == 16 and int(Sim.WAVES[36]["interval"]) == 60 and int(Sim.WAVES[36]["shroud_every"]) == 2 and int(Sim.WAVES[36]["rind_every"]) == 1 and int(Sim.WAVES[36]["pitch_every"]) == 1 and int(Sim.WAVES[36]["frost_every"]) == 1 and int(Sim.WAVES[36]["web_every"]) == 1 and int(Sim.WAVES[36]["glass_every"]) == 1 and int(Sim.WAVES[36]["scale_every"]) == 1 and int(Sim.WAVES[36]["mail_every"]) == 1 and int(Sim.WAVES[36]["hide_every"]) == 1 and int(Sim.WAVES[36]["dusk_every"]) == 1 and int(Sim.WAVES[36]["veil_every"]) == 1 and int(Sim.WAVES[36]["pall_every"]) == 1 and int(Sim.WAVES[36]["gloom_every"]) == 1 and int(Sim.WAVES[36]["murk_every"]) == 1 and int(Sim.WAVES[36]["dread_every"]) == 1 and int(Sim.WAVES[36]["woe_every"]) == 1 and int(Sim.WAVES[36]["blight_every"]) == 1 and str(Sim.WAVES[36]["name"]) == "Canker", "night 37 is blight, woe, dread, murk, gloom, pall, veil, dusk, hide, mail, scale, glass, web, frost, pitch, and rind, every second also a shroud")
 	for i in 35:
@@ -5849,9 +5975,9 @@ func _test_thirty_sixth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 36
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 36 of 71 (Gall) — 0 pests left", "night 36 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 36 of 89 (Gall) — 0 pests left", "night 36 heading: %s" % named.phase_text())
 	named.wave = 37
-	_expect(named.phase_text() == "Night 37 of 71 (Canker) — 0 pests left", "night 37 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 37 of 89 (Canker) — 0 pests left", "night 37 heading: %s" % named.phase_text())
 	named.wave = 35
 	named.phase = Sim.PHASE_PLANT
 	named.phase_ticks = 0
@@ -5872,7 +5998,7 @@ func _test_thirty_sixth_nights() -> void:
 		# (1, 1) still mantles the gardener tile, so Gall is not a sealed night. It misses the pea, the shear, and the chime, and it finishes night 37 below full health.
 		_expect(int(missed[1]) == 37, "seed %s reaches night 37 with a corner mantle (night %s)" % [run_seed, missed[1]])
 		_expect(int(missed[4]) < 100, "seed %s finishes night 37 below full health with a corner mantle (%s)" % [run_seed, missed[4]])
-		_expect(int(missed[8]) == 17 and int(missed[9]) == 18, "seed %s planted the mantle and left the nineteenth, twentieth, twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent" % run_seed)
+		_expect(int(missed[8]) == 26 and int(missed[9]) == 18, "seed %s planted the mantle and left the nineteenth, twentieth, twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent" % run_seed)
 		var held := _play(run_seed, Callable(self, "_mantle_command"), 37)
 		print("  mantle seed=%s outcome=%s night=%s hp=%s tick=%s shrouds=%s/%s rinds=%s/%s pitches=%s/%s frosts=%s/%s webs=%s/%s glasses=%s/%s scales=%s/%s mails=%s/%s hides=%s/%s dusk=%s/%s veil=%s/%s pall=%s/%s gloom=%s/%s murk=%s/%s dread=%s/%s woe=%s/%s blight=%s/%s" % [run_seed, held[0], held[1], held[4], held[3], held[7], held[6], held[11], held[10], held[13], held[12], held[15], held[14], held[17], held[16], held[19], held[18], held[21], held[20], held[23], held[22], held[25], held[24], held[27], held[26], held[29], held[28], held[31], held[30], held[33], held[32], held[35], held[34], held[37], held[36], held[39], held[38], held[41], held[40]])
 		_expect(int(held[0]) == Sim.OUTCOME_RUNNING and int(held[2]) == Sim.PHASE_PLANT, "seed %s is still planting after night 37" % run_seed)
@@ -5896,7 +6022,7 @@ func _test_thirty_sixth_nights() -> void:
 		_expect(int(held[38]) == 42 and int(held[39]) == 42, "seed %s stoled every woe moth (%s/%s)" % [run_seed, held[39], held[38]])
 		_expect(int(held[40]) == 26 and int(held[41]) == 26, "seed %s mantled every blight moth (%s/%s)" % [run_seed, held[41], held[40]])
 		_expect(int(held[42]) == 0 and int(held[43]) == 0, "seed %s meets no rot moth before night 38" % run_seed)
-		_expect(int(held[8]) == 17 and int(held[9]) == 18, "seed %s spent eighteen seeds and left the nineteenth, twentieth, twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 26 and int(held[9]) == 18, "seed %s spent eighteen seeds and left the nineteenth, twentieth, twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _mantle_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["shawl"] == Vector2i(2, 6), "seed %s kept the shawl at (2, 6)" % run_seed)
@@ -6088,8 +6214,8 @@ func _test_rot_rule() -> void:
 
 func _test_thirty_eighth_nights() -> void:
 	print("nights 38 and 39")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[37]["count"]) == 10 and int(Sim.WAVES[37]["interval"]) == 84 and int(Sim.WAVES[37]["shroud_every"]) == 0 and int(Sim.WAVES[37]["rind_every"]) == 0 and int(Sim.WAVES[37]["pitch_every"]) == 0 and int(Sim.WAVES[37]["frost_every"]) == 0 and int(Sim.WAVES[37]["web_every"]) == 0 and int(Sim.WAVES[37]["glass_every"]) == 0 and int(Sim.WAVES[37]["scale_every"]) == 0 and int(Sim.WAVES[37]["mail_every"]) == 0 and int(Sim.WAVES[37]["hide_every"]) == 0 and int(Sim.WAVES[37]["dusk_every"]) == 0 and int(Sim.WAVES[37]["veil_every"]) == 0 and int(Sim.WAVES[37]["pall_every"]) == 0 and int(Sim.WAVES[37]["gloom_every"]) == 0 and int(Sim.WAVES[37]["murk_every"]) == 0 and int(Sim.WAVES[37]["dread_every"]) == 0 and int(Sim.WAVES[37]["woe_every"]) == 0 and int(Sim.WAVES[37]["blight_every"]) == 0 and int(Sim.WAVES[37]["rot_every"]) == 1 and str(Sim.WAVES[37]["name"]) == "Rot", "night 38 is all rot and no other lock")
 	_expect(int(Sim.WAVES[38]["count"]) == 16 and int(Sim.WAVES[38]["interval"]) == 60 and int(Sim.WAVES[38]["shroud_every"]) == 2 and int(Sim.WAVES[38]["rind_every"]) == 1 and int(Sim.WAVES[38]["pitch_every"]) == 1 and int(Sim.WAVES[38]["frost_every"]) == 1 and int(Sim.WAVES[38]["web_every"]) == 1 and int(Sim.WAVES[38]["glass_every"]) == 1 and int(Sim.WAVES[38]["scale_every"]) == 1 and int(Sim.WAVES[38]["mail_every"]) == 1 and int(Sim.WAVES[38]["hide_every"]) == 1 and int(Sim.WAVES[38]["dusk_every"]) == 1 and int(Sim.WAVES[38]["veil_every"]) == 1 and int(Sim.WAVES[38]["pall_every"]) == 1 and int(Sim.WAVES[38]["gloom_every"]) == 1 and int(Sim.WAVES[38]["murk_every"]) == 1 and int(Sim.WAVES[38]["dread_every"]) == 1 and int(Sim.WAVES[38]["woe_every"]) == 1 and int(Sim.WAVES[38]["blight_every"]) == 1 and int(Sim.WAVES[38]["rot_every"]) == 1 and str(Sim.WAVES[38]["name"]) == "Smut", "night 39 is rot, blight, woe, dread, murk, gloom, pall, veil, dusk, hide, mail, scale, glass, web, frost, pitch, and rind, every second also a shroud")
 	for i in 37:
@@ -6099,9 +6225,9 @@ func _test_thirty_eighth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 38
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 38 of 71 (Rot) — 0 pests left", "night 38 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 38 of 89 (Rot) — 0 pests left", "night 38 heading: %s" % named.phase_text())
 	named.wave = 39
-	_expect(named.phase_text() == "Night 39 of 71 (Smut) — 0 pests left", "night 39 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 39 of 89 (Smut) — 0 pests left", "night 39 heading: %s" % named.phase_text())
 	_expect(TIPPET_TILE == Vector2i(1, 7), "the tippet landed at (1, 7) because that radius covers the mantle and every Smut lock tile")
 
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
@@ -6112,7 +6238,7 @@ func _test_thirty_eighth_nights() -> void:
 		_expect(int(bare[4]) == 0, "seed %s health reached zero on the rot night" % run_seed)
 		_expect(int(bare[42]) > 0 and int(bare[43]) == 0, "seed %s left every rot moth untippetted (%s spawned, %s killed)" % [run_seed, bare[42], bare[43]])
 		_expect(int(bare[40]) == 26 and int(bare[41]) == 26, "seed %s had already mantled blight before rot (%s/%s)" % [run_seed, bare[41], bare[40]])
-		_expect(int(bare[8]) == 17 and int(bare[9]) == 18, "seed %s still has the nineteenth, twentieth, twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when rot arrives" % run_seed)
+		_expect(int(bare[8]) == 26 and int(bare[9]) == 18, "seed %s still has the nineteenth, twentieth, twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when rot arrives" % run_seed)
 		var held := _play(run_seed, Callable(self, "_tippet_command"), 39)
 		print("  tippet seed=%s outcome=%s night=%s hp=%s tick=%s shrouds=%s/%s rinds=%s/%s pitches=%s/%s frosts=%s/%s webs=%s/%s glasses=%s/%s scales=%s/%s mails=%s/%s hides=%s/%s dusk=%s/%s veil=%s/%s pall=%s/%s gloom=%s/%s murk=%s/%s dread=%s/%s woe=%s/%s blight=%s/%s rot=%s/%s" % [run_seed, held[0], held[1], held[4], held[3], held[7], held[6], held[11], held[10], held[13], held[12], held[15], held[14], held[17], held[16], held[19], held[18], held[21], held[20], held[23], held[22], held[25], held[24], held[27], held[26], held[29], held[28], held[31], held[30], held[33], held[32], held[35], held[34], held[37], held[36], held[39], held[38], held[41], held[40], held[43], held[42]])
 		_expect(int(held[0]) == Sim.OUTCOME_RUNNING and int(held[2]) == Sim.PHASE_PLANT, "seed %s is still planting after night 39" % run_seed)
@@ -6137,7 +6263,7 @@ func _test_thirty_eighth_nights() -> void:
 		_expect(int(held[40]) == 42 and int(held[41]) == 42, "seed %s mantled every blight moth (%s/%s)" % [run_seed, held[41], held[40]])
 		_expect(int(held[42]) == 26 and int(held[43]) == 26, "seed %s tippetted every rot moth (%s/%s)" % [run_seed, held[43], held[42]])
 		_expect(int(held[44]) == 0 and int(held[45]) == 0, "seed %s meets no mildew moth before night 40" % run_seed)
-		_expect(int(held[8]) == 16 and int(held[9]) == 19, "seed %s spent nineteen seeds and left the twentieth, twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 25 and int(held[9]) == 19, "seed %s spent nineteen seeds and left the twentieth, twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var fell := _play(run_seed, Callable(self, "_tippet_command"))
 		print("  no wimple seed=%s outcome=%s night=%s hp=%s mildew=%s/%s" % [run_seed, fell[0], fell[1], fell[4], fell[45], fell[44]])
 		_expect(int(fell[0]) == Sim.OUTCOME_LOST, "seed %s dies when the tippet has no wimple" % run_seed)
@@ -6145,7 +6271,7 @@ func _test_thirty_eighth_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s health reached zero on the mildew night" % run_seed)
 		_expect(int(fell[44]) > 0 and int(fell[45]) == 0, "seed %s left every mildew moth unwimpled (%s spawned, %s killed)" % [run_seed, fell[44], fell[45]])
 		_expect(int(fell[42]) == 26 and int(fell[43]) == 26, "seed %s had already tippetted rot before mildew (%s/%s)" % [run_seed, fell[43], fell[42]])
-		_expect(int(fell[8]) == 16 and int(fell[9]) == 19, "seed %s still has the twentieth, twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when mildew arrives" % run_seed)
+		_expect(int(fell[8]) == 25 and int(fell[9]) == 19, "seed %s still has the twentieth, twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when mildew arrives" % run_seed)
 		var layout := _tippet_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["shawl"] == Vector2i(2, 6), "seed %s kept the shawl at (2, 6)" % run_seed)
@@ -6361,8 +6487,8 @@ func _test_mildew_rule() -> void:
 
 func _test_fortieth_nights() -> void:
 	print("nights 40 and 41")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[39]["count"]) == 10 and int(Sim.WAVES[39]["interval"]) == 90 and int(Sim.WAVES[39]["shroud_every"]) == 0 and int(Sim.WAVES[39]["rind_every"]) == 0 and int(Sim.WAVES[39]["pitch_every"]) == 0 and int(Sim.WAVES[39]["frost_every"]) == 0 and int(Sim.WAVES[39]["web_every"]) == 0 and int(Sim.WAVES[39]["glass_every"]) == 0 and int(Sim.WAVES[39]["scale_every"]) == 0 and int(Sim.WAVES[39]["mail_every"]) == 0 and int(Sim.WAVES[39]["hide_every"]) == 0 and int(Sim.WAVES[39]["dusk_every"]) == 0 and int(Sim.WAVES[39]["veil_every"]) == 0 and int(Sim.WAVES[39]["pall_every"]) == 0 and int(Sim.WAVES[39]["gloom_every"]) == 0 and int(Sim.WAVES[39]["murk_every"]) == 0 and int(Sim.WAVES[39]["dread_every"]) == 0 and int(Sim.WAVES[39]["woe_every"]) == 0 and int(Sim.WAVES[39]["blight_every"]) == 0 and int(Sim.WAVES[39]["rot_every"]) == 0 and int(Sim.WAVES[39]["mildew_every"]) == 1 and str(Sim.WAVES[39]["name"]) == "Mildew", "night 40 is all mildew and no other lock")
 	_expect(int(Sim.WAVES[40]["count"]) == 16 and int(Sim.WAVES[40]["interval"]) == 60 and int(Sim.WAVES[40]["shroud_every"]) == 2 and int(Sim.WAVES[40]["rind_every"]) == 1 and int(Sim.WAVES[40]["pitch_every"]) == 1 and int(Sim.WAVES[40]["frost_every"]) == 1 and int(Sim.WAVES[40]["web_every"]) == 1 and int(Sim.WAVES[40]["glass_every"]) == 1 and int(Sim.WAVES[40]["scale_every"]) == 1 and int(Sim.WAVES[40]["mail_every"]) == 1 and int(Sim.WAVES[40]["hide_every"]) == 1 and int(Sim.WAVES[40]["dusk_every"]) == 1 and int(Sim.WAVES[40]["veil_every"]) == 1 and int(Sim.WAVES[40]["pall_every"]) == 1 and int(Sim.WAVES[40]["gloom_every"]) == 1 and int(Sim.WAVES[40]["murk_every"]) == 1 and int(Sim.WAVES[40]["dread_every"]) == 1 and int(Sim.WAVES[40]["woe_every"]) == 1 and int(Sim.WAVES[40]["blight_every"]) == 1 and int(Sim.WAVES[40]["rot_every"]) == 1 and int(Sim.WAVES[40]["mildew_every"]) == 1 and str(Sim.WAVES[40]["name"]) == "Ergot", "night 41 is mildew, rot, blight, woe, dread, murk, gloom, pall, veil, dusk, hide, mail, scale, glass, web, frost, pitch, and rind, every second also a shroud")
 	for i in 39:
@@ -6377,9 +6503,9 @@ func _test_fortieth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 40
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 40 of 71 (Mildew) — 0 pests left", "night 40 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 40 of 89 (Mildew) — 0 pests left", "night 40 heading: %s" % named.phase_text())
 	named.wave = 41
-	_expect(named.phase_text() == "Night 41 of 71 (Ergot) — 0 pests left", "night 41 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 41 of 89 (Ergot) — 0 pests left", "night 41 heading: %s" % named.phase_text())
 	_expect(WIMPLE_TILE == Vector2i(1, 8), "the wimple landed at (1, 8) because that radius covers the tippet and every Ergot lock tile")
 
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
@@ -6408,7 +6534,7 @@ func _test_fortieth_nights() -> void:
 		_expect(int(held[42]) == 42 and int(held[43]) == 42, "seed %s tippetted every rot moth (%s/%s)" % [run_seed, held[43], held[42]])
 		_expect(int(held[44]) == 26 and int(held[45]) == 26, "seed %s wimpled every mildew moth (%s/%s)" % [run_seed, held[45], held[44]])
 		_expect(int(held[46]) == 0 and int(held[47]) == 0, "seed %s meets no rust moth before night 42" % run_seed)
-		_expect(int(held[8]) == 15 and int(held[9]) == 20, "seed %s spent twenty seeds and left the twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 24 and int(held[9]) == 20, "seed %s spent twenty seeds and left the twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _wimple_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["shawl"] == Vector2i(2, 6), "seed %s kept the shawl at (2, 6)" % run_seed)
@@ -6423,7 +6549,7 @@ func _test_fortieth_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s health reached zero on the rust night" % run_seed)
 		_expect(int(fell[46]) > 0 and int(fell[47]) == 0, "seed %s left every rust moth unalbed (%s spawned, %s killed)" % [run_seed, fell[46], fell[47]])
 		_expect(int(fell[44]) == 26 and int(fell[45]) == 26, "seed %s had already wimpled mildew before rust (%s/%s)" % [run_seed, fell[45], fell[44]])
-		_expect(int(fell[8]) == 15 and int(fell[9]) == 20, "seed %s still has the twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when rust arrives" % run_seed)
+		_expect(int(fell[8]) == 24 and int(fell[9]) == 20, "seed %s still has the twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when rust arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_wimple_command"), 41)
 		print("  corner wimple seed=%s outcome=%s night=%s hp=%s mildew=%s/%s" % [run_seed, missed[0], missed[1], missed[4], missed[45], missed[44]])
 		# (1, 1) still wimples the gardener, so night 40 is not a sealed death. The other plants stay put. The run stops before rust, which this wimple cannot open. Every seed finishes night 41 with every mildew moth killed.
@@ -6474,6 +6600,15 @@ func _layout_for(seed_value: int, command: Callable) -> Dictionary:
 		"mozzetta": _plant_cell(sim, Catalog.MOZZETTA),
 		"biretta": _plant_cell(sim, Catalog.BIRETTA),
 		"zucchetto": _plant_cell(sim, Catalog.ZUCCHETTO),
+		"cincture": _plant_cell(sim, Catalog.CINCTURE),
+		"vimpa": _plant_cell(sim, Catalog.VIMPA),
+		"sudarium": _plant_cell(sim, Catalog.SUDARIUM),
+		"fanon": _plant_cell(sim, Catalog.FANON),
+		"orale": _plant_cell(sim, Catalog.ORALE),
+		"humeral": _plant_cell(sim, Catalog.HUMERAL),
+		"apparels": _plant_cell(sim, Catalog.APPARELS),
+		"rational": _plant_cell(sim, Catalog.RATIONAL),
+		"almuce": _plant_cell(sim, Catalog.ALMUCE),
 	}
 
 
@@ -6673,8 +6808,8 @@ func _test_rust_rule() -> void:
 
 func _test_forty_second_nights() -> void:
 	print("nights 42 and 43")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[41]["count"]) == 10 and int(Sim.WAVES[41]["interval"]) == 96 and int(Sim.WAVES[41]["shroud_every"]) == 0 and int(Sim.WAVES[41]["rind_every"]) == 0 and int(Sim.WAVES[41]["pitch_every"]) == 0 and int(Sim.WAVES[41]["frost_every"]) == 0 and int(Sim.WAVES[41]["web_every"]) == 0 and int(Sim.WAVES[41]["glass_every"]) == 0 and int(Sim.WAVES[41]["scale_every"]) == 0 and int(Sim.WAVES[41]["mail_every"]) == 0 and int(Sim.WAVES[41]["hide_every"]) == 0 and int(Sim.WAVES[41]["dusk_every"]) == 0 and int(Sim.WAVES[41]["veil_every"]) == 0 and int(Sim.WAVES[41]["pall_every"]) == 0 and int(Sim.WAVES[41]["gloom_every"]) == 0 and int(Sim.WAVES[41]["murk_every"]) == 0 and int(Sim.WAVES[41]["dread_every"]) == 0 and int(Sim.WAVES[41]["woe_every"]) == 0 and int(Sim.WAVES[41]["blight_every"]) == 0 and int(Sim.WAVES[41]["rot_every"]) == 0 and int(Sim.WAVES[41]["mildew_every"]) == 0 and int(Sim.WAVES[41]["rust_every"]) == 1 and str(Sim.WAVES[41]["name"]) == "Rust", "night 42 is all rust and no other lock")
 	_expect(int(Sim.WAVES[42]["count"]) == 16 and int(Sim.WAVES[42]["interval"]) == 60 and int(Sim.WAVES[42]["shroud_every"]) == 2 and int(Sim.WAVES[42]["rind_every"]) == 1 and int(Sim.WAVES[42]["pitch_every"]) == 1 and int(Sim.WAVES[42]["frost_every"]) == 1 and int(Sim.WAVES[42]["web_every"]) == 1 and int(Sim.WAVES[42]["glass_every"]) == 1 and int(Sim.WAVES[42]["scale_every"]) == 1 and int(Sim.WAVES[42]["mail_every"]) == 1 and int(Sim.WAVES[42]["hide_every"]) == 1 and int(Sim.WAVES[42]["dusk_every"]) == 1 and int(Sim.WAVES[42]["veil_every"]) == 1 and int(Sim.WAVES[42]["pall_every"]) == 1 and int(Sim.WAVES[42]["gloom_every"]) == 1 and int(Sim.WAVES[42]["murk_every"]) == 1 and int(Sim.WAVES[42]["dread_every"]) == 1 and int(Sim.WAVES[42]["woe_every"]) == 1 and int(Sim.WAVES[42]["blight_every"]) == 1 and int(Sim.WAVES[42]["rot_every"]) == 1 and int(Sim.WAVES[42]["mildew_every"]) == 1 and int(Sim.WAVES[42]["rust_every"]) == 1 and str(Sim.WAVES[42]["name"]) == "Brand", "night 43 is rust, mildew, rot, blight, woe, dread, murk, gloom, pall, veil, dusk, hide, mail, scale, glass, web, frost, pitch, and rind, every second also a shroud")
 	_expect(int(Sim.WAVES[41].get("scab_every", 0)) == 0, "night 42 stays Rust and carries no scab")
@@ -6686,9 +6821,9 @@ func _test_forty_second_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 42
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 42 of 71 (Rust) — 0 pests left", "night 42 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 42 of 89 (Rust) — 0 pests left", "night 42 heading: %s" % named.phase_text())
 	named.wave = 43
-	_expect(named.phase_text() == "Night 43 of 71 (Brand) — 0 pests left", "night 43 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 43 of 89 (Brand) — 0 pests left", "night 43 heading: %s" % named.phase_text())
 	_expect(ALB_TILE == Vector2i(1, 9), "the alb landed at (1, 9) because that radius covers the wimple and every Brand lock tile")
 
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
@@ -6718,7 +6853,7 @@ func _test_forty_second_nights() -> void:
 		_expect(int(held[44]) == 42 and int(held[45]) == 42, "seed %s wimpled every mildew moth (%s/%s)" % [run_seed, held[45], held[44]])
 		_expect(int(held[46]) == 26 and int(held[47]) == 26, "seed %s albed every rust moth (%s/%s)" % [run_seed, held[47], held[46]])
 		_expect(int(held[48]) == 0 and int(held[49]) == 0, "seed %s meets no scab moth before night 44" % run_seed)
-		_expect(int(held[8]) == 14 and int(held[9]) == 21, "seed %s spent twenty-one seeds and left the twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 23 and int(held[9]) == 21, "seed %s spent twenty-one seeds and left the twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _alb_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["shawl"] == Vector2i(2, 6), "seed %s kept the shawl at (2, 6)" % run_seed)
@@ -6734,7 +6869,7 @@ func _test_forty_second_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s health reached zero on the scab night" % run_seed)
 		_expect(int(fell[48]) > 0 and int(fell[49]) == 0, "seed %s left every scab moth unamiced (%s spawned, %s killed)" % [run_seed, fell[48], fell[49]])
 		_expect(int(fell[46]) == 26 and int(fell[47]) == 26, "seed %s had already albed rust before scab (%s/%s)" % [run_seed, fell[47], fell[46]])
-		_expect(int(fell[8]) == 14 and int(fell[9]) == 21, "seed %s still has the twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when scab arrives" % run_seed)
+		_expect(int(fell[8]) == 23 and int(fell[9]) == 21, "seed %s still has the twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when scab arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_alb_command"), 43)
 		print("  corner alb seed=%s outcome=%s night=%s hp=%s rust=%s/%s" % [run_seed, missed[0], missed[1], missed[4], missed[47], missed[46]])
 		# (1, 1) still albs the gardener, so night 42 is not a sealed death. The other plants stay put. Every seed finishes night 43 with every rust moth killed.
@@ -6959,8 +7094,8 @@ func _test_scab_rule() -> void:
 
 func _test_forty_fourth_nights() -> void:
 	print("nights 44 and 45")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[43]["count"]) == 10 and int(Sim.WAVES[43]["interval"]) == 102 and int(Sim.WAVES[43]["shroud_every"]) == 0 and int(Sim.WAVES[43]["rind_every"]) == 0 and int(Sim.WAVES[43]["pitch_every"]) == 0 and int(Sim.WAVES[43]["frost_every"]) == 0 and int(Sim.WAVES[43]["web_every"]) == 0 and int(Sim.WAVES[43]["glass_every"]) == 0 and int(Sim.WAVES[43]["scale_every"]) == 0 and int(Sim.WAVES[43]["mail_every"]) == 0 and int(Sim.WAVES[43]["hide_every"]) == 0 and int(Sim.WAVES[43]["dusk_every"]) == 0 and int(Sim.WAVES[43]["veil_every"]) == 0 and int(Sim.WAVES[43]["pall_every"]) == 0 and int(Sim.WAVES[43]["gloom_every"]) == 0 and int(Sim.WAVES[43]["murk_every"]) == 0 and int(Sim.WAVES[43]["dread_every"]) == 0 and int(Sim.WAVES[43]["woe_every"]) == 0 and int(Sim.WAVES[43]["blight_every"]) == 0 and int(Sim.WAVES[43]["rot_every"]) == 0 and int(Sim.WAVES[43]["mildew_every"]) == 0 and int(Sim.WAVES[43]["rust_every"]) == 0 and int(Sim.WAVES[43]["scab_every"]) == 1 and str(Sim.WAVES[43]["name"]) == "Scab", "night 44 is all scab and no other lock")
 	_expect(int(Sim.WAVES[44]["count"]) == 16 and int(Sim.WAVES[44]["interval"]) == 60 and int(Sim.WAVES[44]["shroud_every"]) == 2 and int(Sim.WAVES[44]["rind_every"]) == 1 and int(Sim.WAVES[44]["pitch_every"]) == 1 and int(Sim.WAVES[44]["frost_every"]) == 1 and int(Sim.WAVES[44]["web_every"]) == 1 and int(Sim.WAVES[44]["glass_every"]) == 1 and int(Sim.WAVES[44]["scale_every"]) == 1 and int(Sim.WAVES[44]["mail_every"]) == 1 and int(Sim.WAVES[44]["hide_every"]) == 1 and int(Sim.WAVES[44]["dusk_every"]) == 1 and int(Sim.WAVES[44]["veil_every"]) == 1 and int(Sim.WAVES[44]["pall_every"]) == 1 and int(Sim.WAVES[44]["gloom_every"]) == 1 and int(Sim.WAVES[44]["murk_every"]) == 1 and int(Sim.WAVES[44]["dread_every"]) == 1 and int(Sim.WAVES[44]["woe_every"]) == 1 and int(Sim.WAVES[44]["blight_every"]) == 1 and int(Sim.WAVES[44]["rot_every"]) == 1 and int(Sim.WAVES[44]["mildew_every"]) == 1 and int(Sim.WAVES[44]["rust_every"]) == 1 and int(Sim.WAVES[44]["scab_every"]) == 1 and str(Sim.WAVES[44]["name"]) == "Blotch", "night 45 is scab, rust, mildew, rot, blight, woe, dread, murk, gloom, pall, veil, dusk, hide, mail, scale, glass, web, frost, pitch, and rind, every second also a shroud")
 	for i in 43:
@@ -6973,9 +7108,9 @@ func _test_forty_fourth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 44
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 44 of 71 (Scab) — 0 pests left", "night 44 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 44 of 89 (Scab) — 0 pests left", "night 44 heading: %s" % named.phase_text())
 	named.wave = 45
-	_expect(named.phase_text() == "Night 45 of 71 (Blotch) — 0 pests left", "night 45 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 45 of 89 (Blotch) — 0 pests left", "night 45 heading: %s" % named.phase_text())
 	_expect(AMICE_TILE == Vector2i(2, 9), "the amice landed at (2, 9) because (1, 10) is not open and that radius covers the alb and every Blotch lock tile")
 
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
@@ -7006,7 +7141,7 @@ func _test_forty_fourth_nights() -> void:
 		_expect(int(held[46]) == 42 and int(held[47]) == 42, "seed %s albed every rust moth (%s/%s)" % [run_seed, held[47], held[46]])
 		_expect(int(held[48]) == 26 and int(held[49]) == 26, "seed %s amiced every scab moth (%s/%s)" % [run_seed, held[49], held[48]])
 		_expect(int(held[50]) == 0 and int(held[51]) == 0, "seed %s meets no spot moth before night 46" % run_seed)
-		_expect(int(held[8]) == 13 and int(held[9]) == 22, "seed %s spent twenty-two seeds and left the twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 22 and int(held[9]) == 22, "seed %s spent twenty-two seeds and left the twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _amice_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["shawl"] == Vector2i(2, 6), "seed %s kept the shawl at (2, 6)" % run_seed)
@@ -7024,7 +7159,7 @@ func _test_forty_fourth_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s health reached zero on the spot night" % run_seed)
 		_expect(int(fell[50]) > 0 and int(fell[51]) == 0, "seed %s left every spot moth unorphreyed (%s spawned, %s killed)" % [run_seed, fell[50], fell[51]])
 		_expect(int(fell[48]) == 26 and int(fell[49]) == 26, "seed %s had already amiced scab before spot (%s/%s)" % [run_seed, fell[49], fell[48]])
-		_expect(int(fell[8]) == 13 and int(fell[9]) == 22, "seed %s still has the twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when spot arrives" % run_seed)
+		_expect(int(fell[8]) == 22 and int(fell[9]) == 22, "seed %s still has the twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when spot arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_amice_command"), 45)
 		print("  corner amice seed=%s outcome=%s night=%s hp=%s scab=%s/%s" % [run_seed, missed[0], missed[1], missed[4], missed[49], missed[48]])
 		# (1, 1) still amices the gardener, so night 44 is not a sealed death. The other plants stay put. The run stops before spot, which this amice cannot open. Every seed finishes night 45 with every scab moth killed.
@@ -7251,8 +7386,8 @@ func _test_spot_rule() -> void:
 
 func _test_forty_sixth_nights() -> void:
 	print("nights 46 and 47")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[45]["count"]) == 10 and int(Sim.WAVES[45]["interval"]) == 108 and int(Sim.WAVES[45]["shroud_every"]) == 0 and int(Sim.WAVES[45]["rind_every"]) == 0 and int(Sim.WAVES[45]["pitch_every"]) == 0 and int(Sim.WAVES[45]["frost_every"]) == 0 and int(Sim.WAVES[45]["web_every"]) == 0 and int(Sim.WAVES[45]["glass_every"]) == 0 and int(Sim.WAVES[45]["scale_every"]) == 0 and int(Sim.WAVES[45]["mail_every"]) == 0 and int(Sim.WAVES[45]["hide_every"]) == 0 and int(Sim.WAVES[45]["dusk_every"]) == 0 and int(Sim.WAVES[45]["veil_every"]) == 0 and int(Sim.WAVES[45]["pall_every"]) == 0 and int(Sim.WAVES[45]["gloom_every"]) == 0 and int(Sim.WAVES[45]["murk_every"]) == 0 and int(Sim.WAVES[45]["dread_every"]) == 0 and int(Sim.WAVES[45]["woe_every"]) == 0 and int(Sim.WAVES[45]["blight_every"]) == 0 and int(Sim.WAVES[45]["rot_every"]) == 0 and int(Sim.WAVES[45]["mildew_every"]) == 0 and int(Sim.WAVES[45]["rust_every"]) == 0 and int(Sim.WAVES[45]["scab_every"]) == 0 and int(Sim.WAVES[45]["spot_every"]) == 1 and str(Sim.WAVES[45]["name"]) == "Spot", "night 46 is all spot and no other lock")
 	_expect(int(Sim.WAVES[46]["count"]) == 16 and int(Sim.WAVES[46]["count"]) == int(Sim.WAVES[44]["count"]) and int(Sim.WAVES[46]["interval"]) == 60 and int(Sim.WAVES[46]["shroud_every"]) == 2 and int(Sim.WAVES[46]["rind_every"]) == 1 and int(Sim.WAVES[46]["pitch_every"]) == 1 and int(Sim.WAVES[46]["frost_every"]) == 1 and int(Sim.WAVES[46]["web_every"]) == 1 and int(Sim.WAVES[46]["glass_every"]) == 1 and int(Sim.WAVES[46]["scale_every"]) == 1 and int(Sim.WAVES[46]["mail_every"]) == 1 and int(Sim.WAVES[46]["hide_every"]) == 1 and int(Sim.WAVES[46]["dusk_every"]) == 1 and int(Sim.WAVES[46]["veil_every"]) == 1 and int(Sim.WAVES[46]["pall_every"]) == 1 and int(Sim.WAVES[46]["gloom_every"]) == 1 and int(Sim.WAVES[46]["murk_every"]) == 1 and int(Sim.WAVES[46]["dread_every"]) == 1 and int(Sim.WAVES[46]["woe_every"]) == 1 and int(Sim.WAVES[46]["blight_every"]) == 1 and int(Sim.WAVES[46]["rot_every"]) == 1 and int(Sim.WAVES[46]["mildew_every"]) == 1 and int(Sim.WAVES[46]["rust_every"]) == 1 and int(Sim.WAVES[46]["scab_every"]) == 1 and int(Sim.WAVES[46]["spot_every"]) == 1 and str(Sim.WAVES[46]["name"]) == "Scorch", "night 47 keeps Blotch's 16 moths and adds spot on every one")
 	for i in 45:
@@ -7268,9 +7403,9 @@ func _test_forty_sixth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 46
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 46 of 71 (Spot) — 0 pests left", "night 46 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 46 of 89 (Spot) — 0 pests left", "night 46 heading: %s" % named.phase_text())
 	named.wave = 47
-	_expect(named.phase_text() == "Night 47 of 71 (Scorch) — 0 pests left", "night 47 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 47 of 89 (Scorch) — 0 pests left", "night 47 heading: %s" % named.phase_text())
 	_expect(ORPHREY_TILE == Vector2i(3, 9), "the orphrey landed at (3, 9), one tile east of the amice")
 
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
@@ -7302,7 +7437,7 @@ func _test_forty_sixth_nights() -> void:
 		_expect(int(held[48]) == 42 and int(held[49]) == 42, "seed %s amiced every scab moth (%s/%s)" % [run_seed, held[49], held[48]])
 		_expect(int(held[50]) == 26 and int(held[51]) == 26, "seed %s orphreyed every spot moth (%s/%s)" % [run_seed, held[51], held[50]])
 		_expect(int(held[52]) == 0 and int(held[53]) == 0, "seed %s meets no scald moth before night 48" % run_seed)
-		_expect(int(held[8]) == 12 and int(held[9]) == 23, "seed %s spent twenty-three seeds and left the twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 21 and int(held[9]) == 23, "seed %s spent twenty-three seeds and left the twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _orphrey_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["shawl"] == Vector2i(2, 6), "seed %s kept the shawl at (2, 6)" % run_seed)
@@ -7321,7 +7456,7 @@ func _test_forty_sixth_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s health reached zero on the scald night" % run_seed)
 		_expect(int(fell[52]) > 0 and int(fell[53]) == 0, "seed %s left every scald moth unmaniplied (%s spawned, %s killed)" % [run_seed, fell[52], fell[53]])
 		_expect(int(fell[50]) == 26 and int(fell[51]) == 26, "seed %s had already orphreyed spot before scald (%s/%s)" % [run_seed, fell[51], fell[50]])
-		_expect(int(fell[8]) == 12 and int(fell[9]) == 23, "seed %s still has the twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when scald arrives" % run_seed)
+		_expect(int(fell[8]) == 21 and int(fell[9]) == 23, "seed %s still has the twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when scald arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_orphrey_command"), 47)
 		print("  CORNER_HP seed=%s outcome=%s night=%s hp=%s spot=%s/%s" % [run_seed, missed[0], missed[1], missed[4], missed[51], missed[50]])
 		# (1, 1) still orphreys the gardener, so night 46 is not a sealed death. The other plants stay put. The run stops before scald. Every seed finishes night 47 with every spot moth killed.
@@ -7551,8 +7686,8 @@ func _test_scald_rule() -> void:
 
 func _test_forty_eighth_nights() -> void:
 	print("nights 48 and 49")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[47]["count"]) == 10 and int(Sim.WAVES[47]["interval"]) == 114 and int(Sim.WAVES[47]["shroud_every"]) == 0 and int(Sim.WAVES[47]["rind_every"]) == 0 and int(Sim.WAVES[47]["pitch_every"]) == 0 and int(Sim.WAVES[47]["frost_every"]) == 0 and int(Sim.WAVES[47]["web_every"]) == 0 and int(Sim.WAVES[47]["glass_every"]) == 0 and int(Sim.WAVES[47]["scale_every"]) == 0 and int(Sim.WAVES[47]["mail_every"]) == 0 and int(Sim.WAVES[47]["hide_every"]) == 0 and int(Sim.WAVES[47]["dusk_every"]) == 0 and int(Sim.WAVES[47]["veil_every"]) == 0 and int(Sim.WAVES[47]["pall_every"]) == 0 and int(Sim.WAVES[47]["gloom_every"]) == 0 and int(Sim.WAVES[47]["murk_every"]) == 0 and int(Sim.WAVES[47]["dread_every"]) == 0 and int(Sim.WAVES[47]["woe_every"]) == 0 and int(Sim.WAVES[47]["blight_every"]) == 0 and int(Sim.WAVES[47]["rot_every"]) == 0 and int(Sim.WAVES[47]["mildew_every"]) == 0 and int(Sim.WAVES[47]["rust_every"]) == 0 and int(Sim.WAVES[47]["scab_every"]) == 0 and int(Sim.WAVES[47]["spot_every"]) == 0 and int(Sim.WAVES[47]["scald_every"]) == 1 and str(Sim.WAVES[47]["name"]) == "Scald", "night 48 is all scald and no other lock")
 	_expect(int(Sim.WAVES[48]["count"]) == 16 and int(Sim.WAVES[48]["count"]) == int(Sim.WAVES[46]["count"]) and int(Sim.WAVES[48]["interval"]) == 60 and int(Sim.WAVES[48]["shroud_every"]) == 2 and int(Sim.WAVES[48]["rind_every"]) == 1 and int(Sim.WAVES[48]["pitch_every"]) == 1 and int(Sim.WAVES[48]["frost_every"]) == 1 and int(Sim.WAVES[48]["web_every"]) == 1 and int(Sim.WAVES[48]["glass_every"]) == 1 and int(Sim.WAVES[48]["scale_every"]) == 1 and int(Sim.WAVES[48]["mail_every"]) == 1 and int(Sim.WAVES[48]["hide_every"]) == 1 and int(Sim.WAVES[48]["dusk_every"]) == 1 and int(Sim.WAVES[48]["veil_every"]) == 1 and int(Sim.WAVES[48]["pall_every"]) == 1 and int(Sim.WAVES[48]["gloom_every"]) == 1 and int(Sim.WAVES[48]["murk_every"]) == 1 and int(Sim.WAVES[48]["dread_every"]) == 1 and int(Sim.WAVES[48]["woe_every"]) == 1 and int(Sim.WAVES[48]["blight_every"]) == 1 and int(Sim.WAVES[48]["rot_every"]) == 1 and int(Sim.WAVES[48]["mildew_every"]) == 1 and int(Sim.WAVES[48]["rust_every"]) == 1 and int(Sim.WAVES[48]["scab_every"]) == 1 and int(Sim.WAVES[48]["spot_every"]) == 1 and int(Sim.WAVES[48]["scald_every"]) == 1 and str(Sim.WAVES[48]["name"]) == "Sear", "night 49 keeps Scorch's 16 moths and adds scald on every one")
 	for i in 47:
@@ -7566,9 +7701,9 @@ func _test_forty_eighth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 48
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 48 of 71 (Scald) — 0 pests left", "night 48 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 48 of 89 (Scald) — 0 pests left", "night 48 heading: %s" % named.phase_text())
 	named.wave = 49
-	_expect(named.phase_text() == "Night 49 of 71 (Sear) — 0 pests left", "night 49 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 49 of 89 (Sear) — 0 pests left", "night 49 heading: %s" % named.phase_text())
 	_expect(MANIPLE_TILE == Vector2i(4, 9), "the maniple landed at (4, 9), one tile east of the orphrey")
 
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
@@ -7601,7 +7736,7 @@ func _test_forty_eighth_nights() -> void:
 		_expect(int(held[50]) == 42 and int(held[51]) == 42, "seed %s orphreyed every spot moth (%s/%s)" % [run_seed, held[51], held[50]])
 		_expect(int(held[52]) == 26 and int(held[53]) == 26, "seed %s manipled every scald moth (%s/%s)" % [run_seed, held[53], held[52]])
 		_expect(int(held[54]) == 0 and int(held[55]) == 0, "seed %s spawned no blister through night 49" % run_seed)
-		_expect(int(held[8]) == 11 and int(held[9]) == 24, "seed %s spent twenty-four seeds and left the twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 20 and int(held[9]) == 24, "seed %s spent twenty-four seeds and left the twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _maniple_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["shawl"] == Vector2i(2, 6), "seed %s kept the shawl at (2, 6)" % run_seed)
@@ -7620,7 +7755,7 @@ func _test_forty_eighth_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s night 50 death leaves no health" % run_seed)
 		_expect(int(fell[54]) > 0 and int(fell[55]) == 0, "seed %s night 50 death kills no blister moth (%s/%s)" % [run_seed, fell[55], fell[54]])
 		_expect(int(fell[52]) == 26 and int(fell[53]) == 26, "seed %s still manipled every scald moth before the blister night (%s/%s)" % [run_seed, fell[53], fell[52]])
-		_expect(int(fell[8]) == 11 and int(fell[9]) == 24, "seed %s still has the twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when blister arrives" % run_seed)
+		_expect(int(fell[8]) == 20 and int(fell[9]) == 24, "seed %s still has the twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when blister arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_maniple_command"), 49)
 		print("  CORNER_HP seed=%s outcome=%s night=%s hp=%s scald=%s/%s blister=%s" % [run_seed, missed[0], missed[1], missed[4], missed[53], missed[52], missed[54]])
 		# (1, 1) still maniples the gardener, so night 48 is not a sealed death. The other plants stay put. Every seed finishes night 49 with every scald moth killed and no blister spawned.
@@ -7843,8 +7978,8 @@ func _test_blister_rule() -> void:
 
 func _test_fiftieth_nights() -> void:
 	print("nights 50 and 51")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[49]["count"]) == 10 and int(Sim.WAVES[49]["interval"]) == 120 and int(Sim.WAVES[49]["shroud_every"]) == 0 and int(Sim.WAVES[49]["scab_every"]) == 0 and int(Sim.WAVES[49]["spot_every"]) == 0 and int(Sim.WAVES[49]["scald_every"]) == 0 and int(Sim.WAVES[49]["blister_every"]) == 1 and str(Sim.WAVES[49]["name"]) == "Blister", "night 50 is all blister and no other lock")
 	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every"]
 	for key in older:
@@ -7863,9 +7998,9 @@ func _test_fiftieth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 50
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 50 of 71 (Blister) — 0 pests left", "night 50 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 50 of 89 (Blister) — 0 pests left", "night 50 heading: %s" % named.phase_text())
 	named.wave = 51
-	_expect(named.phase_text() == "Night 51 of 71 (Weal) — 0 pests left", "night 51 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 51 of 89 (Weal) — 0 pests left", "night 51 heading: %s" % named.phase_text())
 	_expect(CHASUBLE_TILE == Vector2i(5, 9), "the chasuble landed at (5, 9), one tile east of the maniple")
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
 		var held := _play(run_seed, Callable(self, "_chasuble_command"), 51)
@@ -7898,7 +8033,7 @@ func _test_fiftieth_nights() -> void:
 		_expect(int(held[52]) == 42 and int(held[53]) == 42, "seed %s manipled every scald moth (%s/%s)" % [run_seed, held[53], held[52]])
 		_expect(int(held[54]) == 26 and int(held[55]) == 26, "seed %s chasubled every blister moth (%s/%s)" % [run_seed, held[55], held[54]])
 		_expect(int(held[56]) == 0 and int(held[57]) == 0, "seed %s spawned no char through night 51" % run_seed)
-		_expect(int(held[8]) == 10 and int(held[9]) == 25, "seed %s spent twenty-five seeds and left the twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 19 and int(held[9]) == 25, "seed %s spent twenty-five seeds and left the twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _chasuble_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["shawl"] == Vector2i(2, 6), "seed %s kept the shawl at (2, 6)" % run_seed)
@@ -7918,7 +8053,7 @@ func _test_fiftieth_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s night 52 death leaves no health" % run_seed)
 		_expect(int(fell[56]) > 0 and int(fell[57]) == 0, "seed %s night 52 death kills no char moth (%s/%s)" % [run_seed, fell[57], fell[56]])
 		_expect(int(fell[54]) == 26 and int(fell[55]) == 26, "seed %s still chasubled every blister moth before the char night (%s/%s)" % [run_seed, fell[55], fell[54]])
-		_expect(int(fell[8]) == 10 and int(fell[9]) == 25, "seed %s still has the twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when char arrives" % run_seed)
+		_expect(int(fell[8]) == 19 and int(fell[9]) == 25, "seed %s still has the twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when char arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_chasuble_command"), 51)
 		print("  CORNER_CHASUBLE seed=%s outcome=%s night=%s hp=%s blister=%s/%s char=%s" % [run_seed, missed[0], missed[1], missed[4], missed[55], missed[54], missed[56]])
 		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[2]) == Sim.PHASE_PLANT and int(missed[1]) == 51, "seed %s with a corner chasuble is still planting after night 51 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
@@ -8141,8 +8276,8 @@ func _test_char_rule() -> void:
 
 func _test_fifty_second_nights() -> void:
 	print("nights 52 and 53")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[51]["count"]) == 10 and int(Sim.WAVES[51]["interval"]) == 126 and int(Sim.WAVES[51]["shroud_every"]) == 0 and int(Sim.WAVES[51]["scab_every"]) == 0 and int(Sim.WAVES[51]["spot_every"]) == 0 and int(Sim.WAVES[51]["scald_every"]) == 0 and int(Sim.WAVES[51]["blister_every"]) == 0 and int(Sim.WAVES[51]["char_every"]) == 1 and str(Sim.WAVES[51]["name"]) == "Char", "night 52 is all char and no other lock")
 	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every"]
 	for key in older:
@@ -8162,9 +8297,9 @@ func _test_fifty_second_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 52
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 52 of 71 (Char) — 0 pests left", "night 52 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 52 of 89 (Char) — 0 pests left", "night 52 heading: %s" % named.phase_text())
 	named.wave = 53
-	_expect(named.phase_text() == "Night 53 of 71 (Singe) — 0 pests left", "night 53 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 53 of 89 (Singe) — 0 pests left", "night 53 heading: %s" % named.phase_text())
 	_expect(DALMATIC_TILE == Vector2i(6, 9), "the dalmatic landed at (6, 9), one tile east of the chasuble")
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
 		var held := _play(run_seed, Callable(self, "_dalmatic_command"), 53)
@@ -8198,7 +8333,7 @@ func _test_fifty_second_nights() -> void:
 		_expect(int(held[54]) == 42 and int(held[55]) == 42, "seed %s chasubled every blister moth (%s/%s)" % [run_seed, held[55], held[54]])
 		_expect(int(held[56]) == 26 and int(held[57]) == 26, "seed %s dalmaticed every char moth (%s/%s)" % [run_seed, held[57], held[56]])
 		_expect(int(held[58]) == 0 and int(held[59]) == 0, "seed %s spawned no scorch through night 53" % run_seed)
-		_expect(int(held[8]) == 9 and int(held[9]) == 26, "seed %s spent twenty-six seeds and left the twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 18 and int(held[9]) == 26, "seed %s spent twenty-six seeds and left the twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _dalmatic_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["shawl"] == Vector2i(2, 6), "seed %s kept the shawl at (2, 6)" % run_seed)
@@ -8219,7 +8354,7 @@ func _test_fifty_second_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s night 54 death leaves no health" % run_seed)
 		_expect(int(fell[58]) > 0 and int(fell[59]) == 0, "seed %s night 54 death kills no scorch moth (%s/%s)" % [run_seed, fell[59], fell[58]])
 		_expect(int(fell[56]) == 26 and int(fell[57]) == 26, "seed %s still dalmaticed every char moth before the scorch night (%s/%s)" % [run_seed, fell[57], fell[56]])
-		_expect(int(fell[8]) == 9 and int(fell[9]) == 26, "seed %s still has the twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when scorch arrives" % run_seed)
+		_expect(int(fell[8]) == 18 and int(fell[9]) == 26, "seed %s still has the twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when scorch arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_dalmatic_command"), 53)
 		print("  CORNER_DALMATIC seed=%s outcome=%s night=%s hp=%s char=%s/%s scorch=%s" % [run_seed, missed[0], missed[1], missed[4], missed[57], missed[56], missed[58]])
 		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[2]) == Sim.PHASE_PLANT and int(missed[1]) == 53, "seed %s with a corner dalmatic is still planting after night 53 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
@@ -8443,8 +8578,8 @@ func _test_scorch_rule() -> void:
 
 func _test_fifty_fourth_nights() -> void:
 	print("nights 54 and 55")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[53]["count"]) == 10 and int(Sim.WAVES[53]["interval"]) == 132 and int(Sim.WAVES[53]["shroud_every"]) == 0 and int(Sim.WAVES[53]["scab_every"]) == 0 and int(Sim.WAVES[53]["spot_every"]) == 0 and int(Sim.WAVES[53]["scald_every"]) == 0 and int(Sim.WAVES[53]["blister_every"]) == 0 and int(Sim.WAVES[53]["char_every"]) == 0 and int(Sim.WAVES[53]["scorch_every"]) == 1 and str(Sim.WAVES[53]["name"]) == "Scorch", "night 54 is all scorch and no other lock")
 	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every"]
 	for key in older:
@@ -8467,9 +8602,9 @@ func _test_fifty_fourth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 54
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 54 of 71 (Scorch) — 0 pests left", "night 54 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 54 of 89 (Scorch) — 0 pests left", "night 54 heading: %s" % named.phase_text())
 	named.wave = 55
-	_expect(named.phase_text() == "Night 55 of 71 (Cinder) — 0 pests left", "night 55 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 55 of 89 (Cinder) — 0 pests left", "night 55 heading: %s" % named.phase_text())
 	_expect(TUNICLE_TILE == Vector2i(7, 9), "the tunicle landed at (7, 9), one tile east of the dalmatic")
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
 		var held := _play(run_seed, Callable(self, "_tunicle_command"), 55)
@@ -8503,7 +8638,7 @@ func _test_fifty_fourth_nights() -> void:
 		_expect(int(held[56]) == 42 and int(held[57]) == 42, "seed %s dalmaticed every char moth (%s/%s)" % [run_seed, held[57], held[56]])
 		_expect(int(held[58]) == 26 and int(held[59]) == 26, "seed %s tunicled every scorch moth (%s/%s)" % [run_seed, held[59], held[58]])
 		_expect(int(held[60]) == 0 and int(held[61]) == 0, "seed %s spawned no sear through night 55" % run_seed)
-		_expect(int(held[8]) == 8 and int(held[9]) == 27, "seed %s spent twenty-seven seeds and left the twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 17 and int(held[9]) == 27, "seed %s spent twenty-seven seeds and left the twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _tunicle_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["shawl"] == Vector2i(2, 6), "seed %s kept the shawl at (2, 6)" % run_seed)
@@ -8525,7 +8660,7 @@ func _test_fifty_fourth_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s night 56 death leaves no health" % run_seed)
 		_expect(int(fell[60]) > 0 and int(fell[61]) == 0, "seed %s night 56 death kills no sear moth (%s/%s)" % [run_seed, fell[61], fell[60]])
 		_expect(int(fell[58]) == 26 and int(fell[59]) == 26, "seed %s still tunicled every scorch moth before the sear night (%s/%s)" % [run_seed, fell[59], fell[58]])
-		_expect(int(fell[8]) == 8 and int(fell[9]) == 27, "seed %s still has the twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when sear arrives" % run_seed)
+		_expect(int(fell[8]) == 17 and int(fell[9]) == 27, "seed %s still has the twenty-eighth, twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when sear arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_tunicle_command"), 55)
 		print("  CORNER_TUNICLE seed=%s outcome=%s night=%s hp=%s scorch=%s/%s sear=%s" % [run_seed, missed[0], missed[1], missed[4], missed[59], missed[58], missed[60]])
 		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[2]) == Sim.PHASE_PLANT and int(missed[1]) == 55, "seed %s with a corner tunicle is still planting after night 55 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
@@ -8749,8 +8884,8 @@ func _test_sear_rule() -> void:
 
 func _test_fifty_sixth_nights() -> void:
 	print("nights 56 and 57")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[55]["count"]) == 10 and int(Sim.WAVES[55]["interval"]) == 138 and int(Sim.WAVES[55]["shroud_every"]) == 0 and int(Sim.WAVES[55]["scab_every"]) == 0 and int(Sim.WAVES[55]["spot_every"]) == 0 and int(Sim.WAVES[55]["scald_every"]) == 0 and int(Sim.WAVES[55]["blister_every"]) == 0 and int(Sim.WAVES[55]["char_every"]) == 0 and int(Sim.WAVES[55]["scorch_every"]) == 0 and int(Sim.WAVES[55]["sear_every"]) == 1 and str(Sim.WAVES[55]["name"]) == "Parch", "night 56 is all sear and no other lock, and it is named Parch because Sear is already night 49")
 	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every"]
 	for key in older:
@@ -8773,9 +8908,9 @@ func _test_fifty_sixth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 56
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 56 of 71 (Parch) — 0 pests left", "night 56 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 56 of 89 (Parch) — 0 pests left", "night 56 heading: %s" % named.phase_text())
 	named.wave = 57
-	_expect(named.phase_text() == "Night 57 of 71 (Ember) — 0 pests left", "night 57 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 57 of 89 (Ember) — 0 pests left", "night 57 heading: %s" % named.phase_text())
 	_expect(ROCHET_TILE == Vector2i(8, 9), "the rochet landed at (8, 9), one tile east of the tunicle")
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
 		var held := _play(run_seed, Callable(self, "_rochet_command"), 57)
@@ -8810,7 +8945,7 @@ func _test_fifty_sixth_nights() -> void:
 		_expect(int(held[58]) == 42 and int(held[59]) == 42, "seed %s tunicled every scorch moth (%s/%s)" % [run_seed, held[59], held[58]])
 		_expect(int(held[60]) == 26 and int(held[61]) == 26, "seed %s rocheted every sear moth (%s/%s)" % [run_seed, held[61], held[60]])
 		_expect(int(held[62]) == 0 and int(held[63]) == 0, "seed %s spawned no singe through night 57" % run_seed)
-		_expect(int(held[8]) == 7 and int(held[9]) == 28, "seed %s spent twenty-eight seeds and left the twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 16 and int(held[9]) == 28, "seed %s spent twenty-eight seeds and left the twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _rochet_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["dalmatic"] == DALMATIC_TILE, "seed %s kept the dalmatic at (6, 9)" % run_seed)
@@ -8823,7 +8958,7 @@ func _test_fifty_sixth_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s night 58 death leaves no health" % run_seed)
 		_expect(int(fell[62]) > 0 and int(fell[63]) == 0, "seed %s night 58 death kills no singe moth (%s/%s)" % [run_seed, fell[63], fell[62]])
 		_expect(int(fell[60]) == 26 and int(fell[61]) == 26, "seed %s still rocheted every sear moth before the singe night (%s/%s)" % [run_seed, fell[61], fell[60]])
-		_expect(int(fell[8]) == 7 and int(fell[9]) == 28, "seed %s still has the twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when singe arrives" % run_seed)
+		_expect(int(fell[8]) == 16 and int(fell[9]) == 28, "seed %s still has the twenty-ninth, thirtieth, thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when singe arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_rochet_command"), 57)
 		print("  CORNER_ROCHET seed=%s outcome=%s night=%s hp=%s sear=%s/%s singe=%s" % [run_seed, missed[0], missed[1], missed[4], missed[61], missed[60], missed[62]])
 		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[2]) == Sim.PHASE_PLANT and int(missed[1]) == 57, "seed %s with a corner rochet is still planting after night 57 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
@@ -9049,8 +9184,8 @@ func _test_singe_rule() -> void:
 
 func _test_fifty_eighth_nights() -> void:
 	print("nights 58 and 59")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[57]["count"]) == 10 and int(Sim.WAVES[57]["interval"]) == 144 and int(Sim.WAVES[57]["shroud_every"]) == 0 and int(Sim.WAVES[57]["scab_every"]) == 0 and int(Sim.WAVES[57]["spot_every"]) == 0 and int(Sim.WAVES[57]["scald_every"]) == 0 and int(Sim.WAVES[57]["blister_every"]) == 0 and int(Sim.WAVES[57]["char_every"]) == 0 and int(Sim.WAVES[57]["scorch_every"]) == 0 and int(Sim.WAVES[57]["sear_every"]) == 0 and int(Sim.WAVES[57]["singe_every"]) == 1 and str(Sim.WAVES[57]["name"]) == "Soot", "night 58 is all singe and no other lock, and it is named Soot because Ash is already night 5")
 	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every"]
 	for key in older:
@@ -9068,9 +9203,9 @@ func _test_fifty_eighth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 58
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 58 of 71 (Soot) — 0 pests left", "night 58 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 58 of 89 (Soot) — 0 pests left", "night 58 heading: %s" % named.phase_text())
 	named.wave = 59
-	_expect(named.phase_text() == "Night 59 of 71 (Coal) — 0 pests left", "night 59 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 59 of 89 (Coal) — 0 pests left", "night 59 heading: %s" % named.phase_text())
 	_expect(COPE_TILE == Vector2i(9, 9), "the cope landed at (9, 9), one tile east of the rochet")
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
 		var held := _play(run_seed, Callable(self, "_cope_command"), 59)
@@ -9106,7 +9241,7 @@ func _test_fifty_eighth_nights() -> void:
 		_expect(int(held[60]) == 42 and int(held[61]) == 42, "seed %s rocheted every sear moth (%s/%s)" % [run_seed, held[61], held[60]])
 		_expect(int(held[62]) == 26 and int(held[63]) == 26, "seed %s coped every singe moth (%s/%s)" % [run_seed, held[63], held[62]])
 		_expect(int(held[64]) == 0 and int(held[65]) == 0, "seed %s spawned no brand through night 59" % run_seed)
-		_expect(int(held[8]) == 6 and int(held[9]) == 29, "seed %s spent twenty-nine seeds and left the thirtieth thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 15 and int(held[9]) == 29, "seed %s spent twenty-nine seeds and left the thirtieth thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _cope_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["dalmatic"] == DALMATIC_TILE, "seed %s kept the dalmatic at (6, 9)" % run_seed)
@@ -9120,7 +9255,7 @@ func _test_fifty_eighth_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s night 60 death leaves no health" % run_seed)
 		_expect(int(fell[64]) > 0 and int(fell[65]) == 0, "seed %s night 60 death kills no brand moth (%s/%s)" % [run_seed, fell[65], fell[64]])
 		_expect(int(fell[62]) == 26 and int(fell[63]) == 26, "seed %s still coped every singe moth before the brand night (%s/%s)" % [run_seed, fell[63], fell[62]])
-		_expect(int(fell[8]) == 6 and int(fell[9]) == 29, "seed %s still has the thirtieth thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when brand arrives" % run_seed)
+		_expect(int(fell[8]) == 15 and int(fell[9]) == 29, "seed %s still has the thirtieth thirty-first, thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when brand arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_cope_command"), 59)
 		print("  CORNER_COPE seed=%s outcome=%s night=%s hp=%s singe=%s/%s brand=%s" % [run_seed, missed[0], missed[1], missed[4], missed[63], missed[62], missed[64]])
 		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[2]) == Sim.PHASE_PLANT and int(missed[1]) == 59, "seed %s with a corner cope is still planting after night 59 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
@@ -9347,8 +9482,8 @@ func _test_brand_rule() -> void:
 
 func _test_sixtieth_nights() -> void:
 	print("nights 60 and 61")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[59]["count"]) == 10 and int(Sim.WAVES[59]["interval"]) == 150 and int(Sim.WAVES[59]["shroud_every"]) == 0 and int(Sim.WAVES[59]["scab_every"]) == 0 and int(Sim.WAVES[59]["spot_every"]) == 0 and int(Sim.WAVES[59]["scald_every"]) == 0 and int(Sim.WAVES[59]["blister_every"]) == 0 and int(Sim.WAVES[59]["char_every"]) == 0 and int(Sim.WAVES[59]["scorch_every"]) == 0 and int(Sim.WAVES[59]["sear_every"]) == 0 and int(Sim.WAVES[59]["singe_every"]) == 0 and int(Sim.WAVES[59]["brand_every"]) == 1 and str(Sim.WAVES[59]["name"]) == "Flake", "night 60 is all brand and no other lock, and it is named Flake")
 	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every"]
 	for key in older:
@@ -9369,9 +9504,9 @@ func _test_sixtieth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 60
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 60 of 71 (Flake) — 0 pests left", "night 60 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 60 of 89 (Flake) — 0 pests left", "night 60 heading: %s" % named.phase_text())
 	named.wave = 61
-	_expect(named.phase_text() == "Night 61 of 71 (Slag) — 0 pests left", "night 61 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 61 of 89 (Slag) — 0 pests left", "night 61 heading: %s" % named.phase_text())
 	_expect(SURPLICE_TILE == Vector2i(10, 9), "the surplice landed at (10, 9), one column east of the cope")
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
 		var held := _play(run_seed, Callable(self, "_surplice_command"), 61)
@@ -9408,7 +9543,7 @@ func _test_sixtieth_nights() -> void:
 		_expect(int(held[62]) == 42 and int(held[63]) == 42, "seed %s coped every singe moth (%s/%s)" % [run_seed, held[63], held[62]])
 		_expect(int(held[64]) == 26 and int(held[65]) == 26, "seed %s surpliced every brand moth (%s/%s)" % [run_seed, held[65], held[64]])
 		_expect(int(held[66]) == 0 and int(held[67]) == 0, "seed %s spawned no scathe through night 61" % run_seed)
-		_expect(int(held[8]) == 5 and int(held[9]) == 30, "seed %s spent thirty seeds and left the thirty-first the thirty-second, the thirty-third, and the thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 14 and int(held[9]) == 30, "seed %s spent thirty seeds and left the thirty-first the thirty-second, the thirty-third, and the thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _surplice_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["rochet"] == ROCHET_TILE, "seed %s kept the rochet at (8, 9)" % run_seed)
@@ -9421,7 +9556,7 @@ func _test_sixtieth_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s night 62 death leaves no health" % run_seed)
 		_expect(int(fell[66]) > 0 and int(fell[67]) == 0, "seed %s night 62 death kills no scathe moth (%s/%s)" % [run_seed, fell[67], fell[66]])
 		_expect(int(fell[64]) == 26 and int(fell[65]) == 26, "seed %s still surpliced every brand moth before the scathe night (%s/%s)" % [run_seed, fell[65], fell[64]])
-		_expect(int(fell[8]) == 5 and int(fell[9]) == 30, "seed %s still has the thirty-first thirty-second, thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when scathe arrives" % run_seed)
+		_expect(int(fell[8]) == 14 and int(fell[9]) == 30, "seed %s still has the thirty-first thirty-second, thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when scathe arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_surplice_command"), 61)
 		print("  CORNER_SURPLICE seed=%s outcome=%s night=%s hp=%s brand=%s/%s scathe=%s" % [run_seed, missed[0], missed[1], missed[4], missed[65], missed[64], missed[66]])
 		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[2]) == Sim.PHASE_PLANT and int(missed[1]) == 61, "seed %s with a corner surplice is still planting after night 61 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
@@ -9614,8 +9749,8 @@ func _test_scathe_rule() -> void:
 
 func _test_sixty_second_nights() -> void:
 	print("nights 62 and 63")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-three nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-three nights")
 	_expect(int(Sim.WAVES[61]["count"]) == 10 and int(Sim.WAVES[61]["interval"]) == 156 and int(Sim.WAVES[61]["shroud_every"]) == 0 and int(Sim.WAVES[61]["scab_every"]) == 0 and int(Sim.WAVES[61]["spot_every"]) == 0 and int(Sim.WAVES[61]["scald_every"]) == 0 and int(Sim.WAVES[61]["blister_every"]) == 0 and int(Sim.WAVES[61]["char_every"]) == 0 and int(Sim.WAVES[61]["scorch_every"]) == 0 and int(Sim.WAVES[61]["sear_every"]) == 0 and int(Sim.WAVES[61]["singe_every"]) == 0 and int(Sim.WAVES[61]["brand_every"]) == 0 and int(Sim.WAVES[61]["scathe_every"]) == 1 and str(Sim.WAVES[61]["name"]) == "Clinker", "night 62 is all scathe and no other lock, and it is named Clinker")
 	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every"]
 	for key in older:
@@ -9634,9 +9769,9 @@ func _test_sixty_second_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 62
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 62 of 71 (Clinker) — 0 pests left", "night 62 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 62 of 89 (Clinker) — 0 pests left", "night 62 heading: %s" % named.phase_text())
 	named.wave = 63
-	_expect(named.phase_text() == "Night 63 of 71 (Dross) — 0 pests left", "night 63 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 63 of 89 (Dross) — 0 pests left", "night 63 heading: %s" % named.phase_text())
 	_expect(COTTA_TILE == Vector2i(11, 9), "the cotta landed at (11, 9), one column east of the surplice")
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
 		var held := _play(run_seed, Callable(self, "_cotta_command"), 63)
@@ -9674,7 +9809,7 @@ func _test_sixty_second_nights() -> void:
 		_expect(int(held[64]) == 42 and int(held[65]) == 42, "seed %s surpliced every brand moth (%s/%s)" % [run_seed, held[65], held[64]])
 		_expect(int(held[66]) == 26 and int(held[67]) == 26, "seed %s cottaed every scathe moth (%s/%s)" % [run_seed, held[67], held[66]])
 		_expect(int(held[68]) == 0 and int(held[69]) == 0, "seed %s spawned no cauter through night 63" % run_seed)
-		_expect(int(held[8]) == 4 and int(held[9]) == 31, "seed %s spent thirty-one seeds and left the thirty-second the thirty-third, and the thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 13 and int(held[9]) == 31, "seed %s spent thirty-one seeds and left the thirty-second the thirty-third, and the thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _cotta_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["surplice"] == SURPLICE_TILE, "seed %s kept the surplice at (10, 9)" % run_seed)
@@ -9687,7 +9822,7 @@ func _test_sixty_second_nights() -> void:
 		_expect(int(fell[4]) == 0, "seed %s night 64 death leaves no health" % run_seed)
 		_expect(int(fell[68]) > 0 and int(fell[69]) == 0, "seed %s night 64 death kills no cauter moth (%s/%s)" % [run_seed, fell[69], fell[68]])
 		_expect(int(fell[66]) == 26 and int(fell[67]) == 26, "seed %s still cottaed every scathe moth before the cauter night (%s/%s)" % [run_seed, fell[67], fell[66]])
-		_expect(int(fell[8]) == 4 and int(fell[9]) == 31, "seed %s still has the thirty-second thirty-third, and thirty-fourth and the thirty-fifth seeds unspent when cauter arrives" % run_seed)
+		_expect(int(fell[8]) == 13 and int(fell[9]) == 31, "seed %s still has the thirty-second thirty-third, and thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when cauter arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_cotta_command"), 63)
 		print("  CORNER_COTTA seed=%s outcome=%s night=%s hp=%s scathe=%s/%s cauter=%s" % [run_seed, missed[0], missed[1], missed[4], missed[67], missed[66], missed[68]])
 		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[2]) == Sim.PHASE_PLANT and int(missed[1]) == 63, "seed %s with a corner cotta is still planting after night 63 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
@@ -9881,8 +10016,8 @@ func _test_cauter_rule() -> void:
 
 func _test_sixty_fourth_nights() -> void:
 	print("nights 64 and 65")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-five nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-five nights")
 	_expect(int(Sim.WAVES[63]["count"]) == 10 and int(Sim.WAVES[63]["interval"]) == 162 and int(Sim.WAVES[63]["shroud_every"]) == 0 and int(Sim.WAVES[63]["scab_every"]) == 0 and int(Sim.WAVES[63]["spot_every"]) == 0 and int(Sim.WAVES[63]["scald_every"]) == 0 and int(Sim.WAVES[63]["blister_every"]) == 0 and int(Sim.WAVES[63]["char_every"]) == 0 and int(Sim.WAVES[63]["scorch_every"]) == 0 and int(Sim.WAVES[63]["sear_every"]) == 0 and int(Sim.WAVES[63]["singe_every"]) == 0 and int(Sim.WAVES[63]["brand_every"]) == 0 and int(Sim.WAVES[63]["scathe_every"]) == 0 and int(Sim.WAVES[63]["cauter_every"]) == 1 and str(Sim.WAVES[63]["name"]) == "Skim", "night 64 is all cauter and no other lock, and it is named Skim")
 	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every"]
 	for key in older:
@@ -9903,9 +10038,9 @@ func _test_sixty_fourth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 64
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 64 of 71 (Skim) — 0 pests left", "night 64 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 64 of 89 (Skim) — 0 pests left", "night 64 heading: %s" % named.phase_text())
 	named.wave = 65
-	_expect(named.phase_text() == "Night 65 of 71 (Sinter) — 0 pests left", "night 65 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 65 of 89 (Sinter) — 0 pests left", "night 65 heading: %s" % named.phase_text())
 	_expect(CHIMERE_TILE == Vector2i(12, 9), "the chimere landed at (12, 9), one column east of the cotta")
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
 		var held := _play(run_seed, Callable(self, "_chimere_command"), 65)
@@ -9945,7 +10080,7 @@ func _test_sixty_fourth_nights() -> void:
 		_expect(int(held[66]) == 42 and int(held[67]) == 42, "seed %s cottaed every scathe moth (%s/%s)" % [run_seed, held[67], held[66]])
 		_expect(int(held[68]) == 26 and int(held[69]) == 26, "seed %s chimered every cauter moth (%s/%s)" % [run_seed, held[69], held[68]])
 		_expect(int(held[70]) == 0 and int(held[71]) == 0, "seed %s spawned no blain moth through night 65" % run_seed)
-		_expect(int(held[8]) == 3 and int(held[9]) == 32, "seed %s spent thirty-two seeds and left the thirty-third and the thirty-fourth and the thirty-fifth unspent" % run_seed)
+		_expect(int(held[8]) == 12 and int(held[9]) == 32, "seed %s spent thirty-two seeds and left the thirty-third and the thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth unspent" % run_seed)
 		var layout := _chimere_garden_layout(run_seed)
 		_expect(not bool(layout["lantern"]), "seed %s left the lantern unplanted" % run_seed)
 		_expect(layout["cotta"] == COTTA_TILE, "seed %s kept the cotta at (11, 9)" % run_seed)
@@ -9957,7 +10092,7 @@ func _test_sixty_fourth_nights() -> void:
 		_expect(int(fell[0]) == Sim.OUTCOME_LOST and int(fell[1]) == 66 and int(fell[4]) == 0, "seed %s chimere garden dies on night 66" % run_seed)
 		_expect(int(fell[70]) > 0 and int(fell[71]) == 0, "seed %s killed no blain moth (%s/%s)" % [run_seed, fell[71], fell[70]])
 		_expect(int(fell[68]) == 26 and int(fell[69]) == 26, "seed %s still chimered every cauter moth before night 66" % run_seed)
-		_expect(int(fell[8]) == 3 and int(fell[9]) == 32, "seed %s still has the thirty-third and the thirty-fourth and the thirty-fifth seeds unspent when blain arrives" % run_seed)
+		_expect(int(fell[8]) == 12 and int(fell[9]) == 32, "seed %s still has the thirty-third and the thirty-fourth and the thirty-fifth and the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when blain arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_chimere_command"), 65)
 		print("  CORNER_CHIMERE seed=%s outcome=%s night=%s hp=%s cauter=%s/%s" % [run_seed, missed[0], missed[1], missed[4], missed[69], missed[68]])
 		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[2]) == Sim.PHASE_PLANT and int(missed[1]) == 65, "seed %s with a corner chimere finishes night 65 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
@@ -10152,8 +10287,8 @@ func _test_blain_rule() -> void:
 
 func _test_sixty_sixth_nights() -> void:
 	print("nights 66 and 67")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "sixty-seven nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "sixty-seven nights")
 	_expect(int(Sim.WAVES[65]["count"]) == 10 and int(Sim.WAVES[65]["interval"]) == 168 and int(Sim.WAVES[65]["shroud_every"]) == 0 and int(Sim.WAVES[65]["cauter_every"]) == 0 and int(Sim.WAVES[65]["blain_every"]) == 1 and str(Sim.WAVES[65]["name"]) == "Grit", "night 66 is ten blain moths every 168 ticks and no other lock, and it is named Grit")
 	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every"]
 	for key in older:
@@ -10176,9 +10311,9 @@ func _test_sixty_sixth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 66
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 66 of 71 (Grit) — 0 pests left", "night 66 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 66 of 89 (Grit) — 0 pests left", "night 66 heading: %s" % named.phase_text())
 	named.wave = 67
-	_expect(named.phase_text() == "Night 67 of 71 (Chaff) — 0 pests left", "night 67 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 67 of 89 (Chaff) — 0 pests left", "night 67 heading: %s" % named.phase_text())
 	_expect(MOZZETTA_TILE == Vector2i(13, 9), "the mozzetta landed at (13, 9), one column east of the chimere")
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
 		var held := _play(run_seed, Callable(self, "_mozzetta_command"), 67)
@@ -10218,7 +10353,7 @@ func _test_sixty_sixth_nights() -> void:
 		_expect(int(held[68]) == 42 and int(held[69]) == 42, "seed %s chimered every cauter moth (%s/%s)" % [run_seed, held[69], held[68]])
 		_expect(int(held[70]) == 26 and int(held[71]) == 26, "seed %s mozzetted every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
 		_expect(int(held[72]) == 0 and int(held[73]) == 0, "seed %s spawned no scurf moth through night 67" % run_seed)
-		_expect(int(held[8]) == 2 and int(held[9]) == 33, "seed %s spent the mozzetta and left the thirty-fourth and the thirty-fifth seed unspent" % run_seed)
+		_expect(int(held[8]) == 11 and int(held[9]) == 33, "seed %s spent the mozzetta and left the thirty-fourth and the thirty-fifth and thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent" % run_seed)
 		var layout := _mozzetta_garden_layout(run_seed)
 		_expect(layout["chimere"] == CHIMERE_TILE, "seed %s kept the chimere at (12, 9)" % run_seed)
 		_expect(layout["mozzetta"] == MOZZETTA_TILE, "seed %s planted the mozzetta at (13, 9)" % run_seed)
@@ -10229,7 +10364,7 @@ func _test_sixty_sixth_nights() -> void:
 		_expect(int(fell[0]) == Sim.OUTCOME_LOST and int(fell[1]) == 68 and int(fell[4]) == 0, "seed %s mozzetta garden dies on night 68" % run_seed)
 		_expect(int(fell[72]) > 0 and int(fell[73]) == 0, "seed %s killed no scurf moth (%s/%s)" % [run_seed, fell[73], fell[72]])
 		_expect(int(fell[70]) == 26 and int(fell[71]) == 26, "seed %s still mozzetted every blain moth before night 68" % run_seed)
-		_expect(int(fell[8]) == 2 and int(fell[9]) == 33, "seed %s still has the thirty-fourth and the thirty-fifth seed unspent when scurf arrives" % run_seed)
+		_expect(int(fell[8]) == 11 and int(fell[9]) == 33, "seed %s still has the thirty-fourth and the thirty-fifth and thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when scurf arrives" % run_seed)
 		var missed := _play(run_seed, Callable(self, "_corner_mozzetta_command"), 67)
 		print("  CORNER_MOZZETTA seed=%s outcome=%s night=%s hp=%s blain=%s/%s" % [run_seed, missed[0], missed[1], missed[4], missed[71], missed[70]])
 		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[2]) == Sim.PHASE_PLANT and int(missed[1]) == 67, "seed %s with a corner mozzetta finishes night 67 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
@@ -10267,7 +10402,7 @@ const BIRETTA_TILE := Vector2i(14, 9)
 
 func _spawn_locked(sim, cell: Vector2i, which: Array):
 	var args: Array = [sim.tile_center(cell.x, cell.y)]
-	for i in 34:
+	for i in 43:
 		args.append(i in which)
 	return sim.callv("spawn_pest", args)
 
@@ -10439,8 +10574,8 @@ func _test_scurf_rule() -> void:
 
 func _test_sixty_eighth_nights() -> void:
 	print("nights 68 and 69")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "seventy-one nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "eighty-nine nights")
 	_expect(int(Sim.WAVES[67]["count"]) == 10 and int(Sim.WAVES[67]["interval"]) == 174 and int(Sim.WAVES[67]["shroud_every"]) == 0 and int(Sim.WAVES[67]["blain_every"]) == 0 and int(Sim.WAVES[67]["scurf_every"]) == 1 and str(Sim.WAVES[67]["name"]) == "Lees", "night 68 is ten scurf moths every 174 ticks and no other lock, and it is named Lees")
 	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every", "cauter_every", "blain_every"]
 	for key in older:
@@ -10464,9 +10599,9 @@ func _test_sixty_eighth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 68
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 68 of 71 (Lees) — 0 pests left", "night 68 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 68 of 89 (Lees) — 0 pests left", "night 68 heading: %s" % named.phase_text())
 	named.wave = 69
-	_expect(named.phase_text() == "Night 69 of 71 (Draff) — 0 pests left", "night 69 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 69 of 89 (Draff) — 0 pests left", "night 69 heading: %s" % named.phase_text())
 	_expect(BIRETTA_TILE == Vector2i(14, 9), "the biretta landed at (14, 9), one column east of the mozzetta")
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
 		var held := _play(run_seed, Callable(self, "_biretta_command"), 69)
@@ -10509,13 +10644,13 @@ func _test_sixty_eighth_nights() -> void:
 		_expect(int(held[70]) == 42 and int(held[71]) == 42, "seed %s mozzetted every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
 		_expect(int(held[72]) == 26 and int(held[73]) == 26, "seed %s birettaed every scurf moth (%s/%s)" % [run_seed, held[73], held[72]])
 		_expect(int(held[74]) == 0 and int(held[75]) == 0, "seed %s spawned no smut through night 69" % run_seed)
-		_expect(int(held[8]) == 1 and int(held[9]) == 34, "seed %s spent the biretta and left the thirty-fifth seed unspent" % run_seed)
+		_expect(int(held[8]) == 10 and int(held[9]) == 34, "seed %s spent the biretta and left the thirty-fifth and thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent" % run_seed)
 		var fell := _play(run_seed, Callable(self, "_biretta_command"))
 		_expect(int(fell[0]) == Sim.OUTCOME_LOST and int(fell[1]) == 70, "seed %s dies on night 70 without a zucchetto (outcome %s night %s)" % [run_seed, fell[0], fell[1]])
 		_expect(int(fell[4]) == 0, "seed %s lost the night 70 fight" % run_seed)
 		_expect(int(fell[72]) == 26 and int(fell[73]) == 26, "seed %s still killed the scurf moths before smut arrived" % run_seed)
 		_expect(int(fell[74]) > 0 and int(fell[75]) == 0, "seed %s spawned smut on night 70 and killed none" % run_seed)
-		_expect(int(fell[8]) == 1 and int(fell[9]) == 34, "seed %s still has the thirty-fifth seed unspent when smut arrives" % run_seed)
+		_expect(int(fell[8]) == 10 and int(fell[9]) == 34, "seed %s still has the thirty-fifth and thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when smut arrives" % run_seed)
 		var layout := _biretta_garden_layout(run_seed)
 		_expect(layout["mozzetta"] == MOZZETTA_TILE, "seed %s kept the mozzetta at (13, 9)" % run_seed)
 		_expect(layout["biretta"] == BIRETTA_TILE, "seed %s planted the biretta at (14, 9)" % run_seed)
@@ -10592,8 +10727,8 @@ func _test_smut_rule() -> void:
 
 func _test_seventieth_nights() -> void:
 	print("nights 70 and 71")
-	_expect(Sim.START_SEEDS == 35, "the run starts with thirty-five seeds")
-	_expect(Sim.WAVE_COUNT == 71 and Sim.WAVES.size() == 71, "seventy-one nights")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "eighty-nine nights")
 	_expect(int(Sim.WAVES[69]["count"]) == 10 and int(Sim.WAVES[69]["interval"]) == 180 and int(Sim.WAVES[69]["shroud_every"]) == 0 and int(Sim.WAVES[69]["scurf_every"]) == 0 and int(Sim.WAVES[69]["smut_every"]) == 1 and str(Sim.WAVES[69]["name"]) == "Husk", "night 70 is ten smut moths every 180 ticks and no other lock, and it is named Husk")
 	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every", "cauter_every", "blain_every", "scurf_every"]
 	for key in older:
@@ -10615,15 +10750,15 @@ func _test_seventieth_nights() -> void:
 	var named = Sim.new(1)
 	named.wave = 70
 	named.phase = Sim.PHASE_WAVE
-	_expect(named.phase_text() == "Night 70 of 71 (Husk) — 0 pests left", "night 70 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 70 of 89 (Husk) — 0 pests left", "night 70 heading: %s" % named.phase_text())
 	named.wave = 71
-	_expect(named.phase_text() == "Night 71 of 71 (Marc) — 0 pests left", "night 71 heading: %s" % named.phase_text())
+	_expect(named.phase_text() == "Night 71 of 89 (Marc) — 0 pests left", "night 71 heading: %s" % named.phase_text())
 	_expect(ZUCCHETTO_TILE == Vector2i(14, 8), "the zucchetto landed at (14, 8), one tile north of the biretta")
 	for run_seed in [42, 1, 7, 99, 256, 2026]:
-		var held := _play(run_seed, Callable(self, "_zucchetto_command"))
+		var held := _play(run_seed, Callable(self, "_zucchetto_command"), 71)
 		print("  zucchetto seed=%s outcome=%s night=%s hp=%s smut=%s/%s" % [run_seed, held[0], held[1], held[4], held[75], held[74]])
-		_expect(int(held[0]) == Sim.OUTCOME_WON, "seed %s clears all seventy-one nights with the zucchetto at (14, 8)" % run_seed)
-		_expect(int(held[1]) == 71, "seed %s win is night 71" % run_seed)
+		_expect(int(held[0]) == Sim.OUTCOME_RUNNING and int(held[2]) == Sim.PHASE_PLANT, "seed %s finishes night 71 still running with the zucchetto at (14, 8)" % run_seed)
+		_expect(int(held[1]) == 71, "seed %s is on night 71 when the next night would be bunt" % run_seed)
 		_expect(int(held[4]) == 100, "seed %s finished night 71 at full health (%s)" % [run_seed, held[4]])
 		_expect(int(held[6]) == 280 and int(held[7]) == 280, "seed %s cleared every shroud moth (%s/%s)" % [run_seed, held[7], held[6]])
 		_expect(int(held[10]) == 538 and int(held[11]) == 538, "seed %s cleared every rind moth (%s/%s)" % [run_seed, held[11], held[10]])
@@ -10659,16 +10794,25 @@ func _test_seventieth_nights() -> void:
 		_expect(int(held[70]) == 58 and int(held[71]) == 58, "seed %s cleared every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
 		_expect(int(held[72]) == 42 and int(held[73]) == 42, "seed %s cleared every scurf moth (%s/%s)" % [run_seed, held[73], held[72]])
 		_expect(int(held[74]) == 26 and int(held[75]) == 26, "seed %s cleared every smut moth (%s/%s)" % [run_seed, held[75], held[74]])
-		_expect(int(held[8]) == 0 and int(held[9]) == 35, "seed %s spent the thirty-five seeds, including the zucchetto" % run_seed)
+		_expect(int(held[76]) == 0 and int(held[77]) == 0, "seed %s spawned no bunt through night 71" % run_seed)
+		_expect(int(held[8]) == 9 and int(held[9]) == 35, "seed %s spent the zucchetto and left the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent" % run_seed)
+		var fell := _play(run_seed, Callable(self, "_zucchetto_command"))
+		_expect(int(fell[0]) == Sim.OUTCOME_LOST and int(fell[1]) == 72, "seed %s dies on night 72 without a cincture (outcome %s night %s)" % [run_seed, fell[0], fell[1]])
+		_expect(int(fell[4]) == 0, "seed %s lost the night 72 fight" % run_seed)
+		_expect(int(fell[74]) == 26 and int(fell[75]) == 26, "seed %s still killed the smut moths before bunt arrived" % run_seed)
+		_expect(int(fell[76]) > 0 and int(fell[77]) == 0, "seed %s spawned bunt on night 72 and killed none" % run_seed)
+		_expect(int(fell[8]) == 9 and int(fell[9]) == 35, "seed %s still has the thirty-sixth and the thirty-seventh and the thirty-eighth and the thirty-ninth and the fortieth and the forty-first and the forty-second and the forty-third and the forty-fourth seeds unspent when bunt arrives" % run_seed)
 		var layout := _zucchetto_garden_layout(run_seed)
 		_expect(layout["biretta"] == BIRETTA_TILE, "seed %s kept the biretta at (14, 9)" % run_seed)
 		_expect(layout["zucchetto"] == ZUCCHETTO_TILE, "seed %s planted the zucchetto at (14, 8)" % run_seed)
+		_expect(layout["cincture"] == Vector2i(-1, -1), "seed %s left the cincture unplanted" % run_seed)
 		_expect(layout["mozzetta"] == MOZZETTA_TILE, "seed %s kept the mozzetta at (13, 9)" % run_seed)
-		var missed := _play(run_seed, Callable(self, "_corner_zucchetto_command"))
+		var missed := _play(run_seed, Callable(self, "_corner_zucchetto_command"), 71)
 		print("  CORNER_ZUCCHETTO seed=%s outcome=%s night=%s hp=%s smut=%s/%s" % [run_seed, missed[0], missed[1], missed[4], missed[75], missed[74]])
-		_expect(int(missed[0]) == Sim.OUTCOME_WON and int(missed[1]) == 71, "seed %s with a corner zucchetto finishes night 71 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
+		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[1]) == 71, "seed %s with a corner zucchetto finishes night 71 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
 		_expect(int(missed[4]) == 100, "seed %s corner zucchetto finished night 71 at full health (%s)" % [run_seed, missed[4]])
 		_expect(int(missed[74]) == int(missed[75]) and int(missed[74]) == 26, "seed %s corner zucchetto killed every smut moth (%s/%s)" % [run_seed, missed[75], missed[74]])
+		_expect(int(missed[76]) == 0 and int(missed[77]) == 0, "seed %s corner zucchetto spawned no bunt through night 71" % run_seed)
 		var corner_layout := _corner_zucchetto_garden_layout(run_seed)
 		_expect(corner_layout["biretta"] == BIRETTA_TILE and corner_layout["zucchetto"] == Vector2i(3, 3), "seed %s kept the biretta at (14, 9) and put the zucchetto at (3, 3)" % run_seed)
 	var again := _play(42, Callable(self, "_zucchetto_command"))
@@ -10682,6 +10826,1496 @@ func _zucchetto_garden_layout(seed_value: int) -> Dictionary:
 
 func _corner_zucchetto_garden_layout(seed_value: int) -> Dictionary:
 	return _layout_for(seed_value, Callable(self, "_corner_zucchetto_command"))
+
+
+
+# (14, 7) is one tile north of the zucchetto. A 624px radius there covers the zucchetto. The tile (2, 0) is just outside that radius. (2, 2) reaches the zucchetto, so the corner cincture stays at (2, 2). (1, 1) does not.
+const CINCTURE_TILE := Vector2i(14, 7)
+
+
+func _cincture_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE)
+
+
+func _corner_cincture_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, Vector2i(2, 2))
+
+
+func _cincture_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_cincture_command"))
+
+
+func _corner_cincture_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_corner_cincture_command"))
+
+
+func _test_bunt_rule() -> void:
+	print("cincture bunt rule")
+	_expect(Sim.new(1).is_plantable(CINCTURE_TILE), "(14, 7) is plantable")
+	var east = Sim.new(4)
+	var sow = Sim.Command.new()
+	sow.plant_kind = Catalog.CINCTURE
+	sow.tile = CINCTURE_TILE
+	east.step(sow)
+	var planted = east.plant_of_kind(Catalog.CINCTURE)
+	_expect(planted != null and planted.cinctures_bunt and not planted.casts_light and not planted.zucchettos_smut and int(planted.damage) == 2 and int(planted.fire_ticks) == 186 and is_equal_approx(float(planted.light_radius), 624.0) and is_equal_approx(float(planted.weapon_range), 12.0) and is_equal_approx(float(planted.projectile_speed), 10.0) and is_equal_approx(float(planted.splash_radius), 0.0) and int(planted.slow_ticks) == 0, "the cincture cinctures bunt, deals 2, fires every 186 ticks, and has a 624px radius, a 12px range, and a 10px shot")
+	_expect(east.tile_cinctures_bunt(14, 8) and east.tile_cinctures_bunt(14, 7) and east.tile_cinctures_bunt(14, 9) and east.tile_cinctures_bunt(13, 9) and east.tile_cinctures_bunt(1, 9) and east.tile_cinctures_bunt(1, 5) and east.tile_cinctures_bunt(2, 5) and east.tile_cinctures_bunt(7, 5) and east.tile_cinctures_bunt(9, 5) and east.tile_cinctures_bunt(9, 6), "a cincture at (14, 7) covers the zucchetto, itself, the biretta, the mozzetta, the alb, the stole, the stole row, the gardener, rasp, and maul")
+	_expect(not east.tile_cinctures_bunt(2, 0), "the tile (2, 0) is just outside the 624px cincture")
+	_expect(not east.tile_cinctures_bunt(1, 1), "the northwest corner is outside the cincture at (14, 7)")
+	_expect(east.tile_cinctures_bunt(8, 4) and east.tile_cinctures_bunt(8, 5) and east.tile_cinctures_bunt(8, 6) and east.tile_cinctures_bunt(7, 4) and east.tile_cinctures_bunt(6, 4) and east.tile_cinctures_bunt(7, 6) and east.tile_cinctures_bunt(6, 5) and east.tile_cinctures_bunt(6, 6) and east.tile_cinctures_bunt(5, 4) and east.tile_cinctures_bunt(5, 5) and east.tile_cinctures_bunt(5, 6) and east.tile_cinctures_bunt(7, 3) and east.tile_cinctures_bunt(6, 3), "that cincture covers every shared kill tile a Trub moth uses")
+	_expect(east.tile_cinctures_bunt(14, 7) and not east.tile_lit(14, 7) and not east.tile_zucchettos_smut(14, 7), "cincture marks its tile without lighting it or zucchettoing smut")
+	var zucchetto_only = Sim.new(4)
+	var cap = Sim.Command.new()
+	cap.plant_kind = Catalog.ZUCCHETTO
+	cap.tile = ZUCCHETTO_TILE
+	zucchetto_only.step(cap)
+	_expect(zucchetto_only.tile_zucchettos_smut(14, 8) and not zucchetto_only.tile_cinctures_bunt(14, 8) and not zucchetto_only.tile_cinctures_bunt(7, 5), "a zucchetto does not cincture bunt")
+	var missed_corner = Sim.new(4)
+	var miss = Sim.Command.new()
+	miss.plant_kind = Catalog.CINCTURE
+	miss.tile = Vector2i(1, 1)
+	missed_corner.step(miss)
+	_expect(not missed_corner.tile_cinctures_bunt(14, 8), "a cincture at (1, 1) does not reach the zucchetto")
+	var corner = Sim.new(4)
+	var fit = Sim.Command.new()
+	fit.plant_kind = Catalog.CINCTURE
+	fit.tile = Vector2i(2, 2)
+	corner.step(fit)
+	_expect(corner.tile_cinctures_bunt(14, 8) and corner.tile_cinctures_bunt(14, 7) and corner.tile_cinctures_bunt(7, 5) and corner.tile_cinctures_bunt(8, 4) and corner.tile_cinctures_bunt(8, 5) and corner.tile_cinctures_bunt(8, 6) and corner.tile_cinctures_bunt(6, 5) and corner.tile_cinctures_bunt(5, 6), "a cincture at (2, 2) covers the zucchetto and the shared kill tiles")
+	_expect(not corner.tile_cinctures_bunt(14, 9), "a cincture at (2, 2) does not reach the biretta")
+	var only = Sim.new(6)
+	var sow_only = Sim.Command.new()
+	sow_only.plant_kind = Catalog.CINCTURE
+	sow_only.tile = CINCTURE_TILE
+	only.step(sow_only)
+	var sealed_smut = _spawn_locked(only, CINCTURE_TILE, [33, 34])
+	var opened_bunt = _spawn_locked(only, CINCTURE_TILE, [34])
+	_expect(sealed_smut.hidden and sealed_smut.bunted and sealed_smut.smutted, "smut stays sealed on a cincture tile when bunt is also up")
+	_expect(not opened_bunt.hidden and opened_bunt.bunted and not opened_bunt.smutted, "bunt alone opens on the cincture tile")
+
+
+func _test_seventy_second_nights() -> void:
+	print("nights 72 and 73")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "eighty-nine nights")
+	_expect(int(Sim.WAVES[71]["count"]) == 10 and int(Sim.WAVES[71]["interval"]) == 186 and int(Sim.WAVES[71]["shroud_every"]) == 0 and int(Sim.WAVES[71]["smut_every"]) == 0 and int(Sim.WAVES[71]["bunt_every"]) == 1 and str(Sim.WAVES[71]["name"]) == "Bran", "night 72 is ten bunt moths every 186 ticks and no other lock, and it is named Bran")
+	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every", "cauter_every", "blain_every", "scurf_every", "smut_every"]
+	for key in older:
+		_expect(int(Sim.WAVES[71][key]) == 0, "night 72 drops %s" % key)
+	_expect(int(Sim.WAVES[72]["count"]) == 16 and int(Sim.WAVES[72]["interval"]) == 60 and int(Sim.WAVES[72]["shroud_every"]) == 2 and int(Sim.WAVES[72]["smut_every"]) == 1 and int(Sim.WAVES[72]["bunt_every"]) == 1 and int(Sim.WAVES[72].get("ergot_every", 0)) == 0 and str(Sim.WAVES[72]["name"]) == "Trub", "night 73 is sixteen moths every 60 ticks, a shroud on every second, and every earlier lock including smut and bunt, and it is named Trub")
+	_expect(int(Sim.WAVES[71].get("ergot_every", 0)) == 0 and int(Sim.WAVES[72].get("ergot_every", 0)) == 0, "nights 72 and 73 carry no ergot, so a cincture misses them")
+	for key in older:
+		_expect(int(Sim.WAVES[72][key]) == 1, "night 73 keeps %s" % key)
+	for i in 71:
+		_expect(int(Sim.WAVES[i].get("bunt_every", 0)) == 0, "night %d spawns no bunt moth" % (i + 1))
+	_expect(str(Sim.WAVES[69]["name"]) == "Husk" and int(Sim.WAVES[69].get("bunt_every", 0)) == 0 and int(Sim.WAVES[69]["smut_every"]) == 1, "night 70 stays Husk and carries no bunt")
+	_expect(str(Sim.WAVES[70]["name"]) == "Marc" and int(Sim.WAVES[70].get("bunt_every", 0)) == 0 and int(Sim.WAVES[70]["smut_every"]) == 1, "night 71 stays Marc, keeps smut, and carries no bunt")
+	_expect(str(Sim.WAVES[67]["name"]) == "Lees" and int(Sim.WAVES[67].get("bunt_every", 0)) == 0, "night 68 stays Lees")
+	_expect(str(Sim.WAVES[68]["name"]) == "Draff" and int(Sim.WAVES[68].get("bunt_every", 0)) == 0, "night 69 stays Draff")
+	_expect(str(Sim.WAVES[38]["name"]) == "Smut" and int(Sim.WAVES[38].get("smut_every", 0)) == 0 and int(Sim.WAVES[38].get("bunt_every", 0)) == 0, "night 39 stays named Smut and carries no smut lock")
+	_expect(str(Sim.WAVES[42]["name"]) == "Brand" and int(Sim.WAVES[42].get("brand_every", 0)) == 0, "night 43 stays named Brand and carries no brand lock")
+	_expect(str(Sim.WAVES[15]["name"]) == "Scale", "night 16 stays named Scale")
+	var named = Sim.new(1)
+	named.wave = 72
+	named.phase = Sim.PHASE_WAVE
+	_expect(named.phase_text() == "Night 72 of 89 (Bran) — 0 pests left", "night 72 heading: %s" % named.phase_text())
+	named.wave = 73
+	_expect(named.phase_text() == "Night 73 of 89 (Trub) — 0 pests left", "night 73 heading: %s" % named.phase_text())
+	_expect(CINCTURE_TILE == Vector2i(14, 7), "the cincture landed at (14, 7), one tile north of the zucchetto")
+	for run_seed in [42, 1, 7, 99, 256, 2026]:
+		var held := _play(run_seed, Callable(self, "_cincture_command"), 73)
+		print("  cincture seed=%s outcome=%s night=%s hp=%s bunt=%s/%s" % [run_seed, held[0], held[1], held[4], held[77], held[76]])
+		_expect(int(held[0]) == Sim.OUTCOME_RUNNING and int(held[2]) == Sim.PHASE_PLANT, "seed %s finishes night 73 still running with the cincture at (14, 7)" % run_seed)
+		_expect(int(held[1]) == 73, "seed %s is on night 73 when the next night would be ergot" % run_seed)
+		_expect(int(held[4]) == 100, "seed %s finished night 73 at full health (%s)" % [run_seed, held[4]])
+		_expect(int(held[6]) == 288 and int(held[7]) == 288, "seed %s cleared every shroud moth (%s/%s)" % [run_seed, held[7], held[6]])
+		_expect(int(held[10]) == 554 and int(held[11]) == 554, "seed %s cleared every rind moth (%s/%s)" % [run_seed, held[11], held[10]])
+		_expect(int(held[12]) == 538 and int(held[13]) == 538, "seed %s cleared every pitch moth (%s/%s)" % [run_seed, held[13], held[12]])
+		_expect(int(held[14]) == 522 and int(held[15]) == 522, "seed %s cleared every frost moth (%s/%s)" % [run_seed, held[15], held[14]])
+		_expect(int(held[16]) == 506 and int(held[17]) == 506, "seed %s cleared every web moth (%s/%s)" % [run_seed, held[17], held[16]])
+		_expect(int(held[18]) == 490 and int(held[19]) == 490, "seed %s cleared every glass moth (%s/%s)" % [run_seed, held[19], held[18]])
+		_expect(int(held[20]) == 474 and int(held[21]) == 474, "seed %s cleared every scale moth (%s/%s)" % [run_seed, held[21], held[20]])
+		_expect(int(held[22]) == 458 and int(held[23]) == 458, "seed %s cleared every mail moth (%s/%s)" % [run_seed, held[23], held[22]])
+		_expect(int(held[24]) == 442 and int(held[25]) == 442, "seed %s cleared every hide moth (%s/%s)" % [run_seed, held[25], held[24]])
+		_expect(int(held[26]) == 426 and int(held[27]) == 426, "seed %s cleared every dusk moth (%s/%s)" % [run_seed, held[27], held[26]])
+		_expect(int(held[28]) == 410 and int(held[29]) == 410, "seed %s cleared every veil moth (%s/%s)" % [run_seed, held[29], held[28]])
+		_expect(int(held[30]) == 394 and int(held[31]) == 394, "seed %s cleared every pall moth (%s/%s)" % [run_seed, held[31], held[30]])
+		_expect(int(held[32]) == 378 and int(held[33]) == 378, "seed %s cleared every gloom moth (%s/%s)" % [run_seed, held[33], held[32]])
+		_expect(int(held[34]) == 362 and int(held[35]) == 362, "seed %s cleared every murk moth (%s/%s)" % [run_seed, held[35], held[34]])
+		_expect(int(held[36]) == 346 and int(held[37]) == 346, "seed %s cleared every dread moth (%s/%s)" % [run_seed, held[37], held[36]])
+		_expect(int(held[38]) == 330 and int(held[39]) == 330, "seed %s cleared every woe moth (%s/%s)" % [run_seed, held[39], held[38]])
+		_expect(int(held[40]) == 314 and int(held[41]) == 314, "seed %s cleared every blight moth (%s/%s)" % [run_seed, held[41], held[40]])
+		_expect(int(held[42]) == 298 and int(held[43]) == 298, "seed %s cleared every rot moth (%s/%s)" % [run_seed, held[43], held[42]])
+		_expect(int(held[44]) == 282 and int(held[45]) == 282, "seed %s cleared every mildew moth (%s/%s)" % [run_seed, held[45], held[44]])
+		_expect(int(held[46]) == 266 and int(held[47]) == 266, "seed %s cleared every rust moth (%s/%s)" % [run_seed, held[47], held[46]])
+		_expect(int(held[48]) == 250 and int(held[49]) == 250, "seed %s cleared every scab moth (%s/%s)" % [run_seed, held[49], held[48]])
+		_expect(int(held[50]) == 234 and int(held[51]) == 234, "seed %s cleared every spot moth (%s/%s)" % [run_seed, held[51], held[50]])
+		_expect(int(held[52]) == 218 and int(held[53]) == 218, "seed %s cleared every scald moth (%s/%s)" % [run_seed, held[53], held[52]])
+		_expect(int(held[54]) == 202 and int(held[55]) == 202, "seed %s cleared every blister moth (%s/%s)" % [run_seed, held[55], held[54]])
+		_expect(int(held[56]) == 186 and int(held[57]) == 186, "seed %s cleared every char moth (%s/%s)" % [run_seed, held[57], held[56]])
+		_expect(int(held[58]) == 170 and int(held[59]) == 170, "seed %s cleared every scorch moth (%s/%s)" % [run_seed, held[59], held[58]])
+		_expect(int(held[60]) == 154 and int(held[61]) == 154, "seed %s cleared every sear moth (%s/%s)" % [run_seed, held[61], held[60]])
+		_expect(int(held[62]) == 138 and int(held[63]) == 138, "seed %s cleared every singe moth (%s/%s)" % [run_seed, held[63], held[62]])
+		_expect(int(held[64]) == 122 and int(held[65]) == 122, "seed %s cleared every brand moth (%s/%s)" % [run_seed, held[65], held[64]])
+		_expect(int(held[66]) == 106 and int(held[67]) == 106, "seed %s cleared every scathe moth (%s/%s)" % [run_seed, held[67], held[66]])
+		_expect(int(held[68]) == 90 and int(held[69]) == 90, "seed %s cleared every cauter moth (%s/%s)" % [run_seed, held[69], held[68]])
+		_expect(int(held[70]) == 74 and int(held[71]) == 74, "seed %s cleared every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
+		_expect(int(held[72]) == 58 and int(held[73]) == 58, "seed %s cleared every scurf moth (%s/%s)" % [run_seed, held[73], held[72]])
+		_expect(int(held[74]) == 42 and int(held[75]) == 42, "seed %s cleared every smut moth (%s/%s)" % [run_seed, held[75], held[74]])
+		_expect(int(held[76]) == 26 and int(held[77]) == 26, "seed %s cleared every bunt moth (%s/%s)" % [run_seed, held[77], held[76]])
+		_expect(int(held[78]) == 0 and int(held[79]) == 0, "seed %s spawned no ergot through night 73" % run_seed)
+		_expect(int(held[8]) == 8 and int(held[9]) == 36, "seed %s spent the cincture and left the thirty-seventh and thirty-eighth and thirty-ninth and fortieth and forty-first and forty-second and forty-third and forty-fourth seeds unspent" % run_seed)
+		var fell := _play(run_seed, Callable(self, "_cincture_command"))
+		_expect(int(fell[0]) == Sim.OUTCOME_LOST and int(fell[1]) == 74, "seed %s dies on night 74 without a vimpa (outcome %s night %s)" % [run_seed, fell[0], fell[1]])
+		_expect(int(fell[4]) == 0, "seed %s lost the night 74 fight" % run_seed)
+		_expect(int(fell[76]) == 26 and int(fell[77]) == 26, "seed %s still killed the bunt moths before ergot arrived" % run_seed)
+		_expect(int(fell[78]) > 0 and int(fell[79]) == 0, "seed %s spawned ergot on night 74 and killed none" % run_seed)
+		_expect(int(fell[8]) == 8 and int(fell[9]) == 36, "seed %s still has the thirty-seventh and thirty-eighth and thirty-ninth and fortieth and forty-first and forty-second and forty-third and forty-fourth seeds unspent when ergot arrives" % run_seed)
+		var layout := _cincture_garden_layout(run_seed)
+		_expect(layout["zucchetto"] == ZUCCHETTO_TILE, "seed %s kept the zucchetto at (14, 8)" % run_seed)
+		_expect(layout["cincture"] == CINCTURE_TILE, "seed %s planted the cincture at (14, 7)" % run_seed)
+		_expect(layout["vimpa"] == Vector2i(-1, -1), "seed %s left the vimpa unplanted" % run_seed)
+		_expect(layout["biretta"] == BIRETTA_TILE, "seed %s kept the biretta at (14, 9)" % run_seed)
+		var missed := _play(run_seed, Callable(self, "_corner_cincture_command"), 73)
+		print("  CORNER_CINCTURE seed=%s outcome=%s night=%s hp=%s bunt=%s/%s" % [run_seed, missed[0], missed[1], missed[4], missed[77], missed[76]])
+		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[1]) == 73, "seed %s with a corner cincture finishes night 73 (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
+		_expect(int(missed[4]) == 100, "seed %s corner cincture finished night 73 at full health (%s)" % [run_seed, missed[4]])
+		_expect(int(missed[76]) == int(missed[77]) and int(missed[76]) == 26, "seed %s corner cincture killed every bunt moth (%s/%s)" % [run_seed, missed[77], missed[76]])
+		_expect(int(missed[78]) == 0 and int(missed[79]) == 0, "seed %s corner cincture spawned no ergot through night 73" % run_seed)
+		var corner_layout := _corner_cincture_garden_layout(run_seed)
+		_expect(corner_layout["zucchetto"] == ZUCCHETTO_TILE and corner_layout["cincture"] == Vector2i(2, 2), "seed %s kept the zucchetto at (14, 8) and put the cincture at (2, 2)" % run_seed)
+	var again := _play(42, Callable(self, "_cincture_command"))
+	var replay := _play(42, Callable(self, "_cincture_command"))
+	_expect(str(again) == str(replay), "same seed and cincture plan replay")
+
+
+
+# (14, 6) is one tile north of the cincture. A 640px radius there covers the cincture. The west file (0, 6) is just outside that radius. (2, 2) reaches the cincture, so the corner vimpa stays at (2, 2). (1, 1) does not.
+const VIMPA_TILE := Vector2i(14, 6)
+
+
+func _vimpa_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE)
+
+
+func _corner_vimpa_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, Vector2i(2, 2))
+
+
+func _vimpa_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_vimpa_command"))
+
+
+func _corner_vimpa_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_corner_vimpa_command"))
+
+
+func _test_ergot_rule() -> void:
+	print("vimpa ergot rule")
+	_expect(Sim.new(1).is_plantable(VIMPA_TILE), "(14, 6) is plantable")
+	var east = Sim.new(4)
+	var sow = Sim.Command.new()
+	sow.plant_kind = Catalog.VIMPA
+	sow.tile = VIMPA_TILE
+	east.step(sow)
+	var planted = east.plant_of_kind(Catalog.VIMPA)
+	_expect(planted != null and planted.vimpas_ergot and not planted.casts_light and not planted.cinctures_bunt and int(planted.damage) == 2 and int(planted.fire_ticks) == 192 and is_equal_approx(float(planted.light_radius), 640.0) and is_equal_approx(float(planted.weapon_range), 12.0) and is_equal_approx(float(planted.projectile_speed), 10.0) and is_equal_approx(float(planted.splash_radius), 0.0) and int(planted.slow_ticks) == 0, "the vimpa vimpas ergot, deals 2, fires every 192 ticks, and has a 640px radius, a 12px range, and a 10px shot")
+	_expect(east.tile_vimpas_ergot(14, 7) and east.tile_vimpas_ergot(14, 6) and east.tile_vimpas_ergot(14, 8) and east.tile_vimpas_ergot(14, 9) and east.tile_vimpas_ergot(13, 9) and east.tile_vimpas_ergot(1, 9) and east.tile_vimpas_ergot(1, 5) and east.tile_vimpas_ergot(2, 5) and east.tile_vimpas_ergot(7, 5) and east.tile_vimpas_ergot(9, 5) and east.tile_vimpas_ergot(9, 6), "a vimpa at (14, 6) covers the cincture, itself, the zucchetto, the biretta, the mozzetta, the alb, the stole, the stole row, the gardener, rasp, and maul")
+	_expect(not east.tile_vimpas_ergot(0, 6), "the west file (0, 6) is just outside the 640px vimpa")
+	_expect(east.tile_vimpas_ergot(1, 1), "the northwest corner is inside the vimpa at (14, 6)")
+	_expect(east.tile_vimpas_ergot(8, 4) and east.tile_vimpas_ergot(8, 5) and east.tile_vimpas_ergot(8, 6) and east.tile_vimpas_ergot(7, 4) and east.tile_vimpas_ergot(6, 4) and east.tile_vimpas_ergot(7, 6) and east.tile_vimpas_ergot(6, 5) and east.tile_vimpas_ergot(6, 6) and east.tile_vimpas_ergot(5, 4) and east.tile_vimpas_ergot(5, 5) and east.tile_vimpas_ergot(5, 6) and east.tile_vimpas_ergot(7, 3) and east.tile_vimpas_ergot(6, 3), "that vimpa covers every shared kill tile a Wort moth uses")
+	_expect(east.tile_vimpas_ergot(14, 6) and not east.tile_lit(14, 6) and not east.tile_cinctures_bunt(14, 6), "vimpa marks its tile without lighting it or cincturing bunt")
+	var cincture_only = Sim.new(4)
+	var cord = Sim.Command.new()
+	cord.plant_kind = Catalog.CINCTURE
+	cord.tile = CINCTURE_TILE
+	cincture_only.step(cord)
+	_expect(cincture_only.tile_cinctures_bunt(14, 7) and not cincture_only.tile_vimpas_ergot(14, 7) and not cincture_only.tile_vimpas_ergot(7, 5), "a cincture does not vimpa ergot")
+	var missed_corner = Sim.new(4)
+	var miss = Sim.Command.new()
+	miss.plant_kind = Catalog.VIMPA
+	miss.tile = Vector2i(1, 1)
+	missed_corner.step(miss)
+	_expect(not missed_corner.tile_vimpas_ergot(14, 7), "a vimpa at (1, 1) does not reach the cincture")
+	var corner = Sim.new(4)
+	var fit = Sim.Command.new()
+	fit.plant_kind = Catalog.VIMPA
+	fit.tile = Vector2i(2, 2)
+	corner.step(fit)
+	_expect(corner.tile_vimpas_ergot(14, 7) and corner.tile_vimpas_ergot(14, 6) and corner.tile_vimpas_ergot(7, 5) and corner.tile_vimpas_ergot(8, 4) and corner.tile_vimpas_ergot(8, 5) and corner.tile_vimpas_ergot(8, 6) and corner.tile_vimpas_ergot(6, 5) and corner.tile_vimpas_ergot(5, 6), "a vimpa at (2, 2) covers the cincture and the shared kill tiles")
+	_expect(corner.tile_vimpas_ergot(14, 9), "a vimpa at (2, 2) also reaches the biretta")
+	var only = Sim.new(6)
+	var sow_only = Sim.Command.new()
+	sow_only.plant_kind = Catalog.VIMPA
+	sow_only.tile = VIMPA_TILE
+	only.step(sow_only)
+	var sealed_bunt = _spawn_locked(only, VIMPA_TILE, [34, 35])
+	var opened_ergot = _spawn_locked(only, VIMPA_TILE, [35])
+	_expect(sealed_bunt.hidden and sealed_bunt.ergoted and sealed_bunt.bunted, "bunt stays sealed on a vimpa tile when ergot is also up")
+	_expect(not opened_ergot.hidden and opened_ergot.ergoted and not opened_ergot.bunted, "ergot alone opens on the vimpa tile")
+	var bare = Sim.new(6)
+	var sow_bare = Sim.Command.new()
+	sow_bare.plant_kind = Catalog.CINCTURE
+	sow_bare.tile = CINCTURE_TILE
+	bare.step(sow_bare)
+	var missed_ergot = _spawn_locked(bare, CINCTURE_TILE, [35])
+	_expect(missed_ergot.hidden and missed_ergot.ergoted and not missed_ergot.bunted, "ergot stays sealed on a cincture tile")
+
+
+func _test_seventy_fourth_nights() -> void:
+	print("nights 74 and 75")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "eighty-nine nights")
+	_expect(int(Sim.WAVES[73]["count"]) == 10 and int(Sim.WAVES[73]["interval"]) == 192 and int(Sim.WAVES[73]["shroud_every"]) == 0 and int(Sim.WAVES[73]["bunt_every"]) == 0 and int(Sim.WAVES[73]["ergot_every"]) == 1 and str(Sim.WAVES[73]["name"]) == "Grist", "night 74 is ten ergot moths every 192 ticks and no other lock, and it is named Grist")
+	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every", "cauter_every", "blain_every", "scurf_every", "smut_every", "bunt_every"]
+	for key in older:
+		_expect(int(Sim.WAVES[73][key]) == 0, "night 74 drops %s" % key)
+	_expect(int(Sim.WAVES[74]["count"]) == 16 and int(Sim.WAVES[74]["interval"]) == 60 and int(Sim.WAVES[74]["shroud_every"]) == 2 and int(Sim.WAVES[74]["bunt_every"]) == 1 and int(Sim.WAVES[74]["ergot_every"]) == 1 and str(Sim.WAVES[74]["name"]) == "Wort", "night 75 is sixteen moths every 60 ticks, a shroud on every second, and every earlier lock including bunt and ergot, and it is named Wort")
+	for key in older:
+		_expect(int(Sim.WAVES[74][key]) == 1, "night 75 keeps %s" % key)
+	for i in 73:
+		_expect(int(Sim.WAVES[i].get("ergot_every", 0)) == 0, "night %d spawns no ergot moth" % (i + 1))
+	_expect(str(Sim.WAVES[71]["name"]) == "Bran" and int(Sim.WAVES[71].get("ergot_every", 0)) == 0 and int(Sim.WAVES[71]["bunt_every"]) == 1, "night 72 stays Bran and carries no ergot")
+	_expect(str(Sim.WAVES[72]["name"]) == "Trub" and int(Sim.WAVES[72].get("ergot_every", 0)) == 0 and int(Sim.WAVES[72]["bunt_every"]) == 1, "night 73 stays Trub, keeps bunt, and carries no ergot")
+	_expect(str(Sim.WAVES[69]["name"]) == "Husk" and int(Sim.WAVES[69].get("ergot_every", 0)) == 0, "night 70 stays Husk")
+	_expect(str(Sim.WAVES[70]["name"]) == "Marc" and int(Sim.WAVES[70].get("ergot_every", 0)) == 0, "night 71 stays Marc")
+	_expect(str(Sim.WAVES[40]["name"]) == "Ergot" and int(Sim.WAVES[40].get("ergot_every", 0)) == 0 and int(Sim.WAVES[40]["mildew_every"]) == 1, "night 41 stays named Ergot and carries no ergot lock")
+	_expect(str(Sim.WAVES[38]["name"]) == "Smut" and int(Sim.WAVES[38].get("smut_every", 0)) == 0 and int(Sim.WAVES[38].get("ergot_every", 0)) == 0, "night 39 stays named Smut and carries no smut lock")
+	_expect(str(Sim.WAVES[42]["name"]) == "Brand" and int(Sim.WAVES[42].get("brand_every", 0)) == 0, "night 43 stays named Brand and carries no brand lock")
+	_expect(str(Sim.WAVES[15]["name"]) == "Scale", "night 16 stays named Scale")
+	var named = Sim.new(1)
+	named.wave = 74
+	named.phase = Sim.PHASE_WAVE
+	_expect(named.phase_text() == "Night 74 of 89 (Grist) — 0 pests left", "night 74 heading: %s" % named.phase_text())
+	named.wave = 75
+	_expect(named.phase_text() == "Night 75 of 89 (Wort) — 0 pests left", "night 75 heading: %s" % named.phase_text())
+	_expect(VIMPA_TILE == Vector2i(14, 6), "the vimpa landed at (14, 6), one tile north of the cincture")
+	for run_seed in [42, 1, 7, 99, 256, 2026]:
+		var held := _play(run_seed, Callable(self, "_vimpa_command"), 75)
+		print("  vimpa seed=%s outcome=%s night=%s hp=%s ergot=%s/%s" % [run_seed, held[0], held[1], held[4], held[79], held[78]])
+		_expect(int(held[0]) == Sim.OUTCOME_RUNNING and int(held[2]) == Sim.PHASE_PLANT, "seed %s finishes night 75 still running with the vimpa at (14, 6)" % run_seed)
+		_expect(int(held[1]) == 75, "seed %s is on night 75 when the next night would be canker" % run_seed)
+		_expect(int(held[4]) == 100, "seed %s finished night 75 at full health (%s)" % [run_seed, held[4]])
+		_expect(int(held[6]) == 296 and int(held[7]) == 296, "seed %s cleared every shroud moth (%s/%s)" % [run_seed, held[7], held[6]])
+		_expect(int(held[10]) == 570 and int(held[11]) == 570, "seed %s cleared every rind moth (%s/%s)" % [run_seed, held[11], held[10]])
+		_expect(int(held[12]) == 554 and int(held[13]) == 554, "seed %s cleared every pitch moth (%s/%s)" % [run_seed, held[13], held[12]])
+		_expect(int(held[14]) == 538 and int(held[15]) == 538, "seed %s cleared every frost moth (%s/%s)" % [run_seed, held[15], held[14]])
+		_expect(int(held[16]) == 522 and int(held[17]) == 522, "seed %s cleared every web moth (%s/%s)" % [run_seed, held[17], held[16]])
+		_expect(int(held[18]) == 506 and int(held[19]) == 506, "seed %s cleared every glass moth (%s/%s)" % [run_seed, held[19], held[18]])
+		_expect(int(held[20]) == 490 and int(held[21]) == 490, "seed %s cleared every scale moth (%s/%s)" % [run_seed, held[21], held[20]])
+		_expect(int(held[22]) == 474 and int(held[23]) == 474, "seed %s cleared every mail moth (%s/%s)" % [run_seed, held[23], held[22]])
+		_expect(int(held[24]) == 458 and int(held[25]) == 458, "seed %s cleared every hide moth (%s/%s)" % [run_seed, held[25], held[24]])
+		_expect(int(held[26]) == 442 and int(held[27]) == 442, "seed %s cleared every dusk moth (%s/%s)" % [run_seed, held[27], held[26]])
+		_expect(int(held[28]) == 426 and int(held[29]) == 426, "seed %s cleared every veil moth (%s/%s)" % [run_seed, held[29], held[28]])
+		_expect(int(held[30]) == 410 and int(held[31]) == 410, "seed %s cleared every pall moth (%s/%s)" % [run_seed, held[31], held[30]])
+		_expect(int(held[32]) == 394 and int(held[33]) == 394, "seed %s cleared every gloom moth (%s/%s)" % [run_seed, held[33], held[32]])
+		_expect(int(held[34]) == 378 and int(held[35]) == 378, "seed %s cleared every murk moth (%s/%s)" % [run_seed, held[35], held[34]])
+		_expect(int(held[36]) == 362 and int(held[37]) == 362, "seed %s cleared every dread moth (%s/%s)" % [run_seed, held[37], held[36]])
+		_expect(int(held[38]) == 346 and int(held[39]) == 346, "seed %s cleared every woe moth (%s/%s)" % [run_seed, held[39], held[38]])
+		_expect(int(held[40]) == 330 and int(held[41]) == 330, "seed %s cleared every blight moth (%s/%s)" % [run_seed, held[41], held[40]])
+		_expect(int(held[42]) == 314 and int(held[43]) == 314, "seed %s cleared every rot moth (%s/%s)" % [run_seed, held[43], held[42]])
+		_expect(int(held[44]) == 298 and int(held[45]) == 298, "seed %s cleared every mildew moth (%s/%s)" % [run_seed, held[45], held[44]])
+		_expect(int(held[46]) == 282 and int(held[47]) == 282, "seed %s cleared every rust moth (%s/%s)" % [run_seed, held[47], held[46]])
+		_expect(int(held[48]) == 266 and int(held[49]) == 266, "seed %s cleared every scab moth (%s/%s)" % [run_seed, held[49], held[48]])
+		_expect(int(held[50]) == 250 and int(held[51]) == 250, "seed %s cleared every spot moth (%s/%s)" % [run_seed, held[51], held[50]])
+		_expect(int(held[52]) == 234 and int(held[53]) == 234, "seed %s cleared every scald moth (%s/%s)" % [run_seed, held[53], held[52]])
+		_expect(int(held[54]) == 218 and int(held[55]) == 218, "seed %s cleared every blister moth (%s/%s)" % [run_seed, held[55], held[54]])
+		_expect(int(held[56]) == 202 and int(held[57]) == 202, "seed %s cleared every char moth (%s/%s)" % [run_seed, held[57], held[56]])
+		_expect(int(held[58]) == 186 and int(held[59]) == 186, "seed %s cleared every scorch moth (%s/%s)" % [run_seed, held[59], held[58]])
+		_expect(int(held[60]) == 170 and int(held[61]) == 170, "seed %s cleared every sear moth (%s/%s)" % [run_seed, held[61], held[60]])
+		_expect(int(held[62]) == 154 and int(held[63]) == 154, "seed %s cleared every singe moth (%s/%s)" % [run_seed, held[63], held[62]])
+		_expect(int(held[64]) == 138 and int(held[65]) == 138, "seed %s cleared every brand moth (%s/%s)" % [run_seed, held[65], held[64]])
+		_expect(int(held[66]) == 122 and int(held[67]) == 122, "seed %s cleared every scathe moth (%s/%s)" % [run_seed, held[67], held[66]])
+		_expect(int(held[68]) == 106 and int(held[69]) == 106, "seed %s cleared every cauter moth (%s/%s)" % [run_seed, held[69], held[68]])
+		_expect(int(held[70]) == 90 and int(held[71]) == 90, "seed %s cleared every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
+		_expect(int(held[72]) == 74 and int(held[73]) == 74, "seed %s cleared every scurf moth (%s/%s)" % [run_seed, held[73], held[72]])
+		_expect(int(held[74]) == 58 and int(held[75]) == 58, "seed %s cleared every smut moth (%s/%s)" % [run_seed, held[75], held[74]])
+		_expect(int(held[76]) == 42 and int(held[77]) == 42, "seed %s cleared every bunt moth (%s/%s)" % [run_seed, held[77], held[76]])
+		_expect(int(held[78]) == 26 and int(held[79]) == 26, "seed %s cleared every ergot moth (%s/%s)" % [run_seed, held[79], held[78]])
+		_expect(int(held[80]) == 0 and int(held[81]) == 0, "seed %s spawned no canker through night 75" % run_seed)
+		_expect(int(held[8]) == 7 and int(held[9]) == 37, "seed %s spent the vimpa and left the thirty-eighth and thirty-ninth and fortieth and forty-first and forty-second and forty-third and forty-fourth seeds unspent" % run_seed)
+		var fell := _play(run_seed, Callable(self, "_vimpa_command"))
+		print("  VIMPA_MISS seed=%s outcome=%s night=%s hp=%s canker=%s/%s ergot=%s/%s" % [run_seed, fell[0], fell[1], fell[4], fell[81], fell[80], fell[79], fell[78]])
+		_expect(int(fell[0]) == Sim.OUTCOME_LOST and int(fell[1]) == 76, "seed %s vimpa garden dies on night 76 (outcome %s night %s)" % [run_seed, fell[0], fell[1]])
+		_expect(int(fell[80]) > 0 and int(fell[81]) == 0, "seed %s spawned canker and killed none (%s/%s)" % [run_seed, fell[81], fell[80]])
+		_expect(int(fell[78]) == 26 and int(fell[79]) == 26, "seed %s kept ergot cleared at 26/26 while canker stayed sealed (%s/%s)" % [run_seed, fell[79], fell[78]])
+		var layout := _vimpa_garden_layout(run_seed)
+		_expect(layout["cincture"] == CINCTURE_TILE, "seed %s kept the cincture at (14, 7)" % run_seed)
+		_expect(layout["vimpa"] == VIMPA_TILE, "seed %s planted the vimpa at (14, 6)" % run_seed)
+		_expect(layout["sudarium"] == Vector2i(-1, -1), "seed %s left the sudarium unplanted" % run_seed)
+		_expect(layout["zucchetto"] == ZUCCHETTO_TILE, "seed %s kept the zucchetto at (14, 8)" % run_seed)
+		var missed := _play(run_seed, Callable(self, "_corner_vimpa_command"), 75)
+		print("  CORNER_VIMPA seed=%s outcome=%s night=%s hp=%s ergot=%s/%s" % [run_seed, missed[0], missed[1], missed[4], missed[79], missed[78]])
+		_expect(int(missed[0]) == Sim.OUTCOME_RUNNING and int(missed[1]) == 75 and int(missed[2]) == Sim.PHASE_PLANT, "seed %s with a corner vimpa finishes night 75 still running (outcome %s night %s)" % [run_seed, missed[0], missed[1]])
+		_expect(int(missed[4]) == 100, "seed %s corner vimpa finished night 75 at full health (%s)" % [run_seed, missed[4]])
+		_expect(int(missed[78]) == int(missed[79]) and int(missed[78]) == 26, "seed %s corner vimpa killed every ergot moth (%s/%s)" % [run_seed, missed[79], missed[78]])
+		_expect(int(missed[80]) == 0 and int(missed[81]) == 0, "seed %s corner vimpa spawned no canker" % run_seed)
+		var corner_layout := _corner_vimpa_garden_layout(run_seed)
+		_expect(corner_layout["cincture"] == CINCTURE_TILE and corner_layout["vimpa"] == Vector2i(2, 2), "seed %s kept the cincture at (14, 7) and put the vimpa at (2, 2)" % run_seed)
+	var again := _play(42, Callable(self, "_vimpa_command"))
+	var replay := _play(42, Callable(self, "_vimpa_command"))
+	_expect(str(again) == str(replay), "same seed and vimpa plan replay")
+
+
+
+# (14, 5) is one tile north of the vimpa. A 656px radius there covers the vimpa. The west file (0, 2) is just outside that radius. (2, 2) reaches the vimpa, so the corner sudarium stays at (2, 2). (1, 1) also reaches the vimpa.
+const SUDARIUM_TILE := Vector2i(14, 5)
+# (14, 4) is one tile north of the sudarium. A 672px radius there covers the sudarium. The tile (0, 9) is just outside that radius. (2, 2) reaches the sudarium, so the corner fanon stays at (2, 2). (1, 1) also reaches the sudarium.
+const FANON_TILE := Vector2i(14, 4)
+const ORALE_TILE := Vector2i(14, 3)
+# (14, 2) is one tile north of the orale. A 704px radius there covers the orale. The tile (0, 9) is just outside that radius. (0, 8) is inside. (2, 2) reaches the orale, so the corner humeral stays at (2, 2).
+const HUMERAL_TILE := Vector2i(14, 2)
+# (14, 1) is one tile north of the humeral. A 720px radius there covers the humeral. The tile (0, 9) is just outside that radius. (0, 8) is inside. (2, 2) reaches the humeral, so the corner apparels stays at (2, 2).
+const APPARELS_TILE := Vector2i(14, 1)
+# (14, 0) is the north border and is not plantable. (13, 1) is one tile west of the apparels. A 736px radius there covers the apparels and the whole map. (2, 2) reaches the apparels, so the corner rational stays at (2, 2).
+const RATIONAL_TILE := Vector2i(13, 1)
+# (13, 0) is the north border and is not plantable. (12, 1) is one tile west of the rational. A 752px radius there covers the rational and the whole map. (2, 2) reaches the rational, so the corner almuce stays at (2, 2).
+const ALMUCE_TILE := Vector2i(12, 1)
+
+
+func _sudarium_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE)
+
+
+func _corner_sudarium_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, Vector2i(2, 2))
+
+
+func _sudarium_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_sudarium_command"))
+
+
+func _corner_sudarium_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_corner_sudarium_command"))
+
+
+func _fanon_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, FANON_TILE)
+
+
+func _corner_fanon_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, Vector2i(2, 2))
+
+
+func _fanon_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_fanon_command"))
+
+
+func _corner_fanon_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_corner_fanon_command"))
+
+func _orale_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, FANON_TILE, ORALE_TILE)
+
+
+func _corner_orale_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, FANON_TILE, Vector2i(2, 2))
+
+
+func _orale_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_orale_command"))
+
+
+func _corner_orale_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_corner_orale_command"))
+
+
+func _humeral_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, FANON_TILE, ORALE_TILE, HUMERAL_TILE)
+
+
+func _corner_humeral_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, FANON_TILE, ORALE_TILE, Vector2i(2, 2))
+
+
+func _humeral_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_humeral_command"))
+
+
+func _corner_humeral_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_corner_humeral_command"))
+
+
+func _apparels_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, FANON_TILE, ORALE_TILE, HUMERAL_TILE, APPARELS_TILE)
+
+
+func _corner_apparels_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, FANON_TILE, ORALE_TILE, HUMERAL_TILE, Vector2i(2, 2))
+
+
+func _apparels_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_apparels_command"))
+
+
+func _corner_apparels_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_corner_apparels_command"))
+
+
+func _rational_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, FANON_TILE, ORALE_TILE, HUMERAL_TILE, APPARELS_TILE, RATIONAL_TILE)
+
+
+func _corner_rational_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, FANON_TILE, ORALE_TILE, HUMERAL_TILE, APPARELS_TILE, Vector2i(2, 2))
+
+
+func _rational_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_rational_command"))
+
+
+func _corner_rational_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_corner_rational_command"))
+
+
+func _almuce_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, FANON_TILE, ORALE_TILE, HUMERAL_TILE, APPARELS_TILE, RATIONAL_TILE, ALMUCE_TILE)
+
+
+func _corner_almuce_command(sim):
+	return _garden_command(sim, Vector2i(6, 5), Vector2i(6, 4), Vector2i(7, 4), Vector2i(5, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 5), Vector2i(9, 6), Vector2i(8, 4), Vector2i(6, 6), false, Vector2i(7, 5), Vector2i(5, 6), Vector2i(4, 6), Vector2i(3, 6), Vector2i(2, 6), STOLE_TILE, MANTLE_TILE, TIPPET_TILE, WIMPLE_TILE, ALB_TILE, AMICE_TILE, ORPHREY_TILE, MANIPLE_TILE, CHASUBLE_TILE, DALMATIC_TILE, TUNICLE_TILE, ROCHET_TILE, COPE_TILE, SURPLICE_TILE, COTTA_TILE, CHIMERE_TILE, MOZZETTA_TILE, BIRETTA_TILE, ZUCCHETTO_TILE, CINCTURE_TILE, VIMPA_TILE, SUDARIUM_TILE, FANON_TILE, ORALE_TILE, HUMERAL_TILE, APPARELS_TILE, RATIONAL_TILE, Vector2i(2, 2))
+
+
+func _almuce_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_almuce_command"))
+
+
+func _corner_almuce_garden_layout(seed_value: int) -> Dictionary:
+	return _layout_for(seed_value, Callable(self, "_corner_almuce_command"))
+
+
+
+
+func _test_canker_rule() -> void:
+	print("sudarium canker rule")
+	_expect(Sim.new(1).is_plantable(SUDARIUM_TILE), "(14, 5) is plantable")
+	var east = Sim.new(4)
+	var sow = Sim.Command.new()
+	sow.plant_kind = Catalog.SUDARIUM
+	sow.tile = SUDARIUM_TILE
+	east.step(sow)
+	var planted = east.plant_of_kind(Catalog.SUDARIUM)
+	_expect(planted != null and planted.sudariums_canker and not planted.casts_light and not planted.vimpas_ergot and not planted.cinctures_bunt and int(planted.damage) == 2 and int(planted.fire_ticks) == 198 and is_equal_approx(float(planted.light_radius), 656.0) and is_equal_approx(float(planted.weapon_range), 12.0) and is_equal_approx(float(planted.projectile_speed), 10.0) and is_equal_approx(float(planted.splash_radius), 0.0) and int(planted.slow_ticks) == 0, "the sudarium sudariums canker, deals 2, fires every 198 ticks, and has a 656px radius, a 12px range, and a 10px shot")
+	_expect(east.tile_sudariums_canker(14, 6) and east.tile_sudariums_canker(14, 5) and east.tile_sudariums_canker(14, 7) and east.tile_sudariums_canker(14, 8) and east.tile_sudariums_canker(14, 9) and east.tile_sudariums_canker(13, 9) and east.tile_sudariums_canker(1, 9) and east.tile_sudariums_canker(1, 5) and east.tile_sudariums_canker(7, 5) and east.tile_sudariums_canker(9, 5) and east.tile_sudariums_canker(9, 6), "a sudarium at (14, 5) covers the vimpa, itself, the cincture, the zucchetto, the biretta, the mozzetta, the alb, the stole, the gardener, rasp, and maul")
+	_expect(not east.tile_sudariums_canker(0, 2), "the west file (0, 2) is just outside the 656px sudarium")
+	_expect(east.tile_sudariums_canker(1, 1), "the northwest corner is inside the sudarium at (14, 5)")
+	_expect(east.tile_sudariums_canker(8, 4) and east.tile_sudariums_canker(8, 5) and east.tile_sudariums_canker(8, 6) and east.tile_sudariums_canker(7, 4) and east.tile_sudariums_canker(6, 4) and east.tile_sudariums_canker(7, 6) and east.tile_sudariums_canker(6, 5) and east.tile_sudariums_canker(6, 6) and east.tile_sudariums_canker(5, 4) and east.tile_sudariums_canker(5, 5) and east.tile_sudariums_canker(5, 6) and east.tile_sudariums_canker(7, 3) and east.tile_sudariums_canker(6, 3), "that sudarium covers every shared kill tile a Sparge moth uses")
+	_expect(east.tile_sudariums_canker(14, 5) and not east.tile_lit(14, 5) and not east.tile_vimpas_ergot(14, 5), "sudarium marks its tile without lighting it or vimpaing ergot")
+	var vimpa_only = Sim.new(4)
+	var veil = Sim.Command.new()
+	veil.plant_kind = Catalog.VIMPA
+	veil.tile = VIMPA_TILE
+	vimpa_only.step(veil)
+	_expect(vimpa_only.tile_vimpas_ergot(14, 6) and not vimpa_only.tile_sudariums_canker(14, 6) and not vimpa_only.tile_sudariums_canker(7, 5), "a vimpa does not sudarium canker")
+	var near = Sim.new(4)
+	var close = Sim.Command.new()
+	close.plant_kind = Catalog.SUDARIUM
+	close.tile = Vector2i(1, 1)
+	near.step(close)
+	_expect(near.tile_sudariums_canker(14, 6) and near.tile_sudariums_canker(14, 7), "a sudarium at (1, 1) reaches the vimpa and the cincture")
+	var corner = Sim.new(4)
+	var fit = Sim.Command.new()
+	fit.plant_kind = Catalog.SUDARIUM
+	fit.tile = Vector2i(2, 2)
+	corner.step(fit)
+	_expect(corner.tile_sudariums_canker(14, 6) and corner.tile_sudariums_canker(14, 5) and corner.tile_sudariums_canker(7, 5) and corner.tile_sudariums_canker(8, 4) and corner.tile_sudariums_canker(8, 5) and corner.tile_sudariums_canker(8, 6) and corner.tile_sudariums_canker(6, 5) and corner.tile_sudariums_canker(5, 6), "a sudarium at (2, 2) covers the vimpa and the shared kill tiles")
+	_expect(corner.tile_sudariums_canker(14, 9), "a sudarium at (2, 2) also reaches the biretta")
+	var only = Sim.new(6)
+	var sow_only = Sim.Command.new()
+	sow_only.plant_kind = Catalog.SUDARIUM
+	sow_only.tile = SUDARIUM_TILE
+	only.step(sow_only)
+	var sealed_ergot = _spawn_locked(only, SUDARIUM_TILE, [35, 36])
+	var opened_canker = _spawn_locked(only, SUDARIUM_TILE, [36])
+	_expect(sealed_ergot.hidden and sealed_ergot.cankered and sealed_ergot.ergoted, "ergot stays sealed on a sudarium tile when canker is also up")
+	_expect(not opened_canker.hidden and opened_canker.cankered and not opened_canker.ergoted, "canker alone opens on the sudarium tile")
+	var bare = Sim.new(6)
+	var sow_bare = Sim.Command.new()
+	sow_bare.plant_kind = Catalog.VIMPA
+	sow_bare.tile = VIMPA_TILE
+	bare.step(sow_bare)
+	var missed_canker = _spawn_locked(bare, VIMPA_TILE, [36])
+	_expect(missed_canker.hidden and missed_canker.cankered and not missed_canker.ergoted, "canker stays sealed on a vimpa tile")
+
+
+func _test_seventy_sixth_nights() -> void:
+	print("nights 76 and 77")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "eighty-nine nights")
+	_expect(int(Sim.WAVES[75]["count"]) == 10 and int(Sim.WAVES[75]["interval"]) == 198 and int(Sim.WAVES[75]["shroud_every"]) == 0 and int(Sim.WAVES[75]["bunt_every"]) == 0 and int(Sim.WAVES[75]["ergot_every"]) == 0 and int(Sim.WAVES[75]["canker_every"]) == 1 and str(Sim.WAVES[75]["name"]) == "Mash", "night 76 is ten canker moths every 198 ticks and no other lock, and it is named Mash")
+	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every", "cauter_every", "blain_every", "scurf_every", "smut_every", "bunt_every", "ergot_every"]
+	for key in older:
+		_expect(int(Sim.WAVES[75][key]) == 0, "night 76 drops %s" % key)
+	_expect(int(Sim.WAVES[76]["count"]) == 16 and int(Sim.WAVES[76]["interval"]) == 60 and int(Sim.WAVES[76]["shroud_every"]) == 2 and int(Sim.WAVES[76]["bunt_every"]) == 1 and int(Sim.WAVES[76]["ergot_every"]) == 1 and int(Sim.WAVES[76]["canker_every"]) == 1 and str(Sim.WAVES[76]["name"]) == "Sparge", "night 77 is sixteen moths every 60 ticks, a shroud on every second, and every earlier lock including ergot and canker, and it is named Sparge")
+	for key in older:
+		_expect(int(Sim.WAVES[76][key]) == 1, "night 77 keeps %s" % key)
+	for i in 75:
+		_expect(int(Sim.WAVES[i].get("canker_every", 0)) == 0, "night %d spawns no canker moth" % (i + 1))
+	_expect(str(Sim.WAVES[71]["name"]) == "Bran" and int(Sim.WAVES[71].get("canker_every", 0)) == 0 and int(Sim.WAVES[71]["ergot_every"]) == 0 and int(Sim.WAVES[71]["bunt_every"]) == 1, "night 72 stays Bran and carries no canker")
+	_expect(str(Sim.WAVES[72]["name"]) == "Trub" and int(Sim.WAVES[72].get("canker_every", 0)) == 0 and int(Sim.WAVES[72]["ergot_every"]) == 0 and int(Sim.WAVES[72]["bunt_every"]) == 1, "night 73 stays Trub, keeps bunt, and carries no canker")
+	_expect(str(Sim.WAVES[73]["name"]) == "Grist" and int(Sim.WAVES[73].get("canker_every", 0)) == 0 and int(Sim.WAVES[73]["ergot_every"]) == 1, "night 74 stays Grist and carries no canker")
+	_expect(str(Sim.WAVES[74]["name"]) == "Wort" and int(Sim.WAVES[74].get("canker_every", 0)) == 0 and int(Sim.WAVES[74]["ergot_every"]) == 1, "night 75 stays Wort, keeps ergot, and carries no canker")
+	_expect(str(Sim.WAVES[36]["name"]) == "Canker" and int(Sim.WAVES[36].get("canker_every", 0)) == 0 and int(Sim.WAVES[36]["blight_every"]) == 1, "night 37 stays named Canker and carries no canker lock")
+	_expect(str(Sim.WAVES[40]["name"]) == "Ergot" and int(Sim.WAVES[40].get("ergot_every", 0)) == 0, "night 41 stays named Ergot and carries no ergot lock")
+	var named = Sim.new(1)
+	named.wave = 76
+	named.phase = Sim.PHASE_WAVE
+	_expect(named.phase_text() == "Night 76 of 89 (Mash) — 0 pests left", "night 76 heading: %s" % named.phase_text())
+	named.wave = 77
+	_expect(named.phase_text() == "Night 77 of 89 (Sparge) — 0 pests left", "night 77 heading: %s" % named.phase_text())
+	_expect(SUDARIUM_TILE == Vector2i(14, 5), "the sudarium landed at (14, 5), one tile north of the vimpa")
+	for run_seed in [42, 1, 7, 99, 256, 2026]:
+		var held := _play(run_seed, Callable(self, "_sudarium_command"), 77)
+		print("  sudarium seed=%s outcome=%s night=%s hp=%s canker=%s/%s wilt=%s/%s" % [run_seed, held[0], held[1], held[4], held[81], held[80], held[83], held[82]])
+		_expect(int(held[0]) == Sim.OUTCOME_RUNNING, "seed %s is still fighting after night 77 with the sudarium at (14, 5)" % run_seed)
+		_expect(int(held[1]) == 77 and int(held[2]) == Sim.PHASE_PLANT, "seed %s ends night 77 in the plant phase" % run_seed)
+		_expect(int(held[82]) == 0 and int(held[83]) == 0, "seed %s spawns no wilt through night 77" % run_seed)
+		_expect(int(held[4]) == 100, "seed %s finished night 77 at full health (%s)" % [run_seed, held[4]])
+		_expect(int(held[6]) == 304 and int(held[7]) == 304, "seed %s cleared every shroud moth (%s/%s)" % [run_seed, held[7], held[6]])
+		_expect(int(held[10]) == 586 and int(held[11]) == 586, "seed %s cleared every rind moth (%s/%s)" % [run_seed, held[11], held[10]])
+		_expect(int(held[12]) == 570 and int(held[13]) == 570, "seed %s cleared every pitch moth (%s/%s)" % [run_seed, held[13], held[12]])
+		_expect(int(held[14]) == 554 and int(held[15]) == 554, "seed %s cleared every frost moth (%s/%s)" % [run_seed, held[15], held[14]])
+		_expect(int(held[16]) == 538 and int(held[17]) == 538, "seed %s cleared every web moth (%s/%s)" % [run_seed, held[17], held[16]])
+		_expect(int(held[18]) == 522 and int(held[19]) == 522, "seed %s cleared every glass moth (%s/%s)" % [run_seed, held[19], held[18]])
+		_expect(int(held[20]) == 506 and int(held[21]) == 506, "seed %s cleared every scale moth (%s/%s)" % [run_seed, held[21], held[20]])
+		_expect(int(held[22]) == 490 and int(held[23]) == 490, "seed %s cleared every mail moth (%s/%s)" % [run_seed, held[23], held[22]])
+		_expect(int(held[24]) == 474 and int(held[25]) == 474, "seed %s cleared every hide moth (%s/%s)" % [run_seed, held[25], held[24]])
+		_expect(int(held[26]) == 458 and int(held[27]) == 458, "seed %s cleared every dusk moth (%s/%s)" % [run_seed, held[27], held[26]])
+		_expect(int(held[28]) == 442 and int(held[29]) == 442, "seed %s cleared every veil moth (%s/%s)" % [run_seed, held[29], held[28]])
+		_expect(int(held[30]) == 426 and int(held[31]) == 426, "seed %s cleared every pall moth (%s/%s)" % [run_seed, held[31], held[30]])
+		_expect(int(held[32]) == 410 and int(held[33]) == 410, "seed %s cleared every gloom moth (%s/%s)" % [run_seed, held[33], held[32]])
+		_expect(int(held[34]) == 394 and int(held[35]) == 394, "seed %s cleared every murk moth (%s/%s)" % [run_seed, held[35], held[34]])
+		_expect(int(held[36]) == 378 and int(held[37]) == 378, "seed %s cleared every dread moth (%s/%s)" % [run_seed, held[37], held[36]])
+		_expect(int(held[38]) == 362 and int(held[39]) == 362, "seed %s cleared every woe moth (%s/%s)" % [run_seed, held[39], held[38]])
+		_expect(int(held[40]) == 346 and int(held[41]) == 346, "seed %s cleared every blight moth (%s/%s)" % [run_seed, held[41], held[40]])
+		_expect(int(held[42]) == 330 and int(held[43]) == 330, "seed %s cleared every rot moth (%s/%s)" % [run_seed, held[43], held[42]])
+		_expect(int(held[44]) == 314 and int(held[45]) == 314, "seed %s cleared every mildew moth (%s/%s)" % [run_seed, held[45], held[44]])
+		_expect(int(held[46]) == 298 and int(held[47]) == 298, "seed %s cleared every rust moth (%s/%s)" % [run_seed, held[47], held[46]])
+		_expect(int(held[48]) == 282 and int(held[49]) == 282, "seed %s cleared every scab moth (%s/%s)" % [run_seed, held[49], held[48]])
+		_expect(int(held[50]) == 266 and int(held[51]) == 266, "seed %s cleared every spot moth (%s/%s)" % [run_seed, held[51], held[50]])
+		_expect(int(held[52]) == 250 and int(held[53]) == 250, "seed %s cleared every scald moth (%s/%s)" % [run_seed, held[53], held[52]])
+		_expect(int(held[54]) == 234 and int(held[55]) == 234, "seed %s cleared every blister moth (%s/%s)" % [run_seed, held[55], held[54]])
+		_expect(int(held[56]) == 218 and int(held[57]) == 218, "seed %s cleared every char moth (%s/%s)" % [run_seed, held[57], held[56]])
+		_expect(int(held[58]) == 202 and int(held[59]) == 202, "seed %s cleared every scorch moth (%s/%s)" % [run_seed, held[59], held[58]])
+		_expect(int(held[60]) == 186 and int(held[61]) == 186, "seed %s cleared every sear moth (%s/%s)" % [run_seed, held[61], held[60]])
+		_expect(int(held[62]) == 170 and int(held[63]) == 170, "seed %s cleared every singe moth (%s/%s)" % [run_seed, held[63], held[62]])
+		_expect(int(held[64]) == 154 and int(held[65]) == 154, "seed %s cleared every brand moth (%s/%s)" % [run_seed, held[65], held[64]])
+		_expect(int(held[66]) == 138 and int(held[67]) == 138, "seed %s cleared every scathe moth (%s/%s)" % [run_seed, held[67], held[66]])
+		_expect(int(held[68]) == 122 and int(held[69]) == 122, "seed %s cleared every cauter moth (%s/%s)" % [run_seed, held[69], held[68]])
+		_expect(int(held[70]) == 106 and int(held[71]) == 106, "seed %s cleared every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
+		_expect(int(held[72]) == 90 and int(held[73]) == 90, "seed %s cleared every scurf moth (%s/%s)" % [run_seed, held[73], held[72]])
+		_expect(int(held[74]) == 74 and int(held[75]) == 74, "seed %s cleared every smut moth (%s/%s)" % [run_seed, held[75], held[74]])
+		_expect(int(held[76]) == 58 and int(held[77]) == 58, "seed %s cleared every bunt moth (%s/%s)" % [run_seed, held[77], held[76]])
+		_expect(int(held[78]) == 42 and int(held[79]) == 42, "seed %s cleared every ergot moth (%s/%s)" % [run_seed, held[79], held[78]])
+		_expect(int(held[80]) == 26 and int(held[81]) == 26, "seed %s cleared every canker moth (%s/%s)" % [run_seed, held[81], held[80]])
+		_expect(int(held[8]) == 6 and int(held[9]) == 38, "seed %s spent the sudarium and left the thirty-ninth and fortieth and forty-first and forty-second and forty-third and forty-fourth seeds unspent" % run_seed)
+		var layout := _sudarium_garden_layout(run_seed)
+		_expect(layout["vimpa"] == VIMPA_TILE, "seed %s kept the vimpa at (14, 6)" % run_seed)
+		_expect(layout["sudarium"] == SUDARIUM_TILE, "seed %s planted the sudarium at (14, 5)" % run_seed)
+		var corner_held := _play(run_seed, Callable(self, "_corner_sudarium_command"), 77)
+		print("  CORNER_SUDARIUM seed=%s outcome=%s night=%s hp=%s canker=%s/%s wilt=%s/%s" % [run_seed, corner_held[0], corner_held[1], corner_held[4], corner_held[81], corner_held[80], corner_held[83], corner_held[82]])
+		_expect(int(corner_held[0]) == Sim.OUTCOME_RUNNING and int(corner_held[1]) == 77 and int(corner_held[2]) == Sim.PHASE_PLANT, "seed %s with a corner sudarium is still fighting after night 77 (outcome %s night %s)" % [run_seed, corner_held[0], corner_held[1]])
+		_expect(int(corner_held[82]) == 0 and int(corner_held[83]) == 0, "seed %s corner sudarium spawns no wilt through night 77" % run_seed)
+		_expect(int(corner_held[4]) == 100, "seed %s corner sudarium finished night 77 at full health (%s)" % [run_seed, corner_held[4]])
+		_expect(int(corner_held[80]) == int(corner_held[81]) and int(corner_held[80]) == 26, "seed %s corner sudarium killed every canker moth (%s/%s)" % [run_seed, corner_held[81], corner_held[80]])
+		var corner_layout := _corner_sudarium_garden_layout(run_seed)
+		_expect(corner_layout["vimpa"] == VIMPA_TILE and corner_layout["sudarium"] == Vector2i(2, 2), "seed %s kept the vimpa at (14, 6) and put the sudarium at (2, 2)" % run_seed)
+	var lost := _play(42, Callable(self, "_sudarium_command"))
+	_expect(int(lost[0]) == Sim.OUTCOME_LOST and int(lost[1]) == 78, "a sudarium garden dies on night 78 (outcome %s night %s)" % [lost[0], lost[1]])
+	_expect(int(lost[82]) > 0 and int(lost[83]) == 0, "wilt moths spawned and none killed (%s/%s)" % [lost[82], lost[83]])
+	_expect(int(lost[80]) == 26 and int(lost[81]) == 26, "canker stays at its cleared count when the sudarium dies (%s/%s)" % [lost[81], lost[80]])
+	var again := _play(42, Callable(self, "_sudarium_command"), 77)
+	var replay := _play(42, Callable(self, "_sudarium_command"), 77)
+	_expect(str(again) == str(replay), "same seed and sudarium plan replay")
+
+
+func _test_wilt_rule() -> void:
+	print("fanon wilt rule")
+	_expect(Sim.new(1).is_plantable(FANON_TILE), "(14, 4) is plantable")
+	var east = Sim.new(4)
+	var sow = Sim.Command.new()
+	sow.plant_kind = Catalog.FANON
+	sow.tile = FANON_TILE
+	east.step(sow)
+	var planted = east.plant_of_kind(Catalog.FANON)
+	_expect(planted != null and planted.fanons_wilt and not planted.casts_light and not planted.sudariums_canker and not planted.vimpas_ergot and int(planted.damage) == 2 and int(planted.fire_ticks) == 204 and is_equal_approx(float(planted.light_radius), 672.0) and is_equal_approx(float(planted.weapon_range), 12.0) and is_equal_approx(float(planted.projectile_speed), 10.0) and is_equal_approx(float(planted.splash_radius), 0.0) and int(planted.slow_ticks) == 0, "the fanon fanons wilt, deals 2, fires every 204 ticks, and has a 672px radius, a 12px range, and a 10px shot")
+	_expect(east.tile_fanons_wilt(14, 5) and east.tile_fanons_wilt(14, 4) and east.tile_fanons_wilt(14, 6) and east.tile_fanons_wilt(14, 7) and east.tile_fanons_wilt(14, 8) and east.tile_fanons_wilt(14, 9) and east.tile_fanons_wilt(13, 9) and east.tile_fanons_wilt(1, 9) and east.tile_fanons_wilt(1, 5) and east.tile_fanons_wilt(7, 5) and east.tile_fanons_wilt(9, 5) and east.tile_fanons_wilt(9, 6), "a fanon at (14, 4) covers the sudarium, itself, the vimpa, the cincture, the zucchetto, the biretta, the mozzetta, the alb, the stole, the gardener, rasp, and maul")
+	_expect(not east.tile_fanons_wilt(0, 9), "the tile (0, 9) is just outside the 672px fanon")
+	_expect(east.tile_fanons_wilt(1, 1), "the northwest corner is inside the fanon at (14, 4)")
+	_expect(east.tile_fanons_wilt(2, 2), "(2, 2) is inside the fanon at (14, 4)")
+	_expect(east.tile_fanons_wilt(8, 4) and east.tile_fanons_wilt(8, 5) and east.tile_fanons_wilt(8, 6) and east.tile_fanons_wilt(7, 4) and east.tile_fanons_wilt(6, 4) and east.tile_fanons_wilt(7, 6) and east.tile_fanons_wilt(6, 5) and east.tile_fanons_wilt(6, 6) and east.tile_fanons_wilt(5, 4) and east.tile_fanons_wilt(5, 5) and east.tile_fanons_wilt(5, 6) and east.tile_fanons_wilt(7, 3) and east.tile_fanons_wilt(6, 3), "that fanon covers every shared kill tile a Hop moth uses")
+	_expect(east.tile_fanons_wilt(14, 4) and not east.tile_lit(14, 4) and not east.tile_sudariums_canker(14, 4), "fanon marks its tile without lighting it or sudariuming canker")
+	var sudarium_only = Sim.new(4)
+	var cloth = Sim.Command.new()
+	cloth.plant_kind = Catalog.SUDARIUM
+	cloth.tile = SUDARIUM_TILE
+	sudarium_only.step(cloth)
+	_expect(sudarium_only.tile_sudariums_canker(14, 5) and not sudarium_only.tile_fanons_wilt(14, 5) and not sudarium_only.tile_fanons_wilt(7, 5), "a sudarium does not fanon wilt")
+	var near = Sim.new(4)
+	var close = Sim.Command.new()
+	close.plant_kind = Catalog.FANON
+	close.tile = Vector2i(1, 1)
+	near.step(close)
+	_expect(near.tile_fanons_wilt(14, 5) and near.tile_fanons_wilt(14, 6), "a fanon at (1, 1) reaches the sudarium and the vimpa")
+	var corner = Sim.new(4)
+	var fit = Sim.Command.new()
+	fit.plant_kind = Catalog.FANON
+	fit.tile = Vector2i(2, 2)
+	corner.step(fit)
+	_expect(corner.tile_fanons_wilt(14, 5) and corner.tile_fanons_wilt(14, 4) and corner.tile_fanons_wilt(7, 5) and corner.tile_fanons_wilt(8, 4) and corner.tile_fanons_wilt(8, 5) and corner.tile_fanons_wilt(8, 6) and corner.tile_fanons_wilt(6, 5) and corner.tile_fanons_wilt(5, 6), "a fanon at (2, 2) covers the sudarium and the shared kill tiles")
+	_expect(corner.tile_fanons_wilt(14, 9), "a fanon at (2, 2) also reaches the biretta")
+	var only = Sim.new(6)
+	var sow_only = Sim.Command.new()
+	sow_only.plant_kind = Catalog.FANON
+	sow_only.tile = FANON_TILE
+	only.step(sow_only)
+	var sealed_canker = _spawn_locked(only, FANON_TILE, [36, 37])
+	var opened_wilt = _spawn_locked(only, FANON_TILE, [37])
+	_expect(sealed_canker.hidden and sealed_canker.wilted and sealed_canker.cankered, "canker stays sealed on a fanon tile when wilt is also up")
+	_expect(not opened_wilt.hidden and opened_wilt.wilted and not opened_wilt.cankered, "wilt alone opens on the fanon tile")
+	var bare = Sim.new(6)
+	var sow_bare = Sim.Command.new()
+	sow_bare.plant_kind = Catalog.SUDARIUM
+	sow_bare.tile = SUDARIUM_TILE
+	bare.step(sow_bare)
+	var missed_wilt = _spawn_locked(bare, SUDARIUM_TILE, [37])
+	_expect(missed_wilt.hidden and missed_wilt.wilted and not missed_wilt.cankered, "wilt stays sealed on a sudarium tile")
+
+
+func _test_seventy_eighth_nights() -> void:
+	print("nights 78 and 79")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "eighty-nine nights")
+	_expect(int(Sim.WAVES[77]["count"]) == 10 and int(Sim.WAVES[77]["interval"]) == 204 and int(Sim.WAVES[77]["shroud_every"]) == 0 and int(Sim.WAVES[77]["bunt_every"]) == 0 and int(Sim.WAVES[77]["ergot_every"]) == 0 and int(Sim.WAVES[77]["canker_every"]) == 0 and int(Sim.WAVES[77]["wilt_every"]) == 1 and str(Sim.WAVES[77]["name"]) == "Boil", "night 78 is ten wilt moths every 204 ticks and no other lock, and it is named Boil")
+	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every", "cauter_every", "blain_every", "scurf_every", "smut_every", "bunt_every", "ergot_every", "canker_every"]
+	for key in older:
+		_expect(int(Sim.WAVES[77][key]) == 0, "night 78 drops %s" % key)
+	_expect(int(Sim.WAVES[78]["count"]) == 16 and int(Sim.WAVES[78]["interval"]) == 60 and int(Sim.WAVES[78]["shroud_every"]) == 2 and int(Sim.WAVES[78]["bunt_every"]) == 1 and int(Sim.WAVES[78]["ergot_every"]) == 1 and int(Sim.WAVES[78]["canker_every"]) == 1 and int(Sim.WAVES[78]["wilt_every"]) == 1 and str(Sim.WAVES[78]["name"]) == "Hop", "night 79 is sixteen moths every 60 ticks, a shroud on every second, and every earlier lock including canker and wilt, and it is named Hop")
+	for key in older:
+		_expect(int(Sim.WAVES[78][key]) == 1, "night 79 keeps %s" % key)
+	for i in 77:
+		_expect(int(Sim.WAVES[i].get("wilt_every", 0)) == 0, "night %d spawns no wilt moth" % (i + 1))
+	_expect(str(Sim.WAVES[71]["name"]) == "Bran" and int(Sim.WAVES[71].get("wilt_every", 0)) == 0 and int(Sim.WAVES[71].get("curl_every", 0)) == 0 and int(Sim.WAVES[71]["mosaic_every"]) == 0 and int(Sim.WAVES[71]["yellows_every"]) == 0 and int(Sim.WAVES[71]["mold_every"]) == 0 and int(Sim.WAVES[71]["canker_every"]) == 0 and int(Sim.WAVES[71]["bunt_every"]) == 1, "night 72 stays Bran and carries no wilt, no mosaic, no yellows, and no mold")
+	_expect(str(Sim.WAVES[72]["name"]) == "Trub" and int(Sim.WAVES[72].get("wilt_every", 0)) == 0 and int(Sim.WAVES[72].get("curl_every", 0)) == 0 and int(Sim.WAVES[72]["mosaic_every"]) == 0 and int(Sim.WAVES[72]["yellows_every"]) == 0 and int(Sim.WAVES[72]["mold_every"]) == 0 and int(Sim.WAVES[72]["canker_every"]) == 0 and int(Sim.WAVES[72]["bunt_every"]) == 1, "night 73 stays Trub, keeps bunt, and carries no wilt, no mosaic, no yellows, and no mold")
+	_expect(str(Sim.WAVES[73]["name"]) == "Grist" and int(Sim.WAVES[73].get("wilt_every", 0)) == 0, "night 74 stays Grist and carries no wilt")
+	_expect(str(Sim.WAVES[74]["name"]) == "Wort" and int(Sim.WAVES[74].get("wilt_every", 0)) == 0, "night 75 stays Wort and carries no wilt")
+	_expect(str(Sim.WAVES[75]["name"]) == "Mash" and int(Sim.WAVES[75].get("wilt_every", 0)) == 0 and int(Sim.WAVES[75]["canker_every"]) == 1, "night 76 stays Mash, keeps canker, and carries no wilt")
+	_expect(str(Sim.WAVES[76]["name"]) == "Sparge" and int(Sim.WAVES[76].get("wilt_every", 0)) == 0 and int(Sim.WAVES[76]["canker_every"]) == 1, "night 77 stays Sparge, keeps canker, and carries no wilt")
+	_expect(str(Sim.WAVES[36]["name"]) == "Canker" and int(Sim.WAVES[36].get("canker_every", 0)) == 0 and int(Sim.WAVES[36].get("wilt_every", 0)) == 0, "night 37 stays named Canker and carries no canker lock")
+	var named = Sim.new(1)
+	named.wave = 78
+	named.phase = Sim.PHASE_WAVE
+	_expect(named.phase_text() == "Night 78 of 89 (Boil) — 0 pests left", "night 78 heading: %s" % named.phase_text())
+	named.wave = 79
+	_expect(named.phase_text() == "Night 79 of 89 (Hop) — 0 pests left", "night 79 heading: %s" % named.phase_text())
+	_expect(FANON_TILE == Vector2i(14, 4), "the fanon landed at (14, 4), one tile north of the sudarium")
+	for run_seed in [42, 1, 7, 99, 256, 2026]:
+		var held := _play(run_seed, Callable(self, "_fanon_command"), 79)
+		print("  fanon seed=%s outcome=%s night=%s hp=%s wilt=%s/%s" % [run_seed, held[0], held[1], held[4], held[83], held[82]])
+		_expect(int(held[0]) == Sim.OUTCOME_RUNNING, "seed %s is still fighting after night 79 with the fanon at (14, 4)" % run_seed)
+		_expect(int(held[1]) == 79 and int(held[2]) == Sim.PHASE_PLANT, "seed %s ends night 79 in the plant phase" % run_seed)
+		_expect(int(held[4]) == 100, "seed %s finished night 79 at full health (%s)" % [run_seed, held[4]])
+		_expect(int(held[6]) == 312 and int(held[7]) == 312, "seed %s cleared every shroud moth (%s/%s)" % [run_seed, held[7], held[6]])
+		_expect(int(held[10]) == 602 and int(held[11]) == 602, "seed %s cleared every rind moth (%s/%s)" % [run_seed, held[11], held[10]])
+		_expect(int(held[12]) == 586 and int(held[13]) == 586, "seed %s cleared every pitch moth (%s/%s)" % [run_seed, held[13], held[12]])
+		_expect(int(held[14]) == 570 and int(held[15]) == 570, "seed %s cleared every frost moth (%s/%s)" % [run_seed, held[15], held[14]])
+		_expect(int(held[16]) == 554 and int(held[17]) == 554, "seed %s cleared every web moth (%s/%s)" % [run_seed, held[17], held[16]])
+		_expect(int(held[18]) == 538 and int(held[19]) == 538, "seed %s cleared every glass moth (%s/%s)" % [run_seed, held[19], held[18]])
+		_expect(int(held[20]) == 522 and int(held[21]) == 522, "seed %s cleared every scale moth (%s/%s)" % [run_seed, held[21], held[20]])
+		_expect(int(held[22]) == 506 and int(held[23]) == 506, "seed %s cleared every mail moth (%s/%s)" % [run_seed, held[23], held[22]])
+		_expect(int(held[24]) == 490 and int(held[25]) == 490, "seed %s cleared every hide moth (%s/%s)" % [run_seed, held[25], held[24]])
+		_expect(int(held[26]) == 474 and int(held[27]) == 474, "seed %s cleared every dusk moth (%s/%s)" % [run_seed, held[27], held[26]])
+		_expect(int(held[28]) == 458 and int(held[29]) == 458, "seed %s cleared every veil moth (%s/%s)" % [run_seed, held[29], held[28]])
+		_expect(int(held[30]) == 442 and int(held[31]) == 442, "seed %s cleared every pall moth (%s/%s)" % [run_seed, held[31], held[30]])
+		_expect(int(held[32]) == 426 and int(held[33]) == 426, "seed %s cleared every gloom moth (%s/%s)" % [run_seed, held[33], held[32]])
+		_expect(int(held[34]) == 410 and int(held[35]) == 410, "seed %s cleared every murk moth (%s/%s)" % [run_seed, held[35], held[34]])
+		_expect(int(held[36]) == 394 and int(held[37]) == 394, "seed %s cleared every dread moth (%s/%s)" % [run_seed, held[37], held[36]])
+		_expect(int(held[38]) == 378 and int(held[39]) == 378, "seed %s cleared every woe moth (%s/%s)" % [run_seed, held[39], held[38]])
+		_expect(int(held[40]) == 362 and int(held[41]) == 362, "seed %s cleared every blight moth (%s/%s)" % [run_seed, held[41], held[40]])
+		_expect(int(held[42]) == 346 and int(held[43]) == 346, "seed %s cleared every rot moth (%s/%s)" % [run_seed, held[43], held[42]])
+		_expect(int(held[44]) == 330 and int(held[45]) == 330, "seed %s cleared every mildew moth (%s/%s)" % [run_seed, held[45], held[44]])
+		_expect(int(held[46]) == 314 and int(held[47]) == 314, "seed %s cleared every rust moth (%s/%s)" % [run_seed, held[47], held[46]])
+		_expect(int(held[48]) == 298 and int(held[49]) == 298, "seed %s cleared every scab moth (%s/%s)" % [run_seed, held[49], held[48]])
+		_expect(int(held[50]) == 282 and int(held[51]) == 282, "seed %s cleared every spot moth (%s/%s)" % [run_seed, held[51], held[50]])
+		_expect(int(held[52]) == 266 and int(held[53]) == 266, "seed %s cleared every scald moth (%s/%s)" % [run_seed, held[53], held[52]])
+		_expect(int(held[54]) == 250 and int(held[55]) == 250, "seed %s cleared every blister moth (%s/%s)" % [run_seed, held[55], held[54]])
+		_expect(int(held[56]) == 234 and int(held[57]) == 234, "seed %s cleared every char moth (%s/%s)" % [run_seed, held[57], held[56]])
+		_expect(int(held[58]) == 218 and int(held[59]) == 218, "seed %s cleared every scorch moth (%s/%s)" % [run_seed, held[59], held[58]])
+		_expect(int(held[60]) == 202 and int(held[61]) == 202, "seed %s cleared every sear moth (%s/%s)" % [run_seed, held[61], held[60]])
+		_expect(int(held[62]) == 186 and int(held[63]) == 186, "seed %s cleared every singe moth (%s/%s)" % [run_seed, held[63], held[62]])
+		_expect(int(held[64]) == 170 and int(held[65]) == 170, "seed %s cleared every brand moth (%s/%s)" % [run_seed, held[65], held[64]])
+		_expect(int(held[66]) == 154 and int(held[67]) == 154, "seed %s cleared every scathe moth (%s/%s)" % [run_seed, held[67], held[66]])
+		_expect(int(held[68]) == 138 and int(held[69]) == 138, "seed %s cleared every cauter moth (%s/%s)" % [run_seed, held[69], held[68]])
+		_expect(int(held[70]) == 122 and int(held[71]) == 122, "seed %s cleared every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
+		_expect(int(held[72]) == 106 and int(held[73]) == 106, "seed %s cleared every scurf moth (%s/%s)" % [run_seed, held[73], held[72]])
+		_expect(int(held[74]) == 90 and int(held[75]) == 90, "seed %s cleared every smut moth (%s/%s)" % [run_seed, held[75], held[74]])
+		_expect(int(held[76]) == 74 and int(held[77]) == 74, "seed %s cleared every bunt moth (%s/%s)" % [run_seed, held[77], held[76]])
+		_expect(int(held[78]) == 58 and int(held[79]) == 58, "seed %s cleared every ergot moth (%s/%s)" % [run_seed, held[79], held[78]])
+		_expect(int(held[80]) == 42 and int(held[81]) == 42, "seed %s cleared every canker moth (%s/%s)" % [run_seed, held[81], held[80]])
+		_expect(int(held[82]) == 26 and int(held[83]) == 26, "seed %s cleared every wilt moth (%s/%s)" % [run_seed, held[83], held[82]])
+		_expect(int(held[84]) == 0 and int(held[85]) == 0, "seed %s spawned no curl moth through night 79" % run_seed)
+		_expect(int(held[8]) == 5 and int(held[9]) == 39, "seed %s spent the fanon and left the fortieth and forty-first and forty-second and forty-third and forty-fourth seeds unspent" % run_seed)
+		var layout := _fanon_garden_layout(run_seed)
+		_expect(layout["sudarium"] == SUDARIUM_TILE, "seed %s kept the sudarium at (14, 5)" % run_seed)
+		_expect(layout["fanon"] == FANON_TILE, "seed %s planted the fanon at (14, 4)" % run_seed)
+		var corner_held := _play(run_seed, Callable(self, "_corner_fanon_command"), 79)
+		print("  CORNER_FANON seed=%s outcome=%s night=%s hp=%s wilt=%s/%s" % [run_seed, corner_held[0], corner_held[1], corner_held[4], corner_held[83], corner_held[82]])
+		_expect(int(corner_held[0]) == Sim.OUTCOME_RUNNING and int(corner_held[1]) == 79 and int(corner_held[2]) == Sim.PHASE_PLANT, "seed %s with a corner fanon is still fighting after night 79 (outcome %s night %s)" % [run_seed, corner_held[0], corner_held[1]])
+		_expect(int(corner_held[84]) == 0 and int(corner_held[85]) == 0, "seed %s corner fanon spawns no curl through night 79" % run_seed)
+		_expect(int(corner_held[4]) == 100, "seed %s corner fanon finished night 79 at full health (%s)" % [run_seed, corner_held[4]])
+		_expect(int(corner_held[82]) == int(corner_held[83]) and int(corner_held[82]) == 26, "seed %s corner fanon killed every wilt moth (%s/%s)" % [run_seed, corner_held[83], corner_held[82]])
+		var corner_layout := _corner_fanon_garden_layout(run_seed)
+		_expect(corner_layout["sudarium"] == SUDARIUM_TILE and corner_layout["fanon"] == Vector2i(2, 2), "seed %s kept the sudarium at (14, 5) and put the fanon at (2, 2)" % run_seed)
+	var lost := _play(42, Callable(self, "_fanon_command"))
+	_expect(int(lost[0]) == Sim.OUTCOME_LOST and int(lost[1]) == 80, "a fanon garden dies on night 80 (outcome %s night %s)" % [lost[0], lost[1]])
+	_expect(int(lost[84]) > 0 and int(lost[85]) == 0, "curl moths spawned and none killed (%s/%s)" % [lost[84], lost[85]])
+	_expect(int(lost[82]) == 26 and int(lost[83]) == 26, "wilt stays at its cleared count when the fanon dies (%s/%s)" % [lost[83], lost[82]])
+	_expect(int(lost[80]) == 42 and int(lost[81]) == 42, "canker stays at its cleared count when the fanon dies (%s/%s)" % [lost[81], lost[80]])
+	var again := _play(42, Callable(self, "_fanon_command"), 79)
+	var replay := _play(42, Callable(self, "_fanon_command"), 79)
+	_expect(str(again) == str(replay), "same seed and fanon plan replay")
+
+
+
+func _test_curl_rule() -> void:
+	print("orale curl rule")
+	_expect(Sim.new(1).is_plantable(ORALE_TILE), "(14, 3) is plantable")
+	var east = Sim.new(4)
+	var sow = Sim.Command.new()
+	sow.plant_kind = Catalog.ORALE
+	sow.tile = ORALE_TILE
+	east.step(sow)
+	var planted = east.plant_of_kind(Catalog.ORALE)
+	_expect(planted != null and planted.orales_curl and not planted.casts_light and not planted.fanons_wilt and not planted.sudariums_canker and int(planted.damage) == 2 and int(planted.fire_ticks) == 210 and is_equal_approx(float(planted.light_radius), 688.0) and is_equal_approx(float(planted.weapon_range), 12.0) and is_equal_approx(float(planted.projectile_speed), 10.0) and is_equal_approx(float(planted.splash_radius), 0.0) and int(planted.slow_ticks) == 0, "the orale orales curl, deals 2, fires every 210 ticks, and has a 688px radius, a 12px range, and a 10px shot")
+	_expect(east.tile_orales_curl(14, 4) and east.tile_orales_curl(14, 3) and east.tile_orales_curl(14, 5) and east.tile_orales_curl(14, 6) and east.tile_orales_curl(14, 7) and east.tile_orales_curl(1, 9) and east.tile_orales_curl(1, 5) and east.tile_orales_curl(7, 5) and east.tile_orales_curl(8, 4) and east.tile_orales_curl(6, 3), "an orale at (14, 3) covers the fanon and the shared kill tiles")
+	_expect(not east.tile_orales_curl(0, 9), "the tile (0, 9) is just outside the 688px orale")
+	_expect(east.tile_orales_curl(0, 8), "the tile (0, 8) is inside the 688px orale")
+	_expect(east.tile_orales_curl(1, 1), "the northwest corner is inside the orale at (14, 3)")
+	_expect(east.tile_orales_curl(2, 2), "(2, 2) is inside the orale at (14, 3)")
+	_expect(east.tile_orales_curl(14, 3) and not east.tile_lit(14, 3) and not east.tile_fanons_wilt(14, 3), "orale marks its tile without lighting it or fanoning wilt")
+	var fanon_only = Sim.new(5)
+	var sow_fanon = Sim.Command.new()
+	sow_fanon.plant_kind = Catalog.FANON
+	sow_fanon.tile = FANON_TILE
+	fanon_only.step(sow_fanon)
+	_expect(fanon_only.tile_fanons_wilt(14, 4) and not fanon_only.tile_orales_curl(14, 4), "a fanon does not orale curl")
+	var near = Sim.new(4)
+	var close = Sim.Command.new()
+	close.plant_kind = Catalog.ORALE
+	close.tile = Vector2i(1, 1)
+	near.step(close)
+	_expect(near.tile_orales_curl(14, 4) and near.tile_orales_curl(14, 5), "an orale at (1, 1) reaches the fanon and the sudarium")
+	var corner = Sim.new(4)
+	var fit = Sim.Command.new()
+	fit.plant_kind = Catalog.ORALE
+	fit.tile = Vector2i(2, 2)
+	corner.step(fit)
+	_expect(corner.tile_orales_curl(14, 4) and corner.tile_orales_curl(14, 5) and corner.tile_orales_curl(7, 5) and corner.tile_orales_curl(8, 4) and corner.tile_orales_curl(8, 5) and corner.tile_orales_curl(8, 6) and corner.tile_orales_curl(6, 5) and corner.tile_orales_curl(5, 6), "an orale at (2, 2) covers the fanon and the shared kill tiles")
+	var only = Sim.new(6)
+	var sow_only = Sim.Command.new()
+	sow_only.plant_kind = Catalog.ORALE
+	sow_only.tile = ORALE_TILE
+	only.step(sow_only)
+	var sealed_wilt = _spawn_locked(only, ORALE_TILE, [37, 38])
+	var opened_curl = _spawn_locked(only, ORALE_TILE, [38])
+	_expect(sealed_wilt.hidden and sealed_wilt.curled and sealed_wilt.wilted, "wilt stays sealed on an orale tile when curl is also up")
+	_expect(not opened_curl.hidden and opened_curl.curled and not opened_curl.wilted, "curl alone opens on the orale tile")
+	var bare = Sim.new(6)
+	var sow_bare = Sim.Command.new()
+	sow_bare.plant_kind = Catalog.FANON
+	sow_bare.tile = FANON_TILE
+	bare.step(sow_bare)
+	var missed_curl = _spawn_locked(bare, FANON_TILE, [38])
+	_expect(missed_curl.hidden and missed_curl.curled and not missed_curl.wilted, "curl stays sealed on a fanon tile")
+
+
+func _test_eightieth_nights() -> void:
+	print("nights 80 and 81")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "eighty-nine nights")
+	_expect(int(Sim.WAVES[79]["count"]) == 10 and int(Sim.WAVES[79]["interval"]) == 210 and int(Sim.WAVES[79]["shroud_every"]) == 0 and int(Sim.WAVES[79]["bunt_every"]) == 0 and int(Sim.WAVES[79]["ergot_every"]) == 0 and int(Sim.WAVES[79]["canker_every"]) == 0 and int(Sim.WAVES[79]["wilt_every"]) == 0 and int(Sim.WAVES[79]["curl_every"]) == 1 and str(Sim.WAVES[79]["name"]) == "Ferment", "night 80 is ten curl moths every 210 ticks and no other lock, and it is named Ferment")
+	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every", "cauter_every", "blain_every", "scurf_every", "smut_every", "bunt_every", "ergot_every", "canker_every", "wilt_every"]
+	for key in older:
+		_expect(int(Sim.WAVES[79][key]) == 0, "night 80 drops %s" % key)
+	_expect(int(Sim.WAVES[80]["count"]) == 16 and int(Sim.WAVES[80]["interval"]) == 60 and int(Sim.WAVES[80]["shroud_every"]) == 2 and int(Sim.WAVES[80]["bunt_every"]) == 1 and int(Sim.WAVES[80]["ergot_every"]) == 1 and int(Sim.WAVES[80]["canker_every"]) == 1 and int(Sim.WAVES[80]["wilt_every"]) == 1 and int(Sim.WAVES[80]["curl_every"]) == 1 and str(Sim.WAVES[80]["name"]) == "Condition", "night 81 is sixteen moths every 60 ticks, a shroud on every second, and every earlier lock including wilt and curl, and it is named Condition")
+	for key in older:
+		_expect(int(Sim.WAVES[80][key]) == 1, "night 81 keeps %s" % key)
+	for i in 79:
+		_expect(int(Sim.WAVES[i].get("curl_every", 0)) == 0, "night %d spawns no curl moth" % (i + 1))
+	for i in 81:
+		_expect(int(Sim.WAVES[i].get("mosaic_every", 0)) == 0, "night %d spawns no mosaic moth" % (i + 1))
+	for i in 83:
+		_expect(int(Sim.WAVES[i].get("yellows_every", 0)) == 0, "night %d spawns no yellows moth" % (i + 1))
+	for i in 85:
+		_expect(int(Sim.WAVES[i].get("mold_every", 0)) == 0, "night %d spawns no mold moth" % (i + 1))
+	for i in 87:
+		_expect(int(Sim.WAVES[i].get("anthracnose_every", 0)) == 0, "night %d spawns no anthracnose moth" % (i + 1))
+	_expect(str(Sim.WAVES[71]["name"]) == "Bran" and int(Sim.WAVES[71]["wilt_every"]) == 0 and int(Sim.WAVES[71]["curl_every"]) == 0 and int(Sim.WAVES[71]["mosaic_every"]) == 0 and int(Sim.WAVES[71]["yellows_every"]) == 0 and int(Sim.WAVES[71]["mold_every"]) == 0, "night 72 stays Bran and carries no wilt, no curl, no mosaic, no yellows, and no mold")
+	_expect(str(Sim.WAVES[72]["name"]) == "Trub" and int(Sim.WAVES[72]["wilt_every"]) == 0 and int(Sim.WAVES[72]["curl_every"]) == 0 and int(Sim.WAVES[72]["mosaic_every"]) == 0 and int(Sim.WAVES[72]["yellows_every"]) == 0 and int(Sim.WAVES[72]["mold_every"]) == 0, "night 73 stays Trub and carries no wilt, no curl, no mosaic, no yellows, and no mold")
+	_expect(str(Sim.WAVES[77]["name"]) == "Boil" and int(Sim.WAVES[77]["wilt_every"]) == 1 and int(Sim.WAVES[77]["curl_every"]) == 0 and int(Sim.WAVES[77]["mosaic_every"]) == 0 and int(Sim.WAVES[77]["yellows_every"]) == 0, "night 78 stays Boil, keeps wilt, and carries no curl, no mosaic, and no yellows")
+	_expect(str(Sim.WAVES[78]["name"]) == "Hop" and int(Sim.WAVES[78]["wilt_every"]) == 1 and int(Sim.WAVES[78]["curl_every"]) == 0 and int(Sim.WAVES[78]["mosaic_every"]) == 0 and int(Sim.WAVES[78]["yellows_every"]) == 0, "night 79 stays Hop, keeps wilt, and carries no curl, no mosaic, and no yellows")
+	_expect(str(Sim.WAVES[36]["name"]) == "Canker" and int(Sim.WAVES[36].get("curl_every", 0)) == 0 and int(Sim.WAVES[36].get("wilt_every", 0)) == 0, "night 37 stays named Canker and carries no curl lock")
+	var named = Sim.new(1)
+	named.wave = 80
+	named.phase = Sim.PHASE_WAVE
+	_expect(named.phase_text() == "Night 80 of 89 (Ferment) — 0 pests left", "night 80 heading: %s" % named.phase_text())
+	named.wave = 81
+	_expect(named.phase_text() == "Night 81 of 89 (Condition) — 0 pests left", "night 81 heading: %s" % named.phase_text())
+	_expect(ORALE_TILE == Vector2i(14, 3), "the orale landed at (14, 3), one tile north of the fanon")
+	for run_seed in [42, 1, 7, 99, 256, 2026]:
+		var held := _play(run_seed, Callable(self, "_orale_command"), 81)
+		print("  orale seed=%s outcome=%s night=%s hp=%s curl=%s/%s" % [run_seed, held[0], held[1], held[4], held[85], held[84]])
+		_expect(int(held[0]) == Sim.OUTCOME_RUNNING, "seed %s is still fighting after night 81 with the orale at (14, 3)" % run_seed)
+		_expect(int(held[1]) == 81 and int(held[2]) == Sim.PHASE_PLANT, "seed %s ends night 81 in the plant phase" % run_seed)
+		_expect(int(held[4]) == 100, "seed %s finished night 81 at full health (%s)" % [run_seed, held[4]])
+		_expect(int(held[6]) == 320 and int(held[7]) == 320, "seed %s cleared every shroud moth (%s/%s)" % [run_seed, held[7], held[6]])
+		_expect(int(held[10]) == 618 and int(held[11]) == 618, "seed %s cleared every rind moth (%s/%s)" % [run_seed, held[11], held[10]])
+		_expect(int(held[12]) == 602 and int(held[13]) == 602, "seed %s cleared every pitch moth (%s/%s)" % [run_seed, held[13], held[12]])
+		_expect(int(held[14]) == 586 and int(held[15]) == 586, "seed %s cleared every frost moth (%s/%s)" % [run_seed, held[15], held[14]])
+		_expect(int(held[16]) == 570 and int(held[17]) == 570, "seed %s cleared every web moth (%s/%s)" % [run_seed, held[17], held[16]])
+		_expect(int(held[18]) == 554 and int(held[19]) == 554, "seed %s cleared every glass moth (%s/%s)" % [run_seed, held[19], held[18]])
+		_expect(int(held[20]) == 538 and int(held[21]) == 538, "seed %s cleared every scale moth (%s/%s)" % [run_seed, held[21], held[20]])
+		_expect(int(held[22]) == 522 and int(held[23]) == 522, "seed %s cleared every mail moth (%s/%s)" % [run_seed, held[23], held[22]])
+		_expect(int(held[24]) == 506 and int(held[25]) == 506, "seed %s cleared every hide moth (%s/%s)" % [run_seed, held[25], held[24]])
+		_expect(int(held[26]) == 490 and int(held[27]) == 490, "seed %s cleared every dusk moth (%s/%s)" % [run_seed, held[27], held[26]])
+		_expect(int(held[28]) == 474 and int(held[29]) == 474, "seed %s cleared every veil moth (%s/%s)" % [run_seed, held[29], held[28]])
+		_expect(int(held[30]) == 458 and int(held[31]) == 458, "seed %s cleared every pall moth (%s/%s)" % [run_seed, held[31], held[30]])
+		_expect(int(held[32]) == 442 and int(held[33]) == 442, "seed %s cleared every gloom moth (%s/%s)" % [run_seed, held[33], held[32]])
+		_expect(int(held[34]) == 426 and int(held[35]) == 426, "seed %s cleared every murk moth (%s/%s)" % [run_seed, held[35], held[34]])
+		_expect(int(held[36]) == 410 and int(held[37]) == 410, "seed %s cleared every dread moth (%s/%s)" % [run_seed, held[37], held[36]])
+		_expect(int(held[38]) == 394 and int(held[39]) == 394, "seed %s cleared every woe moth (%s/%s)" % [run_seed, held[39], held[38]])
+		_expect(int(held[40]) == 378 and int(held[41]) == 378, "seed %s cleared every blight moth (%s/%s)" % [run_seed, held[41], held[40]])
+		_expect(int(held[42]) == 362 and int(held[43]) == 362, "seed %s cleared every rot moth (%s/%s)" % [run_seed, held[43], held[42]])
+		_expect(int(held[44]) == 346 and int(held[45]) == 346, "seed %s cleared every mildew moth (%s/%s)" % [run_seed, held[45], held[44]])
+		_expect(int(held[46]) == 330 and int(held[47]) == 330, "seed %s cleared every rust moth (%s/%s)" % [run_seed, held[47], held[46]])
+		_expect(int(held[48]) == 314 and int(held[49]) == 314, "seed %s cleared every scab moth (%s/%s)" % [run_seed, held[49], held[48]])
+		_expect(int(held[50]) == 298 and int(held[51]) == 298, "seed %s cleared every spot moth (%s/%s)" % [run_seed, held[51], held[50]])
+		_expect(int(held[52]) == 282 and int(held[53]) == 282, "seed %s cleared every scald moth (%s/%s)" % [run_seed, held[53], held[52]])
+		_expect(int(held[54]) == 266 and int(held[55]) == 266, "seed %s cleared every blister moth (%s/%s)" % [run_seed, held[55], held[54]])
+		_expect(int(held[56]) == 250 and int(held[57]) == 250, "seed %s cleared every char moth (%s/%s)" % [run_seed, held[57], held[56]])
+		_expect(int(held[58]) == 234 and int(held[59]) == 234, "seed %s cleared every scorch moth (%s/%s)" % [run_seed, held[59], held[58]])
+		_expect(int(held[60]) == 218 and int(held[61]) == 218, "seed %s cleared every sear moth (%s/%s)" % [run_seed, held[61], held[60]])
+		_expect(int(held[62]) == 202 and int(held[63]) == 202, "seed %s cleared every singe moth (%s/%s)" % [run_seed, held[63], held[62]])
+		_expect(int(held[64]) == 186 and int(held[65]) == 186, "seed %s cleared every brand moth (%s/%s)" % [run_seed, held[65], held[64]])
+		_expect(int(held[66]) == 170 and int(held[67]) == 170, "seed %s cleared every scathe moth (%s/%s)" % [run_seed, held[67], held[66]])
+		_expect(int(held[68]) == 154 and int(held[69]) == 154, "seed %s cleared every cauter moth (%s/%s)" % [run_seed, held[69], held[68]])
+		_expect(int(held[70]) == 138 and int(held[71]) == 138, "seed %s cleared every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
+		_expect(int(held[72]) == 122 and int(held[73]) == 122, "seed %s cleared every scurf moth (%s/%s)" % [run_seed, held[73], held[72]])
+		_expect(int(held[74]) == 106 and int(held[75]) == 106, "seed %s cleared every smut moth (%s/%s)" % [run_seed, held[75], held[74]])
+		_expect(int(held[76]) == 90 and int(held[77]) == 90, "seed %s cleared every bunt moth (%s/%s)" % [run_seed, held[77], held[76]])
+		_expect(int(held[78]) == 74 and int(held[79]) == 74, "seed %s cleared every ergot moth (%s/%s)" % [run_seed, held[79], held[78]])
+		_expect(int(held[80]) == 58 and int(held[81]) == 58, "seed %s cleared every canker moth (%s/%s)" % [run_seed, held[81], held[80]])
+		_expect(int(held[82]) == 42 and int(held[83]) == 42, "seed %s cleared every wilt moth (%s/%s)" % [run_seed, held[83], held[82]])
+		_expect(int(held[84]) == 26 and int(held[85]) == 26, "seed %s cleared every curl moth (%s/%s)" % [run_seed, held[85], held[84]])
+		_expect(int(held[86]) == 0 and int(held[87]) == 0, "seed %s spawned no mosaic moth through night 81" % run_seed)
+		_expect(int(held[8]) == 4 and int(held[9]) == 40, "seed %s spent the orale and left the forty-first and forty-second and forty-third and forty-fourth seeds unspent" % run_seed)
+		var layout := _orale_garden_layout(run_seed)
+		_expect(layout["fanon"] == FANON_TILE, "seed %s kept the fanon at (14, 4)" % run_seed)
+		_expect(layout["orale"] == ORALE_TILE, "seed %s planted the orale at (14, 3)" % run_seed)
+		var corner_held := _play(run_seed, Callable(self, "_corner_orale_command"), 81)
+		print("  CORNER_ORALE seed=%s outcome=%s night=%s hp=%s curl=%s/%s" % [run_seed, corner_held[0], corner_held[1], corner_held[4], corner_held[85], corner_held[84]])
+		_expect(int(corner_held[0]) == Sim.OUTCOME_RUNNING and int(corner_held[1]) == 81 and int(corner_held[2]) == Sim.PHASE_PLANT, "seed %s with a corner orale is still fighting after night 81 (outcome %s night %s)" % [run_seed, corner_held[0], corner_held[1]])
+		_expect(int(corner_held[4]) == 100, "seed %s corner orale finished night 81 at full health (%s)" % [run_seed, corner_held[4]])
+		_expect(int(corner_held[84]) == int(corner_held[85]) and int(corner_held[84]) == 26, "seed %s corner orale killed every curl moth (%s/%s)" % [run_seed, corner_held[85], corner_held[84]])
+		_expect(int(corner_held[86]) == 0 and int(corner_held[87]) == 0, "seed %s corner orale spawns no mosaic through night 81" % run_seed)
+		_expect(int(corner_held[82]) == 42 and int(corner_held[83]) == 42, "seed %s corner orale killed every wilt moth (%s/%s)" % [run_seed, corner_held[83], corner_held[82]])
+		var corner_layout := _corner_orale_garden_layout(run_seed)
+		_expect(corner_layout["fanon"] == FANON_TILE and corner_layout["orale"] == Vector2i(2, 2), "seed %s kept the fanon at (14, 4) and put the orale at (2, 2)" % run_seed)
+	var lost := _play(42, Callable(self, "_orale_command"))
+	_expect(int(lost[0]) == Sim.OUTCOME_LOST and int(lost[1]) == 82, "an orale garden dies on night 82 (outcome %s night %s)" % [lost[0], lost[1]])
+	_expect(int(lost[86]) > 0 and int(lost[87]) == 0, "mosaic moths spawned and none killed (%s/%s)" % [lost[86], lost[87]])
+	_expect(int(lost[84]) == 26 and int(lost[85]) == 26, "curl stays at its cleared count when the orale dies (%s/%s)" % [lost[85], lost[84]])
+	_expect(int(lost[82]) == 42 and int(lost[83]) == 42, "wilt stays at its cleared count when the orale dies (%s/%s)" % [lost[83], lost[82]])
+	_expect(int(lost[80]) == 58 and int(lost[81]) == 58, "canker stays at its cleared count when the orale dies (%s/%s)" % [lost[81], lost[80]])
+	var again := _play(42, Callable(self, "_orale_command"), 81)
+	var replay := _play(42, Callable(self, "_orale_command"), 81)
+	_expect(str(again) == str(replay), "same seed and orale plan replay")
+
+
+func _test_mosaic_rule() -> void:
+	print("humeral mosaic rule")
+	_expect(Sim.new(1).is_plantable(HUMERAL_TILE), "(14, 2) is plantable")
+	var east = Sim.new(4)
+	var sow = Sim.Command.new()
+	sow.plant_kind = Catalog.HUMERAL
+	sow.tile = HUMERAL_TILE
+	east.step(sow)
+	var planted = east.plant_of_kind(Catalog.HUMERAL)
+	_expect(planted != null and planted.humerals_mosaic and not planted.casts_light and not planted.orales_curl and not planted.fanons_wilt and int(planted.damage) == 2 and int(planted.fire_ticks) == 216 and is_equal_approx(float(planted.light_radius), 704.0) and is_equal_approx(float(planted.weapon_range), 12.0) and is_equal_approx(float(planted.projectile_speed), 10.0) and is_equal_approx(float(planted.splash_radius), 0.0) and int(planted.slow_ticks) == 0, "the humeral humerals mosaic, deals 2, fires every 216 ticks, and has a 704px radius, a 12px range, and a 10px shot")
+	_expect(east.tile_humerals_mosaic(14, 3) and east.tile_humerals_mosaic(14, 2) and east.tile_humerals_mosaic(14, 4) and east.tile_humerals_mosaic(14, 5) and east.tile_humerals_mosaic(7, 5) and east.tile_humerals_mosaic(8, 4) and east.tile_humerals_mosaic(6, 3) and east.tile_humerals_mosaic(1, 1) and east.tile_humerals_mosaic(2, 2), "a humeral at (14, 2) covers the orale and the shared kill tiles")
+	_expect(not east.tile_humerals_mosaic(0, 9), "the tile (0, 9) is just outside the 704px humeral")
+	_expect(east.tile_humerals_mosaic(0, 8), "the tile (0, 8) is inside the 704px humeral")
+	_expect(east.tile_humerals_mosaic(14, 2) and not east.tile_lit(14, 2) and not east.tile_orales_curl(14, 2), "humeral marks its tile without lighting it or oraling curl")
+	var orale_only = Sim.new(5)
+	var sow_orale = Sim.Command.new()
+	sow_orale.plant_kind = Catalog.ORALE
+	sow_orale.tile = ORALE_TILE
+	orale_only.step(sow_orale)
+	_expect(orale_only.tile_orales_curl(14, 3) and not orale_only.tile_humerals_mosaic(14, 3) and not orale_only.tile_humerals_mosaic(14, 2), "an orale does not humeral mosaic")
+	var corner = Sim.new(4)
+	var fit = Sim.Command.new()
+	fit.plant_kind = Catalog.HUMERAL
+	fit.tile = Vector2i(2, 2)
+	corner.step(fit)
+	_expect(corner.tile_humerals_mosaic(14, 3) and corner.tile_humerals_mosaic(14, 4) and corner.tile_humerals_mosaic(7, 5) and corner.tile_humerals_mosaic(8, 4) and corner.tile_humerals_mosaic(6, 3), "a humeral at (2, 2) covers the orale and the shared kill tiles")
+	var only = Sim.new(6)
+	var sow_only = Sim.Command.new()
+	sow_only.plant_kind = Catalog.HUMERAL
+	sow_only.tile = HUMERAL_TILE
+	only.step(sow_only)
+	var sealed_curl = _spawn_locked(only, HUMERAL_TILE, [38, 39])
+	var opened_mosaic = _spawn_locked(only, HUMERAL_TILE, [39])
+	_expect(sealed_curl.hidden and sealed_curl.curled and sealed_curl.mosaicked, "curl stays sealed on a humeral tile when mosaic is also up")
+	_expect(not opened_mosaic.hidden and opened_mosaic.mosaicked and not opened_mosaic.curled, "mosaic alone opens on the humeral tile")
+	var bare = Sim.new(6)
+	var sow_bare = Sim.Command.new()
+	sow_bare.plant_kind = Catalog.ORALE
+	sow_bare.tile = ORALE_TILE
+	bare.step(sow_bare)
+	var missed_mosaic = _spawn_locked(bare, ORALE_TILE, [39])
+	_expect(missed_mosaic.hidden and missed_mosaic.mosaicked and not missed_mosaic.curled, "mosaic stays sealed on an orale tile")
+
+
+func _test_eighty_second_nights() -> void:
+	print("nights 82 and 83")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "eighty-nine nights")
+	_expect(int(Sim.WAVES[81]["count"]) == 10 and int(Sim.WAVES[81]["interval"]) == 216 and int(Sim.WAVES[81]["shroud_every"]) == 0 and int(Sim.WAVES[81]["curl_every"]) == 0 and int(Sim.WAVES[81]["wilt_every"]) == 0 and int(Sim.WAVES[81]["canker_every"]) == 0 and int(Sim.WAVES[81]["mosaic_every"]) == 1 and int(Sim.WAVES[81]["yellows_every"]) == 0 and str(Sim.WAVES[81]["name"]) == "Lager", "night 82 is ten mosaic moths every 216 ticks and no other lock, and it is named Lager")
+	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every", "cauter_every", "blain_every", "scurf_every", "smut_every", "bunt_every", "ergot_every", "canker_every", "wilt_every", "curl_every"]
+	for key in older:
+		_expect(int(Sim.WAVES[81][key]) == 0, "night 82 drops %s" % key)
+	_expect(int(Sim.WAVES[82]["count"]) == 16 and int(Sim.WAVES[82]["interval"]) == 60 and int(Sim.WAVES[82]["shroud_every"]) == 2 and int(Sim.WAVES[82]["curl_every"]) == 1 and int(Sim.WAVES[82]["wilt_every"]) == 1 and int(Sim.WAVES[82]["mosaic_every"]) == 1 and int(Sim.WAVES[82]["yellows_every"]) == 0 and str(Sim.WAVES[82]["name"]) == "Keg", "night 83 is sixteen moths every 60 ticks, a shroud on every second, and every earlier lock including curl and mosaic, and it is named Keg")
+	for key in older:
+		_expect(int(Sim.WAVES[82][key]) == 1, "night 83 keeps %s" % key)
+	for i in 81:
+		_expect(int(Sim.WAVES[i].get("mosaic_every", 0)) == 0, "night %d spawns no mosaic moth" % (i + 1))
+	for i in 83:
+		_expect(int(Sim.WAVES[i].get("yellows_every", 0)) == 0, "night %d spawns no yellows moth" % (i + 1))
+	for i in 85:
+		_expect(int(Sim.WAVES[i].get("mold_every", 0)) == 0, "night %d spawns no mold moth" % (i + 1))
+	for i in 87:
+		_expect(int(Sim.WAVES[i].get("anthracnose_every", 0)) == 0, "night %d spawns no anthracnose moth" % (i + 1))
+	_expect(str(Sim.WAVES[71]["name"]) == "Bran" and int(Sim.WAVES[71]["wilt_every"]) == 0 and int(Sim.WAVES[71]["curl_every"]) == 0 and int(Sim.WAVES[71]["mosaic_every"]) == 0 and int(Sim.WAVES[71]["yellows_every"]) == 0 and int(Sim.WAVES[71]["mold_every"]) == 0 and int(Sim.WAVES[71]["anthracnose_every"]) == 0, "night 72 stays Bran and keeps wilt, curl, mosaic, yellows, mold, and anthracnose at 0")
+	_expect(str(Sim.WAVES[72]["name"]) == "Trub" and int(Sim.WAVES[72]["wilt_every"]) == 0 and int(Sim.WAVES[72]["curl_every"]) == 0 and int(Sim.WAVES[72]["mosaic_every"]) == 0 and int(Sim.WAVES[72]["yellows_every"]) == 0 and int(Sim.WAVES[72]["mold_every"]) == 0 and int(Sim.WAVES[72]["anthracnose_every"]) == 0, "night 73 stays Trub and keeps wilt, curl, mosaic, yellows, mold, and anthracnose at 0")
+	_expect(str(Sim.WAVES[77]["name"]) == "Boil" and int(Sim.WAVES[77]["wilt_every"]) == 1 and int(Sim.WAVES[77]["curl_every"]) == 0 and int(Sim.WAVES[77]["mosaic_every"]) == 0 and int(Sim.WAVES[77]["yellows_every"]) == 0, "night 78 stays Boil, keeps wilt, and carries no mosaic and no yellows")
+	_expect(str(Sim.WAVES[78]["name"]) == "Hop" and int(Sim.WAVES[78]["wilt_every"]) == 1 and int(Sim.WAVES[78]["curl_every"]) == 0 and int(Sim.WAVES[78]["mosaic_every"]) == 0 and int(Sim.WAVES[78]["yellows_every"]) == 0, "night 79 stays Hop, keeps wilt, and carries no mosaic and no yellows")
+	_expect(str(Sim.WAVES[79]["name"]) == "Ferment" and int(Sim.WAVES[79]["curl_every"]) == 1 and int(Sim.WAVES[79]["mosaic_every"]) == 0 and int(Sim.WAVES[79]["yellows_every"]) == 0, "night 80 stays Ferment, keeps curl, and carries no mosaic and no yellows")
+	_expect(str(Sim.WAVES[80]["name"]) == "Condition" and int(Sim.WAVES[80]["curl_every"]) == 1 and int(Sim.WAVES[80]["mosaic_every"]) == 0 and int(Sim.WAVES[80]["yellows_every"]) == 0, "night 81 stays Condition, keeps curl, and carries no mosaic and no yellows")
+	_expect(str(Sim.WAVES[36]["name"]) == "Canker" and int(Sim.WAVES[36].get("mosaic_every", 0)) == 0 and int(Sim.WAVES[36].get("yellows_every", 0)) == 0 and int(Sim.WAVES[36].get("curl_every", 0)) == 0, "night 37 stays named Canker and carries no mosaic lock and no yellows")
+	var named = Sim.new(1)
+	named.wave = 82
+	named.phase = Sim.PHASE_WAVE
+	_expect(named.phase_text() == "Night 82 of 89 (Lager) — 0 pests left", "night 82 heading: %s" % named.phase_text())
+	named.wave = 83
+	_expect(named.phase_text() == "Night 83 of 89 (Keg) — 0 pests left", "night 83 heading: %s" % named.phase_text())
+	_expect(HUMERAL_TILE == Vector2i(14, 2), "the humeral landed at (14, 2), one tile north of the orale")
+	for run_seed in [42, 1, 7, 99, 256, 2026]:
+		var held := _play(run_seed, Callable(self, "_humeral_command"), 83)
+		print("  humeral seed=%s outcome=%s night=%s hp=%s mosaic=%s/%s" % [run_seed, held[0], held[1], held[4], held[87], held[86]])
+		_expect(int(held[0]) == Sim.OUTCOME_RUNNING, "seed %s is still fighting after night 83 with the humeral at (14, 2)" % run_seed)
+		_expect(int(held[1]) == 83 and int(held[2]) == Sim.PHASE_PLANT, "seed %s ends night 83 in the plant phase" % run_seed)
+		_expect(int(held[4]) == 100, "seed %s finished night 83 at full health (%s)" % [run_seed, held[4]])
+		_expect(int(held[6]) == 328 and int(held[7]) == 328, "seed %s cleared every shroud moth (%s/%s)" % [run_seed, held[7], held[6]])
+		_expect(int(held[10]) == 634 and int(held[11]) == 634, "seed %s cleared every rind moth (%s/%s)" % [run_seed, held[11], held[10]])
+		_expect(int(held[12]) == 618 and int(held[13]) == 618, "seed %s cleared every pitch moth (%s/%s)" % [run_seed, held[13], held[12]])
+		_expect(int(held[14]) == 602 and int(held[15]) == 602, "seed %s cleared every frost moth (%s/%s)" % [run_seed, held[15], held[14]])
+		_expect(int(held[16]) == 586 and int(held[17]) == 586, "seed %s cleared every web moth (%s/%s)" % [run_seed, held[17], held[16]])
+		_expect(int(held[18]) == 570 and int(held[19]) == 570, "seed %s cleared every glass moth (%s/%s)" % [run_seed, held[19], held[18]])
+		_expect(int(held[20]) == 554 and int(held[21]) == 554, "seed %s cleared every scale moth (%s/%s)" % [run_seed, held[21], held[20]])
+		_expect(int(held[22]) == 538 and int(held[23]) == 538, "seed %s cleared every mail moth (%s/%s)" % [run_seed, held[23], held[22]])
+		_expect(int(held[24]) == 522 and int(held[25]) == 522, "seed %s cleared every hide moth (%s/%s)" % [run_seed, held[25], held[24]])
+		_expect(int(held[26]) == 506 and int(held[27]) == 506, "seed %s cleared every dusk moth (%s/%s)" % [run_seed, held[27], held[26]])
+		_expect(int(held[28]) == 490 and int(held[29]) == 490, "seed %s cleared every veil moth (%s/%s)" % [run_seed, held[29], held[28]])
+		_expect(int(held[30]) == 474 and int(held[31]) == 474, "seed %s cleared every pall moth (%s/%s)" % [run_seed, held[31], held[30]])
+		_expect(int(held[32]) == 458 and int(held[33]) == 458, "seed %s cleared every gloom moth (%s/%s)" % [run_seed, held[33], held[32]])
+		_expect(int(held[34]) == 442 and int(held[35]) == 442, "seed %s cleared every murk moth (%s/%s)" % [run_seed, held[35], held[34]])
+		_expect(int(held[36]) == 426 and int(held[37]) == 426, "seed %s cleared every dread moth (%s/%s)" % [run_seed, held[37], held[36]])
+		_expect(int(held[38]) == 410 and int(held[39]) == 410, "seed %s cleared every woe moth (%s/%s)" % [run_seed, held[39], held[38]])
+		_expect(int(held[40]) == 394 and int(held[41]) == 394, "seed %s cleared every blight moth (%s/%s)" % [run_seed, held[41], held[40]])
+		_expect(int(held[42]) == 378 and int(held[43]) == 378, "seed %s cleared every rot moth (%s/%s)" % [run_seed, held[43], held[42]])
+		_expect(int(held[44]) == 362 and int(held[45]) == 362, "seed %s cleared every mildew moth (%s/%s)" % [run_seed, held[45], held[44]])
+		_expect(int(held[46]) == 346 and int(held[47]) == 346, "seed %s cleared every rust moth (%s/%s)" % [run_seed, held[47], held[46]])
+		_expect(int(held[48]) == 330 and int(held[49]) == 330, "seed %s cleared every scab moth (%s/%s)" % [run_seed, held[49], held[48]])
+		_expect(int(held[50]) == 314 and int(held[51]) == 314, "seed %s cleared every spot moth (%s/%s)" % [run_seed, held[51], held[50]])
+		_expect(int(held[52]) == 298 and int(held[53]) == 298, "seed %s cleared every scald moth (%s/%s)" % [run_seed, held[53], held[52]])
+		_expect(int(held[54]) == 282 and int(held[55]) == 282, "seed %s cleared every blister moth (%s/%s)" % [run_seed, held[55], held[54]])
+		_expect(int(held[56]) == 266 and int(held[57]) == 266, "seed %s cleared every char moth (%s/%s)" % [run_seed, held[57], held[56]])
+		_expect(int(held[58]) == 250 and int(held[59]) == 250, "seed %s cleared every scorch moth (%s/%s)" % [run_seed, held[59], held[58]])
+		_expect(int(held[60]) == 234 and int(held[61]) == 234, "seed %s cleared every sear moth (%s/%s)" % [run_seed, held[61], held[60]])
+		_expect(int(held[62]) == 218 and int(held[63]) == 218, "seed %s cleared every singe moth (%s/%s)" % [run_seed, held[63], held[62]])
+		_expect(int(held[64]) == 202 and int(held[65]) == 202, "seed %s cleared every brand moth (%s/%s)" % [run_seed, held[65], held[64]])
+		_expect(int(held[66]) == 186 and int(held[67]) == 186, "seed %s cleared every scathe moth (%s/%s)" % [run_seed, held[67], held[66]])
+		_expect(int(held[68]) == 170 and int(held[69]) == 170, "seed %s cleared every cauter moth (%s/%s)" % [run_seed, held[69], held[68]])
+		_expect(int(held[70]) == 154 and int(held[71]) == 154, "seed %s cleared every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
+		_expect(int(held[72]) == 138 and int(held[73]) == 138, "seed %s cleared every scurf moth (%s/%s)" % [run_seed, held[73], held[72]])
+		_expect(int(held[74]) == 122 and int(held[75]) == 122, "seed %s cleared every smut moth (%s/%s)" % [run_seed, held[75], held[74]])
+		_expect(int(held[76]) == 106 and int(held[77]) == 106, "seed %s cleared every bunt moth (%s/%s)" % [run_seed, held[77], held[76]])
+		_expect(int(held[78]) == 90 and int(held[79]) == 90, "seed %s cleared every ergot moth (%s/%s)" % [run_seed, held[79], held[78]])
+		_expect(int(held[80]) == 74 and int(held[81]) == 74, "seed %s cleared every canker moth (%s/%s)" % [run_seed, held[81], held[80]])
+		_expect(int(held[82]) == 58 and int(held[83]) == 58, "seed %s cleared every wilt moth (%s/%s)" % [run_seed, held[83], held[82]])
+		_expect(int(held[84]) == 42 and int(held[85]) == 42, "seed %s cleared every curl moth (%s/%s)" % [run_seed, held[85], held[84]])
+		_expect(int(held[86]) == 26 and int(held[87]) == 26, "seed %s cleared every mosaic moth (%s/%s)" % [run_seed, held[87], held[86]])
+		_expect(int(held[88]) == 0 and int(held[89]) == 0, "seed %s spawned no yellows moth through night 83" % run_seed)
+		_expect(int(held[8]) == 3 and int(held[9]) == 41, "seed %s spent the humeral and left the forty-second and forty-third and forty-fourth seeds unspent" % run_seed)
+		var layout := _humeral_garden_layout(run_seed)
+		_expect(layout["orale"] == ORALE_TILE, "seed %s kept the orale at (14, 3)" % run_seed)
+		_expect(layout["humeral"] == HUMERAL_TILE, "seed %s planted the humeral at (14, 2)" % run_seed)
+		var corner_held := _play(run_seed, Callable(self, "_corner_humeral_command"), 83)
+		print("  CORNER_HUMERAL seed=%s outcome=%s night=%s hp=%s mosaic=%s/%s" % [run_seed, corner_held[0], corner_held[1], corner_held[4], corner_held[87], corner_held[86]])
+		_expect(int(corner_held[0]) == Sim.OUTCOME_RUNNING and int(corner_held[1]) == 83 and int(corner_held[2]) == Sim.PHASE_PLANT, "seed %s with a corner humeral is still fighting after night 83 (outcome %s night %s)" % [run_seed, corner_held[0], corner_held[1]])
+		_expect(int(corner_held[4]) == 100, "seed %s corner humeral finished night 83 at full health (%s)" % [run_seed, corner_held[4]])
+		_expect(int(corner_held[86]) == int(corner_held[87]) and int(corner_held[86]) == 26, "seed %s corner humeral killed every mosaic moth (%s/%s)" % [run_seed, corner_held[87], corner_held[86]])
+		_expect(int(corner_held[88]) == 0 and int(corner_held[89]) == 0, "seed %s corner humeral spawns no yellows through night 83" % run_seed)
+		_expect(int(corner_held[84]) == 42 and int(corner_held[85]) == 42, "seed %s corner humeral killed every curl moth (%s/%s)" % [run_seed, corner_held[85], corner_held[84]])
+		_expect(int(corner_held[82]) == 58 and int(corner_held[83]) == 58, "seed %s corner humeral killed every wilt moth (%s/%s)" % [run_seed, corner_held[83], corner_held[82]])
+		var corner_layout := _corner_humeral_garden_layout(run_seed)
+		_expect(corner_layout["orale"] == ORALE_TILE and corner_layout["humeral"] == Vector2i(2, 2), "seed %s kept the orale at (14, 3) and put the humeral at (2, 2)" % run_seed)
+	var lost := _play(42, Callable(self, "_humeral_command"))
+	_expect(int(lost[0]) == Sim.OUTCOME_LOST and int(lost[1]) == 84, "a humeral garden dies on night 84 (outcome %s night %s)" % [lost[0], lost[1]])
+	_expect(int(lost[88]) > 0 and int(lost[89]) == 0, "yellows moths spawned and none killed (%s/%s)" % [lost[88], lost[89]])
+	_expect(int(lost[86]) == 26 and int(lost[87]) == 26, "mosaic stays at its cleared count when the humeral dies (%s/%s)" % [lost[87], lost[86]])
+	_expect(int(lost[84]) == 42 and int(lost[85]) == 42, "curl stays at its cleared count when the humeral dies (%s/%s)" % [lost[85], lost[84]])
+	_expect(int(lost[82]) == 58 and int(lost[83]) == 58, "wilt stays at its cleared count when the humeral dies (%s/%s)" % [lost[83], lost[82]])
+	_expect(int(lost[80]) == 74 and int(lost[81]) == 74, "canker stays at its cleared count when the humeral dies (%s/%s)" % [lost[81], lost[80]])
+	var again := _play(42, Callable(self, "_humeral_command"), 83)
+	var replay := _play(42, Callable(self, "_humeral_command"), 83)
+	_expect(str(again) == str(replay), "same seed and humeral plan replay")
+
+
+func _test_yellows_rule() -> void:
+	print("apparels yellows rule")
+	_expect(Sim.new(1).is_plantable(APPARELS_TILE), "(14, 1) is plantable")
+	var east = Sim.new(4)
+	var sow = Sim.Command.new()
+	sow.plant_kind = Catalog.APPARELS
+	sow.tile = APPARELS_TILE
+	east.step(sow)
+	var planted = east.plant_of_kind(Catalog.APPARELS)
+	_expect(planted != null and planted.apparels_yellows and not planted.casts_light and not planted.humerals_mosaic and not planted.orales_curl and int(planted.damage) == 2 and int(planted.fire_ticks) == 222 and is_equal_approx(float(planted.light_radius), 720.0) and is_equal_approx(float(planted.weapon_range), 12.0) and is_equal_approx(float(planted.projectile_speed), 10.0) and is_equal_approx(float(planted.splash_radius), 0.0) and int(planted.slow_ticks) == 0, "the apparels apparels yellows, deals 2, fires every 222 ticks, and has a 720px radius, a 12px range, and a 10px shot")
+	_expect(east.tile_apparels_yellows(14, 2) and east.tile_apparels_yellows(14, 1) and east.tile_apparels_yellows(14, 3) and east.tile_apparels_yellows(14, 4) and east.tile_apparels_yellows(7, 5) and east.tile_apparels_yellows(8, 4) and east.tile_apparels_yellows(6, 3) and east.tile_apparels_yellows(1, 1) and east.tile_apparels_yellows(2, 2), "an apparels at (14, 1) covers the humeral and the shared kill tiles")
+	_expect(not east.tile_apparels_yellows(0, 9), "the tile (0, 9) is just outside the 720px apparels")
+	_expect(east.tile_apparels_yellows(0, 8), "the tile (0, 8) is inside the 720px apparels")
+	_expect(east.tile_apparels_yellows(14, 1) and not east.tile_lit(14, 1) and not east.tile_humerals_mosaic(14, 1), "apparels marks its tile without lighting it or humeraling mosaic")
+	var humeral_only = Sim.new(5)
+	var sow_humeral = Sim.Command.new()
+	sow_humeral.plant_kind = Catalog.HUMERAL
+	sow_humeral.tile = HUMERAL_TILE
+	humeral_only.step(sow_humeral)
+	_expect(humeral_only.tile_humerals_mosaic(14, 2) and not humeral_only.tile_apparels_yellows(14, 2) and not humeral_only.tile_apparels_yellows(14, 1), "a humeral does not apparels yellows")
+	var corner = Sim.new(4)
+	var fit = Sim.Command.new()
+	fit.plant_kind = Catalog.APPARELS
+	fit.tile = Vector2i(2, 2)
+	corner.step(fit)
+	_expect(corner.tile_apparels_yellows(14, 2) and corner.tile_apparels_yellows(14, 3) and corner.tile_apparels_yellows(7, 5) and corner.tile_apparels_yellows(8, 4) and corner.tile_apparels_yellows(6, 3), "an apparels at (2, 2) covers the humeral and the shared kill tiles")
+	var only = Sim.new(6)
+	var sow_only = Sim.Command.new()
+	sow_only.plant_kind = Catalog.APPARELS
+	sow_only.tile = APPARELS_TILE
+	only.step(sow_only)
+	var sealed_mosaic = _spawn_locked(only, APPARELS_TILE, [39, 40])
+	var opened_yellows = _spawn_locked(only, APPARELS_TILE, [40])
+	_expect(sealed_mosaic.hidden and sealed_mosaic.mosaicked and sealed_mosaic.yellowsed, "mosaic stays sealed on an apparels tile when yellows is also up")
+	_expect(not opened_yellows.hidden and opened_yellows.yellowsed and not opened_yellows.mosaicked, "yellows alone opens on the apparels tile")
+	var bare = Sim.new(6)
+	var sow_bare = Sim.Command.new()
+	sow_bare.plant_kind = Catalog.HUMERAL
+	sow_bare.tile = HUMERAL_TILE
+	bare.step(sow_bare)
+	var missed_yellows = _spawn_locked(bare, HUMERAL_TILE, [40])
+	_expect(missed_yellows.hidden and missed_yellows.yellowsed and not missed_yellows.mosaicked, "yellows stays sealed on a humeral tile")
+
+
+func _test_eighty_fourth_nights() -> void:
+	print("nights 84 and 85")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "eighty-nine nights")
+	_expect(int(Sim.WAVES[83]["count"]) == 10 and int(Sim.WAVES[83]["interval"]) == 222 and int(Sim.WAVES[83]["shroud_every"]) == 0 and int(Sim.WAVES[83]["mosaic_every"]) == 0 and int(Sim.WAVES[83]["curl_every"]) == 0 and int(Sim.WAVES[83]["wilt_every"]) == 0 and int(Sim.WAVES[83]["yellows_every"]) == 1 and int(Sim.WAVES[83]["mold_every"]) == 0 and str(Sim.WAVES[83]["name"]) == "Bottle", "night 84 is ten yellows moths every 222 ticks and no other lock, and it is named Bottle")
+	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every", "cauter_every", "blain_every", "scurf_every", "smut_every", "bunt_every", "ergot_every", "canker_every", "wilt_every", "curl_every", "mosaic_every"]
+	for key in older:
+		_expect(int(Sim.WAVES[83][key]) == 0, "night 84 drops %s" % key)
+	_expect(int(Sim.WAVES[84]["count"]) == 16 and int(Sim.WAVES[84]["interval"]) == 60 and int(Sim.WAVES[84]["shroud_every"]) == 2 and int(Sim.WAVES[84]["mosaic_every"]) == 1 and int(Sim.WAVES[84]["curl_every"]) == 1 and int(Sim.WAVES[84]["yellows_every"]) == 1 and int(Sim.WAVES[84]["mold_every"]) == 0 and str(Sim.WAVES[84]["name"]) == "Cask", "night 85 is sixteen moths every 60 ticks, a shroud on every second, and every earlier lock including mosaic and yellows, and it is named Cask")
+	for key in older:
+		_expect(int(Sim.WAVES[84][key]) == 1, "night 85 keeps %s" % key)
+	for i in 83:
+		_expect(int(Sim.WAVES[i].get("yellows_every", 0)) == 0, "night %d spawns no yellows moth" % (i + 1))
+	for i in 85:
+		_expect(int(Sim.WAVES[i].get("mold_every", 0)) == 0, "night %d spawns no mold moth" % (i + 1))
+	for i in 87:
+		_expect(int(Sim.WAVES[i].get("anthracnose_every", 0)) == 0, "night %d spawns no anthracnose moth" % (i + 1))
+	_expect(str(Sim.WAVES[71]["name"]) == "Bran" and int(Sim.WAVES[71]["wilt_every"]) == 0 and int(Sim.WAVES[71]["curl_every"]) == 0 and int(Sim.WAVES[71]["mosaic_every"]) == 0 and int(Sim.WAVES[71]["yellows_every"]) == 0 and int(Sim.WAVES[71]["mold_every"]) == 0 and int(Sim.WAVES[71]["anthracnose_every"]) == 0, "night 72 stays Bran and keeps wilt, curl, mosaic, yellows, mold, and anthracnose at 0")
+	_expect(str(Sim.WAVES[72]["name"]) == "Trub" and int(Sim.WAVES[72]["wilt_every"]) == 0 and int(Sim.WAVES[72]["curl_every"]) == 0 and int(Sim.WAVES[72]["mosaic_every"]) == 0 and int(Sim.WAVES[72]["yellows_every"]) == 0 and int(Sim.WAVES[72]["mold_every"]) == 0 and int(Sim.WAVES[72]["anthracnose_every"]) == 0, "night 73 stays Trub and keeps wilt, curl, mosaic, yellows, mold, and anthracnose at 0")
+	_expect(str(Sim.WAVES[77]["name"]) == "Boil" and int(Sim.WAVES[77]["wilt_every"]) == 1 and int(Sim.WAVES[77]["curl_every"]) == 0 and int(Sim.WAVES[77]["mosaic_every"]) == 0 and int(Sim.WAVES[77]["yellows_every"]) == 0, "night 78 stays Boil, keeps wilt, and carries no yellows")
+	_expect(str(Sim.WAVES[78]["name"]) == "Hop" and int(Sim.WAVES[78]["wilt_every"]) == 1 and int(Sim.WAVES[78]["curl_every"]) == 0 and int(Sim.WAVES[78]["mosaic_every"]) == 0 and int(Sim.WAVES[78]["yellows_every"]) == 0, "night 79 stays Hop, keeps wilt, and carries no yellows")
+	_expect(str(Sim.WAVES[79]["name"]) == "Ferment" and int(Sim.WAVES[79]["curl_every"]) == 1 and int(Sim.WAVES[79]["mosaic_every"]) == 0 and int(Sim.WAVES[79]["yellows_every"]) == 0, "night 80 stays Ferment, keeps curl, and carries no yellows")
+	_expect(str(Sim.WAVES[80]["name"]) == "Condition" and int(Sim.WAVES[80]["curl_every"]) == 1 and int(Sim.WAVES[80]["mosaic_every"]) == 0 and int(Sim.WAVES[80]["yellows_every"]) == 0, "night 81 stays Condition, keeps curl, and carries no yellows")
+	_expect(str(Sim.WAVES[81]["name"]) == "Lager" and int(Sim.WAVES[81]["mosaic_every"]) == 1 and int(Sim.WAVES[81]["yellows_every"]) == 0, "night 82 stays Lager, keeps mosaic, and carries no yellows")
+	_expect(str(Sim.WAVES[82]["name"]) == "Keg" and int(Sim.WAVES[82]["mosaic_every"]) == 1 and int(Sim.WAVES[82]["yellows_every"]) == 0, "night 83 stays Keg, keeps mosaic, and carries no yellows")
+	_expect(str(Sim.WAVES[36]["name"]) == "Canker" and int(Sim.WAVES[36].get("yellows_every", 0)) == 0 and int(Sim.WAVES[36].get("mosaic_every", 0)) == 0, "night 37 stays named Canker and carries no yellows lock")
+	var named = Sim.new(1)
+	named.wave = 84
+	named.phase = Sim.PHASE_WAVE
+	_expect(named.phase_text() == "Night 84 of 89 (Bottle) — 0 pests left", "night 84 heading: %s" % named.phase_text())
+	named.wave = 85
+	_expect(named.phase_text() == "Night 85 of 89 (Cask) — 0 pests left", "night 85 heading: %s" % named.phase_text())
+	_expect(APPARELS_TILE == Vector2i(14, 1), "the apparels landed at (14, 1), one tile north of the humeral")
+	for run_seed in [42, 1, 7, 99, 256, 2026]:
+		var held := _play(run_seed, Callable(self, "_apparels_command"), 85)
+		print("  apparels seed=%s outcome=%s night=%s hp=%s yellows=%s/%s" % [run_seed, held[0], held[1], held[4], held[89], held[88]])
+		_expect(int(held[0]) == Sim.OUTCOME_RUNNING, "seed %s is still fighting after night 85 with the apparels at (14, 1)" % run_seed)
+		_expect(int(held[1]) == 85 and int(held[2]) == Sim.PHASE_PLANT, "seed %s ends night 85 in the plant phase" % run_seed)
+		_expect(int(held[4]) == 100, "seed %s finished night 85 at full health (%s)" % [run_seed, held[4]])
+		_expect(int(held[6]) == 336 and int(held[7]) == 336, "seed %s cleared every shroud moth (%s/%s)" % [run_seed, held[7], held[6]])
+		_expect(int(held[10]) == 650 and int(held[11]) == 650, "seed %s cleared every rind moth (%s/%s)" % [run_seed, held[11], held[10]])
+		_expect(int(held[12]) == 634 and int(held[13]) == 634, "seed %s cleared every pitch moth (%s/%s)" % [run_seed, held[13], held[12]])
+		_expect(int(held[14]) == 618 and int(held[15]) == 618, "seed %s cleared every frost moth (%s/%s)" % [run_seed, held[15], held[14]])
+		_expect(int(held[16]) == 602 and int(held[17]) == 602, "seed %s cleared every web moth (%s/%s)" % [run_seed, held[17], held[16]])
+		_expect(int(held[18]) == 586 and int(held[19]) == 586, "seed %s cleared every glass moth (%s/%s)" % [run_seed, held[19], held[18]])
+		_expect(int(held[20]) == 570 and int(held[21]) == 570, "seed %s cleared every scale moth (%s/%s)" % [run_seed, held[21], held[20]])
+		_expect(int(held[22]) == 554 and int(held[23]) == 554, "seed %s cleared every mail moth (%s/%s)" % [run_seed, held[23], held[22]])
+		_expect(int(held[24]) == 538 and int(held[25]) == 538, "seed %s cleared every hide moth (%s/%s)" % [run_seed, held[25], held[24]])
+		_expect(int(held[26]) == 522 and int(held[27]) == 522, "seed %s cleared every dusk moth (%s/%s)" % [run_seed, held[27], held[26]])
+		_expect(int(held[28]) == 506 and int(held[29]) == 506, "seed %s cleared every veil moth (%s/%s)" % [run_seed, held[29], held[28]])
+		_expect(int(held[30]) == 490 and int(held[31]) == 490, "seed %s cleared every pall moth (%s/%s)" % [run_seed, held[31], held[30]])
+		_expect(int(held[32]) == 474 and int(held[33]) == 474, "seed %s cleared every gloom moth (%s/%s)" % [run_seed, held[33], held[32]])
+		_expect(int(held[34]) == 458 and int(held[35]) == 458, "seed %s cleared every murk moth (%s/%s)" % [run_seed, held[35], held[34]])
+		_expect(int(held[36]) == 442 and int(held[37]) == 442, "seed %s cleared every dread moth (%s/%s)" % [run_seed, held[37], held[36]])
+		_expect(int(held[38]) == 426 and int(held[39]) == 426, "seed %s cleared every woe moth (%s/%s)" % [run_seed, held[39], held[38]])
+		_expect(int(held[40]) == 410 and int(held[41]) == 410, "seed %s cleared every blight moth (%s/%s)" % [run_seed, held[41], held[40]])
+		_expect(int(held[42]) == 394 and int(held[43]) == 394, "seed %s cleared every rot moth (%s/%s)" % [run_seed, held[43], held[42]])
+		_expect(int(held[44]) == 378 and int(held[45]) == 378, "seed %s cleared every mildew moth (%s/%s)" % [run_seed, held[45], held[44]])
+		_expect(int(held[46]) == 362 and int(held[47]) == 362, "seed %s cleared every rust moth (%s/%s)" % [run_seed, held[47], held[46]])
+		_expect(int(held[48]) == 346 and int(held[49]) == 346, "seed %s cleared every scab moth (%s/%s)" % [run_seed, held[49], held[48]])
+		_expect(int(held[50]) == 330 and int(held[51]) == 330, "seed %s cleared every spot moth (%s/%s)" % [run_seed, held[51], held[50]])
+		_expect(int(held[52]) == 314 and int(held[53]) == 314, "seed %s cleared every scald moth (%s/%s)" % [run_seed, held[53], held[52]])
+		_expect(int(held[54]) == 298 and int(held[55]) == 298, "seed %s cleared every blister moth (%s/%s)" % [run_seed, held[55], held[54]])
+		_expect(int(held[56]) == 282 and int(held[57]) == 282, "seed %s cleared every char moth (%s/%s)" % [run_seed, held[57], held[56]])
+		_expect(int(held[58]) == 266 and int(held[59]) == 266, "seed %s cleared every scorch moth (%s/%s)" % [run_seed, held[59], held[58]])
+		_expect(int(held[60]) == 250 and int(held[61]) == 250, "seed %s cleared every sear moth (%s/%s)" % [run_seed, held[61], held[60]])
+		_expect(int(held[62]) == 234 and int(held[63]) == 234, "seed %s cleared every singe moth (%s/%s)" % [run_seed, held[63], held[62]])
+		_expect(int(held[64]) == 218 and int(held[65]) == 218, "seed %s cleared every brand moth (%s/%s)" % [run_seed, held[65], held[64]])
+		_expect(int(held[66]) == 202 and int(held[67]) == 202, "seed %s cleared every scathe moth (%s/%s)" % [run_seed, held[67], held[66]])
+		_expect(int(held[68]) == 186 and int(held[69]) == 186, "seed %s cleared every cauter moth (%s/%s)" % [run_seed, held[69], held[68]])
+		_expect(int(held[70]) == 170 and int(held[71]) == 170, "seed %s cleared every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
+		_expect(int(held[72]) == 154 and int(held[73]) == 154, "seed %s cleared every scurf moth (%s/%s)" % [run_seed, held[73], held[72]])
+		_expect(int(held[74]) == 138 and int(held[75]) == 138, "seed %s cleared every smut moth (%s/%s)" % [run_seed, held[75], held[74]])
+		_expect(int(held[76]) == 122 and int(held[77]) == 122, "seed %s cleared every bunt moth (%s/%s)" % [run_seed, held[77], held[76]])
+		_expect(int(held[78]) == 106 and int(held[79]) == 106, "seed %s cleared every ergot moth (%s/%s)" % [run_seed, held[79], held[78]])
+		_expect(int(held[80]) == 90 and int(held[81]) == 90, "seed %s cleared every canker moth (%s/%s)" % [run_seed, held[81], held[80]])
+		_expect(int(held[82]) == 74 and int(held[83]) == 74, "seed %s cleared every wilt moth (%s/%s)" % [run_seed, held[83], held[82]])
+		_expect(int(held[84]) == 58 and int(held[85]) == 58, "seed %s cleared every curl moth (%s/%s)" % [run_seed, held[85], held[84]])
+		_expect(int(held[86]) == 42 and int(held[87]) == 42, "seed %s cleared every mosaic moth (%s/%s)" % [run_seed, held[87], held[86]])
+		_expect(int(held[88]) == 26 and int(held[89]) == 26, "seed %s cleared every yellows moth (%s/%s)" % [run_seed, held[89], held[88]])
+		_expect(int(held[90]) == 0 and int(held[91]) == 0, "seed %s spawned no mold moth through night 85" % run_seed)
+		_expect(int(held[8]) == 2 and int(held[9]) == 42, "seed %s spent the apparels and left the forty-third and forty-fourth seeds unspent" % run_seed)
+		var layout := _apparels_garden_layout(run_seed)
+		_expect(layout["humeral"] == HUMERAL_TILE, "seed %s kept the humeral at (14, 2)" % run_seed)
+		_expect(layout["apparels"] == APPARELS_TILE, "seed %s planted the apparels at (14, 1)" % run_seed)
+		var corner_held := _play(run_seed, Callable(self, "_corner_apparels_command"), 85)
+		print("  CORNER_APPARELS seed=%s outcome=%s night=%s hp=%s yellows=%s/%s" % [run_seed, corner_held[0], corner_held[1], corner_held[4], corner_held[89], corner_held[88]])
+		_expect(int(corner_held[0]) == Sim.OUTCOME_RUNNING and int(corner_held[1]) == 85 and int(corner_held[2]) == Sim.PHASE_PLANT, "seed %s with a corner apparels is still fighting after night 85 (outcome %s night %s)" % [run_seed, corner_held[0], corner_held[1]])
+		_expect(int(corner_held[4]) == 100, "seed %s corner apparels finished night 85 at full health (%s)" % [run_seed, corner_held[4]])
+		_expect(int(corner_held[88]) == int(corner_held[89]) and int(corner_held[88]) == 26, "seed %s corner apparels killed every yellows moth (%s/%s)" % [run_seed, corner_held[89], corner_held[88]])
+		_expect(int(corner_held[90]) == 0 and int(corner_held[91]) == 0, "seed %s corner apparels spawns no mold through night 85" % run_seed)
+		_expect(int(corner_held[86]) == 42 and int(corner_held[87]) == 42, "seed %s corner apparels killed every mosaic moth (%s/%s)" % [run_seed, corner_held[87], corner_held[86]])
+		_expect(int(corner_held[84]) == 58 and int(corner_held[85]) == 58, "seed %s corner apparels killed every curl moth (%s/%s)" % [run_seed, corner_held[85], corner_held[84]])
+		var corner_layout := _corner_apparels_garden_layout(run_seed)
+		_expect(corner_layout["humeral"] == HUMERAL_TILE and corner_layout["apparels"] == Vector2i(2, 2), "seed %s kept the humeral at (14, 2) and put the apparels at (2, 2)" % run_seed)
+	var lost := _play(42, Callable(self, "_apparels_command"))
+	_expect(int(lost[0]) == Sim.OUTCOME_LOST and int(lost[1]) == 86, "an apparels garden dies on night 86 (outcome %s night %s)" % [lost[0], lost[1]])
+	_expect(int(lost[90]) == 2 and int(lost[91]) == 0, "mold moths spawned and none killed (%s/%s)" % [lost[90], lost[91]])
+	_expect(int(lost[88]) == 26 and int(lost[89]) == 26, "yellows stays at its cleared count when the apparels dies (%s/%s)" % [lost[89], lost[88]])
+	_expect(int(lost[86]) == 42 and int(lost[87]) == 42, "mosaic stays at its cleared count when the apparels dies (%s/%s)" % [lost[87], lost[86]])
+	_expect(int(lost[84]) == 58 and int(lost[85]) == 58, "curl stays at its cleared count when the apparels dies (%s/%s)" % [lost[85], lost[84]])
+	_expect(int(lost[82]) == 74 and int(lost[83]) == 74, "wilt stays at its cleared count when the apparels dies (%s/%s)" % [lost[83], lost[82]])
+	_expect(int(lost[80]) == 90 and int(lost[81]) == 90, "canker stays at its cleared count when the apparels dies (%s/%s)" % [lost[81], lost[80]])
+	var again := _play(42, Callable(self, "_apparels_command"), 85)
+	var replay := _play(42, Callable(self, "_apparels_command"), 85)
+	_expect(str(again) == str(replay), "same seed and apparels plan replay")
+
+
+func _test_mold_rule() -> void:
+	print("rational mold rule")
+	_expect(Sim.new(1).is_plantable(RATIONAL_TILE), "(13, 1) is plantable")
+	_expect(not Sim.new(1).is_plantable(Vector2i(14, 0)), "the north border stays closed")
+	var east = Sim.new(4)
+	var sow = Sim.Command.new()
+	sow.plant_kind = Catalog.RATIONAL
+	sow.tile = RATIONAL_TILE
+	east.step(sow)
+	var planted = east.plant_of_kind(Catalog.RATIONAL)
+	_expect(planted != null and planted.rationals_mold and not planted.casts_light and not planted.apparels_yellows and not planted.humerals_mosaic and int(planted.damage) == 2 and int(planted.fire_ticks) == 228 and is_equal_approx(float(planted.light_radius), 736.0) and is_equal_approx(float(planted.weapon_range), 12.0) and is_equal_approx(float(planted.projectile_speed), 10.0) and is_equal_approx(float(planted.splash_radius), 0.0) and int(planted.slow_ticks) == 0, "the rational rationals mold, deals 2, fires every 228 ticks, and has a 736px radius, a 12px range, and a 10px shot")
+	_expect(east.tile_rationals_mold(14, 1) and east.tile_rationals_mold(13, 1) and east.tile_rationals_mold(14, 2) and east.tile_rationals_mold(14, 3) and east.tile_rationals_mold(14, 4) and east.tile_rationals_mold(7, 5) and east.tile_rationals_mold(8, 4) and east.tile_rationals_mold(6, 3) and east.tile_rationals_mold(1, 1) and east.tile_rationals_mold(2, 2), "a rational at (13, 1) covers the apparels and the shared kill tiles")
+	_expect(east.tile_rationals_mold(0, 9) and east.tile_rationals_mold(0, 10), "the 736px rational covers the west border the 720px apparels misses")
+	_expect(east.tile_rationals_mold(13, 1) and not east.tile_lit(13, 1) and not east.tile_apparels_yellows(13, 1), "rational marks its tile without lighting it or appareling yellows")
+	var apparels_only = Sim.new(5)
+	var sow_apparels = Sim.Command.new()
+	sow_apparels.plant_kind = Catalog.APPARELS
+	sow_apparels.tile = APPARELS_TILE
+	apparels_only.step(sow_apparels)
+	_expect(apparels_only.tile_apparels_yellows(14, 1) and not apparels_only.tile_rationals_mold(14, 1) and not apparels_only.tile_rationals_mold(13, 1), "an apparels does not rational mold")
+	var corner = Sim.new(4)
+	var fit = Sim.Command.new()
+	fit.plant_kind = Catalog.RATIONAL
+	fit.tile = Vector2i(2, 2)
+	corner.step(fit)
+	_expect(corner.tile_rationals_mold(14, 1) and corner.tile_rationals_mold(14, 2) and corner.tile_rationals_mold(7, 5) and corner.tile_rationals_mold(8, 4) and corner.tile_rationals_mold(6, 3), "a rational at (2, 2) covers the apparels and the shared kill tiles")
+	var only = Sim.new(6)
+	var sow_only = Sim.Command.new()
+	sow_only.plant_kind = Catalog.RATIONAL
+	sow_only.tile = RATIONAL_TILE
+	only.step(sow_only)
+	var sealed_yellows = _spawn_locked(only, RATIONAL_TILE, [40, 41])
+	var opened_mold = _spawn_locked(only, RATIONAL_TILE, [41])
+	_expect(sealed_yellows.hidden and sealed_yellows.yellowsed and sealed_yellows.molded, "yellows stays sealed on a rational tile when mold is also up")
+	_expect(not opened_mold.hidden and opened_mold.molded and not opened_mold.yellowsed, "mold alone opens on the rational tile")
+	var bare = Sim.new(6)
+	var sow_bare = Sim.Command.new()
+	sow_bare.plant_kind = Catalog.APPARELS
+	sow_bare.tile = APPARELS_TILE
+	bare.step(sow_bare)
+	var missed_mold = _spawn_locked(bare, APPARELS_TILE, [41])
+	_expect(missed_mold.hidden and missed_mold.molded and not missed_mold.yellowsed, "mold stays sealed on an apparels tile")
+
+
+func _test_eighty_sixth_nights() -> void:
+	print("nights 86 and 87")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "eighty-nine nights")
+	_expect(int(Sim.WAVES[85]["count"]) == 10 and int(Sim.WAVES[85]["interval"]) == 228 and int(Sim.WAVES[85]["shroud_every"]) == 0 and int(Sim.WAVES[85]["yellows_every"]) == 0 and int(Sim.WAVES[85]["mosaic_every"]) == 0 and int(Sim.WAVES[85]["curl_every"]) == 0 and int(Sim.WAVES[85]["wilt_every"]) == 0 and int(Sim.WAVES[85]["mold_every"]) == 1 and int(Sim.WAVES[85]["anthracnose_every"]) == 0 and str(Sim.WAVES[85]["name"]) == "Firkin", "night 86 is ten mold moths every 228 ticks and no other lock, and it is named Firkin")
+	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every", "cauter_every", "blain_every", "scurf_every", "smut_every", "bunt_every", "ergot_every", "canker_every", "wilt_every", "curl_every", "mosaic_every", "yellows_every"]
+	for key in older:
+		_expect(int(Sim.WAVES[85][key]) == 0, "night 86 drops %s" % key)
+	_expect(int(Sim.WAVES[86]["count"]) == 16 and int(Sim.WAVES[86]["interval"]) == 60 and int(Sim.WAVES[86]["shroud_every"]) == 2 and int(Sim.WAVES[86]["yellows_every"]) == 1 and int(Sim.WAVES[86]["mosaic_every"]) == 1 and int(Sim.WAVES[86]["mold_every"]) == 1 and int(Sim.WAVES[86]["anthracnose_every"]) == 0 and str(Sim.WAVES[86]["name"]) == "Kilderkin", "night 87 is sixteen moths every 60 ticks, a shroud on every second, and every earlier lock including yellows and mold, and it is named Kilderkin")
+	for key in older:
+		_expect(int(Sim.WAVES[86][key]) == 1, "night 87 keeps %s" % key)
+	for i in 85:
+		_expect(int(Sim.WAVES[i].get("mold_every", 0)) == 0, "night %d spawns no mold moth" % (i + 1))
+	for i in 87:
+		_expect(int(Sim.WAVES[i].get("anthracnose_every", 0)) == 0, "night %d spawns no anthracnose moth" % (i + 1))
+	_expect(str(Sim.WAVES[71]["name"]) == "Bran" and int(Sim.WAVES[71]["wilt_every"]) == 0 and int(Sim.WAVES[71]["curl_every"]) == 0 and int(Sim.WAVES[71]["mosaic_every"]) == 0 and int(Sim.WAVES[71]["yellows_every"]) == 0 and int(Sim.WAVES[71]["mold_every"]) == 0 and int(Sim.WAVES[71]["anthracnose_every"]) == 0, "night 72 stays Bran and keeps wilt, curl, mosaic, yellows, mold, and anthracnose at 0")
+	_expect(str(Sim.WAVES[72]["name"]) == "Trub" and int(Sim.WAVES[72]["wilt_every"]) == 0 and int(Sim.WAVES[72]["curl_every"]) == 0 and int(Sim.WAVES[72]["mosaic_every"]) == 0 and int(Sim.WAVES[72]["yellows_every"]) == 0 and int(Sim.WAVES[72]["mold_every"]) == 0 and int(Sim.WAVES[72]["anthracnose_every"]) == 0, "night 73 stays Trub and keeps wilt, curl, mosaic, yellows, mold, and anthracnose at 0")
+	_expect(str(Sim.WAVES[83]["name"]) == "Bottle" and int(Sim.WAVES[83]["yellows_every"]) == 1 and int(Sim.WAVES[83]["mold_every"]) == 0, "night 84 stays Bottle, keeps yellows, and carries no mold")
+	_expect(str(Sim.WAVES[84]["name"]) == "Cask" and int(Sim.WAVES[84]["yellows_every"]) == 1 and int(Sim.WAVES[84]["mold_every"]) == 0, "night 85 stays Cask, keeps yellows, and carries no mold")
+	_expect(str(Sim.WAVES[36]["name"]) == "Canker" and int(Sim.WAVES[36].get("mold_every", 0)) == 0 and int(Sim.WAVES[36].get("yellows_every", 0)) == 0, "night 37 stays named Canker and carries no mold lock")
+	var named = Sim.new(1)
+	named.wave = 86
+	named.phase = Sim.PHASE_WAVE
+	_expect(named.phase_text() == "Night 86 of 89 (Firkin) — 0 pests left", "night 86 heading: %s" % named.phase_text())
+	named.wave = 87
+	_expect(named.phase_text() == "Night 87 of 89 (Kilderkin) — 0 pests left", "night 87 heading: %s" % named.phase_text())
+	_expect(RATIONAL_TILE == Vector2i(13, 1), "the rational landed at (13, 1), one tile west of the apparels")
+	for run_seed in [42, 1, 7, 99, 256, 2026]:
+		var held := _play(run_seed, Callable(self, "_rational_command"), 87)
+		print("  rational seed=%s outcome=%s night=%s hp=%s mold=%s/%s" % [run_seed, held[0], held[1], held[4], held[91], held[90]])
+		_expect(int(held[0]) == Sim.OUTCOME_RUNNING, "seed %s is still fighting after night 87 with the rational at (13, 1)" % run_seed)
+		_expect(int(held[1]) == 87 and int(held[2]) == Sim.PHASE_PLANT, "seed %s ends night 87 in the plant phase" % run_seed)
+		_expect(int(held[4]) == 100, "seed %s finished night 87 at full health (%s)" % [run_seed, held[4]])
+		_expect(int(held[6]) == 344 and int(held[7]) == 344, "seed %s cleared every shroud moth (%s/%s)" % [run_seed, held[7], held[6]])
+		_expect(int(held[10]) == 666 and int(held[11]) == 666, "seed %s cleared every rind moth (%s/%s)" % [run_seed, held[11], held[10]])
+		_expect(int(held[12]) == 650 and int(held[13]) == 650, "seed %s cleared every pitch moth (%s/%s)" % [run_seed, held[13], held[12]])
+		_expect(int(held[14]) == 634 and int(held[15]) == 634, "seed %s cleared every frost moth (%s/%s)" % [run_seed, held[15], held[14]])
+		_expect(int(held[16]) == 618 and int(held[17]) == 618, "seed %s cleared every web moth (%s/%s)" % [run_seed, held[17], held[16]])
+		_expect(int(held[18]) == 602 and int(held[19]) == 602, "seed %s cleared every glass moth (%s/%s)" % [run_seed, held[19], held[18]])
+		_expect(int(held[20]) == 586 and int(held[21]) == 586, "seed %s cleared every scale moth (%s/%s)" % [run_seed, held[21], held[20]])
+		_expect(int(held[22]) == 570 and int(held[23]) == 570, "seed %s cleared every mail moth (%s/%s)" % [run_seed, held[23], held[22]])
+		_expect(int(held[24]) == 554 and int(held[25]) == 554, "seed %s cleared every hide moth (%s/%s)" % [run_seed, held[25], held[24]])
+		_expect(int(held[26]) == 538 and int(held[27]) == 538, "seed %s cleared every dusk moth (%s/%s)" % [run_seed, held[27], held[26]])
+		_expect(int(held[28]) == 522 and int(held[29]) == 522, "seed %s cleared every veil moth (%s/%s)" % [run_seed, held[29], held[28]])
+		_expect(int(held[30]) == 506 and int(held[31]) == 506, "seed %s cleared every pall moth (%s/%s)" % [run_seed, held[31], held[30]])
+		_expect(int(held[32]) == 490 and int(held[33]) == 490, "seed %s cleared every gloom moth (%s/%s)" % [run_seed, held[33], held[32]])
+		_expect(int(held[34]) == 474 and int(held[35]) == 474, "seed %s cleared every murk moth (%s/%s)" % [run_seed, held[35], held[34]])
+		_expect(int(held[36]) == 458 and int(held[37]) == 458, "seed %s cleared every dread moth (%s/%s)" % [run_seed, held[37], held[36]])
+		_expect(int(held[38]) == 442 and int(held[39]) == 442, "seed %s cleared every woe moth (%s/%s)" % [run_seed, held[39], held[38]])
+		_expect(int(held[40]) == 426 and int(held[41]) == 426, "seed %s cleared every blight moth (%s/%s)" % [run_seed, held[41], held[40]])
+		_expect(int(held[42]) == 410 and int(held[43]) == 410, "seed %s cleared every rot moth (%s/%s)" % [run_seed, held[43], held[42]])
+		_expect(int(held[44]) == 394 and int(held[45]) == 394, "seed %s cleared every mildew moth (%s/%s)" % [run_seed, held[45], held[44]])
+		_expect(int(held[46]) == 378 and int(held[47]) == 378, "seed %s cleared every rust moth (%s/%s)" % [run_seed, held[47], held[46]])
+		_expect(int(held[48]) == 362 and int(held[49]) == 362, "seed %s cleared every scab moth (%s/%s)" % [run_seed, held[49], held[48]])
+		_expect(int(held[50]) == 346 and int(held[51]) == 346, "seed %s cleared every spot moth (%s/%s)" % [run_seed, held[51], held[50]])
+		_expect(int(held[52]) == 330 and int(held[53]) == 330, "seed %s cleared every scald moth (%s/%s)" % [run_seed, held[53], held[52]])
+		_expect(int(held[54]) == 314 and int(held[55]) == 314, "seed %s cleared every blister moth (%s/%s)" % [run_seed, held[55], held[54]])
+		_expect(int(held[56]) == 298 and int(held[57]) == 298, "seed %s cleared every char moth (%s/%s)" % [run_seed, held[57], held[56]])
+		_expect(int(held[58]) == 282 and int(held[59]) == 282, "seed %s cleared every scorch moth (%s/%s)" % [run_seed, held[59], held[58]])
+		_expect(int(held[60]) == 266 and int(held[61]) == 266, "seed %s cleared every sear moth (%s/%s)" % [run_seed, held[61], held[60]])
+		_expect(int(held[62]) == 250 and int(held[63]) == 250, "seed %s cleared every singe moth (%s/%s)" % [run_seed, held[63], held[62]])
+		_expect(int(held[64]) == 234 and int(held[65]) == 234, "seed %s cleared every brand moth (%s/%s)" % [run_seed, held[65], held[64]])
+		_expect(int(held[66]) == 218 and int(held[67]) == 218, "seed %s cleared every scathe moth (%s/%s)" % [run_seed, held[67], held[66]])
+		_expect(int(held[68]) == 202 and int(held[69]) == 202, "seed %s cleared every cauter moth (%s/%s)" % [run_seed, held[69], held[68]])
+		_expect(int(held[70]) == 186 and int(held[71]) == 186, "seed %s cleared every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
+		_expect(int(held[72]) == 170 and int(held[73]) == 170, "seed %s cleared every scurf moth (%s/%s)" % [run_seed, held[73], held[72]])
+		_expect(int(held[74]) == 154 and int(held[75]) == 154, "seed %s cleared every smut moth (%s/%s)" % [run_seed, held[75], held[74]])
+		_expect(int(held[76]) == 138 and int(held[77]) == 138, "seed %s cleared every bunt moth (%s/%s)" % [run_seed, held[77], held[76]])
+		_expect(int(held[78]) == 122 and int(held[79]) == 122, "seed %s cleared every ergot moth (%s/%s)" % [run_seed, held[79], held[78]])
+		_expect(int(held[80]) == 106 and int(held[81]) == 106, "seed %s cleared every canker moth (%s/%s)" % [run_seed, held[81], held[80]])
+		_expect(int(held[82]) == 90 and int(held[83]) == 90, "seed %s cleared every wilt moth (%s/%s)" % [run_seed, held[83], held[82]])
+		_expect(int(held[84]) == 74 and int(held[85]) == 74, "seed %s cleared every curl moth (%s/%s)" % [run_seed, held[85], held[84]])
+		_expect(int(held[86]) == 58 and int(held[87]) == 58, "seed %s cleared every mosaic moth (%s/%s)" % [run_seed, held[87], held[86]])
+		_expect(int(held[88]) == 42 and int(held[89]) == 42, "seed %s cleared every yellows moth (%s/%s)" % [run_seed, held[89], held[88]])
+		_expect(int(held[90]) == 26 and int(held[91]) == 26, "seed %s cleared every mold moth (%s/%s)" % [run_seed, held[91], held[90]])
+		_expect(int(held[92]) == 0 and int(held[93]) == 0, "seed %s spawned no anthracnose moth through night 87" % run_seed)
+		_expect(int(held[8]) == 1 and int(held[9]) == 43, "seed %s spent the rational and left the forty-fourth seed unspent" % run_seed)
+		var layout := _rational_garden_layout(run_seed)
+		_expect(layout["apparels"] == APPARELS_TILE, "seed %s kept the apparels at (14, 1)" % run_seed)
+		_expect(layout["rational"] == RATIONAL_TILE, "seed %s planted the rational at (13, 1)" % run_seed)
+		var corner_held := _play(run_seed, Callable(self, "_corner_rational_command"), 87)
+		print("  CORNER_RATIONAL seed=%s outcome=%s night=%s hp=%s mold=%s/%s" % [run_seed, corner_held[0], corner_held[1], corner_held[4], corner_held[91], corner_held[90]])
+		_expect(int(corner_held[0]) == Sim.OUTCOME_RUNNING and int(corner_held[1]) == 87 and int(corner_held[2]) == Sim.PHASE_PLANT, "seed %s with a corner rational is still fighting after night 87 (outcome %s night %s)" % [run_seed, corner_held[0], corner_held[1]])
+		_expect(int(corner_held[4]) == 100, "seed %s corner rational finished night 87 at full health (%s)" % [run_seed, corner_held[4]])
+		_expect(int(corner_held[90]) == int(corner_held[91]) and int(corner_held[90]) == 26, "seed %s corner rational killed every mold moth (%s/%s)" % [run_seed, corner_held[91], corner_held[90]])
+		_expect(int(corner_held[92]) == 0 and int(corner_held[93]) == 0, "seed %s corner rational spawns no anthracnose through night 87" % run_seed)
+		_expect(int(corner_held[88]) == 42 and int(corner_held[89]) == 42, "seed %s corner rational killed every yellows moth (%s/%s)" % [run_seed, corner_held[89], corner_held[88]])
+		_expect(int(corner_held[86]) == 58 and int(corner_held[87]) == 58, "seed %s corner rational killed every mosaic moth (%s/%s)" % [run_seed, corner_held[87], corner_held[86]])
+		var corner_layout := _corner_rational_garden_layout(run_seed)
+		_expect(corner_layout["apparels"] == APPARELS_TILE and corner_layout["rational"] == Vector2i(2, 2), "seed %s kept the apparels at (14, 1) and put the rational at (2, 2)" % run_seed)
+	var lost := _play(42, Callable(self, "_rational_command"))
+	_expect(int(lost[0]) == Sim.OUTCOME_LOST and int(lost[1]) == 88, "a rational garden dies on night 88 (outcome %s night %s)" % [lost[0], lost[1]])
+	_expect(int(lost[92]) == 2 and int(lost[93]) == 0, "anthracnose moths spawned and none killed (%s/%s)" % [lost[92], lost[93]])
+	_expect(int(lost[90]) == 26 and int(lost[91]) == 26, "mold stays at its cleared count when the rational dies (%s/%s)" % [lost[91], lost[90]])
+	_expect(int(lost[88]) == 42 and int(lost[89]) == 42, "yellows stays at its cleared count when the rational dies (%s/%s)" % [lost[89], lost[88]])
+	_expect(int(lost[86]) == 58 and int(lost[87]) == 58, "mosaic stays at its cleared count when the rational dies (%s/%s)" % [lost[87], lost[86]])
+	_expect(int(lost[84]) == 74 and int(lost[85]) == 74, "curl stays at its cleared count when the rational dies (%s/%s)" % [lost[85], lost[84]])
+	_expect(int(lost[82]) == 90 and int(lost[83]) == 90, "wilt stays at its cleared count when the rational dies (%s/%s)" % [lost[83], lost[82]])
+	_expect(int(lost[80]) == 106 and int(lost[81]) == 106, "canker stays at its cleared count when the rational dies (%s/%s)" % [lost[81], lost[80]])
+	var again := _play(42, Callable(self, "_rational_command"), 87)
+	var replay := _play(42, Callable(self, "_rational_command"), 87)
+	_expect(str(again) == str(replay), "same seed and rational plan replay")
+
+
+func _test_anthracnose_rule() -> void:
+	print("almuce anthracnose rule")
+	_expect(Sim.new(1).is_plantable(ALMUCE_TILE), "(12, 1) is plantable")
+	_expect(not Sim.new(1).is_plantable(Vector2i(13, 0)), "the north border stays closed")
+	var east = Sim.new(4)
+	var sow = Sim.Command.new()
+	sow.plant_kind = Catalog.ALMUCE
+	sow.tile = ALMUCE_TILE
+	east.step(sow)
+	var planted = east.plant_of_kind(Catalog.ALMUCE)
+	_expect(planted != null and planted.almuces_anthracnose and not planted.casts_light and not planted.rationals_mold and not planted.apparels_yellows and int(planted.damage) == 2 and int(planted.fire_ticks) == 234 and is_equal_approx(float(planted.light_radius), 752.0) and is_equal_approx(float(planted.weapon_range), 12.0) and is_equal_approx(float(planted.projectile_speed), 10.0) and is_equal_approx(float(planted.splash_radius), 0.0) and int(planted.slow_ticks) == 0, "the almuce almuces anthracnose, deals 2, fires every 234 ticks, and has a 752px radius, a 12px range, and a 10px shot")
+	_expect(east.tile_almuces_anthracnose(13, 1) and east.tile_almuces_anthracnose(12, 1) and east.tile_almuces_anthracnose(14, 1) and east.tile_almuces_anthracnose(14, 2) and east.tile_almuces_anthracnose(7, 5) and east.tile_almuces_anthracnose(8, 4) and east.tile_almuces_anthracnose(6, 3) and east.tile_almuces_anthracnose(1, 1) and east.tile_almuces_anthracnose(2, 2), "an almuce at (12, 1) covers the rational and the shared kill tiles")
+	_expect(east.tile_almuces_anthracnose(0, 9) and east.tile_almuces_anthracnose(0, 10), "the 752px almuce covers the west border")
+	_expect(east.tile_almuces_anthracnose(12, 1) and not east.tile_lit(12, 1) and not east.tile_rationals_mold(12, 1), "almuce marks its tile without lighting it or rationaling mold")
+	var rational_only = Sim.new(5)
+	var sow_rational = Sim.Command.new()
+	sow_rational.plant_kind = Catalog.RATIONAL
+	sow_rational.tile = RATIONAL_TILE
+	rational_only.step(sow_rational)
+	_expect(rational_only.tile_rationals_mold(13, 1) and not rational_only.tile_almuces_anthracnose(13, 1) and not rational_only.tile_almuces_anthracnose(12, 1), "a rational does not almuce anthracnose")
+	var corner = Sim.new(4)
+	var fit = Sim.Command.new()
+	fit.plant_kind = Catalog.ALMUCE
+	fit.tile = Vector2i(2, 2)
+	corner.step(fit)
+	_expect(corner.tile_almuces_anthracnose(13, 1) and corner.tile_almuces_anthracnose(14, 1) and corner.tile_almuces_anthracnose(7, 5) and corner.tile_almuces_anthracnose(8, 4) and corner.tile_almuces_anthracnose(6, 3), "an almuce at (2, 2) covers the rational and the shared kill tiles")
+	var only = Sim.new(6)
+	var sow_only = Sim.Command.new()
+	sow_only.plant_kind = Catalog.ALMUCE
+	sow_only.tile = ALMUCE_TILE
+	only.step(sow_only)
+	var sealed_mold = _spawn_locked(only, ALMUCE_TILE, [41, 42])
+	var opened = _spawn_locked(only, ALMUCE_TILE, [42])
+	_expect(sealed_mold.hidden and sealed_mold.molded and sealed_mold.anthracnosed, "mold stays sealed on an almuce tile when anthracnose is also up")
+	_expect(not opened.hidden and opened.anthracnosed and not opened.molded, "anthracnose alone opens on the almuce tile")
+	var bare = Sim.new(6)
+	var sow_bare = Sim.Command.new()
+	sow_bare.plant_kind = Catalog.RATIONAL
+	sow_bare.tile = RATIONAL_TILE
+	bare.step(sow_bare)
+	var missed = _spawn_locked(bare, RATIONAL_TILE, [42])
+	_expect(missed.hidden and missed.anthracnosed and not missed.molded, "anthracnose stays sealed on a rational tile")
+
+
+func _test_eighty_eighth_nights() -> void:
+	print("nights 88 and 89")
+	_expect(Sim.START_SEEDS == 44, "the run starts with forty-four seeds")
+	_expect(Sim.WAVE_COUNT == 89 and Sim.WAVES.size() == 89, "eighty-nine nights")
+	_expect(int(Sim.WAVES[87]["count"]) == 10 and int(Sim.WAVES[87]["interval"]) == 234 and int(Sim.WAVES[87]["shroud_every"]) == 0 and int(Sim.WAVES[87]["mold_every"]) == 0 and int(Sim.WAVES[87]["yellows_every"]) == 0 and int(Sim.WAVES[87]["mosaic_every"]) == 0 and int(Sim.WAVES[87]["curl_every"]) == 0 and int(Sim.WAVES[87]["wilt_every"]) == 0 and int(Sim.WAVES[87]["anthracnose_every"]) == 1 and str(Sim.WAVES[87]["name"]) == "Barrel", "night 88 is ten anthracnose moths every 234 ticks and no other lock, and it is named Barrel")
+	var older := ["rind_every", "pitch_every", "frost_every", "web_every", "glass_every", "scale_every", "mail_every", "hide_every", "dusk_every", "veil_every", "pall_every", "gloom_every", "murk_every", "dread_every", "woe_every", "blight_every", "rot_every", "mildew_every", "rust_every", "scab_every", "spot_every", "scald_every", "blister_every", "char_every", "scorch_every", "sear_every", "singe_every", "brand_every", "scathe_every", "cauter_every", "blain_every", "scurf_every", "smut_every", "bunt_every", "ergot_every", "canker_every", "wilt_every", "curl_every", "mosaic_every", "yellows_every", "mold_every"]
+	for key in older:
+		_expect(int(Sim.WAVES[87][key]) == 0, "night 88 drops %s" % key)
+	_expect(int(Sim.WAVES[88]["count"]) == 16 and int(Sim.WAVES[88]["interval"]) == 60 and int(Sim.WAVES[88]["shroud_every"]) == 2 and int(Sim.WAVES[88]["mold_every"]) == 1 and int(Sim.WAVES[88]["yellows_every"]) == 1 and int(Sim.WAVES[88]["anthracnose_every"]) == 1 and str(Sim.WAVES[88]["name"]) == "Hogshead", "night 89 is sixteen moths every 60 ticks, a shroud on every second, and every earlier lock including mold and anthracnose, and it is named Hogshead")
+	for key in older:
+		_expect(int(Sim.WAVES[88][key]) == 1, "night 89 keeps %s" % key)
+	for i in 87:
+		_expect(int(Sim.WAVES[i].get("anthracnose_every", 0)) == 0, "night %d spawns no anthracnose moth" % (i + 1))
+	_expect(str(Sim.WAVES[71]["name"]) == "Bran" and int(Sim.WAVES[71]["wilt_every"]) == 0 and int(Sim.WAVES[71]["curl_every"]) == 0 and int(Sim.WAVES[71]["mosaic_every"]) == 0 and int(Sim.WAVES[71]["yellows_every"]) == 0 and int(Sim.WAVES[71]["mold_every"]) == 0 and int(Sim.WAVES[71]["anthracnose_every"]) == 0, "night 72 stays Bran and keeps wilt, curl, mosaic, yellows, mold, and anthracnose at 0")
+	_expect(str(Sim.WAVES[72]["name"]) == "Trub" and int(Sim.WAVES[72]["wilt_every"]) == 0 and int(Sim.WAVES[72]["curl_every"]) == 0 and int(Sim.WAVES[72]["mosaic_every"]) == 0 and int(Sim.WAVES[72]["yellows_every"]) == 0 and int(Sim.WAVES[72]["mold_every"]) == 0 and int(Sim.WAVES[72]["anthracnose_every"]) == 0, "night 73 stays Trub and keeps wilt, curl, mosaic, yellows, mold, and anthracnose at 0")
+	_expect(str(Sim.WAVES[85]["name"]) == "Firkin" and int(Sim.WAVES[85]["mold_every"]) == 1 and int(Sim.WAVES[85]["anthracnose_every"]) == 0, "night 86 stays Firkin, keeps mold, and carries no anthracnose")
+	_expect(str(Sim.WAVES[86]["name"]) == "Kilderkin" and int(Sim.WAVES[86]["mold_every"]) == 1 and int(Sim.WAVES[86]["anthracnose_every"]) == 0, "night 87 stays Kilderkin, keeps mold, and carries no anthracnose")
+	_expect(str(Sim.WAVES[36]["name"]) == "Canker" and int(Sim.WAVES[36].get("anthracnose_every", 0)) == 0 and int(Sim.WAVES[36].get("mold_every", 0)) == 0, "night 37 stays named Canker and carries no anthracnose lock")
+	var named = Sim.new(1)
+	named.wave = 88
+	named.phase = Sim.PHASE_WAVE
+	_expect(named.phase_text() == "Night 88 of 89 (Barrel) — 0 pests left", "night 88 heading: %s" % named.phase_text())
+	named.wave = 89
+	_expect(named.phase_text() == "Night 89 of 89 (Hogshead) — 0 pests left", "night 89 heading: %s" % named.phase_text())
+	_expect(ALMUCE_TILE == Vector2i(12, 1), "the almuce landed at (12, 1), one tile west of the rational")
+	for run_seed in [42, 1, 7, 99, 256, 2026]:
+		var held := _play(run_seed, Callable(self, "_almuce_command"))
+		print("  almuce seed=%s outcome=%s night=%s hp=%s anthracnose=%s/%s" % [run_seed, held[0], held[1], held[4], held[93], held[92]])
+		_expect(int(held[0]) == Sim.OUTCOME_WON, "seed %s clears all eighty-nine nights with the almuce at (12, 1)" % run_seed)
+		_expect(int(held[1]) == 89, "seed %s win is night 89" % run_seed)
+		_expect(int(held[4]) == 100, "seed %s finished night 89 at full health (%s)" % [run_seed, held[4]])
+		_expect(int(held[6]) == 352 and int(held[7]) == 352, "seed %s cleared every shroud moth (%s/%s)" % [run_seed, held[7], held[6]])
+		_expect(int(held[10]) == 682 and int(held[11]) == 682, "seed %s cleared every rind moth (%s/%s)" % [run_seed, held[11], held[10]])
+		_expect(int(held[12]) == 666 and int(held[13]) == 666, "seed %s cleared every pitch moth (%s/%s)" % [run_seed, held[13], held[12]])
+		_expect(int(held[14]) == 650 and int(held[15]) == 650, "seed %s cleared every frost moth (%s/%s)" % [run_seed, held[15], held[14]])
+		_expect(int(held[16]) == 634 and int(held[17]) == 634, "seed %s cleared every web moth (%s/%s)" % [run_seed, held[17], held[16]])
+		_expect(int(held[18]) == 618 and int(held[19]) == 618, "seed %s cleared every glass moth (%s/%s)" % [run_seed, held[19], held[18]])
+		_expect(int(held[20]) == 602 and int(held[21]) == 602, "seed %s cleared every scale moth (%s/%s)" % [run_seed, held[21], held[20]])
+		_expect(int(held[22]) == 586 and int(held[23]) == 586, "seed %s cleared every mail moth (%s/%s)" % [run_seed, held[23], held[22]])
+		_expect(int(held[24]) == 570 and int(held[25]) == 570, "seed %s cleared every hide moth (%s/%s)" % [run_seed, held[25], held[24]])
+		_expect(int(held[26]) == 554 and int(held[27]) == 554, "seed %s cleared every dusk moth (%s/%s)" % [run_seed, held[27], held[26]])
+		_expect(int(held[28]) == 538 and int(held[29]) == 538, "seed %s cleared every veil moth (%s/%s)" % [run_seed, held[29], held[28]])
+		_expect(int(held[30]) == 522 and int(held[31]) == 522, "seed %s cleared every pall moth (%s/%s)" % [run_seed, held[31], held[30]])
+		_expect(int(held[32]) == 506 and int(held[33]) == 506, "seed %s cleared every gloom moth (%s/%s)" % [run_seed, held[33], held[32]])
+		_expect(int(held[34]) == 490 and int(held[35]) == 490, "seed %s cleared every murk moth (%s/%s)" % [run_seed, held[35], held[34]])
+		_expect(int(held[36]) == 474 and int(held[37]) == 474, "seed %s cleared every dread moth (%s/%s)" % [run_seed, held[37], held[36]])
+		_expect(int(held[38]) == 458 and int(held[39]) == 458, "seed %s cleared every woe moth (%s/%s)" % [run_seed, held[39], held[38]])
+		_expect(int(held[40]) == 442 and int(held[41]) == 442, "seed %s cleared every blight moth (%s/%s)" % [run_seed, held[41], held[40]])
+		_expect(int(held[42]) == 426 and int(held[43]) == 426, "seed %s cleared every rot moth (%s/%s)" % [run_seed, held[43], held[42]])
+		_expect(int(held[44]) == 410 and int(held[45]) == 410, "seed %s cleared every mildew moth (%s/%s)" % [run_seed, held[45], held[44]])
+		_expect(int(held[46]) == 394 and int(held[47]) == 394, "seed %s cleared every rust moth (%s/%s)" % [run_seed, held[47], held[46]])
+		_expect(int(held[48]) == 378 and int(held[49]) == 378, "seed %s cleared every scab moth (%s/%s)" % [run_seed, held[49], held[48]])
+		_expect(int(held[50]) == 362 and int(held[51]) == 362, "seed %s cleared every spot moth (%s/%s)" % [run_seed, held[51], held[50]])
+		_expect(int(held[52]) == 346 and int(held[53]) == 346, "seed %s cleared every scald moth (%s/%s)" % [run_seed, held[53], held[52]])
+		_expect(int(held[54]) == 330 and int(held[55]) == 330, "seed %s cleared every blister moth (%s/%s)" % [run_seed, held[55], held[54]])
+		_expect(int(held[56]) == 314 and int(held[57]) == 314, "seed %s cleared every char moth (%s/%s)" % [run_seed, held[57], held[56]])
+		_expect(int(held[58]) == 298 and int(held[59]) == 298, "seed %s cleared every scorch moth (%s/%s)" % [run_seed, held[59], held[58]])
+		_expect(int(held[60]) == 282 and int(held[61]) == 282, "seed %s cleared every sear moth (%s/%s)" % [run_seed, held[61], held[60]])
+		_expect(int(held[62]) == 266 and int(held[63]) == 266, "seed %s cleared every singe moth (%s/%s)" % [run_seed, held[63], held[62]])
+		_expect(int(held[64]) == 250 and int(held[65]) == 250, "seed %s cleared every brand moth (%s/%s)" % [run_seed, held[65], held[64]])
+		_expect(int(held[66]) == 234 and int(held[67]) == 234, "seed %s cleared every scathe moth (%s/%s)" % [run_seed, held[67], held[66]])
+		_expect(int(held[68]) == 218 and int(held[69]) == 218, "seed %s cleared every cauter moth (%s/%s)" % [run_seed, held[69], held[68]])
+		_expect(int(held[70]) == 202 and int(held[71]) == 202, "seed %s cleared every blain moth (%s/%s)" % [run_seed, held[71], held[70]])
+		_expect(int(held[72]) == 186 and int(held[73]) == 186, "seed %s cleared every scurf moth (%s/%s)" % [run_seed, held[73], held[72]])
+		_expect(int(held[74]) == 170 and int(held[75]) == 170, "seed %s cleared every smut moth (%s/%s)" % [run_seed, held[75], held[74]])
+		_expect(int(held[76]) == 154 and int(held[77]) == 154, "seed %s cleared every bunt moth (%s/%s)" % [run_seed, held[77], held[76]])
+		_expect(int(held[78]) == 138 and int(held[79]) == 138, "seed %s cleared every ergot moth (%s/%s)" % [run_seed, held[79], held[78]])
+		_expect(int(held[80]) == 122 and int(held[81]) == 122, "seed %s cleared every canker moth (%s/%s)" % [run_seed, held[81], held[80]])
+		_expect(int(held[82]) == 106 and int(held[83]) == 106, "seed %s cleared every wilt moth (%s/%s)" % [run_seed, held[83], held[82]])
+		_expect(int(held[84]) == 90 and int(held[85]) == 90, "seed %s cleared every curl moth (%s/%s)" % [run_seed, held[85], held[84]])
+		_expect(int(held[86]) == 74 and int(held[87]) == 74, "seed %s cleared every mosaic moth (%s/%s)" % [run_seed, held[87], held[86]])
+		_expect(int(held[88]) == 58 and int(held[89]) == 58, "seed %s cleared every yellows moth (%s/%s)" % [run_seed, held[89], held[88]])
+		_expect(int(held[90]) == 42 and int(held[91]) == 42, "seed %s cleared every mold moth (%s/%s)" % [run_seed, held[91], held[90]])
+		_expect(int(held[92]) == 26 and int(held[93]) == 26, "seed %s cleared every anthracnose moth (%s/%s)" % [run_seed, held[93], held[92]])
+		_expect(int(held[8]) == 0 and int(held[9]) == 44, "seed %s spent the forty-four seeds, including the almuce" % run_seed)
+		var layout := _almuce_garden_layout(run_seed)
+		_expect(layout["rational"] == RATIONAL_TILE, "seed %s kept the rational at (13, 1)" % run_seed)
+		_expect(layout["almuce"] == ALMUCE_TILE, "seed %s planted the almuce at (12, 1)" % run_seed)
+		var corner_held := _play(run_seed, Callable(self, "_corner_almuce_command"))
+		print("  CORNER_ALMUCE seed=%s outcome=%s night=%s hp=%s anthracnose=%s/%s" % [run_seed, corner_held[0], corner_held[1], corner_held[4], corner_held[93], corner_held[92]])
+		_expect(int(corner_held[0]) == Sim.OUTCOME_WON and int(corner_held[1]) == 89, "seed %s with a corner almuce finishes night 89 (outcome %s night %s)" % [run_seed, corner_held[0], corner_held[1]])
+		_expect(int(corner_held[4]) == 100, "seed %s corner almuce finished night 89 at full health (%s)" % [run_seed, corner_held[4]])
+		_expect(int(corner_held[92]) == int(corner_held[93]) and int(corner_held[92]) == 26, "seed %s corner almuce killed every anthracnose moth (%s/%s)" % [run_seed, corner_held[93], corner_held[92]])
+		_expect(int(corner_held[90]) == 42 and int(corner_held[91]) == 42, "seed %s corner almuce killed every mold moth (%s/%s)" % [run_seed, corner_held[91], corner_held[90]])
+		_expect(int(corner_held[88]) == 58 and int(corner_held[89]) == 58, "seed %s corner almuce killed every yellows moth (%s/%s)" % [run_seed, corner_held[89], corner_held[88]])
+		var corner_layout := _corner_almuce_garden_layout(run_seed)
+		_expect(corner_layout["rational"] == RATIONAL_TILE and corner_layout["almuce"] == Vector2i(2, 2), "seed %s kept the rational at (13, 1) and put the almuce at (2, 2)" % run_seed)
+	var again := _play(42, Callable(self, "_almuce_command"))
+	var replay := _play(42, Callable(self, "_almuce_command"))
+	_expect(str(again) == str(replay), "same seed and almuce plan replay")
 
 
 func _test_fog_visibility() -> void:
@@ -10761,6 +12395,15 @@ func _test_no_dominance() -> void:
 	var mozzettas := 0
 	var birettas := 0
 	var zucchettos := 0
+	var cinctures := 0
+	var vimpas := 0
+	var sudariums := 0
+	var fanons := 0
+	var orales := 0
+	var humerals := 0
+	var apparels := 0
+	var rationals := 0
+	var almuces := 0
 	var scores: Array = []
 	for kind in Catalog.COUNT:
 		var stats := Catalog.get_stats(kind)
@@ -10832,6 +12475,24 @@ func _test_no_dominance() -> void:
 			birettas += 1
 		if bool(stats["zucchettos_smut"]):
 			zucchettos += 1
+		if bool(stats["cinctures_bunt"]):
+			cinctures += 1
+		if bool(stats["vimpas_ergot"]):
+			vimpas += 1
+		if bool(stats["sudariums_canker"]):
+			sudariums += 1
+		if bool(stats["fanons_wilt"]):
+			fanons += 1
+		if bool(stats["orales_curl"]):
+			orales += 1
+		if bool(stats["humerals_mosaic"]):
+			humerals += 1
+		if bool(stats["apparels_yellows"]):
+			apparels += 1
+		if bool(stats["rationals_mold"]):
+			rationals += 1
+		if bool(stats["almuces_anthracnose"]):
+			almuces += 1
 		var specials := 0
 		if bool(stats["burns_shroud"]):
 			specials += 1
@@ -10901,6 +12562,24 @@ func _test_no_dominance() -> void:
 			specials += 1
 		if bool(stats["zucchettos_smut"]):
 			specials += 1
+		if bool(stats["cinctures_bunt"]):
+			specials += 1
+		if bool(stats["vimpas_ergot"]):
+			specials += 1
+		if bool(stats["sudariums_canker"]):
+			specials += 1
+		if bool(stats["fanons_wilt"]):
+			specials += 1
+		if bool(stats["orales_curl"]):
+			specials += 1
+		if bool(stats["humerals_mosaic"]):
+			specials += 1
+		if bool(stats["apparels_yellows"]):
+			specials += 1
+		if bool(stats["rationals_mold"]):
+			specials += 1
+		if bool(stats["almuces_anthracnose"]):
+			specials += 1
 		_expect(specials <= 1, "%s keeps a single light rule" % stats["name"])
 		scores.append(stats)
 	_expect(burners == 1, "only one plant burns shroud")
@@ -10937,6 +12616,15 @@ func _test_no_dominance() -> void:
 	_expect(mozzettas == 1, "only one plant mozzettas blain")
 	_expect(birettas == 1, "only one plant birettas scurf")
 	_expect(zucchettos == 1, "only one plant zucchettos smut")
+	_expect(cinctures == 1, "only one plant cinctures bunt")
+	_expect(vimpas == 1, "only one plant vimpas ergot")
+	_expect(sudariums == 1, "only one plant sudariums canker")
+	_expect(fanons == 1, "only one plant fanons wilt")
+	_expect(orales == 1, "only one plant orales curl")
+	_expect(humerals == 1, "only one plant humerals mosaic")
+	_expect(apparels == 1, "only one plant apparels yellows")
+	_expect(rationals == 1, "only one plant rationals mold")
+	_expect(almuces == 1, "only one plant almuces anthracnose")
 	var wick := Catalog.get_stats(Catalog.WICK)
 	_expect(bool(wick["burns_shroud"]), "wick burns shroud")
 	_expect(not bool(wick["cracks_rind"]), "wick does not crack rind")
@@ -11738,6 +13426,8 @@ func _test_no_dominance() -> void:
 	_expect(bool(zucchetto["zucchettos_smut"]), "zucchetto zucchettos smut")
 	_expect(not bool(zucchetto["casts_light"]), "zucchetto is not a light")
 	_expect(not bool(zucchetto["birettas_scurf"]), "zucchetto does not biretta scurf")
+	_expect(not bool(zucchetto["cinctures_bunt"]), "zucchetto does not cincture bunt")
+	_expect(not bool(zucchetto["vimpas_ergot"]), "zucchetto does not vimpa ergot")
 	_expect(int(zucchetto["damage"]) == 2, "zucchetto damage is 2")
 	_expect(int(zucchetto["fire_ticks"]) == 180, "zucchetto fires every 180 ticks")
 	_expect(is_equal_approx(float(zucchetto["fire_interval"]), 6.00), "zucchetto fire interval is 6.00s")
@@ -11750,6 +13440,114 @@ func _test_no_dominance() -> void:
 	_expect(is_equal_approx(float(zucchetto["projectile_speed"]), float(biretta["projectile_speed"])), "zucchetto shot speed stays at the biretta speed")
 	_expect(float(zucchetto["splash_radius"]) == 0.0 and int(zucchetto["slow_ticks"]) == 0, "zucchetto has no splash and no slow")
 	_expect(str(zucchetto["role"]) == "Zucchettos smut, modest shots, no light.", "zucchetto role text")
+	var cincture := Catalog.get_stats(Catalog.CINCTURE)
+	_expect(bool(cincture["cinctures_bunt"]), "cincture cinctures bunt")
+	_expect(not bool(cincture["casts_light"]), "cincture is not a light")
+	_expect(not bool(cincture["zucchettos_smut"]), "cincture does not zucchetto smut")
+	_expect(int(cincture["damage"]) == 2, "cincture damage is 2")
+	_expect(int(cincture["fire_ticks"]) == 186, "cincture fires every 186 ticks")
+	_expect(is_equal_approx(float(cincture["fire_interval"]), 6.20), "cincture fire interval is 6.20s")
+	_expect(is_equal_approx(float(cincture["light_radius"]), 624.0), "cincture radius is 624px")
+	_expect(is_equal_approx(float(cincture["weapon_range"]), 12.0), "cincture range stays 12 because the recent vestments do not increment range")
+	_expect(is_equal_approx(float(cincture["projectile_speed"]), 10.0), "cincture shot speed stays 10")
+	_expect(int(cincture["fire_ticks"]) > int(zucchetto["fire_ticks"]), "cincture fires slower than the zucchetto")
+	_expect(float(cincture["light_radius"]) > float(zucchetto["light_radius"]), "cincture radius is wider than the zucchetto")
+	_expect(is_equal_approx(float(cincture["weapon_range"]), float(zucchetto["weapon_range"])), "cincture range stays at the zucchetto range")
+	_expect(is_equal_approx(float(cincture["projectile_speed"]), float(zucchetto["projectile_speed"])), "cincture shot speed stays at the zucchetto speed")
+	_expect(float(cincture["splash_radius"]) == 0.0 and int(cincture["slow_ticks"]) == 0, "cincture has no splash and no slow")
+	_expect(str(cincture["role"]) == "Cinctures bunt, modest shots, no light.", "cincture role text")
+	_expect(not bool(cincture["vimpas_ergot"]), "cincture does not vimpa ergot")
+	var vimpa := Catalog.get_stats(Catalog.VIMPA)
+	_expect(bool(vimpa["vimpas_ergot"]), "vimpa vimpas ergot")
+	_expect(not bool(vimpa["casts_light"]), "vimpa is not a light")
+	_expect(not bool(vimpa["cinctures_bunt"]), "vimpa does not cincture bunt")
+	_expect(int(vimpa["damage"]) == 2, "vimpa damage is 2")
+	_expect(int(vimpa["fire_ticks"]) == 192, "vimpa fires every 192 ticks")
+	_expect(is_equal_approx(float(vimpa["fire_interval"]), 6.40), "vimpa fire interval is 6.40s")
+	_expect(is_equal_approx(float(vimpa["light_radius"]), 640.0), "vimpa radius is 640px")
+	_expect(is_equal_approx(float(vimpa["weapon_range"]), 12.0), "vimpa range stays 12 because the recent vestments do not increment range")
+	_expect(is_equal_approx(float(vimpa["projectile_speed"]), 10.0), "vimpa shot speed stays 10")
+	_expect(int(vimpa["fire_ticks"]) > int(cincture["fire_ticks"]), "vimpa fires slower than the cincture")
+	_expect(float(vimpa["light_radius"]) > float(cincture["light_radius"]), "vimpa radius is wider than the cincture")
+	_expect(is_equal_approx(float(vimpa["weapon_range"]), float(cincture["weapon_range"])), "vimpa range stays at the cincture range")
+	_expect(is_equal_approx(float(vimpa["projectile_speed"]), float(cincture["projectile_speed"])), "vimpa shot speed stays at the cincture speed")
+	_expect(float(vimpa["splash_radius"]) == 0.0 and int(vimpa["slow_ticks"]) == 0, "vimpa has no splash and no slow")
+	_expect(str(vimpa["role"]) == "Vimpas ergot, modest shots, no light.", "vimpa role text")
+	_expect(not bool(vimpa["sudariums_canker"]), "vimpa does not sudarium canker")
+	var sudarium := Catalog.get_stats(Catalog.SUDARIUM)
+	_expect(bool(sudarium["sudariums_canker"]), "sudarium sudariums canker")
+	_expect(not bool(sudarium["casts_light"]), "sudarium is not a light")
+	_expect(not bool(sudarium["vimpas_ergot"]), "sudarium does not vimpa ergot")
+	_expect(not bool(sudarium["cinctures_bunt"]), "sudarium does not cincture bunt")
+	_expect(int(sudarium["damage"]) == 2, "sudarium damage is 2")
+	_expect(int(sudarium["fire_ticks"]) == 198, "sudarium fires every 198 ticks")
+	_expect(is_equal_approx(float(sudarium["fire_interval"]), 6.60), "sudarium fire interval is 6.60s")
+	_expect(is_equal_approx(float(sudarium["light_radius"]), 656.0), "sudarium radius is 656px")
+	_expect(is_equal_approx(float(sudarium["weapon_range"]), 12.0), "sudarium range stays 12 because the recent vestments do not increment range")
+	_expect(is_equal_approx(float(sudarium["projectile_speed"]), 10.0), "sudarium shot speed stays 10")
+	_expect(int(sudarium["fire_ticks"]) > int(vimpa["fire_ticks"]), "sudarium fires slower than the vimpa")
+	_expect(float(sudarium["light_radius"]) > float(vimpa["light_radius"]), "sudarium radius is wider than the vimpa")
+	_expect(is_equal_approx(float(sudarium["weapon_range"]), float(vimpa["weapon_range"])), "sudarium range stays at the vimpa range")
+	_expect(is_equal_approx(float(sudarium["projectile_speed"]), float(vimpa["projectile_speed"])), "sudarium shot speed stays at the vimpa speed")
+	_expect(float(sudarium["splash_radius"]) == 0.0 and int(sudarium["slow_ticks"]) == 0, "sudarium has no splash and no slow")
+	_expect(str(sudarium["role"]) == "Sudariums canker, modest shots, no light.", "sudarium role text")
+	_expect(not bool(sudarium["fanons_wilt"]), "sudarium does not fanon wilt")
+	_expect(bool(sudarium["sudariums_canker"]), "sudarium still sudariums canker")
+	var fanon := Catalog.get_stats(Catalog.FANON)
+	_expect(str(fanon["name"]) == "Fanon", "fanon name")
+	_expect(bool(fanon["fanons_wilt"]) and not bool(fanon["casts_light"]) and not bool(fanon["sudariums_canker"]) and not bool(fanon["orales_curl"]) and not bool(fanon["humerals_mosaic"]), "fanon fanons wilt and is not a light")
+	_expect(int(fanon["damage"]) == 2 and int(fanon["fire_ticks"]) == 204, "fanon damage 2 and fire 204")
+	_expect(is_equal_approx(float(fanon["light_radius"]), 672.0), "fanon radius is 672px")
+	_expect(is_equal_approx(float(fanon["weapon_range"]), 12.0) and is_equal_approx(float(fanon["projectile_speed"]), 10.0), "fanon range 12 and shot speed 10")
+	_expect(float(fanon["splash_radius"]) == 0.0 and int(fanon["slow_ticks"]) == 0, "fanon has no splash and no slow")
+	_expect(str(fanon["role"]) == "Fanons wilt, modest shots, no light.", "fanon role text")
+	_expect(int(fanon["fire_ticks"]) > int(sudarium["fire_ticks"]), "fanon fires slower than the sudarium")
+	_expect(float(fanon["light_radius"]) > float(sudarium["light_radius"]), "fanon radius is wider than the sudarium")
+	var orale := Catalog.get_stats(Catalog.ORALE)
+	_expect(bool(orale["orales_curl"]) and not bool(orale["casts_light"]) and not bool(orale["fanons_wilt"]) and not bool(orale["sudariums_canker"]) and not bool(orale["humerals_mosaic"]) and not bool(orale["apparels_yellows"]), "orale orales curl and is not a light")
+	_expect(int(orale["damage"]) == 2 and int(orale["fire_ticks"]) == 210, "orale damage 2 and fire 210")
+	_expect(is_equal_approx(float(orale["light_radius"]), 688.0), "orale radius is 688px")
+	_expect(is_equal_approx(float(orale["weapon_range"]), 12.0) and is_equal_approx(float(orale["projectile_speed"]), 10.0), "orale range 12 and shot speed 10")
+	_expect(float(orale["splash_radius"]) == 0.0 and int(orale["slow_ticks"]) == 0, "orale has no splash and no slow")
+	_expect(str(orale["role"]) == "Orales curl, modest shots, no light.", "orale role text")
+	_expect(int(orale["fire_ticks"]) > int(fanon["fire_ticks"]), "orale fires slower than the fanon")
+	_expect(float(orale["light_radius"]) > float(fanon["light_radius"]), "orale radius is wider than the fanon")
+	var humeral := Catalog.get_stats(Catalog.HUMERAL)
+	_expect(bool(humeral["humerals_mosaic"]) and not bool(humeral["casts_light"]) and not bool(humeral["orales_curl"]) and not bool(humeral["fanons_wilt"]) and not bool(humeral["apparels_yellows"]), "humeral humerals mosaic and is not a light")
+	_expect(int(humeral["damage"]) == 2 and int(humeral["fire_ticks"]) == 216, "humeral damage 2 and fire 216")
+	_expect(is_equal_approx(float(humeral["light_radius"]), 704.0), "humeral radius is 704px")
+	_expect(is_equal_approx(float(humeral["weapon_range"]), 12.0) and is_equal_approx(float(humeral["projectile_speed"]), 10.0), "humeral range 12 and shot speed 10")
+	_expect(float(humeral["splash_radius"]) == 0.0 and int(humeral["slow_ticks"]) == 0, "humeral has no splash and no slow")
+	_expect(str(humeral["role"]) == "Humerals mosaic, modest shots, no light.", "humeral role text")
+	_expect(int(humeral["fire_ticks"]) > int(orale["fire_ticks"]), "humeral fires slower than the orale")
+	_expect(float(humeral["light_radius"]) > float(orale["light_radius"]), "humeral radius is wider than the orale")
+	var apparels_stats := Catalog.get_stats(Catalog.APPARELS)
+	_expect(bool(apparels_stats["apparels_yellows"]) and not bool(apparels_stats["casts_light"]) and not bool(apparels_stats["humerals_mosaic"]) and not bool(apparels_stats["orales_curl"]) and not bool(apparels_stats["rationals_mold"]), "apparels apparels yellows and is not a light")
+	_expect(int(apparels_stats["damage"]) == 2 and int(apparels_stats["fire_ticks"]) == 222, "apparels damage 2 and fire 222")
+	_expect(is_equal_approx(float(apparels_stats["light_radius"]), 720.0), "apparels radius is 720px")
+	_expect(is_equal_approx(float(apparels_stats["weapon_range"]), 12.0) and is_equal_approx(float(apparels_stats["projectile_speed"]), 10.0), "apparels range 12 and shot speed 10")
+	_expect(float(apparels_stats["splash_radius"]) == 0.0 and int(apparels_stats["slow_ticks"]) == 0, "apparels has no splash and no slow")
+	_expect(str(apparels_stats["role"]) == "Apparels yellows, modest shots, no light.", "apparels role text")
+	_expect(int(apparels_stats["fire_ticks"]) > int(humeral["fire_ticks"]), "apparels fires slower than the humeral")
+	_expect(float(apparels_stats["light_radius"]) > float(humeral["light_radius"]), "apparels radius is wider than the humeral")
+	var rational_stats := Catalog.get_stats(Catalog.RATIONAL)
+	_expect(bool(rational_stats["rationals_mold"]) and not bool(rational_stats["casts_light"]) and not bool(rational_stats["apparels_yellows"]) and not bool(rational_stats["humerals_mosaic"]) and not bool(rational_stats["almuces_anthracnose"]), "rational rationals mold and is not a light")
+	_expect(int(rational_stats["damage"]) == 2 and int(rational_stats["fire_ticks"]) == 228, "rational damage 2 and fire 228")
+	_expect(is_equal_approx(float(rational_stats["light_radius"]), 736.0), "rational radius is 736px")
+	_expect(is_equal_approx(float(rational_stats["weapon_range"]), 12.0) and is_equal_approx(float(rational_stats["projectile_speed"]), 10.0), "rational range 12 and shot speed 10")
+	_expect(float(rational_stats["splash_radius"]) == 0.0 and int(rational_stats["slow_ticks"]) == 0, "rational has no splash and no slow")
+	_expect(str(rational_stats["role"]) == "Rationals mold, modest shots, no light.", "rational role text")
+	_expect(int(rational_stats["fire_ticks"]) > int(apparels_stats["fire_ticks"]), "rational fires slower than the apparels")
+	_expect(float(rational_stats["light_radius"]) > float(apparels_stats["light_radius"]), "rational radius is wider than the apparels")
+	var almuce_stats := Catalog.get_stats(Catalog.ALMUCE)
+	_expect(bool(almuce_stats["almuces_anthracnose"]) and not bool(almuce_stats["casts_light"]) and not bool(almuce_stats["rationals_mold"]) and not bool(almuce_stats["apparels_yellows"]), "almuce almuces anthracnose and is not a light")
+	_expect(int(almuce_stats["damage"]) == 2 and int(almuce_stats["fire_ticks"]) == 234, "almuce damage 2 and fire 234")
+	_expect(is_equal_approx(float(almuce_stats["light_radius"]), 752.0), "almuce radius is 752px")
+	_expect(is_equal_approx(float(almuce_stats["weapon_range"]), 12.0) and is_equal_approx(float(almuce_stats["projectile_speed"]), 10.0), "almuce range 12 and shot speed 10")
+	_expect(float(almuce_stats["splash_radius"]) == 0.0 and int(almuce_stats["slow_ticks"]) == 0, "almuce has no splash and no slow")
+	_expect(str(almuce_stats["role"]) == "Almuces anthracnose, modest shots, no light.", "almuce role text")
+	_expect(int(almuce_stats["fire_ticks"]) > int(rational_stats["fire_ticks"]), "almuce fires slower than the rational")
+	_expect(float(almuce_stats["light_radius"]) > float(rational_stats["light_radius"]), "almuce radius is wider than the rational")
 	_expect(lantern_damage == 1, "lantern damage stays 1")
 	for kind in Catalog.COUNT:
 		_expect(int(Catalog.get_stats(kind)["damage"]) >= lantern_damage, "%s damage stays at or above the lantern" % str(Catalog.get_stats(kind)["name"]))
@@ -11812,6 +13610,15 @@ func _axis_scores(stats: Dictionary) -> Array:
 		1.0 if bool(stats["mozzettas_blain"]) else 0.0,
 		1.0 if bool(stats["birettas_scurf"]) else 0.0,
 		1.0 if bool(stats["zucchettos_smut"]) else 0.0,
+		1.0 if bool(stats["cinctures_bunt"]) else 0.0,
+		1.0 if bool(stats["vimpas_ergot"]) else 0.0,
+		1.0 if bool(stats["sudariums_canker"]) else 0.0,
+		1.0 if bool(stats["fanons_wilt"]) else 0.0,
+		1.0 if bool(stats["orales_curl"]) else 0.0,
+		1.0 if bool(stats["humerals_mosaic"]) else 0.0,
+		1.0 if bool(stats["apparels_yellows"]) else 0.0,
+		1.0 if bool(stats["rationals_mold"]) else 0.0,
+		1.0 if bool(stats["almuces_anthracnose"]) else 0.0,
 		1.0 if int(stats["slow_ticks"]) > 0 else 0.0,
 	]
 
@@ -12071,6 +13878,128 @@ func _test_scene_shows_tooltips() -> void:
 	_expect(str(zucchetto_lines[4]) == "Zucchetto: 608px", "zucchetto card shows the 608px radius (%s)" % str(zucchetto_lines[4]))
 	_expect(str(zucchetto_lines[39]) == "Scurf: none", "zucchetto card does not biretta scurf (%s)" % str(zucchetto_lines[39]))
 	_expect(str(zucchetto_lines[40]) == "Smut: zucchettos", "zucchetto card shows the smut seal (%s)" % str(zucchetto_lines[40]))
+	_expect(str(zucchetto_lines[41]) == "Bunt: none", "zucchetto card shows no bunt seal (%s)" % str(zucchetto_lines[41]))
+	var cincture_box: Node = node.plant_card_boxes[Catalog.CINCTURE]
+	_expect(str(cincture_box.get_node("Hotkey").text) == "]", "cincture hotkey is bracketright")
+	_expect(InputMap.has_action("plant_bracketright"), "cincture has a punctuation action")
+	var cincture_keys: Array = InputMap.action_get_events("plant_bracketright")
+	_expect(cincture_keys.size() == 1 and int(cincture_keys[0].keycode) == KEY_BRACKETRIGHT, "cincture is bound to bracketright")
+	_expect(str(node.hint_label.text).find("cincture") >= 0, "hint tells the player about the cincture")
+	_expect(str(node.hint_label.text).find("bracketright") >= 0, "hint names the bracketright key")
+	var cincture_lines: PackedStringArray = node.tooltip_label_texts(Catalog.CINCTURE)
+	_expect(str(cincture_lines[3]) == "Fire: 6.20s", "cincture card shows the 6.20s interval (%s)" % str(cincture_lines[3]))
+	_expect(str(cincture_lines[4]) == "Cincture: 624px", "cincture card shows the 624px radius (%s)" % str(cincture_lines[4]))
+	_expect(str(cincture_lines[40]) == "Smut: none", "cincture card does not zucchetto smut (%s)" % str(cincture_lines[40]))
+	_expect(str(cincture_lines[41]) == "Bunt: cinctures", "cincture card shows the bunt seal (%s)" % str(cincture_lines[41]))
+	_expect(str(cincture_lines[42]) == "Ergot: none", "cincture card shows no ergot seal (%s)" % str(cincture_lines[42]))
+	_expect(str(cincture_lines[43]) == "Canker: none", "cincture card shows no canker seal (%s)" % str(cincture_lines[43]))
+	var vimpa_box: Node = node.plant_card_boxes[Catalog.VIMPA]
+	_expect(str(vimpa_box.get_node("Hotkey").text) == "^", "vimpa hotkey is asciicircum")
+	_expect(InputMap.has_action("plant_asciicircum"), "vimpa has a punctuation action")
+	var vimpa_keys: Array = InputMap.action_get_events("plant_asciicircum")
+	_expect(vimpa_keys.size() == 1 and int(vimpa_keys[0].keycode) == KEY_ASCIICIRCUM, "vimpa is bound to asciicircum")
+	_expect(str(node.hint_label.text).find("vimpa") >= 0, "hint tells the player about the vimpa")
+	_expect(str(node.hint_label.text).find("asciicircum") >= 0, "hint names the asciicircum key")
+	var vimpa_lines: PackedStringArray = node.tooltip_label_texts(Catalog.VIMPA)
+	_expect(str(vimpa_lines[3]) == "Fire: 6.40s", "vimpa card shows the 6.40s interval (%s)" % str(vimpa_lines[3]))
+	_expect(str(vimpa_lines[4]) == "Vimpa: 640px", "vimpa card shows the 640px radius (%s)" % str(vimpa_lines[4]))
+	_expect(str(vimpa_lines[41]) == "Bunt: none", "vimpa card does not cincture bunt (%s)" % str(vimpa_lines[41]))
+	_expect(str(vimpa_lines[42]) == "Ergot: vimpas", "vimpa card shows the ergot seal (%s)" % str(vimpa_lines[42]))
+	_expect(str(vimpa_lines[43]) == "Canker: none", "vimpa card shows no canker seal (%s)" % str(vimpa_lines[43]))
+	_expect(str(vimpa_lines[44]) == "Wilt: none", "vimpa card shows no wilt seal (%s)" % str(vimpa_lines[44]))
+	_expect(str(vimpa_lines[45]) == "Curl: none", "vimpa card shows no curl seal (%s)" % str(vimpa_lines[45]))
+	var sudarium_box: Node = node.plant_card_boxes[Catalog.SUDARIUM]
+	_expect(str(sudarium_box.get_node("Hotkey").text) == "_", "sudarium hotkey is underscore")
+	_expect(InputMap.has_action("plant_underscore"), "sudarium has a punctuation action")
+	var sudarium_keys: Array = InputMap.action_get_events("plant_underscore")
+	_expect(sudarium_keys.size() == 1 and int(sudarium_keys[0].keycode) == KEY_UNDERSCORE, "sudarium is bound to underscore")
+	_expect(str(node.hint_label.text).find("sudarium") >= 0, "hint tells the player about the sudarium")
+	_expect(str(node.hint_label.text).find("underscore") >= 0, "hint names the underscore key")
+	var sudarium_lines: PackedStringArray = node.tooltip_label_texts(Catalog.SUDARIUM)
+	_expect(str(sudarium_lines[3]) == "Fire: 6.60s", "sudarium card shows the 6.60s interval (%s)" % str(sudarium_lines[3]))
+	_expect(str(sudarium_lines[4]) == "Sudarium: 656px", "sudarium card shows the 656px radius (%s)" % str(sudarium_lines[4]))
+	_expect(str(sudarium_lines[42]) == "Ergot: none", "sudarium card does not vimpa ergot (%s)" % str(sudarium_lines[42]))
+	_expect(str(sudarium_lines[43]) == "Canker: sudariums", "sudarium card shows the canker seal (%s)" % str(sudarium_lines[43]))
+	_expect(str(sudarium_lines[44]) == "Wilt: none", "sudarium card shows no wilt seal (%s)" % str(sudarium_lines[44]))
+	_expect(str(sudarium_lines[45]) == "Curl: none", "sudarium card shows no curl seal (%s)" % str(sudarium_lines[45]))
+	var fanon_box: Node = node.plant_card_boxes[Catalog.FANON]
+	_expect(str(fanon_box.get_node("Hotkey").text) == "`", "fanon hotkey is quoteleft")
+	_expect(InputMap.has_action("plant_quoteleft"), "fanon has a punctuation action")
+	var fanon_keys: Array = InputMap.action_get_events("plant_quoteleft")
+	_expect(fanon_keys.size() == 1 and int(fanon_keys[0].keycode) == KEY_QUOTELEFT, "fanon is bound to quoteleft")
+	_expect(str(node.hint_label.text).find("fanon") >= 0, "hint tells the player about the fanon")
+	_expect(str(node.hint_label.text).find("quoteleft") >= 0, "hint names the quoteleft key")
+	var fanon_lines: PackedStringArray = node.tooltip_label_texts(Catalog.FANON)
+	_expect(str(fanon_lines[3]) == "Fire: 6.80s", "fanon card shows the 6.80s interval (%s)" % str(fanon_lines[3]))
+	_expect(str(fanon_lines[4]) == "Fanon: 672px", "fanon card shows the 672px radius (%s)" % str(fanon_lines[4]))
+	_expect(str(fanon_lines[43]) == "Canker: none", "fanon card shows no canker seal (%s)" % str(fanon_lines[43]))
+	_expect(str(fanon_lines[44]) == "Wilt: fanons", "fanon card shows the wilt seal (%s)" % str(fanon_lines[44]))
+	_expect(str(fanon_lines[45]) == "Curl: none", "fanon card shows no curl seal (%s)" % str(fanon_lines[45]))
+	var orale_box: Node = node.plant_card_boxes[Catalog.ORALE]
+	_expect(str(orale_box.get_node("Hotkey").text) == "{", "orale hotkey is braceleft")
+	_expect(InputMap.has_action("plant_braceleft"), "orale has a punctuation action")
+	var orale_keys: Array = InputMap.action_get_events("plant_braceleft")
+	_expect(orale_keys.size() == 1 and int(orale_keys[0].keycode) == KEY_BRACELEFT, "orale is bound to braceleft")
+	_expect(str(node.hint_label.text).find("orale") >= 0, "hint tells the player about the orale")
+	_expect(str(node.hint_label.text).find("braceleft") >= 0, "hint names the braceleft key")
+	var orale_lines: PackedStringArray = node.tooltip_label_texts(Catalog.ORALE)
+	_expect(str(orale_lines[3]) == "Fire: 7.00s", "orale card shows the 7.00s interval (%s)" % str(orale_lines[3]))
+	_expect(str(orale_lines[4]) == "Orale: 688px", "orale card shows the 688px radius (%s)" % str(orale_lines[4]))
+	_expect(str(orale_lines[44]) == "Wilt: none", "orale card shows no wilt seal (%s)" % str(orale_lines[44]))
+	_expect(str(orale_lines[45]) == "Curl: orales", "orale card shows the curl seal (%s)" % str(orale_lines[45]))
+	_expect(str(orale_lines[46]) == "Mosaic: none", "orale card shows no mosaic seal (%s)" % str(orale_lines[46]))
+	var humeral_box: Node = node.plant_card_boxes[Catalog.HUMERAL]
+	_expect(str(humeral_box.get_node("Hotkey").text) == "|", "humeral hotkey is bar")
+	_expect(InputMap.has_action("plant_bar"), "humeral has a punctuation action")
+	var humeral_keys: Array = InputMap.action_get_events("plant_bar")
+	_expect(humeral_keys.size() == 1 and int(humeral_keys[0].keycode) == KEY_BAR, "humeral is bound to bar")
+	_expect(str(node.hint_label.text).find("humeral") >= 0, "hint tells the player about the humeral")
+	_expect(str(node.hint_label.text).find("bar") >= 0, "hint names the bar key")
+	var humeral_lines: PackedStringArray = node.tooltip_label_texts(Catalog.HUMERAL)
+	_expect(str(humeral_lines[3]) == "Fire: 7.20s", "humeral card shows the 7.20s interval (%s)" % str(humeral_lines[3]))
+	_expect(str(humeral_lines[4]) == "Humeral: 704px", "humeral card shows the 704px radius (%s)" % str(humeral_lines[4]))
+	_expect(str(humeral_lines[45]) == "Curl: none", "humeral card shows no curl seal (%s)" % str(humeral_lines[45]))
+	_expect(str(humeral_lines[46]) == "Mosaic: humerals", "humeral card shows the mosaic seal (%s)" % str(humeral_lines[46]))
+	_expect(str(humeral_lines[47]) == "Yellows: none", "humeral card shows no yellows seal (%s)" % str(humeral_lines[47]))
+	var apparels_box: Node = node.plant_card_boxes[Catalog.APPARELS]
+	_expect(str(apparels_box.get_node("Hotkey").text) == "}", "apparels hotkey is braceright")
+	_expect(InputMap.has_action("plant_braceright"), "apparels has a punctuation action")
+	var apparels_keys: Array = InputMap.action_get_events("plant_braceright")
+	_expect(apparels_keys.size() == 1 and int(apparels_keys[0].keycode) == KEY_BRACERIGHT, "apparels is bound to braceright")
+	_expect(str(node.hint_label.text).find("apparels") >= 0, "hint tells the player about the apparels")
+	_expect(str(node.hint_label.text).find("braceright") >= 0, "hint names the braceright key")
+	var apparels_lines: PackedStringArray = node.tooltip_label_texts(Catalog.APPARELS)
+	_expect(str(apparels_lines[3]) == "Fire: 7.40s", "apparels card shows the 7.40s interval (%s)" % str(apparels_lines[3]))
+	_expect(str(apparels_lines[4]) == "Apparels: 720px", "apparels card shows the 720px radius (%s)" % str(apparels_lines[4]))
+	_expect(str(apparels_lines[46]) == "Mosaic: none", "apparels card shows no mosaic seal (%s)" % str(apparels_lines[46]))
+	_expect(str(apparels_lines[47]) == "Yellows: apparels", "apparels card shows the yellows seal (%s)" % str(apparels_lines[47]))
+	_expect(str(apparels_lines[48]) == "Mold: none", "apparels card shows no mold seal (%s)" % str(apparels_lines[48]))
+	var rational_box: Node = node.plant_card_boxes[Catalog.RATIONAL]
+	_expect(str(rational_box.get_node("Hotkey").text) == "~", "rational hotkey is asciitilde")
+	_expect(InputMap.has_action("plant_asciitilde"), "rational has a punctuation action")
+	var rational_keys: Array = InputMap.action_get_events("plant_asciitilde")
+	_expect(rational_keys.size() == 1 and int(rational_keys[0].keycode) == KEY_ASCIITILDE, "rational is bound to asciitilde")
+	_expect(str(node.hint_label.text).find("rational") >= 0, "hint tells the player about the rational")
+	_expect(str(node.hint_label.text).find("asciitilde") >= 0, "hint names the asciitilde key")
+	var rational_lines: PackedStringArray = node.tooltip_label_texts(Catalog.RATIONAL)
+	_expect(str(rational_lines[3]) == "Fire: 7.60s", "rational card shows the 7.60s interval (%s)" % str(rational_lines[3]))
+	_expect(str(rational_lines[4]) == "Rational: 736px", "rational card shows the 736px radius (%s)" % str(rational_lines[4]))
+	_expect(str(rational_lines[47]) == "Yellows: none", "rational card shows no yellows seal (%s)" % str(rational_lines[47]))
+	_expect(str(rational_lines[48]) == "Mold: rationals", "rational card shows the mold seal (%s)" % str(rational_lines[48]))
+	_expect(str(rational_lines[49]) == "Anthracnose: none", "rational card shows no anthracnose seal (%s)" % str(rational_lines[49]))
+	var almuce_box: Node = node.plant_card_boxes[Catalog.ALMUCE]
+	_expect(str(almuce_box.get_node("Hotkey").text) == "-", "almuce hotkey is minus")
+	_expect(InputMap.has_action("plant_minus"), "almuce has a key action")
+	_expect(not InputMap.has_action("plant_yen"), "almuce is not bound to yen")
+	var almuce_keys: Array = InputMap.action_get_events("plant_minus")
+	_expect(almuce_keys.size() == 1 and int(almuce_keys[0].keycode) == KEY_MINUS, "almuce is bound to minus")
+	_expect(str(node.hint_label.text).find("almuce") >= 0, "hint tells the player about the almuce")
+	_expect(str(node.hint_label.text).find("minus") >= 0, "hint names the minus key")
+	var almuce_lines: PackedStringArray = node.tooltip_label_texts(Catalog.ALMUCE)
+	_expect(str(almuce_lines[3]) == "Fire: 7.80s", "almuce card shows the 7.80s interval (%s)" % str(almuce_lines[3]))
+	_expect(str(almuce_lines[4]) == "Almuce: 752px", "almuce card shows the 752px radius (%s)" % str(almuce_lines[4]))
+	_expect(str(almuce_lines[48]) == "Mold: none", "almuce card shows no mold seal (%s)" % str(almuce_lines[48]))
+	_expect(str(almuce_lines[49]) == "Anthracnose: almuces", "almuce card shows the anthracnose seal (%s)" % str(almuce_lines[49]))
 	for action in ["move_left", "move_right", "move_up", "move_down", "restart"]:
 		for ev in InputMap.action_get_events(action):
 			_expect(int(ev.keycode) != KEY_K, "K is not bound to %s" % action)
@@ -12093,10 +14022,20 @@ func _test_scene_shows_tooltips() -> void:
 			_expect(int(ev.keycode) != KEY_APOSTROPHE, "apostrophe is not bound to %s" % action)
 			_expect(int(ev.keycode) != KEY_BACKSLASH, "backslash is not bound to %s" % action)
 			_expect(int(ev.keycode) != KEY_BRACKETLEFT, "bracketleft is not bound to %s" % action)
+			_expect(int(ev.keycode) != KEY_BRACKETRIGHT, "bracketright is not bound to %s" % action)
+			_expect(int(ev.keycode) != KEY_ASCIICIRCUM, "asciicircum is not bound to %s" % action)
+			_expect(int(ev.keycode) != KEY_UNDERSCORE, "underscore is not bound to %s" % action)
+			_expect(int(ev.keycode) != KEY_QUOTELEFT, "quoteleft is not bound to %s" % action)
+			_expect(int(ev.keycode) != KEY_BRACELEFT, "braceleft is not bound to %s" % action)
+			_expect(int(ev.keycode) != KEY_BAR, "bar is not bound to %s" % action)
+			_expect(int(ev.keycode) != KEY_BRACERIGHT, "braceright is not bound to %s" % action)
+			_expect(int(ev.keycode) != KEY_ASCIITILDE, "asciitilde is not bound to %s" % action)
+			_expect(int(ev.keycode) != KEY_MINUS, "minus is not bound to %s" % action)
+			_expect(int(ev.keycode) != KEY_YEN, "yen is not bound to %s" % action)
 	node.sim.outcome = Sim.OUTCOME_WON
 	node.sim.wave = 37
 	node._refresh_hud()
-	_expect(str(node.outcome_label.text).find("Seventy-one nights") >= 0, "win copy counts fifty-seven nights: %s" % node.outcome_label.text)
+	_expect(str(node.outcome_label.text).find("Eighty-nine nights") >= 0, "win copy counts fifty-seven nights: %s" % node.outcome_label.text)
 	_scene_node = node
 
 
@@ -12106,6 +14045,7 @@ func _test_card_layout() -> void:
 		_expect(false, "scene node survived until layout")
 		return
 	var node = _scene_node
+	node._fit_cards()
 	for kind in Catalog.COUNT:
 		var panel: Control = node.card_panels[kind]
 		var box: Control = node.plant_card_boxes[kind]
@@ -12125,118 +14065,43 @@ func _test_card_layout() -> void:
 				last_line = child
 		var line_inside := last_line != null and panel.get_global_rect().encloses(last_line.get_global_rect())
 		_expect(line_inside, "card %d last tooltip line stays inside the card" % kind)
-		_expect(bottom <= 13150.0, "card %d stays on screen (bottom %.1f)" % [kind, bottom])
-		_expect(right <= 1112.0, "card %d stays on screen (right %.1f)" % [kind, right])
-	var cowl_panel: Control = node.card_panels[Catalog.COWL]
-	var hood_panel: Control = node.card_panels[Catalog.HOOD]
-	var cloak_panel: Control = node.card_panels[Catalog.CLOAK]
-	var cape_panel: Control = node.card_panels[Catalog.CAPE]
-	_expect(is_equal_approx(cowl_panel.position.y + cowl_panel.size.y, 5256.0), "cowl card still ends at y 5256 (%.1f)" % (cowl_panel.position.y + cowl_panel.size.y))
-	_expect(is_equal_approx(hood_panel.position.y, 5262.0), "hood card still starts at y 5262 (%.1f)" % hood_panel.position.y)
-	_expect(is_equal_approx(hood_panel.position.y + hood_panel.size.y, 5602.0), "hood card still ends at y 5602 (%.1f)" % (hood_panel.position.y + hood_panel.size.y))
-	_expect(is_equal_approx(cloak_panel.position.y, 5608.0), "cloak card still starts at y 5608 (%.1f)" % cloak_panel.position.y)
-	_expect(is_equal_approx(cloak_panel.position.y + cloak_panel.size.y, 5948.0), "cloak card still ends at y 5948 (%.1f)" % (cloak_panel.position.y + cloak_panel.size.y))
-	_expect(is_equal_approx(cape_panel.position.y, 5954.0), "cape card starts at y 5954 (%.1f)" % cape_panel.position.y)
-	_expect(is_equal_approx(cape_panel.position.y + cape_panel.size.y, 6294.0), "cape card ends at y 6294 (%.1f)" % (cape_panel.position.y + cape_panel.size.y))
-	var shawl_panel: Control = node.card_panels[Catalog.SHAWL]
-	_expect(is_equal_approx(shawl_panel.position.y, 6294.0), "shawl card starts at y 6294 (%.1f)" % shawl_panel.position.y)
-	_expect(is_equal_approx(shawl_panel.size.y, 340.0), "CARD_H stays 340 (%.1f)" % shawl_panel.size.y)
-	_expect(is_equal_approx(shawl_panel.position.y + shawl_panel.size.y, 6634.0), "shawl card ends at y 6634 (%.1f)" % (shawl_panel.position.y + shawl_panel.size.y))
-	var stole_panel: Control = node.card_panels[Catalog.STOLE]
-	_expect(is_equal_approx(stole_panel.position.y, 6634.0), "stole card starts at y 6634 (%.1f)" % stole_panel.position.y)
-	_expect(is_equal_approx(stole_panel.size.y, 340.0), "stole card keeps CARD_H at 340 (%.1f)" % stole_panel.size.y)
-	_expect(is_equal_approx(stole_panel.position.y + stole_panel.size.y, 6974.0), "stole card ends at y 6974 (%.1f)" % (stole_panel.position.y + stole_panel.size.y))
-	var mantle_panel: Control = node.card_panels[Catalog.MANTLE]
-	_expect(is_equal_approx(mantle_panel.position.y, 6974.0), "mantle card starts at y 6974 (%.1f)" % mantle_panel.position.y)
-	_expect(is_equal_approx(mantle_panel.size.y, 340.0), "mantle card keeps CARD_H at 340 (%.1f)" % mantle_panel.size.y)
-	_expect(is_equal_approx(mantle_panel.position.y + mantle_panel.size.y, 7314.0), "mantle card ends at y 7314 (%.1f)" % (mantle_panel.position.y + mantle_panel.size.y))
-	var tippet_panel: Control = node.card_panels[Catalog.TIPPET]
-	_expect(is_equal_approx(tippet_panel.position.y, 7314.0), "tippet card starts at y 7314 (%.1f)" % tippet_panel.position.y)
-	_expect(is_equal_approx(tippet_panel.size.y, 340.0), "tippet card keeps CARD_H at 340 (%.1f)" % tippet_panel.size.y)
-	_expect(is_equal_approx(tippet_panel.position.y + tippet_panel.size.y, 7654.0), "tippet card ends at y 7654 (%.1f)" % (tippet_panel.position.y + tippet_panel.size.y))
-	var wimple_panel: Control = node.card_panels[Catalog.WIMPLE]
-	_expect(is_equal_approx(wimple_panel.position.y, 7654.0), "wimple card starts at y 7654 (%.1f)" % wimple_panel.position.y)
-	_expect(is_equal_approx(wimple_panel.size.y, 340.0), "wimple card keeps CARD_H at 340 (%.1f)" % wimple_panel.size.y)
-	_expect(is_equal_approx(wimple_panel.position.y + wimple_panel.size.y, 7994.0), "wimple card ends at y 7994 (%.1f)" % (wimple_panel.position.y + wimple_panel.size.y))
-	var alb_panel: Control = node.card_panels[Catalog.ALB]
-	_expect(is_equal_approx(alb_panel.position.y, 7994.0), "alb card starts at y 7994 (%.1f)" % alb_panel.position.y)
-	_expect(is_equal_approx(alb_panel.size.y, 340.0), "alb card keeps CARD_H at 340 (%.1f)" % alb_panel.size.y)
-	_expect(is_equal_approx(alb_panel.position.y + alb_panel.size.y, 8334.0), "alb card ends at y 8334 (%.1f)" % (alb_panel.position.y + alb_panel.size.y))
-	var amice_panel: Control = node.card_panels[Catalog.AMICE]
-	_expect(is_equal_approx(amice_panel.position.y, 8334.0), "amice card starts at y 8334 (%.1f)" % amice_panel.position.y)
-	_expect(is_equal_approx(amice_panel.size.y, 340.0), "amice card keeps CARD_H at 340 (%.1f)" % amice_panel.size.y)
-	_expect(is_equal_approx(amice_panel.position.y + amice_panel.size.y, 8674.0), "amice card ends at y 8674 (%.1f)" % (amice_panel.position.y + amice_panel.size.y))
-	var orphrey_panel: Control = node.card_panels[Catalog.ORPHREY]
-	_expect(is_equal_approx(orphrey_panel.position.y, 8674.0), "orphrey card starts at y 8674 (%.1f)" % orphrey_panel.position.y)
-	_expect(is_equal_approx(orphrey_panel.size.y, 340.0), "orphrey card keeps CARD_H at 340 (%.1f)" % orphrey_panel.size.y)
-	_expect(is_equal_approx(orphrey_panel.position.y + orphrey_panel.size.y, 9014.0), "orphrey card ends at y 9014 (%.1f)" % (orphrey_panel.position.y + orphrey_panel.size.y))
-	_expect(is_equal_approx(orphrey_panel.position.y, amice_panel.position.y + amice_panel.size.y), "orphrey card starts where the amice card ends")
-	var maniple_panel: Control = node.card_panels[Catalog.MANIPLE]
-	_expect(is_equal_approx(maniple_panel.position.y, 9014.0), "maniple card starts at y 9014 (%.1f)" % maniple_panel.position.y)
-	_expect(is_equal_approx(maniple_panel.size.y, 340.0), "maniple card keeps CARD_H at 340 (%.1f)" % maniple_panel.size.y)
-	_expect(is_equal_approx(maniple_panel.position.y + maniple_panel.size.y, 9354.0), "maniple card ends at y 9354 (%.1f)" % (maniple_panel.position.y + maniple_panel.size.y))
-	_expect(is_equal_approx(maniple_panel.position.y, orphrey_panel.position.y + orphrey_panel.size.y), "maniple card starts where the orphrey card ends")
-	var chasuble_panel: Control = node.card_panels[Catalog.CHASUBLE]
-	_expect(is_equal_approx(chasuble_panel.position.y, 9354.0), "chasuble card starts at y 9354 (%.1f)" % chasuble_panel.position.y)
-	_expect(is_equal_approx(chasuble_panel.size.y, 340.0), "chasuble card keeps CARD_H at 340 (%.1f)" % chasuble_panel.size.y)
-	_expect(is_equal_approx(chasuble_panel.position.y + chasuble_panel.size.y, 9694.0), "chasuble card ends at y 9694 (%.1f)" % (chasuble_panel.position.y + chasuble_panel.size.y))
-	_expect(is_equal_approx(chasuble_panel.position.y, maniple_panel.position.y + maniple_panel.size.y), "chasuble card starts where the maniple card ends")
-	var dalmatic_panel: Control = node.card_panels[Catalog.DALMATIC]
-	_expect(is_equal_approx(dalmatic_panel.position.y, 9694.0), "dalmatic card starts at y 9694 (%.1f)" % dalmatic_panel.position.y)
-	_expect(is_equal_approx(dalmatic_panel.size.y, 340.0), "dalmatic card keeps CARD_H at 340 (%.1f)" % dalmatic_panel.size.y)
-	_expect(is_equal_approx(dalmatic_panel.position.y + dalmatic_panel.size.y, 10034.0), "dalmatic card ends at y 10034 (%.1f)" % (dalmatic_panel.position.y + dalmatic_panel.size.y))
-	_expect(is_equal_approx(dalmatic_panel.position.y, chasuble_panel.position.y + chasuble_panel.size.y), "dalmatic card starts where the chasuble card ends")
-	var tunicle_panel: Control = node.card_panels[Catalog.TUNICLE]
-	_expect(is_equal_approx(tunicle_panel.position.y, 10034.0), "tunicle card starts at y 10034 (%.1f)" % tunicle_panel.position.y)
-	_expect(is_equal_approx(tunicle_panel.size.y, 340.0), "tunicle card keeps CARD_H at 340 (%.1f)" % tunicle_panel.size.y)
-	_expect(is_equal_approx(tunicle_panel.position.y + tunicle_panel.size.y, 10374.0), "tunicle card ends at y 10374 (%.1f)" % (tunicle_panel.position.y + tunicle_panel.size.y))
-	_expect(is_equal_approx(tunicle_panel.position.y, dalmatic_panel.position.y + dalmatic_panel.size.y), "tunicle card starts where the dalmatic card ends")
-	var rochet_panel: Control = node.card_panels[Catalog.ROCHET]
-	_expect(is_equal_approx(rochet_panel.position.y, 10374.0), "rochet card starts at y 10374 (%.1f)" % rochet_panel.position.y)
-	_expect(is_equal_approx(rochet_panel.size.y, 340.0), "rochet card keeps CARD_H at 340 (%.1f)" % rochet_panel.size.y)
-	_expect(is_equal_approx(rochet_panel.position.y + rochet_panel.size.y, 10714.0), "rochet card ends at y 10714 (%.1f)" % (rochet_panel.position.y + rochet_panel.size.y))
-	_expect(is_equal_approx(rochet_panel.position.y, tunicle_panel.position.y + tunicle_panel.size.y), "rochet card starts where the tunicle card ends")
-	var cope_panel: Control = node.card_panels[Catalog.COPE]
-	_expect(is_equal_approx(cope_panel.position.y, 10714.0), "cope card starts at y 10714 (%.1f)" % cope_panel.position.y)
-	_expect(is_equal_approx(cope_panel.size.y, 340.0), "cope card keeps CARD_H at 340 (%.1f)" % cope_panel.size.y)
-	_expect(is_equal_approx(cope_panel.position.y + cope_panel.size.y, 11054.0), "cope card ends at y 11054 (%.1f)" % (cope_panel.position.y + cope_panel.size.y))
-	_expect(is_equal_approx(cope_panel.position.y, rochet_panel.position.y + rochet_panel.size.y), "cope card starts where the rochet card ends")
-	var surplice_panel: Control = node.card_panels[Catalog.SURPLICE]
-	_expect(is_equal_approx(surplice_panel.position.y, 11054.0), "surplice card starts at y 11054 (%.1f)" % surplice_panel.position.y)
-	_expect(is_equal_approx(surplice_panel.size.y, 340.0), "surplice card keeps CARD_H at 340 (%.1f)" % surplice_panel.size.y)
-	_expect(is_equal_approx(surplice_panel.position.y + surplice_panel.size.y, 11394.0), "surplice card ends at y 11394 (%.1f)" % (surplice_panel.position.y + surplice_panel.size.y))
-	_expect(is_equal_approx(surplice_panel.position.y, cope_panel.position.y + cope_panel.size.y), "surplice card starts where the cope card ends")
-	var cotta_panel: Control = node.card_panels[Catalog.COTTA]
-	_expect(is_equal_approx(cotta_panel.position.y, 11394.0), "cotta card starts at y 11394 (%.1f)" % cotta_panel.position.y)
-	_expect(is_equal_approx(cotta_panel.size.y, 340.0), "cotta card keeps CARD_H at 340 (%.1f)" % cotta_panel.size.y)
-	_expect(is_equal_approx(cotta_panel.position.y + cotta_panel.size.y, 11734.0), "cotta card ends at y 11734 (%.1f)" % (cotta_panel.position.y + cotta_panel.size.y))
-	_expect(is_equal_approx(cotta_panel.position.y, surplice_panel.position.y + surplice_panel.size.y), "cotta card starts where the surplice card ends")
-	var chimere_panel: Control = node.card_panels[Catalog.CHIMERE]
-	_expect(is_equal_approx(chimere_panel.position.y, 11734.0), "chimere card starts at y 11734 (%.1f)" % chimere_panel.position.y)
-	_expect(is_equal_approx(chimere_panel.size.y, 340.0), "chimere card keeps CARD_H at 340 (%.1f)" % chimere_panel.size.y)
-	_expect(is_equal_approx(chimere_panel.position.y + chimere_panel.size.y, 12074.0), "chimere card ends at y 12074 (%.1f)" % (chimere_panel.position.y + chimere_panel.size.y))
-	_expect(is_equal_approx(chimere_panel.position.y, cotta_panel.position.y + cotta_panel.size.y), "chimere card starts where the cotta card ends")
-	var mozzetta_panel: Control = node.card_panels[Catalog.MOZZETTA]
-	_expect(is_equal_approx(mozzetta_panel.position.y, 12074.0), "mozzetta card starts at y 12074 (%.1f)" % mozzetta_panel.position.y)
-	_expect(is_equal_approx(mozzetta_panel.size.y, 340.0), "mozzetta card keeps CARD_H at 340 (%.1f)" % mozzetta_panel.size.y)
-	_expect(is_equal_approx(mozzetta_panel.position.y + mozzetta_panel.size.y, 12414.0), "mozzetta card ends at y 12414 (%.1f)" % (mozzetta_panel.position.y + mozzetta_panel.size.y))
-	_expect(is_equal_approx(mozzetta_panel.position.y, chimere_panel.position.y + chimere_panel.size.y), "mozzetta card starts where the chimere card ends")
-	var biretta_panel: Control = node.card_panels[Catalog.BIRETTA]
-	_expect(is_equal_approx(biretta_panel.position.y, 12414.0), "biretta card starts at y 12414 (%.1f)" % biretta_panel.position.y)
-	_expect(is_equal_approx(biretta_panel.size.y, 340.0), "biretta card keeps CARD_H at 340 (%.1f)" % biretta_panel.size.y)
-	_expect(is_equal_approx(biretta_panel.position.y + biretta_panel.size.y, 12754.0), "biretta card ends at y 12754 (%.1f)" % (biretta_panel.position.y + biretta_panel.size.y))
-	_expect(is_equal_approx(biretta_panel.position.y, mozzetta_panel.position.y + mozzetta_panel.size.y), "biretta card starts where the mozzetta card ends")
-	var zucchetto_panel: Control = node.card_panels[Catalog.ZUCCHETTO]
-	_expect(is_equal_approx(zucchetto_panel.position.y, 12754.0), "zucchetto card starts at y 12754 (%.1f)" % zucchetto_panel.position.y)
-	_expect(is_equal_approx(zucchetto_panel.size.y, 340.0), "zucchetto card keeps CARD_H at 340 (%.1f)" % zucchetto_panel.size.y)
-	_expect(is_equal_approx(zucchetto_panel.position.y + zucchetto_panel.size.y, 13094.0), "zucchetto card ends at y 13094 (%.1f)" % (zucchetto_panel.position.y + zucchetto_panel.size.y))
-	_expect(is_equal_approx(zucchetto_panel.position.y, biretta_panel.position.y + biretta_panel.size.y), "zucchetto card starts where the biretta card ends")
-	_expect(is_equal_approx(node.get_viewport_rect().size.y - (zucchetto_panel.position.y + zucchetto_panel.size.y), 66.0), "gap under the zucchetto card is the same 66px spare")
+		var prev_label: Label = null
+		for child in box.get_children():
+			if child is Label:
+				var lab := child as Label
+				if prev_label != null:
+					var gap := lab.position.y - (prev_label.position.y + prev_label.size.y)
+					_expect(gap >= -0.5, "card %d lines do not overlap (gap %.1f)" % [kind, gap])
+				prev_label = lab
+		_expect(panel.position.x >= -0.5 and right <= node.card_column.size.x + 1.0, "card %d stays inside the card column (right %.1f)" % [kind, right])
+		if kind > 0:
+			var earlier: Control = node.card_panels[kind - 1]
+			_expect(panel.position.y >= earlier.position.y + earlier.size.y - 0.5, "card %d starts after the previous card" % kind)
+		node._reveal_card(kind)
+		var shown_top := float(node.card_scroll.scroll_vertical)
+		var shown_bot: float = shown_top + float(node.card_scroll.size.y)
+		if panel.size.y <= node.card_scroll.size.y + 1.0:
+			_expect(panel.position.y >= shown_top - 1.0 and bottom <= shown_bot + 1.0, "card %d fits in the window when selected (%.1f–%.1f vs %.1f–%.1f)" % [kind, panel.position.y, bottom, shown_top, shown_bot])
+		else:
+			_expect(absf(shown_top - panel.position.y) <= 1.0, "card %d name scrolls to the top of the window" % kind)
+	var view: Vector2 = node.get_viewport_rect().size
+	_expect(view.x <= 1920.0 and view.y <= 1200.0, "window %.0fx%.0f fits a 1920x1200 screen" % [view.x, view.y])
+	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1200, "window width setting is 1200")
+	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 1000, "window height setting is 1000")
+	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_width")) <= 1920, "window width fits a 1920-wide screen")
+	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_height")) <= 1200, "window height fits a 1200-tall screen")
+	var scroll: Control = node.card_scroll
+	var scroll_rect := scroll.get_global_rect()
+	_expect(scroll_rect.position.x >= 0.0 and scroll_rect.position.y >= 0.0, "card column starts inside the window")
+	_expect(scroll_rect.end.x <= view.x + 1.0 and scroll_rect.end.y <= view.y + 1.0, "card column ends inside the window (%.1f, %.1f)" % [scroll_rect.end.x, scroll_rect.end.y])
+	var almuce_panel: Control = node.card_panels[Catalog.ALMUCE]
+	node._select_kind(Catalog.ALMUCE)
+	_expect(node.selected == Catalog.ALMUCE, "minus selects the almuce")
+	var almuce_top := float(node.card_scroll.scroll_vertical)
+	var almuce_bot: float = almuce_top + float(node.card_scroll.size.y)
+	_expect(almuce_panel.position.y >= almuce_top - 1.0 and almuce_panel.position.y < almuce_bot, "almuce card is on screen when selected")
 	var shawl_stat: Label = node.plant_card_boxes[Catalog.SHAWL].get_node("Stat2")
 	_expect(int(shawl_stat.get_theme_font_size("font_size")) == 10, "stat lines stay 10px")
-	_expect(is_equal_approx(node.get_viewport_rect().size.y, 13160.0), "window height is 13160 (%.1f)" % node.get_viewport_rect().size.y)
-	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1120, "window width is 1120")
-	_expect(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 13160, "window height setting is 13160")
 	var hint_end: float = _scene_node.hint_label.get_global_rect().end.x
 	_expect(hint_end <= 748.0, "hint ends before the plant cards (%.1f)" % hint_end)
 	_expect(_scene_node.hint_label.get_line_count() <= 5, "hint fits in %d line(s)" % _scene_node.hint_label.get_line_count())

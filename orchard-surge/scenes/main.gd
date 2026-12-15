@@ -7,11 +7,13 @@ const Catalog = preload("res://sim/plant_catalog.gd")
 const Tooltip = preload("res://ui/plant_tooltip.gd")
 
 const ORIGIN := Vector2(16, 76)
+const VIEW_W := 1200
+const VIEW_H := 1000
 const CARD_W := 352.0
-const CARD_H := 340.0
 const CARD_GAP := 6.0
 const CARD_LEFT := 752.0
 const CARD_TOP := 72.0
+const SCROLL_BAR := 18.0
 
 const KIND_COLOR := [
 	Color(0.561, 0.859, 0.333, 1),
@@ -52,6 +54,15 @@ const KIND_COLOR := [
 	Color(0.36, 0.22, 0.52, 1),
 	Color(0.18, 0.18, 0.20, 1),
 	Color(0.64, 0.22, 0.32, 1),
+	Color(0.42, 0.48, 0.32, 1),
+	Color(0.62, 0.50, 0.72, 1),
+	Color(0.82, 0.74, 0.58, 1),
+	Color(0.86, 0.74, 0.40, 1),
+	Color(0.70, 0.32, 0.22, 1),
+	Color(0.42, 0.36, 0.62, 1),
+	Color(0.62, 0.50, 0.14, 1),
+	Color(0.40, 0.48, 0.36, 1),
+	Color(0.55, 0.46, 0.36, 1),
 ]
 
 var sim = null
@@ -63,6 +74,9 @@ var reject_left := 0.0
 var plant_card_boxes: Array = []
 var card_panels: Array = []
 var card_styles: Array = []
+var card_scroll: ScrollContainer
+var card_column: Control
+var _card_fit_passes := 0
 
 var title_label: Label
 var phase_label: Label
@@ -90,6 +104,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if sim == null:
 		return
+	if _card_fit_passes < 4:
+		_fit_cards()
+		_card_fit_passes += 1
 	var capped := minf(delta, 0.1)
 	_update_motes(capped)
 	if reject_left > 0.0:
@@ -109,82 +126,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.is_action_pressed("restart"):
 			_restart()
-		elif event.is_action_pressed("plant_1"):
-			selected = 0
-		elif event.is_action_pressed("plant_2"):
-			selected = 1
-		elif event.is_action_pressed("plant_3"):
-			selected = 2
-		elif event.is_action_pressed("plant_4"):
-			selected = 3
-		elif event.is_action_pressed("plant_5"):
-			selected = 4
-		elif event.is_action_pressed("plant_6"):
-			selected = 5
-		elif event.is_action_pressed("plant_7"):
-			selected = 6
-		elif event.is_action_pressed("plant_8"):
-			selected = 7
-		elif event.is_action_pressed("plant_9"):
-			selected = 8
-		elif event.is_action_pressed("plant_0"):
-			selected = 9
-		elif event.is_action_pressed("plant_b"):
-			selected = 10
-		elif event.is_action_pressed("plant_c"):
-			selected = 11
-		elif event.is_action_pressed("plant_e"):
-			selected = 12
-		elif event.is_action_pressed("plant_f"):
-			selected = Catalog.SHADE
-		elif event.is_action_pressed("plant_g"):
-			selected = Catalog.COWL
-		elif event.is_action_pressed("plant_h"):
-			selected = Catalog.HOOD
-		elif event.is_action_pressed("plant_i"):
-			selected = Catalog.CLOAK
-		elif event.is_action_pressed("plant_j"):
-			selected = Catalog.CAPE
-		elif event.is_action_pressed("plant_k"):
-			selected = Catalog.SHAWL
-		elif event.is_action_pressed("plant_l"):
-			selected = Catalog.STOLE
-		elif event.is_action_pressed("plant_m"):
-			selected = Catalog.MANTLE
-		elif event.is_action_pressed("plant_n"):
-			selected = Catalog.TIPPET
-		elif event.is_action_pressed("plant_o"):
-			selected = Catalog.WIMPLE
-		elif event.is_action_pressed("plant_p"):
-			selected = Catalog.ALB
-		elif event.is_action_pressed("plant_q"):
-			selected = Catalog.AMICE
-		elif event.is_action_pressed("plant_t"):
-			selected = Catalog.ORPHREY
-		elif event.is_action_pressed("plant_u"):
-			selected = Catalog.MANIPLE
-		elif event.is_action_pressed("plant_v"):
-			selected = Catalog.CHASUBLE
-		elif event.is_action_pressed("plant_x"):
-			selected = Catalog.DALMATIC
-		elif event.is_action_pressed("plant_y"):
-			selected = Catalog.TUNICLE
-		elif event.is_action_pressed("plant_z"):
-			selected = Catalog.ROCHET
-		elif event.is_action_pressed("plant_comma"):
-			selected = Catalog.COPE
-		elif event.is_action_pressed("plant_period"):
-			selected = Catalog.SURPLICE
-		elif event.is_action_pressed("plant_slash"):
-			selected = Catalog.COTTA
-		elif event.is_action_pressed("plant_semicolon"):
-			selected = Catalog.CHIMERE
-		elif event.is_action_pressed("plant_apostrophe"):
-			selected = Catalog.MOZZETTA
-		elif event.is_action_pressed("plant_backslash"):
-			selected = Catalog.BIRETTA
-	elif event.is_action_pressed("plant_bracketleft"):
-			selected = Catalog.ZUCCHETTO
+		else:
+			var kind := _plant_kind_pressed(event)
+			if kind >= 0:
+				_select_kind(kind)
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if sim != null and sim.outcome == Sim.OUTCOME_RUNNING and sim.phase == Sim.PHASE_PLANT:
 			var cell := _mouse_cell()
@@ -195,6 +140,127 @@ func _unhandled_input(event: InputEvent) -> void:
 
 var _pending_kind := -1
 var _pending_cell := Vector2i(-1, -1)
+
+
+func _plant_kind_pressed(event: InputEvent) -> int:
+	if event.is_action_pressed("plant_1"):
+		return 0
+	if event.is_action_pressed("plant_2"):
+		return 1
+	if event.is_action_pressed("plant_3"):
+		return 2
+	if event.is_action_pressed("plant_4"):
+		return 3
+	if event.is_action_pressed("plant_5"):
+		return 4
+	if event.is_action_pressed("plant_6"):
+		return 5
+	if event.is_action_pressed("plant_7"):
+		return 6
+	if event.is_action_pressed("plant_8"):
+		return 7
+	if event.is_action_pressed("plant_9"):
+		return 8
+	if event.is_action_pressed("plant_0"):
+		return 9
+	if event.is_action_pressed("plant_b"):
+		return 10
+	if event.is_action_pressed("plant_c"):
+		return 11
+	if event.is_action_pressed("plant_e"):
+		return 12
+	if event.is_action_pressed("plant_f"):
+		return Catalog.SHADE
+	if event.is_action_pressed("plant_g"):
+		return Catalog.COWL
+	if event.is_action_pressed("plant_h"):
+		return Catalog.HOOD
+	if event.is_action_pressed("plant_i"):
+		return Catalog.CLOAK
+	if event.is_action_pressed("plant_j"):
+		return Catalog.CAPE
+	if event.is_action_pressed("plant_k"):
+		return Catalog.SHAWL
+	if event.is_action_pressed("plant_l"):
+		return Catalog.STOLE
+	if event.is_action_pressed("plant_m"):
+		return Catalog.MANTLE
+	if event.is_action_pressed("plant_n"):
+		return Catalog.TIPPET
+	if event.is_action_pressed("plant_o"):
+		return Catalog.WIMPLE
+	if event.is_action_pressed("plant_p"):
+		return Catalog.ALB
+	if event.is_action_pressed("plant_q"):
+		return Catalog.AMICE
+	if event.is_action_pressed("plant_t"):
+		return Catalog.ORPHREY
+	if event.is_action_pressed("plant_u"):
+		return Catalog.MANIPLE
+	if event.is_action_pressed("plant_v"):
+		return Catalog.CHASUBLE
+	if event.is_action_pressed("plant_x"):
+		return Catalog.DALMATIC
+	if event.is_action_pressed("plant_y"):
+		return Catalog.TUNICLE
+	if event.is_action_pressed("plant_z"):
+		return Catalog.ROCHET
+	if event.is_action_pressed("plant_comma"):
+		return Catalog.COPE
+	if event.is_action_pressed("plant_period"):
+		return Catalog.SURPLICE
+	if event.is_action_pressed("plant_slash"):
+		return Catalog.COTTA
+	if event.is_action_pressed("plant_semicolon"):
+		return Catalog.CHIMERE
+	if event.is_action_pressed("plant_apostrophe"):
+		return Catalog.MOZZETTA
+	if event.is_action_pressed("plant_backslash"):
+		return Catalog.BIRETTA
+	if event.is_action_pressed("plant_bracketleft"):
+		return Catalog.ZUCCHETTO
+	if event.is_action_pressed("plant_bracketright"):
+		return Catalog.CINCTURE
+	if event.is_action_pressed("plant_asciicircum"):
+		return Catalog.VIMPA
+	if event.is_action_pressed("plant_underscore"):
+		return Catalog.SUDARIUM
+	if event.is_action_pressed("plant_minus"):
+		return Catalog.ALMUCE
+	if event.is_action_pressed("plant_asciitilde"):
+		return Catalog.RATIONAL
+	if event.is_action_pressed("plant_braceright"):
+		return Catalog.APPARELS
+	if event.is_action_pressed("plant_bar"):
+		return Catalog.HUMERAL
+	if event.is_action_pressed("plant_braceleft"):
+		return Catalog.ORALE
+	if event.is_action_pressed("plant_quoteleft"):
+		return Catalog.FANON
+	return -1
+
+
+func _select_kind(kind: int) -> void:
+	selected = kind
+	_reveal_card(kind)
+
+
+func _reveal_card(kind: int) -> void:
+	if card_scroll == null or card_column == null:
+		return
+	if kind < 0 or kind >= card_panels.size():
+		return
+	var panel: Control = card_panels[kind]
+	var view_h := card_scroll.size.y
+	var content_h := card_column.size.y
+	var max_scroll := maxf(0.0, content_h - view_h)
+	var top := panel.position.y
+	var target := top
+	if panel.size.y <= view_h:
+		var spare := view_h - panel.size.y
+		target = top - spare * 0.5
+	target = clampf(target, 0.0, max_scroll)
+	card_scroll.scroll_vertical = int(round(target))
 
 
 func _command():
@@ -277,6 +343,15 @@ func _bind_keys() -> void:
 	_bind("plant_apostrophe", [KEY_APOSTROPHE])
 	_bind("plant_backslash", [KEY_BACKSLASH])
 	_bind("plant_bracketleft", [KEY_BRACKETLEFT])
+	_bind("plant_bracketright", [KEY_BRACKETRIGHT])
+	_bind("plant_asciicircum", [KEY_ASCIICIRCUM])
+	_bind("plant_underscore", [KEY_UNDERSCORE])
+	_bind("plant_minus", [KEY_MINUS])
+	_bind("plant_asciitilde", [KEY_ASCIITILDE])
+	_bind("plant_braceright", [KEY_BRACERIGHT])
+	_bind("plant_bar", [KEY_BAR])
+	_bind("plant_braceleft", [KEY_BRACELEFT])
+	_bind("plant_quoteleft", [KEY_QUOTELEFT])
 	_bind("restart", [KEY_R])
 
 
@@ -387,7 +462,7 @@ func _build_hud() -> void:
 	hp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(hp_fill)
 
-	seeds_label = _label("Seeds 35", 15, Color("e7d7a4"))
+	seeds_label = _label("Seeds 44", 15, Color("e7d7a4"))
 	seeds_label.position = Vector2(704, 40)
 	seeds_label.size = Vector2(110, 24)
 	layer.add_child(seeds_label)
@@ -411,7 +486,7 @@ func _build_hud() -> void:
 	hint_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint_box.clip_contents = true
 	layer.add_child(hint_box)
-	hint_label = _label("Move: WASD. Plant: 1-9, 0, B, C, E, F, G, H, I, J, K, L, M, N, O, P, Q, T, U, V, X, Y, Z, comma, period, slash, semicolon, apostrophe, backslash, bracketleft. Only a wick burns shroud. Only a briar cracks rind. Only a flare melts pitch. Only a hearth thaws frost. Only a shear cuts web. Only a chime cracks glass. Only a rasp strips scale. Only a maul cracks mail. Only a bill splits hide. Only a shade shades dusk. Only a cowl cowls veil. Only a hood hoods pall. Only a cloak cloaks gloom. Only a cape capes murk. Only a shawl shawls dread. Only a stole stoles woe. Only a mantle mantles blight. Only a tippet tippets rot. Only a wimple wimples mildew. Only an alb albs rust. Only an amice amices scab. Only an orphrey orphreys spot. Only a maniple maniples scald. Only a chasuble chasubles blister. Only a dalmatic dalmatics char. Only a tunicle tunicles scorch. Only a rochet rochets sear. Only a cope copes singe. Only a surplice surplices brand. Only a cotta cottas scathe. Only a chimere chimeres cauter. Only a mozzetta mozzettas blain. Only a biretta birettas scurf. Only a zucchetto zucchettos smut.", 6, Color("aeb8a4"))
+	hint_label = _label("Move: WASD. Plant: 1-9, 0, B, C, E, F, G, H, I, J, K, L, M, N, O, P, Q, T, U, V, X, Y, Z, comma, period, slash, semicolon, apostrophe, backslash, bracketleft, bracketright, asciicircum, underscore, quoteleft, braceleft, bar, braceright, asciitilde, minus. Only a wick burns shroud. Only a briar cracks rind. Only a flare melts pitch. Only a hearth thaws frost. Only a shear cuts web. Only a chime cracks glass. Only a rasp strips scale. Only a maul cracks mail. Only a bill splits hide. Only a shade shades dusk. Only a cowl cowls veil. Only a hood hoods pall. Only a cloak cloaks gloom. Only a cape capes murk. Only a shawl shawls dread. Only a stole stoles woe. Only a mantle mantles blight. Only a tippet tippets rot. Only a wimple wimples mildew. Only an alb albs rust. Only an amice amices scab. Only an orphrey orphreys spot. Only a maniple maniples scald. Only a chasuble chasubles blister. Only a dalmatic dalmatics char. Only a tunicle tunicles scorch. Only a rochet rochets sear. Only a cope copes singe. Only a surplice surplices brand. Only a cotta cottas scathe. Only a chimere chimeres cauter. Only a mozzetta mozzettas blain. Only a biretta birettas scurf. Only a zucchetto zucchettos smut. Only a cincture cinctures bunt. Only a vimpa vimpas ergot. Only a sudarium sudariums canker. Only a fanon fanons wilt. Only an orale orales curl. Only a humeral humerals mosaic. Only an apparels apparels yellows. Only a rational rationals mold. Only an almuce almuces anthracnose.", 4, Color("aeb8a4"))
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hint_label.clip_text = true
@@ -422,26 +497,38 @@ func _build_hud() -> void:
 	reject_label.size = Vector2(720, 24)
 	layer.add_child(reject_label)
 
+	card_scroll = ScrollContainer.new()
+	card_scroll.name = "CardScroll"
+	card_scroll.position = Vector2(CARD_LEFT, CARD_TOP)
+	card_scroll.size = Vector2(CARD_W + SCROLL_BAR, float(VIEW_H) - CARD_TOP - 16.0)
+	card_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	card_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
+	card_scroll.focus_mode = Control.FOCUS_NONE
+	layer.add_child(card_scroll)
+	card_column = Control.new()
+	card_column.name = "CardColumn"
+	card_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card_scroll.add_child(card_column)
+
 	for kind in Catalog.COUNT:
 		var panel := PanelContainer.new()
-		panel.position = Vector2(CARD_LEFT, _card_top_for(kind))
-		panel.size = Vector2(CARD_W, CARD_H)
-		panel.custom_minimum_size = Vector2(CARD_W, CARD_H)
+		panel.position = Vector2(0, 0)
+		panel.size = Vector2(CARD_W, 48)
+		panel.custom_minimum_size = Vector2(CARD_W, 48)
 		panel.clip_contents = true
 		panel.focus_mode = Control.FOCUS_NONE
 		panel.mouse_filter = Control.MOUSE_FILTER_STOP
 		var style := _panel_style(Color(0.08, 0.09, 0.08, 0.94), Color(0.32, 0.3, 0.22))
 		panel.add_theme_stylebox_override("panel", style)
 		panel.gui_input.connect(_on_card_input.bind(kind))
-		layer.add_child(panel)
+		card_column.add_child(panel)
 		card_panels.append(panel)
 		card_styles.append(style)
 
 		var box := VBoxContainer.new()
 		box.name = "Box"
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		# The smut line still has to fit the locked 340px card, margins included.
-		box.add_theme_constant_override("separation", -8)
+		box.add_theme_constant_override("separation", 3)
 		panel.add_child(box)
 		var hotkey := _label(_hotkey_text(kind), 11, KIND_COLOR[kind])
 		hotkey.add_theme_constant_override("line_spacing", 0)
@@ -457,6 +544,9 @@ func _build_hud() -> void:
 			box.add_child(row)
 			index += 1
 		plant_card_boxes.append(box)
+
+	_fit_cards()
+	call_deferred("_fit_cards")
 
 	overlay = Control.new()
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -485,7 +575,7 @@ func _build_hud() -> void:
 
 func _on_card_input(event: InputEvent, kind: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		selected = kind
+		_select_kind(kind)
 
 
 func _refresh_hud() -> void:
@@ -512,7 +602,7 @@ func _refresh_hud() -> void:
 		return
 	overlay.visible = true
 	if sim.outcome == Sim.OUTCOME_WON:
-		outcome_label.text = "The surge breaks.\nSeventy-one nights passed, and the orchard still stands."
+		outcome_label.text = "The surge breaks.\nEighty-nine nights passed, and the orchard still stands."
 	else:
 		outcome_label.text = "The lights went out.\nHealth reached zero before the orchard was clear."
 
@@ -576,68 +666,51 @@ func _hotkey_text(kind: int) -> String:
 		return "\\"
 	if kind == Catalog.ZUCCHETTO:
 		return "["
+	if kind == Catalog.CINCTURE:
+		return "]"
+	if kind == Catalog.VIMPA:
+		return "^"
+	if kind == Catalog.SUDARIUM:
+		return "_"
+	if kind == Catalog.ALMUCE:
+		return "-"
+	if kind == Catalog.RATIONAL:
+		return "~"
+	if kind == Catalog.APPARELS:
+		return "}"
+	if kind == Catalog.HUMERAL:
+		return "|"
+	if kind == Catalog.ORALE:
+		return "{"
+	if kind == Catalog.FANON:
+		return "`"
 	return str(kind + 1)
 
 
-func _card_top_for(kind: int) -> float:
-	var y := CARD_TOP + float(kind) * (CARD_H + CARD_GAP)
-	# Shawl stays y 6294–6634. Stole stays y 6634–6974. Mantle stays y 6974–7314.
-	# Tippet stays y 7314–7654. The wimple card stays y 7654–7994.
-	# The alb card stays on the wimple's bottom, y 7994–8334.
-	# The amice card stays on the alb's bottom, y 8334–8674.
-	# The orphrey card stays on the amice's bottom, y 8674–9014.
-	# The maniple card stays on the orphrey's bottom, y 9014–9354.
-	# The chasuble card stays on the maniple's bottom, y 9354–9694.
-	# The dalmatic card stays on the chasuble's bottom, y 9694–10034.
-	# The tunicle card stays on the dalmatic's bottom, y 10034–10374.
-	# The rochet card stays on the tunicle's bottom, y 10374–10714.
-	# The cope card starts on the rochet's bottom, y 10714–11054.
-	# The surplice card starts on the cope's bottom, y 11054–11394.
-	# The cotta card stays y 11394–11734.
-	# The chimere card stays y 11734–12074.
-	# The mozzetta card stays y 12074–12414. The biretta card stays y 12414–12754.
-	# The zucchetto card starts on the biretta's bottom, y 12754–13094, so the 13160 window keeps the same 66px spare.
-	if kind >= Catalog.ZUCCHETTO:
-		y -= CARD_GAP * 20.0
-	elif kind >= Catalog.BIRETTA:
-		y -= CARD_GAP * 19.0
-	elif kind >= Catalog.MOZZETTA:
-		y -= CARD_GAP * 18.0
-	elif kind >= Catalog.CHIMERE:
-		y -= CARD_GAP * 17.0
-	elif kind >= Catalog.COTTA:
-		y -= CARD_GAP * 16.0
-	elif kind >= Catalog.SURPLICE:
-		y -= CARD_GAP * 15.0
-	elif kind >= Catalog.COPE:
-		y -= CARD_GAP * 14.0
-	elif kind >= Catalog.ROCHET:
-		y -= CARD_GAP * 13.0
-	elif kind >= Catalog.TUNICLE:
-		y -= CARD_GAP * 12.0
-	elif kind >= Catalog.DALMATIC:
-		y -= CARD_GAP * 11.0
-	elif kind >= Catalog.CHASUBLE:
-		y -= CARD_GAP * 10.0
-	elif kind >= Catalog.MANIPLE:
-		y -= CARD_GAP * 9.0
-	elif kind >= Catalog.ORPHREY:
-		y -= CARD_GAP * 8.0
-	elif kind >= Catalog.AMICE:
-		y -= CARD_GAP * 7.0
-	elif kind >= Catalog.ALB:
-		y -= CARD_GAP * 6.0
-	elif kind >= Catalog.WIMPLE:
-		y -= CARD_GAP * 5.0
-	elif kind >= Catalog.TIPPET:
-		y -= CARD_GAP * 4.0
-	elif kind >= Catalog.MANTLE:
-		y -= CARD_GAP * 3.0
-	elif kind >= Catalog.STOLE:
-		y -= CARD_GAP * 2.0
-	elif kind >= Catalog.SHAWL:
-		y -= CARD_GAP
-	return y
+func _fit_cards() -> void:
+	if card_column == null:
+		return
+	var y := 0.0
+	for kind in card_panels.size():
+		var panel: PanelContainer = card_panels[kind]
+		var box: Control = plant_card_boxes[kind]
+		panel.custom_minimum_size = Vector2.ZERO
+		if box is Container:
+			box.notification(Container.NOTIFICATION_SORT_CHILDREN)
+		var style := panel.get_theme_stylebox("panel")
+		var pad_y := 16.0
+		if style != null:
+			pad_y = style.get_margin(SIDE_TOP) + style.get_margin(SIDE_BOTTOM)
+		var need := box.get_combined_minimum_size()
+		var h := maxf(48.0, ceilf(need.y + pad_y) + 2.0)
+		panel.custom_minimum_size = Vector2(CARD_W, h)
+		panel.position = Vector2(0, y)
+		panel.size = Vector2(CARD_W, h)
+		y += h + CARD_GAP
+	var total := maxf(y - CARD_GAP, 0.0)
+	card_column.custom_minimum_size = Vector2(CARD_W, total)
+	card_column.size = Vector2(CARD_W, total)
+	_reveal_card(selected)
 
 
 func _label(text: String, size: int, color: Color) -> Label:
@@ -658,9 +731,8 @@ func _panel_style(bg: Color, border: Color) -> StyleBoxFlat:
 	style.set_corner_radius_all(6)
 	style.content_margin_left = 10
 	style.content_margin_right = 10
-	# The mildew line still has to fit the locked 340px card. Two pixels less vertical padding keeps that card from growing.
-	style.content_margin_top = 2
-	style.content_margin_bottom = 2
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
 	return style
 
 
@@ -792,6 +864,24 @@ func _draw_fog() -> void:
 				draw_rect(rect, Color(0.28, 0.28, 0.30, 0.16), true)
 			if sim.tile_zucchettos_smut(tx, ty):
 				draw_rect(rect, Color(0.55, 0.22, 0.30, 0.16), true)
+			if sim.tile_cinctures_bunt(tx, ty):
+				draw_rect(rect, Color(0.48, 0.54, 0.36, 0.16), true)
+			if sim.tile_vimpas_ergot(tx, ty):
+				draw_rect(rect, Color(0.58, 0.48, 0.68, 0.16), true)
+			if sim.tile_almuces_anthracnose(tx, ty):
+				draw_rect(rect, Color(0.62, 0.52, 0.40, 0.16), true)
+			if sim.tile_rationals_mold(tx, ty):
+				draw_rect(rect, Color(0.48, 0.58, 0.40, 0.16), true)
+			if sim.tile_apparels_yellows(tx, ty):
+				draw_rect(rect, Color(0.70, 0.58, 0.16, 0.16), true)
+			if sim.tile_humerals_mosaic(tx, ty):
+				draw_rect(rect, Color(0.48, 0.40, 0.62, 0.16), true)
+			if sim.tile_orales_curl(tx, ty):
+				draw_rect(rect, Color(0.70, 0.36, 0.22, 0.16), true)
+			if sim.tile_fanons_wilt(tx, ty):
+				draw_rect(rect, Color(0.84, 0.72, 0.36, 0.16), true)
+			if sim.tile_sudariums_canker(tx, ty):
+				draw_rect(rect, Color(0.78, 0.70, 0.52, 0.16), true)
 			if sim.tile_splits_hide(tx, ty):
 				draw_rect(rect, Color(0.86, 0.7, 0.42, 0.1), true)
 
@@ -1209,6 +1299,98 @@ func _draw_plant(plant) -> void:
 			draw_rect(Rect2(at + Vector2(-4, -8), Vector2(8, 7)), Color("6e675c"), false, 1.2)
 			var rochet_pulse := 0.55 + 0.45 * sin(float(sim.tick) * 0.018)
 			draw_arc(at + Vector2(0, 4), 9.0, 0.2, PI - 0.2, 8, Color(0.96, 0.94, 0.88, 0.35 + 0.3 * rochet_pulse), 1.3, true)
+		Catalog.ALMUCE:
+			# Two fur almuce bands. Not the rational's olive cloth.
+			draw_rect(Rect2(at + Vector2(-11, -6), Vector2(22, 5)), Color("c4b49a"), true)
+			draw_rect(Rect2(at + Vector2(-11, 2), Vector2(22, 5)), Color("c4b49a"), true)
+			draw_rect(Rect2(at + Vector2(-11, -6), Vector2(22, 5)), Color("5a4632"), false, 1.2)
+			draw_rect(Rect2(at + Vector2(-11, 2), Vector2(22, 5)), Color("5a4632"), false, 1.2)
+			var almuce_pulse := 0.55 + 0.45 * sin(float(sim.tick) * -0.006)
+			draw_arc(at, 14.0, 0.6, PI - 0.5, 10, Color(0.55, 0.46, 0.36, 0.35 + 0.3 * almuce_pulse), 1.2, true)
+		Catalog.RATIONAL:
+			# Two olive rational bands. Not the apparels' gold cloth.
+			draw_rect(Rect2(at + Vector2(-11, -6), Vector2(22, 5)), Color("8a9a6a"), true)
+			draw_rect(Rect2(at + Vector2(-11, 2), Vector2(22, 5)), Color("8a9a6a"), true)
+			draw_rect(Rect2(at + Vector2(-11, -6), Vector2(22, 5)), Color("3d4a28"), false, 1.2)
+			draw_rect(Rect2(at + Vector2(-11, 2), Vector2(22, 5)), Color("3d4a28"), false, 1.2)
+			var rational_pulse := 0.55 + 0.45 * sin(float(sim.tick) * -0.004)
+			draw_arc(at, 14.0, 0.6, PI - 0.5, 10, Color(0.48, 0.58, 0.36, 0.35 + 0.3 * rational_pulse), 1.2, true)
+		Catalog.APPARELS:
+			# Two gold apparels bands. Not the humeral's violet veil.
+			draw_rect(Rect2(at + Vector2(-11, -6), Vector2(22, 5)), Color("e2c15a"), true)
+			draw_rect(Rect2(at + Vector2(-11, 2), Vector2(22, 5)), Color("e2c15a"), true)
+			draw_rect(Rect2(at + Vector2(-11, -6), Vector2(22, 5)), Color("6a4a12"), false, 1.2)
+			draw_rect(Rect2(at + Vector2(-11, 2), Vector2(22, 5)), Color("6a4a12"), false, 1.2)
+			var apparels_pulse := 0.55 + 0.45 * sin(float(sim.tick) * -0.002)
+			draw_arc(at, 14.0, 0.5, PI - 0.4, 10, Color(0.72, 0.58, 0.16, 0.35 + 0.3 * apparels_pulse), 1.2, true)
+		Catalog.HUMERAL:
+			# A violet shoulder veil. Not the orale's gold cloth and crimson edge.
+			draw_colored_polygon(PackedVector2Array([
+				at + Vector2(-12, -3),
+				at + Vector2(12, -6),
+				at + Vector2(11, 8),
+				at + Vector2(-11, 7),
+			]), Color("d8d0ea"))
+			draw_rect(Rect2(at + Vector2(-12, -4), Vector2(24, 12)), Color("4a3a78"), false, 1.4)
+			draw_line(at + Vector2(-8, 0), at + Vector2(8, 1), Color("4a3a78"), 1.2)
+			var humeral_pulse := 0.55 + 0.45 * sin(float(sim.tick) * 0.000)
+			draw_arc(at, 14.0, 0.4, PI - 0.3, 10, Color(0.50, 0.42, 0.68, 0.35 + 0.3 * humeral_pulse), 1.2, true)
+		Catalog.ORALE:
+			# A gold-embroidered shoulder cloth with a crimson edge. Not the fanon's white silk and gold stripes.
+			draw_colored_polygon(PackedVector2Array([
+				at + Vector2(-11, -4),
+				at + Vector2(11, -5),
+				at + Vector2(10, 7),
+				at + Vector2(-10, 6),
+			]), Color("c4a15a"))
+			draw_rect(Rect2(at + Vector2(-11, -4), Vector2(22, 11)), Color("8c2f2f"), false, 1.4)
+			draw_line(at + Vector2(0, -2), at + Vector2(0, 4), Color("8c2f2f"), 1.2)
+			draw_line(at + Vector2(-3, 1), at + Vector2(3, 1), Color("8c2f2f"), 1.2)
+			var orale_pulse := 0.55 + 0.45 * sin(float(sim.tick) * 0.002)
+			draw_arc(at, 13.0, 0.3, PI - 0.2, 10, Color(0.70, 0.36, 0.22, 0.35 + 0.3 * orale_pulse), 1.2, true)
+		Catalog.FANON:
+			# A short shoulder cape of white silk with gold stripes. Not the sudarium's folded white linen.
+			draw_colored_polygon(PackedVector2Array([
+				at + Vector2(-10, -5),
+				at + Vector2(10, -6),
+				at + Vector2(9, 6),
+				at + Vector2(-9, 5),
+			]), Color("fbf6ea"))
+			draw_line(at + Vector2(-8, -2), at + Vector2(8, -3), Color("e2c56a"), 1.6)
+			draw_line(at + Vector2(-7, 2), at + Vector2(7, 1), Color("e2c56a"), 1.4)
+			var fanon_pulse := 0.55 + 0.45 * sin(float(sim.tick) * 0.004)
+			draw_arc(at, 12.0, 0.35, PI - 0.25, 10, Color(0.86, 0.74, 0.40, 0.35 + 0.3 * fanon_pulse), 1.2, true)
+		Catalog.SUDARIUM:
+			# A folded white linen cloth. Not the vimpa's pale silk shoulder veil.
+			draw_colored_polygon(PackedVector2Array([
+				at + Vector2(-9, -6),
+				at + Vector2(9, -4),
+				at + Vector2(8, 7),
+				at + Vector2(-8, 6),
+			]), Color("efe6d4"))
+			draw_line(at + Vector2(-7, -1), at + Vector2(7, 1), Color("f7f1e4"), 1.3)
+			draw_line(at + Vector2(-6, 3), at + Vector2(6, 4), Color("c8b8d4"), 1.0)
+			var sudarium_pulse := 0.55 + 0.45 * sin(float(sim.tick) * 0.006)
+			draw_arc(at, 11.0, 0.4, PI - 0.3, 10, Color(0.82, 0.74, 0.58, 0.35 + 0.3 * sudarium_pulse), 1.2, true)
+		Catalog.VIMPA:
+			# A pale silk shoulder veil. Not the cincture's knotted hemp cord.
+			draw_colored_polygon(PackedVector2Array([
+				at + Vector2(-10, -2),
+				at + Vector2(10, -2),
+				at + Vector2(7, 8),
+				at + Vector2(-7, 8),
+			]), Color("c8b8d4"))
+			draw_line(at + Vector2(-8, 0), at + Vector2(8, 0), Color("f4eef8"), 1.4)
+			draw_circle(at + Vector2(0, 6), 1.8, Color("e7d7a4"))
+			var vimpa_pulse := 0.55 + 0.45 * sin(float(sim.tick) * 0.008)
+			draw_arc(at, 11.0, PI + 0.2, TAU - 0.2, 12, Color(0.62, 0.50, 0.72, 0.35 + 0.3 * vimpa_pulse), 1.2, true)
+		Catalog.CINCTURE:
+			# A knotted hemp cord. Not the zucchetto's round rose skullcap.
+			draw_arc(at + Vector2(0, 2), 9.0, 0.55, PI - 0.15, 12, Color("6d7a52"), 2.4, true)
+			draw_arc(at + Vector2(1, 3), 7.0, PI + 0.35, TAU - 0.25, 12, Color("8a9468"), 2.0, true)
+			draw_circle(at + Vector2(0, 2), 2.2, Color("e7d7a4"))
+			var cincture_pulse := 0.55 + 0.45 * sin(float(sim.tick) * 0.010)
+			draw_arc(at, 11.0, 0.15, TAU - 0.15, 16, Color(0.42, 0.48, 0.32, 0.35 + 0.3 * cincture_pulse), 1.2, true)
 		Catalog.ZUCCHETTO:
 			# A round rose skullcap. Not the biretta's black square cap.
 			draw_circle(at + Vector2(0, -2), 8.0, Color("8d3040"))
@@ -1409,6 +1591,33 @@ func _draw_shot(shot) -> void:
 				at + Vector2(-2, 1),
 			]), Color("ffffff"))
 			draw_line(at + Vector2(-3, 2), at + Vector2(3, 4), Color("f7f4ee"), 1.6)
+		Catalog.ALMUCE:
+			draw_rect(Rect2(at + Vector2(-5, -3), Vector2(10, 2)), Color("c4b49a"), true)
+			draw_rect(Rect2(at + Vector2(-5, 1), Vector2(10, 2)), Color("5a4632"), false, 1.0)
+		Catalog.RATIONAL:
+			draw_rect(Rect2(at + Vector2(-5, -3), Vector2(10, 2)), Color("8a9a6a"), true)
+			draw_rect(Rect2(at + Vector2(-5, 1), Vector2(10, 2)), Color("3d4a28"), false, 1.0)
+		Catalog.APPARELS:
+			draw_rect(Rect2(at + Vector2(-5, -3), Vector2(10, 2)), Color("e2c15a"), true)
+			draw_rect(Rect2(at + Vector2(-5, 1), Vector2(10, 2)), Color("6a4a12"), false, 1.0)
+		Catalog.HUMERAL:
+			draw_line(at + Vector2(-5, 0), at + Vector2(5, 0), Color("d8d0ea"), 2.2)
+			draw_rect(Rect2(at + Vector2(-5, -2), Vector2(10, 5)), Color("4a3a78"), false, 1.0)
+		Catalog.ORALE:
+			draw_line(at + Vector2(-5, -1), at + Vector2(5, -1), Color("c4a15a"), 2.0)
+			draw_rect(Rect2(at + Vector2(-5, -2), Vector2(10, 5)), Color("8c2f2f"), false, 1.0)
+		Catalog.FANON:
+			draw_line(at + Vector2(-5, -2), at + Vector2(5, -2), Color("e2c56a"), 1.6)
+			draw_line(at + Vector2(-4, 1), at + Vector2(4, 1), Color("fbf6ea"), 1.8)
+		Catalog.SUDARIUM:
+			draw_line(at + Vector2(-4, -1), at + Vector2(4, 1), Color("efe6d4"), 2.2)
+			draw_line(at + Vector2(-3, 2), at + Vector2(3, 2), Color("f7f1e4"), 1.2)
+		Catalog.VIMPA:
+			draw_line(at + Vector2(-5, 0), at + Vector2(5, 0), Color("c8b8d4"), 2.2)
+			draw_circle(at + Vector2(0, 2), 1.4, Color("f4eef8"))
+		Catalog.CINCTURE:
+			draw_arc(at, 4.2, 0.4, PI - 0.2, 8, Color("6d7a52"), 1.8, true)
+			draw_circle(at, 1.6, Color("e7d7a4"))
 		Catalog.ZUCCHETTO:
 			draw_circle(at, 3.2, Color("8d3040"))
 			draw_arc(at, 4.4, 0.4, PI - 0.4, 8, Color("e7d7a4"), 1.2, true)
@@ -1441,6 +1650,29 @@ func _draw_shot(shot) -> void:
 func _draw_pest(pest) -> void:
 	var at := _screen(pest.pos)
 	var flutter := sin(float(sim.tick) * 0.45 + float(pest.id)) * 3.0
+	if _anthracnose_only(pest):
+		_draw_anthracnose_moth(at, pest, flutter)
+	if _mold_only(pest):
+		_draw_mold_moth(at, pest, flutter)
+	if _yellows_only(pest):
+		_draw_yellows_moth(at, pest, flutter)
+	if _mosaic_only(pest):
+		_draw_mosaic_moth(at, pest, flutter)
+	if _curl_only(pest):
+		_draw_curl_moth(at, pest, flutter)
+		return
+	if _wilt_only(pest):
+		_draw_wilt_moth(at, pest, flutter)
+		return
+	if _canker_only(pest):
+		_draw_canker_moth(at, pest, flutter)
+		return
+	if _ergot_only(pest):
+		_draw_ergot_moth(at, pest, flutter)
+		return
+	if _bunt_only(pest):
+		_draw_bunt_moth(at, pest, flutter)
+		return
 	if _smut_only(pest):
 		_draw_smut_moth(at, pest, flutter)
 		return
@@ -1551,7 +1783,7 @@ func _draw_pest(pest) -> void:
 	if pest.slow_ticks > 0:
 		wing = Color("2f6b58")
 		body = Color("21483c")
-		if pest.shrouded or pest.rinded or pest.pitched or pest.frosted or pest.webbed or pest.glassed or pest.scaled or pest.mailed or pest.hided or pest.dusked or pest.veiled or pest.palled or pest.gloomed or pest.murked or pest.dreaded or pest.woed or pest.blighted or pest.rotted or pest.mildewed or pest.rusted or pest.scabbed or pest.spotted or pest.scalded or pest.blistered or pest.charred or pest.scorched or pest.seared or pest.singed or pest.branded or pest.scathed or pest.cautered or pest.blained or pest.scurfed or pest.smutted:
+		if pest.shrouded or pest.rinded or pest.pitched or pest.frosted or pest.webbed or pest.glassed or pest.scaled or pest.mailed or pest.hided or pest.dusked or pest.veiled or pest.palled or pest.gloomed or pest.murked or pest.dreaded or pest.woed or pest.blighted or pest.rotted or pest.mildewed or pest.rusted or pest.scabbed or pest.spotted or pest.scalded or pest.blistered or pest.charred or pest.scorched or pest.seared or pest.singed or pest.branded or pest.scathed or pest.cautered or pest.blained or pest.scurfed or pest.smutted or pest.bunted or pest.ergoted or pest.cankered or pest.wilted or pest.curled or pest.mosaicked or pest.yellowsed or pest.molded or pest.anthracnosed:
 			wing = Color("2a4038")
 			body = Color("1c2c28")
 	draw_colored_polygon(PackedVector2Array([
@@ -1663,6 +1895,24 @@ func _draw_pest(pest) -> void:
 		draw_arc(at, 103.0, 2.25, TAU - 3.1, 12, Color(0.72, 0.28, 0.16, 0.95), 1.8, true)
 	if pest.blained:
 		draw_arc(at, 106.0, 2.4, TAU - 3.25, 12, Color(0.42, 0.24, 0.62, 0.95), 1.8, true)
+	if pest.anthracnosed:
+		draw_arc(at, 139.0, 4.05, TAU - 4.9, 12, Color(0.62, 0.50, 0.36, 0.95), 1.8, true)
+	if pest.molded:
+		draw_arc(at, 136.0, 3.9, TAU - 4.75, 12, Color(0.50, 0.62, 0.38, 0.95), 1.8, true)
+	if pest.yellowsed:
+		draw_arc(at, 133.0, 3.75, TAU - 4.6, 12, Color(0.75, 0.62, 0.18, 0.95), 1.8, true)
+	if pest.mosaicked:
+		draw_arc(at, 130.0, 3.6, TAU - 4.45, 12, Color(0.50, 0.42, 0.68, 0.95), 1.8, true)
+	if pest.curled:
+		draw_arc(at, 127.0, 3.45, TAU - 4.3, 12, Color(0.70, 0.36, 0.20, 0.95), 1.8, true)
+	if pest.wilted:
+		draw_arc(at, 124.0, 3.3, TAU - 4.15, 12, Color(0.86, 0.74, 0.40, 0.95), 1.8, true)
+	if pest.cankered:
+		draw_arc(at, 121.0, 3.15, TAU - 4.0, 12, Color(0.82, 0.74, 0.58, 0.95), 1.8, true)
+	if pest.ergoted:
+		draw_arc(at, 118.0, 3.0, TAU - 3.85, 12, Color(0.62, 0.50, 0.72, 0.95), 1.8, true)
+	if pest.bunted:
+		draw_arc(at, 115.0, 2.85, TAU - 3.7, 12, Color(0.48, 0.54, 0.34, 0.95), 1.8, true)
 	if pest.smutted:
 		draw_arc(at, 112.0, 2.7, TAU - 3.55, 12, Color(0.64, 0.28, 0.36, 0.95), 1.8, true)
 	if pest.scurfed:
@@ -1674,27 +1924,191 @@ func _draw_pest(pest) -> void:
 
 
 func _dread_only(pest) -> bool:
-	return pest.dreaded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.dreaded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _woe_only(pest) -> bool:
-	return pest.woed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.woed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _blight_only(pest) -> bool:
-	return pest.blighted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.blighted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _rot_only(pest) -> bool:
-	return pest.rotted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.rotted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _mildew_only(pest) -> bool:
-	return pest.mildewed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.mildewed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+
+
+func _anthracnose_only(pest) -> bool:
+	return pest.anthracnosed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded
+
+
+func _mold_only(pest) -> bool:
+	return pest.molded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.anthracnosed
+
+
+func _yellows_only(pest) -> bool:
+	return pest.yellowsed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.molded and not pest.anthracnosed
+
+
+func _mosaic_only(pest) -> bool:
+	return pest.mosaicked and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+
+
+func _curl_only(pest) -> bool:
+	return pest.curled and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+
+
+func _wilt_only(pest) -> bool:
+	return pest.wilted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+
+
+func _draw_anthracnose_moth(at: Vector2, pest, flutter: float) -> void:
+	# Two fur almuce bands. Not the mold moth's olive cloth.
+	var cloth := Color("c4b49a")
+	var edge := Color("5a4632")
+	if pest.slow_ticks > 0:
+		cloth = Color("8a7a62")
+	draw_rect(Rect2(at + Vector2(-7, -4), Vector2(14, 3)), cloth, true)
+	draw_rect(Rect2(at + Vector2(-7, 1), Vector2(14, 3)), cloth, true)
+	draw_rect(Rect2(at + Vector2(-7, -4), Vector2(14, 3)), edge, false, 1.1)
+	draw_rect(Rect2(at + Vector2(-7, 1), Vector2(14, 3)), edge, false, 1.1)
+
+
+func _draw_mold_moth(at: Vector2, pest, flutter: float) -> void:
+	# Two olive rational bands. Not the yellows moth's gold cloth.
+	var cloth := Color("8a9a6a")
+	var edge := Color("3d4a28")
+	if pest.slow_ticks > 0:
+		cloth = Color("6a6848")
+	draw_rect(Rect2(at + Vector2(-7, -4), Vector2(14, 3)), cloth, true)
+	draw_rect(Rect2(at + Vector2(-7, 1), Vector2(14, 3)), cloth, true)
+	draw_rect(Rect2(at + Vector2(-7, -4), Vector2(14, 3)), edge, false, 1.1)
+	draw_rect(Rect2(at + Vector2(-7, 1), Vector2(14, 3)), edge, false, 1.1)
+
+
+func _draw_yellows_moth(at: Vector2, pest, flutter: float) -> void:
+	# Two gold apparels bands. Not the mosaic moth's violet veil.
+	var cloth := Color("e2c15a")
+	var edge := Color("6a4a12")
+	if pest.slow_ticks > 0:
+		cloth = Color("6a6848")
+	draw_rect(Rect2(at + Vector2(-7, -4), Vector2(14, 3)), cloth, true)
+	draw_rect(Rect2(at + Vector2(-7, 1), Vector2(14, 3)), cloth, true)
+	draw_rect(Rect2(at + Vector2(-7, -4), Vector2(14, 3)), edge, false, 1.1)
+	draw_rect(Rect2(at + Vector2(-7, 1), Vector2(14, 3)), edge, false, 1.1)
+
+
+func _draw_mosaic_moth(at: Vector2, pest, flutter: float) -> void:
+	# A violet shoulder veil. Not the curl moth's gold cloth and crimson edge.
+	var cloth := Color("d8d0ea")
+	var edge := Color("4a3a78")
+	if pest.slow_ticks > 0:
+		cloth = Color("5a5870")
+	draw_colored_polygon(PackedVector2Array([
+		at + Vector2(-8, -2),
+		at + Vector2(8, -4),
+		at + Vector2(7, 5),
+		at + Vector2(-7, 4),
+	]), cloth)
+	draw_rect(Rect2(at + Vector2(-8, -3), Vector2(16, 8)), edge, false, 1.2)
+	draw_line(at + Vector2(-5, 0), at + Vector2(5, 1), edge, 1.1)
+
+
+func _draw_curl_moth(at: Vector2, pest, flutter: float) -> void:
+	# A gold shoulder cloth with a crimson edge. Not the wilt moth's white silk and gold stripes.
+	var cloth := Color("c4a15a")
+	var edge := Color("8c2f2f")
+	if pest.slow_ticks > 0:
+		cloth = Color("6a4028")
+	draw_colored_polygon(PackedVector2Array([
+		at + Vector2(-7, -3),
+		at + Vector2(7, -4),
+		at + Vector2(6, 4),
+		at + Vector2(-6, 3),
+	]), cloth)
+	draw_rect(Rect2(at + Vector2(-7, -3), Vector2(14, 7)), edge, false, 1.1)
+	draw_circle(at + Vector2(0, flutter * 0.03), 1.3, edge)
+
+
+func _draw_wilt_moth(at: Vector2, pest, flutter: float) -> void:
+	# A short shoulder cape of white silk with gold stripes. Not the canker moth's folded white linen.
+	var silk := Color("fbf6ea")
+	var stripe := Color("e2c56a")
+	if pest.slow_ticks > 0:
+		silk = Color("8a7040")
+	draw_colored_polygon(PackedVector2Array([
+		at + Vector2(-7, -4),
+		at + Vector2(7, -5),
+		at + Vector2(6, 4),
+		at + Vector2(-6, 3),
+	]), silk)
+	draw_line(at + Vector2(-5, -1), at + Vector2(5, -2), stripe, 1.3)
+	draw_line(at + Vector2(-4, 2), at + Vector2(4, 1), stripe, 1.1)
+	draw_circle(at + Vector2(0, flutter * 0.03), 1.4, stripe)
+
+
+func _canker_only(pest) -> bool:
+	return pest.cankered and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+
+
+func _draw_canker_moth(at: Vector2, pest, flutter: float) -> void:
+	# A folded white linen cloth. Not the ergot moth's pale silk shoulder veil.
+	var linen := Color("efe6d4")
+	var hem := Color("f7f1e4")
+	if pest.slow_ticks > 0:
+		linen = Color("8a7d62")
+	draw_colored_polygon(PackedVector2Array([
+		at + Vector2(-6, -4),
+		at + Vector2(6, -3),
+		at + Vector2(5, 4),
+		at + Vector2(-5, 3),
+	]), linen)
+	draw_line(at + Vector2(-4, 0), at + Vector2(4, 1), hem, 1.1)
+	draw_circle(at + Vector2(0, flutter * 0.03), 1.5, hem)
+
+
+func _ergot_only(pest) -> bool:
+	return pest.ergoted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+
+
+func _draw_ergot_moth(at: Vector2, pest, flutter: float) -> void:
+	# A pale silk shoulder veil. Not the bunt moth's knotted hemp cord.
+	var silk := Color("c8b8d4")
+	var hem := Color("f4eef8")
+	if pest.slow_ticks > 0:
+		silk = Color("6a5878")
+	draw_colored_polygon(PackedVector2Array([
+		at + Vector2(-7, -2),
+		at + Vector2(7, -2),
+		at + Vector2(5, 5),
+		at + Vector2(-5, 5),
+	]), silk)
+	draw_line(at + Vector2(-5, 0), at + Vector2(5, 0), hem, 1.2)
+	draw_circle(at + Vector2(0, flutter * 0.04), 1.6, hem)
+
+
+func _bunt_only(pest) -> bool:
+	return pest.bunted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
+
+
+func _draw_bunt_moth(at: Vector2, pest, flutter: float) -> void:
+	# A knotted hemp cord. Not the smut moth's round rose skullcap.
+	var cord := Color("6d7a52")
+	var knot := Color("e7d7a4")
+	if pest.slow_ticks > 0:
+		cord = Color("3e4a32")
+	draw_arc(at, 6.2, 0.35, PI - 0.2, 10, cord, 2.2, true)
+	draw_arc(at + Vector2(1, 1), 5.0, PI + 0.25, TAU - 0.35, 10, cord, 2.0, true)
+	draw_circle(at + Vector2(0, flutter * 0.04), 2.0, knot)
 
 
 func _smut_only(pest) -> bool:
-	return pest.smutted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed
+	return pest.smutted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _draw_smut_moth(at: Vector2, pest, flutter: float) -> void:
@@ -1709,7 +2123,7 @@ func _draw_smut_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _scurf_only(pest) -> bool:
-	return pest.scurfed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.smutted
+	return pest.scurfed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _draw_scurf_moth(at: Vector2, pest, flutter: float) -> void:
@@ -1729,7 +2143,7 @@ func _draw_scurf_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _blain_only(pest) -> bool:
-	return pest.blained and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.scurfed and not pest.smutted
+	return pest.blained and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _draw_blain_moth(at: Vector2, pest, flutter: float) -> void:
@@ -1749,7 +2163,7 @@ func _draw_blain_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _cauter_only(pest) -> bool:
-	return pest.cautered and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.cautered and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _draw_cauter_moth(at: Vector2, pest, flutter: float) -> void:
@@ -1775,7 +2189,7 @@ func _draw_cauter_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _scathe_only(pest) -> bool:
-	return pest.scathed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.scathed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _draw_scathe_moth(at: Vector2, pest, flutter: float) -> void:
@@ -1797,7 +2211,7 @@ func _draw_scathe_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _brand_only(pest) -> bool:
-	return pest.branded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.branded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _draw_brand_moth(at: Vector2, pest, flutter: float) -> void:
@@ -1818,7 +2232,7 @@ func _draw_brand_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _singe_only(pest) -> bool:
-	return pest.singed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.singed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _draw_singe_moth(at: Vector2, pest, flutter: float) -> void:
@@ -1849,35 +2263,35 @@ func _draw_singe_moth(at: Vector2, pest, flutter: float) -> void:
 
 
 func _sear_only(pest) -> bool:
-	return pest.seared and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.seared and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _scorch_only(pest) -> bool:
-	return pest.scorched and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.scorched and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _char_only(pest) -> bool:
-	return pest.charred and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.charred and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _blister_only(pest) -> bool:
-	return pest.blistered and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.blistered and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _scald_only(pest) -> bool:
-	return pest.scalded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.scalded and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.spotted and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _spot_only(pest) -> bool:
-	return pest.spotted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.spotted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.scabbed and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _scab_only(pest) -> bool:
-	return pest.scabbed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.scabbed and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.rusted and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _rust_only(pest) -> bool:
-	return pest.rusted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted
+	return pest.rusted and not pest.shrouded and not pest.rinded and not pest.pitched and not pest.frosted and not pest.webbed and not pest.glassed and not pest.scaled and not pest.mailed and not pest.hided and not pest.dusked and not pest.veiled and not pest.palled and not pest.gloomed and not pest.murked and not pest.dreaded and not pest.woed and not pest.blighted and not pest.rotted and not pest.mildewed and not pest.scabbed and not pest.spotted and not pest.scalded and not pest.blistered and not pest.charred and not pest.scorched and not pest.seared and not pest.singed and not pest.branded and not pest.scathed and not pest.cautered and not pest.blained and not pest.scurfed and not pest.smutted and not pest.bunted and not pest.ergoted and not pest.cankered and not pest.wilted and not pest.curled and not pest.mosaicked and not pest.yellowsed and not pest.molded and not pest.anthracnosed
 
 
 func _draw_sear_moth(at: Vector2, pest, flutter: float) -> void:
