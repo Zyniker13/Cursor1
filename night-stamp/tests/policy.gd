@@ -23,6 +23,7 @@ static var _sepultus_plan: Array = []
 static var _crucifixus_plan: Array = []
 static var _venturus_plan: Array = []
 static var _mortuos_plan: Array = []
+static var _adoratur_plan: Array = []
 static var _simul_plan: Array = []
 static var _procedit_plan: Array = []
 static var _filioque_plan: Array = []
@@ -95,93 +96,181 @@ static func choose(state) -> Dictionary:
 		return {"type": "relic", "id": Rules.RELIC_DEEP_WELL}
 	if state.phase != "play":
 		return {"type": "end"}
+	if state.shift == Rules.SHIFT_ADORATUR and String(Rules.traveler(state)["rule"]) == "drop_if_polisher_count":
+		var adoratur_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if adoratur_fresh:
+			_adoratur_plan = _adoratur_toll_script()
+		if not _adoratur_plan.is_empty():
+			var adoratur_step = _adoratur_plan[0]
+			if String(adoratur_step[0]) == "end":
+				_adoratur_plan.pop_front()
+				return {"type": "end"}
+			var adoratur_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(adoratur_step[0]):
+					adoratur_index = index
+					break
+			if adoratur_index >= 0:
+				_adoratur_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": adoratur_index,
+					"row": int(adoratur_step[1]),
+					"col": int(adoratur_step[2]),
+				}
+	if state.shift == Rules.SHIFT_ADORATUR and String(Rules.traveler(state)["rule"]) == "double_gutta_fill":
+		var adoratur_fill_fresh = state.traveler_index == 1 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if adoratur_fill_fresh:
+			_adoratur_plan = _adoratur_fill_script()
+		if not _adoratur_plan.is_empty():
+			var adoratur_fill_step = _adoratur_plan[0]
+			if String(adoratur_fill_step[0]) == "end":
+				_adoratur_plan.pop_front()
+				return {"type": "end"}
+			var adoratur_fill_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(adoratur_fill_step[0]):
+					adoratur_fill_index = index
+					break
+			if adoratur_fill_index >= 0:
+				_adoratur_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": adoratur_fill_index,
+					"row": int(adoratur_fill_step[1]),
+					"col": int(adoratur_fill_step[2]),
+				}
+	if state.shift == Rules.SHIFT_ADORATUR and String(Rules.traveler(state)["rule"]) == "yield_sanctum_vintage_pay":
+		var adoratur_pay_fresh = state.traveler_index == 2 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if adoratur_pay_fresh:
+			_adoratur_plan = _adoratur_pay_script()
+		if not _adoratur_plan.is_empty():
+			var adoratur_pay_step = _adoratur_plan[0]
+			if String(adoratur_pay_step[0]) == "end":
+				_adoratur_plan.pop_front()
+				return {"type": "end"}
+			var adoratur_pay_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(adoratur_pay_step[0]):
+					adoratur_pay_index = index
+					break
+			if adoratur_pay_index >= 0:
+				_adoratur_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": adoratur_pay_index,
+					"row": int(adoratur_pay_step[1]),
+					"col": int(adoratur_pay_step[2]),
+				}
+	if state.shift == Rules.SHIFT_ADORATUR and String(Rules.traveler(state)["rule"]) == "double_gutta_blank":
+		var adoratur_blank_fresh = state.traveler_index == 3 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if adoratur_blank_fresh:
+			_adoratur_plan = _adoratur_blank_script()
+		if not _adoratur_plan.is_empty():
+			var adoratur_gap_step = _adoratur_plan[0]
+			if String(adoratur_gap_step[0]) == "end":
+				_adoratur_plan.pop_front()
+				return {"type": "end"}
+			var adoratur_gap_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(adoratur_gap_step[0]):
+					adoratur_gap_index = index
+					break
+			if adoratur_gap_index >= 0:
+				_adoratur_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": adoratur_gap_index,
+					"row": int(adoratur_gap_step[1]),
+					"col": int(adoratur_gap_step[2]),
+				}
 	if state.shift == Rules.SHIFT_SIMUL and String(Rules.traveler(state)["rule"]) == "drop_if_polisher_count":
 		var simul_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
-		if procedit_fresh:
+		if simul_fresh:
 			_simul_plan = _simul_toll_script()
 		if not _simul_plan.is_empty():
 			var simul_step = _simul_plan[0]
-			if String(procedit_step[0]) == "end":
+			if String(simul_step[0]) == "end":
 				_simul_plan.pop_front()
 				return {"type": "end"}
 			var simul_index = -1
 			for index in state.hand.size():
-				if Rules.card_id_of(state, int(state.hand[index])) == String(procedit_step[0]):
-					procedit_index = index
+				if Rules.card_id_of(state, int(state.hand[index])) == String(simul_step[0]):
+					simul_index = index
 					break
-			if procedit_index >= 0:
+			if simul_index >= 0:
 				_simul_plan.pop_front()
 				return {
 					"type": "play",
-					"hand_index": procedit_index,
-					"row": int(procedit_step[1]),
-					"col": int(procedit_step[2]),
+					"hand_index": simul_index,
+					"row": int(simul_step[1]),
+					"col": int(simul_step[2]),
 				}
 	if state.shift == Rules.SHIFT_SIMUL and String(Rules.traveler(state)["rule"]) == "double_gutta_fill":
 		var simul_fill_fresh = state.traveler_index == 1 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
-		if procedit_fill_fresh:
+		if simul_fill_fresh:
 			_simul_plan = _simul_fill_script()
 		if not _simul_plan.is_empty():
 			var simul_fill_step = _simul_plan[0]
-			if String(procedit_fill_step[0]) == "end":
+			if String(simul_fill_step[0]) == "end":
 				_simul_plan.pop_front()
 				return {"type": "end"}
 			var simul_fill_index = -1
 			for index in state.hand.size():
-				if Rules.card_id_of(state, int(state.hand[index])) == String(procedit_fill_step[0]):
-					procedit_fill_index = index
+				if Rules.card_id_of(state, int(state.hand[index])) == String(simul_fill_step[0]):
+					simul_fill_index = index
 					break
-			if procedit_fill_index >= 0:
+			if simul_fill_index >= 0:
 				_simul_plan.pop_front()
 				return {
 					"type": "play",
-					"hand_index": procedit_fill_index,
-					"row": int(procedit_fill_step[1]),
-					"col": int(procedit_fill_step[2]),
+					"hand_index": simul_fill_index,
+					"row": int(simul_fill_step[1]),
+					"col": int(simul_fill_step[2]),
 				}
 	if state.shift == Rules.SHIFT_SIMUL and String(Rules.traveler(state)["rule"]) == "yield_sanctum_vintage_pay":
 		var simul_pay_fresh = state.traveler_index == 2 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
-		if procedit_pay_fresh:
+		if simul_pay_fresh:
 			_simul_plan = _simul_pay_script()
 		if not _simul_plan.is_empty():
 			var simul_pay_step = _simul_plan[0]
-			if String(procedit_pay_step[0]) == "end":
+			if String(simul_pay_step[0]) == "end":
 				_simul_plan.pop_front()
 				return {"type": "end"}
 			var simul_pay_index = -1
 			for index in state.hand.size():
-				if Rules.card_id_of(state, int(state.hand[index])) == String(procedit_pay_step[0]):
-					procedit_pay_index = index
+				if Rules.card_id_of(state, int(state.hand[index])) == String(simul_pay_step[0]):
+					simul_pay_index = index
 					break
-			if procedit_pay_index >= 0:
+			if simul_pay_index >= 0:
 				_simul_plan.pop_front()
 				return {
 					"type": "play",
-					"hand_index": procedit_pay_index,
-					"row": int(procedit_pay_step[1]),
-					"col": int(procedit_pay_step[2]),
+					"hand_index": simul_pay_index,
+					"row": int(simul_pay_step[1]),
+					"col": int(simul_pay_step[2]),
 				}
 	if state.shift == Rules.SHIFT_SIMUL and String(Rules.traveler(state)["rule"]) == "double_gutta_blank":
 		var simul_blank_fresh = state.traveler_index == 3 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
-		if procedit_blank_fresh:
+		if simul_blank_fresh:
 			_simul_plan = _simul_blank_script()
 		if not _simul_plan.is_empty():
 			var simul_gap_step = _simul_plan[0]
-			if String(procedit_gap_step[0]) == "end":
+			if String(simul_gap_step[0]) == "end":
 				_simul_plan.pop_front()
 				return {"type": "end"}
 			var simul_gap_index = -1
 			for index in state.hand.size():
-				if Rules.card_id_of(state, int(state.hand[index])) == String(procedit_gap_step[0]):
-					procedit_gap_index = index
+				if Rules.card_id_of(state, int(state.hand[index])) == String(simul_gap_step[0]):
+					simul_gap_index = index
 					break
-			if procedit_gap_index >= 0:
+			if simul_gap_index >= 0:
 				_simul_plan.pop_front()
 				return {
 					"type": "play",
-					"hand_index": procedit_gap_index,
-					"row": int(procedit_gap_step[1]),
-					"col": int(procedit_gap_step[2]),
+					"hand_index": simul_gap_index,
+					"row": int(simul_gap_step[1]),
+					"col": int(simul_gap_step[2]),
 				}
 	if state.shift == Rules.SHIFT_PROCEDIT and String(Rules.traveler(state)["rule"]) == "drop_if_polisher_count":
 		var procedit_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
@@ -1408,6 +1497,22 @@ static func _best_draft(state) -> int:
 	return best_index
 
 
+static func _adoratur_toll_script() -> Array:
+	return _simul_toll_script()
+
+
+static func _adoratur_fill_script() -> Array:
+	return _simul_fill_script()
+
+
+static func _adoratur_pay_script() -> Array:
+	return _simul_pay_script()
+
+
+static func _adoratur_blank_script() -> Array:
+	return _simul_blank_script()
+
+
 static func _simul_toll_script() -> Array:
 	return _procedit_toll_script()
 
@@ -2441,7 +2546,7 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		"entry_mark", "ripple":
 			guess = 2
 		"hold":
-			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA or state.shift == Rules.SHIFT_VISIBILIUM or state.shift == Rules.SHIFT_SEPULTUS or state.shift == Rules.SHIFT_CRUCIFIXUS or state.shift == Rules.SHIFT_VENTURUS or state.shift == Rules.SHIFT_MORTUOS or state.shift == Rules.SHIFT_CUIUS or state.shift == Rules.SHIFT_REGNI or state.shift == Rules.SHIFT_SPIRITUM or state.shift == Rules.SHIFT_SANCTUM or state.shift == Rules.SHIFT_VIVIFICANTEM or state.shift == Rules.SHIFT_QUI or state.shift == Rules.SHIFT_EX or state.shift == Rules.SHIFT_FILIOQUE or state.shift == Rules.SHIFT_PROCEDIT or state.shift == Rules.SHIFT_SIMUL) and col == int(Rules.traveler(state)["lane"]):
+			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA or state.shift == Rules.SHIFT_VISIBILIUM or state.shift == Rules.SHIFT_SEPULTUS or state.shift == Rules.SHIFT_CRUCIFIXUS or state.shift == Rules.SHIFT_VENTURUS or state.shift == Rules.SHIFT_MORTUOS or state.shift == Rules.SHIFT_CUIUS or state.shift == Rules.SHIFT_REGNI or state.shift == Rules.SHIFT_SPIRITUM or state.shift == Rules.SHIFT_SANCTUM or state.shift == Rules.SHIFT_VIVIFICANTEM or state.shift == Rules.SHIFT_QUI or state.shift == Rules.SHIFT_EX or state.shift == Rules.SHIFT_FILIOQUE or state.shift == Rules.SHIFT_PROCEDIT or state.shift == Rules.SHIFT_SIMUL or state.shift == Rules.SHIFT_ADORATUR) and col == int(Rules.traveler(state)["lane"]):
 				guess = 8
 		"visa_dot":
 			guess = 3
