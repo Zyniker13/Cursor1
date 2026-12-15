@@ -2770,7 +2770,7 @@ func _draw_sky_floor(view: Rect2) -> void:
 			draw_rect(Rect2(view.position + columndrum + Vector2(-2, -3), Vector2(18, 3)), Color(0.32, 0.30, 0.26, 0.95))
 	elif state.floor.id == "stereobate":
 		var courseblock := Vector2(14, 16)
-	if courseblock.y < half:
+		if courseblock.y < half:
 			draw_rect(Rect2(view.position + courseblock, Vector2(16, 8)), Color(0.38, 0.46, 0.50, 0.95))
 			draw_rect(Rect2(view.position + courseblock + Vector2(2, 2), Vector2(12, 3)), Color(0.62, 0.72, 0.76, 0.95))
 			draw_rect(Rect2(view.position + courseblock + Vector2(-2, -3), Vector2(20, 3)), Color(0.16, 0.22, 0.24, 0.95))
