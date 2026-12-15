@@ -72,6 +72,7 @@ const MAUSOLEUM_AWNING := Color(0.62, 0.60, 0.66)
 const TUMULUS_AWNING := Color(0.50, 0.40, 0.22)
 const BARROW_AWNING := Color(0.34, 0.46, 0.26)
 const DOLMEN_AWNING := Color(0.42, 0.46, 0.54)
+const TEMENOS_AWNING := Color(0.46, 0.50, 0.26)
 const SERDAB_AWNING := Color(0.34, 0.38, 0.44)
 const NAOS_AWNING := Color(0.42, 0.20, 0.10)
 const HEROON_AWNING := Color(0.58, 0.50, 0.32)
@@ -130,7 +131,7 @@ const MONOLITH_AWNING := Color(0.46, 0.48, 0.54)
 const TRILITHON_AWNING := Color(0.62, 0.42, 0.28)
 const MENHIR_AWNING := Color(0.58, 0.50, 0.34)
 const CROMLECH_AWNING := Color(0.44, 0.48, 0.34)
-const WINDOW_W := 10696.0
+const WINDOW_W := 10785.0
 
 var notice_label: Label
 var purse_label: Label
@@ -476,6 +477,8 @@ func _awning_for(floor_id: String) -> Color:
 		return NAOS_AWNING
 	if floor_id == "serdab":
 		return SERDAB_AWNING
+	if floor_id == "temenos":
+		return TEMENOS_AWNING
 	return CHART_AWNING
 
 
