@@ -23,6 +23,7 @@ static var _sepultus_plan: Array = []
 static var _crucifixus_plan: Array = []
 static var _venturus_plan: Array = []
 static var _mortuos_plan: Array = []
+static var _in_plan: Array = []
 static var _baptisma_plan: Array = []
 static var _unum_plan: Array = []
 static var _confiteor_plan: Array = []
@@ -106,6 +107,94 @@ static func choose(state) -> Dictionary:
 		return {"type": "relic", "id": Rules.RELIC_DEEP_WELL}
 	if state.phase != "play":
 		return {"type": "end"}
+	if state.shift == Rules.SHIFT_IN and String(Rules.traveler(state)["rule"]) == "drop_if_polisher_count":
+		var in_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if in_fresh:
+			_in_plan = _in_toll_script()
+		if not _in_plan.is_empty():
+			var in_step = _in_plan[0]
+			if String(in_step[0]) == "end":
+				_in_plan.pop_front()
+				return {"type": "end"}
+			var in_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(in_step[0]):
+					in_index = index
+					break
+			if in_index >= 0:
+				_in_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": in_index,
+					"row": int(in_step[1]),
+					"col": int(in_step[2]),
+				}
+	if state.shift == Rules.SHIFT_IN and String(Rules.traveler(state)["rule"]) == "double_gutta_fill":
+		var in_fill_fresh = state.traveler_index == 1 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if in_fill_fresh:
+			_in_plan = _in_fill_script()
+		if not _in_plan.is_empty():
+			var in_fill_step = _in_plan[0]
+			if String(in_fill_step[0]) == "end":
+				_in_plan.pop_front()
+				return {"type": "end"}
+			var in_fill_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(in_fill_step[0]):
+					in_fill_index = index
+					break
+			if in_fill_index >= 0:
+				_in_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": in_fill_index,
+					"row": int(in_fill_step[1]),
+					"col": int(in_fill_step[2]),
+				}
+	if state.shift == Rules.SHIFT_IN and String(Rules.traveler(state)["rule"]) == "yield_sanctum_vintage_pay":
+		var in_pay_fresh = state.traveler_index == 2 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if in_pay_fresh:
+			_in_plan = _in_pay_script()
+		if not _in_plan.is_empty():
+			var in_pay_step = _in_plan[0]
+			if String(in_pay_step[0]) == "end":
+				_in_plan.pop_front()
+				return {"type": "end"}
+			var in_pay_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(in_pay_step[0]):
+					in_pay_index = index
+					break
+			if in_pay_index >= 0:
+				_in_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": in_pay_index,
+					"row": int(in_pay_step[1]),
+					"col": int(in_pay_step[2]),
+				}
+	if state.shift == Rules.SHIFT_IN and String(Rules.traveler(state)["rule"]) == "double_gutta_blank":
+		var in_blank_fresh = state.traveler_index == 3 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if in_blank_fresh:
+			_in_plan = _in_blank_script()
+		if not _in_plan.is_empty():
+			var in_gap_step = _in_plan[0]
+			if String(in_gap_step[0]) == "end":
+				_in_plan.pop_front()
+				return {"type": "end"}
+			var in_gap_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(in_gap_step[0]):
+					in_gap_index = index
+					break
+			if in_gap_index >= 0:
+				_in_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": in_gap_index,
+					"row": int(in_gap_step[1]),
+					"col": int(in_gap_step[2]),
+				}
 	if state.shift == Rules.SHIFT_BAPTISMA and String(Rules.traveler(state)["rule"]) == "drop_if_polisher_count":
 		var baptisma_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
 		if baptisma_fresh:
@@ -2387,6 +2476,22 @@ static func _best_draft(state) -> int:
 	return best_index
 
 
+static func _in_toll_script() -> Array:
+	return _baptisma_toll_script()
+
+
+static func _in_fill_script() -> Array:
+	return _baptisma_fill_script()
+
+
+static func _in_pay_script() -> Array:
+	return _baptisma_pay_script()
+
+
+static func _in_blank_script() -> Array:
+	return _baptisma_blank_script()
+
+
 static func _baptisma_toll_script() -> Array:
 	return _unum_toll_script()
 
@@ -3596,7 +3701,7 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		"entry_mark", "ripple":
 			guess = 2
 		"hold":
-			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA or state.shift == Rules.SHIFT_VISIBILIUM or state.shift == Rules.SHIFT_SEPULTUS or state.shift == Rules.SHIFT_CRUCIFIXUS or state.shift == Rules.SHIFT_VENTURUS or state.shift == Rules.SHIFT_MORTUOS or state.shift == Rules.SHIFT_CUIUS or state.shift == Rules.SHIFT_REGNI or state.shift == Rules.SHIFT_SPIRITUM or state.shift == Rules.SHIFT_SANCTUM or state.shift == Rules.SHIFT_VIVIFICANTEM or state.shift == Rules.SHIFT_QUI or state.shift == Rules.SHIFT_EX or state.shift == Rules.SHIFT_FILIOQUE or state.shift == Rules.SHIFT_PROCEDIT or state.shift == Rules.SHIFT_SIMUL or state.shift == Rules.SHIFT_ADORATUR or state.shift == Rules.SHIFT_CONGLORIFICATUR or state.shift == Rules.SHIFT_LOCUTUS or state.shift == Rules.SHIFT_PROPHETAS or state.shift == Rules.SHIFT_UNAM or state.shift == Rules.SHIFT_CATHOLICAM or state.shift == Rules.SHIFT_APOSTOLICAM or state.shift == Rules.SHIFT_ECCLESIAM or state.shift == Rules.SHIFT_CONFITEOR or state.shift == Rules.SHIFT_UNUM or state.shift == Rules.SHIFT_BAPTISMA) and col == int(Rules.traveler(state)["lane"]):
+			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA or state.shift == Rules.SHIFT_VISIBILIUM or state.shift == Rules.SHIFT_SEPULTUS or state.shift == Rules.SHIFT_CRUCIFIXUS or state.shift == Rules.SHIFT_VENTURUS or state.shift == Rules.SHIFT_MORTUOS or state.shift == Rules.SHIFT_CUIUS or state.shift == Rules.SHIFT_REGNI or state.shift == Rules.SHIFT_SPIRITUM or state.shift == Rules.SHIFT_SANCTUM or state.shift == Rules.SHIFT_VIVIFICANTEM or state.shift == Rules.SHIFT_QUI or state.shift == Rules.SHIFT_EX or state.shift == Rules.SHIFT_FILIOQUE or state.shift == Rules.SHIFT_PROCEDIT or state.shift == Rules.SHIFT_SIMUL or state.shift == Rules.SHIFT_ADORATUR or state.shift == Rules.SHIFT_CONGLORIFICATUR or state.shift == Rules.SHIFT_LOCUTUS or state.shift == Rules.SHIFT_PROPHETAS or state.shift == Rules.SHIFT_UNAM or state.shift == Rules.SHIFT_CATHOLICAM or state.shift == Rules.SHIFT_APOSTOLICAM or state.shift == Rules.SHIFT_ECCLESIAM or state.shift == Rules.SHIFT_CONFITEOR or state.shift == Rules.SHIFT_UNUM or state.shift == Rules.SHIFT_BAPTISMA or state.shift == Rules.SHIFT_IN) and col == int(Rules.traveler(state)["lane"]):
 				guess = 8
 		"visa_dot":
 			guess = 3
