@@ -33,6 +33,11 @@ var hint_highlight := ""
 var hints_left := HINTS_PER_CHART
 var board_locked := false
 var _laying_out := false
+# Book edges never change during a session. Rebuilding every chart to measure
+# them again makes each turn, tide, and click hitch.
+var _bounds_cache: Array = []
+# Selection chrome only changes when a button becomes the current one.
+var _button_paint: Dictionary = {}
 
 var board: HarborBoard
 var teach_label: Label
@@ -108,6 +113,54 @@ var gutta_grid: GridContainer
 var dentil_grid: GridContainer
 var cymatium_grid: GridContainer
 var regula_grid: GridContainer
+var apophyge_grid: GridContainer
+var plinth_grid: GridContainer
+var mutule_grid: GridContainer
+var modillion_grid: GridContainer
+var triglyph_grid: GridContainer
+var acroterion_grid: GridContainer
+var antefix_grid: GridContainer
+var metope_grid: GridContainer
+var antepagment_grid: GridContainer
+var diazoma_grid: GridContainer
+var sima_grid: GridContainer
+var chamfer_grid: GridContainer
+var girdle_grid: GridContainer
+var trochilus_grid: GridContainer
+var talon_grid: GridContainer
+var bellcast_grid: GridContainer
+var bolection_grid: GridContainer
+var nosing_grid: GridContainer
+var embrasure_grid: GridContainer
+var splay_grid: GridContainer
+var reveal_grid: GridContainer
+var arris_grid: GridContainer
+var ingo_grid: GridContainer
+var scontion_grid: GridContainer
+var scoinson_grid: GridContainer
+var lining_grid: GridContainer
+var backband_grid: GridContainer
+var nogging_grid: GridContainer
+var chambranle_grid: GridContainer
+var dwang_grid: GridContainer
+var cripple_grid: GridContainer
+var ashlar_grid: GridContainer
+var quoin_grid: GridContainer
+var perpend_grid: GridContainer
+var closer_grid: GridContainer
+var voussoir_grid: GridContainer
+var kneeler_grid: GridContainer
+var skewback_grid: GridContainer
+var springer_grid: GridContainer
+var intrados_grid: GridContainer
+var extrados_grid: GridContainer
+var keystone_grid: GridContainer
+var dosseret_grid: GridContainer
+var spandrel_grid: GridContainer
+var tympanum_grid: GridContainer
+var respond_grid: GridContainer
+var cordon_grid: GridContainer
+var corbel_grid: GridContainer
 var quay_book_button: Button
 var reach_book_button: Button
 var basin_book_button: Button
@@ -168,8 +221,56 @@ var gutta_book_button: Button
 var dentil_book_button: Button
 var cymatium_book_button: Button
 var regula_book_button: Button
+var apophyge_book_button: Button
+var plinth_book_button: Button
+var mutule_book_button: Button
+var modillion_book_button: Button
+var triglyph_book_button: Button
+var acroterion_book_button: Button
+var antefix_book_button: Button
+var metope_book_button: Button
+var antepagment_book_button: Button
+var diazoma_book_button: Button
+var sima_book_button: Button
+var chamfer_book_button: Button
+var girdle_book_button: Button
+var trochilus_book_button: Button
+var talon_book_button: Button
+var bellcast_book_button: Button
+var bolection_book_button: Button
+var nosing_book_button: Button
+var embrasure_book_button: Button
+var splay_book_button: Button
+var reveal_book_button: Button
+var arris_book_button: Button
+var ingo_book_button: Button
+var scontion_book_button: Button
+var scoinson_book_button: Button
+var lining_book_button: Button
+var backband_book_button: Button
+var nogging_book_button: Button
+var chambranle_book_button: Button
+var dwang_book_button: Button
+var cripple_book_button: Button
+var ashlar_book_button: Button
+var quoin_book_button: Button
+var perpend_book_button: Button
+var closer_book_button: Button
+var voussoir_book_button: Button
+var kneeler_book_button: Button
+var skewback_book_button: Button
+var springer_book_button: Button
+var intrados_book_button: Button
+var extrados_book_button: Button
+var keystone_book_button: Button
+var dosseret_book_button: Button
+var spandrel_book_button: Button
+var tympanum_book_button: Button
+var respond_book_button: Button
+var cordon_book_button: Button
+var corbel_book_button: Button
 var harbor_label: Label
-var _book_place: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+var _book_place: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 var tide_clock: TideClock
 var _side: Panel
 
@@ -311,6 +412,33 @@ func _build_ui() -> void:
 	var book_row_ab := HBoxContainer.new()
 	book_row_ab.add_theme_constant_override("separation", 6)
 	book_col.add_child(book_row_ab)
+	var book_row_ac := HBoxContainer.new()
+	book_row_ac.add_theme_constant_override("separation", 6)
+	book_col.add_child(book_row_ac)
+	var book_row_ad := HBoxContainer.new()
+	book_row_ad.add_theme_constant_override("separation", 6)
+	book_col.add_child(book_row_ad)
+	var book_row_ae := HBoxContainer.new()
+	book_row_ae.add_theme_constant_override("separation", 6)
+	book_col.add_child(book_row_ae)
+	var book_row_af := HBoxContainer.new()
+	book_row_af.add_theme_constant_override("separation", 6)
+	book_col.add_child(book_row_af)
+	var book_row_ag := HBoxContainer.new()
+	book_row_ag.add_theme_constant_override("separation", 6)
+	book_col.add_child(book_row_ag)
+	var book_row_ah := HBoxContainer.new()
+	book_row_ah.add_theme_constant_override("separation", 6)
+	book_col.add_child(book_row_ah)
+	var book_row_ai := HBoxContainer.new()
+	book_row_ai.add_theme_constant_override("separation", 6)
+	book_col.add_child(book_row_ai)
+	var book_row_aj := HBoxContainer.new()
+	book_row_aj.add_theme_constant_override("separation", 6)
+	book_col.add_child(book_row_aj)
+	var book_row_ak := HBoxContainer.new()
+	book_row_ak.add_theme_constant_override("separation", 6)
+	book_col.add_child(book_row_ak)
 	quay_book_button = _button("Quay")
 	quay_book_button.tooltip_text = Charts.HARBOR
 	quay_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -511,91 +639,186 @@ func _build_ui() -> void:
 	impost_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	impost_book_button.pressed.connect(_on_book_pressed.bind(39))
 	book_row_j.add_child(impost_book_button)
+	dwang_book_button = _button("Dwang")
+	dwang_book_button.tooltip_text = Charts.DWANG
+	dwang_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dwang_book_button.pressed.connect(_on_book_pressed.bind(89))
+	book_row_j.add_child(dwang_book_button)
 	architrave_book_button = _button("Architrave")
 	architrave_book_button.tooltip_text = Charts.ARCHITRAVE
 	architrave_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	architrave_book_button.pressed.connect(_on_book_pressed.bind(40))
 	book_row_k.add_child(architrave_book_button)
+	cripple_book_button = _button("Cripple")
+	cripple_book_button.tooltip_text = Charts.CRIPPLE
+	cripple_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cripple_book_button.pressed.connect(_on_book_pressed.bind(90))
+	book_row_k.add_child(cripple_book_button)
 	archivolt_book_button = _button("Archivolt")
 	archivolt_book_button.tooltip_text = Charts.ARCHIVOLT
 	archivolt_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	archivolt_book_button.pressed.connect(_on_book_pressed.bind(41))
 	book_row_l.add_child(archivolt_book_button)
+	ashlar_book_button = _button("Ashlar")
+	ashlar_book_button.tooltip_text = Charts.ASHLAR
+	ashlar_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ashlar_book_button.pressed.connect(_on_book_pressed.bind(91))
+	book_row_l.add_child(ashlar_book_button)
 	abacus_book_button = _button("Abacus")
 	abacus_book_button.tooltip_text = Charts.ABACUS
 	abacus_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	abacus_book_button.pressed.connect(_on_book_pressed.bind(42))
 	book_row_m.add_child(abacus_book_button)
+	quoin_book_button = _button("Quoin")
+	quoin_book_button.tooltip_text = Charts.QUOIN
+	quoin_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	quoin_book_button.pressed.connect(_on_book_pressed.bind(92))
+	book_row_m.add_child(quoin_book_button)
 	rebate_book_button = _button("Rebate")
 	rebate_book_button.tooltip_text = Charts.REBATE
 	rebate_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rebate_book_button.pressed.connect(_on_book_pressed.bind(43))
 	book_row_n.add_child(rebate_book_button)
+	perpend_book_button = _button("Perpend")
+	perpend_book_button.tooltip_text = Charts.PERPEND
+	perpend_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	perpend_book_button.pressed.connect(_on_book_pressed.bind(93))
+	book_row_n.add_child(perpend_book_button)
 	echinus_book_button = _button("Echinus")
 	echinus_book_button.tooltip_text = Charts.ECHINUS
 	echinus_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	echinus_book_button.pressed.connect(_on_book_pressed.bind(44))
 	book_row_o.add_child(echinus_book_button)
+	closer_book_button = _button("Closer")
+	closer_book_button.tooltip_text = Charts.CLOSER
+	closer_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	closer_book_button.pressed.connect(_on_book_pressed.bind(94))
+	book_row_o.add_child(closer_book_button)
 	annulet_book_button = _button("Annulet")
 	annulet_book_button.tooltip_text = Charts.ANNULET
 	annulet_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	annulet_book_button.pressed.connect(_on_book_pressed.bind(45))
 	book_row_p.add_child(annulet_book_button)
+	voussoir_book_button = _button("Voussoir")
+	voussoir_book_button.tooltip_text = Charts.VOUSSOIR
+	voussoir_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	voussoir_book_button.pressed.connect(_on_book_pressed.bind(95))
+	book_row_p.add_child(voussoir_book_button)
 	listel_book_button = _button("Listel")
 	listel_book_button.tooltip_text = Charts.LISTEL
 	listel_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	listel_book_button.pressed.connect(_on_book_pressed.bind(46))
 	book_row_q.add_child(listel_book_button)
+	kneeler_book_button = _button("Kneeler")
+	kneeler_book_button.tooltip_text = Charts.KNEELER
+	kneeler_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	kneeler_book_button.pressed.connect(_on_book_pressed.bind(96))
+	book_row_q.add_child(kneeler_book_button)
 	necking_book_button = _button("Necking")
 	necking_book_button.tooltip_text = Charts.NECKING
 	necking_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	necking_book_button.pressed.connect(_on_book_pressed.bind(47))
 	book_row_r.add_child(necking_book_button)
+	skewback_book_button = _button("Skewback")
+	skewback_book_button.tooltip_text = Charts.SKEWBACK
+	skewback_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	skewback_book_button.pressed.connect(_on_book_pressed.bind(97))
+	book_row_r.add_child(skewback_book_button)
 	taenia_book_button = _button("Taenia")
 	taenia_book_button.tooltip_text = Charts.TAENIA
 	taenia_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	taenia_book_button.pressed.connect(_on_book_pressed.bind(48))
 	book_row_s.add_child(taenia_book_button)
+	springer_book_button = _button("Springer")
+	springer_book_button.tooltip_text = Charts.SPRINGER
+	springer_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	springer_book_button.pressed.connect(_on_book_pressed.bind(98))
+	book_row_s.add_child(springer_book_button)
 	baguette_book_button = _button("Baguette")
 	baguette_book_button.tooltip_text = Charts.BAGUETTE
 	baguette_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	baguette_book_button.pressed.connect(_on_book_pressed.bind(49))
 	book_row_t.add_child(baguette_book_button)
+	intrados_book_button = _button("Intrados")
+	intrados_book_button.tooltip_text = Charts.INTRADOS
+	intrados_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	intrados_book_button.pressed.connect(_on_book_pressed.bind(99))
+	book_row_t.add_child(intrados_book_button)
 	reglet_book_button = _button("Reglet")
 	reglet_book_button.tooltip_text = Charts.REGLET
 	reglet_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	reglet_book_button.pressed.connect(_on_book_pressed.bind(50))
 	book_row_u.add_child(reglet_book_button)
+	extrados_book_button = _button("Extrados")
+	extrados_book_button.tooltip_text = Charts.EXTRADOS
+	extrados_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	extrados_book_button.pressed.connect(_on_book_pressed.bind(100))
+	book_row_u.add_child(extrados_book_button)
 	billet_book_button = _button("Billet")
 	billet_book_button.tooltip_text = Charts.BILLET
 	billet_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	billet_book_button.pressed.connect(_on_book_pressed.bind(51))
 	book_row_v.add_child(billet_book_button)
+	keystone_book_button = _button("Keystone")
+	keystone_book_button.tooltip_text = Charts.KEYSTONE
+	keystone_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	keystone_book_button.pressed.connect(_on_book_pressed.bind(101))
+	book_row_v.add_child(keystone_book_button)
 	reed_book_button = _button("Reed")
 	reed_book_button.tooltip_text = Charts.REED
 	reed_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	reed_book_button.pressed.connect(_on_book_pressed.bind(52))
 	book_row_w.add_child(reed_book_button)
+	dosseret_book_button = _button("Dosseret")
+	dosseret_book_button.tooltip_text = Charts.DOSSERET
+	dosseret_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dosseret_book_button.pressed.connect(_on_book_pressed.bind(102))
+	book_row_w.add_child(dosseret_book_button)
 	staff_book_button = _button("Staff")
 	staff_book_button.tooltip_text = Charts.STAFF
 	staff_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	staff_book_button.pressed.connect(_on_book_pressed.bind(53))
 	book_row_x.add_child(staff_book_button)
+	spandrel_book_button = _button("Spandrel")
+	spandrel_book_button.tooltip_text = Charts.SPANDREL
+	spandrel_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spandrel_book_button.pressed.connect(_on_book_pressed.bind(103))
+	book_row_x.add_child(spandrel_book_button)
 	thumb_book_button = _button("Thumb")
 	thumb_book_button.tooltip_text = Charts.THUMB
 	thumb_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	thumb_book_button.pressed.connect(_on_book_pressed.bind(54))
 	book_row_y.add_child(thumb_book_button)
+	tympanum_book_button = _button("Tympanum")
+	tympanum_book_button.tooltip_text = Charts.TYMPANUM
+	tympanum_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tympanum_book_button.pressed.connect(_on_book_pressed.bind(104))
+	book_row_y.add_child(tympanum_book_button)
 	roll_book_button = _button("Roll")
 	roll_book_button.tooltip_text = Charts.ROLL
 	roll_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	roll_book_button.pressed.connect(_on_book_pressed.bind(55))
 	book_row_z.add_child(roll_book_button)
+	respond_book_button = _button("Respond")
+	respond_book_button.tooltip_text = Charts.RESPOND
+	respond_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	respond_book_button.pressed.connect(_on_book_pressed.bind(105))
+	book_row_z.add_child(respond_book_button)
 	gutta_book_button = _button("Gutta")
 	gutta_book_button.tooltip_text = Charts.GUTTA
 	gutta_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gutta_book_button.pressed.connect(_on_book_pressed.bind(56))
 	book_row_aa.add_child(gutta_book_button)
+	cordon_book_button = _button("Cordon")
+	cordon_book_button.tooltip_text = Charts.CORDON
+	cordon_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cordon_book_button.pressed.connect(_on_book_pressed.bind(106))
+	book_row_aa.add_child(cordon_book_button)
+	corbel_book_button = _button("Corbel")
+	corbel_book_button.tooltip_text = Charts.CORBEL
+	corbel_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	corbel_book_button.pressed.connect(_on_book_pressed.bind(107))
+	book_row_aa.add_child(corbel_book_button)
 	dentil_book_button = _button("Dentil")
 	dentil_book_button.tooltip_text = Charts.DENTIL
 	dentil_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -611,7 +834,152 @@ func _build_ui() -> void:
 	regula_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	regula_book_button.pressed.connect(_on_book_pressed.bind(59))
 	book_row_ab.add_child(regula_book_button)
-	for book_button in [quay_book_button, reach_book_button, basin_book_button, paint_book_button, west_book_button, meet_book_button, tide_book_button, shutter_book_button, stain_book_button, vane_book_button, well_book_button, siphon_book_button, sluice_book_button, weir_book_button, lintel_book_button, mullion_book_button, transom_book_button, casement_book_button, jamb_book_button, astragal_book_button, scotia_book_button, torus_book_button, ogee_book_button, ovolo_book_button, cavetto_book_button, fillet_book_button, corona_book_button, bead_book_button, quirk_book_button, cyma_book_button, fascia_book_button, soffit_book_button, drip_book_button, beak_book_button, hood_book_button, throat_book_button, larmier_book_button, cill_book_button, threshold_book_button, impost_book_button, architrave_book_button, archivolt_book_button, abacus_book_button, rebate_book_button, echinus_book_button, annulet_book_button, listel_book_button, necking_book_button, taenia_book_button, baguette_book_button, reglet_book_button, billet_book_button, reed_book_button, staff_book_button, thumb_book_button, roll_book_button, gutta_book_button, dentil_book_button, cymatium_book_button, regula_book_button]:
+	apophyge_book_button = _button("Apophyge")
+	apophyge_book_button.tooltip_text = Charts.APOPHYGE
+	apophyge_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	apophyge_book_button.pressed.connect(_on_book_pressed.bind(60))
+	book_row_ab.add_child(apophyge_book_button)
+	plinth_book_button = _button("Plinth")
+	plinth_book_button.tooltip_text = Charts.PLINTH
+	plinth_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	plinth_book_button.pressed.connect(_on_book_pressed.bind(61))
+	book_row_ac.add_child(plinth_book_button)
+	mutule_book_button = _button("Mutule")
+	mutule_book_button.tooltip_text = Charts.MUTULE
+	mutule_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mutule_book_button.pressed.connect(_on_book_pressed.bind(62))
+	book_row_ac.add_child(mutule_book_button)
+	embrasure_book_button = _button("Embrasure")
+	embrasure_book_button.tooltip_text = Charts.EMBRASURE
+	embrasure_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	embrasure_book_button.pressed.connect(_on_book_pressed.bind(78))
+	book_row_ac.add_child(embrasure_book_button)
+	modillion_book_button = _button("Modillion")
+	modillion_book_button.tooltip_text = Charts.MODILLION
+	modillion_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	modillion_book_button.pressed.connect(_on_book_pressed.bind(63))
+	book_row_ad.add_child(modillion_book_button)
+	splay_book_button = _button("Splay")
+	splay_book_button.tooltip_text = Charts.SPLAY
+	splay_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	splay_book_button.pressed.connect(_on_book_pressed.bind(79))
+	book_row_ad.add_child(splay_book_button)
+	lining_book_button = _button("Lining")
+	lining_book_button.tooltip_text = Charts.LINING
+	lining_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lining_book_button.pressed.connect(_on_book_pressed.bind(85))
+	book_row_ad.add_child(lining_book_button)
+	triglyph_book_button = _button("Triglyph")
+	triglyph_book_button.tooltip_text = Charts.TRIGLYPH
+	triglyph_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	triglyph_book_button.pressed.connect(_on_book_pressed.bind(64))
+	book_row_ae.add_child(triglyph_book_button)
+	reveal_book_button = _button("Reveal")
+	reveal_book_button.tooltip_text = Charts.REVEAL
+	reveal_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	reveal_book_button.pressed.connect(_on_book_pressed.bind(80))
+	book_row_ae.add_child(reveal_book_button)
+	backband_book_button = _button("Backband")
+	backband_book_button.tooltip_text = Charts.BACKBAND
+	backband_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	backband_book_button.pressed.connect(_on_book_pressed.bind(86))
+	book_row_ae.add_child(backband_book_button)
+	acroterion_book_button = _button("Acroterion")
+	acroterion_book_button.tooltip_text = Charts.ACROTERION
+	acroterion_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	acroterion_book_button.pressed.connect(_on_book_pressed.bind(65))
+	book_row_af.add_child(acroterion_book_button)
+	arris_book_button = _button("Arris")
+	arris_book_button.tooltip_text = Charts.ARRIS
+	arris_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	arris_book_button.pressed.connect(_on_book_pressed.bind(81))
+	book_row_af.add_child(arris_book_button)
+	nogging_book_button = _button("Nogging")
+	nogging_book_button.tooltip_text = Charts.NOGGING
+	nogging_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nogging_book_button.pressed.connect(_on_book_pressed.bind(87))
+	book_row_af.add_child(nogging_book_button)
+	chambranle_book_button = _button("Chambranle")
+	chambranle_book_button.tooltip_text = Charts.CHAMBRANLE
+	chambranle_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	chambranle_book_button.pressed.connect(_on_book_pressed.bind(88))
+	antefix_book_button = _button("Antefix")
+	antefix_book_button.tooltip_text = Charts.ANTEFIX
+	antefix_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	antefix_book_button.pressed.connect(_on_book_pressed.bind(66))
+	book_row_ag.add_child(antefix_book_button)
+	ingo_book_button = _button("Ingo")
+	ingo_book_button.tooltip_text = Charts.INGO
+	ingo_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ingo_book_button.pressed.connect(_on_book_pressed.bind(82))
+	book_row_ag.add_child(ingo_book_button)
+	book_row_ag.add_child(chambranle_book_button)
+	metope_book_button = _button("Metope")
+	metope_book_button.tooltip_text = Charts.METOPE
+	metope_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	metope_book_button.pressed.connect(_on_book_pressed.bind(67))
+	book_row_ah.add_child(metope_book_button)
+	scontion_book_button = _button("Scontion")
+	scontion_book_button.tooltip_text = Charts.SCONTION
+	scontion_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scontion_book_button.pressed.connect(_on_book_pressed.bind(83))
+	book_row_ah.add_child(scontion_book_button)
+	scoinson_book_button = _button("Scoinson")
+	scoinson_book_button.tooltip_text = Charts.SCOINSON
+	scoinson_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scoinson_book_button.pressed.connect(_on_book_pressed.bind(84))
+	book_row_ah.add_child(scoinson_book_button)
+	antepagment_book_button = _button("Antepagment")
+	antepagment_book_button.tooltip_text = Charts.ANTEPAGMENT
+	antepagment_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	antepagment_book_button.pressed.connect(_on_book_pressed.bind(68))
+	book_row_ai.add_child(antepagment_book_button)
+	bolection_book_button = _button("Bolection")
+	bolection_book_button.tooltip_text = Charts.BOLECTION
+	bolection_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bolection_book_button.pressed.connect(_on_book_pressed.bind(76))
+	book_row_ai.add_child(bolection_book_button)
+	nosing_book_button = _button("Nosing")
+	nosing_book_button.tooltip_text = Charts.NOSING
+	nosing_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nosing_book_button.pressed.connect(_on_book_pressed.bind(77))
+	book_row_ai.add_child(nosing_book_button)
+	diazoma_book_button = _button("Diazoma")
+	diazoma_book_button.tooltip_text = Charts.DIAZOMA
+	diazoma_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	diazoma_book_button.pressed.connect(_on_book_pressed.bind(69))
+	book_row_aj.add_child(diazoma_book_button)
+	talon_book_button = _button("Talon")
+	talon_book_button.tooltip_text = Charts.TALON
+	talon_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	talon_book_button.pressed.connect(_on_book_pressed.bind(74))
+	book_row_aj.add_child(talon_book_button)
+	bellcast_book_button = _button("Bellcast")
+	bellcast_book_button.tooltip_text = Charts.BELLCAST
+	bellcast_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bellcast_book_button.pressed.connect(_on_book_pressed.bind(75))
+	book_row_aj.add_child(bellcast_book_button)
+	sima_book_button = _button("Sima")
+	sima_book_button.tooltip_text = Charts.SIMA
+	sima_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sima_book_button.pressed.connect(_on_book_pressed.bind(70))
+	book_row_ak.add_child(sima_book_button)
+	chamfer_book_button = _button("Chamfer")
+	chamfer_book_button.tooltip_text = Charts.CHAMFER
+	chamfer_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	chamfer_book_button.pressed.connect(_on_book_pressed.bind(71))
+	book_row_ak.add_child(chamfer_book_button)
+	girdle_book_button = _button("Girdle")
+	girdle_book_button.tooltip_text = Charts.GIRDLE
+	girdle_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	girdle_book_button.pressed.connect(_on_book_pressed.bind(72))
+	book_row_ak.add_child(girdle_book_button)
+	trochilus_book_button = _button("Trochilus")
+	trochilus_book_button.tooltip_text = Charts.TROCHILUS
+	trochilus_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	trochilus_book_button.pressed.connect(_on_book_pressed.bind(73))
+	book_row_ak.add_child(trochilus_book_button)
+	for book_button in [quay_book_button, reach_book_button, basin_book_button, paint_book_button, west_book_button, meet_book_button, tide_book_button, shutter_book_button, stain_book_button, vane_book_button, well_book_button, siphon_book_button, sluice_book_button, weir_book_button, lintel_book_button, mullion_book_button, transom_book_button, casement_book_button, jamb_book_button, astragal_book_button, scotia_book_button, torus_book_button, ogee_book_button, ovolo_book_button, cavetto_book_button, fillet_book_button, corona_book_button, bead_book_button, quirk_book_button, cyma_book_button, fascia_book_button, soffit_book_button, drip_book_button, beak_book_button, hood_book_button, throat_book_button, larmier_book_button, cill_book_button, threshold_book_button, impost_book_button, architrave_book_button, archivolt_book_button, abacus_book_button, rebate_book_button, echinus_book_button, annulet_book_button, listel_book_button, necking_book_button, taenia_book_button, baguette_book_button, reglet_book_button, billet_book_button, reed_book_button, staff_book_button, thumb_book_button, roll_book_button, gutta_book_button, dentil_book_button, cymatium_book_button, regula_book_button, apophyge_book_button, plinth_book_button, mutule_book_button, modillion_book_button, triglyph_book_button, acroterion_book_button, antefix_book_button, metope_book_button, antepagment_book_button, diazoma_book_button, sima_book_button, chamfer_book_button, girdle_book_button, trochilus_book_button, talon_book_button, bellcast_book_button, bolection_book_button, nosing_book_button, embrasure_book_button, splay_book_button, reveal_book_button, arris_book_button, ingo_book_button, scontion_book_button, scoinson_book_button, lining_book_button, backband_book_button, nogging_book_button, chambranle_book_button, dwang_book_button, cripple_book_button, ashlar_book_button, quoin_book_button, perpend_book_button, closer_book_button, voussoir_book_button, kneeler_book_button, skewback_book_button, springer_book_button, intrados_book_button, extrados_book_button, keystone_book_button, dosseret_book_button, spandrel_book_button, tympanum_book_button, respond_book_button, cordon_book_button, corbel_book_button]:
 		book_button.add_theme_font_size_override("font_size", 13)
 
 	quay_grid = _chart_grid()
@@ -793,6 +1161,150 @@ func _build_ui() -> void:
 	regula_grid = _chart_grid()
 	regula_grid.visible = false
 	box.add_child(regula_grid)
+	apophyge_grid = _chart_grid()
+	apophyge_grid.visible = false
+	box.add_child(apophyge_grid)
+	plinth_grid = _chart_grid()
+	plinth_grid.visible = false
+	box.add_child(plinth_grid)
+	mutule_grid = _chart_grid()
+	mutule_grid.visible = false
+	box.add_child(mutule_grid)
+	modillion_grid = _chart_grid()
+	modillion_grid.visible = false
+	box.add_child(modillion_grid)
+	triglyph_grid = _chart_grid()
+	triglyph_grid.visible = false
+	box.add_child(triglyph_grid)
+	acroterion_grid = _chart_grid()
+	acroterion_grid.visible = false
+	box.add_child(acroterion_grid)
+	antefix_grid = _chart_grid()
+	antefix_grid.visible = false
+	box.add_child(antefix_grid)
+	metope_grid = _chart_grid()
+	metope_grid.visible = false
+	box.add_child(metope_grid)
+	antepagment_grid = _chart_grid()
+	antepagment_grid.visible = false
+	box.add_child(antepagment_grid)
+	diazoma_grid = _chart_grid()
+	diazoma_grid.visible = false
+	box.add_child(diazoma_grid)
+	sima_grid = _chart_grid()
+	sima_grid.visible = false
+	box.add_child(sima_grid)
+	chamfer_grid = _chart_grid()
+	chamfer_grid.visible = false
+	box.add_child(chamfer_grid)
+	girdle_grid = _chart_grid()
+	girdle_grid.visible = false
+	box.add_child(girdle_grid)
+	trochilus_grid = _chart_grid()
+	trochilus_grid.visible = false
+	box.add_child(trochilus_grid)
+	talon_grid = _chart_grid()
+	talon_grid.visible = false
+	box.add_child(talon_grid)
+	bellcast_grid = _chart_grid()
+	bellcast_grid.visible = false
+	box.add_child(bellcast_grid)
+	bolection_grid = _chart_grid()
+	bolection_grid.visible = false
+	box.add_child(bolection_grid)
+	nosing_grid = _chart_grid()
+	nosing_grid.visible = false
+	box.add_child(nosing_grid)
+	embrasure_grid = _chart_grid()
+	embrasure_grid.visible = false
+	box.add_child(embrasure_grid)
+	splay_grid = _chart_grid()
+	splay_grid.visible = false
+	box.add_child(splay_grid)
+	reveal_grid = _chart_grid()
+	reveal_grid.visible = false
+	box.add_child(reveal_grid)
+	arris_grid = _chart_grid()
+	arris_grid.visible = false
+	box.add_child(arris_grid)
+	ingo_grid = _chart_grid()
+	ingo_grid.visible = false
+	box.add_child(ingo_grid)
+	scontion_grid = _chart_grid()
+	scontion_grid.visible = false
+	box.add_child(scontion_grid)
+	scoinson_grid = _chart_grid()
+	scoinson_grid.visible = false
+	box.add_child(scoinson_grid)
+	lining_grid = _chart_grid()
+	lining_grid.visible = false
+	box.add_child(lining_grid)
+	backband_grid = _chart_grid()
+	backband_grid.visible = false
+	box.add_child(backband_grid)
+	nogging_grid = _chart_grid()
+	nogging_grid.visible = false
+	box.add_child(nogging_grid)
+	chambranle_grid = _chart_grid()
+	chambranle_grid.visible = false
+	box.add_child(chambranle_grid)
+	dwang_grid = _chart_grid()
+	dwang_grid.visible = false
+	box.add_child(dwang_grid)
+	cripple_grid = _chart_grid()
+	cripple_grid.visible = false
+	box.add_child(cripple_grid)
+	ashlar_grid = _chart_grid()
+	ashlar_grid.visible = false
+	box.add_child(ashlar_grid)
+	quoin_grid = _chart_grid()
+	quoin_grid.visible = false
+	box.add_child(quoin_grid)
+	perpend_grid = _chart_grid()
+	perpend_grid.visible = false
+	box.add_child(perpend_grid)
+	closer_grid = _chart_grid()
+	closer_grid.visible = false
+	box.add_child(closer_grid)
+	voussoir_grid = _chart_grid()
+	voussoir_grid.visible = false
+	box.add_child(voussoir_grid)
+	kneeler_grid = _chart_grid()
+	kneeler_grid.visible = false
+	box.add_child(kneeler_grid)
+	skewback_grid = _chart_grid()
+	skewback_grid.visible = false
+	box.add_child(skewback_grid)
+	springer_grid = _chart_grid()
+	springer_grid.visible = false
+	box.add_child(springer_grid)
+	intrados_grid = _chart_grid()
+	intrados_grid.visible = false
+	box.add_child(intrados_grid)
+	extrados_grid = _chart_grid()
+	extrados_grid.visible = false
+	box.add_child(extrados_grid)
+	keystone_grid = _chart_grid()
+	keystone_grid.visible = false
+	box.add_child(keystone_grid)
+	dosseret_grid = _chart_grid()
+	dosseret_grid.visible = false
+	box.add_child(dosseret_grid)
+	spandrel_grid = _chart_grid()
+	spandrel_grid.visible = false
+	box.add_child(spandrel_grid)
+	tympanum_grid = _chart_grid()
+	tympanum_grid.visible = false
+	box.add_child(tympanum_grid)
+	respond_grid = _chart_grid()
+	respond_grid.visible = false
+	box.add_child(respond_grid)
+	cordon_grid = _chart_grid()
+	cordon_grid.visible = false
+	box.add_child(cordon_grid)
+	corbel_grid = _chart_grid()
+	corbel_grid.visible = false
+	box.add_child(corbel_grid)
 	var bounds: Array = _book_bounds()
 	for i in charts.size():
 		var button := _button("Chart %d" % (i + 1))
@@ -917,8 +1429,104 @@ func _build_ui() -> void:
 			dentil_grid.add_child(button)
 		elif i < int(bounds[59]):
 			cymatium_grid.add_child(button)
-		else:
+		elif i < int(bounds[60]):
 			regula_grid.add_child(button)
+		elif i < int(bounds[61]):
+			apophyge_grid.add_child(button)
+		elif i < int(bounds[62]):
+			plinth_grid.add_child(button)
+		elif i < int(bounds[63]):
+			mutule_grid.add_child(button)
+		elif i < int(bounds[64]):
+			modillion_grid.add_child(button)
+		elif i < int(bounds[65]):
+			triglyph_grid.add_child(button)
+		elif i < int(bounds[66]):
+			acroterion_grid.add_child(button)
+		elif i < int(bounds[67]):
+			antefix_grid.add_child(button)
+		elif i < int(bounds[68]):
+			metope_grid.add_child(button)
+		elif i < int(bounds[69]):
+			antepagment_grid.add_child(button)
+		elif i < int(bounds[70]):
+			diazoma_grid.add_child(button)
+		elif i < int(bounds[71]):
+			sima_grid.add_child(button)
+		elif i < int(bounds[72]):
+			chamfer_grid.add_child(button)
+		elif i < int(bounds[73]):
+			girdle_grid.add_child(button)
+		elif i < int(bounds[74]):
+			trochilus_grid.add_child(button)
+		elif i < int(bounds[75]):
+			talon_grid.add_child(button)
+		elif i < int(bounds[76]):
+			bellcast_grid.add_child(button)
+		elif i < int(bounds[77]):
+			bolection_grid.add_child(button)
+		elif i < int(bounds[78]):
+			nosing_grid.add_child(button)
+		elif i < int(bounds[79]):
+			embrasure_grid.add_child(button)
+		elif i < int(bounds[80]):
+			splay_grid.add_child(button)
+		elif i < int(bounds[81]):
+			reveal_grid.add_child(button)
+		elif i < int(bounds[82]):
+			arris_grid.add_child(button)
+		elif i < int(bounds[83]):
+			ingo_grid.add_child(button)
+		elif i < int(bounds[84]):
+			scontion_grid.add_child(button)
+		elif i < int(bounds[85]):
+			scoinson_grid.add_child(button)
+		elif i < int(bounds[86]):
+			lining_grid.add_child(button)
+		elif i < int(bounds[87]):
+			backband_grid.add_child(button)
+		elif i < int(bounds[88]):
+			nogging_grid.add_child(button)
+		elif i < int(bounds[89]):
+			chambranle_grid.add_child(button)
+		elif i < int(bounds[90]):
+			dwang_grid.add_child(button)
+		elif i < int(bounds[91]):
+			cripple_grid.add_child(button)
+		elif i < int(bounds[92]):
+			ashlar_grid.add_child(button)
+		elif i < int(bounds[93]):
+			quoin_grid.add_child(button)
+		elif i < int(bounds[94]):
+			perpend_grid.add_child(button)
+		elif i < int(bounds[95]):
+			closer_grid.add_child(button)
+		elif i < int(bounds[96]):
+			voussoir_grid.add_child(button)
+		elif i < int(bounds[97]):
+			kneeler_grid.add_child(button)
+		elif i < int(bounds[98]):
+			skewback_grid.add_child(button)
+		elif i < int(bounds[99]):
+			springer_grid.add_child(button)
+		elif i < int(bounds[100]):
+			intrados_grid.add_child(button)
+		elif i < int(bounds[101]):
+			extrados_grid.add_child(button)
+		elif i < int(bounds[102]):
+			keystone_grid.add_child(button)
+		elif i < int(bounds[103]):
+			dosseret_grid.add_child(button)
+		elif i < int(bounds[104]):
+			spandrel_grid.add_child(button)
+		elif i < int(bounds[105]):
+			tympanum_grid.add_child(button)
+		elif i < int(bounds[106]):
+			respond_grid.add_child(button)
+		elif i < int(bounds[107]):
+			cordon_grid.add_child(button)
+		else:
+			corbel_grid.add_child(button)
 		chart_buttons.append(button)
 
 	title_label = _label("", 20, Palette.TEXT)
@@ -964,7 +1572,7 @@ func _build_ui() -> void:
 	status_label.custom_minimum_size = Vector2(340, 0)
 	box.add_child(status_label)
 
-	var legend := _label("Warm beam, red, and blue. A lamp may already burn one color. One mirror can take two lamps. A tide mirror reflects only while its row is flooded, and lets the beam pass while that row is dry. A shutter stops a beam while its row is dry, and lets the beam pass straight through while that row is flooded. A stain recolors a beam to its own color and lets it pass straight through, on a dry row and under water. A vane turns a beam into its facing, and a head-on beam stops. Water shuts a vane the way it shuts a mirror. A well stops a beam while its row is dry. While that row is flooded, the beam leaves north and keeps its color. A well does not turn. A siphon stops a beam while its row is dry. While that row is flooded, the beam leaves north and swaps red with blue. White stays white. A siphon does not turn. A sluice stops a beam while its row is dry. While that row is flooded, the beam leaves along the sluice's facing and keeps its color. A weir stops a beam while its row is dry. While that row is flooded, the beam leaves along the weir's facing and swaps red with blue. White stays white. A lintel lets a beam pass straight through while its row is dry, and stops the beam while that row is flooded. A lintel does not turn. A mullion lets a north-south beam pass straight through while its row is dry, and an east-west beam stops before it enters. A flooded mullion stops every beam. A mullion does not turn. A transom lets an east-west beam pass straight through while its row is dry, and a north-south beam stops before it enters. A flooded transom stops every beam. A transom does not turn. A casement lets a beam pass straight through while its row is dry, but only in the direction it faces. Every other direction stops before the cell. A flooded casement stops every beam. The casement turns. A jamb passes both directions of the axis it faces while its row is dry, and the other axis stops before the cell. North and south open the north-south axis. East and west open the east-west axis. A flooded jamb stops every beam. The jamb turns. An astragal passes the direction it faces and the next clockwise direction while its row is dry. The other two directions stop before the cell. A flooded astragal stops every beam. The astragal turns. A scotia passes the direction it faces and the next counterclockwise direction while its row is dry. The other two directions stop before the cell. A flooded scotia stops every beam. The scotia turns. A torus passes the direction opposite its facing and the next clockwise direction while its row is dry. The other two directions stop before the cell. A flooded torus stops every beam. The torus turns. An ogee passes the direction opposite its facing and the next counterclockwise direction while its row is dry. The other two directions stop before the cell. A flooded ogee stops every beam. The ogee turns. An ovolo passes every direction except the one it faces while its row is dry. That facing stops before the cell. A flooded ovolo stops every beam. The ovolo turns. A cavetto passes every direction except the opposite of its facing while its row is dry. That opposite direction stops before the cell. A flooded cavetto stops every beam. The cavetto turns. A fillet passes only the opposite of its facing while its row is dry. The facing and both sides stop before the cell. A flooded fillet stops every beam. The fillet turns. A corona passes the two directions perpendicular to its facing while its row is dry. The facing and the opposite stop before the cell. A flooded corona stops every beam. The corona turns. A bead passes only the next clockwise direction while its row is dry. The other three directions stop before the cell. A flooded bead stops every beam. The bead turns. A quirk passes only the next counterclockwise direction while its row is dry. The other three directions stop before the cell. A flooded quirk stops every beam. The quirk turns. A cyma passes only its facing while its row is dry. The other three directions stop before the cell. A flooded cyma stops every beam. The cyma turns. A fascia passes every direction except the next clockwise one while its row is dry. That clockwise direction stops before the cell. A flooded fascia stops every beam. The fascia turns. A soffit passes every direction except the next counterclockwise one while its row is dry. That counterclockwise direction stops before the cell. A flooded soffit stops every beam. The soffit turns. A dry drip passes every direction except the next counterclockwise one. A flooded drip passes only that stopped direction, and the other three stop at the waterline. The drip turns. A dry beak passes every direction except the next clockwise one. A flooded beak passes only that stopped direction, and the other three stop at the waterline. The beak turns. A dry hood passes every direction except its facing. A flooded hood passes only that facing, and the other three stop at the waterline. The hood turns. A dry throat passes every direction except the opposite of its facing. A flooded throat passes only that opposite, and the other three stop at the waterline. The throat turns. A dry larmier passes the two directions perpendicular to its facing. A flooded larmier passes only the facing and the opposite, and the other two stop at the waterline. The larmier turns. The cill turns. While it is dry, a cill passes its facing and the opposite. While it is flooded, only the two perpendicular directions pass. A threshold turns. While it is dry, only the opposite of its facing passes. While it is flooded, every direction except that opposite passes. An impost turns. While it is dry, only its facing passes. While it is flooded, every direction except that facing passes. An architrave turns. While it is dry, the two perpendicular directions pass. While it is flooded, only the facing passes. An archivolt turns. While it is dry, every heading stops. While it is flooded, the two perpendicular directions pass. An abacus turns. While it is dry, every heading stops. While it is flooded, only the facing passes. A rebate turns. While it is dry, every heading stops. While it is flooded, only the opposite of its facing passes. An echinus turns. While it is dry, every heading except the opposite passes. While it is flooded, only the next clockwise heading passes. An annulet turns. While it is dry, every heading except the opposite passes. While it is flooded, only the next counterclockwise heading passes. A listel turns. While it is dry, every heading stops. While it is flooded, the facing and the next clockwise heading pass. A necking turns. While it is dry, every heading stops. While it is flooded, the facing and the next counterclockwise heading pass. A taenia turns. While it is dry, every heading stops. While it is flooded, the facing and the opposite pass. A baguette turns. While it is dry, every heading stops. While it is flooded, every heading except the opposite passes. A reglet turns. While it is dry, every heading stops. While it is flooded, every heading except the next counterclockwise one passes. A billet turns. While it is dry, every heading stops. While it is flooded, every heading except the next clockwise one passes. A reed turns. While it is dry, every heading stops. While it is flooded, every heading passes. A staff turns. While it is dry, every heading stops. While it is flooded, the opposite and the next clockwise heading pass. A thumb turns. While it is dry, every heading stops. While it is flooded, the opposite and the next counterclockwise heading pass. A roll turns. While it is dry, every heading stops. While it is flooded, every heading except the facing passes. A gutta turns. While it is dry, only the facing passes. While it is flooded, the two perpendicular headings pass. A dentil turns. While it is dry, the opposite and the counterclockwise heading pass. While it is flooded, the facing and the opposite pass. A cymatium turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the next clockwise heading pass. A regula turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the next counterclockwise heading pass. Docks take only their marked color. Hulls stay dark. Water shuts the other glass it covers.", 13, Palette.MUTED)
+	var legend := _label("Warm beam, red, and blue. A lamp may already burn one color. One mirror can take two lamps. A tide mirror reflects only while its row is flooded, and lets the beam pass while that row is dry. A shutter stops a beam while its row is dry, and lets the beam pass straight through while that row is flooded. A stain recolors a beam to its own color and lets it pass straight through, on a dry row and under water. A vane turns a beam into its facing, and a head-on beam stops. Water shuts a vane the way it shuts a mirror. A well stops a beam while its row is dry. While that row is flooded, the beam leaves north and keeps its color. A well does not turn. A siphon stops a beam while its row is dry. While that row is flooded, the beam leaves north and swaps red with blue. White stays white. A siphon does not turn. A sluice stops a beam while its row is dry. While that row is flooded, the beam leaves along the sluice's facing and keeps its color. A weir stops a beam while its row is dry. While that row is flooded, the beam leaves along the weir's facing and swaps red with blue. White stays white. A lintel lets a beam pass straight through while its row is dry, and stops the beam while that row is flooded. A lintel does not turn. A mullion lets a north-south beam pass straight through while its row is dry, and an east-west beam stops before it enters. A flooded mullion stops every beam. A mullion does not turn. A transom lets an east-west beam pass straight through while its row is dry, and a north-south beam stops before it enters. A flooded transom stops every beam. A transom does not turn. A casement lets a beam pass straight through while its row is dry, but only in the direction it faces. Every other direction stops before the cell. A flooded casement stops every beam. The casement turns. A jamb passes both directions of the axis it faces while its row is dry, and the other axis stops before the cell. North and south open the north-south axis. East and west open the east-west axis. A flooded jamb stops every beam. The jamb turns. An astragal passes the direction it faces and the next clockwise direction while its row is dry. The other two directions stop before the cell. A flooded astragal stops every beam. The astragal turns. A scotia passes the direction it faces and the next counterclockwise direction while its row is dry. The other two directions stop before the cell. A flooded scotia stops every beam. The scotia turns. A torus passes the direction opposite its facing and the next clockwise direction while its row is dry. The other two directions stop before the cell. A flooded torus stops every beam. The torus turns. An ogee passes the direction opposite its facing and the next counterclockwise direction while its row is dry. The other two directions stop before the cell. A flooded ogee stops every beam. The ogee turns. An ovolo passes every direction except the one it faces while its row is dry. That facing stops before the cell. A flooded ovolo stops every beam. The ovolo turns. A cavetto passes every direction except the opposite of its facing while its row is dry. That opposite direction stops before the cell. A flooded cavetto stops every beam. The cavetto turns. A fillet passes only the opposite of its facing while its row is dry. The facing and both sides stop before the cell. A flooded fillet stops every beam. The fillet turns. A corona passes the two directions perpendicular to its facing while its row is dry. The facing and the opposite stop before the cell. A flooded corona stops every beam. The corona turns. A bead passes only the next clockwise direction while its row is dry. The other three directions stop before the cell. A flooded bead stops every beam. The bead turns. A quirk passes only the next counterclockwise direction while its row is dry. The other three directions stop before the cell. A flooded quirk stops every beam. The quirk turns. A cyma passes only its facing while its row is dry. The other three directions stop before the cell. A flooded cyma stops every beam. The cyma turns. A fascia passes every direction except the next clockwise one while its row is dry. That clockwise direction stops before the cell. A flooded fascia stops every beam. The fascia turns. A soffit passes every direction except the next counterclockwise one while its row is dry. That counterclockwise direction stops before the cell. A flooded soffit stops every beam. The soffit turns. A dry drip passes every direction except the next counterclockwise one. A flooded drip passes only that stopped direction, and the other three stop at the waterline. The drip turns. A dry beak passes every direction except the next clockwise one. A flooded beak passes only that stopped direction, and the other three stop at the waterline. The beak turns. A dry hood passes every direction except its facing. A flooded hood passes only that facing, and the other three stop at the waterline. The hood turns. A dry throat passes every direction except the opposite of its facing. A flooded throat passes only that opposite, and the other three stop at the waterline. The throat turns. A dry larmier passes the two directions perpendicular to its facing. A flooded larmier passes only the facing and the opposite, and the other two stop at the waterline. The larmier turns. The cill turns. While it is dry, a cill passes its facing and the opposite. While it is flooded, only the two perpendicular directions pass. A threshold turns. While it is dry, only the opposite of its facing passes. While it is flooded, every direction except that opposite passes. An impost turns. While it is dry, only its facing passes. While it is flooded, every direction except that facing passes. An architrave turns. While it is dry, the two perpendicular directions pass. While it is flooded, only the facing passes. An archivolt turns. While it is dry, every heading stops. While it is flooded, the two perpendicular directions pass. An abacus turns. While it is dry, every heading stops. While it is flooded, only the facing passes. A rebate turns. While it is dry, every heading stops. While it is flooded, only the opposite of its facing passes. An echinus turns. While it is dry, every heading except the opposite passes. While it is flooded, only the next clockwise heading passes. An annulet turns. While it is dry, every heading except the opposite passes. While it is flooded, only the next counterclockwise heading passes. A listel turns. While it is dry, every heading stops. While it is flooded, the facing and the next clockwise heading pass. A necking turns. While it is dry, every heading stops. While it is flooded, the facing and the next counterclockwise heading pass. A taenia turns. While it is dry, every heading stops. While it is flooded, the facing and the opposite pass. A baguette turns. While it is dry, every heading stops. While it is flooded, every heading except the opposite passes. A reglet turns. While it is dry, every heading stops. While it is flooded, every heading except the next counterclockwise one passes. A billet turns. While it is dry, every heading stops. While it is flooded, every heading except the next clockwise one passes. A reed turns. While it is dry, every heading stops. While it is flooded, every heading passes. A staff turns. While it is dry, every heading stops. While it is flooded, the opposite and the next clockwise heading pass. A thumb turns. While it is dry, every heading stops. While it is flooded, the opposite and the next counterclockwise heading pass. A roll turns. While it is dry, every heading stops. While it is flooded, every heading except the facing passes. A gutta turns. While it is dry, only the facing passes. While it is flooded, the two perpendicular headings pass. A dentil turns. While it is dry, the opposite and the counterclockwise heading pass. While it is flooded, the facing and the opposite pass. A cymatium turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the next clockwise heading pass. A regula turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the next counterclockwise heading pass. An apophyge turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the opposite and the next counterclockwise heading pass. A plinth turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the opposite pass. A mutule turns. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, every heading except the facing passes. A modillion turns. While it is dry, every heading except the facing passes. While it is flooded, every heading except the opposite passes. A triglyph turns. While it is dry, the facing and the opposite pass. While it is flooded, every heading passes. An acroterion turns. While it is dry, every heading passes. While it is flooded, the facing and the next clockwise heading pass. An antefix turns. While it is dry, the two perpendicular headings pass. While it is flooded, only the counterclockwise heading passes. A metope turns. While it is dry, only the facing passes. While it is flooded, only the opposite passes. An antepagment turns. While it is dry, the facing and the next clockwise heading pass. While it is flooded, the facing and the next counterclockwise heading pass. A diazoma turns. While it is dry, the facing and the next clockwise heading pass. While it is flooded, every heading except the counterclockwise heading passes. A sima turns. While it is dry, the facing and the next clockwise heading pass. While it is flooded, every heading except the clockwise heading passes. A chamfer turns. While it is dry, the facing and the next clockwise heading pass. While it is flooded, every heading passes. A girdle turns. While it is dry, the facing and the next clockwise heading pass. While it is flooded, the opposite and the next clockwise heading pass. A trochilus turns. While it is dry, the facing and the next clockwise heading pass. While it is flooded, the opposite and the next counterclockwise heading pass. A talon turns. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, only the next counterclockwise heading passes. A bellcast turns. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, only the next clockwise heading passes. Docks take only their marked color. Hulls stay dark. Water shuts the other glass it covers.", 13, Palette.MUTED)
 	legend.custom_minimum_size = Vector2(360, 0)
 	box.add_child(legend)
 	var keys := _label("Arrows or Tab select. R turns. M moves a loose piece. Space locks. H hints. T raises tide, Shift+T lowers it. Backspace restarts.", 12, Palette.MUTED)
@@ -1426,6 +2034,342 @@ func rotate_selected() -> void:
 		_clear_hint_if_resolved()
 		_refresh()
 		return
+	if str(piece["kind"]) == "apophyge":
+		var apophyge_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("apophyge", apophyge_rot)
+		status_label.text = "The apophyge turns clockwise. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the opposite and the next counterclockwise heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "plinth":
+		var plinth_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("plinth", plinth_rot)
+		status_label.text = "The plinth turns clockwise. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, the facing and the opposite pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "mutule":
+		var mutule_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("mutule", mutule_rot)
+		status_label.text = "The mutule turns clockwise. While it is dry, the opposite and the next clockwise heading pass. While it is flooded, every heading except the facing passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "modillion":
+		var modillion_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("modillion", modillion_rot)
+		status_label.text = "The modillion turns clockwise. While it is dry, every heading except the facing passes. While it is flooded, every heading except the opposite passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "triglyph":
+		var triglyph_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("triglyph", triglyph_rot)
+		status_label.text = "The triglyph turns clockwise. While it is dry, the facing and the opposite pass. While it is flooded, every heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "acroterion":
+		var acroterion_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("acroterion", acroterion_rot)
+		status_label.text = "The acroterion turns clockwise. While it is dry, every heading passes. While it is flooded, the facing and the next clockwise heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "antefix":
+		var antefix_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("antefix", antefix_rot)
+		status_label.text = "The antefix turns clockwise. While it is dry, the two perpendicular headings pass. While it is flooded, only the counterclockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "metope":
+		var metope_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("metope", metope_rot)
+		status_label.text = "The metope turns clockwise. While it is dry, only the facing passes. While it is flooded, only the opposite passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "antepagment":
+		var antepagment_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("antepagment", antepagment_rot)
+		status_label.text = "The antepagment turns clockwise. While it is dry, the facing and the next clockwise heading pass. While it is flooded, the facing and the next counterclockwise heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "diazoma":
+		var diazoma_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("diazoma", diazoma_rot)
+		status_label.text = "The diazoma turns clockwise. While it is dry, the facing and the next clockwise heading pass. While it is flooded, every heading except the counterclockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "sima":
+		var sima_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("sima", sima_rot)
+		status_label.text = "The sima turns clockwise. While it is dry, the facing and the next clockwise heading pass. While it is flooded, every heading except the clockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "chamfer":
+		var chamfer_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("chamfer", chamfer_rot)
+		status_label.text = "The chamfer turns clockwise. While it is dry, the facing and the next clockwise heading pass. While it is flooded, every heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "girdle":
+		var girdle_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("girdle", girdle_rot)
+		status_label.text = "The girdle turns clockwise. While it is dry, the facing and the next clockwise heading pass. While it is flooded, the opposite and the next clockwise heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "trochilus":
+		var trochilus_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("trochilus", trochilus_rot)
+		status_label.text = "The trochilus turns clockwise. While it is dry, the facing and the next clockwise heading pass. While it is flooded, the opposite and the next counterclockwise heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "talon":
+		var talon_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("talon", talon_rot)
+		status_label.text = "The talon turns clockwise. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, only the next counterclockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "bellcast":
+		var bellcast_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("bellcast", bellcast_rot)
+		status_label.text = "The bellcast turns clockwise. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, only the next clockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "bolection":
+		var bolection_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("bolection", bolection_rot)
+		status_label.text = "The bolection turns clockwise. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, only the facing passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "nosing":
+		var nosing_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("nosing", nosing_rot)
+		status_label.text = "The nosing turns clockwise. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, only the opposite heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "embrasure":
+		var embrasure_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("embrasure", embrasure_rot)
+		status_label.text = "The embrasure turns clockwise. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "splay":
+		var splay_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("splay", splay_rot)
+		status_label.text = "The splay turns clockwise. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, the next clockwise heading and the next counterclockwise heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "reveal":
+		var reveal_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("reveal", reveal_rot)
+		status_label.text = "The reveal turns clockwise. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, every heading except the opposite passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "arris":
+		var arris_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("arris", arris_rot)
+		status_label.text = "The arris turns clockwise. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, every heading except the facing passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "ingo":
+		var ingo_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("ingo", ingo_rot)
+		status_label.text = "The ingo turns clockwise. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, the facing and the next clockwise heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "scontion":
+		var scontion_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("scontion", scontion_rot)
+		status_label.text = "The scontion turns clockwise. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, the facing and the next counterclockwise heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "scoinson":
+		var scoinson_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("scoinson", scoinson_rot)
+		status_label.text = "The scoinson turns clockwise. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, every heading except the next counterclockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "lining":
+		var lining_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("lining", lining_rot)
+		status_label.text = "The lining turns clockwise. It faces west at the first stop. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, every heading except the next counterclockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "backband":
+		var backband_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("backband", backband_rot)
+		status_label.text = "The backband turns clockwise. It faces south at the first stop. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, every heading except the next counterclockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "nogging":
+		var nogging_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("nogging", nogging_rot)
+		status_label.text = "The nogging turns clockwise. It faces east at the first stop. While it is dry, the facing and the next counterclockwise heading pass. While it is flooded, every heading except the next counterclockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "chambranle":
+		var chambranle_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("chambranle", chambranle_rot)
+		status_label.text = "The chambranle turns clockwise. It faces north at the first stop. While it is dry, the facing and the next clockwise heading pass. While it is flooded, every heading except the next clockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "dwang":
+		var dwang_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("dwang", dwang_rot)
+		status_label.text = "The dwang turns clockwise. It faces west at the first stop. While it is dry, the facing and the next clockwise heading pass. While it is flooded, every heading except the next clockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "cripple":
+		var cripple_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("cripple", cripple_rot)
+		status_label.text = "The cripple turns clockwise. It faces south at the first stop. While it is dry, the facing and the next clockwise heading pass. While it is flooded, every heading except the next clockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "ashlar":
+		var ashlar_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("ashlar", ashlar_rot)
+		status_label.text = "The ashlar turns clockwise. It faces east at the first stop. While it is dry, the facing and the next clockwise heading pass. While it is flooded, every heading except the next clockwise heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "quoin":
+		var quoin_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("quoin", quoin_rot)
+		status_label.text = "The quoin turns. It faces north at the first stop. While it is dry, the facing and the opposite heading pass. While it is flooded, every heading except the opposite heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "perpend":
+		var perpend_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("perpend", perpend_rot)
+		status_label.text = "The perpend turns. It faces west at the first stop. While it is dry, the facing and the opposite heading pass. While it is flooded, every heading except the opposite heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "closer":
+		var closer_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("closer", closer_rot)
+		status_label.text = "The closer turns. It faces south at the first stop. While it is dry, the facing and the opposite heading pass. While it is flooded, every heading except the opposite heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "voussoir":
+		var voussoir_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("voussoir", voussoir_rot)
+		status_label.text = "The voussoir turns. It faces east at the first stop. While it is dry, the facing and the opposite heading pass. While it is flooded, every heading except the opposite heading passes."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "kneeler":
+		var kneeler_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("kneeler", kneeler_rot)
+		status_label.text = "The kneeler turns. It faces north at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "skewback":
+		var skewback_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("skewback", skewback_rot)
+		status_label.text = "The skewback turns. It faces west at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "corbel":
+		var corbel_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("corbel", corbel_rot)
+		status_label.text = "The corbel turns. It faces east at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "cordon":
+		var cordon_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("cordon", cordon_rot)
+		status_label.text = "The cordon turns. It faces south at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "respond":
+		var respond_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("respond", respond_rot)
+		status_label.text = "The respond turns. It faces west at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "tympanum":
+		var tympanum_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("tympanum", tympanum_rot)
+		status_label.text = "The tympanum turns. It faces north at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "spandrel":
+		var spandrel_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("spandrel", spandrel_rot)
+		status_label.text = "The spandrel turns. It faces east at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "dosseret":
+		var dosseret_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("dosseret", dosseret_rot)
+		status_label.text = "The dosseret turns. It faces south at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "keystone":
+		var keystone_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("keystone", keystone_rot)
+		status_label.text = "The keystone turns. It faces west at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "extrados":
+		var extrados_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("extrados", extrados_rot)
+		status_label.text = "The extrados turns. It faces north at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "intrados":
+		var intrados_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("intrados", intrados_rot)
+		status_label.text = "The intrados turns. It faces east at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
+	if str(piece["kind"]) == "springer":
+		var springer_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("springer", springer_rot)
+		status_label.text = "The springer turns. It faces south at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
 	var cur := int(state["pieces"][selected_id]["rot"])
 	state["pieces"][selected_id]["rot"] = Tracer.turn_rot(str(piece["kind"]), cur)
 	_clear_hint_if_resolved()
@@ -1688,6 +2632,102 @@ func _refresh_chrome() -> void:
 		water += " A dry cymatium passes its opposite and the next clockwise heading. A flooded cymatium passes its facing and the next clockwise heading."
 	if _has_regula():
 		water += " A dry regula passes its opposite and the next clockwise heading. A flooded regula passes its facing and the next counterclockwise heading."
+	if _has_apophyge():
+		water += " A dry apophyge passes its opposite and the next clockwise heading. A flooded apophyge passes its opposite and the next counterclockwise heading."
+	if _has_plinth():
+		water += " A dry plinth passes its opposite and the next clockwise heading. A flooded plinth passes its facing and the opposite."
+	if _has_mutule():
+		water += " A dry mutule passes its opposite and the next clockwise heading. A flooded mutule passes every heading except its facing."
+	if _has_modillion():
+		water += " A dry modillion passes every heading except its facing. A flooded modillion passes every heading except its opposite."
+	if _has_triglyph():
+		water += " A dry triglyph passes its facing and the opposite. A flooded triglyph passes every heading."
+	if _has_acroterion():
+		water += " A dry acroterion passes every heading. A flooded acroterion passes its facing and the next clockwise heading."
+	if _has_antefix():
+		water += " A dry antefix passes the two perpendicular headings. A flooded antefix passes only its counterclockwise heading."
+	if _has_metope():
+		water += " A dry metope passes only its facing. A flooded metope passes only its opposite."
+	if _has_antepagment():
+		water += " A dry antepagment passes its facing and the next clockwise heading. A flooded antepagment passes its facing and the next counterclockwise heading."
+	if _has_diazoma():
+		water += " A dry diazoma passes its facing and the next clockwise heading. A flooded diazoma passes every heading except its counterclockwise heading."
+	if _has_sima():
+		water += " A dry sima passes its facing and the next clockwise heading. A flooded sima passes every heading except its clockwise heading."
+	if _has_chamfer():
+		water += " A dry chamfer passes its facing and the next clockwise heading. A flooded chamfer passes every heading."
+	if _has_girdle():
+		water += " A dry girdle passes its facing and the next clockwise heading. A flooded girdle passes the opposite and the next clockwise heading."
+	if _has_trochilus():
+		water += " A dry trochilus passes its facing and the next clockwise heading. A flooded trochilus passes the opposite and the next counterclockwise heading."
+	if _has_talon():
+		water += " A dry talon passes its facing and the next counterclockwise heading. A flooded talon passes only the next counterclockwise heading."
+	if _has_bellcast():
+		water += " A dry bellcast passes its facing and the next counterclockwise heading. A flooded bellcast passes only the next clockwise heading."
+	if _has_bolection():
+		water += " A dry bolection passes its facing and the next counterclockwise heading. A flooded bolection passes only the facing."
+	if _has_nosing():
+		water += " A dry nosing passes its facing and the next counterclockwise heading. A flooded nosing passes only the opposite heading."
+	if _has_embrasure():
+		water += " A dry embrasure passes its facing and the next counterclockwise heading. A flooded embrasure passes the facing and the opposite heading."
+	if _has_splay():
+		water += " A dry splay passes its facing and the next counterclockwise heading. A flooded splay passes the next clockwise heading and the next counterclockwise heading."
+	if _has_reveal():
+		water += " A dry reveal passes its facing and the next counterclockwise heading. A flooded reveal passes every heading except the opposite."
+	if _has_arris():
+		water += " A dry arris passes its facing and the next counterclockwise heading. A flooded arris passes every heading except the facing."
+	if _has_ingo():
+		water += " A dry ingo passes its facing and the next counterclockwise heading. A flooded ingo passes the facing and the next clockwise heading."
+	if _has_scontion():
+		water += " A dry scontion passes its facing and the next counterclockwise heading. A flooded scontion passes the facing and the next counterclockwise heading."
+	if _has_scoinson():
+		water += " A dry scoinson passes its facing and the next counterclockwise heading. A flooded scoinson passes every heading except the next counterclockwise heading."
+	if _has_lining():
+		water += " A dry lining passes its facing and the next counterclockwise heading. A flooded lining passes every heading except the next counterclockwise heading. The first stop faces west."
+	if _has_backband():
+		water += " A dry backband passes its facing and the next counterclockwise heading. A flooded backband passes every heading except the next counterclockwise heading. The first stop faces south."
+	if _has_nogging():
+		water += " A dry nogging passes its facing and the next counterclockwise heading. A flooded nogging passes every heading except the next counterclockwise heading. The first stop faces east."
+	if _has_chambranle():
+		water += " A dry chambranle passes its facing and the next clockwise heading. A flooded chambranle passes every heading except the next clockwise heading. The first stop faces north."
+	if _has_dwang():
+		water += " A dry dwang passes its facing and the next clockwise heading. A flooded dwang passes every heading except the next clockwise heading. The first stop faces west."
+	if _has_cripple():
+		water += " A dry cripple passes its facing and the next clockwise heading. A flooded cripple passes every heading except the next clockwise heading. The first stop faces south."
+	if _has_ashlar():
+		water += " A dry ashlar passes its facing and the next clockwise heading. A flooded ashlar passes every heading except the next clockwise heading. The first stop faces east."
+	if _has_corbel():
+		water += " A dry corbel passes its facing and both neighbors. A flooded corbel passes its facing and the opposite heading. The first stop faces east."
+	if _has_cordon():
+		water += " A dry cordon passes its facing and both neighbors. A flooded cordon passes its facing and the opposite heading. The first stop faces south."
+	if _has_respond():
+		water += " A dry respond passes its facing and both neighbors. A flooded respond passes its facing and the opposite heading. The first stop faces west."
+	if _has_tympanum():
+		water += " A dry tympanum passes its facing and both neighbors. A flooded tympanum passes its facing and the opposite heading. The first stop faces north."
+	if _has_spandrel():
+		water += " A dry spandrel passes its facing and both neighbors. A flooded spandrel passes its facing and the opposite heading. The first stop faces east."
+	if _has_dosseret():
+		water += " A dry dosseret passes its facing and both neighbors. A flooded dosseret passes its facing and the opposite heading. The first stop faces south."
+	if _has_keystone():
+		water += " A dry keystone passes its facing and both neighbors. A flooded keystone passes its facing and the opposite heading. The first stop faces west."
+	if _has_extrados():
+		water += " A dry extrados passes its facing and both neighbors. A flooded extrados passes its facing and the opposite heading. The first stop faces north."
+	if _has_intrados():
+		water += " A dry intrados passes its facing and both neighbors. A flooded intrados passes its facing and the opposite heading. The first stop faces east."
+	if _has_springer():
+		water += " A dry springer passes its facing and both neighbors. A flooded springer passes its facing and the opposite heading. The first stop faces south."
+	if _has_skewback():
+		water += " A dry skewback passes its facing and both neighbors. A flooded skewback passes its facing and the opposite heading. The first stop faces west."
+	if _has_kneeler():
+		water += " A dry kneeler passes its facing and both neighbors. A flooded kneeler passes its facing and the opposite heading. The first stop faces north."
+	if _has_voussoir():
+		water += " A dry voussoir passes its facing and the opposite heading. A flooded voussoir passes every heading except the opposite heading. The first stop faces east."
+	if _has_closer():
+		water += " A dry closer passes its facing and the opposite heading. A flooded closer passes every heading except the opposite heading. The first stop faces south."
+	if _has_perpend():
+		water += " A dry perpend passes its facing and the opposite heading. A flooded perpend passes every heading except the opposite heading. The first stop faces west."
+	if _has_quoin():
+		water += " A dry quoin passes its facing and the opposite heading. A flooded quoin passes every heading except the opposite heading. The first stop faces north."
 	tide_readout.text = "%s. %s" % [phase, water]
 	var phases: Array = chart["tide_phases"]
 	var multi := phases.size() > 1
@@ -1775,6 +2815,54 @@ func _refresh_chrome() -> void:
 	dentil_grid.visible = book == 57
 	cymatium_grid.visible = book == 58
 	regula_grid.visible = book == 59
+	apophyge_grid.visible = book == 60
+	plinth_grid.visible = book == 61
+	mutule_grid.visible = book == 62
+	modillion_grid.visible = book == 63
+	triglyph_grid.visible = book == 64
+	acroterion_grid.visible = book == 65
+	antefix_grid.visible = book == 66
+	metope_grid.visible = book == 67
+	antepagment_grid.visible = book == 68
+	diazoma_grid.visible = book == 69
+	sima_grid.visible = book == 70
+	chamfer_grid.visible = book == 71
+	girdle_grid.visible = book == 72
+	trochilus_grid.visible = book == 73
+	talon_grid.visible = book == 74
+	bellcast_grid.visible = book == 75
+	bolection_grid.visible = book == 76
+	nosing_grid.visible = book == 77
+	embrasure_grid.visible = book == 78
+	splay_grid.visible = book == 79
+	reveal_grid.visible = book == 80
+	arris_grid.visible = book == 81
+	ingo_grid.visible = book == 82
+	scontion_grid.visible = book == 83
+	scoinson_grid.visible = book == 84
+	lining_grid.visible = book == 85
+	backband_grid.visible = book == 86
+	nogging_grid.visible = book == 87
+	chambranle_grid.visible = book == 88
+	dwang_grid.visible = book == 89
+	cripple_grid.visible = book == 90
+	ashlar_grid.visible = book == 91
+	quoin_grid.visible = book == 92
+	perpend_grid.visible = book == 93
+	closer_grid.visible = book == 94
+	voussoir_grid.visible = book == 95
+	kneeler_grid.visible = book == 96
+	skewback_grid.visible = book == 97
+	springer_grid.visible = book == 98
+	intrados_grid.visible = book == 99
+	extrados_grid.visible = book == 100
+	keystone_grid.visible = book == 101
+	dosseret_grid.visible = book == 102
+	spandrel_grid.visible = book == 103
+	tympanum_grid.visible = book == 104
+	respond_grid.visible = book == 105
+	cordon_grid.visible = book == 106
+	corbel_grid.visible = book == 107
 	reach_book_button.disabled = not unlocked[int(bounds[1])]
 	basin_book_button.disabled = not unlocked[int(bounds[2])]
 	paint_book_button.disabled = not unlocked[int(bounds[3])]
@@ -1834,6 +2922,54 @@ func _refresh_chrome() -> void:
 	dentil_book_button.disabled = not unlocked[int(bounds[57])]
 	cymatium_book_button.disabled = not unlocked[int(bounds[58])]
 	regula_book_button.disabled = not unlocked[int(bounds[59])]
+	apophyge_book_button.disabled = not unlocked[int(bounds[60])]
+	plinth_book_button.disabled = not unlocked[int(bounds[61])]
+	mutule_book_button.disabled = not unlocked[int(bounds[62])]
+	modillion_book_button.disabled = not unlocked[int(bounds[63])]
+	triglyph_book_button.disabled = not unlocked[int(bounds[64])]
+	acroterion_book_button.disabled = not unlocked[int(bounds[65])]
+	antefix_book_button.disabled = not unlocked[int(bounds[66])]
+	metope_book_button.disabled = not unlocked[int(bounds[67])]
+	antepagment_book_button.disabled = not unlocked[int(bounds[68])]
+	diazoma_book_button.disabled = not unlocked[int(bounds[69])]
+	sima_book_button.disabled = not unlocked[int(bounds[70])]
+	chamfer_book_button.disabled = not unlocked[int(bounds[71])]
+	girdle_book_button.disabled = not unlocked[int(bounds[72])]
+	trochilus_book_button.disabled = not unlocked[int(bounds[73])]
+	talon_book_button.disabled = not unlocked[int(bounds[74])]
+	bellcast_book_button.disabled = not unlocked[int(bounds[75])]
+	bolection_book_button.disabled = not unlocked[int(bounds[76])]
+	nosing_book_button.disabled = not unlocked[int(bounds[77])]
+	embrasure_book_button.disabled = not unlocked[int(bounds[78])]
+	splay_book_button.disabled = not unlocked[int(bounds[79])]
+	reveal_book_button.disabled = not unlocked[int(bounds[80])]
+	arris_book_button.disabled = not unlocked[int(bounds[81])]
+	ingo_book_button.disabled = not unlocked[int(bounds[82])]
+	scontion_book_button.disabled = not unlocked[int(bounds[83])]
+	scoinson_book_button.disabled = not unlocked[int(bounds[84])]
+	lining_book_button.disabled = not unlocked[int(bounds[85])]
+	backband_book_button.disabled = not unlocked[int(bounds[86])]
+	nogging_book_button.disabled = not unlocked[int(bounds[87])]
+	chambranle_book_button.disabled = not unlocked[int(bounds[88])]
+	dwang_book_button.disabled = not unlocked[int(bounds[89])]
+	cripple_book_button.disabled = not unlocked[int(bounds[90])]
+	ashlar_book_button.disabled = not unlocked[int(bounds[91])]
+	quoin_book_button.disabled = not unlocked[int(bounds[92])]
+	perpend_book_button.disabled = not unlocked[int(bounds[93])]
+	closer_book_button.disabled = not unlocked[int(bounds[94])]
+	voussoir_book_button.disabled = not unlocked[int(bounds[95])]
+	kneeler_book_button.disabled = not unlocked[int(bounds[96])]
+	skewback_book_button.disabled = not unlocked[int(bounds[97])]
+	springer_book_button.disabled = not unlocked[int(bounds[98])]
+	intrados_book_button.disabled = not unlocked[int(bounds[99])]
+	extrados_book_button.disabled = not unlocked[int(bounds[100])]
+	keystone_book_button.disabled = not unlocked[int(bounds[101])]
+	dosseret_book_button.disabled = not unlocked[int(bounds[102])]
+	spandrel_book_button.disabled = not unlocked[int(bounds[103])]
+	tympanum_book_button.disabled = not unlocked[int(bounds[104])]
+	respond_book_button.disabled = not unlocked[int(bounds[105])]
+	cordon_book_button.disabled = not unlocked[int(bounds[106])]
+	corbel_book_button.disabled = not unlocked[int(bounds[107])]
 	_paint_button(quay_book_button, book == 0)
 	_paint_button(reach_book_button, book == 1)
 	_paint_button(basin_book_button, book == 2)
@@ -1894,6 +3030,54 @@ func _refresh_chrome() -> void:
 	_paint_button(dentil_book_button, book == 57)
 	_paint_button(cymatium_book_button, book == 58)
 	_paint_button(regula_book_button, book == 59)
+	_paint_button(apophyge_book_button, book == 60)
+	_paint_button(plinth_book_button, book == 61)
+	_paint_button(mutule_book_button, book == 62)
+	_paint_button(modillion_book_button, book == 63)
+	_paint_button(triglyph_book_button, book == 64)
+	_paint_button(acroterion_book_button, book == 65)
+	_paint_button(antefix_book_button, book == 66)
+	_paint_button(metope_book_button, book == 67)
+	_paint_button(antepagment_book_button, book == 68)
+	_paint_button(diazoma_book_button, book == 69)
+	_paint_button(sima_book_button, book == 70)
+	_paint_button(chamfer_book_button, book == 71)
+	_paint_button(girdle_book_button, book == 72)
+	_paint_button(trochilus_book_button, book == 73)
+	_paint_button(talon_book_button, book == 74)
+	_paint_button(bellcast_book_button, book == 75)
+	_paint_button(bolection_book_button, book == 76)
+	_paint_button(nosing_book_button, book == 77)
+	_paint_button(embrasure_book_button, book == 78)
+	_paint_button(splay_book_button, book == 79)
+	_paint_button(reveal_book_button, book == 80)
+	_paint_button(arris_book_button, book == 81)
+	_paint_button(ingo_book_button, book == 82)
+	_paint_button(scontion_book_button, book == 83)
+	_paint_button(scoinson_book_button, book == 84)
+	_paint_button(lining_book_button, book == 85)
+	_paint_button(backband_book_button, book == 86)
+	_paint_button(nogging_book_button, book == 87)
+	_paint_button(chambranle_book_button, book == 88)
+	_paint_button(dwang_book_button, book == 89)
+	_paint_button(cripple_book_button, book == 90)
+	_paint_button(ashlar_book_button, book == 91)
+	_paint_button(quoin_book_button, book == 92)
+	_paint_button(perpend_book_button, book == 93)
+	_paint_button(closer_book_button, book == 94)
+	_paint_button(voussoir_book_button, book == 95)
+	_paint_button(kneeler_book_button, book == 96)
+	_paint_button(skewback_book_button, book == 97)
+	_paint_button(springer_book_button, book == 98)
+	_paint_button(intrados_book_button, book == 99)
+	_paint_button(extrados_book_button, book == 100)
+	_paint_button(keystone_book_button, book == 101)
+	_paint_button(dosseret_book_button, book == 102)
+	_paint_button(spandrel_book_button, book == 103)
+	_paint_button(tympanum_book_button, book == 104)
+	_paint_button(respond_book_button, book == 105)
+	_paint_button(cordon_book_button, book == 106)
+	_paint_button(corbel_book_button, book == 107)
 
 func _show_win() -> void:
 	win_body.text = str(chart["win"])
@@ -1925,6 +3109,8 @@ func _on_chart_pressed(index: int) -> void:
 
 
 func _book_bounds() -> Array:
+	if not _bounds_cache.is_empty():
+		return _bounds_cache
 	var q := Charts.quay().size()
 	var r := q + Charts.reach().size()
 	var b := r + Charts.basin().size()
@@ -1984,11 +3170,156 @@ func _book_bounds() -> Array:
 	var gutta := roll + Charts.gutta().size()
 	var dentil := gutta + Charts.dentil().size()
 	var cymatium := dentil + Charts.cymatium().size()
-	return [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, charts.size()]
+	var regula := cymatium + Charts.regula().size()
+	var apophyge := regula + Charts.apophyge().size()
+	var plinth := apophyge + Charts.plinth().size()
+	var mutule := plinth + Charts.mutule().size()
+	var modillion := mutule + Charts.modillion().size()
+	var triglyph := modillion + Charts.triglyph().size()
+	var acroterion := triglyph + Charts.acroterion().size()
+	var antefix := acroterion + Charts.antefix().size()
+	var metope := antefix + Charts.metope().size()
+	var antepagment := metope + Charts.antepagment().size()
+	var diazoma := antepagment + Charts.diazoma().size()
+	var sima := diazoma + Charts.sima().size()
+	var chamfer := sima + Charts.chamfer().size()
+	var girdle := chamfer + Charts.girdle().size()
+	var trochilus := girdle + Charts.trochilus().size()
+	var talon := trochilus + Charts.talon().size()
+	var bellcast := talon + Charts.bellcast().size()
+	var bolection := bellcast + Charts.bolection().size()
+	var nosing := bolection + Charts.nosing().size()
+	var embrasure := nosing + Charts.embrasure().size()
+	var splay := embrasure + Charts.splay().size()
+	var reveal := splay + Charts.reveal().size()
+	var arris := reveal + Charts.arris().size()
+	var ingo := arris + Charts.ingo().size()
+	var scontion := ingo + Charts.scontion().size()
+	var scoinson := scontion + Charts.scoinson().size()
+	var lining := scoinson + Charts.lining().size()
+	var backband := lining + Charts.backband().size()
+	var nogging := backband + Charts.nogging().size()
+	var chambranle := nogging + Charts.chambranle().size()
+	var dwang := chambranle + Charts.dwang().size()
+	var cripple := dwang + Charts.cripple().size()
+	var ashlar := cripple + Charts.ashlar().size()
+	var quoin := ashlar + Charts.quoin().size()
+	var perpend := quoin + Charts.perpend().size()
+	var closer := perpend + Charts.closer().size()
+	var voussoir := closer + Charts.voussoir().size()
+	var kneeler := voussoir + Charts.kneeler().size()
+	var skewback := kneeler + Charts.skewback().size()
+	var springer := skewback + Charts.springer().size()
+	var intrados := springer + Charts.intrados().size()
+	var extrados := intrados + Charts.extrados().size()
+	var keystone := extrados + Charts.keystone().size()
+	var dosseret := keystone + Charts.dosseret().size()
+	var spandrel := dosseret + Charts.spandrel().size()
+	var tympanum := spandrel + Charts.tympanum().size()
+	var respond := tympanum + Charts.respond().size()
+	var cordon := respond + Charts.cordon().size()
+	_bounds_cache = [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, regula, apophyge, plinth, mutule, modillion, triglyph, acroterion, antefix, metope, antepagment, diazoma, sima, chamfer, girdle, trochilus, talon, bellcast, bolection, nosing, embrasure, splay, reveal, arris, ingo, scontion, scoinson, lining, backband, nogging, chambranle, dwang, cripple, ashlar, quoin, perpend, closer, voussoir, kneeler, skewback, springer, intrados, extrados, keystone, dosseret, spandrel, tympanum, respond, cordon, charts.size()]
+	return _bounds_cache
 
 
 func _book_of(index: int) -> int:
 	var bounds: Array = _book_bounds()
+	if index >= int(bounds[107]):
+		return 107
+	if index >= int(bounds[106]):
+		return 106
+	if index >= int(bounds[105]):
+		return 105
+	if index >= int(bounds[104]):
+		return 104
+	if index >= int(bounds[103]):
+		return 103
+	if index >= int(bounds[102]):
+		return 102
+	if index >= int(bounds[101]):
+		return 101
+	if index >= int(bounds[100]):
+		return 100
+	if index >= int(bounds[99]):
+		return 99
+	if index >= int(bounds[98]):
+		return 98
+	if index >= int(bounds[97]):
+		return 97
+	if index >= int(bounds[96]):
+		return 96
+	if index >= int(bounds[95]):
+		return 95
+	if index >= int(bounds[94]):
+		return 94
+	if index >= int(bounds[93]):
+		return 93
+	if index >= int(bounds[92]):
+		return 92
+	if index >= int(bounds[91]):
+		return 91
+	if index >= int(bounds[90]):
+		return 90
+	if index >= int(bounds[89]):
+		return 89
+	if index >= int(bounds[88]):
+		return 88
+	if index >= int(bounds[87]):
+		return 87
+	if index >= int(bounds[86]):
+		return 86
+	if index >= int(bounds[85]):
+		return 85
+	if index >= int(bounds[84]):
+		return 84
+	if index >= int(bounds[83]):
+		return 83
+	if index >= int(bounds[82]):
+		return 82
+	if index >= int(bounds[81]):
+		return 81
+	if index >= int(bounds[80]):
+		return 80
+	if index >= int(bounds[79]):
+		return 79
+	if index >= int(bounds[78]):
+		return 78
+	if index >= int(bounds[77]):
+		return 77
+	if index >= int(bounds[76]):
+		return 76
+	if index >= int(bounds[75]):
+		return 75
+	if index >= int(bounds[74]):
+		return 74
+	if index >= int(bounds[73]):
+		return 73
+	if index >= int(bounds[72]):
+		return 72
+	if index >= int(bounds[71]):
+		return 71
+	if index >= int(bounds[70]):
+		return 70
+	if index >= int(bounds[69]):
+		return 69
+	if index >= int(bounds[68]):
+		return 68
+	if index >= int(bounds[67]):
+		return 67
+	if index >= int(bounds[66]):
+		return 66
+	if index >= int(bounds[65]):
+		return 65
+	if index >= int(bounds[64]):
+		return 64
+	if index >= int(bounds[63]):
+		return 63
+	if index >= int(bounds[62]):
+		return 62
+	if index >= int(bounds[61]):
+		return 61
+	if index >= int(bounds[60]):
+		return 60
 	if index >= int(bounds[59]):
 		return 59
 	if index >= int(bounds[58]):
@@ -2233,8 +3564,104 @@ func _on_book_pressed(book: int) -> void:
 			status_label.text = "The dentil is still locked."
 		elif book == 58:
 			status_label.text = "The cymatium is still locked."
-		else:
+		elif book == 59:
 			status_label.text = "The regula is still locked."
+		elif book == 60:
+			status_label.text = "The apophyge is still locked."
+		elif book == 61:
+			status_label.text = "The plinth is still locked."
+		elif book == 62:
+			status_label.text = "The mutule is still locked."
+		elif book == 63:
+			status_label.text = "The modillion is still locked."
+		elif book == 64:
+			status_label.text = "The triglyph is still locked."
+		elif book == 65:
+			status_label.text = "The acroterion is still locked."
+		elif book == 66:
+			status_label.text = "The antefix is still locked."
+		elif book == 67:
+			status_label.text = "The metope is still locked."
+		elif book == 68:
+			status_label.text = "The antepagment is still locked."
+		elif book == 69:
+			status_label.text = "The diazoma is still locked."
+		elif book == 70:
+			status_label.text = "The sima is still locked."
+		elif book == 71:
+			status_label.text = "The chamfer is still locked."
+		elif book == 72:
+			status_label.text = "The girdle is still locked."
+		elif book == 73:
+			status_label.text = "The trochilus is still locked."
+		elif book == 74:
+			status_label.text = "The talon is still locked."
+		elif book == 75:
+			status_label.text = "The bellcast is still locked."
+		elif book == 76:
+			status_label.text = "The bolection is still locked."
+		elif book == 77:
+			status_label.text = "The nosing is still locked."
+		elif book == 78:
+			status_label.text = "The embrasure is still locked."
+		elif book == 79:
+			status_label.text = "The splay is still locked."
+		elif book == 80:
+			status_label.text = "The reveal is still locked."
+		elif book == 81:
+			status_label.text = "The arris is still locked."
+		elif book == 82:
+			status_label.text = "The ingo is still locked."
+		elif book == 83:
+			status_label.text = "The scontion is still locked."
+		elif book == 84:
+			status_label.text = "The scoinson is still locked."
+		elif book == 85:
+			status_label.text = "The lining is still locked."
+		elif book == 86:
+			status_label.text = "The backband is still locked."
+		elif book == 87:
+			status_label.text = "The nogging is still locked."
+		elif book == 88:
+			status_label.text = "The chambranle is still locked."
+		elif book == 89:
+			status_label.text = "The dwang is still locked."
+		elif book == 90:
+			status_label.text = "The cripple is still locked."
+		elif book == 91:
+			status_label.text = "The ashlar is still locked."
+		elif book == 92:
+			status_label.text = "The quoin is still locked."
+		elif book == 93:
+			status_label.text = "The perpend is still locked."
+		elif book == 94:
+			status_label.text = "The closer is still locked."
+		elif book == 95:
+			status_label.text = "The voussoir is still locked."
+		elif book == 96:
+			status_label.text = "The kneeler is still locked."
+		elif book == 97:
+			status_label.text = "The skewback is still locked."
+		elif book == 98:
+			status_label.text = "The springer is still locked."
+		elif book == 99:
+			status_label.text = "The intrados is still locked."
+		elif book == 100:
+			status_label.text = "The extrados is still locked."
+		elif book == 101:
+			status_label.text = "The keystone is still locked."
+		elif book == 102:
+			status_label.text = "The dosseret is still locked."
+		elif book == 103:
+			status_label.text = "The spandrel is still locked."
+		elif book == 104:
+			status_label.text = "The tympanum is still locked."
+		elif book == 105:
+			status_label.text = "The respond is still locked."
+		elif book == 106:
+			status_label.text = "The cordon is still locked."
+		else:
+			status_label.text = "The corbel is still locked."
 		return
 	_book_place[here] = chart_index
 	var last := int(bounds[book + 1])
@@ -2257,6 +3684,11 @@ func _chart_grid() -> GridContainer:
 
 
 func _paint_button(button: Button, current: bool) -> void:
+	var stamp := 1 if current else 0
+	var id := button.get_instance_id()
+	if int(_button_paint.get(id, -1)) == stamp:
+		return
+	_button_paint[id] = stamp
 	var border := Palette.LANTERN if current else Palette.PANEL_EDGE
 	var bg := Color("2c2618") if current else Color("1a2836")
 	button.add_theme_stylebox_override("normal", _style(bg, border))
@@ -2537,6 +3969,540 @@ func _has_regula() -> bool:
 	for raw in chart["fixtures"]:
 		var fix: Dictionary = raw
 		if str(fix["kind"]) == "regula":
+			return true
+	return false
+
+func _has_apophyge() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "apophyge":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "apophyge":
+			return true
+	return false
+
+func _has_plinth() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "plinth":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "plinth":
+			return true
+	return false
+
+func _has_mutule() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "mutule":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "mutule":
+			return true
+	return false
+
+func _has_modillion() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "modillion":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "modillion":
+			return true
+	return false
+
+func _has_corbel() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "corbel":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "corbel":
+			return true
+	return false
+
+func _has_cordon() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "cordon":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "cordon":
+			return true
+	return false
+
+func _has_respond() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "respond":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "respond":
+			return true
+	return false
+
+func _has_tympanum() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "tympanum":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "tympanum":
+			return true
+	return false
+
+func _has_spandrel() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "spandrel":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "spandrel":
+			return true
+	return false
+
+func _has_dosseret() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "dosseret":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "dosseret":
+			return true
+	return false
+
+func _has_keystone() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "keystone":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "keystone":
+			return true
+	return false
+
+func _has_extrados() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "extrados":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "extrados":
+			return true
+	return false
+
+func _has_intrados() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "intrados":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "intrados":
+			return true
+	return false
+
+func _has_springer() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "springer":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "springer":
+			return true
+	return false
+
+func _has_skewback() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "skewback":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "skewback":
+			return true
+	return false
+
+func _has_kneeler() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "kneeler":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "kneeler":
+			return true
+	return false
+
+func _has_voussoir() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "voussoir":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "voussoir":
+			return true
+	return false
+
+func _has_closer() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "closer":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "closer":
+			return true
+	return false
+
+func _has_perpend() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "perpend":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "perpend":
+			return true
+	return false
+
+func _has_quoin() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "quoin":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "quoin":
+			return true
+	return false
+
+func _has_ashlar() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "ashlar":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "ashlar":
+			return true
+	return false
+
+func _has_cripple() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "cripple":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "cripple":
+			return true
+	return false
+
+func _has_dwang() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "dwang":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "dwang":
+			return true
+	return false
+
+func _has_chambranle() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "chambranle":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "chambranle":
+			return true
+	return false
+
+func _has_nogging() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "nogging":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "nogging":
+			return true
+	return false
+
+func _has_backband() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "backband":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "backband":
+			return true
+	return false
+
+func _has_lining() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "lining":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "lining":
+			return true
+	return false
+
+func _has_scoinson() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "scoinson":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "scoinson":
+			return true
+	return false
+
+func _has_scontion() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "scontion":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "scontion":
+			return true
+	return false
+
+func _has_ingo() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "ingo":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "ingo":
+			return true
+	return false
+
+func _has_arris() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "arris":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "arris":
+			return true
+	return false
+
+func _has_reveal() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "reveal":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "reveal":
+			return true
+	return false
+
+func _has_splay() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "splay":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "splay":
+			return true
+	return false
+
+func _has_embrasure() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "embrasure":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "embrasure":
+			return true
+	return false
+
+func _has_nosing() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "nosing":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "nosing":
+			return true
+	return false
+
+func _has_bolection() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "bolection":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "bolection":
+			return true
+	return false
+
+func _has_bellcast() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "bellcast":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "bellcast":
+			return true
+	return false
+
+
+func _has_talon() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "talon":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "talon":
+			return true
+	return false
+
+
+func _has_trochilus() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "trochilus":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "trochilus":
+			return true
+	return false
+
+
+func _has_girdle() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "girdle":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "girdle":
+			return true
+	return false
+
+
+func _has_chamfer() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "chamfer":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "chamfer":
+			return true
+	return false
+
+
+func _has_sima() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "sima":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "sima":
+			return true
+	return false
+
+
+func _has_diazoma() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "diazoma":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "diazoma":
+			return true
+	return false
+
+func _has_antepagment() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "antepagment":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "antepagment":
+			return true
+	return false
+
+func _has_metope() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "metope":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "metope":
+			return true
+	return false
+
+func _has_antefix() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "antefix":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "antefix":
+			return true
+	return false
+
+func _has_acroterion() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "acroterion":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "acroterion":
+			return true
+	return false
+
+func _has_triglyph() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "triglyph":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "triglyph":
 			return true
 	return false
 

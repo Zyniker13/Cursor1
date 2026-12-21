@@ -339,6 +339,102 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_cymatium(at, rot)
 		"regula":
 			_draw_regula(at, rot)
+		"apophyge":
+			_draw_apophyge(at, rot)
+		"plinth":
+			_draw_plinth(at, rot)
+		"mutule":
+			_draw_mutule(at, rot)
+		"modillion":
+			_draw_modillion(at, rot)
+		"triglyph":
+			_draw_triglyph(at, rot)
+		"acroterion":
+			_draw_acroterion(at, rot)
+		"antefix":
+			_draw_antefix(at, rot)
+		"metope":
+			_draw_metope(at, rot)
+		"antepagment":
+			_draw_antepagment(at, rot)
+		"diazoma":
+			_draw_diazoma(at, rot)
+		"sima":
+			_draw_sima(at, rot)
+		"chamfer":
+			_draw_chamfer(at, rot)
+		"girdle":
+			_draw_girdle(at, rot)
+		"trochilus":
+			_draw_trochilus(at, rot)
+		"talon":
+			_draw_talon(at, rot)
+		"bellcast":
+			_draw_bellcast(at, rot)
+		"bolection":
+			_draw_bolection(at, rot)
+		"nosing":
+			_draw_nosing(at, rot)
+		"embrasure":
+			_draw_embrasure(at, rot)
+		"splay":
+			_draw_splay(at, rot)
+		"reveal":
+			_draw_reveal(at, rot)
+		"arris":
+			_draw_arris(at, rot)
+		"ingo":
+			_draw_ingo(at, rot)
+		"scontion":
+			_draw_scontion(at, rot)
+		"scoinson":
+			_draw_scoinson(at, rot)
+		"lining":
+			_draw_lining(at, rot)
+		"backband":
+			_draw_backband(at, rot)
+		"nogging":
+			_draw_nogging(at, rot)
+		"chambranle":
+			_draw_chambranle(at, rot)
+		"dwang":
+			_draw_dwang(at, rot)
+		"cripple":
+			_draw_cripple(at, rot)
+		"ashlar":
+			_draw_ashlar(at, rot)
+		"quoin":
+			_draw_quoin(at, rot)
+		"perpend":
+			_draw_perpend(at, rot)
+		"closer":
+			_draw_closer(at, rot)
+		"voussoir":
+			_draw_voussoir(at, rot)
+		"corbel":
+			_draw_corbel(at, rot)
+		"cordon":
+			_draw_cordon(at, rot)
+		"respond":
+			_draw_respond(at, rot)
+		"tympanum":
+			_draw_tympanum(at, rot)
+		"spandrel":
+			_draw_spandrel(at, rot)
+		"dosseret":
+			_draw_dosseret(at, rot)
+		"keystone":
+			_draw_keystone(at, rot)
+		"extrados":
+			_draw_extrados(at, rot)
+		"intrados":
+			_draw_intrados(at, rot)
+		"springer":
+			_draw_springer(at, rot)
+		"skewback":
+			_draw_skewback(at, rot)
+		"kneeler":
+			_draw_kneeler(at, rot)
 		"prism":
 			_draw_prism(at, rot, fixed)
 		"pane":
@@ -2481,6 +2577,1519 @@ func _regula_band(center: Vector2, dir: String, mark: Color) -> void:
 	var at := center + outward * cell * 0.16
 	var span := cell * 0.16
 	draw_line(at - side * span, at + side * span, mark, 4.0)
+
+func _draw_apophyge(at: Vector2i, rot: int) -> void:
+	# A concave curve on each open heading. Dry, one curve on the opposite and
+	# one on the clockwise side. Flooded, a curve on the opposite and one on
+	# the counterclockwise side.
+	var center := _center(at)
+	var facing := Tracer.apophyge_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	if flooded:
+		_apophyge_curve(center, Tracer.rotate_dir(facing, 2), mark)
+		_apophyge_curve(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_apophyge_curve(center, Tracer.rotate_dir(facing, 2), mark)
+	_apophyge_curve(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _apophyge_curve(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	var angle := PI * 0.5
+	match dir:
+		"N":
+			outward = Vector2.UP
+			angle = -PI * 0.5
+		"E":
+			outward = Vector2.RIGHT
+			angle = 0.0
+		"S":
+			outward = Vector2.DOWN
+			angle = PI * 0.5
+		_:
+			outward = Vector2.LEFT
+			angle = PI
+	var at := center + outward * cell * 0.18
+	draw_arc(at, cell * 0.12, angle - 0.7, angle + 0.7, 8, mark, 2.0)
+
+func _draw_plinth(at: Vector2i, rot: int) -> void:
+	# A square block on each open heading. Dry, one block on the opposite and
+	# one on the clockwise side. Flooded, a block on the facing and one on the
+	# opposite.
+	var center := _center(at)
+	var facing := Tracer.plinth_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	if flooded:
+		_plinth_block(center, facing, mark)
+		_plinth_block(center, Tracer.rotate_dir(facing, 2), mark)
+		return
+	_plinth_block(center, Tracer.rotate_dir(facing, 2), mark)
+	_plinth_block(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _plinth_block(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	var span := cell * 0.1
+	var at := center + outward * cell * 0.2 - Vector2(span, span)
+	draw_rect(Rect2(at, Vector2(span * 2.0, span * 2.0)), mark, false, 2.0)
+
+func _draw_mutule(at: Vector2i, rot: int) -> void:
+	# A solid bracket on each open heading. Dry, one on the opposite and one
+	# on the clockwise side. Flooded, one on every heading except the facing.
+	var center := _center(at)
+	var facing := Tracer.mutule_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	if flooded:
+		for turn in [1, 2, -1]:
+			_mutule_block(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	_mutule_block(center, Tracer.rotate_dir(facing, 2), mark)
+	_mutule_block(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _mutule_block(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	var span := cell * 0.08
+	var at := center + outward * cell * 0.22 - Vector2(span, span)
+	draw_rect(Rect2(at, Vector2(span * 2.0, span * 2.0)), mark, true)
+	draw_line(center + outward * cell * 0.08, center + outward * cell * 0.2, mark, 2.0)
+
+func _draw_modillion(at: Vector2i, rot: int) -> void:
+	# A scrolled bracket on each open heading. Dry, one on every heading except
+	# the facing. Flooded, one on every heading except the opposite.
+	var center := _center(at)
+	var facing := Tracer.modillion_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	if flooded:
+		for turn in [0, 1, -1]:
+			_modillion_scroll(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	for turn in [1, 2, -1]:
+		_modillion_scroll(center, Tracer.rotate_dir(facing, turn), mark)
+
+func _modillion_scroll(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	var side := Vector2.RIGHT
+	match dir:
+		"N":
+			outward = Vector2.UP
+			side = Vector2.RIGHT
+		"E":
+			outward = Vector2.RIGHT
+			side = Vector2.DOWN
+		"S":
+			outward = Vector2.DOWN
+			side = Vector2.LEFT
+		_:
+			outward = Vector2.LEFT
+			side = Vector2.UP
+	var tip := center + outward * cell * 0.26
+	var heel := center + outward * cell * 0.08
+	draw_line(heel, tip, mark, 2.0)
+	draw_arc(tip, cell * 0.07, 0.0, PI, 8, mark, 2.0)
+	draw_line(heel, heel + side * cell * 0.1, mark, 2.0)
+
+func _draw_triglyph(at: Vector2i, rot: int) -> void:
+	# Three glyphs along the facing. Dry marks sit on the facing and the
+	# opposite. Flooded marks sit on every heading.
+	var center := _center(at)
+	var facing := Tracer.triglyph_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var along := Vector2.UP
+	var across := Vector2.RIGHT
+	if facing == "E" or facing == "W":
+		along = Vector2.RIGHT
+		across = Vector2.DOWN
+	for slot in [-1, 0, 1]:
+		var glyph: Vector2 = center + across * cell * 0.12 * float(slot) - along * cell * 0.16
+		var size := Vector2(cell * 0.05, cell * 0.32)
+		if facing == "E" or facing == "W":
+			size = Vector2(cell * 0.32, cell * 0.05)
+		draw_rect(Rect2(glyph - size * 0.5, size), mark, false, 2.0)
+	if flooded:
+		for turn in [0, 1, 2, -1]:
+			_triglyph_tick(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	_triglyph_tick(center, facing, mark)
+	_triglyph_tick(center, Tracer.rotate_dir(facing, 2), mark)
+
+func _draw_acroterion(at: Vector2i, rot: int) -> void:
+	# A pediment finial. Dry marks sit on every heading. Flooded marks sit on
+	# the facing and the next clockwise heading.
+	var center := _center(at)
+	var facing := Tracer.acroterion_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var peak := center + Vector2(0, -cell * 0.22)
+	var left := center + Vector2(-cell * 0.22, cell * 0.08)
+	var right := center + Vector2(cell * 0.22, cell * 0.08)
+	draw_line(left, peak, mark, 2.0)
+	draw_line(peak, right, mark, 2.0)
+	draw_line(left, right, mark, 2.0)
+	draw_line(peak, peak + Vector2(0, -cell * 0.1), mark, 2.0)
+	if flooded:
+		_acroterion_tick(center, facing, mark)
+		_acroterion_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		return
+	for turn in [0, 1, 2, -1]:
+		_acroterion_tick(center, Tracer.rotate_dir(facing, turn), mark)
+
+func _draw_antefix(at: Vector2i, rot: int) -> void:
+	# An upright eaves tile. Dry marks sit on the two perpendicular headings.
+	# A flooded mark sits on the counterclockwise heading.
+	var center := _center(at)
+	var facing := Tracer.antefix_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var tile := Rect2(center + Vector2(-cell * 0.12, -cell * 0.08), Vector2(cell * 0.24, cell * 0.28))
+	draw_rect(tile, mark, false, 2.0)
+	draw_arc(center + Vector2(0, -cell * 0.08), cell * 0.12, PI, TAU, 8, mark, 2.0)
+	if flooded:
+		_antefix_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_antefix_tick(center, Tracer.rotate_dir(facing, 1), mark)
+	_antefix_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_bellcast(at: Vector2i, rot: int) -> void:
+	# A flare. Dry marks sit on the facing and the next counterclockwise
+	# heading. The flooded mark sits only on the clockwise heading.
+	var center := _center(at)
+	var facing := Tracer.bellcast_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.18, cell * -0.06), center + Vector2(cell * -0.08, cell * 0.1), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.08, cell * 0.1), center + Vector2(cell * 0.08, cell * 0.1), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.08, cell * 0.1), center + Vector2(cell * 0.18, cell * -0.06), mark, 2.0)
+	if flooded:
+		_bellcast_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		return
+	_bellcast_tick(center, facing, mark)
+	_bellcast_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_corbel(at: Vector2i, rot: int) -> void:
+	# A wall bracket: a level ledge over a sloping brace. Dry marks sit on the
+	# facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.corbel_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.32, cell * -0.20), center + Vector2(cell * 0.32, cell * -0.20), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.32, cell * -0.06), center + Vector2(cell * 0.32, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.32, cell * -0.20), center + Vector2(cell * -0.32, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.32, cell * -0.20), center + Vector2(cell * 0.32, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.16, cell * -0.06), center + Vector2(cell * -0.16, cell * 0.26), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.16, cell * 0.26), center + Vector2(cell * 0.28, cell * -0.06), mark, 2.0)
+	_corbel_tick(center, facing, mark)
+	if flooded:
+		_corbel_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_corbel_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_corbel_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _corbel_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.36, center + outward * cell * 0.48, mark, 2.0)
+
+func _draw_cordon(at: Vector2i, rot: int) -> void:
+	# A horizontal string course with a lower lip. Dry marks sit on the facing
+	# and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.cordon_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.34, cell * -0.08), center + Vector2(cell * 0.34, cell * -0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.34, cell * 0.08), center + Vector2(cell * 0.34, cell * 0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.34, cell * -0.08), center + Vector2(cell * -0.34, cell * 0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.34, cell * -0.08), center + Vector2(cell * 0.34, cell * 0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.26, cell * 0.08), center + Vector2(cell * -0.26, cell * 0.24), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.26, cell * 0.08), center + Vector2(cell * 0.26, cell * 0.24), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.26, cell * 0.24), center + Vector2(cell * 0.26, cell * 0.24), mark, 2.0)
+	_cordon_tick(center, facing, mark)
+	if flooded:
+		_cordon_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_cordon_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_cordon_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _cordon_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.36, center + outward * cell * 0.48, mark, 2.0)
+
+func _draw_respond(at: Vector2i, rot: int) -> void:
+	# A wall pier with a projecting capital. Dry marks sit on the facing and
+	# both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.respond_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.18, cell * 0.30), center + Vector2(cell * -0.18, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.08, cell * 0.30), center + Vector2(cell * 0.08, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.18, cell * 0.30), center + Vector2(cell * 0.08, cell * 0.30), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.30, cell * -0.06), center + Vector2(cell * 0.22, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.30, cell * -0.06), center + Vector2(cell * -0.30, cell * -0.24), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.22, cell * -0.06), center + Vector2(cell * 0.22, cell * -0.24), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.30, cell * -0.24), center + Vector2(cell * 0.22, cell * -0.24), mark, 2.0)
+	_respond_tick(center, facing, mark)
+	if flooded:
+		_respond_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_respond_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_respond_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _respond_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.LEFT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.36, center + outward * cell * 0.48, mark, 2.0)
+
+func _draw_tympanum(at: Vector2i, rot: int) -> void:
+	# A pediment: a triangle seated on a rectangular base. Dry marks sit on
+	# the facing and both neighbors. Flooded marks sit on the facing and the
+	# opposite heading.
+	var center := _center(at)
+	var facing := Tracer.tympanum_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.34, cell * 0.02), center + Vector2(0, cell * -0.30), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.34, cell * 0.02), center + Vector2(0, cell * -0.30), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.34, cell * 0.02), center + Vector2(cell * 0.34, cell * 0.02), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.28, cell * 0.02), center + Vector2(cell * -0.28, cell * 0.26), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.28, cell * 0.02), center + Vector2(cell * 0.28, cell * 0.26), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.28, cell * 0.26), center + Vector2(cell * 0.28, cell * 0.26), mark, 2.0)
+	_tympanum_tick(center, facing, mark)
+	if flooded:
+		_tympanum_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_tympanum_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_tympanum_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _tympanum_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.UP
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.36, center + outward * cell * 0.48, mark, 2.0)
+
+func _draw_spandrel(at: Vector2i, rot: int) -> void:
+	# A triangular field, point up, with a level base. Dry marks sit on the
+	# facing and both neighbors. Flooded marks sit on the facing and the
+	# opposite heading.
+	var center := _center(at)
+	var facing := Tracer.spandrel_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(0, cell * -0.30), center + Vector2(cell * -0.32, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(0, cell * -0.30), center + Vector2(cell * 0.32, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.32, cell * 0.22), center + Vector2(cell * 0.32, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.16, cell * -0.04), center + Vector2(cell * 0.16, cell * -0.04), mark, 2.0)
+	_spandrel_tick(center, facing, mark)
+	if flooded:
+		_spandrel_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_spandrel_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_spandrel_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _spandrel_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.RIGHT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.36, center + outward * cell * 0.48, mark, 2.0)
+
+func _draw_dosseret(at: Vector2i, rot: int) -> void:
+	# A squared block on a narrower bed, with a wider cap above the joint.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on
+	# the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.dosseret_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.32, cell * -0.24), center + Vector2(cell * 0.32, cell * -0.24), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.32, cell * -0.24), center + Vector2(cell * -0.32, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.32, cell * -0.24), center + Vector2(cell * 0.32, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.32, cell * -0.06), center + Vector2(cell * 0.32, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.18, cell * -0.06), center + Vector2(cell * -0.18, cell * 0.24), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.18, cell * -0.06), center + Vector2(cell * 0.18, cell * 0.24), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.18, cell * 0.24), center + Vector2(cell * 0.18, cell * 0.24), mark, 2.0)
+	_dosseret_tick(center, facing, mark)
+	if flooded:
+		_dosseret_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_dosseret_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_dosseret_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _dosseret_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.36, center + outward * cell * 0.48, mark, 2.0)
+
+func _draw_keystone(at: Vector2i, rot: int) -> void:
+	# A crown wedge, wide along the top and narrow along the bed. Dry marks
+	# sit on the facing and both neighbors. Flooded marks sit on the facing
+	# and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.keystone_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.28, cell * -0.18), center + Vector2(cell * 0.28, cell * -0.18), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.28, cell * -0.18), center + Vector2(cell * -0.12, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.28, cell * -0.18), center + Vector2(cell * 0.12, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.12, cell * 0.22), center + Vector2(cell * 0.12, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(0, cell * -0.18), center + Vector2(0, cell * 0.22), mark, 2.0)
+	_keystone_tick(center, facing, mark)
+	if flooded:
+		_keystone_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_keystone_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_keystone_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _keystone_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.LEFT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.34, center + outward * cell * 0.48, mark, 2.0)
+
+func _draw_extrados(at: Vector2i, rot: int) -> void:
+	# The outer curve of the arch, bowed above a short inner chord. Dry marks
+	# sit on the facing and both neighbors. Flooded marks sit on the facing
+	# and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.extrados_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_arc(center + Vector2(0, cell * 0.24), cell * 0.46, PI + 0.9, TAU - 0.9, 12, mark, 2.0)
+	draw_line(center + Vector2(cell * -0.20, cell * -0.02), center + Vector2(cell * 0.20, cell * -0.02), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.20, cell * -0.02), center + Vector2(cell * -0.28, cell * -0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.20, cell * -0.02), center + Vector2(cell * 0.28, cell * -0.16), mark, 2.0)
+	_extrados_tick(center, facing, mark)
+	if flooded:
+		_extrados_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_extrados_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_extrados_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _extrados_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.UP
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.34, center + outward * cell * 0.48, mark, 2.0)
+
+func _draw_intrados(at: Vector2i, rot: int) -> void:
+	# The inner curve of the arch, with the springing line below it. Dry marks
+	# sit on the facing and both neighbors. Flooded marks sit on the facing
+	# and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.intrados_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_arc(center + Vector2(0, cell * 0.06), cell * 0.30, PI + 0.35, TAU - 0.35, 14, mark, 2.0)
+	draw_line(center + Vector2(cell * -0.26, cell * -0.04), center + Vector2(cell * -0.26, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.26, cell * -0.04), center + Vector2(cell * 0.26, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.26, cell * 0.22), center + Vector2(cell * 0.26, cell * 0.22), mark, 2.0)
+	_intrados_tick(center, facing, mark)
+	if flooded:
+		_intrados_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_intrados_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_intrados_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _intrados_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.RIGHT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.34, center + outward * cell * 0.48, mark, 2.0)
+
+func _draw_springer(at: Vector2i, rot: int) -> void:
+	# The first arch stone on its bed. Dry marks sit on the facing and both
+	# neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.springer_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.26, cell * 0.22), center + Vector2(cell * 0.26, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.26, cell * 0.22), center + Vector2(cell * 0.26, cell * -0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.26, cell * 0.22), center + Vector2(cell * -0.08, cell * -0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.08, cell * -0.16), center + Vector2(cell * 0.26, cell * -0.08), mark, 2.0)
+	draw_arc(center + Vector2(cell * -0.08, cell * 0.02), cell * 0.10, PI, TAU, 8, mark, 2.0)
+	_springer_tick(center, facing, mark)
+	if flooded:
+		_springer_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_springer_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_springer_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _springer_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.34, center + outward * cell * 0.48, mark, 2.0)
+
+func _draw_skewback(at: Vector2i, rot: int) -> void:
+	# A raked springing stone. Dry marks sit on the facing and both neighbors.
+	# Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.skewback_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.28, cell * 0.20), center + Vector2(cell * 0.28, cell * 0.20), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.28, cell * 0.20), center + Vector2(cell * 0.28, cell * -0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.28, cell * -0.22), center + Vector2(cell * 0.28, cell * 0.20), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.04, cell * -0.06), center + Vector2(cell * 0.28, cell * -0.06), mark, 2.0)
+	_skewback_tick(center, facing, mark)
+	if flooded:
+		_skewback_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_skewback_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_skewback_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _skewback_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.LEFT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.32, center + outward * cell * 0.46, mark, 2.0)
+
+func _draw_kneeler(at: Vector2i, rot: int) -> void:
+	# A sloping seat. Dry marks sit on the facing and both neighbors.
+	# Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.kneeler_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.24, cell * -0.18), center + Vector2(cell * 0.24, cell * -0.02), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.24, cell * -0.18), center + Vector2(cell * -0.24, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.24, cell * -0.02), center + Vector2(cell * 0.24, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.24, cell * 0.16), center + Vector2(cell * 0.24, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.04, cell * -0.14), center + Vector2(cell * -0.04, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.24, cell * 0.04), center + Vector2(cell * 0.08, cell * 0.04), mark, 2.0)
+	_kneeler_tick(center, facing, mark)
+	if flooded:
+		_kneeler_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_kneeler_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_kneeler_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _kneeler_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.UP
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.30, center + outward * cell * 0.44, mark, 2.0)
+
+func _draw_voussoir(at: Vector2i, rot: int) -> void:
+	# A wedge stone. Dry marks sit on the facing and the opposite heading.
+	# Flooded marks sit on every heading except the opposite.
+	var center := _center(at)
+	var facing := Tracer.voussoir_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.26, cell * -0.18), center + Vector2(cell * 0.26, cell * -0.18), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.10, cell * 0.18), center + Vector2(cell * 0.10, cell * 0.18), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.26, cell * -0.18), center + Vector2(cell * -0.10, cell * 0.18), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.26, cell * -0.18), center + Vector2(cell * 0.10, cell * 0.18), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.0, cell * -0.18), center + Vector2(cell * 0.0, cell * 0.18), mark, 2.0)
+	_voussoir_tick(center, facing, mark)
+	if flooded:
+		_voussoir_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_voussoir_tick(center, Tracer.rotate_dir(facing, -1), mark)
+	else:
+		_voussoir_tick(center, Tracer.rotate_dir(facing, 2), mark)
+
+func _voussoir_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.RIGHT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.32, center + outward * cell * 0.46, mark, 2.0)
+
+func _draw_closer(at: Vector2i, rot: int) -> void:
+	# A cut brick that closes the course. Dry marks sit on the facing and the
+	# opposite heading. Flooded marks sit on every heading except the opposite.
+	var center := _center(at)
+	var facing := Tracer.closer_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.22, cell * -0.16), center + Vector2(cell * 0.22, cell * -0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.22, cell * 0.16), center + Vector2(cell * 0.06, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.22, cell * -0.16), center + Vector2(cell * -0.22, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.22, cell * -0.16), center + Vector2(cell * 0.06, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.04, cell * -0.16), center + Vector2(cell * -0.04, cell * 0.16), mark, 2.0)
+	_closer_tick(center, facing, mark)
+	if flooded:
+		_closer_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_closer_tick(center, Tracer.rotate_dir(facing, -1), mark)
+	else:
+		_closer_tick(center, Tracer.rotate_dir(facing, 2), mark)
+
+func _closer_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.30, center + outward * cell * 0.44, mark, 2.0)
+
+func _draw_perpend(at: Vector2i, rot: int) -> void:
+	# A through-stone. Dry marks sit on the facing and the opposite heading.
+	# Flooded marks sit on every heading except the opposite.
+	var center := _center(at)
+	var facing := Tracer.perpend_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.30, cell * -0.10), center + Vector2(cell * 0.30, cell * -0.10), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.30, cell * 0.10), center + Vector2(cell * 0.30, cell * 0.10), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.30, cell * -0.10), center + Vector2(cell * -0.30, cell * 0.10), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.30, cell * -0.10), center + Vector2(cell * 0.30, cell * 0.10), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.10, cell * -0.22), center + Vector2(cell * -0.10, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.10, cell * -0.22), center + Vector2(cell * 0.10, cell * 0.22), mark, 2.0)
+	_perpend_tick(center, facing, mark)
+	if flooded:
+		_perpend_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_perpend_tick(center, Tracer.rotate_dir(facing, -1), mark)
+	else:
+		_perpend_tick(center, Tracer.rotate_dir(facing, 2), mark)
+
+func _perpend_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.LEFT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.34, center + outward * cell * 0.46, mark, 2.0)
+
+func _draw_quoin(at: Vector2i, rot: int) -> void:
+	# A corner block. Dry marks sit on the facing and the opposite heading.
+	# Flooded marks sit on every heading except the opposite.
+	var center := _center(at)
+	var facing := Tracer.quoin_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.24, cell * -0.24), center + Vector2(cell * 0.18, cell * -0.24), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.24, cell * -0.24), center + Vector2(cell * -0.24, cell * 0.18), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.18, cell * -0.24), center + Vector2(cell * 0.18, cell * -0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.24, cell * 0.18), center + Vector2(cell * -0.08, cell * 0.18), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.08, cell * 0.18), center + Vector2(cell * -0.08, cell * -0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.18, cell * -0.08), center + Vector2(cell * -0.08, cell * -0.08), mark, 2.0)
+	_quoin_tick(center, facing, mark)
+	if flooded:
+		_quoin_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_quoin_tick(center, Tracer.rotate_dir(facing, -1), mark)
+	else:
+		_quoin_tick(center, Tracer.rotate_dir(facing, 2), mark)
+
+func _quoin_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.UP
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.32, center + outward * cell * 0.44, mark, 2.0)
+
+func _draw_ashlar(at: Vector2i, rot: int) -> void:
+	# A dressed block. Dry marks sit on the facing and the next clockwise
+	# heading. Flooded marks sit on every heading except that clockwise one.
+	var center := _center(at)
+	var facing := Tracer.ashlar_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.22, cell * -0.22), center + Vector2(cell * 0.22, cell * -0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.22, cell * 0.22), center + Vector2(cell * 0.22, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.22, cell * -0.22), center + Vector2(cell * -0.22, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.22, cell * -0.22), center + Vector2(cell * 0.22, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.22, cell * 0.0), center + Vector2(cell * 0.22, cell * 0.0), mark, 2.0)
+	_ashlar_tick(center, facing, mark)
+	if flooded:
+		_ashlar_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		_ashlar_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_ashlar_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _ashlar_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.RIGHT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.32, center + outward * cell * 0.44, mark, 2.0)
+
+func _draw_cripple(at: Vector2i, rot: int) -> void:
+	# A short brace. Dry marks sit on the facing and the next clockwise
+	# heading. Flooded marks sit on every heading except that clockwise one.
+	var center := _center(at)
+	var facing := Tracer.cripple_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.16, cell * -0.24), center + Vector2(cell * -0.16, cell * 0.24), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.16, cell * -0.24), center + Vector2(cell * 0.16, cell * 0.24), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.16, cell * 0.18), center + Vector2(cell * 0.16, cell * -0.18), mark, 2.0)
+	_cripple_tick(center, facing, mark)
+	if flooded:
+		_cripple_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		_cripple_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_cripple_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _cripple_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.32, center + outward * cell * 0.44, mark, 2.0)
+
+func _draw_dwang(at: Vector2i, rot: int) -> void:
+	# A short horizontal strut. Dry marks sit on the facing and the next
+	# clockwise heading. Flooded marks sit on every heading except that
+	# clockwise one.
+	var center := _center(at)
+	var facing := Tracer.dwang_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.26, cell * -0.16), center + Vector2(cell * 0.26, cell * -0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.26, cell * 0.16), center + Vector2(cell * 0.26, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.08, cell * -0.16), center + Vector2(cell * -0.08, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.08, cell * -0.16), center + Vector2(cell * 0.08, cell * 0.16), mark, 2.0)
+	_dwang_tick(center, facing, mark)
+	if flooded:
+		_dwang_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		_dwang_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_dwang_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _dwang_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.LEFT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.32, center + outward * cell * 0.44, mark, 2.0)
+
+func _draw_chambranle(at: Vector2i, rot: int) -> void:
+	# A frame around the opening. Dry marks sit on the facing and the next
+	# clockwise heading. Flooded marks sit on every heading except that
+	# clockwise one.
+	var center := _center(at)
+	var facing := Tracer.chambranle_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.22, cell * -0.28), center + Vector2(cell * 0.22, cell * -0.28), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.22, cell * -0.28), center + Vector2(cell * -0.22, cell * 0.28), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.22, cell * -0.28), center + Vector2(cell * 0.22, cell * 0.28), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.22, cell * 0.28), center + Vector2(cell * 0.22, cell * 0.28), mark, 2.0)
+	_chambranle_tick(center, facing, mark)
+	if flooded:
+		_chambranle_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		_chambranle_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_chambranle_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _chambranle_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.UP
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.34, center + outward * cell * 0.46, mark, 2.0)
+
+func _draw_nogging(at: Vector2i, rot: int) -> void:
+	# Bricks set on edge between studs. Dry marks sit on the facing and the
+	# next counterclockwise heading. Flooded marks sit on every heading except
+	# that counterclockwise one.
+	var center := _center(at)
+	var facing := Tracer.nogging_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.28, cell * -0.18), center + Vector2(cell * 0.28, cell * -0.18), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.28, 0.0), center + Vector2(cell * 0.28, 0.0), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.28, cell * 0.18), center + Vector2(cell * 0.28, cell * 0.18), mark, 2.0)
+	_nogging_tick(center, facing, mark)
+	if flooded:
+		_nogging_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_nogging_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_nogging_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _nogging_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.RIGHT
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.32, center + outward * cell * 0.44, mark, 2.0)
+
+func _draw_backband(at: Vector2i, rot: int) -> void:
+	# A strip behind the lining. Dry marks sit on the facing and the next
+	# counterclockwise heading. Flooded marks sit on every heading except that
+	# counterclockwise one.
+	var center := _center(at)
+	var facing := Tracer.backband_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.34, cell * -0.22), center + Vector2(cell * 0.34, cell * -0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.34, cell * 0.22), center + Vector2(cell * 0.34, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.34, cell * -0.22), center + Vector2(cell * -0.34, cell * 0.22), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.34, cell * -0.22), center + Vector2(cell * 0.34, cell * 0.22), mark, 2.0)
+	_backband_tick(center, facing, mark)
+	if flooded:
+		_backband_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_backband_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_backband_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _backband_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.38, center + outward * cell * 0.48, mark, 2.0)
+
+func _draw_lining(at: Vector2i, rot: int) -> void:
+	# An inner board. Dry marks sit on the facing and the next counterclockwise
+	# heading. Flooded marks sit on every heading except that counterclockwise one.
+	var center := _center(at)
+	var facing := Tracer.lining_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.2, cell * -0.12), center + Vector2(cell * 0.2, cell * -0.12), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.2, cell * 0.12), center + Vector2(cell * 0.2, cell * 0.12), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.2, cell * -0.12), center + Vector2(cell * -0.2, cell * 0.12), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.2, cell * -0.12), center + Vector2(cell * 0.2, cell * 0.12), mark, 2.0)
+	_lining_tick(center, facing, mark)
+	if flooded:
+		_lining_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_lining_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_lining_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _lining_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.3, center + outward * cell * 0.42, mark, 2.0)
+
+func _draw_scoinson(at: Vector2i, rot: int) -> void:
+	# A corner return. Dry marks sit on the facing and the next
+	# counterclockwise heading. Flooded marks sit on every heading except that
+	# counterclockwise one.
+	var center := _center(at)
+	var facing := Tracer.scoinson_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.18, cell * -0.18), center + Vector2(cell * 0.06, cell * -0.18), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.18, cell * -0.18), center + Vector2(cell * -0.18, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.06, cell * -0.06), center + Vector2(cell * 0.16, cell * -0.06), mark, 2.0)
+	_scoinson_tick(center, facing, mark)
+	if flooded:
+		_scoinson_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_scoinson_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_scoinson_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _scoinson_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.28, center + outward * cell * 0.4, mark, 2.0)
+
+func _draw_scontion(at: Vector2i, rot: int) -> void:
+	# A returned jamb. Dry and flooded marks sit on the facing and the next
+	# counterclockwise heading.
+	var center := _center(at)
+	var facing := Tracer.scontion_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.16, cell * -0.12), center + Vector2(cell * -0.04, cell * -0.12), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.04, cell * -0.12), center + Vector2(cell * -0.04, cell * 0.12), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.04, cell * 0.12), center + Vector2(cell * 0.14, cell * 0.12), mark, 2.0)
+	_scontion_tick(center, facing, mark)
+	_scontion_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _scontion_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.28, center + outward * cell * 0.4, mark, 2.0)
+
+func _draw_ingo(at: Vector2i, rot: int) -> void:
+	# A returning cheek. Dry marks sit on the facing and the next
+	# counterclockwise heading. Flooded marks sit on the facing and the next
+	# clockwise heading.
+	var center := _center(at)
+	var facing := Tracer.ingo_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.14, cell * -0.14), center + Vector2(cell * 0.02, cell * -0.02), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.02, cell * -0.02), center + Vector2(cell * 0.14, cell * 0.10), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.06, cell * 0.08), center + Vector2(cell * 0.10, cell * -0.06), mark, 2.0)
+	if flooded:
+		_ingo_tick(center, facing, mark)
+		_ingo_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		return
+	_ingo_tick(center, facing, mark)
+	_ingo_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _ingo_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.28, center + outward * cell * 0.4, mark, 2.0)
+
+func _draw_arris(at: Vector2i, rot: int) -> void:
+	# A sharp edge. Dry marks sit on the facing and the next counterclockwise
+	# heading. Flooded marks sit on every heading except the facing.
+	var center := _center(at)
+	var facing := Tracer.arris_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.16, cell * -0.04), center + Vector2(cell * 0.02, cell * -0.04), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.02, cell * -0.04), center + Vector2(cell * 0.02, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.08, cell * 0.08), center + Vector2(cell * 0.10, cell * 0.08), mark, 2.0)
+	if flooded:
+		_arris_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_arris_tick(center, Tracer.rotate_dir(facing, 2), mark)
+		_arris_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_arris_tick(center, facing, mark)
+	_arris_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _arris_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.28, center + outward * cell * 0.4, mark, 2.0)
+
+func _draw_reveal(at: Vector2i, rot: int) -> void:
+	# A slit in the edge. Dry marks sit on the facing and the next
+	# counterclockwise heading. Flooded marks sit on every heading except the opposite.
+	var center := _center(at)
+	var facing := Tracer.reveal_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.05, cell * -0.16), center + Vector2(cell * -0.05, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.05, cell * -0.16), center + Vector2(cell * 0.05, cell * 0.16), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.05, cell * 0.16), center + Vector2(cell * 0.05, cell * 0.16), mark, 2.0)
+	if flooded:
+		_reveal_tick(center, facing, mark)
+		_reveal_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_reveal_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_reveal_tick(center, facing, mark)
+	_reveal_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _reveal_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.28, center + outward * cell * 0.4, mark, 2.0)
+
+func _draw_splay(at: Vector2i, rot: int) -> void:
+	# A flared cheek. Dry marks sit on the facing and the next counterclockwise
+	# heading. Flooded marks sit on the two perpendicular headings.
+	var center := _center(at)
+	var facing := Tracer.splay_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.16, cell * -0.12), center + Vector2(cell * -0.04, cell * 0.04), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.04, cell * 0.04), center + Vector2(cell * 0.04, cell * 0.12), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.04, cell * 0.12), center + Vector2(cell * 0.16, cell * 0.02), mark, 2.0)
+	if flooded:
+		_splay_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_splay_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_splay_tick(center, facing, mark)
+	_splay_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _splay_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.26, center + outward * cell * 0.38, mark, 2.0)
+
+func _draw_embrasure(at: Vector2i, rot: int) -> void:
+	# A splayed opening. Dry marks sit on the facing and the next
+	# counterclockwise heading. Flooded marks sit on the facing and the opposite.
+	var center := _center(at)
+	var facing := Tracer.embrasure_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.18, cell * -0.1), center + Vector2(cell * -0.06, cell * 0.1), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.06, cell * 0.1), center + Vector2(cell * 0.06, cell * 0.1), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.06, cell * 0.1), center + Vector2(cell * 0.18, cell * -0.1), mark, 2.0)
+	if flooded:
+		_embrasure_tick(center, facing, mark)
+		_embrasure_tick(center, Tracer.rotate_dir(facing, 2), mark)
+		return
+	_embrasure_tick(center, facing, mark)
+	_embrasure_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _embrasure_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.36, mark, 2.0)
+
+func _draw_nosing(at: Vector2i, rot: int) -> void:
+	# A rounded edge. Dry marks sit on the facing and the next counterclockwise
+	# heading. The flooded mark sits only on the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.nosing_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.16, cell * 0.08), center + Vector2(cell * 0.02, cell * 0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.02, cell * 0.08), center + Vector2(cell * 0.1, cell * 0.02), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.1, cell * 0.02), center + Vector2(cell * 0.14, cell * -0.08), mark, 2.0)
+	if flooded:
+		_nosing_tick(center, Tracer.rotate_dir(facing, 2), mark)
+		return
+	_nosing_tick(center, facing, mark)
+	_nosing_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _nosing_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.22, center + outward * cell * 0.34, mark, 2.0)
+
+func _draw_bolection(at: Vector2i, rot: int) -> void:
+	# A raised step. Dry marks sit on the facing and the next counterclockwise
+	# heading. The flooded mark sits only on the facing.
+	var center := _center(at)
+	var facing := Tracer.bolection_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.18, cell * 0.08), center + Vector2(cell * -0.06, cell * 0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.06, cell * 0.08), center + Vector2(cell * -0.06, cell * -0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.06, cell * -0.08), center + Vector2(cell * 0.08, cell * -0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.08, cell * -0.08), center + Vector2(cell * 0.08, cell * 0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.08, cell * 0.08), center + Vector2(cell * 0.18, cell * 0.08), mark, 2.0)
+	if flooded:
+		_bolection_tick(center, facing, mark)
+		return
+	_bolection_tick(center, facing, mark)
+	_bolection_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _bolection_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.22, center + outward * cell * 0.34, mark, 2.0)
+
+func _bellcast_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.34, mark, 2.0)
+
+func _draw_talon(at: Vector2i, rot: int) -> void:
+	# A rising hook. Dry marks sit on the facing and the next counterclockwise
+	# heading. The flooded mark sits only on the counterclockwise heading.
+	var center := _center(at)
+	var facing := Tracer.talon_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.16, cell * 0.1), center + Vector2(0, cell * -0.12), mark, 2.0)
+	draw_line(center + Vector2(0, cell * -0.12), center + Vector2(cell * 0.16, cell * 0.02), mark, 2.0)
+	if flooded:
+		_talon_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_talon_tick(center, facing, mark)
+	_talon_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _talon_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.34, mark, 2.0)
+
+func _draw_trochilus(at: Vector2i, rot: int) -> void:
+	# A hollow. Dry marks sit on the facing and the next clockwise heading.
+	# Flooded marks sit on the opposite and the next counterclockwise heading.
+	var center := _center(at)
+	var facing := Tracer.trochilus_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.2, cell * -0.1), center + Vector2(0, cell * 0.12), mark, 2.0)
+	draw_line(center + Vector2(0, cell * 0.12), center + Vector2(cell * 0.2, cell * -0.1), mark, 2.0)
+	if flooded:
+		for step in [2, -1]:
+			var turn := int(step)
+			_trochilus_tick(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	_trochilus_tick(center, facing, mark)
+	_trochilus_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _trochilus_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.34, mark, 2.0)
+
+func _draw_girdle(at: Vector2i, rot: int) -> void:
+	# A double band. Dry marks sit on the facing and the next clockwise heading.
+	# Flooded marks sit on the opposite and the next clockwise heading.
+	var center := _center(at)
+	var facing := Tracer.girdle_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.22, cell * -0.06), center + Vector2(cell * 0.22, cell * -0.06), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.22, cell * 0.08), center + Vector2(cell * 0.22, cell * 0.08), mark, 2.0)
+	if flooded:
+		for step in [2, 1]:
+			var turn := int(step)
+			_girdle_tick(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	_girdle_tick(center, facing, mark)
+	_girdle_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _girdle_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.34, mark, 2.0)
+
+func _draw_chamfer(at: Vector2i, rot: int) -> void:
+	# A beveled edge. Dry marks sit on the facing and the next clockwise heading.
+	# Flooded marks sit on every heading.
+	var center := _center(at)
+	var facing := Tracer.chamfer_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.22, cell * 0.16), center + Vector2(cell * 0.22, cell * -0.16), mark, 2.0)
+	if flooded:
+		for step in [0, 1, 2, -1]:
+			var turn := int(step)
+			_chamfer_tick(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	_chamfer_tick(center, facing, mark)
+	_chamfer_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _chamfer_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.34, mark, 2.0)
+
+func _draw_sima(at: Vector2i, rot: int) -> void:
+	# A gutter lip. Dry marks sit on the facing and the next clockwise heading.
+	# Flooded marks sit on every heading except the clockwise one.
+	var center := _center(at)
+	var facing := Tracer.sima_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	draw_line(center + Vector2(cell * -0.2, cell * 0.06), center + Vector2(cell * -0.06, cell * -0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * -0.06, cell * -0.08), center + Vector2(cell * 0.06, cell * 0.08), mark, 2.0)
+	draw_line(center + Vector2(cell * 0.06, cell * 0.08), center + Vector2(cell * 0.2, cell * -0.04), mark, 2.0)
+	if flooded:
+		for step in [0, 2, -1]:
+			var turn := int(step)
+			_sima_tick(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	_sima_tick(center, facing, mark)
+	_sima_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _sima_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.34, mark, 2.0)
+
+func _draw_diazoma(at: Vector2i, rot: int) -> void:
+	# A horizontal walkway. Dry marks sit on the facing and the next clockwise
+	# heading. Flooded marks sit on every heading except the counterclockwise one.
+	var center := _center(at)
+	var facing := Tracer.diazoma_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var band := Rect2(center - Vector2(cell * 0.22, cell * 0.08), Vector2(cell * 0.44, cell * 0.16))
+	draw_rect(band, mark, false, 2.0)
+	draw_line(band.position + Vector2(cell * 0.08, cell * 0.08), band.position + Vector2(cell * 0.36, cell * 0.08), mark, 2.0)
+	if flooded:
+		for step in [0, 1, 2]:
+			var turn := int(step)
+			_diazoma_tick(center, Tracer.rotate_dir(facing, turn), mark)
+		return
+	_diazoma_tick(center, facing, mark)
+	_diazoma_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _diazoma_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.34, mark, 2.0)
+
+func _draw_antepagment(at: Vector2i, rot: int) -> void:
+	# A tall casing. Dry marks sit on the facing and the next clockwise
+	# heading. Flooded marks sit on the facing and the next counterclockwise
+	# heading.
+	var center := _center(at)
+	var facing := Tracer.antepagment_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var panel := Rect2(center - Vector2(cell * 0.1, cell * 0.22), Vector2(cell * 0.2, cell * 0.44))
+	draw_rect(panel, mark, false, 2.0)
+	draw_line(panel.position + Vector2(cell * 0.1, cell * 0.08), panel.position + Vector2(cell * 0.1, cell * 0.36), mark, 2.0)
+	if flooded:
+		_antepagment_tick(center, facing, mark)
+		_antepagment_tick(center, Tracer.rotate_dir(facing, -1), mark)
+		return
+	_antepagment_tick(center, facing, mark)
+	_antepagment_tick(center, Tracer.rotate_dir(facing, 1), mark)
+
+func _antepagment_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.24, center + outward * cell * 0.34, mark, 2.0)
+
+func _draw_metope(at: Vector2i, rot: int) -> void:
+	# A square panel. A dry mark sits on the facing. A flooded mark sits on
+	# the opposite.
+	var center := _center(at)
+	var facing := Tracer.metope_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var panel := Rect2(center - Vector2(cell * 0.16, cell * 0.16), Vector2(cell * 0.32, cell * 0.32))
+	draw_rect(panel, mark, false, 2.0)
+	draw_line(panel.position + Vector2(cell * 0.06, cell * 0.16), panel.position + Vector2(cell * 0.26, cell * 0.16), mark, 2.0)
+	if flooded:
+		_metope_tick(center, Tracer.rotate_dir(facing, 2), mark)
+		return
+	_metope_tick(center, facing, mark)
+
+func _metope_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.2, center + outward * cell * 0.3, mark, 2.0)
+
+func _antefix_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.2, center + outward * cell * 0.3, mark, 2.0)
+
+func _acroterion_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.2, center + outward * cell * 0.3, mark, 2.0)
+
+func _triglyph_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.DOWN
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.2, center + outward * cell * 0.3, mark, 2.0)
 
 func _scotia_post(center: Vector2, dir: String, sx: float, sy: float, reach: float, thick: float, pocket: float) -> Rect2:
 	if dir == "N" or dir == "S":
