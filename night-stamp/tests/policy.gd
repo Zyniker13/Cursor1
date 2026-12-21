@@ -8,6 +8,37 @@ const Rules = preload("res://rules/rules.gd")
 const WIDTH := 5
 const DEPTH := 4
 
+static var _facta_plan: Array = []
+static var _facta_planned := false
+static var _facta_orders_1: Array = []
+static var _facta_orders_2: Array = []
+static var _facta_orders_3: Array = []
+static var _mundi_plan: Array = []
+static var _mundi_planned := false
+static var _peccata_plan: Array = []
+static var _peccata_planned := false
+static var _visibilium_plan: Array = []
+static var _visibilium_planned := false
+static var _sepultus_plan: Array = []
+static var _vis_nodes := 0
+static var _vis_best := 0
+
+
+static func _width(state) -> int:
+	if state.shift == Rules.SHIFT_OMNIA and String(Rules.traveler(state)["rule"]) == "double_sima_fill":
+		return 8
+	if state.shift == Rules.SHIFT_FACTA and String(Rules.traveler(state)["rule"]) == "double_apophyge_fill":
+		return 8
+	if state.shift == Rules.SHIFT_MUNDI and String(Rules.traveler(state)["rule"]) == "double_cable_fill":
+		return 8
+	if state.shift == Rules.SHIFT_PECCATA and String(Rules.traveler(state)["rule"]) == "double_bolection_fill":
+		return 8
+	if state.shift == Rules.SHIFT_VISIBILIUM and String(Rules.traveler(state)["rule"]) == "double_fluting_fill":
+		return 8
+	if state.shift == Rules.SHIFT_SEPULTUS:
+		return 8
+	return WIDTH
+
 const CARD_POWER := {
 	"wax_seal": 90,
 	"heavy_chop": 84,
@@ -39,10 +70,120 @@ static func choose(state) -> Dictionary:
 		return {"type": "relic", "id": Rules.RELIC_DEEP_WELL}
 	if state.phase != "play":
 		return {"type": "end"}
+	if state.shift == Rules.SHIFT_SEPULTUS and String(Rules.traveler(state)["rule"]) == "drop_if_jigger_count":
+		var sepultus_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if sepultus_fresh:
+			_sepultus_plan = _sepultus_toll_script()
+		if not _sepultus_plan.is_empty():
+			var sepultus_step = _sepultus_plan[0]
+			if String(sepultus_step[0]) == "end":
+				_sepultus_plan.pop_front()
+				return {"type": "end"}
+			var sepultus_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(sepultus_step[0]):
+					sepultus_index = index
+					break
+			if sepultus_index >= 0:
+				_sepultus_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": sepultus_index,
+					"row": int(sepultus_step[1]),
+					"col": int(sepultus_step[2]),
+				}
+	if state.shift == Rules.SHIFT_SEPULTUS and String(Rules.traveler(state)["rule"]) == "double_guilloche_fill":
+		var sepultus_fill_fresh = state.traveler_index == 1 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if sepultus_fill_fresh:
+			_sepultus_plan = _sepultus_fill_script()
+		if not _sepultus_plan.is_empty():
+			var fill_step = _sepultus_plan[0]
+			if String(fill_step[0]) == "end":
+				_sepultus_plan.pop_front()
+				return {"type": "end"}
+			var fill_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(fill_step[0]):
+					fill_index = index
+					break
+			if fill_index >= 0:
+				_sepultus_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": fill_index,
+					"row": int(fill_step[1]),
+					"col": int(fill_step[2]),
+				}
+	if state.shift == Rules.SHIFT_VISIBILIUM and String(Rules.traveler(state)["rule"]) == "drop_if_crible_count":
+		var visibilium_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if visibilium_fresh:
+			_visibilium_plan = _visibilium_toll_script()
+			_visibilium_planned = true
+		if not _visibilium_plan.is_empty():
+			var step = _visibilium_plan[0]
+			if String(step[0]) == "end":
+				_visibilium_plan.pop_front()
+				return {"type": "end"}
+			var hand_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(step[0]):
+					hand_index = index
+					break
+			if hand_index >= 0:
+				_visibilium_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": hand_index,
+					"row": int(step[1]),
+					"col": int(step[2]),
+				}
+	if state.shift == Rules.SHIFT_VISIBILIUM and String(Rules.traveler(state)["rule"]) == "double_fluting_fill":
+		var fill_fresh = state.traveler_index == 1 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if fill_fresh:
+			_visibilium_plan = _visibilium_fill_script()
+		if not _visibilium_plan.is_empty():
+			var fill_step = _visibilium_plan[0]
+			if String(fill_step[0]) == "end":
+				_visibilium_plan.pop_front()
+				return {"type": "end"}
+			var fill_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(fill_step[0]):
+					fill_index = index
+					break
+			if fill_index >= 0:
+				_visibilium_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": fill_index,
+					"row": int(fill_step[1]),
+					"col": int(fill_step[2]),
+				}
+	if state.shift == Rules.SHIFT_PECCATA and String(Rules.traveler(state)["rule"]) == "drop_if_dabber_count":
+		var peccata_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if peccata_fresh:
+			_peccata_plan = _plan_facta_toll(state)
+			_peccata_planned = true
+		if not _peccata_plan.is_empty():
+			return _peccata_plan.pop_front()
+	if state.shift == Rules.SHIFT_MUNDI and String(Rules.traveler(state)["rule"]) == "drop_if_foulbite_count":
+		var mundi_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if mundi_fresh:
+			_mundi_plan = _plan_facta_toll(state)
+			_mundi_planned = true
+		if not _mundi_plan.is_empty():
+			return _mundi_plan.pop_front()
+	if state.shift == Rules.SHIFT_FACTA and String(Rules.traveler(state)["rule"]) == "drop_if_tarlatan_count":
+		var facta_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if facta_fresh:
+			_facta_plan = _plan_facta_toll(state)
+			_facta_planned = true
+		if not _facta_plan.is_empty():
+			return _facta_plan.pop_front()
 	var best_action = {"type": "end"}
 	var best_score = _score(state)
 	var plays = _ranked_plays(state)
-	var limit = mini(WIDTH, plays.size())
+	var limit = mini(_width(state), plays.size())
 	for i in limit:
 		var play = plays[i]
 		var sim = Rules.clone(state)
@@ -67,7 +208,7 @@ static func _search(state, depth: int) -> int:
 	if best >= 100000 or depth <= 0 or state.ink <= 0:
 		return best
 	var plays = _ranked_plays(state)
-	var limit = mini(WIDTH, plays.size())
+	var limit = mini(_width(state), plays.size())
 	for i in limit:
 		var play = plays[i]
 		var sim = Rules.clone(state)
@@ -103,7 +244,665 @@ static func _best_draft(state) -> int:
 		if power > best_power:
 			best_power = power
 			best_index = i
+	# The filium bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_FILIUM:
+		var hold_index = state.draft_options.find("hold")
+		if hold_index >= 0:
+			return hold_index
+	# The patre bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_PATRE:
+		var patre_hold = state.draft_options.find("hold")
+		if patre_hold >= 0:
+			return patre_hold
+	# The saecula bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_SAECULA:
+		var saecula_hold = state.draft_options.find("hold")
+		if saecula_hold >= 0:
+			return saecula_hold
+	# The omnia bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_OMNIA:
+		var omnia_hold = state.draft_options.find("hold")
+		if omnia_hold >= 0:
+			return omnia_hold
+	# The facta bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_FACTA:
+		var facta_hold = state.draft_options.find("hold")
+		if facta_hold >= 0:
+			return facta_hold
+	# The mundi bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_MUNDI:
+		var mundi_hold = state.draft_options.find("hold")
+		if mundi_hold >= 0:
+			return mundi_hold
+	# The peccata bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_PECCATA:
+		var peccata_hold = state.draft_options.find("hold")
+		if peccata_hold >= 0:
+			return peccata_hold
+	# The sepultus bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_SEPULTUS:
+		var sepultus_hold = state.draft_options.find("hold")
+		if sepultus_hold >= 0:
+			return sepultus_hold
+	# The visibilium bell clears seed 12345 when the first draft takes pair stamp.
+	if state.shift == Rules.SHIFT_VISIBILIUM and state.traveler_index == 0:
+		var visibilium_pair = state.draft_options.find("pair_stamp")
+		if visibilium_pair >= 0:
+			return visibilium_pair
+	# Later visibilium drafts clear seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_VISIBILIUM:
+		var visibilium_hold = state.draft_options.find("hold")
+		if visibilium_hold >= 0:
+			return visibilium_hold
 	return best_index
+
+
+static func _sepultus_toll_script() -> Array:
+	return [
+		["entry_mark", 0, 0], ["duty", 2, 0], ["surcharge", 1, 0],
+		["duty", 2, 0], ["entry_mark", 0, 0], ["entry_mark", 0, 1], ["hold", 1, 0],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["entry_mark", 0, 2], ["surcharge", 1, 0],
+		["entry_mark", 0, 0], ["hold", 1, 0], ["surcharge", 2, 0], ["duty", 2, 1],
+		["duty", 2, 0], ["duty", 2, 1], ["entry_mark", 0, 0], ["surcharge", 1, 0],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["entry_mark", 0, 2], ["hold", 1, 0],
+		["surcharge", 1, 0], ["entry_mark", 0, 0], ["entry_mark", 0, 1], ["duty", 2, 0],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["hold", 1, 0], ["duty", 2, 0],
+	]
+
+
+static func _sepultus_fill_script() -> Array:
+	return [
+		["entry_mark", 0, 0], ["hold", 0, 1], ["duty", 2, 0],
+		["hold", 0, 1], ["entry_mark", 0, 0], ["surcharge", 1, 0], ["duty", 2, 0],
+		["surcharge", 1, 0], ["entry_mark", 0, 0], ["entry_mark", 0, 1], ["duty", 2, 0],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["hold", 1, 1], ["duty", 2, 0],
+		["exemption", 0, 0], ["hold", 0, 1], ["surcharge", 1, 0], ["entry_mark", 0, 2],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["duty", 2, 0], ["surcharge", 1, 0],
+		["duty", 2, 0], ["entry_mark", 0, 0], ["entry_mark", 0, 1], ["entry_mark", 0, 2],
+		["hold", 0, 1], ["surcharge", 1, 1], ["surcharge", 2, 1], ["duty", 2, 0],
+	]
+
+
+static func _plan_facta_toll(state) -> Array:
+	var found = _search_facta(Rules.clone(state), 9)
+	return found["actions"]
+
+
+static func _visibilium_toll_script() -> Array:
+	return [
+		["duty", 0, 0], ["surcharge", 1, 0], ["surcharge", 2, 0],
+		["duty", 2, 0], ["entry_mark", 0, 0], ["entry_mark", 0, 1], ["entry_mark", 0, 2],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["entry_mark", 0, 2], ["hold", 1, 2],
+		["duty", 0, 0], ["duty", 2, 1], ["surcharge", 1, 0], ["surcharge", 2, 0],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["entry_mark", 0, 2], ["surcharge", 1, 0],
+		["duty", 2, 0], ["duty", 2, 1], ["entry_mark", 0, 0], ["hold", 0, 2],
+		["duty", 2, 0], ["entry_mark", 0, 1], ["surcharge", 1, 1], ["surcharge", 2, 1],
+	]
+
+
+static func _visibilium_fill_script() -> Array:
+	return [
+		["duty", 2, 0], ["hold", 0, 0], ["surcharge", 1, 0],
+		["duty", 2, 0], ["entry_mark", 0, 0], ["entry_mark", 0, 1], ["surcharge", 1, 0],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["entry_mark", 0, 2], ["pair_stamp", 1, 0],
+		["duty", 2, 0], ["entry_mark", 0, 1], ["hold", 0, 0], ["surcharge", 1, 0],
+		["duty", 2, 0], ["entry_mark", 0, 1], ["surcharge", 1, 1], ["surcharge", 2, 1],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["entry_mark", 0, 2], ["pair_stamp", 1, 0],
+		["duty", 2, 0], ["entry_mark", 0, 0], ["entry_mark", 0, 1], ["hold", 1, 0],
+	]
+
+
+static func _search_visibilium(state, _turns_left: int) -> Dictionary:
+	var frontier: Array = _vis_openings(state)
+	var best_score = -1
+	var best_dead = -1
+	var best_actions: Array = []
+	if frontier.is_empty():
+		return {"score": int(state.progress), "actions": [{"type": "end"}]}
+	for _turn in 14:
+		var ranked: Array = []
+		for item in frontier:
+			var sim_state = item["state"]
+			if sim_state.phase == "draft" or sim_state.phase == "victory" or sim_state.phase == "relic":
+				return {"score": 100000 + int(sim_state.progress), "actions": item["actions"]}
+			if sim_state.phase != "play":
+				continue
+			var turn_before = int(sim_state.turn_number)
+			for actions in _visibilium_options(sim_state):
+				var sim = Rules.clone(sim_state)
+				var played: Array = item["actions"].duplicate(true)
+				var ok = true
+				for action in actions:
+					if not Rules.apply_action(sim, action):
+						ok = false
+						break
+					played.append(action.duplicate())
+					if sim.phase != "play" or int(sim.turn_number) != turn_before:
+						break
+				if not ok:
+					continue
+				if sim.phase == "play" and int(sim.turn_number) == turn_before:
+					if not Rules.apply_action(sim, {"type": "end"}):
+						continue
+					played.append({"type": "end"})
+				if sim.phase == "draft" or sim.phase == "victory" or sim.phase == "relic":
+					return {"score": 100000 + int(sim.progress), "actions": played}
+				if sim.phase != "play":
+					if int(sim.progress) > best_dead:
+						best_dead = int(sim.progress)
+					continue
+				ranked.append({"score": int(sim.progress) * 10 + int(sim.patience), "state": sim, "actions": played})
+		if ranked.is_empty():
+			break
+		for i in range(ranked.size()):
+			for j in range(i + 1, ranked.size()):
+				if int(ranked[j]["score"]) > int(ranked[i]["score"]):
+					var tmp = ranked[i]
+					ranked[i] = ranked[j]
+					ranked[j] = tmp
+		if int(ranked[0]["score"]) > best_score:
+			best_score = int(ranked[0]["score"])
+			best_actions = ranked[0]["actions"]
+		frontier = []
+		var hold_kept = 0
+		for entry in ranked:
+			if hold_kept >= 20:
+				break
+			var has_hold = false
+			for iid in entry["state"].hand:
+				if Rules.card_id_of(entry["state"], int(iid)) == "hold":
+					has_hold = true
+					break
+			if has_hold:
+				frontier.append(entry)
+				hold_kept += 1
+		var progress_kept = 0
+		for entry in ranked:
+			if progress_kept >= 50:
+				break
+			frontier.append(entry)
+			progress_kept += 1
+	if best_actions.is_empty():
+		return {"score": int(state.progress), "actions": [{"type": "end"}]}
+	return {"score": best_score, "actions": best_actions}
+
+
+static func _vis_openings(state) -> Array:
+	var openings: Array = []
+	var ids: Array = []
+	for index in state.hand.size():
+		ids.append(Rules.card_id_of(state, int(state.hand[index])))
+	for combo in _facta_combinations(ids.size(), 3):
+		var layout = _best_combo_layout(ids, combo, int(Rules.traveler(state)["lane"]), false)
+		if int(layout["score"]) < 1000:
+			continue
+		var first = _apply_vis_actions(state, _ordered_facta_actions(layout["picks"]))
+		if first.is_empty() or int(first["state"].turn_number) == int(state.turn_number):
+			continue
+		var second_state = first["state"]
+		var second_ids: Array = []
+		for index in second_state.hand.size():
+			second_ids.append(Rules.card_id_of(second_state, int(second_state.hand[index])))
+		for pair in _facta_combinations(second_ids.size(), 2):
+			var pair_layout = _best_combo_layout(second_ids, pair, int(Rules.traveler(second_state)["lane"]), false)
+			if int(pair_layout["score"]) < 0:
+				continue
+			var pair_actions = _ordered_facta_actions(pair_layout["picks"])
+			pair_actions.append({"type": "end"})
+			var second = _apply_vis_actions(second_state, pair_actions)
+			if second.is_empty():
+				continue
+			var third_state = second["state"]
+			if third_state.phase != "play":
+				continue
+			var third_ids: Array = []
+			var hold_index = -1
+			for index in third_state.hand.size():
+				third_ids.append(Rules.card_id_of(third_state, int(third_state.hand[index])))
+				if String(third_ids[index]) == "hold":
+					hold_index = index
+			if hold_index < 0:
+				continue
+			for combo3 in _facta_combinations(third_ids.size(), 3):
+				var uses_hold = false
+				for index in combo3:
+					if int(index) == hold_index:
+						uses_hold = true
+				if not uses_hold:
+					continue
+				var third_layout = _best_combo_layout(third_ids, combo3, int(Rules.traveler(third_state)["lane"]), true)
+				if int(third_layout["score"]) < 0:
+					continue
+				var hold_pick = {}
+				var others: Array = []
+				for pick in third_layout["picks"]:
+					if String(third_ids[int(pick["hand_index"])]) == "hold":
+						hold_pick = pick
+					else:
+						others.append(pick)
+				if others.size() != 2:
+					continue
+				var ordered = _ordered_facta_actions([others[0], hold_pick, others[1]])
+				var third = _apply_vis_actions(third_state, ordered)
+				if third.is_empty() or third["state"].phase != "play":
+					continue
+				var redrawn = false
+				for iid in third["state"].hand:
+					if Rules.card_id_of(third["state"], int(iid)) == "hold":
+						redrawn = true
+				if not redrawn:
+					continue
+				var path: Array = first["actions"].duplicate(true)
+				path.append_array(second["actions"])
+				path.append_array(third["actions"])
+				openings.append({"state": third["state"], "actions": path})
+	return openings
+
+
+static func _apply_vis_actions(state, actions: Array) -> Dictionary:
+	var sim = Rules.clone(state)
+	var played: Array = []
+	var turn_before = int(state.turn_number)
+	for action in actions:
+		if not Rules.apply_action(sim, action):
+			return {}
+		played.append(action.duplicate())
+		if sim.phase != "play" or int(sim.turn_number) != turn_before:
+			break
+	if int(sim.turn_number) == turn_before and sim.phase == "play":
+		return {}
+	return {"state": sim, "actions": played}
+
+
+static func _visibilium_options(state) -> Array:
+	var ids: Array = []
+	for index in state.hand.size():
+		ids.append(Rules.card_id_of(state, int(state.hand[index])))
+	var lane = int(Rules.traveler(state)["lane"])
+	var hold_index = -1
+	for index in ids.size():
+		if String(ids[index]) == "hold":
+			hold_index = index
+			break
+	var layouts: Array = []
+	if ids.size() >= 3:
+		for combo in _facta_combinations(ids.size(), 3):
+			if hold_index >= 0:
+				var uses_hold = false
+				for index in combo:
+					if int(index) == hold_index:
+						uses_hold = true
+				if not uses_hold:
+					continue
+			var layout = _best_combo_layout(ids, combo, lane, hold_index >= 0)
+			if int(layout["score"]) >= 0:
+				layouts.append(layout)
+	for i in range(layouts.size()):
+		for j in range(i + 1, layouts.size()):
+			if int(layouts[j]["score"]) > int(layouts[i]["score"]):
+				var tmp = layouts[i]
+				layouts[i] = layouts[j]
+				layouts[j] = tmp
+	var options: Array = []
+	var seen = {}
+	for layout in layouts:
+		for picks in _facta_permutations(_layout_picks(layout)):
+			var actions = _ordered_facta_actions(picks)
+			var key = _facta_action_key(actions)
+			if seen.has(key):
+				continue
+			seen[key] = true
+			options.append(actions)
+	return options
+
+
+static func _best_combo_layout(ids: Array, combo: Array, lane: int, must_delay: bool) -> Dictionary:
+	var best_rank = -1
+	var best_picks: Array = []
+	for order in _facta_cell_orders(combo.size()):
+		var occupied = {}
+		for cell in order:
+			occupied[int(cell)] = true
+		var score = 0
+		var delays = false
+		for k in combo.size():
+			var row = int(int(order[k]) / 3)
+			var col = int(order[k]) % 3
+			var card_id = String(ids[int(combo[k])])
+			if card_id == "duty":
+				score += 4 if row == 2 else 2
+			elif card_id == "surcharge":
+				score += 5 if row > 0 and occupied.has((row - 1) * 3 + col) else 2
+			elif card_id == "entry_mark":
+				score += 2
+			else:
+				score += 1
+			if card_id == "hold" and col == lane:
+				delays = true
+		if must_delay and not delays:
+			continue
+		var rank = score * 100 + (10 if delays else 0)
+		if rank > best_rank:
+			best_rank = rank
+			best_picks = []
+			for k in combo.size():
+				best_picks.append({
+					"hand_index": int(combo[k]),
+					"row": int(int(order[k]) / 3),
+					"col": int(order[k]) % 3,
+				})
+	return {"score": best_rank, "picks": best_picks}
+
+
+static func _top_facta_layouts(ids: Array, lane: int, mode: int, keep: int) -> Array:
+	var ranked: Array = []
+	var n = ids.size()
+	for count in [3, 2, 1]:
+		if count > n:
+			continue
+		for combo in _facta_combinations(n, count):
+			var holds_card = false
+			for index in combo:
+				if String(ids[int(index)]) == "hold":
+					holds_card = true
+			if mode == 0 and holds_card:
+				continue
+			if mode == 1 and not holds_card:
+				continue
+			for order in _facta_cell_orders(count):
+				var occupied = {}
+				for cell in order:
+					occupied[int(cell)] = true
+				var score = 0
+				var delays = false
+				for k in count:
+					var row = int(int(order[k]) / 3)
+					var col = int(order[k]) % 3
+					var card_id = String(ids[int(combo[k])])
+					if card_id == "duty":
+						score += 4 if row == 2 else 2
+					elif card_id == "surcharge":
+						score += 5 if row > 0 and occupied.has((row - 1) * 3 + col) else 2
+					elif card_id == "entry_mark":
+						score += 2
+					else:
+						score += 1
+					if card_id == "hold" and col == lane:
+						delays = true
+				if mode == 1 and not delays:
+					continue
+				var rank = score * 100 + (10 if delays else 0) + count
+				var picks: Array = []
+				for k in count:
+					picks.append({
+						"hand_index": int(combo[k]),
+						"row": int(int(order[k]) / 3),
+						"col": int(order[k]) % 3,
+					})
+				_remember_facta_layout(ranked, rank, picks, keep)
+	return ranked
+
+
+static func _remember_facta_layout(ranked: Array, rank: int, picks: Array, keep: int) -> void:
+	for existing in ranked:
+		if _same_facta_layout(existing, {"picks": picks}):
+			return
+	if ranked.size() >= keep and rank <= int(ranked[ranked.size() - 1]["score"]):
+		return
+	var entry = {"score": rank, "picks": picks}
+	var placed = false
+	for i in ranked.size():
+		if rank > int(ranked[i]["score"]):
+			ranked.insert(i, entry)
+			placed = true
+			break
+	if not placed:
+		ranked.append(entry)
+	while ranked.size() > keep:
+		ranked.pop_back()
+
+
+static func _search_facta(state, turns_left: int) -> Dictionary:
+	if state.phase != "play":
+		var score = int(state.progress)
+		if state.phase == "draft" or state.phase == "victory" or state.phase == "relic" or int(state.progress) >= int(Rules.traveler(state)["goal"]):
+			score = 100000 + int(state.progress)
+		return {"score": score, "actions": []}
+	if turns_left <= 0:
+		return {"score": int(state.progress), "actions": []}
+	var best_score = -1
+	var best_actions: Array = []
+	var turn_before = int(state.turn_number)
+	for actions in _facta_options(state):
+		var sim = Rules.clone(state)
+		var played: Array = []
+		var ok = true
+		for action in actions:
+			if not Rules.apply_action(sim, action):
+				ok = false
+				break
+			played.append(action.duplicate())
+			if sim.phase != "play" or int(sim.turn_number) != turn_before:
+				break
+		if not ok:
+			continue
+		if sim.phase == "play" and int(sim.turn_number) == turn_before:
+			if not Rules.apply_action(sim, {"type": "end"}):
+				continue
+			played.append({"type": "end"})
+		var future = _search_facta(sim, turns_left - 1)
+		if int(future["score"]) > best_score:
+			best_score = int(future["score"])
+			best_actions = played
+			for action in future["actions"]:
+				best_actions.append(action)
+			if best_score >= 100000:
+				break
+	if best_actions.is_empty():
+		return {"score": int(state.progress), "actions": [{"type": "end"}]}
+	return {"score": best_score, "actions": best_actions}
+
+
+static func _facta_options(state) -> Array:
+	var ids: Array = []
+	for index in state.hand.size():
+		ids.append(Rules.card_id_of(state, int(state.hand[index])))
+	var lane = int(Rules.traveler(state)["lane"])
+	var best_any = _best_facta_layout(ids, lane, -1)
+	var best_hold = _best_facta_layout(ids, lane, 1)
+	var best_save = _best_facta_layout(ids, lane, 0)
+	var layouts: Array = []
+	if int(best_any["score"]) >= 0:
+		layouts.append(best_any)
+	if int(best_hold["score"]) >= 0 and not _same_facta_layout(best_hold, best_any):
+		layouts.append(best_hold)
+	if int(best_save["score"]) >= 0 and not _same_facta_layout(best_save, best_any) and not _same_facta_layout(best_save, best_hold):
+		layouts.append(best_save)
+	var shuffle_turn = state.draw_pile.size() <= 3
+	var options: Array = []
+	var seen = {}
+	for layout in layouts:
+		var orders: Array = [_layout_picks(layout)]
+		if shuffle_turn:
+			orders = _facta_permutations(_layout_picks(layout))
+		for picks in orders:
+			var actions = _ordered_facta_actions(picks)
+			var key = _facta_action_key(actions)
+			if seen.has(key):
+				continue
+			seen[key] = true
+			options.append(actions)
+	return options
+
+
+static func _layout_picks(layout: Dictionary) -> Array:
+	var picks: Array = []
+	for pick in layout["picks"]:
+		picks.append(pick)
+	return picks
+
+
+static func _facta_action_key(actions: Array) -> String:
+	var key = ""
+	for action in actions:
+		key += "%d:%d:%d|" % [int(action["hand_index"]), int(action["row"]), int(action["col"])]
+	return key
+
+
+static func _facta_permutations(picks: Array) -> Array:
+	var found: Array = []
+	if picks.size() <= 1:
+		found.append(picks)
+		return found
+	if picks.size() == 2:
+		found.append([picks[0], picks[1]])
+		found.append([picks[1], picks[0]])
+		return found
+	for order in [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]:
+		found.append([picks[order[0]], picks[order[1]], picks[order[2]]])
+	return found
+
+
+static func _same_facta_layout(a: Dictionary, b: Dictionary) -> bool:
+	var left: Array = a["picks"]
+	var right: Array = b["picks"]
+	if left.size() != right.size():
+		return false
+	for i in left.size():
+		if int(left[i]["hand_index"]) != int(right[i]["hand_index"]):
+			return false
+		if int(left[i]["row"]) != int(right[i]["row"]):
+			return false
+		if int(left[i]["col"]) != int(right[i]["col"]):
+			return false
+	return true
+
+
+static func _ordered_facta_actions(picks: Array) -> Array:
+	var removed: Array = []
+	var actions: Array = []
+	for pick in picks:
+		var original = int(pick["hand_index"])
+		var shifted = original
+		for gone in removed:
+			if int(gone) < original:
+				shifted -= 1
+		actions.append({
+			"type": "play",
+			"hand_index": shifted,
+			"row": int(pick["row"]),
+			"col": int(pick["col"]),
+		})
+		removed.append(original)
+	return actions
+
+
+static func _layout_actions(layout: Dictionary) -> Array:
+	var ordered: Array = []
+	for pick in layout["picks"]:
+		ordered.append(pick)
+	for i in range(ordered.size()):
+		for j in range(i + 1, ordered.size()):
+			if int(ordered[j]["hand_index"]) > int(ordered[i]["hand_index"]):
+				var tmp = ordered[i]
+				ordered[i] = ordered[j]
+				ordered[j] = tmp
+	var actions: Array = []
+	for pick in ordered:
+		actions.append({
+			"type": "play",
+			"hand_index": int(pick["hand_index"]),
+			"row": int(pick["row"]),
+			"col": int(pick["col"]),
+		})
+	return actions
+
+
+static func _best_facta_layout(ids: Array, lane: int, mode: int) -> Dictionary:
+	var best_rank = -1
+	var best_picks: Array = []
+	var n = ids.size()
+	for count in [3, 2, 1]:
+		if count > n:
+			continue
+		for combo in _facta_combinations(n, count):
+			var holds_card = false
+			for index in combo:
+				if String(ids[int(index)]) == "hold":
+					holds_card = true
+			if mode == 0 and holds_card:
+				continue
+			if mode == 1 and not holds_card:
+				continue
+			for order in _facta_cell_orders(count):
+				var occupied = {}
+				for cell in order:
+					occupied[int(cell)] = true
+				var score = 0
+				var delays = false
+				for k in count:
+					var row = int(int(order[k]) / 3)
+					var col = int(order[k]) % 3
+					var card_id = String(ids[int(combo[k])])
+					if card_id == "duty":
+						score += 4 if row == 2 else 2
+					elif card_id == "surcharge":
+						score += 5 if row > 0 and occupied.has((row - 1) * 3 + col) else 2
+					elif card_id == "entry_mark":
+						score += 2
+					else:
+						score += 1
+					if card_id == "hold" and col == lane:
+						delays = true
+				if mode == 1 and not delays:
+					continue
+				var rank = score * 100 + (10 if delays else 0) + count
+				if rank > best_rank:
+					best_rank = rank
+					best_picks = []
+					for k in count:
+						best_picks.append({
+							"hand_index": int(combo[k]),
+							"row": int(int(order[k]) / 3),
+							"col": int(order[k]) % 3,
+						})
+	return {"score": best_rank, "picks": best_picks}
+
+
+static func _facta_combinations(n: int, count: int) -> Array:
+	var found: Array = []
+	if count == 1:
+		for i in n:
+			found.append([i])
+	elif count == 2:
+		for i in n:
+			for j in range(i + 1, n):
+				found.append([i, j])
+	else:
+		for i in n:
+			for j in range(i + 1, n):
+				for k in range(j + 1, n):
+					found.append([i, j, k])
+	return found
+
+
+static func _facta_cell_orders(count: int) -> Array:
+	if _facta_orders_1.is_empty():
+		for a in 9:
+			_facta_orders_1.append([a])
+			for b in 9:
+				if b == a:
+					continue
+				_facta_orders_2.append([a, b])
+				for c in 9:
+					if c == a or c == b:
+						continue
+					_facta_orders_3.append([a, b, c])
+	if count == 1:
+		return _facta_orders_1
+	if count == 2:
+		return _facta_orders_2
+	return _facta_orders_3
 
 
 static func _ranked_plays(state) -> Array:
@@ -161,6 +960,9 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 				guess += 3
 		"entry_mark", "ripple":
 			guess = 2
+		"hold":
+			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA or state.shift == Rules.SHIFT_VISIBILIUM or state.shift == Rules.SHIFT_SEPULTUS) and col == int(Rules.traveler(state)["lane"]):
+				guess = 8
 		"visa_dot":
 			guess = 3
 		"wax_seal":
@@ -4717,6 +5519,1990 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		var jogb_before_empty = jogb_before_row >= 0 and state.form[jogb_before_row][jogb_before_col] == null
 		var jogb_after_empty = jogb_after_row <= 2 and state.form[jogb_after_row][jogb_after_col] == null
 		if jogb_before_empty and jogb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_crible_count":
+		var crible_filled = 0
+		for crible_row in 3:
+			for crible_col in 3:
+				if state.form[crible_row][crible_col] != null:
+					crible_filled += 1
+		var crible_next = crible_filled + 1
+		if crible_next == 150 or crible_next == 153:
+			guess -= 4
+		elif crible_filled == 150 or crible_filled == 153:
+			guess += 5
+	if rule == "double_fluting_fill":
+		var fluting_before_row = row
+		var fluting_before_col = col - 57
+		while fluting_before_col < 0:
+			fluting_before_row -= 1
+			fluting_before_col += 3
+		var fluting_after_row = row
+		var fluting_after_col = col + 1
+		while fluting_after_col > 2:
+			fluting_after_row += 1
+			fluting_after_col -= 3
+		var fluting_before_filled = fluting_before_row >= 0 and state.form[fluting_before_row][fluting_before_col] != null
+		var fluting_after_filled = fluting_after_row <= 2 and state.form[fluting_after_row][fluting_after_col] != null
+		if fluting_before_filled and fluting_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_granulation_pay":
+		var granulation_sides = 0
+		var granulation_corners = 0
+		for granulation_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var granulation_side_row = row + granulation_side.x
+			var granulation_side_col = col + granulation_side.y
+			if granulation_side_row < 0 or granulation_side_col < 0 or granulation_side_row > 2 or granulation_side_col > 2:
+				continue
+			if state.form[granulation_side_row][granulation_side_col] != null:
+				granulation_sides += 1
+		for granulation_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var granulation_corner_row = row + granulation_corner.x
+			var granulation_corner_col = col + granulation_corner.y
+			if granulation_corner_row < 0 or granulation_corner_col < 0 or granulation_corner_row > 2 or granulation_corner_col > 2:
+				continue
+			if state.form[granulation_corner_row][granulation_corner_col] != null:
+				granulation_corners += 1
+		if granulation_sides == 55 and granulation_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_fluting_blank":
+		var flutingb_before_row = row
+		var flutingb_before_col = col - 57
+		while flutingb_before_col < 0:
+			flutingb_before_row -= 1
+			flutingb_before_col += 3
+		var flutingb_after_row = row
+		var flutingb_after_col = col + 1
+		while flutingb_after_col > 2:
+			flutingb_after_row += 1
+			flutingb_after_col -= 3
+		var flutingb_before_empty = flutingb_before_row >= 0 and state.form[flutingb_before_row][flutingb_before_col] == null
+		var flutingb_after_empty = flutingb_after_row <= 2 and state.form[flutingb_after_row][flutingb_after_col] == null
+		if flutingb_before_empty and flutingb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_dabber_count":
+		var dabber_filled = 0
+		for dabber_row in 3:
+			for dabber_col in 3:
+				if state.form[dabber_row][dabber_col] != null:
+					dabber_filled += 1
+		var dabber_next = dabber_filled + 1
+		if dabber_next == 146 or dabber_next == 149:
+			guess -= 4
+		elif dabber_filled == 146 or dabber_filled == 149:
+			guess += 5
+	if rule == "double_bolection_fill":
+		var bolection_before_row = row
+		var bolection_before_col = col - 56
+		while bolection_before_col < 0:
+			bolection_before_row -= 1
+			bolection_before_col += 3
+		var bolection_after_row = row
+		var bolection_after_col = col + 1
+		while bolection_after_col > 2:
+			bolection_after_row += 1
+			bolection_after_col -= 3
+		var bolection_before_filled = bolection_before_row >= 0 and state.form[bolection_before_row][bolection_before_col] != null
+		var bolection_after_filled = bolection_after_row <= 2 and state.form[bolection_after_row][bolection_after_col] != null
+		if bolection_before_filled and bolection_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_niello_pay":
+		var niello_sides = 0
+		var niello_corners = 0
+		for niello_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var niello_side_row = row + niello_side.x
+			var niello_side_col = col + niello_side.y
+			if niello_side_row < 0 or niello_side_col < 0 or niello_side_row > 2 or niello_side_col > 2:
+				continue
+			if state.form[niello_side_row][niello_side_col] != null:
+				niello_sides += 1
+		for niello_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var niello_corner_row = row + niello_corner.x
+			var niello_corner_col = col + niello_corner.y
+			if niello_corner_row < 0 or niello_corner_col < 0 or niello_corner_row > 2 or niello_corner_col > 2:
+				continue
+			if state.form[niello_corner_row][niello_corner_col] != null:
+				niello_corners += 1
+		if niello_sides == 54 and niello_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_bolection_blank":
+		var bolectionb_before_row = row
+		var bolectionb_before_col = col - 56
+		while bolectionb_before_col < 0:
+			bolectionb_before_row -= 1
+			bolectionb_before_col += 3
+		var bolectionb_after_row = row
+		var bolectionb_after_col = col + 1
+		while bolectionb_after_col > 2:
+			bolectionb_after_row += 1
+			bolectionb_after_col -= 3
+		var bolectionb_before_empty = bolectionb_before_row >= 0 and state.form[bolectionb_before_row][bolectionb_before_col] == null
+		var bolectionb_after_empty = bolectionb_after_row <= 2 and state.form[bolectionb_after_row][bolectionb_after_col] == null
+		if bolectionb_before_empty and bolectionb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_foulbite_count":
+		var foulbite_filled = 0
+		for foulbite_row in 3:
+			for foulbite_col in 3:
+				if state.form[foulbite_row][foulbite_col] != null:
+					foulbite_filled += 1
+		var foulbite_next = foulbite_filled + 1
+		if foulbite_next == 142 or foulbite_next == 145:
+			guess -= 4
+		elif foulbite_filled == 142 or foulbite_filled == 145:
+			guess += 5
+	if rule == "double_cable_fill":
+		var cable_before_row = row
+		var cable_before_col = col - 55
+		while cable_before_col < 0:
+			cable_before_row -= 1
+			cable_before_col += 3
+		var cable_after_row = row
+		var cable_after_col = col + 1
+		while cable_after_col > 2:
+			cable_after_row += 1
+			cable_after_col -= 3
+		var cable_before_filled = cable_before_row >= 0 and state.form[cable_before_row][cable_before_col] != null
+		var cable_after_filled = cable_after_row <= 2 and state.form[cable_after_row][cable_after_col] != null
+		if cable_before_filled and cable_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_filigree_pay":
+		var filigree_sides = 0
+		var filigree_corners = 0
+		for filigree_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var filigree_side_row = row + filigree_side.x
+			var filigree_side_col = col + filigree_side.y
+			if filigree_side_row < 0 or filigree_side_col < 0 or filigree_side_row > 2 or filigree_side_col > 2:
+				continue
+			if state.form[filigree_side_row][filigree_side_col] != null:
+				filigree_sides += 1
+		for filigree_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var filigree_corner_row = row + filigree_corner.x
+			var filigree_corner_col = col + filigree_corner.y
+			if filigree_corner_row < 0 or filigree_corner_col < 0 or filigree_corner_row > 2 or filigree_corner_col > 2:
+				continue
+			if state.form[filigree_corner_row][filigree_corner_col] != null:
+				filigree_corners += 1
+		if filigree_sides == 53 and filigree_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_cable_blank":
+		var cableb_before_row = row
+		var cableb_before_col = col - 55
+		while cableb_before_col < 0:
+			cableb_before_row -= 1
+			cableb_before_col += 3
+		var cableb_after_row = row
+		var cableb_after_col = col + 1
+		while cableb_after_col > 2:
+			cableb_after_row += 1
+			cableb_after_col -= 3
+		var cableb_before_empty = cableb_before_row >= 0 and state.form[cableb_before_row][cableb_before_col] == null
+		var cableb_after_empty = cableb_after_row <= 2 and state.form[cableb_after_row][cableb_after_col] == null
+		if cableb_before_empty and cableb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_tarlatan_count":
+		var tarlatan_filled = 0
+		for tarlatan_row in 3:
+			for tarlatan_col in 3:
+				if state.form[tarlatan_row][tarlatan_col] != null:
+					tarlatan_filled += 1
+		var tarlatan_next = tarlatan_filled + 1
+		if tarlatan_next == 138 or tarlatan_next == 141:
+			guess -= 4
+		elif tarlatan_filled == 138 or tarlatan_filled == 141:
+			guess += 5
+	if rule == "double_apophyge_fill":
+		var apophyge_before_row = row
+		var apophyge_before_col = col - 54
+		while apophyge_before_col < 0:
+			apophyge_before_row -= 1
+			apophyge_before_col += 3
+		var apophyge_after_row = row
+		var apophyge_after_col = col + 1
+		while apophyge_after_col > 2:
+			apophyge_after_row += 1
+			apophyge_after_col -= 3
+		var apophyge_before_filled = apophyge_before_row >= 0 and state.form[apophyge_before_row][apophyge_before_col] != null
+		var apophyge_after_filled = apophyge_after_row <= 2 and state.form[apophyge_after_row][apophyge_after_col] != null
+		if apophyge_before_filled and apophyge_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_vintage_pay":
+		var vintage_sides = 0
+		var vintage_corners = 0
+		for vintage_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var vintage_side_row = row + vintage_side.x
+			var vintage_side_col = col + vintage_side.y
+			if vintage_side_row < 0 or vintage_side_col < 0 or vintage_side_row > 2 or vintage_side_col > 2:
+				continue
+			if state.form[vintage_side_row][vintage_side_col] != null:
+				vintage_sides += 1
+		for vintage_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var vintage_corner_row = row + vintage_corner.x
+			var vintage_corner_col = col + vintage_corner.y
+			if vintage_corner_row < 0 or vintage_corner_col < 0 or vintage_corner_row > 2 or vintage_corner_col > 2:
+				continue
+			if state.form[vintage_corner_row][vintage_corner_col] != null:
+				vintage_corners += 1
+		if vintage_sides == 52 and vintage_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_apophyge_blank":
+		var apophygeb_before_row = row
+		var apophygeb_before_col = col - 54
+		while apophygeb_before_col < 0:
+			apophygeb_before_row -= 1
+			apophygeb_before_col += 3
+		var apophygeb_after_row = row
+		var apophygeb_after_col = col + 1
+		while apophygeb_after_col > 2:
+			apophygeb_after_row += 1
+			apophygeb_after_col -= 3
+		var apophygeb_before_empty = apophygeb_before_row >= 0 and state.form[apophygeb_before_row][apophygeb_before_col] == null
+		var apophygeb_after_empty = apophygeb_after_row <= 2 and state.form[apophygeb_after_row][apophygeb_after_col] == null
+		if apophygeb_before_empty and apophygeb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_stylus_count":
+		var stylus_filled = 0
+		for stylus_row in 3:
+			for stylus_col in 3:
+				if state.form[stylus_row][stylus_col] != null:
+					stylus_filled += 1
+		var stylus_next = stylus_filled + 1
+		if stylus_next == 134 or stylus_next == 137:
+			guess -= 4
+		elif stylus_filled == 134 or stylus_filled == 137:
+			guess += 5
+	if rule == "double_sima_fill":
+		var sima_before_row = row
+		var sima_before_col = col - 53
+		while sima_before_col < 0:
+			sima_before_row -= 1
+			sima_before_col += 3
+		var sima_after_row = row
+		var sima_after_col = col + 1
+		while sima_after_col > 2:
+			sima_after_row += 1
+			sima_after_col -= 3
+		var sima_before_filled = sima_before_row >= 0 and state.form[sima_before_row][sima_before_col] != null
+		var sima_after_filled = sima_after_row <= 2 and state.form[sima_after_row][sima_after_col] != null
+		if sima_before_filled and sima_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_geometric_pay":
+		var geometric_sides = 0
+		var geometric_corners = 0
+		for geometric_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var geometric_side_row = row + geometric_side.x
+			var geometric_side_col = col + geometric_side.y
+			if geometric_side_row < 0 or geometric_side_col < 0 or geometric_side_row > 2 or geometric_side_col > 2:
+				continue
+			if state.form[geometric_side_row][geometric_side_col] != null:
+				geometric_sides += 1
+		for geometric_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var geometric_corner_row = row + geometric_corner.x
+			var geometric_corner_col = col + geometric_corner.y
+			if geometric_corner_row < 0 or geometric_corner_col < 0 or geometric_corner_row > 2 or geometric_corner_col > 2:
+				continue
+			if state.form[geometric_corner_row][geometric_corner_col] != null:
+				geometric_corners += 1
+		if geometric_sides == 51 and geometric_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_sima_blank":
+		var simab_before_row = row
+		var simab_before_col = col - 53
+		while simab_before_col < 0:
+			simab_before_row -= 1
+			simab_before_col += 3
+		var simab_after_row = row
+		var simab_after_col = col + 1
+		while simab_after_col > 2:
+			simab_after_row += 1
+			simab_after_col -= 3
+		var simab_before_empty = simab_before_row >= 0 and state.form[simab_before_row][simab_before_col] == null
+		var simab_after_empty = simab_after_row <= 2 and state.form[simab_after_row][simab_after_col] == null
+		if simab_before_empty and simab_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_angle_count":
+		var angle_filled = 0
+		for angle_row in 3:
+			for angle_col in 3:
+				if state.form[angle_row][angle_col] != null:
+					angle_filled += 1
+		var angle_next = angle_filled + 1
+		if angle_next == 130 or angle_next == 133:
+			guess -= 4
+		elif angle_filled == 130 or angle_filled == 133:
+			guess += 5
+	if rule == "double_thumb_fill":
+		var thumb_before_row = row
+		var thumb_before_col = col - 52
+		while thumb_before_col < 0:
+			thumb_before_row -= 1
+			thumb_before_col += 3
+		var thumb_after_row = row
+		var thumb_after_col = col + 1
+		while thumb_after_col > 2:
+			thumb_after_row += 1
+			thumb_after_col -= 3
+		var thumb_before_filled = thumb_before_row >= 0 and state.form[thumb_before_row][thumb_before_col] != null
+		var thumb_after_filled = thumb_after_row <= 2 and state.form[thumb_after_row][thumb_after_col] != null
+		if thumb_before_filled and thumb_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_freeform_pay":
+		var freeform_sides = 0
+		var freeform_corners = 0
+		for freeform_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var freeform_side_row = row + freeform_side.x
+			var freeform_side_col = col + freeform_side.y
+			if freeform_side_row < 0 or freeform_side_col < 0 or freeform_side_row > 2 or freeform_side_col > 2:
+				continue
+			if state.form[freeform_side_row][freeform_side_col] != null:
+				freeform_sides += 1
+		for freeform_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var freeform_corner_row = row + freeform_corner.x
+			var freeform_corner_col = col + freeform_corner.y
+			if freeform_corner_row < 0 or freeform_corner_col < 0 or freeform_corner_row > 2 or freeform_corner_col > 2:
+				continue
+			if state.form[freeform_corner_row][freeform_corner_col] != null:
+				freeform_corners += 1
+		if freeform_sides == 50 and freeform_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_thumb_blank":
+		var thumbb_before_row = row
+		var thumbb_before_col = col - 52
+		while thumbb_before_col < 0:
+			thumbb_before_row -= 1
+			thumbb_before_col += 3
+		var thumbb_after_row = row
+		var thumbb_after_col = col + 1
+		while thumbb_after_col > 2:
+			thumbb_after_row += 1
+			thumbb_after_col -= 3
+		var thumbb_before_empty = thumbb_before_row >= 0 and state.form[thumbb_before_row][thumbb_before_col] == null
+		var thumbb_after_empty = thumbb_after_row <= 2 and state.form[thumbb_after_row][thumbb_after_col] == null
+		if thumbb_before_empty and thumbb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_chisel_count":
+		var chisel_filled = 0
+		for chisel_row in 3:
+			for chisel_col in 3:
+				if state.form[chisel_row][chisel_col] != null:
+					chisel_filled += 1
+		var chisel_next = chisel_filled + 1
+		if chisel_next == 126 or chisel_next == 129:
+			guess -= 4
+		elif chisel_filled == 126 or chisel_filled == 129:
+			guess += 5
+	if rule == "double_staff_fill":
+		var staff_before_row = row
+		var staff_before_col = col - 51
+		while staff_before_col < 0:
+			staff_before_row -= 1
+			staff_before_col += 3
+		var staff_after_row = row
+		var staff_after_col = col + 1
+		while staff_after_col > 2:
+			staff_after_row += 1
+			staff_after_col -= 3
+		var staff_before_filled = staff_before_row >= 0 and state.form[staff_before_row][staff_before_col] != null
+		var staff_after_filled = staff_after_row <= 2 and state.form[staff_after_row][staff_after_col] != null
+		if staff_before_filled and staff_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_swirl_pay":
+		var swirl_sides = 0
+		var swirl_corners = 0
+		for swirl_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var swirl_side_row = row + swirl_side.x
+			var swirl_side_col = col + swirl_side.y
+			if swirl_side_row < 0 or swirl_side_col < 0 or swirl_side_row > 2 or swirl_side_col > 2:
+				continue
+			if state.form[swirl_side_row][swirl_side_col] != null:
+				swirl_sides += 1
+		for swirl_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var swirl_corner_row = row + swirl_corner.x
+			var swirl_corner_col = col + swirl_corner.y
+			if swirl_corner_row < 0 or swirl_corner_col < 0 or swirl_corner_row > 2 or swirl_corner_col > 2:
+				continue
+			if state.form[swirl_corner_row][swirl_corner_col] != null:
+				swirl_corners += 1
+		if swirl_sides == 49 and swirl_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_staff_blank":
+		var staffb_before_row = row
+		var staffb_before_col = col - 51
+		while staffb_before_col < 0:
+			staffb_before_row -= 1
+			staffb_before_col += 3
+		var staffb_after_row = row
+		var staffb_after_col = col + 1
+		while staffb_after_col > 2:
+			staffb_after_row += 1
+			staffb_after_col -= 3
+		var staffb_before_empty = staffb_before_row >= 0 and state.form[staffb_before_row][staffb_before_col] == null
+		var staffb_after_empty = staffb_after_row <= 2 and state.form[staffb_after_row][staffb_after_col] == null
+		if staffb_before_empty and staffb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_liner_count":
+		var liner_filled = 0
+		for liner_row in 3:
+			for liner_col in 3:
+				if state.form[liner_row][liner_col] != null:
+					liner_filled += 1
+		var liner_next = liner_filled + 1
+		if liner_next == 122 or liner_next == 125:
+			guess -= 4
+		elif liner_filled == 122 or liner_filled == 125:
+			guess += 5
+	if rule == "double_billet_fill":
+		var billet_before_row = row
+		var billet_before_col = col - 50
+		while billet_before_col < 0:
+			billet_before_row -= 1
+			billet_before_col += 3
+		var billet_after_row = row
+		var billet_after_col = col + 1
+		while billet_after_col > 2:
+			billet_after_row += 1
+			billet_after_col -= 3
+		var billet_before_filled = billet_before_row >= 0 and state.form[billet_before_row][billet_before_col] != null
+		var billet_after_filled = billet_after_row <= 2 and state.form[billet_after_row][billet_after_col] != null
+		if billet_before_filled and billet_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_bypass_pay":
+		var bypass_sides = 0
+		var bypass_corners = 0
+		for bypass_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var bypass_side_row = row + bypass_side.x
+			var bypass_side_col = col + bypass_side.y
+			if bypass_side_row < 0 or bypass_side_col < 0 or bypass_side_row > 2 or bypass_side_col > 2:
+				continue
+			if state.form[bypass_side_row][bypass_side_col] != null:
+				bypass_sides += 1
+		for bypass_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var bypass_corner_row = row + bypass_corner.x
+			var bypass_corner_col = col + bypass_corner.y
+			if bypass_corner_row < 0 or bypass_corner_col < 0 or bypass_corner_row > 2 or bypass_corner_col > 2:
+				continue
+			if state.form[bypass_corner_row][bypass_corner_col] != null:
+				bypass_corners += 1
+		if bypass_sides == 48 and bypass_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_billet_blank":
+		var billetb_before_row = row
+		var billetb_before_col = col - 50
+		while billetb_before_col < 0:
+			billetb_before_row -= 1
+			billetb_before_col += 3
+		var billetb_after_row = row
+		var billetb_after_col = col + 1
+		while billetb_after_col > 2:
+			billetb_after_row += 1
+			billetb_after_col -= 3
+		var billetb_before_empty = billetb_before_row >= 0 and state.form[billetb_before_row][billetb_before_col] == null
+		var billetb_after_empty = billetb_after_row <= 2 and state.form[billetb_after_row][billetb_after_col] == null
+		if billetb_before_empty and billetb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_stitch_count":
+		var stitch_filled = 0
+		for stitch_row in 3:
+			for stitch_col in 3:
+				if state.form[stitch_row][stitch_col] != null:
+					stitch_filled += 1
+		var stitch_next = stitch_filled + 1
+		if stitch_next == 118 or stitch_next == 121:
+			guess -= 4
+		elif stitch_filled == 118 or stitch_filled == 121:
+			guess += 5
+	if rule == "double_reglet_fill":
+		var reglet_before_row = row
+		var reglet_before_col = col - 49
+		while reglet_before_col < 0:
+			reglet_before_row -= 1
+			reglet_before_col += 3
+		var reglet_after_row = row
+		var reglet_after_col = col + 1
+		while reglet_after_col > 2:
+			reglet_after_row += 1
+			reglet_after_col -= 3
+		var reglet_before_filled = reglet_before_row >= 0 and state.form[reglet_before_row][reglet_before_col] != null
+		var reglet_after_filled = reglet_after_row <= 2 and state.form[reglet_after_row][reglet_after_col] != null
+		if reglet_before_filled and reglet_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_invisible_pay":
+		var invisible_sides = 0
+		var invisible_corners = 0
+		for invisible_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var invisible_side_row = row + invisible_side.x
+			var invisible_side_col = col + invisible_side.y
+			if invisible_side_row < 0 or invisible_side_col < 0 or invisible_side_row > 2 or invisible_side_col > 2:
+				continue
+			if state.form[invisible_side_row][invisible_side_col] != null:
+				invisible_sides += 1
+		for invisible_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var invisible_corner_row = row + invisible_corner.x
+			var invisible_corner_col = col + invisible_corner.y
+			if invisible_corner_row < 0 or invisible_corner_col < 0 or invisible_corner_row > 2 or invisible_corner_col > 2:
+				continue
+			if state.form[invisible_corner_row][invisible_corner_col] != null:
+				invisible_corners += 1
+		if invisible_sides == 47 and invisible_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_reglet_blank":
+		var regletb_before_row = row
+		var regletb_before_col = col - 49
+		while regletb_before_col < 0:
+			regletb_before_row -= 1
+			regletb_before_col += 3
+		var regletb_after_row = row
+		var regletb_after_col = col + 1
+		while regletb_after_col > 2:
+			regletb_after_row += 1
+			regletb_after_col -= 3
+		var regletb_before_empty = regletb_before_row >= 0 and state.form[regletb_before_row][regletb_before_col] == null
+		var regletb_after_empty = regletb_after_row <= 2 and state.form[regletb_after_row][regletb_after_col] == null
+		if regletb_before_empty and regletb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_threader_count":
+		var threader_filled = 0
+		for threader_row in 3:
+			for threader_col in 3:
+				if state.form[threader_row][threader_col] != null:
+					threader_filled += 1
+		var threader_next = threader_filled + 1
+		if threader_next == 114 or threader_next == 117:
+			guess -= 4
+		elif threader_filled == 114 or threader_filled == 117:
+			guess += 5
+	if rule == "double_baguette_fill":
+		var baguette_before_row = row
+		var baguette_before_col = col - 48
+		while baguette_before_col < 0:
+			baguette_before_row -= 1
+			baguette_before_col += 3
+		var baguette_after_row = row
+		var baguette_after_col = col + 1
+		while baguette_after_col > 2:
+			baguette_after_row += 1
+			baguette_after_col -= 3
+		var baguette_before_filled = baguette_before_row >= 0 and state.form[baguette_before_row][baguette_before_col] != null
+		var baguette_after_filled = baguette_after_row <= 2 and state.form[baguette_after_row][baguette_after_col] != null
+		if baguette_before_filled and baguette_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_tube_pay":
+		var tube_sides = 0
+		var tube_corners = 0
+		for tube_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var tube_side_row = row + tube_side.x
+			var tube_side_col = col + tube_side.y
+			if tube_side_row < 0 or tube_side_col < 0 or tube_side_row > 2 or tube_side_col > 2:
+				continue
+			if state.form[tube_side_row][tube_side_col] != null:
+				tube_sides += 1
+		for tube_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var tube_corner_row = row + tube_corner.x
+			var tube_corner_col = col + tube_corner.y
+			if tube_corner_row < 0 or tube_corner_col < 0 or tube_corner_row > 2 or tube_corner_col > 2:
+				continue
+			if state.form[tube_corner_row][tube_corner_col] != null:
+				tube_corners += 1
+		if tube_sides == 46 and tube_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_baguette_blank":
+		var baguetteb_before_row = row
+		var baguetteb_before_col = col - 48
+		while baguetteb_before_col < 0:
+			baguetteb_before_row -= 1
+			baguetteb_before_col += 3
+		var baguetteb_after_row = row
+		var baguetteb_after_col = col + 1
+		while baguetteb_after_col > 2:
+			baguetteb_after_row += 1
+			baguetteb_after_col -= 3
+		var baguetteb_before_empty = baguetteb_before_row >= 0 and state.form[baguetteb_before_row][baguetteb_before_col] == null
+		var baguetteb_after_empty = baguetteb_after_row <= 2 and state.form[baguetteb_after_row][baguetteb_after_col] == null
+		if baguetteb_before_empty and baguetteb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_wriggler_count":
+		var wriggler_filled = 0
+		for wriggler_row in 3:
+			for wriggler_col in 3:
+				if state.form[wriggler_row][wriggler_col] != null:
+					wriggler_filled += 1
+		var wriggler_next = wriggler_filled + 1
+		if wriggler_next == 110 or wriggler_next == 113:
+			guess -= 4
+		elif wriggler_filled == 110 or wriggler_filled == 113:
+			guess += 5
+	if rule == "double_taenia_fill":
+		var taenia_before_row = row
+		var taenia_before_col = col - 47
+		while taenia_before_col < 0:
+			taenia_before_row -= 1
+			taenia_before_col += 3
+		var taenia_after_row = row
+		var taenia_after_col = col + 1
+		while taenia_after_col > 2:
+			taenia_after_row += 1
+			taenia_after_col -= 3
+		var taenia_before_filled = taenia_before_row >= 0 and state.form[taenia_before_row][taenia_before_col] != null
+		var taenia_after_filled = taenia_after_row <= 2 and state.form[taenia_after_row][taenia_after_col] != null
+		if taenia_before_filled and taenia_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_coronet_pay":
+		var coronet_sides = 0
+		var coronet_corners = 0
+		for coronet_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var coronet_side_row = row + coronet_side.x
+			var coronet_side_col = col + coronet_side.y
+			if coronet_side_row < 0 or coronet_side_col < 0 or coronet_side_row > 2 or coronet_side_col > 2:
+				continue
+			if state.form[coronet_side_row][coronet_side_col] != null:
+				coronet_sides += 1
+		for coronet_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var coronet_corner_row = row + coronet_corner.x
+			var coronet_corner_col = col + coronet_corner.y
+			if coronet_corner_row < 0 or coronet_corner_col < 0 or coronet_corner_row > 2 or coronet_corner_col > 2:
+				continue
+			if state.form[coronet_corner_row][coronet_corner_col] != null:
+				coronet_corners += 1
+		if coronet_sides == 45 and coronet_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_taenia_blank":
+		var taeniab_before_row = row
+		var taeniab_before_col = col - 47
+		while taeniab_before_col < 0:
+			taeniab_before_row -= 1
+			taeniab_before_col += 3
+		var taeniab_after_row = row
+		var taeniab_after_col = col + 1
+		while taeniab_after_col > 2:
+			taeniab_after_row += 1
+			taeniab_after_col -= 3
+		var taeniab_before_empty = taeniab_before_row >= 0 and state.form[taeniab_before_row][taeniab_before_col] == null
+		var taeniab_after_empty = taeniab_after_row <= 2 and state.form[taeniab_after_row][taeniab_after_col] == null
+		if taeniab_before_empty and taeniab_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_florentine_count":
+		var florentine_filled = 0
+		for florentine_row in 3:
+			for florentine_col in 3:
+				if state.form[florentine_row][florentine_col] != null:
+					florentine_filled += 1
+		var florentine_next = florentine_filled + 1
+		if florentine_next == 106 or florentine_next == 109:
+			guess -= 4
+		elif florentine_filled == 106 or florentine_filled == 109:
+			guess += 5
+	if rule == "double_necking_fill":
+		var necking_before_row = row
+		var necking_before_col = col - 46
+		while necking_before_col < 0:
+			necking_before_row -= 1
+			necking_before_col += 3
+		var necking_after_row = row
+		var necking_after_col = col + 1
+		while necking_after_col > 2:
+			necking_after_row += 1
+			necking_after_col -= 3
+		var necking_before_filled = necking_before_row >= 0 and state.form[necking_before_row][necking_before_col] != null
+		var necking_after_filled = necking_after_row <= 2 and state.form[necking_after_row][necking_after_col] != null
+		if necking_before_filled and necking_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_fishtail_pay":
+		var fishtail_sides = 0
+		var fishtail_corners = 0
+		for fishtail_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var fishtail_side_row = row + fishtail_side.x
+			var fishtail_side_col = col + fishtail_side.y
+			if fishtail_side_row < 0 or fishtail_side_col < 0 or fishtail_side_row > 2 or fishtail_side_col > 2:
+				continue
+			if state.form[fishtail_side_row][fishtail_side_col] != null:
+				fishtail_sides += 1
+		for fishtail_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var fishtail_corner_row = row + fishtail_corner.x
+			var fishtail_corner_col = col + fishtail_corner.y
+			if fishtail_corner_row < 0 or fishtail_corner_col < 0 or fishtail_corner_row > 2 or fishtail_corner_col > 2:
+				continue
+			if state.form[fishtail_corner_row][fishtail_corner_col] != null:
+				fishtail_corners += 1
+		if fishtail_sides == 44 and fishtail_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_necking_blank":
+		var neckingb_before_row = row
+		var neckingb_before_col = col - 46
+		while neckingb_before_col < 0:
+			neckingb_before_row -= 1
+			neckingb_before_col += 3
+		var neckingb_after_row = row
+		var neckingb_after_col = col + 1
+		while neckingb_after_col > 2:
+			neckingb_after_row += 1
+			neckingb_after_col -= 3
+		var neckingb_before_empty = neckingb_before_row >= 0 and state.form[neckingb_before_row][neckingb_before_col] == null
+		var neckingb_after_empty = neckingb_after_row <= 2 and state.form[neckingb_after_row][neckingb_after_col] == null
+		if neckingb_before_empty and neckingb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_bullsticker_count":
+		var bullsticker_filled = 0
+		for bullsticker_row in 3:
+			for bullsticker_col in 3:
+				if state.form[bullsticker_row][bullsticker_col] != null:
+					bullsticker_filled += 1
+		var bullsticker_next = bullsticker_filled + 1
+		if bullsticker_next == 102 or bullsticker_next == 105:
+			guess -= 4
+		elif bullsticker_filled == 102 or bullsticker_filled == 105:
+			guess += 5
+	if rule == "double_listel_fill":
+		var listel_before_row = row
+		var listel_before_col = col - 45
+		while listel_before_col < 0:
+			listel_before_row -= 1
+			listel_before_col += 3
+		var listel_after_row = row
+		var listel_after_col = col + 1
+		while listel_after_col > 2:
+			listel_after_row += 1
+			listel_after_col -= 3
+		var listel_before_filled = listel_before_row >= 0 and state.form[listel_before_row][listel_before_col] != null
+		var listel_after_filled = listel_after_row <= 2 and state.form[listel_after_row][listel_after_col] != null
+		if listel_before_filled and listel_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_martini_pay":
+		var martini_sides = 0
+		var martini_corners = 0
+		for martini_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var martini_side_row = row + martini_side.x
+			var martini_side_col = col + martini_side.y
+			if martini_side_row < 0 or martini_side_col < 0 or martini_side_row > 2 or martini_side_col > 2:
+				continue
+			if state.form[martini_side_row][martini_side_col] != null:
+				martini_sides += 1
+		for martini_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var martini_corner_row = row + martini_corner.x
+			var martini_corner_col = col + martini_corner.y
+			if martini_corner_row < 0 or martini_corner_col < 0 or martini_corner_row > 2 or martini_corner_col > 2:
+				continue
+			if state.form[martini_corner_row][martini_corner_col] != null:
+				martini_corners += 1
+		if martini_sides == 43 and martini_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_listel_blank":
+		var listelb_before_row = row
+		var listelb_before_col = col - 45
+		while listelb_before_col < 0:
+			listelb_before_row -= 1
+			listelb_before_col += 3
+		var listelb_after_row = row
+		var listelb_after_col = col + 1
+		while listelb_after_col > 2:
+			listelb_after_row += 1
+			listelb_after_col -= 3
+		var listelb_before_empty = listelb_before_row >= 0 and state.form[listelb_before_row][listelb_before_col] == null
+		var listelb_after_empty = listelb_after_row <= 2 and state.form[listelb_after_row][listelb_after_col] == null
+		if listelb_before_empty and listelb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_knife_count":
+		var knife_filled = 0
+		for knife_row in 3:
+			for knife_col in 3:
+				if state.form[knife_row][knife_col] != null:
+					knife_filled += 1
+		var knife_next = knife_filled + 1
+		if knife_next == 98 or knife_next == 101:
+			guess -= 4
+		elif knife_filled == 98 or knife_filled == 101:
+			guess += 5
+	if rule == "double_annulet_fill":
+		var annulet_before_row = row
+		var annulet_before_col = col - 44
+		while annulet_before_col < 0:
+			annulet_before_row -= 1
+			annulet_before_col += 3
+		var annulet_after_row = row
+		var annulet_after_col = col + 1
+		while annulet_after_col > 2:
+			annulet_after_row += 1
+			annulet_after_col -= 3
+		var annulet_before_filled = annulet_before_row >= 0 and state.form[annulet_before_row][annulet_before_col] != null
+		var annulet_after_filled = annulet_after_row <= 2 and state.form[annulet_after_row][annulet_after_col] != null
+		if annulet_before_filled and annulet_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_buttercup_pay":
+		var buttercup_sides = 0
+		var buttercup_corners = 0
+		for buttercup_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var buttercup_side_row = row + buttercup_side.x
+			var buttercup_side_col = col + buttercup_side.y
+			if buttercup_side_row < 0 or buttercup_side_col < 0 or buttercup_side_row > 2 or buttercup_side_col > 2:
+				continue
+			if state.form[buttercup_side_row][buttercup_side_col] != null:
+				buttercup_sides += 1
+		for buttercup_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var buttercup_corner_row = row + buttercup_corner.x
+			var buttercup_corner_col = col + buttercup_corner.y
+			if buttercup_corner_row < 0 or buttercup_corner_col < 0 or buttercup_corner_row > 2 or buttercup_corner_col > 2:
+				continue
+			if state.form[buttercup_corner_row][buttercup_corner_col] != null:
+				buttercup_corners += 1
+		if buttercup_sides == 42 and buttercup_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_annulet_blank":
+		var annuletb_before_row = row
+		var annuletb_before_col = col - 44
+		while annuletb_before_col < 0:
+			annuletb_before_row -= 1
+			annuletb_before_col += 3
+		var annuletb_after_row = row
+		var annuletb_after_col = col + 1
+		while annuletb_after_col > 2:
+			annuletb_after_row += 1
+			annuletb_after_col -= 3
+		var annuletb_before_empty = annuletb_before_row >= 0 and state.form[annuletb_before_row][annuletb_before_col] == null
+		var annuletb_after_empty = annuletb_after_row <= 2 and state.form[annuletb_after_row][annuletb_after_col] == null
+		if annuletb_before_empty and annuletb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_elliptical_count":
+		var elliptical_filled = 0
+		for elliptical_row in 3:
+			for elliptical_col in 3:
+				if state.form[elliptical_row][elliptical_col] != null:
+					elliptical_filled += 1
+		var elliptical_next = elliptical_filled + 1
+		if elliptical_next == 94 or elliptical_next == 97:
+			guess -= 4
+		elif elliptical_filled == 94 or elliptical_filled == 97:
+			guess += 5
+	if rule == "double_echinus_fill":
+		var echinus_before_row = row
+		var echinus_before_col = col - 43
+		while echinus_before_col < 0:
+			echinus_before_row -= 1
+			echinus_before_col += 3
+		var echinus_after_row = row
+		var echinus_after_col = col + 1
+		while echinus_after_col > 2:
+			echinus_after_row += 1
+			echinus_after_col -= 3
+		var echinus_before_filled = echinus_before_row >= 0 and state.form[echinus_before_row][echinus_before_col] != null
+		var echinus_after_filled = echinus_after_row <= 2 and state.form[echinus_after_row][echinus_after_col] != null
+		if echinus_before_filled and echinus_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_illusion_pay":
+		var illusion_sides = 0
+		var illusion_corners = 0
+		for illusion_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var illusion_side_row = row + illusion_side.x
+			var illusion_side_col = col + illusion_side.y
+			if illusion_side_row < 0 or illusion_side_col < 0 or illusion_side_row > 2 or illusion_side_col > 2:
+				continue
+			if state.form[illusion_side_row][illusion_side_col] != null:
+				illusion_sides += 1
+		for illusion_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var illusion_corner_row = row + illusion_corner.x
+			var illusion_corner_col = col + illusion_corner.y
+			if illusion_corner_row < 0 or illusion_corner_col < 0 or illusion_corner_row > 2 or illusion_corner_col > 2:
+				continue
+			if state.form[illusion_corner_row][illusion_corner_col] != null:
+				illusion_corners += 1
+		if illusion_sides == 41 and illusion_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_echinus_blank":
+		var echinusb_before_row = row
+		var echinusb_before_col = col - 43
+		while echinusb_before_col < 0:
+			echinusb_before_row -= 1
+			echinusb_before_col += 3
+		var echinusb_after_row = row
+		var echinusb_after_col = col + 1
+		while echinusb_after_col > 2:
+			echinusb_after_row += 1
+			echinusb_after_col -= 3
+		var echinusb_before_empty = echinusb_before_row >= 0 and state.form[echinusb_before_row][echinusb_before_col] == null
+		var echinusb_after_empty = echinusb_after_row <= 2 and state.form[echinusb_after_row][echinusb_after_col] == null
+		if echinusb_before_empty and echinusb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_lining_count":
+		var lining_filled = 0
+		for lining_row in 3:
+			for lining_col in 3:
+				if state.form[lining_row][lining_col] != null:
+					lining_filled += 1
+		var lining_next = lining_filled + 1
+		if lining_next == 90 or lining_next == 93:
+			guess -= 4
+		elif lining_filled == 90 or lining_filled == 93:
+			guess += 5
+	if rule == "double_abacus_fill":
+		var abacus_before_row = row
+		var abacus_before_col = col - 42
+		while abacus_before_col < 0:
+			abacus_before_row -= 1
+			abacus_before_col += 3
+		var abacus_after_row = row
+		var abacus_after_col = col + 1
+		while abacus_after_col > 2:
+			abacus_after_row += 1
+			abacus_after_col -= 3
+		var abacus_before_filled = abacus_before_row >= 0 and state.form[abacus_before_row][abacus_before_col] != null
+		var abacus_after_filled = abacus_after_row <= 2 and state.form[abacus_after_row][abacus_after_col] != null
+		if abacus_before_filled and abacus_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_gypsy_pay":
+		var gypsy_sides = 0
+		var gypsy_corners = 0
+		for gypsy_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var gypsy_side_row = row + gypsy_side.x
+			var gypsy_side_col = col + gypsy_side.y
+			if gypsy_side_row < 0 or gypsy_side_col < 0 or gypsy_side_row > 2 or gypsy_side_col > 2:
+				continue
+			if state.form[gypsy_side_row][gypsy_side_col] != null:
+				gypsy_sides += 1
+		for gypsy_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var gypsy_corner_row = row + gypsy_corner.x
+			var gypsy_corner_col = col + gypsy_corner.y
+			if gypsy_corner_row < 0 or gypsy_corner_col < 0 or gypsy_corner_row > 2 or gypsy_corner_col > 2:
+				continue
+			if state.form[gypsy_corner_row][gypsy_corner_col] != null:
+				gypsy_corners += 1
+		if gypsy_sides == 40 and gypsy_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_abacus_blank":
+		var abacusb_before_row = row
+		var abacusb_before_col = col - 42
+		while abacusb_before_col < 0:
+			abacusb_before_row -= 1
+			abacusb_before_col += 3
+		var abacusb_after_row = row
+		var abacusb_after_col = col + 1
+		while abacusb_after_col > 2:
+			abacusb_after_row += 1
+			abacusb_after_col -= 3
+		var abacusb_before_empty = abacusb_before_row >= 0 and state.form[abacusb_before_row][abacusb_before_col] == null
+		var abacusb_after_empty = abacusb_after_row <= 2 and state.form[abacusb_after_row][abacusb_after_col] == null
+		if abacusb_before_empty and abacusb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_spitsticker_count":
+		var spitsticker_filled = 0
+		for spitsticker_row in 3:
+			for spitsticker_col in 3:
+				if state.form[spitsticker_row][spitsticker_col] != null:
+					spitsticker_filled += 1
+		var spitsticker_next = spitsticker_filled + 1
+		if spitsticker_next == 86 or spitsticker_next == 89:
+			guess -= 4
+		elif spitsticker_filled == 86 or spitsticker_filled == 89:
+			guess += 5
+	if rule == "double_archivolt_fill":
+		var archivolt_before_row = row
+		var archivolt_before_col = col - 41
+		while archivolt_before_col < 0:
+			archivolt_before_row -= 1
+			archivolt_before_col += 3
+		var archivolt_after_row = row
+		var archivolt_after_col = col + 1
+		while archivolt_after_col > 2:
+			archivolt_after_row += 1
+			archivolt_after_col -= 3
+		var archivolt_before_filled = archivolt_before_row >= 0 and state.form[archivolt_before_row][archivolt_before_col] != null
+		var archivolt_after_filled = archivolt_after_row <= 2 and state.form[archivolt_after_row][archivolt_after_col] != null
+		if archivolt_before_filled and archivolt_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_solitaire_pay":
+		var solitaire_sides = 0
+		var solitaire_corners = 0
+		for solitaire_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var solitaire_side_row = row + solitaire_side.x
+			var solitaire_side_col = col + solitaire_side.y
+			if solitaire_side_row < 0 or solitaire_side_col < 0 or solitaire_side_row > 2 or solitaire_side_col > 2:
+				continue
+			if state.form[solitaire_side_row][solitaire_side_col] != null:
+				solitaire_sides += 1
+		for solitaire_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var solitaire_corner_row = row + solitaire_corner.x
+			var solitaire_corner_col = col + solitaire_corner.y
+			if solitaire_corner_row < 0 or solitaire_corner_col < 0 or solitaire_corner_row > 2 or solitaire_corner_col > 2:
+				continue
+			if state.form[solitaire_corner_row][solitaire_corner_col] != null:
+				solitaire_corners += 1
+		if solitaire_sides == 39 and solitaire_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_archivolt_blank":
+		var archivoltb_before_row = row
+		var archivoltb_before_col = col - 41
+		while archivoltb_before_col < 0:
+			archivoltb_before_row -= 1
+			archivoltb_before_col += 3
+		var archivoltb_after_row = row
+		var archivoltb_after_col = col + 1
+		while archivoltb_after_col > 2:
+			archivoltb_after_row += 1
+			archivoltb_after_col -= 3
+		var archivoltb_before_empty = archivoltb_before_row >= 0 and state.form[archivoltb_before_row][archivoltb_before_col] == null
+		var archivoltb_after_empty = archivoltb_after_row <= 2 and state.form[archivoltb_after_row][archivoltb_after_col] == null
+		if archivoltb_before_empty and archivoltb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_onglette_count":
+		var onglette_filled = 0
+		for onglette_row in 3:
+			for onglette_col in 3:
+				if state.form[onglette_row][onglette_col] != null:
+					onglette_filled += 1
+		var onglette_next = onglette_filled + 1
+		if onglette_next == 82 or onglette_next == 85:
+			guess -= 4
+		elif onglette_filled == 82 or onglette_filled == 85:
+			guess += 5
+	if rule == "double_architrave_fill":
+		var architrave_before_row = row
+		var architrave_before_col = col - 40
+		while architrave_before_col < 0:
+			architrave_before_row -= 1
+			architrave_before_col += 3
+		var architrave_after_row = row
+		var architrave_after_col = col + 1
+		while architrave_after_col > 2:
+			architrave_after_row += 1
+			architrave_after_col -= 3
+		var architrave_before_filled = architrave_before_row >= 0 and state.form[architrave_before_row][architrave_before_col] != null
+		var architrave_after_filled = architrave_after_row <= 2 and state.form[architrave_after_row][architrave_after_col] != null
+		if architrave_before_filled and architrave_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_cathedral_pay":
+		var cathedral_sides = 0
+		var cathedral_corners = 0
+		for cathedral_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var cathedral_side_row = row + cathedral_side.x
+			var cathedral_side_col = col + cathedral_side.y
+			if cathedral_side_row < 0 or cathedral_side_col < 0 or cathedral_side_row > 2 or cathedral_side_col > 2:
+				continue
+			if state.form[cathedral_side_row][cathedral_side_col] != null:
+				cathedral_sides += 1
+		for cathedral_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var cathedral_corner_row = row + cathedral_corner.x
+			var cathedral_corner_col = col + cathedral_corner.y
+			if cathedral_corner_row < 0 or cathedral_corner_col < 0 or cathedral_corner_row > 2 or cathedral_corner_col > 2:
+				continue
+			if state.form[cathedral_corner_row][cathedral_corner_col] != null:
+				cathedral_corners += 1
+		if cathedral_sides == 38 and cathedral_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_architrave_blank":
+		var architraveb_before_row = row
+		var architraveb_before_col = col - 40
+		while architraveb_before_col < 0:
+			architraveb_before_row -= 1
+			architraveb_before_col += 3
+		var architraveb_after_row = row
+		var architraveb_after_col = col + 1
+		while architraveb_after_col > 2:
+			architraveb_after_row += 1
+			architraveb_after_col -= 3
+		var architraveb_before_empty = architraveb_before_row >= 0 and state.form[architraveb_before_row][architraveb_before_col] == null
+		var architraveb_after_empty = architraveb_after_row <= 2 and state.form[architraveb_after_row][architraveb_after_col] == null
+		if architraveb_before_empty and architraveb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_mattoir_count":
+		var mattoir_filled = 0
+		for mattoir_row in 3:
+			for mattoir_col in 3:
+				if state.form[mattoir_row][mattoir_col] != null:
+					mattoir_filled += 1
+		var mattoir_next = mattoir_filled + 1
+		if mattoir_next == 78 or mattoir_next == 81:
+			guess -= 4
+		elif mattoir_filled == 78 or mattoir_filled == 81:
+			guess += 5
+	if rule == "double_impost_fill":
+		var impost_before_row = row
+		var impost_before_col = col - 39
+		while impost_before_col < 0:
+			impost_before_row -= 1
+			impost_before_col += 3
+		var impost_after_row = row
+		var impost_after_col = col + 1
+		while impost_after_col > 2:
+			impost_after_row += 1
+			impost_after_col -= 3
+		var impost_before_filled = impost_before_row >= 0 and state.form[impost_before_row][impost_before_col] != null
+		var impost_after_filled = impost_after_row <= 2 and state.form[impost_after_row][impost_after_col] != null
+		if impost_before_filled and impost_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_tension_pay":
+		var tension_sides = 0
+		var tension_corners = 0
+		for tension_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var tension_side_row = row + tension_side.x
+			var tension_side_col = col + tension_side.y
+			if tension_side_row < 0 or tension_side_col < 0 or tension_side_row > 2 or tension_side_col > 2:
+				continue
+			if state.form[tension_side_row][tension_side_col] != null:
+				tension_sides += 1
+		for tension_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var tension_corner_row = row + tension_corner.x
+			var tension_corner_col = col + tension_corner.y
+			if tension_corner_row < 0 or tension_corner_col < 0 or tension_corner_row > 2 or tension_corner_col > 2:
+				continue
+			if state.form[tension_corner_row][tension_corner_col] != null:
+				tension_corners += 1
+		if tension_sides == 37 and tension_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_impost_blank":
+		var impostb_before_row = row
+		var impostb_before_col = col - 39
+		while impostb_before_col < 0:
+			impostb_before_row -= 1
+			impostb_before_col += 3
+		var impostb_after_row = row
+		var impostb_after_col = col + 1
+		while impostb_after_col > 2:
+			impostb_after_row += 1
+			impostb_after_col -= 3
+		var impostb_before_empty = impostb_before_row >= 0 and state.form[impostb_before_row][impostb_before_col] == null
+		var impostb_after_empty = impostb_after_row <= 2 and state.form[impostb_after_row][impostb_after_col] == null
+		if impostb_before_empty and impostb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_lozenge_count":
+		var lozenge_filled = 0
+		for lozenge_row in 3:
+			for lozenge_col in 3:
+				if state.form[lozenge_row][lozenge_col] != null:
+					lozenge_filled += 1
+		var lozenge_next = lozenge_filled + 1
+		if lozenge_next == 74 or lozenge_next == 77:
+			guess -= 4
+		elif lozenge_filled == 74 or lozenge_filled == 77:
+			guess += 5
+	if rule == "double_threshold_fill":
+		var threshold_before_row = row
+		var threshold_before_col = col - 38
+		while threshold_before_col < 0:
+			threshold_before_row -= 1
+			threshold_before_col += 3
+		var threshold_after_row = row
+		var threshold_after_col = col + 1
+		while threshold_after_col > 2:
+			threshold_after_row += 1
+			threshold_after_col -= 3
+		var threshold_before_filled = threshold_before_row >= 0 and state.form[threshold_before_row][threshold_before_col] != null
+		var threshold_after_filled = threshold_after_row <= 2 and state.form[threshold_after_row][threshold_after_col] != null
+		if threshold_before_filled and threshold_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_cluster_pay":
+		var cluster_sides = 0
+		var cluster_corners = 0
+		for cluster_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var cluster_side_row = row + cluster_side.x
+			var cluster_side_col = col + cluster_side.y
+			if cluster_side_row < 0 or cluster_side_col < 0 or cluster_side_row > 2 or cluster_side_col > 2:
+				continue
+			if state.form[cluster_side_row][cluster_side_col] != null:
+				cluster_sides += 1
+		for cluster_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var cluster_corner_row = row + cluster_corner.x
+			var cluster_corner_col = col + cluster_corner.y
+			if cluster_corner_row < 0 or cluster_corner_col < 0 or cluster_corner_row > 2 or cluster_corner_col > 2:
+				continue
+			if state.form[cluster_corner_row][cluster_corner_col] != null:
+				cluster_corners += 1
+		if cluster_sides == 36 and cluster_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_threshold_blank":
+		var thresholdb_before_row = row
+		var thresholdb_before_col = col - 38
+		while thresholdb_before_col < 0:
+			thresholdb_before_row -= 1
+			thresholdb_before_col += 3
+		var thresholdb_after_row = row
+		var thresholdb_after_col = col + 1
+		while thresholdb_after_col > 2:
+			thresholdb_after_row += 1
+			thresholdb_after_col -= 3
+		var thresholdb_before_empty = thresholdb_before_row >= 0 and state.form[thresholdb_before_row][thresholdb_before_col] == null
+		var thresholdb_after_empty = thresholdb_after_row <= 2 and state.form[thresholdb_after_row][thresholdb_after_col] == null
+		if thresholdb_before_empty and thresholdb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_echoppe_count":
+		var echoppe_filled = 0
+		for echoppe_row in 3:
+			for echoppe_col in 3:
+				if state.form[echoppe_row][echoppe_col] != null:
+					echoppe_filled += 1
+		var echoppe_next = echoppe_filled + 1
+		if echoppe_next == 70 or echoppe_next == 73:
+			guess -= 4
+		elif echoppe_filled == 70 or echoppe_filled == 73:
+			guess += 5
+	if rule == "double_cill_fill":
+		var cill_before_row = row
+		var cill_before_col = col - 37
+		while cill_before_col < 0:
+			cill_before_row -= 1
+			cill_before_col += 3
+		var cill_after_row = row
+		var cill_after_col = col + 1
+		while cill_after_col > 2:
+			cill_after_row += 1
+			cill_after_col -= 3
+		var cill_before_filled = cill_before_row >= 0 and state.form[cill_before_row][cill_before_col] != null
+		var cill_after_filled = cill_after_row <= 2 and state.form[cill_after_row][cill_after_col] != null
+		if cill_before_filled and cill_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_tiffany_pay":
+		var tiffany_sides = 0
+		var tiffany_corners = 0
+		for tiffany_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var tiffany_side_row = row + tiffany_side.x
+			var tiffany_side_col = col + tiffany_side.y
+			if tiffany_side_row < 0 or tiffany_side_col < 0 or tiffany_side_row > 2 or tiffany_side_col > 2:
+				continue
+			if state.form[tiffany_side_row][tiffany_side_col] != null:
+				tiffany_sides += 1
+		for tiffany_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var tiffany_corner_row = row + tiffany_corner.x
+			var tiffany_corner_col = col + tiffany_corner.y
+			if tiffany_corner_row < 0 or tiffany_corner_col < 0 or tiffany_corner_row > 2 or tiffany_corner_col > 2:
+				continue
+			if state.form[tiffany_corner_row][tiffany_corner_col] != null:
+				tiffany_corners += 1
+		if tiffany_sides == 35 and tiffany_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_cill_blank":
+		var cillb_before_row = row
+		var cillb_before_col = col - 37
+		while cillb_before_col < 0:
+			cillb_before_row -= 1
+			cillb_before_col += 3
+		var cillb_after_row = row
+		var cillb_after_col = col + 1
+		while cillb_after_col > 2:
+			cillb_after_row += 1
+			cillb_after_col -= 3
+		var cillb_before_empty = cillb_before_row >= 0 and state.form[cillb_before_row][cillb_before_col] == null
+		var cillb_after_empty = cillb_after_row <= 2 and state.form[cillb_after_row][cillb_after_col] == null
+		if cillb_before_empty and cillb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_needle_count":
+		var needle_filled = 0
+		for needle_row in 3:
+			for needle_col in 3:
+				if state.form[needle_row][needle_col] != null:
+					needle_filled += 1
+		var needle_next = needle_filled + 1
+		if needle_next == 66 or needle_next == 69:
+			guess -= 4
+		elif needle_filled == 66 or needle_filled == 69:
+			guess += 5
+	if rule == "double_larmier_fill":
+		var larmier_before_row = row
+		var larmier_before_col = col - 36
+		while larmier_before_col < 0:
+			larmier_before_row -= 1
+			larmier_before_col += 3
+		var larmier_after_row = row
+		var larmier_after_col = col + 1
+		while larmier_after_col > 2:
+			larmier_after_row += 1
+			larmier_after_col -= 3
+		var larmier_before_filled = larmier_before_row >= 0 and state.form[larmier_before_row][larmier_before_col] != null
+		var larmier_after_filled = larmier_after_row <= 2 and state.form[larmier_after_row][larmier_after_col] != null
+		if larmier_before_filled and larmier_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_basket_pay":
+		var basket_sides = 0
+		var basket_corners = 0
+		for basket_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var basket_side_row = row + basket_side.x
+			var basket_side_col = col + basket_side.y
+			if basket_side_row < 0 or basket_side_col < 0 or basket_side_row > 2 or basket_side_col > 2:
+				continue
+			if state.form[basket_side_row][basket_side_col] != null:
+				basket_sides += 1
+		for basket_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var basket_corner_row = row + basket_corner.x
+			var basket_corner_col = col + basket_corner.y
+			if basket_corner_row < 0 or basket_corner_col < 0 or basket_corner_row > 2 or basket_corner_col > 2:
+				continue
+			if state.form[basket_corner_row][basket_corner_col] != null:
+				basket_corners += 1
+		if basket_sides == 34 and basket_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_larmier_blank":
+		var larmierb_before_row = row
+		var larmierb_before_col = col - 36
+		while larmierb_before_col < 0:
+			larmierb_before_row -= 1
+			larmierb_before_col += 3
+		var larmierb_after_row = row
+		var larmierb_after_col = col + 1
+		while larmierb_after_col > 2:
+			larmierb_after_row += 1
+			larmierb_after_col -= 3
+		var larmierb_before_empty = larmierb_before_row >= 0 and state.form[larmierb_before_row][larmierb_before_col] == null
+		var larmierb_after_empty = larmierb_after_row <= 2 and state.form[larmierb_after_row][larmierb_after_col] == null
+		if larmierb_before_empty and larmierb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_scraper_count":
+		var scraper_filled = 0
+		for scraper_row in 3:
+			for scraper_col in 3:
+				if state.form[scraper_row][scraper_col] != null:
+					scraper_filled += 1
+		var scraper_next = scraper_filled + 1
+		if scraper_next == 62 or scraper_next == 65:
+			guess -= 4
+		elif scraper_filled == 62 or scraper_filled == 65:
+			guess += 5
+	if rule == "double_throat_fill":
+		var throat_before_row = row
+		var throat_before_col = col - 35
+		while throat_before_col < 0:
+			throat_before_row -= 1
+			throat_before_col += 3
+		var throat_after_row = row
+		var throat_after_col = col + 1
+		while throat_after_col > 2:
+			throat_after_row += 1
+			throat_after_col -= 3
+		var throat_before_filled = throat_before_row >= 0 and state.form[throat_before_row][throat_before_col] != null
+		var throat_after_filled = throat_after_row <= 2 and state.form[throat_after_row][throat_after_col] != null
+		if throat_before_filled and throat_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_halo_pay":
+		var halo_sides = 0
+		var halo_corners = 0
+		for halo_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var halo_side_row = row + halo_side.x
+			var halo_side_col = col + halo_side.y
+			if halo_side_row < 0 or halo_side_col < 0 or halo_side_row > 2 or halo_side_col > 2:
+				continue
+			if state.form[halo_side_row][halo_side_col] != null:
+				halo_sides += 1
+		for halo_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var halo_corner_row = row + halo_corner.x
+			var halo_corner_col = col + halo_corner.y
+			if halo_corner_row < 0 or halo_corner_col < 0 or halo_corner_row > 2 or halo_corner_col > 2:
+				continue
+			if state.form[halo_corner_row][halo_corner_col] != null:
+				halo_corners += 1
+		if halo_sides == 33 and halo_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_throat_blank":
+		var throatb_before_row = row
+		var throatb_before_col = col - 35
+		while throatb_before_col < 0:
+			throatb_before_row -= 1
+			throatb_before_col += 3
+		var throatb_after_row = row
+		var throatb_after_col = col + 1
+		while throatb_after_col > 2:
+			throatb_after_row += 1
+			throatb_after_col -= 3
+		var throatb_before_empty = throatb_before_row >= 0 and state.form[throatb_before_row][throatb_before_col] == null
+		var throatb_after_empty = throatb_after_row <= 2 and state.form[throatb_after_row][throatb_after_col] == null
+		if throatb_before_empty and throatb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_burnisher_count":
+		var burnisher_filled = 0
+		for burnisher_row in 3:
+			for burnisher_col in 3:
+				if state.form[burnisher_row][burnisher_col] != null:
+					burnisher_filled += 1
+		var burnisher_next = burnisher_filled + 1
+		if burnisher_next == 58 or burnisher_next == 61:
+			guess -= 4
+		elif burnisher_filled == 58 or burnisher_filled == 61:
+			guess += 5
+	if rule == "double_hood_fill":
+		var hood_before_row = row
+		var hood_before_col = col - 34
+		while hood_before_col < 0:
+			hood_before_row -= 1
+			hood_before_col += 3
+		var hood_after_row = row
+		var hood_after_col = col + 1
+		while hood_after_col > 2:
+			hood_after_row += 1
+			hood_after_col -= 3
+		var hood_before_filled = hood_before_row >= 0 and state.form[hood_before_row][hood_before_col] != null
+		var hood_after_filled = hood_after_row <= 2 and state.form[hood_after_row][hood_after_col] != null
+		if hood_before_filled and hood_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_pave_pay":
+		var pave_sides = 0
+		var pave_corners = 0
+		for pave_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var pave_side_row = row + pave_side.x
+			var pave_side_col = col + pave_side.y
+			if pave_side_row < 0 or pave_side_col < 0 or pave_side_row > 2 or pave_side_col > 2:
+				continue
+			if state.form[pave_side_row][pave_side_col] != null:
+				pave_sides += 1
+		for pave_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var pave_corner_row = row + pave_corner.x
+			var pave_corner_col = col + pave_corner.y
+			if pave_corner_row < 0 or pave_corner_col < 0 or pave_corner_row > 2 or pave_corner_col > 2:
+				continue
+			if state.form[pave_corner_row][pave_corner_col] != null:
+				pave_corners += 1
+		if pave_sides == 32 and pave_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_hood_blank":
+		var hoodb_before_row = row
+		var hoodb_before_col = col - 34
+		while hoodb_before_col < 0:
+			hoodb_before_row -= 1
+			hoodb_before_col += 3
+		var hoodb_after_row = row
+		var hoodb_after_col = col + 1
+		while hoodb_after_col > 2:
+			hoodb_after_row += 1
+			hoodb_after_col -= 3
+		var hoodb_before_empty = hoodb_before_row >= 0 and state.form[hoodb_before_row][hoodb_before_col] == null
+		var hoodb_after_empty = hoodb_after_row <= 2 and state.form[hoodb_after_row][hoodb_after_col] == null
+		if hoodb_before_empty and hoodb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_rocker_count":
+		var rocker_filled = 0
+		for rocker_row in 3:
+			for rocker_col in 3:
+				if state.form[rocker_row][rocker_col] != null:
+					rocker_filled += 1
+		var rocker_next = rocker_filled + 1
+		if rocker_next == 54 or rocker_next == 57:
+			guess -= 4
+		elif rocker_filled == 54 or rocker_filled == 57:
+			guess += 5
+	if rule == "double_beak_fill":
+		var beak_before_row = row
+		var beak_before_col = col - 33
+		while beak_before_col < 0:
+			beak_before_row -= 1
+			beak_before_col += 3
+		var beak_after_row = row
+		var beak_after_col = col + 1
+		while beak_after_col > 2:
+			beak_after_row += 1
+			beak_after_col -= 3
+		var beak_before_filled = beak_before_row >= 0 and state.form[beak_before_row][beak_before_col] != null
+		var beak_after_filled = beak_after_row <= 2 and state.form[beak_after_row][beak_after_col] != null
+		if beak_before_filled and beak_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_millegrain_pay":
+		var millegrain_sides = 0
+		var millegrain_corners = 0
+		for millegrain_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var millegrain_side_row = row + millegrain_side.x
+			var millegrain_side_col = col + millegrain_side.y
+			if millegrain_side_row < 0 or millegrain_side_col < 0 or millegrain_side_row > 2 or millegrain_side_col > 2:
+				continue
+			if state.form[millegrain_side_row][millegrain_side_col] != null:
+				millegrain_sides += 1
+		for millegrain_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var millegrain_corner_row = row + millegrain_corner.x
+			var millegrain_corner_col = col + millegrain_corner.y
+			if millegrain_corner_row < 0 or millegrain_corner_col < 0 or millegrain_corner_row > 2 or millegrain_corner_col > 2:
+				continue
+			if state.form[millegrain_corner_row][millegrain_corner_col] != null:
+				millegrain_corners += 1
+		if millegrain_sides == 31 and millegrain_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_beak_blank":
+		var beakb_before_row = row
+		var beakb_before_col = col - 33
+		while beakb_before_col < 0:
+			beakb_before_row -= 1
+			beakb_before_col += 3
+		var beakb_after_row = row
+		var beakb_after_col = col + 1
+		while beakb_after_col > 2:
+			beakb_after_row += 1
+			beakb_after_col -= 3
+		var beakb_before_empty = beakb_before_row >= 0 and state.form[beakb_before_row][beakb_before_col] == null
+		var beakb_after_empty = beakb_after_row <= 2 and state.form[beakb_after_row][beakb_after_col] == null
+		if beakb_before_empty and beakb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_sugarlift_count":
+		var sugarlift_filled = 0
+		for sugarlift_row in 3:
+			for sugarlift_col in 3:
+				if state.form[sugarlift_row][sugarlift_col] != null:
+					sugarlift_filled += 1
+		var sugarlift_next = sugarlift_filled + 1
+		if sugarlift_next == 50 or sugarlift_next == 53:
+			guess -= 4
+		elif sugarlift_filled == 50 or sugarlift_filled == 53:
+			guess += 5
+	if rule == "double_drip_fill":
+		var drip_before_row = row
+		var drip_before_col = col - 32
+		while drip_before_col < 0:
+			drip_before_row -= 1
+			drip_before_col += 3
+		var drip_after_row = row
+		var drip_after_col = col + 1
+		while drip_after_col > 2:
+			drip_after_row += 1
+			drip_after_col -= 3
+		var drip_before_filled = drip_before_row >= 0 and state.form[drip_before_row][drip_before_col] != null
+		var drip_after_filled = drip_after_row <= 2 and state.form[drip_after_row][drip_after_col] != null
+		if drip_before_filled and drip_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_gallery_pay":
+		var gallery_sides = 0
+		var gallery_corners = 0
+		for gallery_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var gallery_side_row = row + gallery_side.x
+			var gallery_side_col = col + gallery_side.y
+			if gallery_side_row < 0 or gallery_side_col < 0 or gallery_side_row > 2 or gallery_side_col > 2:
+				continue
+			if state.form[gallery_side_row][gallery_side_col] != null:
+				gallery_sides += 1
+		for gallery_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var gallery_corner_row = row + gallery_corner.x
+			var gallery_corner_col = col + gallery_corner.y
+			if gallery_corner_row < 0 or gallery_corner_col < 0 or gallery_corner_row > 2 or gallery_corner_col > 2:
+				continue
+			if state.form[gallery_corner_row][gallery_corner_col] != null:
+				gallery_corners += 1
+		if gallery_sides == 30 and gallery_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_drip_blank":
+		var dripb_before_row = row
+		var dripb_before_col = col - 32
+		while dripb_before_col < 0:
+			dripb_before_row -= 1
+			dripb_before_col += 3
+		var dripb_after_row = row
+		var dripb_after_col = col + 1
+		while dripb_after_col > 2:
+			dripb_after_row += 1
+			dripb_after_col -= 3
+		var dripb_before_empty = dripb_before_row >= 0 and state.form[dripb_before_row][dripb_before_col] == null
+		var dripb_after_empty = dripb_after_row <= 2 and state.form[dripb_after_row][dripb_after_col] == null
+		if dripb_before_empty and dripb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_spitbite_count":
+		var spitbite_filled = 0
+		for spitbite_row in 3:
+			for spitbite_col in 3:
+				if state.form[spitbite_row][spitbite_col] != null:
+					spitbite_filled += 1
+		var spitbite_next = spitbite_filled + 1
+		if spitbite_next == 46 or spitbite_next == 49:
+			guess -= 4
+		elif spitbite_filled == 46 or spitbite_filled == 49:
+			guess += 5
+	if rule == "double_soffit_fill":
+		var soffit_before_row = row
+		var soffit_before_col = col - 31
+		while soffit_before_col < 0:
+			soffit_before_row -= 1
+			soffit_before_col += 3
+		var soffit_after_row = row
+		var soffit_after_col = col + 1
+		while soffit_after_col > 2:
+			soffit_after_row += 1
+			soffit_after_col -= 3
+		var soffit_before_filled = soffit_before_row >= 0 and state.form[soffit_before_row][soffit_before_col] != null
+		var soffit_after_filled = soffit_after_row <= 2 and state.form[soffit_after_row][soffit_after_col] != null
+		if soffit_before_filled and soffit_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_bail_pay":
+		var bail_sides = 0
+		var bail_corners = 0
+		for bail_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var bail_side_row = row + bail_side.x
+			var bail_side_col = col + bail_side.y
+			if bail_side_row < 0 or bail_side_col < 0 or bail_side_row > 2 or bail_side_col > 2:
+				continue
+			if state.form[bail_side_row][bail_side_col] != null:
+				bail_sides += 1
+		for bail_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var bail_corner_row = row + bail_corner.x
+			var bail_corner_col = col + bail_corner.y
+			if bail_corner_row < 0 or bail_corner_col < 0 or bail_corner_row > 2 or bail_corner_col > 2:
+				continue
+			if state.form[bail_corner_row][bail_corner_col] != null:
+				bail_corners += 1
+		if bail_sides == 29 and bail_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_soffit_blank":
+		var soffitb_before_row = row
+		var soffitb_before_col = col - 31
+		while soffitb_before_col < 0:
+			soffitb_before_row -= 1
+			soffitb_before_col += 3
+		var soffitb_after_row = row
+		var soffitb_after_col = col + 1
+		while soffitb_after_col > 2:
+			soffitb_after_row += 1
+			soffitb_after_col -= 3
+		var soffitb_before_empty = soffitb_before_row >= 0 and state.form[soffitb_before_row][soffitb_before_col] == null
+		var soffitb_after_empty = soffitb_after_row <= 2 and state.form[soffitb_after_row][soffitb_after_col] == null
+		if soffitb_before_empty and soffitb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_softground_count":
+		var softground_filled = 0
+		for softground_row in 3:
+			for softground_col in 3:
+				if state.form[softground_row][softground_col] != null:
+					softground_filled += 1
+		var softground_next = softground_filled + 1
+		if softground_next == 45 or softground_next == 48:
+			guess -= 4
+		elif softground_filled == 45 or softground_filled == 48:
+			guess += 5
+	if rule == "double_fascia_fill":
+		var fascia_before_row = row
+		var fascia_before_col = col - 30
+		while fascia_before_col < 0:
+			fascia_before_row -= 1
+			fascia_before_col += 3
+		var fascia_after_row = row
+		var fascia_after_col = col + 1
+		while fascia_after_col > 2:
+			fascia_after_row += 1
+			fascia_after_col -= 3
+		var fascia_before_filled = fascia_before_row >= 0 and state.form[fascia_before_row][fascia_before_col] != null
+		var fascia_after_filled = fascia_after_row <= 2 and state.form[fascia_after_row][fascia_after_col] != null
+		if fascia_before_filled and fascia_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_claw_pay":
+		var claw_sides = 0
+		var claw_corners = 0
+		for claw_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var claw_side_row = row + claw_side.x
+			var claw_side_col = col + claw_side.y
+			if claw_side_row < 0 or claw_side_col < 0 or claw_side_row > 2 or claw_side_col > 2:
+				continue
+			if state.form[claw_side_row][claw_side_col] != null:
+				claw_sides += 1
+		for claw_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var claw_corner_row = row + claw_corner.x
+			var claw_corner_col = col + claw_corner.y
+			if claw_corner_row < 0 or claw_corner_col < 0 or claw_corner_row > 2 or claw_corner_col > 2:
+				continue
+			if state.form[claw_corner_row][claw_corner_col] != null:
+				claw_corners += 1
+		if claw_sides == 28 and claw_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_fascia_blank":
+		var fasciab_before_row = row
+		var fasciab_before_col = col - 30
+		while fasciab_before_col < 0:
+			fasciab_before_row -= 1
+			fasciab_before_col += 3
+		var fasciab_after_row = row
+		var fasciab_after_col = col + 1
+		while fasciab_after_col > 2:
+			fasciab_after_row += 1
+			fasciab_after_col -= 3
+		var fasciab_before_empty = fasciab_before_row >= 0 and state.form[fasciab_before_row][fasciab_before_col] == null
+		var fasciab_after_empty = fasciab_after_row <= 2 and state.form[fasciab_after_row][fasciab_after_col] == null
+		if fasciab_before_empty and fasciab_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_etching_count":
+		var etching_filled = 0
+		for etching_row in 3:
+			for etching_col in 3:
+				if state.form[etching_row][etching_col] != null:
+					etching_filled += 1
+		var etching_next = etching_filled + 1
+		if etching_next == 44 or etching_next == 47:
+			guess -= 4
+		elif etching_filled == 44 or etching_filled == 47:
+			guess += 5
+	if rule == "double_cyma_fill":
+		var cyma_before_row = row
+		var cyma_before_col = col - 29
+		while cyma_before_col < 0:
+			cyma_before_row -= 1
+			cyma_before_col += 3
+		var cyma_after_row = row
+		var cyma_after_col = col + 1
+		while cyma_after_col > 2:
+			cyma_after_row += 1
+			cyma_after_col -= 3
+		var cyma_before_filled = cyma_before_row >= 0 and state.form[cyma_before_row][cyma_before_col] != null
+		var cyma_after_filled = cyma_after_row <= 2 and state.form[cyma_after_row][cyma_after_col] != null
+		if cyma_before_filled and cyma_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_prong_pay":
+		var prong_sides = 0
+		var prong_corners = 0
+		for prong_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var prong_side_row = row + prong_side.x
+			var prong_side_col = col + prong_side.y
+			if prong_side_row < 0 or prong_side_col < 0 or prong_side_row > 2 or prong_side_col > 2:
+				continue
+			if state.form[prong_side_row][prong_side_col] != null:
+				prong_sides += 1
+		for prong_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var prong_corner_row = row + prong_corner.x
+			var prong_corner_col = col + prong_corner.y
+			if prong_corner_row < 0 or prong_corner_col < 0 or prong_corner_row > 2 or prong_corner_col > 2:
+				continue
+			if state.form[prong_corner_row][prong_corner_col] != null:
+				prong_corners += 1
+		if prong_sides == 27 and prong_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_cyma_blank":
+		var cymab_before_row = row
+		var cymab_before_col = col - 29
+		while cymab_before_col < 0:
+			cymab_before_row -= 1
+			cymab_before_col += 3
+		var cymab_after_row = row
+		var cymab_after_col = col + 1
+		while cymab_after_col > 2:
+			cymab_after_row += 1
+			cymab_after_col -= 3
+		var cymab_before_empty = cymab_before_row >= 0 and state.form[cymab_before_row][cymab_before_col] == null
+		var cymab_after_empty = cymab_after_row <= 2 and state.form[cymab_after_row][cymab_after_col] == null
+		if cymab_before_empty and cymab_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_crayon_count":
+		var crayon_filled = 0
+		for crayon_row in 3:
+			for crayon_col in 3:
+				if state.form[crayon_row][crayon_col] != null:
+					crayon_filled += 1
+		var crayon_next = crayon_filled + 1
+		if crayon_next == 40 or crayon_next == 43:
+			guess -= 4
+		elif crayon_filled == 40 or crayon_filled == 43:
+			guess += 5
+	if rule == "double_bead_fill":
+		var bead_before_row = row
+		var bead_before_col = col - 28
+		while bead_before_col < 0:
+			bead_before_row -= 1
+			bead_before_col += 3
+		var bead_after_row = row
+		var bead_after_col = col + 1
+		while bead_after_col > 2:
+			bead_after_row += 1
+			bead_after_col -= 3
+		var bead_before_filled = bead_before_row >= 0 and state.form[bead_before_row][bead_before_col] != null
+		var bead_after_filled = bead_after_row <= 2 and state.form[bead_after_row][bead_after_col] != null
+		if bead_before_filled and bead_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_chaton_pay":
+		var chaton_sides = 0
+		var chaton_corners = 0
+		for chaton_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var chaton_side_row = row + chaton_side.x
+			var chaton_side_col = col + chaton_side.y
+			if chaton_side_row < 0 or chaton_side_col < 0 or chaton_side_row > 2 or chaton_side_col > 2:
+				continue
+			if state.form[chaton_side_row][chaton_side_col] != null:
+				chaton_sides += 1
+		for chaton_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var chaton_corner_row = row + chaton_corner.x
+			var chaton_corner_col = col + chaton_corner.y
+			if chaton_corner_row < 0 or chaton_corner_col < 0 or chaton_corner_row > 2 or chaton_corner_col > 2:
+				continue
+			if state.form[chaton_corner_row][chaton_corner_col] != null:
+				chaton_corners += 1
+		if chaton_sides == 26 and chaton_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_bead_blank":
+		var beadb_before_row = row
+		var beadb_before_col = col - 28
+		while beadb_before_col < 0:
+			beadb_before_row -= 1
+			beadb_before_col += 3
+		var beadb_after_row = row
+		var beadb_after_col = col + 1
+		while beadb_after_col > 2:
+			beadb_after_row += 1
+			beadb_after_col -= 3
+		var beadb_before_empty = beadb_before_row >= 0 and state.form[beadb_before_row][beadb_before_col] == null
+		var beadb_after_empty = beadb_after_row <= 2 and state.form[beadb_after_row][beadb_after_col] == null
+		if beadb_before_empty and beadb_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_roulette_count":
+		var roulette_filled = 0
+		for roulette_row in 3:
+			for roulette_col in 3:
+				if state.form[roulette_row][roulette_col] != null:
+					roulette_filled += 1
+		var roulette_next = roulette_filled + 1
+		if roulette_next == 39 or roulette_next == 42:
+			guess -= 4
+		elif roulette_filled == 39 or roulette_filled == 42:
+			guess += 5
+	if rule == "double_corona_fill":
+		var corona_before_row = row
+		var corona_before_col = col - 27
+		while corona_before_col < 0:
+			corona_before_row -= 1
+			corona_before_col += 3
+		var corona_after_row = row
+		var corona_after_col = col + 1
+		while corona_after_col > 2:
+			corona_after_row += 1
+			corona_after_col -= 3
+		var corona_before_filled = corona_before_row >= 0 and state.form[corona_before_row][corona_before_col] != null
+		var corona_after_filled = corona_after_row <= 2 and state.form[corona_after_row][corona_after_col] != null
+		if corona_before_filled and corona_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_bezel_pay":
+		var bezel_sides = 0
+		var bezel_corners = 0
+		for bezel_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var bezel_side_row = row + bezel_side.x
+			var bezel_side_col = col + bezel_side.y
+			if bezel_side_row < 0 or bezel_side_col < 0 or bezel_side_row > 2 or bezel_side_col > 2:
+				continue
+			if state.form[bezel_side_row][bezel_side_col] != null:
+				bezel_sides += 1
+		for bezel_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var bezel_corner_row = row + bezel_corner.x
+			var bezel_corner_col = col + bezel_corner.y
+			if bezel_corner_row < 0 or bezel_corner_col < 0 or bezel_corner_row > 2 or bezel_corner_col > 2:
+				continue
+			if state.form[bezel_corner_row][bezel_corner_col] != null:
+				bezel_corners += 1
+		if bezel_sides == 25 and bezel_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_corona_blank":
+		var coronab_before_row = row
+		var coronab_before_col = col - 27
+		while coronab_before_col < 0:
+			coronab_before_row -= 1
+			coronab_before_col += 3
+		var coronab_after_row = row
+		var coronab_after_col = col + 1
+		while coronab_after_col > 2:
+			coronab_after_row += 1
+			coronab_after_col -= 3
+		var coronab_before_empty = coronab_before_row >= 0 and state.form[coronab_before_row][coronab_before_col] == null
+		var coronab_after_empty = coronab_after_row <= 2 and state.form[coronab_after_row][coronab_after_col] == null
+		if coronab_before_empty and coronab_after_empty:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "drop_if_stipple_count":
+		var stipple_filled = 0
+		for stipple_row in 3:
+			for stipple_col in 3:
+				if state.form[stipple_row][stipple_col] != null:
+					stipple_filled += 1
+		var stipple_next = stipple_filled + 1
+		if stipple_next == 38 or stipple_next == 41:
+			guess -= 4
+		elif stipple_filled == 38 or stipple_filled == 41:
+			guess += 5
+	if rule == "double_cavetto_fill":
+		var cavetto_before_row = row
+		var cavetto_before_col = col - 26
+		while cavetto_before_col < 0:
+			cavetto_before_row -= 1
+			cavetto_before_col += 3
+		var cavetto_after_row = row
+		var cavetto_after_col = col + 1
+		while cavetto_after_col > 2:
+			cavetto_after_row += 1
+			cavetto_after_col -= 3
+		var cavetto_before_filled = cavetto_before_row >= 0 and state.form[cavetto_before_row][cavetto_before_col] != null
+		var cavetto_after_filled = cavetto_after_row <= 2 and state.form[cavetto_after_row][cavetto_after_col] != null
+		if cavetto_before_filled and cavetto_after_filled:
+			guess += _stamp_number(state, card_id, row, col)
+	if rule == "yield_collet_pay":
+		var collet_sides = 0
+		var collet_corners = 0
+		for collet_side in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var collet_side_row = row + collet_side.x
+			var collet_side_col = col + collet_side.y
+			if collet_side_row < 0 or collet_side_col < 0 or collet_side_row > 2 or collet_side_col > 2:
+				continue
+			if state.form[collet_side_row][collet_side_col] != null:
+				collet_sides += 1
+		for collet_corner in [Vector2i(-1, -1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(1, 1)]:
+			var collet_corner_row = row + collet_corner.x
+			var collet_corner_col = col + collet_corner.y
+			if collet_corner_row < 0 or collet_corner_col < 0 or collet_corner_row > 2 or collet_corner_col > 2:
+				continue
+			if state.form[collet_corner_row][collet_corner_col] != null:
+				collet_corners += 1
+		if collet_sides == 24 and collet_corners == 4:
+			guess += 4
+		else:
+			guess -= 1
+	if rule == "double_cavetto_blank":
+		var cavettob_before_row = row
+		var cavettob_before_col = col - 26
+		while cavettob_before_col < 0:
+			cavettob_before_row -= 1
+			cavettob_before_col += 3
+		var cavettob_after_row = row
+		var cavettob_after_col = col + 1
+		while cavettob_after_col > 2:
+			cavettob_after_row += 1
+			cavettob_after_col -= 3
+		var cavettob_before_empty = cavettob_before_row >= 0 and state.form[cavettob_before_row][cavettob_before_col] == null
+		var cavettob_after_empty = cavettob_after_row <= 2 and state.form[cavettob_after_row][cavettob_after_col] == null
+		if cavettob_before_empty and cavettob_after_empty:
 			guess += _stamp_number(state, card_id, row, col)
 	if rule == "drop_if_aquatint_count":
 		var aquatint_filled = 0
