@@ -29,7 +29,7 @@ func _run() -> void:
 	for index in Puzzles.count():
 		var puzzle: Dictionary = Puzzles.get_puzzle(index)
 		var wing := str(puzzle["wing"])
-		if wing == "West Wing" or wing == "North Wing" or wing == "South Wing" or wing == "Attic Wing" or wing == "Cellar Wing" or wing == "Gallery Wing" or wing == "Court Wing" or wing == "Nave Wing" or wing == "Cloister Wing" or wing == "Porch Wing" or wing == "Oriel Wing" or wing == "Veil Wing" or wing == "Shade Wing" or wing == "Screen Wing" or wing == "Glaze Wing" or wing == "Mica Wing" or wing == "Baize Wing" or wing == "Scrim Wing" or wing == "Gauze Wing" or wing == "Voile Wing" or wing == "Lawn Wing" or wing == "Muslin Wing" or wing == "Cambric Wing" or wing == "Holland Wing" or wing == "Buckram Wing" or wing == "Ticking Wing" or wing == "Denim Wing" or wing == "Canvas Wing" or wing == "Drill Wing" or wing == "Twill Wing" or wing == "Duck Wing" or wing == "Nankeen Wing" or wing == "Jean Wing" or wing == "Linsey Wing" or wing == "Huck Wing" or wing == "Dimity Wing" or wing == "Osnaburg Wing" or wing == "Nainsook Wing":
+		if wing == "West Wing" or wing == "North Wing" or wing == "South Wing" or wing == "Attic Wing" or wing == "Cellar Wing" or wing == "Gallery Wing" or wing == "Court Wing" or wing == "Nave Wing" or wing == "Cloister Wing" or wing == "Porch Wing" or wing == "Oriel Wing" or wing == "Veil Wing" or wing == "Shade Wing" or wing == "Screen Wing" or wing == "Glaze Wing" or wing == "Mica Wing" or wing == "Baize Wing" or wing == "Scrim Wing" or wing == "Gauze Wing" or wing == "Voile Wing" or wing == "Lawn Wing" or wing == "Muslin Wing" or wing == "Cambric Wing" or wing == "Holland Wing" or wing == "Buckram Wing" or wing == "Ticking Wing" or wing == "Denim Wing" or wing == "Canvas Wing" or wing == "Drill Wing" or wing == "Twill Wing" or wing == "Duck Wing" or wing == "Nankeen Wing" or wing == "Jean Wing" or wing == "Linsey Wing" or wing == "Huck Wing" or wing == "Dimity Wing" or wing == "Osnaburg Wing" or wing == "Nainsook Wing" or wing == "Longcloth Wing" or wing == "Organdy Wing" or wing == "Tarlatan Wing" or wing == "Percale Wing" or wing == "Batiste Wing" or wing == "Broadcloth Wing" or wing == "Chambray Wing" or wing == "Seersucker Wing" or wing == "Gingham Wing" or wing == "Shirting Wing" or wing == "Zephyr Wing" or wing == "Poplin Wing" or wing == "Sateen Wing" or wing == "Faille Wing" or wing == "Grosgrain Wing" or wing == "Taffeta Wing" or wing == "Organza Wing" or wing == "Chiffon Wing" or wing == "Georgette Wing" or wing == "Ninon Wing" or wing == "Charmeuse Wing" or wing == "Tulle Wing":
 			_check_undo_restores_exact_state(index)
 	_check_alert_step()
 	_check_west_lit_step_still_loses()
@@ -121,6 +121,50 @@ func _run() -> void:
 	_check_osnaburg_snuffs_are_required()
 	_check_nainsook_rooms()
 	_check_nainsook_snuffs_are_required()
+	_check_longcloth_rooms()
+	_check_longcloth_snuffs_are_required()
+	_check_organdy_rooms()
+	_check_organdy_snuffs_are_required()
+	_check_tarlatan_rooms()
+	_check_tarlatan_snuffs_are_required()
+	_check_percale_rooms()
+	_check_percale_snuffs_are_required()
+	_check_batiste_rooms()
+	_check_batiste_snuffs_are_required()
+	_check_broadcloth_rooms()
+	_check_broadcloth_snuffs_are_required()
+	_check_chambray_rooms()
+	_check_chambray_snuffs_are_required()
+	_check_seersucker_rooms()
+	_check_seersucker_snuffs_are_required()
+	_check_gingham_rooms()
+	_check_gingham_snuffs_are_required()
+	_check_shirting_rooms()
+	_check_shirting_snuffs_are_required()
+	_check_zephyr_rooms()
+	_check_zephyr_snuffs_are_required()
+	_check_poplin_rooms()
+	_check_poplin_snuffs_are_required()
+	_check_sateen_rooms()
+	_check_sateen_snuffs_are_required()
+	_check_faille_rooms()
+	_check_faille_snuffs_are_required()
+	_check_grosgrain_rooms()
+	_check_grosgrain_snuffs_are_required()
+	_check_taffeta_rooms()
+	_check_taffeta_snuffs_are_required()
+	_check_organza_rooms()
+	_check_organza_snuffs_are_required()
+	_check_chiffon_rooms()
+	_check_chiffon_snuffs_are_required()
+	_check_georgette_rooms()
+	_check_georgette_snuffs_are_required()
+	_check_ninon_rooms()
+	_check_ninon_snuffs_are_required()
+	_check_charmeuse_rooms()
+	_check_charmeuse_snuffs_are_required()
+	_check_tulle_rooms()
+	_check_tulle_snuffs_are_required()
 	_check_lawn_snuffs_are_required()
 	_check_puzzle_select_shows_both_wings()
 	print("%d passed, %d failed" % [_passed, _failed])
@@ -128,30 +172,30 @@ func _run() -> void:
 
 func _check_wings() -> void:
 	var wings: Array = Puzzles.wings()
-	_check(Puzzles.count() == 236, "thirty-nine wings together are 236 puzzles")
-	_check(wings.size() == 39, "puzzle select lists thirty-nine wings")
+	_check(Puzzles.count() == 368, "sixty-one wings together are 368 puzzles")
+	_check(wings.size() == 61, "puzzle select lists sixty-one wings")
 	_check(
-		wings.size() == 39 and str(wings[0]["name"]) == "East Wing" and int(wings[0]["count"]) == 8 and int(wings[0]["first"]) == 0,
+		wings.size() == 61 and str(wings[0]["name"]) == "East Wing" and int(wings[0]["count"]) == 8 and int(wings[0]["first"]) == 0,
 		"the east wing still has 8 puzzles"
 	)
 	_check(
-		wings.size() == 39 and str(wings[1]["name"]) == "West Wing" and int(wings[1]["count"]) == 6 and int(wings[1]["first"]) == 8,
+		wings.size() == 61 and str(wings[1]["name"]) == "West Wing" and int(wings[1]["count"]) == 6 and int(wings[1]["first"]) == 8,
 		"the west wing has 6 puzzles"
 	)
 	_check(
-		wings.size() == 39 and str(wings[2]["name"]) == "North Wing" and int(wings[2]["count"]) == 6 and int(wings[2]["first"]) == 14,
+		wings.size() == 61 and str(wings[2]["name"]) == "North Wing" and int(wings[2]["count"]) == 6 and int(wings[2]["first"]) == 14,
 		"the north wing has 6 puzzles"
 	)
 	_check(
-		wings.size() == 39 and str(wings[3]["name"]) == "South Wing" and int(wings[3]["count"]) == 6 and int(wings[3]["first"]) == 20,
+		wings.size() == 61 and str(wings[3]["name"]) == "South Wing" and int(wings[3]["count"]) == 6 and int(wings[3]["first"]) == 20,
 		"the south wing has 6 puzzles"
 	)
 	_check(
-		wings.size() == 39 and str(wings[4]["name"]) == "Attic Wing" and int(wings[4]["count"]) == 6 and int(wings[4]["first"]) == 26,
+		wings.size() == 61 and str(wings[4]["name"]) == "Attic Wing" and int(wings[4]["count"]) == 6 and int(wings[4]["first"]) == 26,
 		"the attic has 6 puzzles"
 	)
 	_check(
-		wings.size() == 39 and str(wings[5]["name"]) == "Cellar Wing" and int(wings[5]["count"]) == 6 and int(wings[5]["first"]) == 32,
+		wings.size() == 61 and str(wings[5]["name"]) == "Cellar Wing" and int(wings[5]["count"]) == 6 and int(wings[5]["first"]) == 32,
 		"the cellar has 6 puzzles"
 	)
 	var south_titles: PackedStringArray = PackedStringArray([
@@ -219,7 +263,7 @@ func _check_wings() -> void:
 			cellar_ok = false
 	_check(cellar_ok, "the cellar is numbered 33 through 38 and each banner names its rule")
 	_check(
-		wings.size() == 39 and str(wings[6]["name"]) == "Gallery Wing" and int(wings[6]["count"]) == 6 and int(wings[6]["first"]) == 38,
+		wings.size() == 61 and str(wings[6]["name"]) == "Gallery Wing" and int(wings[6]["count"]) == 6 and int(wings[6]["first"]) == 38,
 		"the gallery has 6 puzzles"
 	)
 	var gallery_titles: PackedStringArray = PackedStringArray([
@@ -248,7 +292,7 @@ func _check_wings() -> void:
 			gallery_ok = false
 	_check(gallery_ok, "the gallery is numbered 39 through 44 and each banner names its rule")
 	_check(
-		wings.size() == 39 and str(wings[7]["name"]) == "Court Wing" and int(wings[7]["count"]) == 6 and int(wings[7]["first"]) == 44,
+		wings.size() == 61 and str(wings[7]["name"]) == "Court Wing" and int(wings[7]["count"]) == 6 and int(wings[7]["first"]) == 44,
 		"the court has 6 puzzles"
 	)
 	var court_titles: PackedStringArray = PackedStringArray([
@@ -277,7 +321,7 @@ func _check_wings() -> void:
 			court_ok = false
 	_check(court_ok, "the court is numbered 45 through 50 and each banner names its rule")
 	_check(
-		wings.size() == 39 and str(wings[8]["name"]) == "Nave Wing" and int(wings[8]["count"]) == 6 and int(wings[8]["first"]) == 50,
+		wings.size() == 61 and str(wings[8]["name"]) == "Nave Wing" and int(wings[8]["count"]) == 6 and int(wings[8]["first"]) == 50,
 		"the nave has 6 puzzles"
 	)
 	var nave_titles: PackedStringArray = PackedStringArray([
@@ -310,7 +354,7 @@ func _check_wings() -> void:
 	var first_bell: Dictionary = Puzzles.get_puzzle(50)
 	_check(str(first_bell["lesson"]).count(".") == 1, "room 51 states the bell rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[9]["name"]) == "Cloister Wing" and int(wings[9]["count"]) == 6 and int(wings[9]["first"]) == 56,
+		wings.size() == 61 and str(wings[9]["name"]) == "Cloister Wing" and int(wings[9]["count"]) == 6 and int(wings[9]["first"]) == 56,
 		"the cloister has 6 puzzles"
 	)
 	var cloister_titles: PackedStringArray = PackedStringArray([
@@ -343,7 +387,7 @@ func _check_wings() -> void:
 	var first_grate: Dictionary = Puzzles.get_puzzle(56)
 	_check(str(first_grate["lesson"]).count(".") == 1, "room 57 states the grate rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[10]["name"]) == "Porch Wing" and int(wings[10]["count"]) == 6 and int(wings[10]["first"]) == 62,
+		wings.size() == 61 and str(wings[10]["name"]) == "Porch Wing" and int(wings[10]["count"]) == 6 and int(wings[10]["first"]) == 62,
 		"the porch has 6 puzzles"
 	)
 	var porch_titles: PackedStringArray = PackedStringArray([
@@ -376,7 +420,7 @@ func _check_wings() -> void:
 	var first_sill: Dictionary = Puzzles.get_puzzle(62)
 	_check(str(first_sill["lesson"]).count(".") == 1, "room 63 states the sill rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[11]["name"]) == "Oriel Wing" and int(wings[11]["count"]) == 6 and int(wings[11]["first"]) == 68,
+		wings.size() == 61 and str(wings[11]["name"]) == "Oriel Wing" and int(wings[11]["count"]) == 6 and int(wings[11]["first"]) == 68,
 		"the oriel has 6 puzzles"
 	)
 	var oriel_titles: PackedStringArray = PackedStringArray([
@@ -409,7 +453,7 @@ func _check_wings() -> void:
 	var first_pane: Dictionary = Puzzles.get_puzzle(68)
 	_check(str(first_pane["lesson"]).count(".") == 1, "room 69 states the pane rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[12]["name"]) == "Veil Wing" and int(wings[12]["count"]) == 6 and int(wings[12]["first"]) == 74,
+		wings.size() == 61 and str(wings[12]["name"]) == "Veil Wing" and int(wings[12]["count"]) == 6 and int(wings[12]["first"]) == 74,
 		"the veil has 6 puzzles"
 	)
 	var veil_titles: PackedStringArray = PackedStringArray([
@@ -442,7 +486,7 @@ func _check_wings() -> void:
 	var first_cloth: Dictionary = Puzzles.get_puzzle(74)
 	_check(str(first_cloth["lesson"]).count(".") == 1, "room 75 states the curtain rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[13]["name"]) == "Shade Wing" and int(wings[13]["count"]) == 6 and int(wings[13]["first"]) == 80,
+		wings.size() == 61 and str(wings[13]["name"]) == "Shade Wing" and int(wings[13]["count"]) == 6 and int(wings[13]["first"]) == 80,
 		"the shade has 6 puzzles"
 	)
 	var shade_titles: PackedStringArray = PackedStringArray([
@@ -475,7 +519,7 @@ func _check_wings() -> void:
 	var first_shade: Dictionary = Puzzles.get_puzzle(80)
 	_check(str(first_shade["lesson"]).count(".") == 1, "room 81 states the shade rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[14]["name"]) == "Screen Wing" and int(wings[14]["count"]) == 6 and int(wings[14]["first"]) == 86,
+		wings.size() == 61 and str(wings[14]["name"]) == "Screen Wing" and int(wings[14]["count"]) == 6 and int(wings[14]["first"]) == 86,
 		"the screen has 6 puzzles"
 	)
 	var screen_titles: PackedStringArray = PackedStringArray([
@@ -508,7 +552,7 @@ func _check_wings() -> void:
 	var first_screen: Dictionary = Puzzles.get_puzzle(86)
 	_check(str(first_screen["lesson"]).count(".") == 1, "room 87 states the screen rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[15]["name"]) == "Glaze Wing" and int(wings[15]["count"]) == 6 and int(wings[15]["first"]) == 92,
+		wings.size() == 61 and str(wings[15]["name"]) == "Glaze Wing" and int(wings[15]["count"]) == 6 and int(wings[15]["first"]) == 92,
 		"the glaze has 6 puzzles"
 	)
 	var glaze_titles: PackedStringArray = PackedStringArray([
@@ -541,7 +585,7 @@ func _check_wings() -> void:
 	var first_glaze: Dictionary = Puzzles.get_puzzle(92)
 	_check(str(first_glaze["lesson"]).count(".") == 1, "room 93 states the glaze rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[16]["name"]) == "Mica Wing" and int(wings[16]["count"]) == 6 and int(wings[16]["first"]) == 98,
+		wings.size() == 61 and str(wings[16]["name"]) == "Mica Wing" and int(wings[16]["count"]) == 6 and int(wings[16]["first"]) == 98,
 		"the mica has 6 puzzles"
 	)
 	var mica_titles: PackedStringArray = PackedStringArray([
@@ -574,7 +618,7 @@ func _check_wings() -> void:
 	var first_mica: Dictionary = Puzzles.get_puzzle(98)
 	_check(str(first_mica["lesson"]).count(".") == 1, "room 99 states the mica rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[17]["name"]) == "Baize Wing" and int(wings[17]["count"]) == 6 and int(wings[17]["first"]) == 104,
+		wings.size() == 61 and str(wings[17]["name"]) == "Baize Wing" and int(wings[17]["count"]) == 6 and int(wings[17]["first"]) == 104,
 		"the baize has 6 puzzles"
 	)
 	var baize_titles: PackedStringArray = PackedStringArray([
@@ -607,7 +651,7 @@ func _check_wings() -> void:
 	var first_baize: Dictionary = Puzzles.get_puzzle(104)
 	_check(str(first_baize["lesson"]).count(".") == 1, "room 105 states the baize rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[18]["name"]) == "Scrim Wing" and int(wings[18]["count"]) == 6 and int(wings[18]["first"]) == 110,
+		wings.size() == 61 and str(wings[18]["name"]) == "Scrim Wing" and int(wings[18]["count"]) == 6 and int(wings[18]["first"]) == 110,
 		"the scrim has 6 puzzles"
 	)
 	var scrim_titles: PackedStringArray = PackedStringArray([
@@ -640,7 +684,7 @@ func _check_wings() -> void:
 	var first_scrim: Dictionary = Puzzles.get_puzzle(110)
 	_check(str(first_scrim["lesson"]).count(".") == 1, "room 111 states the scrim rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[19]["name"]) == "Gauze Wing" and int(wings[19]["count"]) == 6 and int(wings[19]["first"]) == 116,
+		wings.size() == 61 and str(wings[19]["name"]) == "Gauze Wing" and int(wings[19]["count"]) == 6 and int(wings[19]["first"]) == 116,
 		"the gauze has 6 puzzles"
 	)
 	var gauze_titles: PackedStringArray = PackedStringArray([
@@ -673,7 +717,7 @@ func _check_wings() -> void:
 	var first_gauze: Dictionary = Puzzles.get_puzzle(116)
 	_check(str(first_gauze["lesson"]).count(".") == 1, "room 117 states the gauze rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[20]["name"]) == "Voile Wing" and int(wings[20]["count"]) == 6 and int(wings[20]["first"]) == 122,
+		wings.size() == 61 and str(wings[20]["name"]) == "Voile Wing" and int(wings[20]["count"]) == 6 and int(wings[20]["first"]) == 122,
 		"the voile has 6 puzzles"
 	)
 	var voile_titles: PackedStringArray = PackedStringArray([
@@ -706,7 +750,7 @@ func _check_wings() -> void:
 	var first_voile: Dictionary = Puzzles.get_puzzle(122)
 	_check(str(first_voile["lesson"]).count(".") == 1, "room 123 states the voile rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[21]["name"]) == "Lawn Wing" and int(wings[21]["count"]) == 6 and int(wings[21]["first"]) == 128,
+		wings.size() == 61 and str(wings[21]["name"]) == "Lawn Wing" and int(wings[21]["count"]) == 6 and int(wings[21]["first"]) == 128,
 		"the lawn has 6 puzzles"
 	)
 	var lawn_titles: PackedStringArray = PackedStringArray([
@@ -739,7 +783,7 @@ func _check_wings() -> void:
 	var first_lawn: Dictionary = Puzzles.get_puzzle(128)
 	_check(str(first_lawn["lesson"]).count(".") == 1, "room 129 states the lawn rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[22]["name"]) == "Muslin Wing" and int(wings[22]["count"]) == 6 and int(wings[22]["first"]) == 134,
+		wings.size() == 61 and str(wings[22]["name"]) == "Muslin Wing" and int(wings[22]["count"]) == 6 and int(wings[22]["first"]) == 134,
 		"the muslin has 6 puzzles"
 	)
 	var muslin_titles: PackedStringArray = PackedStringArray([
@@ -772,7 +816,7 @@ func _check_wings() -> void:
 	var first_muslin: Dictionary = Puzzles.get_puzzle(134)
 	_check(str(first_muslin["lesson"]).count(".") == 1, "room 135 states the muslin rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[23]["name"]) == "Cambric Wing" and int(wings[23]["count"]) == 6 and int(wings[23]["first"]) == 140,
+		wings.size() == 61 and str(wings[23]["name"]) == "Cambric Wing" and int(wings[23]["count"]) == 6 and int(wings[23]["first"]) == 140,
 		"the cambric has 6 puzzles"
 	)
 	var cambric_titles: PackedStringArray = PackedStringArray([
@@ -805,7 +849,7 @@ func _check_wings() -> void:
 	var first_cambric: Dictionary = Puzzles.get_puzzle(140)
 	_check(str(first_cambric["lesson"]).count(".") == 1, "room 141 states the cambric rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[24]["name"]) == "Holland Wing" and int(wings[24]["count"]) == 6 and int(wings[24]["first"]) == 146,
+		wings.size() == 61 and str(wings[24]["name"]) == "Holland Wing" and int(wings[24]["count"]) == 6 and int(wings[24]["first"]) == 146,
 		"the holland has 6 puzzles"
 	)
 	var holland_titles: PackedStringArray = PackedStringArray([
@@ -838,7 +882,7 @@ func _check_wings() -> void:
 	var first_holland: Dictionary = Puzzles.get_puzzle(146)
 	_check(str(first_holland["lesson"]).count(".") == 1, "room 147 states the holland rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[25]["name"]) == "Buckram Wing" and int(wings[25]["count"]) == 6 and int(wings[25]["first"]) == 152,
+		wings.size() == 61 and str(wings[25]["name"]) == "Buckram Wing" and int(wings[25]["count"]) == 6 and int(wings[25]["first"]) == 152,
 		"the buckram has 6 puzzles"
 	)
 	var buckram_titles: PackedStringArray = PackedStringArray([
@@ -871,7 +915,7 @@ func _check_wings() -> void:
 	var first_buckram: Dictionary = Puzzles.get_puzzle(152)
 	_check(str(first_buckram["lesson"]).count(".") == 1, "room 153 states the buckram rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[26]["name"]) == "Ticking Wing" and int(wings[26]["count"]) == 6 and int(wings[26]["first"]) == 158,
+		wings.size() == 61 and str(wings[26]["name"]) == "Ticking Wing" and int(wings[26]["count"]) == 6 and int(wings[26]["first"]) == 158,
 		"the ticking has 6 puzzles"
 	)
 	var ticking_titles: PackedStringArray = PackedStringArray([
@@ -904,7 +948,7 @@ func _check_wings() -> void:
 	var first_ticking: Dictionary = Puzzles.get_puzzle(158)
 	_check(str(first_ticking["lesson"]).count(".") == 1, "room 159 states the ticking rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[27]["name"]) == "Denim Wing" and int(wings[27]["count"]) == 6 and int(wings[27]["first"]) == 164,
+		wings.size() == 61 and str(wings[27]["name"]) == "Denim Wing" and int(wings[27]["count"]) == 6 and int(wings[27]["first"]) == 164,
 		"the denim has 6 puzzles"
 	)
 	var denim_titles: PackedStringArray = PackedStringArray([
@@ -937,7 +981,7 @@ func _check_wings() -> void:
 	var first_denim: Dictionary = Puzzles.get_puzzle(164)
 	_check(str(first_denim["lesson"]).count(".") == 1, "room 165 states the denim rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[28]["name"]) == "Canvas Wing" and int(wings[28]["count"]) == 6 and int(wings[28]["first"]) == 170,
+		wings.size() == 61 and str(wings[28]["name"]) == "Canvas Wing" and int(wings[28]["count"]) == 6 and int(wings[28]["first"]) == 170,
 		"the canvas has 6 puzzles"
 	)
 	var canvas_titles: PackedStringArray = PackedStringArray([
@@ -970,7 +1014,7 @@ func _check_wings() -> void:
 	var first_canvas: Dictionary = Puzzles.get_puzzle(170)
 	_check(str(first_canvas["lesson"]).count(".") == 1, "room 171 states the canvas rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[29]["name"]) == "Drill Wing" and int(wings[29]["count"]) == 6 and int(wings[29]["first"]) == 176,
+		wings.size() == 61 and str(wings[29]["name"]) == "Drill Wing" and int(wings[29]["count"]) == 6 and int(wings[29]["first"]) == 176,
 		"the drill has 6 puzzles"
 	)
 	var drill_titles: PackedStringArray = PackedStringArray([
@@ -1003,7 +1047,7 @@ func _check_wings() -> void:
 	var first_drill: Dictionary = Puzzles.get_puzzle(176)
 	_check(str(first_drill["lesson"]).count(".") == 1, "room 177 states the drill rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[30]["name"]) == "Twill Wing" and int(wings[30]["count"]) == 6 and int(wings[30]["first"]) == 182,
+		wings.size() == 61 and str(wings[30]["name"]) == "Twill Wing" and int(wings[30]["count"]) == 6 and int(wings[30]["first"]) == 182,
 		"the twill has 6 puzzles"
 	)
 	var twill_titles: PackedStringArray = PackedStringArray([
@@ -1036,7 +1080,7 @@ func _check_wings() -> void:
 	var first_twill: Dictionary = Puzzles.get_puzzle(182)
 	_check(str(first_twill["lesson"]).count(".") == 1, "room 183 states the twill rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[31]["name"]) == "Duck Wing" and int(wings[31]["count"]) == 6 and int(wings[31]["first"]) == 188,
+		wings.size() == 61 and str(wings[31]["name"]) == "Duck Wing" and int(wings[31]["count"]) == 6 and int(wings[31]["first"]) == 188,
 		"the duck has 6 puzzles"
 	)
 	var duck_titles: PackedStringArray = PackedStringArray([
@@ -1069,7 +1113,7 @@ func _check_wings() -> void:
 	var first_duck: Dictionary = Puzzles.get_puzzle(188)
 	_check(str(first_duck["lesson"]).count(".") == 1, "room 189 states the duck rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[32]["name"]) == "Nankeen Wing" and int(wings[32]["count"]) == 6 and int(wings[32]["first"]) == 194,
+		wings.size() == 61 and str(wings[32]["name"]) == "Nankeen Wing" and int(wings[32]["count"]) == 6 and int(wings[32]["first"]) == 194,
 		"the nankeen has 6 puzzles"
 	)
 	var nankeen_titles: PackedStringArray = PackedStringArray([
@@ -1102,7 +1146,7 @@ func _check_wings() -> void:
 	var first_nankeen: Dictionary = Puzzles.get_puzzle(194)
 	_check(str(first_nankeen["lesson"]).count(".") == 1, "room 195 states the nankeen rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[33]["name"]) == "Jean Wing" and int(wings[33]["count"]) == 6 and int(wings[33]["first"]) == 200,
+		wings.size() == 61 and str(wings[33]["name"]) == "Jean Wing" and int(wings[33]["count"]) == 6 and int(wings[33]["first"]) == 200,
 		"the jean has 6 puzzles"
 	)
 	var jean_titles: PackedStringArray = PackedStringArray([
@@ -1135,7 +1179,7 @@ func _check_wings() -> void:
 	var first_jean: Dictionary = Puzzles.get_puzzle(200)
 	_check(str(first_jean["lesson"]).count(".") == 1, "room 201 states the jean rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[34]["name"]) == "Linsey Wing" and int(wings[34]["count"]) == 6 and int(wings[34]["first"]) == 206,
+		wings.size() == 61 and str(wings[34]["name"]) == "Linsey Wing" and int(wings[34]["count"]) == 6 and int(wings[34]["first"]) == 206,
 		"the linsey has 6 puzzles"
 	)
 	var linsey_titles: PackedStringArray = PackedStringArray([
@@ -1168,7 +1212,7 @@ func _check_wings() -> void:
 	var first_linsey: Dictionary = Puzzles.get_puzzle(206)
 	_check(str(first_linsey["lesson"]).count(".") == 1, "room 207 states the linsey rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[35]["name"]) == "Huck Wing" and int(wings[35]["count"]) == 6 and int(wings[35]["first"]) == 212,
+		wings.size() == 61 and str(wings[35]["name"]) == "Huck Wing" and int(wings[35]["count"]) == 6 and int(wings[35]["first"]) == 212,
 		"the huck has 6 puzzles"
 	)
 	var huck_titles: PackedStringArray = PackedStringArray([
@@ -1201,7 +1245,7 @@ func _check_wings() -> void:
 	var first_huck: Dictionary = Puzzles.get_puzzle(212)
 	_check(str(first_huck["lesson"]).count(".") == 1, "room 213 states the huck rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[36]["name"]) == "Dimity Wing" and int(wings[36]["count"]) == 6 and int(wings[36]["first"]) == 218,
+		wings.size() == 61 and str(wings[36]["name"]) == "Dimity Wing" and int(wings[36]["count"]) == 6 and int(wings[36]["first"]) == 218,
 		"the dimity has 6 puzzles"
 	)
 	var dimity_titles: PackedStringArray = PackedStringArray([
@@ -1236,7 +1280,7 @@ func _check_wings() -> void:
 
 
 	_check(
-		wings.size() == 39 and str(wings[37]["name"]) == "Osnaburg Wing" and int(wings[37]["count"]) == 6 and int(wings[37]["first"]) == 224,
+		wings.size() == 61 and str(wings[37]["name"]) == "Osnaburg Wing" and int(wings[37]["count"]) == 6 and int(wings[37]["first"]) == 224,
 		"the osnaburg has 6 puzzles"
 	)
 	var osnaburg_titles: PackedStringArray = PackedStringArray([
@@ -1269,7 +1313,7 @@ func _check_wings() -> void:
 	var first_osnaburg: Dictionary = Puzzles.get_puzzle(224)
 	_check(str(first_osnaburg["lesson"]).count(".") == 1, "room 225 states the osnaburg rule in one sentence")
 	_check(
-		wings.size() == 39 and str(wings[38]["name"]) == "Nainsook Wing" and int(wings[38]["count"]) == 6 and int(wings[38]["first"]) == 230,
+		wings.size() == 61 and str(wings[38]["name"]) == "Nainsook Wing" and int(wings[38]["count"]) == 6 and int(wings[38]["first"]) == 230,
 		"the nainsook has 6 puzzles"
 	)
 	var nainsook_titles: PackedStringArray = PackedStringArray([
@@ -1301,6 +1345,732 @@ func _check_wings() -> void:
 	_check(nainsook_listed, "the nainsook is numbered 231 through 236 and each banner names its rule")
 	var first_nainsook: Dictionary = Puzzles.get_puzzle(230)
 	_check(str(first_nainsook["lesson"]).count(".") == 1, "room 231 states the nainsook rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[39]["name"]) == "Longcloth Wing" and int(wings[39]["count"]) == 6 and int(wings[39]["first"]) == 236,
+		"the longcloth has 6 puzzles"
+	)
+	var longcloth_titles: PackedStringArray = PackedStringArray([
+		"The Dark Longcloth",
+		"The Hidden Longcloth",
+		"The Passed Warp",
+		"The Open Longcloth",
+		"The Held Step",
+		"The Last Longcloth",
+	])
+	var longcloth_rules: PackedStringArray = PackedStringArray([
+		"the longcloth starts dark",
+		"the guard does not see a lit tile through the dark longcloth",
+		"a second lamp's light passes through the dark longcloth",
+		"a guard can enter the dark longcloth",
+		"the early step onto the dark longcloth fails and the longcloth stays dark",
+		"the leaving step fails and the longcloth lights",
+	])
+	var longcloth_listed := true
+	for i in longcloth_titles.size():
+		var longcloth_room: Dictionary = Puzzles.get_puzzle(236 + i)
+		var longcloth_lesson := str(longcloth_room["lesson"])
+		if str(longcloth_room["title"]) != longcloth_titles[i] or str(longcloth_room["wing"]) != "Longcloth Wing" or int(longcloth_room["wing_number"]) != i + 1 or int(longcloth_room["number"]) != 237 + i:
+			longcloth_listed = false
+		if not longcloth_lesson.begins_with("This room is about the rule that ") or not longcloth_lesson.contains(longcloth_rules[i]):
+			longcloth_listed = false
+		if i == 0 and longcloth_lesson.count(".") != 1:
+			longcloth_listed = false
+	_check(longcloth_listed, "the longcloth is numbered 237 through 242 and each banner names its rule")
+	var first_longcloth: Dictionary = Puzzles.get_puzzle(236)
+	_check(str(first_longcloth["lesson"]).count(".") == 1, "room 237 states the longcloth rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[40]["name"]) == "Organdy Wing" and int(wings[40]["count"]) == 6 and int(wings[40]["first"]) == 242,
+		"the organdy has 6 puzzles"
+	)
+	var organdy_titles: PackedStringArray = PackedStringArray([
+		"The Dark Organdy",
+		"The Hidden Organdy",
+		"The Passed Sheer",
+		"The Open Organdy",
+		"The Crisp Step",
+		"The Last Organdy",
+	])
+	var organdy_rules: PackedStringArray = PackedStringArray([
+		"the organdy starts dark",
+		"the guard does not see a lit tile through the dark organdy",
+		"a second lamp's light passes through the dark organdy",
+		"a guard can enter the dark organdy",
+		"the early step onto the dark organdy succeeds and the organdy stays dark",
+		"the leaving step fails and the organdy lights",
+	])
+	var organdy_listed := true
+	for i in organdy_titles.size():
+		var organdy_room: Dictionary = Puzzles.get_puzzle(242 + i)
+		var organdy_lesson := str(organdy_room["lesson"])
+		if str(organdy_room["title"]) != organdy_titles[i] or str(organdy_room["wing"]) != "Organdy Wing" or int(organdy_room["wing_number"]) != i + 1 or int(organdy_room["number"]) != 243 + i:
+			organdy_listed = false
+		if not organdy_lesson.begins_with("This room is about the rule that ") or not organdy_lesson.contains(organdy_rules[i]):
+			organdy_listed = false
+		if i == 0 and organdy_lesson.count(".") != 1:
+			organdy_listed = false
+	_check(organdy_listed, "the organdy is numbered 243 through 248 and each banner names its rule")
+	var first_organdy: Dictionary = Puzzles.get_puzzle(242)
+	_check(str(first_organdy["lesson"]).count(".") == 1, "room 243 states the organdy rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[41]["name"]) == "Tarlatan Wing" and int(wings[41]["count"]) == 6 and int(wings[41]["first"]) == 248,
+		"the tarlatan has 6 puzzles"
+	)
+	var tarlatan_titles: PackedStringArray = PackedStringArray([
+		"The Dark Tarlatan",
+		"The Hidden Tarlatan",
+		"The Passed Starch",
+		"The Open Tarlatan",
+		"The Stiff Step",
+		"The Last Tarlatan",
+	])
+	var tarlatan_rules: PackedStringArray = PackedStringArray([
+		"the tarlatan starts dark",
+		"the guard does not see a lit tile through the dark tarlatan",
+		"a second lamp's light passes through the dark tarlatan",
+		"a guard can enter the dark tarlatan",
+		"the early step onto the dark tarlatan succeeds and the tarlatan lights",
+		"the leaving step fails and the tarlatan goes dark",
+	])
+	var tarlatan_listed := true
+	for i in tarlatan_titles.size():
+		var tarlatan_room: Dictionary = Puzzles.get_puzzle(248 + i)
+		var tarlatan_lesson := str(tarlatan_room["lesson"])
+		if str(tarlatan_room["title"]) != tarlatan_titles[i] or str(tarlatan_room["wing"]) != "Tarlatan Wing" or int(tarlatan_room["wing_number"]) != i + 1 or int(tarlatan_room["number"]) != 249 + i:
+			tarlatan_listed = false
+		if not tarlatan_lesson.begins_with("This room is about the rule that ") or not tarlatan_lesson.contains(tarlatan_rules[i]):
+			tarlatan_listed = false
+		if i == 0 and tarlatan_lesson.count(".") != 1:
+			tarlatan_listed = false
+	_check(tarlatan_listed, "the tarlatan is numbered 249 through 254 and each banner names its rule")
+	var first_tarlatan: Dictionary = Puzzles.get_puzzle(248)
+	_check(str(first_tarlatan["lesson"]).count(".") == 1, "room 249 states the tarlatan rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[42]["name"]) == "Percale Wing" and int(wings[42]["count"]) == 6 and int(wings[42]["first"]) == 254,
+		"the percale has 6 puzzles"
+	)
+	var percale_titles: PackedStringArray = PackedStringArray([
+		"The Dark Percale",
+		"The Hidden Percale",
+		"The Passed Sheen",
+		"The Open Percale",
+		"The Refused Step",
+		"The Last Percale",
+	])
+	var percale_rules: PackedStringArray = PackedStringArray([
+		"the percale starts dark",
+		"the guard does not see a lit tile through the dark percale",
+		"a second lamp's light passes through the dark percale",
+		"a guard can enter the dark percale",
+		"the early step onto the dark percale fails and the percale stays dark",
+		"the leaving step succeeds and the percale lights",
+	])
+	var percale_listed := true
+	for i in percale_titles.size():
+		var percale_room: Dictionary = Puzzles.get_puzzle(254 + i)
+		var percale_lesson := str(percale_room["lesson"])
+		if str(percale_room["title"]) != percale_titles[i] or str(percale_room["wing"]) != "Percale Wing" or int(percale_room["wing_number"]) != i + 1 or int(percale_room["number"]) != 255 + i:
+			percale_listed = false
+		if not percale_lesson.begins_with("This room is about the rule that ") or not percale_lesson.contains(percale_rules[i]):
+			percale_listed = false
+		if i == 0 and percale_lesson.count(".") != 1:
+			percale_listed = false
+	_check(percale_listed, "the percale is numbered 255 through 260 and each banner names its rule")
+	var first_percale: Dictionary = Puzzles.get_puzzle(254)
+	_check(str(first_percale["lesson"]).count(".") == 1, "room 255 states the percale rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[43]["name"]) == "Batiste Wing" and int(wings[43]["count"]) == 6 and int(wings[43]["first"]) == 260,
+		"the batiste has 6 puzzles"
+	)
+	var batiste_titles: PackedStringArray = PackedStringArray([
+		"The Dark Batiste",
+		"The Hidden Batiste",
+		"The Passed Gloss",
+		"The Open Batiste",
+		"The Flash Step",
+		"The Last Batiste",
+	])
+	var batiste_rules: PackedStringArray = PackedStringArray([
+		"the batiste starts dark",
+		"the guard does not see a lit tile through the dark batiste",
+		"a second lamp's light passes through the dark batiste",
+		"a guard can enter the dark batiste",
+		"the early step onto the dark batiste fails and the batiste lights",
+		"the leaving step fails and the batiste goes dark",
+	])
+	var batiste_listed := true
+	for i in batiste_titles.size():
+		var batiste_room: Dictionary = Puzzles.get_puzzle(260 + i)
+		var batiste_lesson := str(batiste_room["lesson"])
+		if str(batiste_room["title"]) != batiste_titles[i] or str(batiste_room["wing"]) != "Batiste Wing" or int(batiste_room["wing_number"]) != i + 1 or int(batiste_room["number"]) != 261 + i:
+			batiste_listed = false
+		if not batiste_lesson.begins_with("This room is about the rule that ") or not batiste_lesson.contains(batiste_rules[i]):
+			batiste_listed = false
+		if i == 0 and batiste_lesson.count(".") != 1:
+			batiste_listed = false
+	_check(batiste_listed, "the batiste is numbered 261 through 266 and each banner names its rule")
+	var first_batiste: Dictionary = Puzzles.get_puzzle(260)
+	_check(str(first_batiste["lesson"]).count(".") == 1, "room 261 states the batiste rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[44]["name"]) == "Broadcloth Wing" and int(wings[44]["count"]) == 6 and int(wings[44]["first"]) == 266,
+		"the broadcloth has 6 puzzles"
+	)
+	var broadcloth_titles: PackedStringArray = PackedStringArray([
+		"The Dark Broadcloth",
+		"The Hidden Broadcloth",
+		"The Passed Grain",
+		"The Open Broadcloth",
+		"The Firm Step",
+		"The Last Broadcloth",
+	])
+	var broadcloth_rules: PackedStringArray = PackedStringArray([
+		"the broadcloth starts dark",
+		"the guard does not see a lit tile through the dark broadcloth",
+		"a second lamp's light passes through the dark broadcloth",
+		"a guard can enter the dark broadcloth",
+		"the early step onto the dark broadcloth fails and the broadcloth lights",
+		"the leaving step fails and the broadcloth lights",
+	])
+	var broadcloth_listed := true
+	for i in broadcloth_titles.size():
+		var broadcloth_room: Dictionary = Puzzles.get_puzzle(266 + i)
+		var broadcloth_lesson := str(broadcloth_room["lesson"])
+		if str(broadcloth_room["title"]) != broadcloth_titles[i] or str(broadcloth_room["wing"]) != "Broadcloth Wing" or int(broadcloth_room["wing_number"]) != i + 1 or int(broadcloth_room["number"]) != 267 + i:
+			broadcloth_listed = false
+		if not broadcloth_lesson.begins_with("This room is about the rule that ") or not broadcloth_lesson.contains(broadcloth_rules[i]):
+			broadcloth_listed = false
+		if i == 0 and broadcloth_lesson.count(".") != 1:
+			broadcloth_listed = false
+	_check(broadcloth_listed, "the broadcloth is numbered 267 through 272 and each banner names its rule")
+	var first_broadcloth: Dictionary = Puzzles.get_puzzle(266)
+	_check(str(first_broadcloth["lesson"]).count(".") == 1, "room 267 states the broadcloth rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[45]["name"]) == "Chambray Wing" and int(wings[45]["count"]) == 6 and int(wings[45]["first"]) == 272,
+		"the chambray has 6 puzzles"
+	)
+	var chambray_titles: PackedStringArray = PackedStringArray([
+		"The Dark Chambray",
+		"The Hidden Chambray",
+		"The Passed Check",
+		"The Open Chambray",
+		"The Crossed Step",
+		"The Last Chambray",
+	])
+	var chambray_rules: PackedStringArray = PackedStringArray([
+		"the chambray starts dark",
+		"the guard does not see a lit tile through the dark chambray",
+		"a second lamp's light passes through the dark chambray",
+		"a guard can enter the dark chambray",
+		"the early step onto the dark chambray fails and the chambray lights",
+		"the leaving step succeeds and the chambray goes dark",
+	])
+	var chambray_listed := true
+	for i in chambray_titles.size():
+		var chambray_room: Dictionary = Puzzles.get_puzzle(272 + i)
+		var chambray_lesson := str(chambray_room["lesson"])
+		if str(chambray_room["title"]) != chambray_titles[i] or str(chambray_room["wing"]) != "Chambray Wing" or int(chambray_room["wing_number"]) != i + 1 or int(chambray_room["number"]) != 273 + i:
+			chambray_listed = false
+		if not chambray_lesson.begins_with("This room is about the rule that ") or not chambray_lesson.contains(chambray_rules[i]):
+			chambray_listed = false
+		if i == 0 and chambray_lesson.count(".") != 1:
+			chambray_listed = false
+	_check(chambray_listed, "the chambray is numbered 273 through 278 and each banner names its rule")
+	var first_chambray: Dictionary = Puzzles.get_puzzle(272)
+	_check(str(first_chambray["lesson"]).count(".") == 1, "room 273 states the chambray rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[46]["name"]) == "Seersucker Wing" and int(wings[46]["count"]) == 6 and int(wings[46]["first"]) == 278,
+		"the seersucker has 6 puzzles"
+	)
+	var seersucker_titles: PackedStringArray = PackedStringArray([
+		"The Dark Seersucker",
+		"The Hidden Seersucker",
+		"The Passed Pucker",
+		"The Open Seersucker",
+		"The Puckered Step",
+		"The Last Seersucker",
+	])
+	var seersucker_rules: PackedStringArray = PackedStringArray([
+		"the seersucker starts dark",
+		"the guard does not see a lit tile through the dark seersucker",
+		"a second lamp's light passes through the dark seersucker",
+		"a guard can enter the dark seersucker",
+		"the early step onto the dark seersucker fails and the seersucker lights",
+		"the leaving step succeeds and the seersucker lights",
+	])
+	var seersucker_listed := true
+	for i in seersucker_titles.size():
+		var seersucker_room: Dictionary = Puzzles.get_puzzle(278 + i)
+		var seersucker_lesson := str(seersucker_room["lesson"])
+		if str(seersucker_room["title"]) != seersucker_titles[i] or str(seersucker_room["wing"]) != "Seersucker Wing" or int(seersucker_room["wing_number"]) != i + 1 or int(seersucker_room["number"]) != 279 + i:
+			seersucker_listed = false
+		if not seersucker_lesson.begins_with("This room is about the rule that ") or not seersucker_lesson.contains(seersucker_rules[i]):
+			seersucker_listed = false
+		if i == 0 and seersucker_lesson.count(".") != 1:
+			seersucker_listed = false
+	_check(seersucker_listed, "the seersucker is numbered 279 through 284 and each banner names its rule")
+	var first_seersucker: Dictionary = Puzzles.get_puzzle(278)
+	_check(str(first_seersucker["lesson"]).count(".") == 1, "room 279 states the seersucker rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[47]["name"]) == "Gingham Wing" and int(wings[47]["count"]) == 6 and int(wings[47]["first"]) == 284,
+		"the gingham has 6 puzzles"
+	)
+	var gingham_titles: PackedStringArray = PackedStringArray([
+		"The Dark Gingham",
+		"The Hidden Gingham",
+		"The Passed Square",
+		"The Open Gingham",
+		"The Checked Step",
+		"The Last Gingham",
+	])
+	var gingham_rules: PackedStringArray = PackedStringArray([
+		"the gingham starts dark",
+		"the guard does not see a lit tile through the dark gingham",
+		"a second lamp's light passes through the dark gingham",
+		"a guard can enter the dark gingham",
+		"the early step onto the dark gingham succeeds and the gingham stays dark",
+		"the leaving step succeeds and the gingham lights",
+	])
+	var gingham_listed := true
+	for i in gingham_titles.size():
+		var gingham_room: Dictionary = Puzzles.get_puzzle(284 + i)
+		var gingham_lesson := str(gingham_room["lesson"])
+		if str(gingham_room["title"]) != gingham_titles[i] or str(gingham_room["wing"]) != "Gingham Wing" or int(gingham_room["wing_number"]) != i + 1 or int(gingham_room["number"]) != 285 + i:
+			gingham_listed = false
+		if not gingham_lesson.begins_with("This room is about the rule that ") or not gingham_lesson.contains(gingham_rules[i]):
+			gingham_listed = false
+		if i == 0 and gingham_lesson.count(".") != 1:
+			gingham_listed = false
+	_check(gingham_listed, "the gingham is numbered 285 through 290 and each banner names its rule")
+	var first_gingham: Dictionary = Puzzles.get_puzzle(284)
+	_check(str(first_gingham["lesson"]).count(".") == 1, "room 285 states the gingham rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[48]["name"]) == "Shirting Wing" and int(wings[48]["count"]) == 6 and int(wings[48]["first"]) == 290,
+		"the shirting has 6 puzzles"
+	)
+	var shirting_titles: PackedStringArray = PackedStringArray([
+		"The Dark Shirting",
+		"The Hidden Shirting",
+		"The Passed Selvage",
+		"The Open Shirting",
+		"The Woven Step",
+		"The Last Shirting",
+	])
+	var shirting_rules: PackedStringArray = PackedStringArray([
+		"the shirting starts dark",
+		"the guard does not see a lit tile through the dark shirting",
+		"a second lamp's light passes through the dark shirting",
+		"a guard can enter the dark shirting",
+		"the early step onto the dark shirting succeeds and the shirting lights",
+		"the leaving step succeeds and the shirting lights",
+	])
+	var shirting_listed := true
+	for i in shirting_titles.size():
+		var shirting_room: Dictionary = Puzzles.get_puzzle(290 + i)
+		var shirting_lesson := str(shirting_room["lesson"])
+		if str(shirting_room["title"]) != shirting_titles[i] or str(shirting_room["wing"]) != "Shirting Wing" or int(shirting_room["wing_number"]) != i + 1 or int(shirting_room["number"]) != 291 + i:
+			shirting_listed = false
+		if not shirting_lesson.begins_with("This room is about the rule that ") or not shirting_lesson.contains(shirting_rules[i]):
+			shirting_listed = false
+		if i == 0 and shirting_lesson.count(".") != 1:
+			shirting_listed = false
+	_check(shirting_listed, "the shirting is numbered 291 through 296 and each banner names its rule")
+	var first_shirting: Dictionary = Puzzles.get_puzzle(290)
+	_check(str(first_shirting["lesson"]).count(".") == 1, "room 291 states the shirting rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[49]["name"]) == "Zephyr Wing" and int(wings[49]["count"]) == 6 and int(wings[49]["first"]) == 296,
+		"the zephyr has 6 puzzles"
+	)
+	var zephyr_titles: PackedStringArray = PackedStringArray([
+		"The Dark Zephyr",
+		"The Hidden Zephyr",
+		"The Passed Breeze",
+		"The Open Zephyr",
+		"The Airy Step",
+		"The Last Zephyr",
+	])
+	var zephyr_rules: PackedStringArray = PackedStringArray([
+		"the zephyr starts dark",
+		"the guard does not see a lit tile through the dark zephyr",
+		"a second lamp's light passes through the dark zephyr",
+		"a guard can enter the dark zephyr",
+		"the early step onto the dark zephyr succeeds and the zephyr lights",
+		"the leaving step fails and the zephyr lights",
+	])
+	var zephyr_listed := true
+	for i in zephyr_titles.size():
+		var zephyr_room: Dictionary = Puzzles.get_puzzle(296 + i)
+		var zephyr_lesson := str(zephyr_room["lesson"])
+		if str(zephyr_room["title"]) != zephyr_titles[i] or str(zephyr_room["wing"]) != "Zephyr Wing" or int(zephyr_room["wing_number"]) != i + 1 or int(zephyr_room["number"]) != 297 + i:
+			zephyr_listed = false
+		if not zephyr_lesson.begins_with("This room is about the rule that ") or not zephyr_lesson.contains(zephyr_rules[i]):
+			zephyr_listed = false
+		if i == 0 and zephyr_lesson.count(".") != 1:
+			zephyr_listed = false
+	_check(zephyr_listed, "the zephyr is numbered 297 through 302 and each banner names its rule")
+	var first_zephyr: Dictionary = Puzzles.get_puzzle(296)
+	_check(str(first_zephyr["lesson"]).count(".") == 1, "room 297 states the zephyr rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[50]["name"]) == "Poplin Wing" and int(wings[50]["count"]) == 6 and int(wings[50]["first"]) == 302,
+		"the poplin has 6 puzzles"
+	)
+	var poplin_titles: PackedStringArray = PackedStringArray([
+		"The Dark Poplin",
+		"The Hidden Poplin",
+		"The Passed Rib",
+		"The Open Poplin",
+		"The Ribbed Step",
+		"The Last Poplin",
+	])
+	var poplin_rules: PackedStringArray = PackedStringArray([
+		"the poplin starts dark",
+		"the guard does not see a lit tile through the dark poplin",
+		"a second lamp's light passes through the dark poplin",
+		"a guard can enter the dark poplin",
+		"the early step onto the dark poplin succeeds and the poplin lights",
+		"the leaving step fails, a dark poplin lights, and a lit poplin goes dark",
+	])
+	var poplin_listed := true
+	for i in poplin_titles.size():
+		var poplin_room: Dictionary = Puzzles.get_puzzle(302 + i)
+		var poplin_lesson := str(poplin_room["lesson"])
+		if str(poplin_room["title"]) != poplin_titles[i] or str(poplin_room["wing"]) != "Poplin Wing" or int(poplin_room["wing_number"]) != i + 1 or int(poplin_room["number"]) != 303 + i:
+			poplin_listed = false
+		if not poplin_lesson.begins_with("This room is about the rule that ") or not poplin_lesson.contains(poplin_rules[i]):
+			poplin_listed = false
+		if i == 0 and poplin_lesson.count(".") != 1:
+			poplin_listed = false
+	_check(poplin_listed, "the poplin is numbered 303 through 308 and each banner names its rule")
+	var first_poplin: Dictionary = Puzzles.get_puzzle(302)
+	_check(str(first_poplin["lesson"]).count(".") == 1, "room 303 states the poplin rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[51]["name"]) == "Sateen Wing" and int(wings[51]["count"]) == 6 and int(wings[51]["first"]) == 308,
+		"the sateen has 6 puzzles"
+	)
+	var sateen_titles: PackedStringArray = PackedStringArray([
+		"The Dark Sateen",
+		"The Hidden Sateen",
+		"The Passed Luster",
+		"The Open Sateen",
+		"The Lustrous Step",
+		"The Last Sateen",
+	])
+	var sateen_rules: PackedStringArray = PackedStringArray([
+		"the sateen starts dark",
+		"the guard does not see a lit tile through the dark sateen",
+		"a second lamp's light passes through the dark sateen",
+		"a guard can enter the dark sateen",
+		"the early step onto the dark sateen succeeds and the sateen lights",
+		"the leaving step fails, a dark sateen stays dark, and a lit sateen stays lit",
+	])
+	var sateen_listed := true
+	for i in sateen_titles.size():
+		var sateen_room: Dictionary = Puzzles.get_puzzle(308 + i)
+		var sateen_lesson := str(sateen_room["lesson"])
+		if str(sateen_room["title"]) != sateen_titles[i] or str(sateen_room["wing"]) != "Sateen Wing" or int(sateen_room["wing_number"]) != i + 1 or int(sateen_room["number"]) != 309 + i:
+			sateen_listed = false
+		if not sateen_lesson.begins_with("This room is about the rule that ") or not sateen_lesson.contains(sateen_rules[i]):
+			sateen_listed = false
+		if i == 0 and sateen_lesson.count(".") != 1:
+			sateen_listed = false
+	_check(sateen_listed, "the sateen is numbered 309 through 314 and each banner names its rule")
+	var first_sateen: Dictionary = Puzzles.get_puzzle(308)
+	_check(str(first_sateen["lesson"]).count(".") == 1, "room 309 states the sateen rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[52]["name"]) == "Faille Wing" and int(wings[52]["count"]) == 6 and int(wings[52]["first"]) == 314,
+		"the faille has 6 puzzles"
+	)
+	var faille_titles: PackedStringArray = PackedStringArray([
+		"The Dark Faille",
+		"The Hidden Faille",
+		"The Passed Ridge",
+		"The Open Faille",
+		"The Ridged Step",
+		"The Last Faille",
+	])
+	var faille_rules: PackedStringArray = PackedStringArray([
+		"the faille starts dark",
+		"the guard does not see a lit tile through the dark faille",
+		"a second lamp's light passes through the dark faille",
+		"a guard can enter the dark faille",
+		"the early step onto the dark faille succeeds and the faille lights",
+		"the leaving step fails, a dark faille stays dark, and a lit faille goes dark",
+	])
+	var faille_listed := true
+	for i in faille_titles.size():
+		var faille_room: Dictionary = Puzzles.get_puzzle(314 + i)
+		var faille_lesson := str(faille_room["lesson"])
+		if str(faille_room["title"]) != faille_titles[i] or str(faille_room["wing"]) != "Faille Wing" or int(faille_room["wing_number"]) != i + 1 or int(faille_room["number"]) != 315 + i:
+			faille_listed = false
+		if not faille_lesson.begins_with("This room is about the rule that ") or not faille_lesson.contains(faille_rules[i]):
+			faille_listed = false
+		if i == 0 and faille_lesson.count(".") != 1:
+			faille_listed = false
+	_check(faille_listed, "the faille is numbered 315 through 320 and each banner names its rule")
+	var first_faille: Dictionary = Puzzles.get_puzzle(314)
+	_check(str(first_faille["lesson"]).count(".") == 1, "room 315 states the faille rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[53]["name"]) == "Grosgrain Wing" and int(wings[53]["count"]) == 6 and int(wings[53]["first"]) == 320,
+		"the grosgrain has 6 puzzles"
+	)
+	var grosgrain_titles: PackedStringArray = PackedStringArray([
+		"The Dark Grosgrain",
+		"The Hidden Grosgrain",
+		"The Passed Ribbon",
+		"The Open Grosgrain",
+		"The Ribboned Step",
+		"The Last Grosgrain",
+	])
+	var grosgrain_rules: PackedStringArray = PackedStringArray([
+		"the grosgrain starts dark",
+		"the guard does not see a lit tile through the dark grosgrain",
+		"a second lamp's light passes through the dark grosgrain",
+		"a guard can enter the dark grosgrain",
+		"the early step onto the dark grosgrain succeeds and the grosgrain lights",
+		"the leaving step fails, a dark grosgrain lights, and a lit grosgrain stays lit",
+	])
+	var grosgrain_listed := true
+	for i in grosgrain_titles.size():
+		var grosgrain_room: Dictionary = Puzzles.get_puzzle(320 + i)
+		var grosgrain_lesson := str(grosgrain_room["lesson"])
+		if str(grosgrain_room["title"]) != grosgrain_titles[i] or str(grosgrain_room["wing"]) != "Grosgrain Wing" or int(grosgrain_room["wing_number"]) != i + 1 or int(grosgrain_room["number"]) != 321 + i:
+			grosgrain_listed = false
+		if not grosgrain_lesson.begins_with("This room is about the rule that ") or not grosgrain_lesson.contains(grosgrain_rules[i]):
+			grosgrain_listed = false
+		if i == 0 and grosgrain_lesson.count(".") != 1:
+			grosgrain_listed = false
+	_check(grosgrain_listed, "the grosgrain is numbered 321 through 326 and each banner names its rule")
+	var first_grosgrain: Dictionary = Puzzles.get_puzzle(320)
+	_check(str(first_grosgrain["lesson"]).count(".") == 1, "room 321 states the grosgrain rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[54]["name"]) == "Taffeta Wing" and int(wings[54]["count"]) == 6 and int(wings[54]["first"]) == 326,
+		"the taffeta has 6 puzzles"
+	)
+	var taffeta_titles: PackedStringArray = PackedStringArray([
+		"The Dark Taffeta",
+		"The Hidden Taffeta",
+		"The Passed Rustle",
+		"The Open Taffeta",
+		"The Rustling Step",
+		"The Last Taffeta",
+	])
+	var taffeta_rules: PackedStringArray = PackedStringArray([
+		"the taffeta starts dark",
+		"the guard does not see a lit tile through the dark taffeta",
+		"a second lamp's light passes through the dark taffeta",
+		"a guard can enter the dark taffeta",
+		"the early step onto the dark taffeta succeeds and the taffeta lights",
+		"the leaving step succeeds, a dark taffeta lights, and a lit taffeta goes dark",
+	])
+	var taffeta_listed := true
+	for i in taffeta_titles.size():
+		var taffeta_room: Dictionary = Puzzles.get_puzzle(326 + i)
+		var taffeta_lesson := str(taffeta_room["lesson"])
+		if str(taffeta_room["title"]) != taffeta_titles[i] or str(taffeta_room["wing"]) != "Taffeta Wing" or int(taffeta_room["wing_number"]) != i + 1 or int(taffeta_room["number"]) != 327 + i:
+			taffeta_listed = false
+		if not taffeta_lesson.begins_with("This room is about the rule that ") or not taffeta_lesson.contains(taffeta_rules[i]):
+			taffeta_listed = false
+		if i == 0 and taffeta_lesson.count(".") != 1:
+			taffeta_listed = false
+	_check(taffeta_listed, "the taffeta is numbered 327 through 332 and each banner names its rule")
+	var first_taffeta: Dictionary = Puzzles.get_puzzle(326)
+	_check(str(first_taffeta["lesson"]).count(".") == 1, "room 327 states the taffeta rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[55]["name"]) == "Organza Wing" and int(wings[55]["count"]) == 6 and int(wings[55]["first"]) == 332,
+		"the organza has 6 puzzles"
+	)
+	var organza_titles: PackedStringArray = PackedStringArray([
+		"The Dark Organza",
+		"The Hidden Organza",
+		"The Passed Gossamer",
+		"The Open Organza",
+		"The Gossamer Step",
+		"The Last Organza",
+	])
+	var organza_rules: PackedStringArray = PackedStringArray([
+		"the organza starts dark",
+		"the guard does not see a lit tile through the dark organza",
+		"a second lamp's light passes through the dark organza",
+		"a guard can enter the dark organza",
+		"the early step onto the dark organza succeeds and the organza lights",
+		"the leaving step succeeds, a dark organza stays dark, and a lit organza goes dark",
+	])
+	var organza_listed := true
+	for i in organza_titles.size():
+		var organza_room: Dictionary = Puzzles.get_puzzle(332 + i)
+		var organza_lesson := str(organza_room["lesson"])
+		if str(organza_room["title"]) != organza_titles[i] or str(organza_room["wing"]) != "Organza Wing" or int(organza_room["wing_number"]) != i + 1 or int(organza_room["number"]) != 333 + i:
+			organza_listed = false
+		if not organza_lesson.begins_with("This room is about the rule that ") or not organza_lesson.contains(organza_rules[i]):
+			organza_listed = false
+		if i == 0 and organza_lesson.count(".") != 1:
+			organza_listed = false
+	_check(organza_listed, "the organza is numbered 333 through 338 and each banner names its rule")
+	var first_organza: Dictionary = Puzzles.get_puzzle(332)
+	_check(str(first_organza["lesson"]).count(".") == 1, "room 333 states the organza rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[56]["name"]) == "Chiffon Wing" and int(wings[56]["count"]) == 6 and int(wings[56]["first"]) == 338,
+		"the chiffon has 6 puzzles"
+	)
+	var chiffon_titles: PackedStringArray = PackedStringArray([
+		"The Dark Chiffon",
+		"The Hidden Chiffon",
+		"The Passed Float",
+		"The Open Chiffon",
+		"The Floating Step",
+		"The Last Chiffon",
+	])
+	var chiffon_rules: PackedStringArray = PackedStringArray([
+		"the chiffon starts dark",
+		"the guard does not see a lit tile through the dark chiffon",
+		"a second lamp's light passes through the dark chiffon",
+		"a guard can enter the dark chiffon",
+		"the early step onto the dark chiffon succeeds and the chiffon stays dark",
+		"the leaving step succeeds, a dark chiffon lights, and a lit chiffon goes dark",
+	])
+	var chiffon_listed := true
+	for i in chiffon_titles.size():
+		var chiffon_room: Dictionary = Puzzles.get_puzzle(338 + i)
+		var chiffon_lesson := str(chiffon_room["lesson"])
+		if str(chiffon_room["title"]) != chiffon_titles[i] or str(chiffon_room["wing"]) != "Chiffon Wing" or int(chiffon_room["wing_number"]) != i + 1 or int(chiffon_room["number"]) != 339 + i:
+			chiffon_listed = false
+		if not chiffon_lesson.begins_with("This room is about the rule that ") or not chiffon_lesson.contains(chiffon_rules[i]):
+			chiffon_listed = false
+		if i == 0 and chiffon_lesson.count(".") != 1:
+			chiffon_listed = false
+	_check(chiffon_listed, "the chiffon is numbered 339 through 344 and each banner names its rule")
+	var first_chiffon: Dictionary = Puzzles.get_puzzle(338)
+	_check(str(first_chiffon["lesson"]).count(".") == 1, "room 339 states the chiffon rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[57]["name"]) == "Georgette Wing" and int(wings[57]["count"]) == 6 and int(wings[57]["first"]) == 344,
+		"the georgette has 6 puzzles"
+	)
+	var georgette_titles: PackedStringArray = PackedStringArray([
+		"The Dark Georgette",
+		"The Hidden Georgette",
+		"The Passed Crinkle",
+		"The Open Georgette",
+		"The Crinkled Step",
+		"The Last Georgette",
+	])
+	var georgette_rules: PackedStringArray = PackedStringArray([
+		"the georgette starts dark",
+		"the guard does not see a lit tile through the dark georgette",
+		"a second lamp's light passes through the dark georgette",
+		"a guard can enter the dark georgette",
+		"the early step onto the dark georgette succeeds and the georgette lights",
+		"the leaving step succeeds, a dark georgette stays dark, and a lit georgette goes dark",
+	])
+	var georgette_listed := true
+	for i in georgette_titles.size():
+		var georgette_room: Dictionary = Puzzles.get_puzzle(344 + i)
+		var georgette_lesson := str(georgette_room["lesson"])
+		if str(georgette_room["title"]) != georgette_titles[i] or str(georgette_room["wing"]) != "Georgette Wing" or int(georgette_room["wing_number"]) != i + 1 or int(georgette_room["number"]) != 345 + i:
+			georgette_listed = false
+		if not georgette_lesson.begins_with("This room is about the rule that ") or not georgette_lesson.contains(georgette_rules[i]):
+			georgette_listed = false
+		if i == 0 and georgette_lesson.count(".") != 1:
+			georgette_listed = false
+	_check(georgette_listed, "the georgette is numbered 345 through 350 and each banner names its rule")
+	var first_georgette: Dictionary = Puzzles.get_puzzle(344)
+	_check(str(first_georgette["lesson"]).count(".") == 1, "room 345 states the georgette rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[58]["name"]) == "Ninon Wing" and int(wings[58]["count"]) == 6 and int(wings[58]["first"]) == 350,
+		"the ninon has 6 puzzles"
+	)
+	var ninon_titles: PackedStringArray = PackedStringArray([
+		"The Dark Ninon",
+		"The Hidden Ninon",
+		"The Passed Web",
+		"The Open Ninon",
+		"The Webbed Step",
+		"The Last Ninon",
+	])
+	var ninon_rules: PackedStringArray = PackedStringArray([
+		"the ninon starts dark",
+		"the guard does not see a lit tile through the dark ninon",
+		"a second lamp's light passes through the dark ninon",
+		"a guard can enter the dark ninon",
+		"the early step onto the dark ninon succeeds and the ninon stays dark",
+		"the leaving step succeeds, a dark ninon lights, and a lit ninon goes dark",
+	])
+	var ninon_listed := true
+	for i in ninon_titles.size():
+		var ninon_room: Dictionary = Puzzles.get_puzzle(350 + i)
+		var ninon_lesson := str(ninon_room["lesson"])
+		if str(ninon_room["title"]) != ninon_titles[i] or str(ninon_room["wing"]) != "Ninon Wing" or int(ninon_room["wing_number"]) != i + 1 or int(ninon_room["number"]) != 351 + i:
+			ninon_listed = false
+		if not ninon_lesson.begins_with("This room is about the rule that ") or not ninon_lesson.contains(ninon_rules[i]):
+			ninon_listed = false
+		if i == 0 and ninon_lesson.count(".") != 1:
+			ninon_listed = false
+	_check(ninon_listed, "the ninon is numbered 351 through 356 and each banner names its rule")
+	var first_ninon: Dictionary = Puzzles.get_puzzle(350)
+	_check(str(first_ninon["lesson"]).count(".") == 1, "room 351 states the ninon rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[59]["name"]) == "Charmeuse Wing" and int(wings[59]["count"]) == 6 and int(wings[59]["first"]) == 356,
+		"the charmeuse has 6 puzzles"
+	)
+	var charmeuse_titles: PackedStringArray = PackedStringArray([
+		"The Dark Charmeuse",
+		"The Hidden Charmeuse",
+		"The Passed Drape",
+		"The Open Charmeuse",
+		"The Draped Step",
+		"The Last Charmeuse",
+	])
+	var charmeuse_rules: PackedStringArray = PackedStringArray([
+		"the charmeuse starts dark",
+		"the guard does not see a lit tile through the dark charmeuse",
+		"a second lamp's light passes through the dark charmeuse",
+		"a guard can enter the dark charmeuse",
+		"the early step onto the dark charmeuse succeeds and the charmeuse lights",
+		"the leaving step succeeds, a dark charmeuse stays dark, and a lit charmeuse goes dark",
+	])
+	var charmeuse_listed := true
+	for i in charmeuse_titles.size():
+		var charmeuse_room: Dictionary = Puzzles.get_puzzle(356 + i)
+		var charmeuse_lesson := str(charmeuse_room["lesson"])
+		if str(charmeuse_room["title"]) != charmeuse_titles[i] or str(charmeuse_room["wing"]) != "Charmeuse Wing" or int(charmeuse_room["wing_number"]) != i + 1 or int(charmeuse_room["number"]) != 357 + i:
+			charmeuse_listed = false
+		if not charmeuse_lesson.begins_with("This room is about the rule that ") or not charmeuse_lesson.contains(charmeuse_rules[i]):
+			charmeuse_listed = false
+		if i == 0 and charmeuse_lesson.count(".") != 1:
+			charmeuse_listed = false
+	_check(charmeuse_listed, "the charmeuse is numbered 357 through 362 and each banner names its rule")
+	var first_charmeuse: Dictionary = Puzzles.get_puzzle(356)
+	_check(str(first_charmeuse["lesson"]).count(".") == 1, "room 357 states the charmeuse rule in one sentence")
+	_check(
+		wings.size() == 61 and str(wings[60]["name"]) == "Tulle Wing" and int(wings[60]["count"]) == 6 and int(wings[60]["first"]) == 362,
+		"the tulle has 6 puzzles"
+	)
+	var tulle_titles: PackedStringArray = PackedStringArray([
+		"The Dark Tulle",
+		"The Hidden Tulle",
+		"The Passed Net",
+		"The Open Tulle",
+		"The Netted Step",
+		"The Last Tulle",
+	])
+	var tulle_rules: PackedStringArray = PackedStringArray([
+		"the tulle starts dark",
+		"the guard does not see a lit tile through the dark tulle",
+		"a second lamp's light passes through the dark tulle",
+		"a guard can enter the dark tulle",
+		"the early step onto the dark tulle succeeds and the tulle stays dark",
+		"the leaving step succeeds, a dark tulle lights, and a lit tulle goes dark",
+	])
+	var tulle_listed := true
+	for i in tulle_titles.size():
+		var tulle_room: Dictionary = Puzzles.get_puzzle(362 + i)
+		var tulle_lesson := str(tulle_room["lesson"])
+		if str(tulle_room["title"]) != tulle_titles[i] or str(tulle_room["wing"]) != "Tulle Wing" or int(tulle_room["wing_number"]) != i + 1 or int(tulle_room["number"]) != 363 + i:
+			tulle_listed = false
+		if not tulle_lesson.begins_with("This room is about the rule that ") or not tulle_lesson.contains(tulle_rules[i]):
+			tulle_listed = false
+		if i == 0 and tulle_lesson.count(".") != 1:
+			tulle_listed = false
+	_check(tulle_listed, "the tulle is numbered 363 through 368 and each banner names its rule")
+	var first_tulle: Dictionary = Puzzles.get_puzzle(362)
+	_check(str(first_tulle["lesson"]).count(".") == 1, "room 363 states the tulle rule in one sentence")
 func _index_of(title: String) -> int:
 	for i in Puzzles.count():
 		if str(Puzzles.get_puzzle(i)["title"]) == title:
@@ -1609,6 +2379,28 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	var dimity := false
 	var osnaburg := false
 	var nainsook := false
+	var longcloth := false
+	var organdy := false
+	var tarlatan := false
+	var percale := false
+	var batiste := false
+	var broadcloth := false
+	var chambray := false
+	var seersucker := false
+	var gingham := false
+	var shirting := false
+	var zephyr := false
+	var poplin := false
+	var sateen := false
+	var faille := false
+	var grosgrain := false
+	var taffeta := false
+	var organza := false
+	var chiffon := false
+	var georgette := false
+	var ninon := false
+	var charmeuse := false
+	var tulle := false
 	var nave_buttons := PackedStringArray()
 	var nave_tips := PackedStringArray()
 	var cloister_buttons := PackedStringArray()
@@ -1671,6 +2463,50 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	var osnaburg_tips := PackedStringArray()
 	var nainsook_buttons := PackedStringArray()
 	var nainsook_tips := PackedStringArray()
+	var longcloth_buttons := PackedStringArray()
+	var longcloth_tips := PackedStringArray()
+	var organdy_buttons := PackedStringArray()
+	var organdy_tips := PackedStringArray()
+	var tarlatan_buttons := PackedStringArray()
+	var tarlatan_tips := PackedStringArray()
+	var percale_buttons := PackedStringArray()
+	var percale_tips := PackedStringArray()
+	var batiste_buttons := PackedStringArray()
+	var batiste_tips := PackedStringArray()
+	var broadcloth_buttons := PackedStringArray()
+	var broadcloth_tips := PackedStringArray()
+	var chambray_buttons := PackedStringArray()
+	var chambray_tips := PackedStringArray()
+	var seersucker_buttons := PackedStringArray()
+	var seersucker_tips := PackedStringArray()
+	var gingham_buttons := PackedStringArray()
+	var gingham_tips := PackedStringArray()
+	var shirting_buttons := PackedStringArray()
+	var shirting_tips := PackedStringArray()
+	var zephyr_buttons := PackedStringArray()
+	var zephyr_tips := PackedStringArray()
+	var poplin_buttons := PackedStringArray()
+	var poplin_tips := PackedStringArray()
+	var sateen_buttons := PackedStringArray()
+	var sateen_tips := PackedStringArray()
+	var faille_buttons := PackedStringArray()
+	var faille_tips := PackedStringArray()
+	var grosgrain_buttons := PackedStringArray()
+	var grosgrain_tips := PackedStringArray()
+	var taffeta_buttons := PackedStringArray()
+	var taffeta_tips := PackedStringArray()
+	var organza_buttons := PackedStringArray()
+	var organza_tips := PackedStringArray()
+	var chiffon_buttons := PackedStringArray()
+	var chiffon_tips := PackedStringArray()
+	var georgette_buttons := PackedStringArray()
+	var georgette_tips := PackedStringArray()
+	var ninon_buttons := PackedStringArray()
+	var ninon_tips := PackedStringArray()
+	var charmeuse_buttons := PackedStringArray()
+	var charmeuse_tips := PackedStringArray()
+	var tulle_buttons := PackedStringArray()
+	var tulle_tips := PackedStringArray()
 	var wing_y := {}
 	var legend_y := -1.0
 	var legend := ""
@@ -1681,7 +2517,7 @@ func _check_puzzle_select_shows_both_wings() -> void:
 		var node: Node = stack.pop_back()
 		if node is Label:
 			var label := node as Label
-			if label.text == "East Wing" or label.text == "West Wing" or label.text == "North Wing" or label.text == "South Wing" or label.text == "Attic Wing" or label.text == "Cellar Wing" or label.text == "Gallery Wing" or label.text == "Court Wing" or label.text == "Nave Wing" or label.text == "Cloister Wing" or label.text == "Porch Wing" or label.text == "Oriel Wing" or label.text == "Veil Wing" or label.text == "Shade Wing" or label.text == "Screen Wing" or label.text == "Glaze Wing" or label.text == "Mica Wing" or label.text == "Baize Wing" or label.text == "Scrim Wing" or label.text == "Gauze Wing" or label.text == "Voile Wing" or label.text == "Lawn Wing" or label.text == "Muslin Wing" or label.text == "Cambric Wing" or label.text == "Holland Wing" or label.text == "Buckram Wing" or label.text == "Ticking Wing" or label.text == "Denim Wing" or label.text == "Canvas Wing" or label.text == "Drill Wing" or label.text == "Twill Wing" or label.text == "Duck Wing" or label.text == "Nankeen Wing" or label.text == "Jean Wing" or label.text == "Linsey Wing" or label.text == "Huck Wing" or label.text == "Dimity Wing" or label.text == "Osnaburg Wing" or label.text == "Nainsook Wing":
+			if label.text == "East Wing" or label.text == "West Wing" or label.text == "North Wing" or label.text == "South Wing" or label.text == "Attic Wing" or label.text == "Cellar Wing" or label.text == "Gallery Wing" or label.text == "Court Wing" or label.text == "Nave Wing" or label.text == "Cloister Wing" or label.text == "Porch Wing" or label.text == "Oriel Wing" or label.text == "Veil Wing" or label.text == "Shade Wing" or label.text == "Screen Wing" or label.text == "Glaze Wing" or label.text == "Mica Wing" or label.text == "Baize Wing" or label.text == "Scrim Wing" or label.text == "Gauze Wing" or label.text == "Voile Wing" or label.text == "Lawn Wing" or label.text == "Muslin Wing" or label.text == "Cambric Wing" or label.text == "Holland Wing" or label.text == "Buckram Wing" or label.text == "Ticking Wing" or label.text == "Denim Wing" or label.text == "Canvas Wing" or label.text == "Drill Wing" or label.text == "Twill Wing" or label.text == "Duck Wing" or label.text == "Nankeen Wing" or label.text == "Jean Wing" or label.text == "Linsey Wing" or label.text == "Huck Wing" or label.text == "Dimity Wing" or label.text == "Osnaburg Wing" or label.text == "Nainsook Wing" or label.text == "Longcloth Wing" or label.text == "Organdy Wing" or label.text == "Tarlatan Wing" or label.text == "Percale Wing" or label.text == "Batiste Wing" or label.text == "Broadcloth Wing" or label.text == "Chambray Wing" or label.text == "Seersucker Wing" or label.text == "Gingham Wing" or label.text == "Shirting Wing" or label.text == "Zephyr Wing" or label.text == "Poplin Wing" or label.text == "Sateen Wing" or label.text == "Faille Wing" or label.text == "Grosgrain Wing" or label.text == "Taffeta Wing" or label.text == "Organza Wing" or label.text == "Chiffon Wing" or label.text == "Georgette Wing" or label.text == "Ninon Wing" or label.text == "Charmeuse Wing" or label.text == "Tulle Wing":
 				wing_y[label.text] = label.get_parent().position.y
 			if label.text == "East Wing":
 				east = true
@@ -1885,6 +2721,138 @@ func _check_puzzle_select_shows_both_wings() -> void:
 					if child is Button and str((child as Button).text).is_valid_int():
 						nainsook_buttons.append((child as Button).text)
 						nainsook_tips.append((child as Button).tooltip_text)
+			elif label.text == "Longcloth Wing":
+				longcloth = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						longcloth_buttons.append((child as Button).text)
+						longcloth_tips.append((child as Button).tooltip_text)
+			elif label.text == "Organdy Wing":
+				organdy = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						organdy_buttons.append((child as Button).text)
+						organdy_tips.append((child as Button).tooltip_text)
+			elif label.text == "Tarlatan Wing":
+				tarlatan = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						tarlatan_buttons.append((child as Button).text)
+						tarlatan_tips.append((child as Button).tooltip_text)
+			elif label.text == "Percale Wing":
+				percale = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						percale_buttons.append((child as Button).text)
+						percale_tips.append((child as Button).tooltip_text)
+			elif label.text == "Batiste Wing":
+				batiste = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						batiste_buttons.append((child as Button).text)
+						batiste_tips.append((child as Button).tooltip_text)
+			elif label.text == "Broadcloth Wing":
+				broadcloth = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						broadcloth_buttons.append((child as Button).text)
+						broadcloth_tips.append((child as Button).tooltip_text)
+			elif label.text == "Chambray Wing":
+				chambray = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						chambray_buttons.append((child as Button).text)
+						chambray_tips.append((child as Button).tooltip_text)
+			elif label.text == "Seersucker Wing":
+				seersucker = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						seersucker_buttons.append((child as Button).text)
+						seersucker_tips.append((child as Button).tooltip_text)
+			elif label.text == "Gingham Wing":
+				gingham = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						gingham_buttons.append((child as Button).text)
+						gingham_tips.append((child as Button).tooltip_text)
+			elif label.text == "Shirting Wing":
+				shirting = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						shirting_buttons.append((child as Button).text)
+						shirting_tips.append((child as Button).tooltip_text)
+			elif label.text == "Zephyr Wing":
+				zephyr = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						zephyr_buttons.append((child as Button).text)
+						zephyr_tips.append((child as Button).tooltip_text)
+			elif label.text == "Poplin Wing":
+				poplin = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						poplin_buttons.append((child as Button).text)
+						poplin_tips.append((child as Button).tooltip_text)
+			elif label.text == "Sateen Wing":
+				sateen = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						sateen_buttons.append((child as Button).text)
+						sateen_tips.append((child as Button).tooltip_text)
+			elif label.text == "Faille Wing":
+				faille = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						faille_buttons.append((child as Button).text)
+						faille_tips.append((child as Button).tooltip_text)
+			elif label.text == "Grosgrain Wing":
+				grosgrain = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						grosgrain_buttons.append((child as Button).text)
+						grosgrain_tips.append((child as Button).tooltip_text)
+			elif label.text == "Taffeta Wing":
+				taffeta = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						taffeta_buttons.append((child as Button).text)
+						taffeta_tips.append((child as Button).tooltip_text)
+			elif label.text == "Organza Wing":
+				organza = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						organza_buttons.append((child as Button).text)
+						organza_tips.append((child as Button).tooltip_text)
+			elif label.text == "Chiffon Wing":
+				chiffon = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						chiffon_buttons.append((child as Button).text)
+						chiffon_tips.append((child as Button).tooltip_text)
+			elif label.text == "Georgette Wing":
+				georgette = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						georgette_buttons.append((child as Button).text)
+						georgette_tips.append((child as Button).tooltip_text)
+			elif label.text == "Ninon Wing":
+				ninon = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						ninon_buttons.append((child as Button).text)
+						ninon_tips.append((child as Button).tooltip_text)
+			elif label.text == "Charmeuse Wing":
+				charmeuse = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						charmeuse_buttons.append((child as Button).text)
+						charmeuse_tips.append((child as Button).tooltip_text)
+			elif label.text == "Tulle Wing":
+				tulle = true
+				for child in label.get_parent().get_children():
+					if child is Button and str((child as Button).text).is_valid_int():
+						tulle_buttons.append((child as Button).text)
+						tulle_tips.append((child as Button).tooltip_text)
 			elif label.text.begins_with("Gold diamond"):
 				legend_y = label.position.y
 				legend = label.text
@@ -1896,10 +2864,10 @@ func _check_puzzle_select_shows_both_wings() -> void:
 				puzzle_buttons += 1
 		for child in node.get_children():
 			stack.append(child)
-	_check(east and west and north and south and attic and cellar and gallery and court and nave and cloister and porch and oriel and veil and shade and screen and glaze and mica and baize and scrim and gauze and voile and lawn and muslin and cambric and holland and buckram and ticking and denim and canvas and drill and twill and duck and nankeen and jean and linsey and huck and dimity and osnaburg and nainsook, "puzzle select shows all thirty-nine wings")
+	_check(east and west and north and south and attic and cellar and gallery and court and nave and cloister and porch and oriel and veil and shade and screen and glaze and mica and baize and scrim and gauze and voile and lawn and muslin and cambric and holland and buckram and ticking and denim and canvas and drill and twill and duck and nankeen and jean and linsey and huck and dimity and osnaburg and nainsook and longcloth and organdy and tarlatan and percale and batiste and broadcloth and chambray and seersucker and gingham and shirting and zephyr and poplin and sateen and faille and grosgrain and taffeta and organza and chiffon and georgette and ninon and charmeuse and tulle, "puzzle select shows all sixty-one wings")
 	_check(
-		wing_y.has("East Wing") and wing_y.has("West Wing") and wing_y.has("North Wing") and wing_y.has("South Wing") and wing_y.has("Attic Wing") and wing_y.has("Cellar Wing") and wing_y.has("Gallery Wing") and wing_y.has("Court Wing") and wing_y.has("Nave Wing") and wing_y.has("Cloister Wing") and wing_y.has("Porch Wing") and wing_y.has("Oriel Wing") and wing_y.has("Veil Wing") and wing_y.has("Shade Wing") and wing_y.has("Screen Wing") and float(wing_y["East Wing"]) < float(wing_y["West Wing"]) and float(wing_y["West Wing"]) < float(wing_y["North Wing"]) and float(wing_y["North Wing"]) < float(wing_y["South Wing"]) and float(wing_y["South Wing"]) < float(wing_y["Attic Wing"]) and float(wing_y["Attic Wing"]) < float(wing_y["Cellar Wing"]) and float(wing_y["Cellar Wing"]) < float(wing_y["Gallery Wing"]) and float(wing_y["Gallery Wing"]) < float(wing_y["Court Wing"]) and float(wing_y["Court Wing"]) < float(wing_y["Nave Wing"]) and float(wing_y["Nave Wing"]) < float(wing_y["Cloister Wing"]) and float(wing_y["Cloister Wing"]) < float(wing_y["Porch Wing"]) and float(wing_y["Porch Wing"]) < float(wing_y["Oriel Wing"]) and float(wing_y["Oriel Wing"]) < float(wing_y["Veil Wing"]) and float(wing_y["Veil Wing"]) < float(wing_y["Shade Wing"]) and float(wing_y["Shade Wing"]) < float(wing_y["Screen Wing"]) and wing_y.has("Glaze Wing") and float(wing_y["Screen Wing"]) < float(wing_y["Glaze Wing"]) and wing_y.has("Mica Wing") and float(wing_y["Glaze Wing"]) < float(wing_y["Mica Wing"]) and wing_y.has("Baize Wing") and float(wing_y["Mica Wing"]) < float(wing_y["Baize Wing"]) and wing_y.has("Scrim Wing") and float(wing_y["Baize Wing"]) < float(wing_y["Scrim Wing"]) and wing_y.has("Gauze Wing") and float(wing_y["Scrim Wing"]) < float(wing_y["Gauze Wing"]) and wing_y.has("Voile Wing") and float(wing_y["Gauze Wing"]) < float(wing_y["Voile Wing"]) and wing_y.has("Lawn Wing") and float(wing_y["Voile Wing"]) < float(wing_y["Lawn Wing"]) and wing_y.has("Muslin Wing") and float(wing_y["Lawn Wing"]) < float(wing_y["Muslin Wing"]) and wing_y.has("Cambric Wing") and float(wing_y["Muslin Wing"]) < float(wing_y["Cambric Wing"]) and wing_y.has("Holland Wing") and float(wing_y["Cambric Wing"]) < float(wing_y["Holland Wing"]) and wing_y.has("Buckram Wing") and float(wing_y["Holland Wing"]) < float(wing_y["Buckram Wing"]) and wing_y.has("Ticking Wing") and float(wing_y["Buckram Wing"]) < float(wing_y["Ticking Wing"]) and wing_y.has("Denim Wing") and float(wing_y["Ticking Wing"]) < float(wing_y["Denim Wing"]) and wing_y.has("Canvas Wing") and float(wing_y["Denim Wing"]) < float(wing_y["Canvas Wing"]) and wing_y.has("Drill Wing") and float(wing_y["Canvas Wing"]) < float(wing_y["Drill Wing"]) and wing_y.has("Twill Wing") and float(wing_y["Drill Wing"]) < float(wing_y["Twill Wing"]) and wing_y.has("Duck Wing") and float(wing_y["Twill Wing"]) < float(wing_y["Duck Wing"]) and wing_y.has("Nankeen Wing") and float(wing_y["Duck Wing"]) < float(wing_y["Nankeen Wing"]) and wing_y.has("Jean Wing") and float(wing_y["Nankeen Wing"]) < float(wing_y["Jean Wing"]) and wing_y.has("Linsey Wing") and float(wing_y["Jean Wing"]) < float(wing_y["Linsey Wing"]) and wing_y.has("Huck Wing") and float(wing_y["Linsey Wing"]) < float(wing_y["Huck Wing"]) and wing_y.has("Dimity Wing") and float(wing_y["Huck Wing"]) < float(wing_y["Dimity Wing"]) and wing_y.has("Osnaburg Wing") and float(wing_y["Dimity Wing"]) < float(wing_y["Osnaburg Wing"]) and wing_y.has("Nainsook Wing") and float(wing_y["Osnaburg Wing"]) < float(wing_y["Nainsook Wing"]),
-		"the thirty-nine wings are listed in order"
+		wing_y.has("East Wing") and wing_y.has("West Wing") and wing_y.has("North Wing") and wing_y.has("South Wing") and wing_y.has("Attic Wing") and wing_y.has("Cellar Wing") and wing_y.has("Gallery Wing") and wing_y.has("Court Wing") and wing_y.has("Nave Wing") and wing_y.has("Cloister Wing") and wing_y.has("Porch Wing") and wing_y.has("Oriel Wing") and wing_y.has("Veil Wing") and wing_y.has("Shade Wing") and wing_y.has("Screen Wing") and float(wing_y["East Wing"]) < float(wing_y["West Wing"]) and float(wing_y["West Wing"]) < float(wing_y["North Wing"]) and float(wing_y["North Wing"]) < float(wing_y["South Wing"]) and float(wing_y["South Wing"]) < float(wing_y["Attic Wing"]) and float(wing_y["Attic Wing"]) < float(wing_y["Cellar Wing"]) and float(wing_y["Cellar Wing"]) < float(wing_y["Gallery Wing"]) and float(wing_y["Gallery Wing"]) < float(wing_y["Court Wing"]) and float(wing_y["Court Wing"]) < float(wing_y["Nave Wing"]) and float(wing_y["Nave Wing"]) < float(wing_y["Cloister Wing"]) and float(wing_y["Cloister Wing"]) < float(wing_y["Porch Wing"]) and float(wing_y["Porch Wing"]) < float(wing_y["Oriel Wing"]) and float(wing_y["Oriel Wing"]) < float(wing_y["Veil Wing"]) and float(wing_y["Veil Wing"]) < float(wing_y["Shade Wing"]) and float(wing_y["Shade Wing"]) < float(wing_y["Screen Wing"]) and wing_y.has("Glaze Wing") and float(wing_y["Screen Wing"]) < float(wing_y["Glaze Wing"]) and wing_y.has("Mica Wing") and float(wing_y["Glaze Wing"]) < float(wing_y["Mica Wing"]) and wing_y.has("Baize Wing") and float(wing_y["Mica Wing"]) < float(wing_y["Baize Wing"]) and wing_y.has("Scrim Wing") and float(wing_y["Baize Wing"]) < float(wing_y["Scrim Wing"]) and wing_y.has("Gauze Wing") and float(wing_y["Scrim Wing"]) < float(wing_y["Gauze Wing"]) and wing_y.has("Voile Wing") and float(wing_y["Gauze Wing"]) < float(wing_y["Voile Wing"]) and wing_y.has("Lawn Wing") and float(wing_y["Voile Wing"]) < float(wing_y["Lawn Wing"]) and wing_y.has("Muslin Wing") and float(wing_y["Lawn Wing"]) < float(wing_y["Muslin Wing"]) and wing_y.has("Cambric Wing") and float(wing_y["Muslin Wing"]) < float(wing_y["Cambric Wing"]) and wing_y.has("Holland Wing") and float(wing_y["Cambric Wing"]) < float(wing_y["Holland Wing"]) and wing_y.has("Buckram Wing") and float(wing_y["Holland Wing"]) < float(wing_y["Buckram Wing"]) and wing_y.has("Ticking Wing") and float(wing_y["Buckram Wing"]) < float(wing_y["Ticking Wing"]) and wing_y.has("Denim Wing") and float(wing_y["Ticking Wing"]) < float(wing_y["Denim Wing"]) and wing_y.has("Canvas Wing") and float(wing_y["Denim Wing"]) < float(wing_y["Canvas Wing"]) and wing_y.has("Drill Wing") and float(wing_y["Canvas Wing"]) < float(wing_y["Drill Wing"]) and wing_y.has("Twill Wing") and float(wing_y["Drill Wing"]) < float(wing_y["Twill Wing"]) and wing_y.has("Duck Wing") and float(wing_y["Twill Wing"]) < float(wing_y["Duck Wing"]) and wing_y.has("Nankeen Wing") and float(wing_y["Duck Wing"]) < float(wing_y["Nankeen Wing"]) and wing_y.has("Jean Wing") and float(wing_y["Nankeen Wing"]) < float(wing_y["Jean Wing"]) and wing_y.has("Linsey Wing") and float(wing_y["Jean Wing"]) < float(wing_y["Linsey Wing"]) and wing_y.has("Huck Wing") and float(wing_y["Linsey Wing"]) < float(wing_y["Huck Wing"]) and wing_y.has("Dimity Wing") and float(wing_y["Huck Wing"]) < float(wing_y["Dimity Wing"]) and wing_y.has("Osnaburg Wing") and float(wing_y["Dimity Wing"]) < float(wing_y["Osnaburg Wing"]) and wing_y.has("Nainsook Wing") and float(wing_y["Osnaburg Wing"]) < float(wing_y["Nainsook Wing"]) and wing_y.has("Longcloth Wing") and float(wing_y["Nainsook Wing"]) < float(wing_y["Longcloth Wing"]) and wing_y.has("Organdy Wing") and float(wing_y["Longcloth Wing"]) < float(wing_y["Organdy Wing"]) and wing_y.has("Tarlatan Wing") and float(wing_y["Organdy Wing"]) < float(wing_y["Tarlatan Wing"]) and wing_y.has("Percale Wing") and float(wing_y["Tarlatan Wing"]) < float(wing_y["Percale Wing"]) and wing_y.has("Batiste Wing") and float(wing_y["Percale Wing"]) < float(wing_y["Batiste Wing"]) and wing_y.has("Broadcloth Wing") and float(wing_y["Batiste Wing"]) < float(wing_y["Broadcloth Wing"]) and wing_y.has("Chambray Wing") and float(wing_y["Broadcloth Wing"]) < float(wing_y["Chambray Wing"]) and wing_y.has("Seersucker Wing") and float(wing_y["Chambray Wing"]) < float(wing_y["Seersucker Wing"]) and wing_y.has("Gingham Wing") and float(wing_y["Seersucker Wing"]) < float(wing_y["Gingham Wing"]) and wing_y.has("Shirting Wing") and float(wing_y["Gingham Wing"]) < float(wing_y["Shirting Wing"]) and wing_y.has("Zephyr Wing") and float(wing_y["Shirting Wing"]) < float(wing_y["Zephyr Wing"]) and wing_y.has("Poplin Wing") and float(wing_y["Zephyr Wing"]) < float(wing_y["Poplin Wing"]) and wing_y.has("Sateen Wing") and float(wing_y["Poplin Wing"]) < float(wing_y["Sateen Wing"]) and wing_y.has("Faille Wing") and float(wing_y["Sateen Wing"]) < float(wing_y["Faille Wing"]) and wing_y.has("Grosgrain Wing") and float(wing_y["Faille Wing"]) < float(wing_y["Grosgrain Wing"]) and wing_y.has("Taffeta Wing") and float(wing_y["Grosgrain Wing"]) < float(wing_y["Taffeta Wing"]) and wing_y.has("Organza Wing") and float(wing_y["Taffeta Wing"]) < float(wing_y["Organza Wing"]) and wing_y.has("Chiffon Wing") and float(wing_y["Organza Wing"]) < float(wing_y["Chiffon Wing"]) and wing_y.has("Georgette Wing") and float(wing_y["Chiffon Wing"]) < float(wing_y["Georgette Wing"]) and wing_y.has("Ninon Wing") and float(wing_y["Georgette Wing"]) < float(wing_y["Ninon Wing"]) and wing_y.has("Charmeuse Wing") and float(wing_y["Ninon Wing"]) < float(wing_y["Charmeuse Wing"]) and wing_y.has("Tulle Wing") and float(wing_y["Charmeuse Wing"]) < float(wing_y["Tulle Wing"]),
+		"the sixty-one wings are listed in order"
 	)
 	_check(legend_y >= float(wing_y["Cellar Wing"]) + 32.0, "the cellar row sits above the legend")
 	_check(legend_y >= float(wing_y["Gallery Wing"]) + 32.0, "the gallery row sits above the legend")
@@ -1935,6 +2903,28 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(legend_y >= float(wing_y["Dimity Wing"]) + 32.0, "the dimity row sits above the legend")
 	_check(legend_y >= float(wing_y["Osnaburg Wing"]) + 32.0, "the osnaburg row sits above the legend")
 	_check(legend_y >= float(wing_y["Nainsook Wing"]) + 32.0, "the nainsook row sits above the legend")
+	_check(legend_y >= float(wing_y["Longcloth Wing"]) + 32.0, "the longcloth row sits above the legend")
+	_check(legend_y >= float(wing_y["Organdy Wing"]) + 32.0, "the organdy row sits above the legend")
+	_check(legend_y >= float(wing_y["Tarlatan Wing"]) + 32.0, "the tarlatan row sits above the legend")
+	_check(legend_y >= float(wing_y["Percale Wing"]) + 32.0, "the percale row sits above the legend")
+	_check(legend_y >= float(wing_y["Batiste Wing"]) + 32.0, "the batiste row sits above the legend")
+	_check(legend_y >= float(wing_y["Broadcloth Wing"]) + 32.0, "the broadcloth row sits above the legend")
+	_check(legend_y >= float(wing_y["Chambray Wing"]) + 32.0, "the chambray row sits above the legend")
+	_check(legend_y >= float(wing_y["Seersucker Wing"]) + 32.0, "the seersucker row sits above the legend")
+	_check(legend_y >= float(wing_y["Gingham Wing"]) + 32.0, "the gingham row sits above the legend")
+	_check(legend_y >= float(wing_y["Shirting Wing"]) + 32.0, "the shirting row sits above the legend")
+	_check(legend_y >= float(wing_y["Zephyr Wing"]) + 32.0, "the zephyr row sits above the legend")
+	_check(legend_y >= float(wing_y["Poplin Wing"]) + 32.0, "the poplin row sits above the legend")
+	_check(legend_y >= float(wing_y["Sateen Wing"]) + 32.0, "the sateen row sits above the legend")
+	_check(legend_y >= float(wing_y["Faille Wing"]) + 32.0, "the faille row sits above the legend")
+	_check(legend_y >= float(wing_y["Grosgrain Wing"]) + 32.0, "the grosgrain row sits above the legend")
+	_check(legend_y >= float(wing_y["Taffeta Wing"]) + 32.0, "the taffeta row sits above the legend")
+	_check(legend_y >= float(wing_y["Organza Wing"]) + 32.0, "the organza row sits above the legend")
+	_check(legend_y >= float(wing_y["Chiffon Wing"]) + 32.0, "the chiffon row sits above the legend")
+	_check(legend_y >= float(wing_y["Georgette Wing"]) + 32.0, "the georgette row sits above the legend")
+	_check(legend_y >= float(wing_y["Ninon Wing"]) + 32.0, "the ninon row sits above the legend")
+	_check(legend_y >= float(wing_y["Charmeuse Wing"]) + 32.0, "the charmeuse row sits above the legend")
+	_check(legend_y >= float(wing_y["Tulle Wing"]) + 32.0, "the tulle row sits above the legend")
 	_check(float(wing_y["East Wing"]) == 126.0, "the wing rows start at y 126")
 	_check(nave_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the nave row is labeled 1 through 6")
 	_check(
@@ -1969,7 +2959,16 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(legend.contains("Pale gold cloth, dark thread"), "the legend names the scrim as a pale gold cloth with a dark thread")
 	_check(legend.contains("Pale cloth, open stitches"), "the legend names the gauze as a pale cloth with open stitches")
 	var legend_text_h := ThemeDB.fallback_font.get_multiline_string_size(legend, HORIZONTAL_ALIGNMENT_LEFT, 1240.0, 14).y
-	var controls_text_h := ThemeDB.fallback_font.get_multiline_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, 1240.0, 14).y
+	var controls_wrap := TextParagraph.new()
+	controls_wrap.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_GRAPHEME_BOUND
+	controls_wrap.add_string(hint, ThemeDB.fallback_font, 10)
+	controls_wrap.width = 1260.0
+	var controls_text_h := float(controls_wrap.get_line_count()) * 20.0
+	var controls_wide := false
+	for controls_i in controls_wrap.get_line_count():
+		if controls_wrap.get_line_size(controls_i).x > 1260.0:
+			controls_wide = true
+	_check(not controls_wide, "the control hint stays within the control width")
 	_check(legend.contains("Pale sheer, broken slant"), "the legend names the voile as a pale sheer with a broken slant")
 	_check(legend.contains("Green field, short blades"), "the legend names the lawn as a green field with short blades")
 	_check(legend.contains("Cream cloth, loose threads"), "the legend names the muslin as a cream cloth with loose threads")
@@ -1986,6 +2985,28 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(legend.contains("Raised cord"), "the legend names the dimity as a raised cord")
 	_check(legend.contains("Coarse fleck"), "the legend names the osnaburg as a coarse fleck")
 	_check(legend.contains("Soft dimple"), "the legend names the nainsook as a soft dimple")
+	_check(legend.contains("Fine plain"), "the legend names the longcloth as a fine plain")
+	_check(legend.contains("Crisp sheer"), "the legend names the organdy as a crisp sheer")
+	_check(legend.contains("Stiff net"), "the legend names the tarlatan as a stiff net")
+	_check(legend.contains("Smooth sheen"), "the legend names the percale as a smooth sheen")
+	_check(legend.contains("Soft plain"), "the legend names the batiste as a soft plain")
+	_check(legend.contains("Firm plain"), "the legend names the broadcloth as a firm plain")
+	_check(legend.contains("Crossed weave"), "the legend names the chambray as a crossed weave")
+	_check(legend.contains("Puckered stripe"), "the legend names the seersucker as a puckered stripe")
+	_check(legend.contains("Checked cloth"), "the legend names the gingham as a checked cloth")
+	_check(legend.contains("Even weave"), "the legend names the shirting as an even weave")
+	_check(legend.contains("Airy cloth"), "the legend names the zephyr as an airy cloth")
+	_check(legend.contains("Ribbed face"), "the legend names the poplin as a ribbed face")
+	_check(legend.contains("Lustrous face"), "the legend names the sateen as a lustrous face")
+	_check(legend.contains("Crosswise rib"), "the legend names the faille as a crosswise rib")
+	_check(legend.contains("Corded ribbon"), "the legend names the grosgrain as a corded ribbon")
+	_check(legend.contains("Crisp rustle"), "the legend names the taffeta as a crisp rustle")
+	_check(legend.contains("Fine gossamer"), "the legend names the organza as a fine gossamer")
+	_check(legend.contains("Soft float"), "the legend names the chiffon as a soft float")
+	_check(legend.contains("Crinkled sheer"), "the legend names the georgette as a crinkled sheer")
+	_check(legend.contains("Open mesh"), "the legend names the ninon as an open mesh")
+	_check(legend.contains("Liquid satin"), "the legend names the charmeuse as a liquid satin")
+	_check(legend.contains("Fine net"), "the legend names the tulle as a fine net")
 	_check(legend_text_h <= 260.0, "the legend text fits the legend box")
 	_check(controls_text_h <= 120.0, "the control hint fits above the first wing")
 	_check(hint.contains("Ctrl+Shift+1–6 screen"), "the control hint names the screen binding")
@@ -1998,20 +3019,42 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(hint.contains("Meta+Alt+Shift+1–6 lawn"), "the control hint names the lawn binding")
 	_check(hint.contains("Meta+Shift+1–6 muslin"), "the control hint names the muslin binding")
 	_check(hint.contains("Meta+Alt+Shift+F1–F6 holland"), "the control hint names the holland binding")
-	_check(hint.contains("Meta+F13–F18 buckram"), "the control hint names the buckram binding")
-	_check(hint.contains("Meta+Ctrl+F13–F18 ticking"), "the control hint names the ticking binding")
-	_check(hint.contains("Meta+Alt+F13–F18 denim"), "the control hint names the denim binding")
-	_check(hint.contains("Meta+Shift+F13–F18 canvas"), "the control hint names the canvas binding")
-	_check(hint.contains("Meta+Ctrl+Alt+F13–F18 drill"), "the control hint names the drill binding")
-	_check(hint.contains("Meta+Ctrl+Shift+F13–F18 twill"), "the control hint names the twill binding")
-	_check(hint.contains("Meta+Alt+Shift+F13–F18 duck"), "the control hint names the duck binding")
-	_check(hint.contains("Meta+Ctrl+Alt+Shift+F13–F18 nankeen"), "the control hint names the nankeen binding")
+	_check(hint.contains("Meta+F13–18buckram"), "the control hint names the buckram binding")
+	_check(hint.contains("Meta+Ctrl+F13–18ticking"), "the control hint names the ticking binding")
+	_check(hint.contains("Meta+Alt+F13–18denim"), "the control hint names the denim binding")
+	_check(hint.contains("Meta+Shift+F13–18canvas"), "the control hint names the canvas binding")
+	_check(hint.contains("Meta+Ctrl+Alt+F13–18drill"), "the control hint names the drill binding")
+	_check(hint.contains("Meta+Ctrl+Shift+F13–18twill"), "the control hint names the twill binding")
+	_check(hint.contains("Meta+Alt+Shift+F13–18duck"), "the control hint names the duck binding")
+	_check(hint.contains("Meta+Ctrl+Alt+Shift+F13–18nankeen"), "the control hint names the nankeen binding")
 	_check(hint.contains("Meta+F19–F24 jean"), "the control hint names the jean binding")
 	_check(hint.contains("Meta+Ctrl+F19–F24 linsey"), "the control hint names the linsey binding")
 	_check(hint.contains("Meta+Alt+F19–F24 huck"), "the control hint names the huck binding")
 	_check(hint.contains("Meta+Shift+F19–F24 dimity"), "the control hint names the dimity binding")
 	_check(hint.contains("Meta+Ctrl+Alt+F19–F24 osnaburg"), "the control hint names the osnaburg binding")
 	_check(hint.contains("Meta+Ctrl+Shift+F19–F24 nainsook"), "the control hint names the nainsook binding")
+	_check(hint.contains("Meta+Alt+Shift+F19–F24 longcloth"), "the control hint names the longcloth binding")
+	_check(hint.contains("Meta+Ctrl+Alt+Shift+F19–F24 organdy"), "the control hint names the organdy binding")
+	_check(hint.contains("Ctrl+Alt+Shift+F19–F24 tarlatan"), "the control hint names the tarlatan binding")
+	_check(hint.contains("F19–F24 percale"), "the control hint names the percale binding")
+	_check(hint.contains("Shift+F19–F24 batiste"), "the control hint names the batiste binding")
+	_check(hint.contains("Alt+F19–F24broadcloth"), "the control hint names the broadcloth binding")
+	_check(hint.contains("Alt+Shift+F19–F24 chambray"), "the control hint names the chambray binding")
+	_check(hint.contains("Ctrl+F19–F24 seersucker"), "the control hint names the seersucker binding")
+	_check(hint.contains("Ctrl+Shift+F19–F24 gingham"), "the control hint names the gingham binding")
+	_check(hint.contains("Ctrl+Alt+F19–F24 shirting"), "the control hint names the shirting binding")
+	_check(hint.contains("F25–F30 zephyr"), "the control hint names the zephyr binding")
+	_check(hint.contains("Shift+F25–F30 poplin"), "the control hint names the poplin binding")
+	_check(hint.contains("Alt+F25–F30 sateen"), "the control hint names the sateen binding")
+	_check(hint.contains("Alt+Shift+F25–F30 faille"), "the control hint names the faille binding")
+	_check(hint.contains("Ctrl+F25–F30 grosgrain"), "the control hint names the grosgrain binding")
+	_check(hint.contains("Ctrl+Shift+F25–F30 taffeta"), "the control hint names the taffeta binding")
+	_check(hint.contains("Ctrl+Alt+F25–F30 organza"), "the control hint names the organza binding")
+	_check(hint.contains("Ctrl+Alt+Shift+F25–F30 chiffon"), "the control hint names the chiffon binding")
+	_check(hint.contains("Ctrl+Alt+Shift+Meta+F25–F30 georgette"), "the control hint names the georgette binding")
+	_check(hint.contains("Alt+Shift+Meta+F25–F30 ninon"), "the control hint names the ninon binding")
+	_check(hint.contains("Shift+Meta+F25–F30 charmeuse"), "the control hint names the charmeuse binding")
+	_check(hint.contains("G–L tulle"), "the control hint names the tulle binding")
 	_check(mica_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the mica row is labeled 1 through 6")
 	_check(
 		mica_tips == PackedStringArray(["The Dark Step", "The Seen Gap", "The Passed Lamp", "The Long Road", "The Early Catch", "The Last Mica"]),
@@ -2126,6 +3169,116 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(
 		nainsook_tips == PackedStringArray(["The Dark Nainsook", "The Hidden Nainsook", "The Passed Dimple", "The Open Nainsook", "The Lost Step", "The Last Nainsook"]),
 		"the nainsook buttons name the six nainsooks"
+	)
+	_check(longcloth_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the longcloth row is labeled 1 through 6")
+	_check(
+		longcloth_tips == PackedStringArray(["The Dark Longcloth", "The Hidden Longcloth", "The Passed Warp", "The Open Longcloth", "The Held Step", "The Last Longcloth"]),
+		"the longcloth buttons name the six longcloths"
+	)
+	_check(organdy_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the organdy row is labeled 1 through 6")
+	_check(
+		organdy_tips == PackedStringArray(["The Dark Organdy", "The Hidden Organdy", "The Passed Sheer", "The Open Organdy", "The Crisp Step", "The Last Organdy"]),
+		"the organdy buttons name the six organdies"
+	)
+	_check(tarlatan_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the tarlatan row is labeled 1 through 6")
+	_check(
+		tarlatan_tips == PackedStringArray(["The Dark Tarlatan", "The Hidden Tarlatan", "The Passed Starch", "The Open Tarlatan", "The Stiff Step", "The Last Tarlatan"]),
+		"the tarlatan buttons name the six tarlatans"
+	)
+	_check(percale_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the percale row is labeled 1 through 6")
+	_check(
+		percale_tips == PackedStringArray(["The Dark Percale", "The Hidden Percale", "The Passed Sheen", "The Open Percale", "The Refused Step", "The Last Percale"]),
+		"the percale buttons name the six percales"
+	)
+	_check(batiste_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the batiste row is labeled 1 through 6")
+	_check(
+		batiste_tips == PackedStringArray(["The Dark Batiste", "The Hidden Batiste", "The Passed Gloss", "The Open Batiste", "The Flash Step", "The Last Batiste"]),
+		"the batiste buttons name the six batistes"
+	)
+	_check(broadcloth_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the broadcloth row is labeled 1 through 6")
+	_check(
+		broadcloth_tips == PackedStringArray(["The Dark Broadcloth", "The Hidden Broadcloth", "The Passed Grain", "The Open Broadcloth", "The Firm Step", "The Last Broadcloth"]),
+		"the broadcloth buttons name the six broadcloths"
+	)
+	_check(chambray_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the chambray row is labeled 1 through 6")
+	_check(
+		chambray_tips == PackedStringArray(["The Dark Chambray", "The Hidden Chambray", "The Passed Check", "The Open Chambray", "The Crossed Step", "The Last Chambray"]),
+		"the chambray buttons name the six chambrays"
+	)
+	_check(seersucker_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the seersucker row is labeled 1 through 6")
+	_check(
+		seersucker_tips == PackedStringArray(["The Dark Seersucker", "The Hidden Seersucker", "The Passed Pucker", "The Open Seersucker", "The Puckered Step", "The Last Seersucker"]),
+		"the seersucker buttons name the six seersuckers"
+	)
+	_check(gingham_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the gingham row is labeled 1 through 6")
+	_check(
+		gingham_tips == PackedStringArray(["The Dark Gingham", "The Hidden Gingham", "The Passed Square", "The Open Gingham", "The Checked Step", "The Last Gingham"]),
+		"the gingham buttons name the six ginghams"
+	)
+	_check(shirting_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the shirting row is labeled 1 through 6")
+	_check(
+		shirting_tips == PackedStringArray(["The Dark Shirting", "The Hidden Shirting", "The Passed Selvage", "The Open Shirting", "The Woven Step", "The Last Shirting"]),
+		"the shirting buttons name the six shirtings"
+	)
+	_check(zephyr_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the zephyr row is labeled 1 through 6")
+	_check(
+		zephyr_tips == PackedStringArray(["The Dark Zephyr", "The Hidden Zephyr", "The Passed Breeze", "The Open Zephyr", "The Airy Step", "The Last Zephyr"]),
+		"the zephyr buttons name the six zephyrs"
+	)
+	_check(poplin_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the poplin row is labeled 1 through 6")
+	_check(
+		poplin_tips == PackedStringArray(["The Dark Poplin", "The Hidden Poplin", "The Passed Rib", "The Open Poplin", "The Ribbed Step", "The Last Poplin"]),
+		"the poplin buttons name the six poplins"
+	)
+	_check(sateen_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the sateen row is labeled 1 through 6")
+	_check(
+		sateen_tips == PackedStringArray(["The Dark Sateen", "The Hidden Sateen", "The Passed Luster", "The Open Sateen", "The Lustrous Step", "The Last Sateen"]),
+		"the sateen buttons name the six sateens"
+	)
+	_check(faille_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the faille row is labeled 1 through 6")
+	_check(
+		faille_tips == PackedStringArray(["The Dark Faille", "The Hidden Faille", "The Passed Ridge", "The Open Faille", "The Ridged Step", "The Last Faille"]),
+		"the faille buttons name the six failles"
+	)
+	_check(grosgrain_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the grosgrain row is labeled 1 through 6")
+	_check(
+		grosgrain_tips == PackedStringArray(["The Dark Grosgrain", "The Hidden Grosgrain", "The Passed Ribbon", "The Open Grosgrain", "The Ribboned Step", "The Last Grosgrain"]),
+		"the grosgrain buttons name the six grosgrains"
+	)
+	_check(taffeta_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the taffeta row is labeled 1 through 6")
+	_check(
+		taffeta_tips == PackedStringArray(["The Dark Taffeta", "The Hidden Taffeta", "The Passed Rustle", "The Open Taffeta", "The Rustling Step", "The Last Taffeta"]),
+		"the taffeta buttons name the six taffetas"
+	)
+	_check(organza_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the organza row is labeled 1 through 6")
+	_check(
+		organza_tips == PackedStringArray(["The Dark Organza", "The Hidden Organza", "The Passed Gossamer", "The Open Organza", "The Gossamer Step", "The Last Organza"]),
+		"the organza buttons name the six organzas"
+	)
+	_check(chiffon_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the chiffon row is labeled 1 through 6")
+	_check(
+		chiffon_tips == PackedStringArray(["The Dark Chiffon", "The Hidden Chiffon", "The Passed Float", "The Open Chiffon", "The Floating Step", "The Last Chiffon"]),
+		"the chiffon buttons name the six chiffons"
+	)
+	_check(georgette_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the georgette row is labeled 1 through 6")
+	_check(
+		georgette_tips == PackedStringArray(["The Dark Georgette", "The Hidden Georgette", "The Passed Crinkle", "The Open Georgette", "The Crinkled Step", "The Last Georgette"]),
+		"the georgette buttons name the six georgettes"
+	)
+	_check(ninon_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the ninon row is labeled 1 through 6")
+	_check(
+		ninon_tips == PackedStringArray(["The Dark Ninon", "The Hidden Ninon", "The Passed Web", "The Open Ninon", "The Webbed Step", "The Last Ninon"]),
+		"the ninon buttons name the six ninons"
+	)
+	_check(charmeuse_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the charmeuse row is labeled 1 through 6")
+	_check(
+		charmeuse_tips == PackedStringArray(["The Dark Charmeuse", "The Hidden Charmeuse", "The Passed Drape", "The Open Charmeuse", "The Draped Step", "The Last Charmeuse"]),
+		"the charmeuse buttons name the six charmeuses"
+	)
+	_check(tulle_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the tulle row is labeled 1 through 6")
+	_check(
+		tulle_tips == PackedStringArray(["The Dark Tulle", "The Hidden Tulle", "The Passed Net", "The Open Tulle", "The Netted Step", "The Last Tulle"]),
+		"the tulle buttons name the six tulles"
 	)
 	_check(porch_buttons == PackedStringArray(["1", "2", "3", "4", "5", "6"]), "the porch row is labeled 1 through 6")
 	_check(
@@ -2888,7 +4041,7 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(main._huck_index(dimity_first) == -1, "the huck handler ignores meta+shift+F19")
 	_check(main._canvas_index(dimity_first) == -1, "the canvas handler ignores meta+shift+F19")
 	_check(main._puzzle_index_for_key(dimity_ctrl) == 230, "meta+ctrl+shift+F19 selects the first nainsook room")
-	_check(main._puzzle_index_for_key(dimity_alt) == -1, "meta+alt+shift+F19 selects nothing")
+	_check(main._puzzle_index_for_key(dimity_alt) == 236, "meta+alt+shift+F19 selects the first longcloth room")
 	var osnaburg_first := InputEventKey.new()
 	osnaburg_first.physical_keycode = KEY_F19
 	osnaburg_first.keycode = KEY_F19
@@ -2934,7 +4087,576 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(main._linsey_index(osnaburg_first) == -1, "the linsey handler ignores meta+ctrl+alt+F19")
 	_check(main._huck_index(osnaburg_first) == -1, "the huck handler ignores meta+ctrl+alt+F19")
 	_check(main._dimity_index(osnaburg_first) == -1, "the dimity handler ignores meta+ctrl+alt+F19")
-	_check(main._puzzle_index_for_key(osnaburg_shift) == -1, "meta+ctrl+alt+shift+F19 selects nothing")
+	_check(main._puzzle_index_for_key(osnaburg_shift) == 242, "meta+ctrl+alt+shift+F19 selects the first organdy room")
+	var organdy_last := InputEventKey.new()
+	organdy_last.physical_keycode = KEY_F24
+	organdy_last.keycode = KEY_F24
+	organdy_last.meta_pressed = true
+	organdy_last.ctrl_pressed = true
+	organdy_last.alt_pressed = true
+	organdy_last.shift_pressed = true
+	var organdy_physical := InputEventKey.new()
+	organdy_physical.physical_keycode = KEY_F20
+	organdy_physical.keycode = KEY_NONE
+	organdy_physical.meta_pressed = true
+	organdy_physical.ctrl_pressed = true
+	organdy_physical.alt_pressed = true
+	organdy_physical.shift_pressed = true
+	_check(main._puzzle_index_for_key(organdy_last) == 247, "meta+ctrl+alt+shift+F24 selects the last organdy room")
+	_check(main._puzzle_index_for_key(organdy_physical) == 243, "the physical meta+ctrl+alt+shift+F20 key selects the second organdy room")
+	_check(main._organdy_index(osnaburg_shift) == 0, "the organdy handler takes meta+ctrl+alt+shift+F19")
+	_check(main._organdy_index(dimity_alt) == -1, "the organdy handler ignores meta+alt+shift+F19")
+	_check(main._organdy_index(dimity_ctrl) == -1, "the organdy handler ignores meta+ctrl+shift+F19")
+	_check(main._organdy_index(osnaburg_first) == -1, "the organdy handler ignores meta+ctrl+alt+F19")
+	_check(main._organdy_index(jean_first) == -1, "the organdy handler ignores meta+F19")
+	_check(main._longcloth_index(osnaburg_shift) == -1, "the longcloth handler ignores meta+ctrl+alt+shift+F19")
+	_check(main._nainsook_index(osnaburg_shift) == -1, "the nainsook handler ignores meta+ctrl+alt+shift+F19")
+	_check(main._osnaburg_index(osnaburg_shift) == -1, "the osnaburg handler ignores meta+ctrl+alt+shift+F19")
+	_check(main._dimity_index(osnaburg_shift) == -1, "the dimity handler ignores meta+ctrl+alt+shift+F19")
+	_check(main._huck_index(osnaburg_shift) == -1, "the huck handler ignores meta+ctrl+alt+shift+F19")
+	var tarlatan_first := InputEventKey.new()
+	tarlatan_first.physical_keycode = KEY_F19
+	tarlatan_first.keycode = KEY_F19
+	tarlatan_first.ctrl_pressed = true
+	tarlatan_first.alt_pressed = true
+	tarlatan_first.shift_pressed = true
+	var tarlatan_last := InputEventKey.new()
+	tarlatan_last.physical_keycode = KEY_F24
+	tarlatan_last.keycode = KEY_F24
+	tarlatan_last.ctrl_pressed = true
+	tarlatan_last.alt_pressed = true
+	tarlatan_last.shift_pressed = true
+	var tarlatan_physical := InputEventKey.new()
+	tarlatan_physical.physical_keycode = KEY_F20
+	tarlatan_physical.keycode = KEY_NONE
+	tarlatan_physical.ctrl_pressed = true
+	tarlatan_physical.alt_pressed = true
+	tarlatan_physical.shift_pressed = true
+	_check(main._puzzle_index_for_key(tarlatan_first) == 248, "ctrl+alt+shift+F19 without meta selects the first tarlatan room")
+	_check(main._puzzle_index_for_key(tarlatan_last) == 253, "ctrl+alt+shift+F24 without meta selects the last tarlatan room")
+	_check(main._puzzle_index_for_key(tarlatan_physical) == 249, "the physical ctrl+alt+shift+F20 key selects the second tarlatan room")
+	_check(main._tarlatan_index(tarlatan_first) == 0, "the tarlatan handler takes ctrl+alt+shift+F19")
+	_check(main._tarlatan_index(osnaburg_shift) == -1, "the tarlatan handler ignores meta+ctrl+alt+shift+F19")
+	_check(main._tarlatan_index(dimity_alt) == -1, "the tarlatan handler ignores meta+alt+shift+F19")
+	_check(main._tarlatan_index(dimity_ctrl) == -1, "the tarlatan handler ignores meta+ctrl+shift+F19")
+	_check(main._tarlatan_index(osnaburg_first) == -1, "the tarlatan handler ignores meta+ctrl+alt+F19")
+	_check(main._tarlatan_index(jean_first) == -1, "the tarlatan handler ignores meta+F19")
+	_check(main._organdy_index(tarlatan_first) == -1, "the organdy handler ignores ctrl+alt+shift+F19")
+	_check(main._longcloth_index(tarlatan_first) == -1, "the longcloth handler ignores ctrl+alt+shift+F19")
+	_check(main._mica_index(tarlatan_first) == -1, "the mica handler ignores ctrl+alt+shift+F19")
+	var percale_first := InputEventKey.new()
+	percale_first.physical_keycode = KEY_F19
+	percale_first.keycode = KEY_F19
+	var percale_last := InputEventKey.new()
+	percale_last.physical_keycode = KEY_F24
+	percale_last.keycode = KEY_F24
+	var percale_physical := InputEventKey.new()
+	percale_physical.physical_keycode = KEY_F20
+	percale_physical.keycode = KEY_NONE
+	_check(main._puzzle_index_for_key(percale_first) == 254, "F19 without meta, ctrl, alt, and shift selects the first percale room")
+	_check(main._puzzle_index_for_key(percale_last) == 259, "F24 without meta, ctrl, alt, and shift selects the last percale room")
+	_check(main._puzzle_index_for_key(percale_physical) == 255, "the physical F20 key selects the second percale room")
+	_check(main._percale_index(percale_first) == 0, "the percale handler takes F19")
+	_check(main._percale_index(tarlatan_first) == -1, "the percale handler ignores ctrl+alt+shift+F19")
+	_check(main._percale_index(osnaburg_shift) == -1, "the percale handler ignores meta+ctrl+alt+shift+F19")
+	_check(main._percale_index(dimity_alt) == -1, "the percale handler ignores meta+alt+shift+F19")
+	_check(main._percale_index(jean_first) == -1, "the percale handler ignores meta+F19")
+	_check(main._tarlatan_index(percale_first) == -1, "the tarlatan handler ignores F19")
+	_check(main._organdy_index(percale_first) == -1, "the organdy handler ignores F19")
+	_check(main._longcloth_index(percale_first) == -1, "the longcloth handler ignores F19")
+	_check(main._jean_index(percale_first) == -1, "the jean handler ignores F19")
+	var batiste_first := InputEventKey.new()
+	batiste_first.physical_keycode = KEY_F19
+	batiste_first.keycode = KEY_F19
+	batiste_first.shift_pressed = true
+	var batiste_last := InputEventKey.new()
+	batiste_last.physical_keycode = KEY_F24
+	batiste_last.keycode = KEY_F24
+	batiste_last.shift_pressed = true
+	var batiste_physical := InputEventKey.new()
+	batiste_physical.physical_keycode = KEY_F20
+	batiste_physical.keycode = KEY_NONE
+	batiste_physical.shift_pressed = true
+	_check(main._puzzle_index_for_key(batiste_first) == 260, "shift+F19 without meta, ctrl, and alt selects the first batiste room")
+	_check(main._puzzle_index_for_key(batiste_last) == 265, "shift+F24 without meta, ctrl, and alt selects the last batiste room")
+	_check(main._puzzle_index_for_key(batiste_physical) == 261, "the physical shift+F20 key selects the second batiste room")
+	_check(main._batiste_index(batiste_first) == 0, "the batiste handler takes shift+F19")
+	_check(main._batiste_index(percale_first) == -1, "the batiste handler ignores F19")
+	_check(main._batiste_index(tarlatan_first) == -1, "the batiste handler ignores ctrl+alt+shift+F19")
+	_check(main._batiste_index(osnaburg_shift) == -1, "the batiste handler ignores meta+ctrl+alt+shift+F19")
+	_check(main._batiste_index(jean_first) == -1, "the batiste handler ignores meta+F19")
+	_check(main._percale_index(batiste_first) == -1, "the percale handler ignores shift+F19")
+	_check(main._court_index(batiste_first) == -1, "the court handler ignores shift+F19")
+	_check(main._dimity_index(batiste_first) == -1, "the dimity handler ignores shift+F19")
+	_check(main._canvas_index(batiste_first) == -1, "the canvas handler ignores shift+F19")
+	var broadcloth_first := InputEventKey.new()
+	broadcloth_first.physical_keycode = KEY_F19
+	broadcloth_first.keycode = KEY_F19
+	broadcloth_first.alt_pressed = true
+	var broadcloth_last := InputEventKey.new()
+	broadcloth_last.physical_keycode = KEY_F24
+	broadcloth_last.keycode = KEY_F24
+	broadcloth_last.alt_pressed = true
+	var broadcloth_physical := InputEventKey.new()
+	broadcloth_physical.physical_keycode = KEY_F20
+	broadcloth_physical.keycode = KEY_NONE
+	broadcloth_physical.alt_pressed = true
+	_check(main._puzzle_index_for_key(broadcloth_first) == 266, "alt+F19 without meta, ctrl, and shift selects the first broadcloth room")
+	_check(main._puzzle_index_for_key(broadcloth_last) == 271, "alt+F24 without meta, ctrl, and shift selects the last broadcloth room")
+	_check(main._puzzle_index_for_key(broadcloth_physical) == 267, "the physical alt+F20 key selects the second broadcloth room")
+	_check(main._broadcloth_index(broadcloth_first) == 0, "the broadcloth handler takes alt+F19")
+	_check(main._broadcloth_index(batiste_first) == -1, "the broadcloth handler ignores shift+F19")
+	_check(main._broadcloth_index(percale_first) == -1, "the broadcloth handler ignores F19")
+	_check(main._broadcloth_index(tarlatan_first) == -1, "the broadcloth handler ignores ctrl+alt+shift+F19")
+	_check(main._broadcloth_index(jean_first) == -1, "the broadcloth handler ignores meta+F19")
+	_check(main._batiste_index(broadcloth_first) == -1, "the batiste handler ignores alt+F19")
+	_check(main._percale_index(broadcloth_first) == -1, "the percale handler ignores alt+F19")
+	_check(main._nave_index(broadcloth_first) == -1, "the nave handler ignores alt+F19")
+	_check(main._huck_index(broadcloth_first) == -1, "the huck handler ignores alt+F19")
+	var chambray_first := InputEventKey.new()
+	chambray_first.physical_keycode = KEY_F19
+	chambray_first.keycode = KEY_F19
+	chambray_first.alt_pressed = true
+	chambray_first.shift_pressed = true
+	var chambray_last := InputEventKey.new()
+	chambray_last.physical_keycode = KEY_F24
+	chambray_last.keycode = KEY_F24
+	chambray_last.alt_pressed = true
+	chambray_last.shift_pressed = true
+	var chambray_physical := InputEventKey.new()
+	chambray_physical.physical_keycode = KEY_F20
+	chambray_physical.keycode = KEY_NONE
+	chambray_physical.alt_pressed = true
+	chambray_physical.shift_pressed = true
+	_check(main._puzzle_index_for_key(chambray_first) == 272, "alt+shift+F19 without meta and ctrl selects the first chambray room")
+	_check(main._puzzle_index_for_key(chambray_last) == 277, "alt+shift+F24 without meta and ctrl selects the last chambray room")
+	_check(main._puzzle_index_for_key(chambray_physical) == 273, "the physical alt+shift+F20 key selects the second chambray room")
+	_check(main._chambray_index(chambray_first) == 0, "the chambray handler takes alt+shift+F19")
+	_check(main._chambray_index(broadcloth_first) == -1, "the chambray handler ignores alt+F19")
+	_check(main._chambray_index(batiste_first) == -1, "the chambray handler ignores shift+F19")
+	_check(main._broadcloth_index(chambray_first) == -1, "the broadcloth handler ignores alt+shift+F19")
+	_check(main._batiste_index(chambray_first) == -1, "the batiste handler ignores alt+shift+F19")
+	_check(main._oriel_index(chambray_first) == -1, "the oriel handler ignores alt+shift+F19")
+	_check(main._nave_index(chambray_first) == -1, "the nave handler ignores alt+shift+F19")
+	var seersucker_first := InputEventKey.new()
+	seersucker_first.physical_keycode = KEY_F19
+	seersucker_first.keycode = KEY_F19
+	seersucker_first.ctrl_pressed = true
+	var seersucker_last := InputEventKey.new()
+	seersucker_last.physical_keycode = KEY_F24
+	seersucker_last.keycode = KEY_F24
+	seersucker_last.ctrl_pressed = true
+	var seersucker_physical := InputEventKey.new()
+	seersucker_physical.physical_keycode = KEY_F20
+	seersucker_physical.keycode = KEY_NONE
+	seersucker_physical.ctrl_pressed = true
+	_check(main._puzzle_index_for_key(seersucker_first) == 278, "ctrl+F19 without meta, alt, and shift selects the first seersucker room")
+	_check(main._puzzle_index_for_key(seersucker_last) == 283, "ctrl+F24 without meta, alt, and shift selects the last seersucker room")
+	_check(main._puzzle_index_for_key(seersucker_physical) == 279, "the physical ctrl+F20 key selects the second seersucker room")
+	_check(main._seersucker_index(seersucker_first) == 0, "the seersucker handler takes ctrl+F19")
+	_check(main._seersucker_index(chambray_first) == -1, "the seersucker handler ignores alt+shift+F19")
+	_check(main._seersucker_index(broadcloth_first) == -1, "the seersucker handler ignores alt+F19")
+	_check(main._chambray_index(seersucker_first) == -1, "the chambray handler ignores ctrl+F19")
+	_check(main._broadcloth_index(seersucker_first) == -1, "the broadcloth handler ignores ctrl+F19")
+	_check(main._percale_index(seersucker_first) == -1, "the percale handler ignores ctrl+F19")
+	_check(main._cloister_index(seersucker_first) == -1, "the cloister handler ignores ctrl+F19")
+	_check(main._linsey_index(seersucker_first) == -1, "the linsey handler ignores ctrl+F19 without meta")
+	var gingham_first := InputEventKey.new()
+	gingham_first.physical_keycode = KEY_F19
+	gingham_first.keycode = KEY_F19
+	gingham_first.ctrl_pressed = true
+	gingham_first.shift_pressed = true
+	var gingham_last := InputEventKey.new()
+	gingham_last.physical_keycode = KEY_F24
+	gingham_last.keycode = KEY_F24
+	gingham_last.ctrl_pressed = true
+	gingham_last.shift_pressed = true
+	var gingham_physical := InputEventKey.new()
+	gingham_physical.physical_keycode = KEY_F20
+	gingham_physical.keycode = KEY_NONE
+	gingham_physical.ctrl_pressed = true
+	gingham_physical.shift_pressed = true
+	_check(main._puzzle_index_for_key(gingham_first) == 284, "ctrl+shift+F19 without meta and alt selects the first gingham room")
+	_check(main._puzzle_index_for_key(gingham_last) == 289, "ctrl+shift+F24 without meta and alt selects the last gingham room")
+	_check(main._puzzle_index_for_key(gingham_physical) == 285, "the physical ctrl+shift+F20 key selects the second gingham room")
+	_check(main._gingham_index(gingham_first) == 0, "the gingham handler takes ctrl+shift+F19")
+	_check(main._gingham_index(seersucker_first) == -1, "the gingham handler ignores ctrl+F19")
+	_check(main._gingham_index(chambray_first) == -1, "the gingham handler ignores alt+shift+F19")
+	_check(main._seersucker_index(gingham_first) == -1, "the seersucker handler ignores ctrl+shift+F19")
+	_check(main._chambray_index(gingham_first) == -1, "the chambray handler ignores ctrl+shift+F19")
+	_check(main._porch_index(gingham_first) == -1, "the porch handler ignores ctrl+shift+F19")
+	_check(main._broadcloth_index(gingham_first) == -1, "the broadcloth handler ignores ctrl+shift+F19")
+	var shirting_first := InputEventKey.new()
+	shirting_first.physical_keycode = KEY_F19
+	shirting_first.keycode = KEY_F19
+	shirting_first.ctrl_pressed = true
+	shirting_first.alt_pressed = true
+	var shirting_last := InputEventKey.new()
+	shirting_last.physical_keycode = KEY_F24
+	shirting_last.keycode = KEY_F24
+	shirting_last.ctrl_pressed = true
+	shirting_last.alt_pressed = true
+	var shirting_physical := InputEventKey.new()
+	shirting_physical.physical_keycode = KEY_F20
+	shirting_physical.keycode = KEY_NONE
+	shirting_physical.ctrl_pressed = true
+	shirting_physical.alt_pressed = true
+	_check(main._puzzle_index_for_key(shirting_first) == 290, "ctrl+alt+F19 without meta and shift selects the first shirting room")
+	_check(main._puzzle_index_for_key(shirting_last) == 295, "ctrl+alt+F24 without meta and shift selects the last shirting room")
+	_check(main._puzzle_index_for_key(shirting_physical) == 291, "the physical ctrl+alt+F20 key selects the second shirting room")
+	_check(main._shirting_index(shirting_first) == 0, "the shirting handler takes ctrl+alt+F19")
+	_check(main._shirting_index(gingham_first) == -1, "the shirting handler ignores ctrl+shift+F19")
+	_check(main._shirting_index(seersucker_first) == -1, "the shirting handler ignores ctrl+F19")
+	_check(main._gingham_index(shirting_first) == -1, "the gingham handler ignores ctrl+alt+F19")
+	_check(main._tarlatan_index(shirting_first) == -1, "the tarlatan handler ignores ctrl+alt+F19")
+	_check(main._broadcloth_index(shirting_first) == -1, "the broadcloth handler ignores ctrl+alt+F19")
+	_check(main._shade_index(shirting_first) == -1, "the shade handler ignores ctrl+alt+F19")
+	var zephyr_first := InputEventKey.new()
+	zephyr_first.physical_keycode = KEY_F25
+	zephyr_first.keycode = KEY_F25
+	var zephyr_last := InputEventKey.new()
+	zephyr_last.physical_keycode = KEY_F30
+	zephyr_last.keycode = KEY_F30
+	var zephyr_physical := InputEventKey.new()
+	zephyr_physical.physical_keycode = KEY_F26
+	zephyr_physical.keycode = KEY_NONE
+	_check(main._puzzle_index_for_key(zephyr_first) == 296, "F25 without meta, ctrl, alt, and shift selects the first zephyr room")
+	_check(main._puzzle_index_for_key(zephyr_last) == 301, "F30 without meta, ctrl, alt, and shift selects the last zephyr room")
+	_check(main._puzzle_index_for_key(zephyr_physical) == 297, "the physical F26 key selects the second zephyr room")
+	_check(main._zephyr_index(zephyr_first) == 0, "the zephyr handler takes F25")
+	_check(main._zephyr_index(shirting_first) == -1, "the zephyr handler ignores ctrl+alt+F19")
+	_check(main._zephyr_index(percale_first) == -1, "the zephyr handler ignores F19")
+	_check(main._shirting_index(zephyr_first) == -1, "the shirting handler ignores F25")
+	_check(main._percale_index(zephyr_first) == -1, "the percale handler ignores F25")
+	_check(main._attic_index(zephyr_first) == -1, "the attic handler ignores F25")
+	var poplin_first := InputEventKey.new()
+	poplin_first.physical_keycode = KEY_F25
+	poplin_first.keycode = KEY_F25
+	poplin_first.shift_pressed = true
+	var poplin_last := InputEventKey.new()
+	poplin_last.physical_keycode = KEY_F30
+	poplin_last.keycode = KEY_F30
+	poplin_last.shift_pressed = true
+	var poplin_physical := InputEventKey.new()
+	poplin_physical.physical_keycode = KEY_F26
+	poplin_physical.keycode = KEY_NONE
+	poplin_physical.shift_pressed = true
+	_check(main._puzzle_index_for_key(poplin_first) == 302, "shift+F25 without meta, ctrl, and alt selects the first poplin room")
+	_check(main._puzzle_index_for_key(poplin_last) == 307, "shift+F30 without meta, ctrl, and alt selects the last poplin room")
+	_check(main._puzzle_index_for_key(poplin_physical) == 303, "the physical shift+F26 key selects the second poplin room")
+	_check(main._poplin_index(poplin_first) == 0, "the poplin handler takes shift+F25")
+	_check(main._poplin_index(zephyr_first) == -1, "the poplin handler ignores F25")
+	_check(main._zephyr_index(poplin_first) == -1, "the zephyr handler ignores shift+F25")
+	_check(main._batiste_index(poplin_first) == -1, "the batiste handler ignores shift+F25")
+	_check(main._shirting_index(poplin_first) == -1, "the shirting handler ignores shift+F25")
+	var sateen_first := InputEventKey.new()
+	sateen_first.physical_keycode = KEY_F25
+	sateen_first.keycode = KEY_F25
+	sateen_first.alt_pressed = true
+	var sateen_last := InputEventKey.new()
+	sateen_last.physical_keycode = KEY_F30
+	sateen_last.keycode = KEY_F30
+	sateen_last.alt_pressed = true
+	var sateen_physical := InputEventKey.new()
+	sateen_physical.physical_keycode = KEY_F26
+	sateen_physical.keycode = KEY_NONE
+	sateen_physical.alt_pressed = true
+	_check(main._puzzle_index_for_key(sateen_first) == 308, "alt+F25 without meta, ctrl, and shift selects the first sateen room")
+	_check(main._puzzle_index_for_key(sateen_last) == 313, "alt+F30 without meta, ctrl, and shift selects the last sateen room")
+	_check(main._puzzle_index_for_key(sateen_physical) == 309, "the physical alt+F26 key selects the second sateen room")
+	_check(main._sateen_index(sateen_first) == 0, "the sateen handler takes alt+F25")
+	_check(main._sateen_index(poplin_first) == -1, "the sateen handler ignores shift+F25")
+	_check(main._sateen_index(zephyr_first) == -1, "the sateen handler ignores F25")
+	_check(main._poplin_index(sateen_first) == -1, "the poplin handler ignores alt+F25")
+	_check(main._zephyr_index(sateen_first) == -1, "the zephyr handler ignores alt+F25")
+	_check(main._broadcloth_index(sateen_first) == -1, "the broadcloth handler ignores alt+F25")
+	var faille_first := InputEventKey.new()
+	faille_first.physical_keycode = KEY_F25
+	faille_first.keycode = KEY_F25
+	faille_first.alt_pressed = true
+	faille_first.shift_pressed = true
+	var faille_last := InputEventKey.new()
+	faille_last.physical_keycode = KEY_F30
+	faille_last.keycode = KEY_F30
+	faille_last.alt_pressed = true
+	faille_last.shift_pressed = true
+	var faille_physical := InputEventKey.new()
+	faille_physical.physical_keycode = KEY_F26
+	faille_physical.keycode = KEY_NONE
+	faille_physical.alt_pressed = true
+	faille_physical.shift_pressed = true
+	_check(main._puzzle_index_for_key(faille_first) == 314, "alt+shift+F25 without meta and ctrl selects the first faille room")
+	_check(main._puzzle_index_for_key(faille_last) == 319, "alt+shift+F30 without meta and ctrl selects the last faille room")
+	_check(main._puzzle_index_for_key(faille_physical) == 315, "the physical alt+shift+F26 key selects the second faille room")
+	_check(main._faille_index(faille_first) == 0, "the faille handler takes alt+shift+F25")
+	_check(main._faille_index(sateen_first) == -1, "the faille handler ignores alt+F25")
+	_check(main._faille_index(poplin_first) == -1, "the faille handler ignores shift+F25")
+	_check(main._faille_index(zephyr_first) == -1, "the faille handler ignores F25")
+	_check(main._sateen_index(faille_first) == -1, "the sateen handler ignores alt+shift+F25")
+	_check(main._poplin_index(faille_first) == -1, "the poplin handler ignores alt+shift+F25")
+	_check(main._zephyr_index(faille_first) == -1, "the zephyr handler ignores alt+shift+F25")
+	_check(main._chambray_index(faille_first) == -1, "the chambray handler ignores alt+shift+F25")
+	var grosgrain_first := InputEventKey.new()
+	grosgrain_first.physical_keycode = KEY_F25
+	grosgrain_first.keycode = KEY_F25
+	grosgrain_first.ctrl_pressed = true
+	var grosgrain_last := InputEventKey.new()
+	grosgrain_last.physical_keycode = KEY_F30
+	grosgrain_last.keycode = KEY_F30
+	grosgrain_last.ctrl_pressed = true
+	var grosgrain_physical := InputEventKey.new()
+	grosgrain_physical.physical_keycode = KEY_F26
+	grosgrain_physical.keycode = KEY_NONE
+	grosgrain_physical.ctrl_pressed = true
+	_check(main._puzzle_index_for_key(grosgrain_first) == 320, "ctrl+F25 without meta, alt, and shift selects the first grosgrain room")
+	_check(main._puzzle_index_for_key(grosgrain_last) == 325, "ctrl+F30 without meta, alt, and shift selects the last grosgrain room")
+	_check(main._puzzle_index_for_key(grosgrain_physical) == 321, "the physical ctrl+F26 key selects the second grosgrain room")
+	_check(main._grosgrain_index(grosgrain_first) == 0, "the grosgrain handler takes ctrl+F25")
+	_check(main._grosgrain_index(faille_first) == -1, "the grosgrain handler ignores alt+shift+F25")
+	_check(main._grosgrain_index(sateen_first) == -1, "the grosgrain handler ignores alt+F25")
+	_check(main._grosgrain_index(poplin_first) == -1, "the grosgrain handler ignores shift+F25")
+	_check(main._grosgrain_index(zephyr_first) == -1, "the grosgrain handler ignores F25")
+	_check(main._grosgrain_index(seersucker_first) == -1, "the grosgrain handler ignores ctrl+F19")
+	_check(main._faille_index(grosgrain_first) == -1, "the faille handler ignores ctrl+F25")
+	_check(main._sateen_index(grosgrain_first) == -1, "the sateen handler ignores ctrl+F25")
+	_check(main._poplin_index(grosgrain_first) == -1, "the poplin handler ignores ctrl+F25")
+	_check(main._zephyr_index(grosgrain_first) == -1, "the zephyr handler ignores ctrl+F25")
+	_check(main._seersucker_index(grosgrain_first) == -1, "the seersucker handler ignores ctrl+F25")
+	var taffeta_first := InputEventKey.new()
+	taffeta_first.physical_keycode = KEY_F25
+	taffeta_first.keycode = KEY_F25
+	taffeta_first.ctrl_pressed = true
+	taffeta_first.shift_pressed = true
+	var taffeta_last := InputEventKey.new()
+	taffeta_last.physical_keycode = KEY_F30
+	taffeta_last.keycode = KEY_F30
+	taffeta_last.ctrl_pressed = true
+	taffeta_last.shift_pressed = true
+	var taffeta_physical := InputEventKey.new()
+	taffeta_physical.physical_keycode = KEY_F26
+	taffeta_physical.keycode = KEY_NONE
+	taffeta_physical.ctrl_pressed = true
+	taffeta_physical.shift_pressed = true
+	_check(main._puzzle_index_for_key(taffeta_first) == 326, "ctrl+shift+F25 without meta and alt selects the first taffeta room")
+	_check(main._puzzle_index_for_key(taffeta_last) == 331, "ctrl+shift+F30 without meta and alt selects the last taffeta room")
+	_check(main._puzzle_index_for_key(taffeta_physical) == 327, "the physical ctrl+shift+F26 key selects the second taffeta room")
+	_check(main._taffeta_index(taffeta_first) == 0, "the taffeta handler takes ctrl+shift+F25")
+	_check(main._taffeta_index(grosgrain_first) == -1, "the taffeta handler ignores ctrl+F25")
+	_check(main._taffeta_index(gingham_first) == -1, "the taffeta handler ignores ctrl+shift+F19")
+	_check(main._taffeta_index(faille_first) == -1, "the taffeta handler ignores alt+shift+F25")
+	_check(main._taffeta_index(sateen_first) == -1, "the taffeta handler ignores alt+F25")
+	_check(main._taffeta_index(poplin_first) == -1, "the taffeta handler ignores shift+F25")
+	_check(main._taffeta_index(zephyr_first) == -1, "the taffeta handler ignores F25")
+	_check(main._grosgrain_index(taffeta_first) == -1, "the grosgrain handler ignores ctrl+shift+F25")
+	_check(main._gingham_index(taffeta_first) == -1, "the gingham handler ignores ctrl+shift+F25")
+	_check(main._faille_index(taffeta_first) == -1, "the faille handler ignores ctrl+shift+F25")
+	_check(main._sateen_index(taffeta_first) == -1, "the sateen handler ignores ctrl+shift+F25")
+	_check(main._poplin_index(taffeta_first) == -1, "the poplin handler ignores ctrl+shift+F25")
+	_check(main._zephyr_index(taffeta_first) == -1, "the zephyr handler ignores ctrl+shift+F25")
+	var organza_first := InputEventKey.new()
+	organza_first.physical_keycode = KEY_F25
+	organza_first.keycode = KEY_F25
+	organza_first.ctrl_pressed = true
+	organza_first.alt_pressed = true
+	var organza_last := InputEventKey.new()
+	organza_last.physical_keycode = KEY_F30
+	organza_last.keycode = KEY_F30
+	organza_last.ctrl_pressed = true
+	organza_last.alt_pressed = true
+	var organza_physical := InputEventKey.new()
+	organza_physical.physical_keycode = KEY_F26
+	organza_physical.keycode = KEY_NONE
+	organza_physical.ctrl_pressed = true
+	organza_physical.alt_pressed = true
+	_check(main._puzzle_index_for_key(organza_first) == 332, "ctrl+alt+F25 without meta and shift selects the first organza room")
+	_check(main._puzzle_index_for_key(organza_last) == 337, "ctrl+alt+F30 without meta and shift selects the last organza room")
+	_check(main._puzzle_index_for_key(organza_physical) == 333, "the physical ctrl+alt+F26 key selects the second organza room")
+	_check(main._organza_index(organza_first) == 0, "the organza handler takes ctrl+alt+F25")
+	_check(main._organza_index(taffeta_first) == -1, "the organza handler ignores ctrl+shift+F25")
+	_check(main._organza_index(shirting_first) == -1, "the organza handler ignores ctrl+alt+F19")
+	_check(main._organza_index(grosgrain_first) == -1, "the organza handler ignores ctrl+F25")
+	_check(main._organza_index(faille_first) == -1, "the organza handler ignores alt+shift+F25")
+	_check(main._organza_index(sateen_first) == -1, "the organza handler ignores alt+F25")
+	_check(main._organza_index(poplin_first) == -1, "the organza handler ignores shift+F25")
+	_check(main._organza_index(zephyr_first) == -1, "the organza handler ignores F25")
+	_check(main._taffeta_index(organza_first) == -1, "the taffeta handler ignores ctrl+alt+F25")
+	_check(main._shirting_index(organza_first) == -1, "the shirting handler ignores ctrl+alt+F25")
+	_check(main._grosgrain_index(organza_first) == -1, "the grosgrain handler ignores ctrl+alt+F25")
+	_check(main._faille_index(organza_first) == -1, "the faille handler ignores ctrl+alt+F25")
+	_check(main._sateen_index(organza_first) == -1, "the sateen handler ignores ctrl+alt+F25")
+	_check(main._poplin_index(organza_first) == -1, "the poplin handler ignores ctrl+alt+F25")
+	_check(main._zephyr_index(organza_first) == -1, "the zephyr handler ignores ctrl+alt+F25")
+	var chiffon_first := InputEventKey.new()
+	chiffon_first.physical_keycode = KEY_F25
+	chiffon_first.keycode = KEY_F25
+	chiffon_first.ctrl_pressed = true
+	chiffon_first.alt_pressed = true
+	chiffon_first.shift_pressed = true
+	var chiffon_last := InputEventKey.new()
+	chiffon_last.physical_keycode = KEY_F30
+	chiffon_last.keycode = KEY_F30
+	chiffon_last.ctrl_pressed = true
+	chiffon_last.alt_pressed = true
+	chiffon_last.shift_pressed = true
+	var chiffon_physical := InputEventKey.new()
+	chiffon_physical.physical_keycode = KEY_F26
+	chiffon_physical.keycode = KEY_NONE
+	chiffon_physical.ctrl_pressed = true
+	chiffon_physical.alt_pressed = true
+	chiffon_physical.shift_pressed = true
+	_check(main._puzzle_index_for_key(chiffon_first) == 338, "ctrl+alt+shift+F25 without meta selects the first chiffon room")
+	_check(main._puzzle_index_for_key(chiffon_last) == 343, "ctrl+alt+shift+F30 without meta selects the last chiffon room")
+	_check(main._puzzle_index_for_key(chiffon_physical) == 339, "the physical ctrl+alt+shift+F26 key selects the second chiffon room")
+	_check(main._chiffon_index(chiffon_first) == 0, "the chiffon handler takes ctrl+alt+shift+F25")
+	_check(main._chiffon_index(organza_first) == -1, "the chiffon handler ignores ctrl+alt+F25")
+	_check(main._chiffon_index(taffeta_first) == -1, "the chiffon handler ignores ctrl+shift+F25")
+	_check(main._chiffon_index(tarlatan_first) == -1, "the chiffon handler ignores ctrl+alt+shift+F19")
+	_check(main._chiffon_index(grosgrain_first) == -1, "the chiffon handler ignores ctrl+F25")
+	_check(main._organza_index(chiffon_first) == -1, "the organza handler ignores ctrl+alt+shift+F25")
+	_check(main._taffeta_index(chiffon_first) == -1, "the taffeta handler ignores ctrl+alt+shift+F25")
+	_check(main._tarlatan_index(chiffon_first) == -1, "the tarlatan handler ignores ctrl+alt+shift+F25")
+	_check(main._shirting_index(chiffon_first) == -1, "the shirting handler ignores ctrl+alt+shift+F25")
+	_check(main._grosgrain_index(chiffon_first) == -1, "the grosgrain handler ignores ctrl+alt+shift+F25")
+	var georgette_first := InputEventKey.new()
+	georgette_first.physical_keycode = KEY_F25
+	georgette_first.keycode = KEY_F25
+	georgette_first.ctrl_pressed = true
+	georgette_first.alt_pressed = true
+	georgette_first.shift_pressed = true
+	georgette_first.meta_pressed = true
+	var georgette_last := InputEventKey.new()
+	georgette_last.physical_keycode = KEY_F30
+	georgette_last.keycode = KEY_F30
+	georgette_last.ctrl_pressed = true
+	georgette_last.alt_pressed = true
+	georgette_last.shift_pressed = true
+	georgette_last.meta_pressed = true
+	var georgette_physical := InputEventKey.new()
+	georgette_physical.physical_keycode = KEY_F26
+	georgette_physical.keycode = KEY_NONE
+	georgette_physical.ctrl_pressed = true
+	georgette_physical.alt_pressed = true
+	georgette_physical.shift_pressed = true
+	georgette_physical.meta_pressed = true
+	var organdy_f19 := InputEventKey.new()
+	organdy_f19.physical_keycode = KEY_F19
+	organdy_f19.keycode = KEY_F19
+	organdy_f19.ctrl_pressed = true
+	organdy_f19.alt_pressed = true
+	organdy_f19.shift_pressed = true
+	organdy_f19.meta_pressed = true
+	_check(main._puzzle_index_for_key(georgette_first) == 344, "ctrl+alt+shift+meta+F25 selects the first georgette room")
+	_check(main._puzzle_index_for_key(georgette_last) == 349, "ctrl+alt+shift+meta+F30 selects the last georgette room")
+	_check(main._puzzle_index_for_key(georgette_physical) == 345, "the physical ctrl+alt+shift+meta+F26 key selects the second georgette room")
+	_check(main._georgette_index(georgette_first) == 0, "the georgette handler takes ctrl+alt+shift+meta+F25")
+	_check(main._georgette_index(chiffon_first) == -1, "the georgette handler ignores ctrl+alt+shift+F25")
+	_check(main._georgette_index(organza_first) == -1, "the georgette handler ignores ctrl+alt+F25")
+	_check(main._georgette_index(taffeta_first) == -1, "the georgette handler ignores ctrl+shift+F25")
+	_check(main._georgette_index(organdy_f19) == -1, "the georgette handler ignores meta+ctrl+alt+shift+F19")
+	_check(main._chiffon_index(georgette_first) == -1, "the chiffon handler ignores ctrl+alt+shift+meta+F25")
+	_check(main._organza_index(georgette_first) == -1, "the organza handler ignores ctrl+alt+shift+meta+F25")
+	_check(main._taffeta_index(georgette_first) == -1, "the taffeta handler ignores ctrl+alt+shift+meta+F25")
+	_check(main._organdy_index(georgette_first) == -1, "the organdy handler ignores ctrl+alt+shift+meta+F25")
+	_check(main._tarlatan_index(georgette_first) == -1, "the tarlatan handler ignores ctrl+alt+shift+meta+F25")
+	var ninon_first := InputEventKey.new()
+	ninon_first.physical_keycode = KEY_F25
+	ninon_first.keycode = KEY_F25
+	ninon_first.alt_pressed = true
+	ninon_first.shift_pressed = true
+	ninon_first.meta_pressed = true
+	var ninon_last := InputEventKey.new()
+	ninon_last.physical_keycode = KEY_F30
+	ninon_last.keycode = KEY_F30
+	ninon_last.alt_pressed = true
+	ninon_last.shift_pressed = true
+	ninon_last.meta_pressed = true
+	var ninon_physical := InputEventKey.new()
+	ninon_physical.physical_keycode = KEY_F26
+	ninon_physical.keycode = KEY_NONE
+	ninon_physical.alt_pressed = true
+	ninon_physical.shift_pressed = true
+	ninon_physical.meta_pressed = true
+	var longcloth_f19 := InputEventKey.new()
+	longcloth_f19.physical_keycode = KEY_F19
+	longcloth_f19.keycode = KEY_F19
+	longcloth_f19.alt_pressed = true
+	longcloth_f19.shift_pressed = true
+	longcloth_f19.meta_pressed = true
+	_check(main._puzzle_index_for_key(ninon_first) == 350, "alt+shift+meta+F25 without ctrl selects the first ninon room")
+	_check(main._puzzle_index_for_key(ninon_last) == 355, "alt+shift+meta+F30 without ctrl selects the last ninon room")
+	_check(main._puzzle_index_for_key(ninon_physical) == 351, "the physical alt+shift+meta+F26 key selects the second ninon room")
+	_check(main._ninon_index(ninon_first) == 0, "the ninon handler takes alt+shift+meta+F25")
+	_check(main._ninon_index(georgette_first) == -1, "the ninon handler ignores ctrl+alt+shift+meta+F25")
+	_check(main._ninon_index(chiffon_first) == -1, "the ninon handler ignores ctrl+alt+shift+F25")
+	_check(main._ninon_index(organza_first) == -1, "the ninon handler ignores ctrl+alt+F25")
+	_check(main._ninon_index(taffeta_first) == -1, "the ninon handler ignores ctrl+shift+F25")
+	_check(main._ninon_index(longcloth_f19) == -1, "the ninon handler ignores meta+alt+shift+F19")
+	_check(main._georgette_index(ninon_first) == -1, "the georgette handler ignores alt+shift+meta+F25")
+	_check(main._chiffon_index(ninon_first) == -1, "the chiffon handler ignores alt+shift+meta+F25")
+	_check(main._organza_index(ninon_first) == -1, "the organza handler ignores alt+shift+meta+F25")
+	_check(main._taffeta_index(ninon_first) == -1, "the taffeta handler ignores alt+shift+meta+F25")
+	_check(main._longcloth_index(ninon_first) == -1, "the longcloth handler ignores alt+shift+meta+F25")
+	_check(main._faille_index(ninon_first) == -1, "the faille handler ignores alt+shift+meta+F25")
+	var charmeuse_first := InputEventKey.new()
+	charmeuse_first.physical_keycode = KEY_F25
+	charmeuse_first.keycode = KEY_F25
+	charmeuse_first.shift_pressed = true
+	charmeuse_first.meta_pressed = true
+	var charmeuse_last := InputEventKey.new()
+	charmeuse_last.physical_keycode = KEY_F30
+	charmeuse_last.keycode = KEY_F30
+	charmeuse_last.shift_pressed = true
+	charmeuse_last.meta_pressed = true
+	var charmeuse_physical := InputEventKey.new()
+	charmeuse_physical.physical_keycode = KEY_F26
+	charmeuse_physical.keycode = KEY_NONE
+	charmeuse_physical.shift_pressed = true
+	charmeuse_physical.meta_pressed = true
+	_check(main._puzzle_index_for_key(charmeuse_first) == 356, "shift+meta+F25 without ctrl or alt selects the first charmeuse room")
+	_check(main._puzzle_index_for_key(charmeuse_last) == 361, "shift+meta+F30 without ctrl or alt selects the last charmeuse room")
+	_check(main._puzzle_index_for_key(charmeuse_physical) == 357, "the physical shift+meta+F26 key selects the second charmeuse room")
+	_check(main._charmeuse_index(charmeuse_first) == 0, "the charmeuse handler takes shift+meta+F25")
+	_check(main._charmeuse_index(ninon_first) == -1, "the charmeuse handler ignores alt+shift+meta+F25")
+	_check(main._charmeuse_index(georgette_first) == -1, "the charmeuse handler ignores ctrl+alt+shift+meta+F25")
+	_check(main._charmeuse_index(poplin_first) == -1, "the charmeuse handler ignores shift+F25")
+	_check(main._charmeuse_index(dimity_first) == -1, "the charmeuse handler ignores meta+shift+F19")
+	_check(main._ninon_index(charmeuse_first) == -1, "the ninon handler ignores shift+meta+F25")
+	_check(main._georgette_index(charmeuse_first) == -1, "the georgette handler ignores shift+meta+F25")
+	_check(main._chiffon_index(charmeuse_first) == -1, "the chiffon handler ignores shift+meta+F25")
+	_check(main._dimity_index(charmeuse_first) == -1, "the dimity handler ignores shift+meta+F25")
+	_check(main._poplin_index(charmeuse_first) == -1, "the poplin handler ignores shift+meta+F25")
+	var tulle_first := InputEventKey.new()
+	tulle_first.physical_keycode = KEY_G
+	tulle_first.keycode = KEY_G
+	var tulle_last := InputEventKey.new()
+	tulle_last.physical_keycode = KEY_L
+	tulle_last.keycode = KEY_L
+	var tulle_physical := InputEventKey.new()
+	tulle_physical.physical_keycode = KEY_H
+	tulle_physical.keycode = KEY_NONE
+	var tulle_shifted := InputEventKey.new()
+	tulle_shifted.physical_keycode = KEY_G
+	tulle_shifted.keycode = KEY_G
+	tulle_shifted.shift_pressed = true
+	var meta_f25 := InputEventKey.new()
+	meta_f25.physical_keycode = KEY_F25
+	meta_f25.keycode = KEY_F25
+	meta_f25.meta_pressed = true
+	_check(main._puzzle_index_for_key(tulle_first) == 362, "G without ctrl, alt, shift, or meta selects the first tulle room")
+	_check(main._puzzle_index_for_key(tulle_last) == 367, "L without ctrl, alt, shift, or meta selects the last tulle room")
+	_check(main._puzzle_index_for_key(tulle_physical) == 363, "the physical H key selects the second tulle room")
+	_check(main._tulle_index(tulle_first) == 0, "the tulle handler takes G")
+	_check(main._puzzle_index_for_key(tulle_shifted) == -1, "shift+G does not select a tulle room")
+	_check(main._tulle_index(meta_f25) == -1, "the tulle handler ignores meta+F25")
+	_check(main._tulle_index(charmeuse_first) == -1, "the tulle handler ignores shift+meta+F25")
+	_check(main._tulle_index(ninon_first) == -1, "the tulle handler ignores alt+shift+meta+F25")
+	_check(main._tulle_index(zephyr_first) == -1, "the tulle handler ignores bare F25")
+	_check(main._tulle_index(jean_first) == -1, "the tulle handler ignores meta+F19")
+	_check(main._charmeuse_index(meta_f25) == -1, "the charmeuse handler ignores meta+F25")
+	_check(main._charmeuse_index(tulle_first) == -1, "the charmeuse handler ignores G")
+	_check(main._ninon_index(meta_f25) == -1, "the ninon handler ignores meta+F25")
+	_check(main._zephyr_index(meta_f25) == -1, "the zephyr handler ignores meta+F25")
+	_check(main._jean_index(meta_f25) == -1, "the jean handler ignores meta+F25")
 	var nainsook_first := InputEventKey.new()
 	nainsook_first.physical_keycode = KEY_F19
 	nainsook_first.keycode = KEY_F19
@@ -2974,7 +4696,35 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(main._huck_index(nainsook_first) == -1, "the huck handler ignores meta+ctrl+shift+F19")
 	_check(main._dimity_index(nainsook_first) == -1, "the dimity handler ignores meta+ctrl+shift+F19")
 	_check(main._osnaburg_index(nainsook_first) == -1, "the osnaburg handler ignores meta+ctrl+shift+F19")
-	_check(main._puzzle_index_for_key(dimity_alt) == -1, "meta+alt+shift+F19 selects nothing")
+	_check(main._puzzle_index_for_key(dimity_alt) == 236, "meta+alt+shift+F19 selects the first longcloth room")
+	var longcloth_last := InputEventKey.new()
+	longcloth_last.physical_keycode = KEY_F24
+	longcloth_last.keycode = KEY_F24
+	longcloth_last.meta_pressed = true
+	longcloth_last.alt_pressed = true
+	longcloth_last.shift_pressed = true
+	var longcloth_physical := InputEventKey.new()
+	longcloth_physical.physical_keycode = KEY_F20
+	longcloth_physical.keycode = KEY_NONE
+	longcloth_physical.meta_pressed = true
+	longcloth_physical.alt_pressed = true
+	longcloth_physical.shift_pressed = true
+	_check(main._puzzle_index_for_key(longcloth_last) == 241, "meta+alt+shift+F24 selects the last longcloth room")
+	_check(main._puzzle_index_for_key(longcloth_physical) == 237, "the physical meta+alt+shift+F20 key selects the second longcloth room")
+	_check(main._longcloth_index(dimity_alt) == 0, "the longcloth handler takes meta+alt+shift+F19")
+	_check(main._longcloth_index(nainsook_first) == -1, "the longcloth handler ignores meta+ctrl+shift+F19")
+	_check(main._longcloth_index(jean_first) == -1, "the longcloth handler ignores meta+F19")
+	_check(main._longcloth_index(linsey_first) == -1, "the longcloth handler ignores meta+ctrl+F19")
+	_check(main._longcloth_index(huck_first) == -1, "the longcloth handler ignores meta+alt+F19")
+	_check(main._longcloth_index(dimity_first) == -1, "the longcloth handler ignores meta+shift+F19")
+	_check(main._longcloth_index(osnaburg_first) == -1, "the longcloth handler ignores meta+ctrl+alt+F19")
+	_check(main._longcloth_index(osnaburg_shift) == -1, "the longcloth handler ignores meta+ctrl+alt+shift+F19")
+	_check(main._nainsook_index(dimity_alt) == -1, "the nainsook handler ignores meta+alt+shift+F19")
+	_check(main._osnaburg_index(dimity_alt) == -1, "the osnaburg handler ignores meta+alt+shift+F19")
+	_check(main._dimity_index(dimity_alt) == -1, "the dimity handler ignores meta+alt+shift+F19")
+	_check(main._huck_index(dimity_alt) == -1, "the huck handler ignores meta+alt+shift+F19")
+	_check(main._jean_index(dimity_alt) == -1, "the jean handler ignores meta+alt+shift+F19")
+	_check(main._linsey_index(dimity_alt) == -1, "the linsey handler ignores meta+alt+shift+F19")
 	_check(main._duck_index(duck_last) == 5, "the duck handler takes meta+alt+shift+F18")
 	_check(main._duck_index(canvas_ctrl) == -1, "the duck handler ignores meta+ctrl+shift+F13")
 	_check(main._duck_index(denim_both) == -1, "the duck handler ignores meta+ctrl+alt+F13")
@@ -3355,12 +5105,105 @@ func _check_puzzle_select_shows_both_wings() -> void:
 	_check(main._cambric_index(lawn_last) == -1, "the cambric handler ignores meta+alt+shift+6")
 	_check(main._muslin_index(cambric_plain) == -1, "the muslin handler ignores meta+1")
 	_check(main._puzzle_index_for_key(north_key) == 14, "ctrl+1 stays on the north wing")
-	var row_y := 126.0 + 39.0 * 36.0
-	var bottom := row_y + 270.0
-	var avail := 2352.0 - 124.0 - bottom - 28.0
+	var window_h := float(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	var window_w := float(ProjectSettings.get_setting("display/window/size/viewport_width"))
+	_check(window_w <= 1920.0 and window_h <= 1200.0, "the window fits a 1920 by 1200 screen")
+	var avail := window_h - 124.0 - float(main.bottom_h) - 28.0
 	_check(avail / 8.0 >= 48.0, "an 8-tile board still draws at 48 pixels")
+	var scroll := main.wing_scroll as ScrollContainer
+	var tulle_y := float(wing_y["Tulle Wing"])
+	var shown_top := float(scroll.scroll_vertical)
+	var shown_bottom := shown_top + scroll.size.y
+	_check(tulle_y >= shown_top and tulle_y + 32.0 <= shown_bottom, "the tulle row is inside the wing list")
+	var panel_top := window_h - float(main.bottom_h)
+	var tulle_screen := panel_top + scroll.position.y + (tulle_y - shown_top)
+	_check(tulle_screen >= panel_top and tulle_screen + 32.0 <= window_h, "the tulle row is inside the window")
+	var charmeuse_rows := 126.0 + 60.0 * 36.0
+	var charmeuse_bottom := charmeuse_rows + 270.0
+	var charmeuse_avail := 3108.0 - 124.0 - charmeuse_bottom - 28.0
+	_check(charmeuse_avail / 8.0 >= 48.0, "the charmeuse still fits in a 3108 window")
+	var ninon_rows := 126.0 + 59.0 * 36.0
+	var ninon_bottom := ninon_rows + 270.0
+	var ninon_avail := 3072.0 - 124.0 - ninon_bottom - 28.0
+	_check(ninon_avail / 8.0 >= 48.0, "the ninon still fits in a 3072 window")
+	var georgette_rows := 126.0 + 58.0 * 36.0
+	var georgette_bottom := georgette_rows + 270.0
+	var georgette_avail := 3036.0 - 124.0 - georgette_bottom - 28.0
+	_check(georgette_avail / 8.0 >= 48.0, "the georgette still fits in a 3036 window")
+	var chiffon_rows := 126.0 + 57.0 * 36.0
+	var chiffon_bottom := chiffon_rows + 270.0
+	var chiffon_avail := 3000.0 - 124.0 - chiffon_bottom - 28.0
+	_check(chiffon_avail / 8.0 >= 48.0, "the chiffon still fits in a 3000 window")
+	var organza_rows := 126.0 + 56.0 * 36.0
+	var organza_bottom := organza_rows + 270.0
+	var organza_avail := 2964.0 - 124.0 - organza_bottom - 28.0
+	_check(organza_avail / 8.0 >= 48.0, "the organza still fits in a 2964 window")
+	var taffeta_rows := 126.0 + 55.0 * 36.0
+	var taffeta_bottom := taffeta_rows + 270.0
+	var taffeta_avail := 2928.0 - 124.0 - taffeta_bottom - 28.0
+	_check(taffeta_avail / 8.0 >= 48.0, "the taffeta still fits in a 2928 window")
+	var grosgrain_rows := 126.0 + 54.0 * 36.0
+	var grosgrain_bottom := grosgrain_rows + 270.0
+	var grosgrain_avail := 2892.0 - 124.0 - grosgrain_bottom - 28.0
+	_check(grosgrain_avail / 8.0 >= 48.0, "the grosgrain still fits in a 2892 window")
+	var faille_rows := 126.0 + 53.0 * 36.0
+	var faille_bottom := faille_rows + 270.0
+	var faille_avail := 2856.0 - 124.0 - faille_bottom - 28.0
+	_check(faille_avail / 8.0 >= 48.0, "the faille still fits in a 2856 window")
+	var sateen_rows := 126.0 + 52.0 * 36.0
+	var sateen_bottom := sateen_rows + 270.0
+	var sateen_avail := 2820.0 - 124.0 - sateen_bottom - 28.0
+	_check(sateen_avail / 8.0 >= 48.0, "the sateen still fits in a 2820 window")
+	var poplin_rows := 126.0 + 51.0 * 36.0
+	var poplin_bottom := poplin_rows + 270.0
+	var poplin_avail := 2784.0 - 124.0 - poplin_bottom - 28.0
+	_check(poplin_avail / 8.0 >= 48.0, "the poplin still fits in a 2784 window")
+	var zephyr_rows := 126.0 + 50.0 * 36.0
+	var zephyr_bottom := zephyr_rows + 270.0
+	var zephyr_avail := 2748.0 - 124.0 - zephyr_bottom - 28.0
+	_check(zephyr_avail / 8.0 >= 48.0, "the zephyr still fits in a 2748 window")
+	var shirting_rows := 126.0 + 49.0 * 36.0
+	var shirting_bottom := shirting_rows + 270.0
+	var shirting_avail := 2712.0 - 124.0 - shirting_bottom - 28.0
+	_check(shirting_avail / 8.0 >= 48.0, "the shirting still fits in a 2712 window")
+	var gingham_rows := 126.0 + 48.0 * 36.0
+	var gingham_bottom := gingham_rows + 270.0
+	var gingham_avail := 2676.0 - 124.0 - gingham_bottom - 28.0
+	_check(gingham_avail / 8.0 >= 48.0, "the gingham still fits in a 2676 window")
+	var seersucker_rows := 126.0 + 47.0 * 36.0
+	var seersucker_bottom := seersucker_rows + 270.0
+	var seersucker_avail := 2640.0 - 124.0 - seersucker_bottom - 28.0
+	_check(seersucker_avail / 8.0 >= 48.0, "the seersucker still fits in a 2640 window")
+	var chambray_rows := 126.0 + 46.0 * 36.0
+	var chambray_bottom := chambray_rows + 270.0
+	var chambray_avail := 2604.0 - 124.0 - chambray_bottom - 28.0
+	_check(chambray_avail / 8.0 >= 48.0, "the chambray still fits in a 2604 window")
+	var broadcloth_rows := 126.0 + 45.0 * 36.0
+	var broadcloth_bottom := broadcloth_rows + 270.0
+	var broadcloth_avail := 2568.0 - 124.0 - broadcloth_bottom - 28.0
+	_check(broadcloth_avail / 8.0 >= 48.0, "the broadcloth still fits in a 2568 window")
+	var batiste_rows := 126.0 + 44.0 * 36.0
+	var batiste_bottom := batiste_rows + 270.0
+	var batiste_avail := 2532.0 - 124.0 - batiste_bottom - 28.0
+	_check(batiste_avail / 8.0 >= 48.0, "the batiste still fits in a 2532 window")
+	var percale_rows := 126.0 + 43.0 * 36.0
+	var percale_bottom := percale_rows + 270.0
+	var percale_avail := 2496.0 - 124.0 - percale_bottom - 28.0
+	_check(percale_avail / 8.0 >= 48.0, "the percale still fits in a 2496 window")
+	var tarlatan_rows := 126.0 + 42.0 * 36.0
+	var tarlatan_bottom := tarlatan_rows + 270.0
+	var tarlatan_avail := 2460.0 - 124.0 - tarlatan_bottom - 28.0
+	_check(tarlatan_avail / 8.0 >= 48.0, "the tarlatan still fits in a 2460 window")
+	var organdy_rows := 126.0 + 41.0 * 36.0
+	var organdy_bottom := organdy_rows + 270.0
+	var organdy_avail := 2424.0 - 124.0 - organdy_bottom - 28.0
+	_check(organdy_avail / 8.0 >= 48.0, "the organdy still fits in a 2424 window")
+	var longcloth_rows := 126.0 + 40.0 * 36.0
+	var longcloth_bottom := longcloth_rows + 270.0
+	var longcloth_avail := 2388.0 - 124.0 - longcloth_bottom - 28.0
+	_check(longcloth_avail / 8.0 >= 48.0, "the longcloth still fits in a 2388 window")
 	_check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280, "the window stays 1280 wide")
-	_check(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 2352, "the window is 2352 tall")
+	_check(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 1200, "the window is 1200 tall")
 	main.free()
 
 
@@ -13799,3 +15642,9290 @@ func _check_nainsook_step_goes_dark() -> void:
 	_check(Rules.light_map(duck_bright).has(cell) and duck_bright_leave["result"] == Rules.Result.OK and Rules.light_map(duck_bright_leave["state"]).has(cell), "the same leave leaves a lit duck lit")
 	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a nainsook lets through")
 	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_nainsook_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the nainsook and cannot enter a voile")
+
+func _check_longcloth_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Longcloth Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_longcloth_rooms() -> void:
+	_check_longcloth_identity()
+	_check_earlier_wings_have_no_longcloths()
+	_check_dark_longcloth()
+	_check_hidden_longcloth()
+	_check_passed_warp()
+	_check_open_longcloth()
+	_check_held_step()
+	_check_last_longcloth()
+	_check_longcloth_leave_lights()
+
+
+func _check_longcloth_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Longcloth Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Longcloth Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each longcloth room has its own layout")
+	_check(title_ok, "each longcloth room has its own name")
+	_check(once and wing_titles.size() == 6, "the longcloth titles are not reused")
+
+
+func _longcloth_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Longcloth Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_longcloths() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Longcloth Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("|"):
+				clean = false
+	_check(clean, "earlier wings have no longcloths")
+
+
+func _longcloth_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.LONGCLOTH:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_longcloth() -> void:
+	var index := _longcloth_room("The Dark Longcloth")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.LONGCLOTH)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the longcloth starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark longcloth, because the light stops")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark longcloth, because a guard cannot enter it")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark longcloth is a huck")
+
+
+func _check_hidden_longcloth() -> void:
+	var index := _longcloth_room("The Hidden Longcloth")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _longcloth_swap(state, Rules.Tile.DRILL)
+	var canvas := _longcloth_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark longcloth")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden longcloth")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden longcloth")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden longcloth")
+
+
+func _check_passed_warp() -> void:
+	var index := _longcloth_room("The Passed Warp")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.LONGCLOTH)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark longcloth")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the longcloth")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed warp, because its second lamp stops")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed warp")
+
+
+func _check_open_longcloth() -> void:
+	var index := _longcloth_room("The Open Longcloth")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.LONGCLOTH)
+	var spec := _solution_spec(puzzle)
+	var voile := _longcloth_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var osnaburg := _longcloth_swap(beside, Rules.Tile.OSNABURG, true)
+	var osnaburg_step: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": 0, "dy": -1})
+	var dimity := _longcloth_swap(beside, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 0, "dy": -1})
+	var huck := _longcloth_swap(beside, Rules.Tile.HUCK, true)
+	var huck_step: Dictionary = Rules.apply(huck, {"type": "move", "dx": 0, "dy": -1})
+	var linsey := _longcloth_swap(beside, Rules.Tile.LINSEY, true)
+	var linsey_step: Dictionary = Rules.apply(linsey, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark longcloth, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the longcloth and walks around a voile")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark longcloth fails and the longcloth stays dark")
+	_check(osnaburg_step["result"] == Rules.Result.OK and int(osnaburg_step["state"]["player"]["y"]) == 1 and not Rules.light_map(osnaburg_step["state"]).has(cell), "an osnaburg step succeeds and stays dark")
+	_check(dimity_step["result"] == Rules.Result.OK and int(dimity_step["state"]["player"]["y"]) == 1 and Rules.light_map(dimity_step["state"]).has(cell), "a dimity would light on that step")
+	_check(huck_step["reason"] == "dark" and int(huck_step["state"]["player"]["y"]) == 2 and not Rules.light_map(huck_step["state"]).has(cell), "a huck misses that step and stays dark")
+	_check(linsey_step["result"] == Rules.Result.OK and int(linsey_step["state"]["player"]["y"]) == 1 and not Rules.light_map(linsey_step["state"]).has(cell), "a linsey lets that step succeed and stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open longcloth")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open longcloth")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open longcloth, because the guard cannot enter it")
+
+
+func _check_held_step() -> void:
+	var index := _longcloth_room("The Held Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var osnaburg := _longcloth_swap(beside, Rules.Tile.OSNABURG, true)
+	var osnaburg_step: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": 0, "dy": -1})
+	var dimity := _longcloth_swap(beside, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 0, "dy": -1})
+	var huck := _longcloth_swap(beside, Rules.Tile.HUCK, true)
+	var huck_step: Dictionary = Rules.apply(huck, {"type": "move", "dx": 0, "dy": -1})
+	var linsey := _longcloth_swap(beside, Rules.Tile.LINSEY, true)
+	var linsey_step: Dictionary = Rules.apply(linsey, {"type": "move", "dx": 0, "dy": -1})
+	var duck := _longcloth_swap(beside, Rules.Tile.DUCK, true)
+	var duck_step: Dictionary = Rules.apply(duck, {"type": "move", "dx": 0, "dy": -1})
+	var jean := _longcloth_swap(beside, Rules.Tile.JEAN, true)
+	var jean_step: Dictionary = Rules.apply(jean, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _longcloth_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	_check(not Rules.light_map(beside).has(Vector2i(2, 1)) and stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and not Rules.light_map(stepped["state"]).has(Vector2i(2, 1)), "the early step onto the dark longcloth fails and the longcloth stays dark")
+	_check(osnaburg_step["result"] == Rules.Result.OK and int(osnaburg_step["state"]["player"]["y"]) == 1 and not Rules.light_map(osnaburg_step["state"]).has(Vector2i(2, 1)), "an osnaburg step succeeds and the osnaburg stays dark")
+	_check(dimity_step["result"] == Rules.Result.OK and Rules.light_map(dimity_step["state"]).has(Vector2i(2, 1)), "a dimity would light on the held step")
+	_check(huck_step["reason"] == "dark" and int(huck_step["state"]["player"]["y"]) == 2 and not Rules.light_map(huck_step["state"]).has(Vector2i(2, 1)), "a huck misses that step and the huck stays dark")
+	_check(linsey_step["result"] == Rules.Result.OK and int(linsey_step["state"]["player"]["y"]) == 1 and not Rules.light_map(linsey_step["state"]).has(Vector2i(2, 1)), "the same step onto a linsey succeeds and the linsey stays dark")
+	_check(duck_step["reason"] == "dark" and int(duck_step["state"]["player"]["y"]) == 2 and not Rules.light_map(duck_step["state"]).has(Vector2i(2, 1)), "the same step onto a duck fails and the duck stays dark")
+	_check(jean_step["result"] == Rules.Result.OK and Rules.light_map(jean_step["state"]).has(Vector2i(2, 1)), "the same step onto a jean lights it")
+	_check(not Rules.light_map(twill).has(Vector2i(2, 1)) and twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(Vector2i(2, 1)), "the same step onto a twill lights it")
+	_check(_spec_result(state, spec) == "win", "the solution clears the held step")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the held step")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the held step")
+
+
+
+func _check_last_longcloth() -> void:
+	var index := _longcloth_room("The Last Longcloth")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var nainsook_placed := _longcloth_swap(placed, Rules.Tile.NAINSOOK, true)
+	var nainsook_leave: Dictionary = Rules.apply(nainsook_placed, {"type": "move", "dx": 1, "dy": 0})
+	var osnaburg := _longcloth_swap(toward["state"], Rules.Tile.OSNABURG, true)
+	var osnaburg_onto: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": -1, "dy": 0})
+	var osnaburg_leave: Dictionary = Rules.apply(osnaburg_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var dimity := _longcloth_swap(toward["state"], Rules.Tile.DIMITY, true)
+	var dimity_onto: Dictionary = Rules.apply(dimity, {"type": "move", "dx": -1, "dy": 0})
+	var dimity_leave: Dictionary = Rules.apply(dimity_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var huck := _longcloth_swap(toward["state"], Rules.Tile.HUCK, true)
+	var huck_onto: Dictionary = Rules.apply(huck, {"type": "move", "dx": -1, "dy": 0})
+	var huck_placed := _longcloth_swap(placed, Rules.Tile.HUCK, true)
+	var huck_leave: Dictionary = Rules.apply(huck_placed, {"type": "move", "dx": 1, "dy": 0})
+	var linsey_placed := _longcloth_swap(placed, Rules.Tile.LINSEY, true)
+	var linsey_leave: Dictionary = Rules.apply(linsey_placed, {"type": "move", "dx": 1, "dy": 0})
+	var jean := _longcloth_swap(toward["state"], Rules.Tile.JEAN, true)
+	var jean_onto: Dictionary = Rules.apply(jean, {"type": "move", "dx": -1, "dy": 0})
+	var jean_leave: Dictionary = Rules.apply(jean_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var twill := _longcloth_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var bright := Rules.clone(placed)
+	bright["out"].erase(lit_cloth)
+	var bright_leave: Dictionary = Rules.apply(bright, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving longcloth starts dark and the other longcloth is dark")
+	_check(onto["reason"] == "dark" and int(onto["state"]["player"]["x"]) == 3 and not Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the longcloth fails and the longcloth stays dark")
+	_check(left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step fails and the longcloth lights")
+	_check(nainsook_leave["result"] == Rules.Result.OK and int(nainsook_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(nainsook_leave["state"]).has(lit_cloth), "a nainsook leave succeeds and the nainsook goes dark")
+	_check(osnaburg_onto["result"] == Rules.Result.OK and int(osnaburg_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(osnaburg_onto["state"]).has(lit_cloth) and osnaburg_leave["result"] == Rules.Result.OK and int(osnaburg_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(osnaburg_leave["state"]).has(lit_cloth), "an osnaburg step succeeds and stays dark, and the osnaburg leave goes dark")
+	_check(dimity_onto["result"] == Rules.Result.OK and Rules.light_map(dimity_onto["state"]).has(lit_cloth) and dimity_leave["result"] == Rules.Result.OK and int(dimity_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(dimity_leave["state"]).has(lit_cloth), "a dimity lights on the step and goes dark on the leave")
+	_check(huck_onto["reason"] == "dark" and int(huck_onto["state"]["player"]["x"]) == 3 and not Rules.light_map(huck_onto["state"]).has(lit_cloth) and huck_leave["reason"] == "stay" and int(huck_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(huck_leave["state"]).has(lit_cloth), "a huck misses the step and the leave fails while the huck stays dark")
+	_check(linsey_leave["reason"] == "stay" and int(linsey_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(linsey_leave["state"]).has(lit_cloth), "a linsey's leave fails and the player stays on the dark linsey")
+	_check(jean_onto["result"] == Rules.Result.OK and Rules.light_map(jean_onto["state"]).has(lit_cloth) and jean_leave["reason"] == "stay" and int(jean_leave["state"]["player"]["x"]) == 2 and Rules.light_map(jean_leave["state"]).has(lit_cloth), "a jean leave fails and the jean stays lit")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(Rules.light_map(bright).has(lit_cloth) and bright_leave["reason"] == "stay" and int(bright_leave["state"]["player"]["x"]) == 2 and Rules.light_map(bright_leave["state"]).has(lit_cloth), "a lit longcloth stays lit when the leaving step fails")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the longcloth")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last longcloth")
+	_check(_spec_result(_longcloth_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last longcloth")
+
+
+func _check_longcloth_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S|G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var nainsook_placed := _longcloth_swap(placed, Rules.Tile.NAINSOOK, true)
+	var nainsook_leave: Dictionary = Rules.apply(nainsook_placed, {"type": "move", "dx": 1, "dy": 0})
+	var osnaburg := _longcloth_swap(state, Rules.Tile.OSNABURG, true)
+	var osnaburg_step: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": 1, "dy": 0})
+	var osnaburg_leave: Dictionary = Rules.apply(osnaburg_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var dimity := _longcloth_swap(state, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 1, "dy": 0})
+	var dimity_leave: Dictionary = Rules.apply(dimity_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var huck := _longcloth_swap(state, Rules.Tile.HUCK, true)
+	var huck_step: Dictionary = Rules.apply(huck, {"type": "move", "dx": 1, "dy": 0})
+	var huck_placed := _longcloth_swap(placed, Rules.Tile.HUCK, true)
+	var huck_leave: Dictionary = Rules.apply(huck_placed, {"type": "move", "dx": 1, "dy": 0})
+	var linsey := _longcloth_swap(state, Rules.Tile.LINSEY, true)
+	var linsey_step: Dictionary = Rules.apply(linsey, {"type": "move", "dx": 1, "dy": 0})
+	var linsey_leave: Dictionary = Rules.apply(linsey_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var jean := _longcloth_swap(state, Rules.Tile.JEAN, true)
+	var jean_step: Dictionary = Rules.apply(jean, {"type": "move", "dx": 1, "dy": 0})
+	var jean_leave: Dictionary = Rules.apply(jean_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var twill := _longcloth_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _longcloth_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap) and stepped["reason"] == "dark" and int(stepped["state"]["player"]["x"]) == 2 and not Rules.light_map(stepped["state"]).has(cell), "the step onto the dark longcloth fails and the longcloth stays dark")
+	_check(left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(cell), "the leaving step fails and the longcloth lights under the player")
+	_check(nainsook_leave["result"] == Rules.Result.OK and int(nainsook_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(nainsook_leave["state"]).has(cell), "a nainsook leave succeeds and the nainsook goes dark")
+	_check(osnaburg_step["result"] == Rules.Result.OK and int(osnaburg_step["state"]["player"]["x"]) == 3 and not Rules.light_map(osnaburg_step["state"]).has(cell) and osnaburg_leave["result"] == Rules.Result.OK and int(osnaburg_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(osnaburg_leave["state"]).has(cell), "an osnaburg step succeeds and stays dark, and the osnaburg leave goes dark")
+	_check(dimity_step["result"] == Rules.Result.OK and Rules.light_map(dimity_step["state"]).has(cell) and dimity_leave["result"] == Rules.Result.OK and int(dimity_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(dimity_leave["state"]).has(cell), "a dimity lights on the step and goes dark on the leave")
+	_check(huck_step["reason"] == "dark" and int(huck_step["state"]["player"]["x"]) == 2 and not Rules.light_map(huck_step["state"]).has(cell) and huck_leave["reason"] == "stay" and int(huck_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(huck_leave["state"]).has(cell), "a huck misses the step and the leave fails while the huck stays dark")
+	_check(linsey_step["result"] == Rules.Result.OK and linsey_leave["reason"] == "stay" and int(linsey_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(linsey_leave["state"]).has(cell), "a linsey's leave fails and the linsey stays dark")
+	_check(jean_step["result"] == Rules.Result.OK and Rules.light_map(jean_step["state"]).has(cell) and jean_leave["reason"] == "stay" and Rules.light_map(jean_leave["state"]).has(cell), "a jean leave fails and the jean stays lit")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a longcloth lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_longcloth_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the longcloth and cannot enter a voile")
+
+func _check_organdy_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Organdy Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_organdy_rooms() -> void:
+	_check_organdy_identity()
+	_check_earlier_wings_have_no_organdys()
+	_check_dark_organdy()
+	_check_hidden_organdy()
+	_check_passed_sheer()
+	_check_open_organdy()
+	_check_crisp_step()
+	_check_last_organdy()
+	_check_organdy_leave_lights()
+
+
+func _check_organdy_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Organdy Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Organdy Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each organdy room has its own layout")
+	_check(title_ok, "each organdy room has its own name")
+	_check(once and wing_titles.size() == 6, "the organdy titles are not reused")
+
+
+func _organdy_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Organdy Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_organdys() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Organdy Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("!"):
+				clean = false
+	_check(clean, "earlier wings have no organdys")
+
+
+func _organdy_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.ORGANDY:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_organdy() -> void:
+	var index := _organdy_room("The Dark Organdy")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.ORGANDY)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the organdy starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark organdy, because the light stops")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark organdy, because a guard cannot enter it")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark organdy is a huck")
+
+
+func _check_hidden_organdy() -> void:
+	var index := _organdy_room("The Hidden Organdy")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _organdy_swap(state, Rules.Tile.DRILL)
+	var canvas := _organdy_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark organdy")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden organdy")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden organdy")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden organdy")
+
+
+func _check_passed_sheer() -> void:
+	var index := _organdy_room("The Passed Sheer")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.ORGANDY)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark organdy")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the organdy")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed sheer, because its second lamp stops")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed sheer")
+
+
+
+func _check_open_organdy() -> void:
+	var index := _organdy_room("The Open Organdy")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.ORGANDY)
+	var spec := _solution_spec(puzzle)
+	var voile := _organdy_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _organdy_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _organdy_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var osnaburg := _organdy_swap(beside, Rules.Tile.OSNABURG, true)
+	var osnaburg_step: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": 0, "dy": -1})
+	var dimity := _organdy_swap(beside, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 0, "dy": -1})
+	var huck := _organdy_swap(beside, Rules.Tile.HUCK, true)
+	var huck_step: Dictionary = Rules.apply(huck, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark organdy, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the organdy and walks around a voile")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark organdy succeeds and the organdy stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step")
+	_check(osnaburg_step["result"] == Rules.Result.OK and int(osnaburg_step["state"]["player"]["y"]) == 1 and not Rules.light_map(osnaburg_step["state"]).has(cell), "an osnaburg step succeeds and stays dark")
+	_check(dimity_step["result"] == Rules.Result.OK and Rules.light_map(dimity_step["state"]).has(cell), "a dimity would light on that step")
+	_check(huck_step["reason"] == "dark" and int(huck_step["state"]["player"]["y"]) == 2 and not Rules.light_map(huck_step["state"]).has(cell), "a huck misses that step and stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open organdy")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open organdy")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open organdy, because the guard cannot enter it")
+
+
+func _check_crisp_step() -> void:
+	var index := _organdy_room("The Crisp Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _organdy_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _organdy_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var osnaburg := _organdy_swap(beside, Rules.Tile.OSNABURG, true)
+	var osnaburg_step: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": 0, "dy": -1})
+	var nainsook := _organdy_swap(beside, Rules.Tile.NAINSOOK, true)
+	var nainsook_step: Dictionary = Rules.apply(nainsook, {"type": "move", "dx": 0, "dy": -1})
+	var dimity := _organdy_swap(beside, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 0, "dy": -1})
+	var huck := _organdy_swap(beside, Rules.Tile.HUCK, true)
+	var huck_step: Dictionary = Rules.apply(huck, {"type": "move", "dx": 0, "dy": -1})
+	var linsey := _organdy_swap(beside, Rules.Tile.LINSEY, true)
+	var linsey_step: Dictionary = Rules.apply(linsey, {"type": "move", "dx": 0, "dy": -1})
+	var jean := _organdy_swap(beside, Rules.Tile.JEAN, true)
+	var jean_step: Dictionary = Rules.apply(jean, {"type": "move", "dx": 0, "dy": -1})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark organdy succeeds and the organdy stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(not Rules.light_map(twill).has(cell) and twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell), "a twill misses that step by lighting")
+	_check(osnaburg_step["result"] == Rules.Result.OK and int(osnaburg_step["state"]["player"]["y"]) == 1 and not Rules.light_map(osnaburg_step["state"]).has(cell), "an osnaburg step succeeds and the osnaburg stays dark")
+	_check(nainsook_step["reason"] == "dark" and int(nainsook_step["state"]["player"]["y"]) == 2 and not Rules.light_map(nainsook_step["state"]).has(cell), "a nainsook misses that step and stays dark")
+	_check(dimity_step["result"] == Rules.Result.OK and Rules.light_map(dimity_step["state"]).has(cell), "a dimity would light on the crisp step")
+	_check(huck_step["reason"] == "dark" and int(huck_step["state"]["player"]["y"]) == 2 and not Rules.light_map(huck_step["state"]).has(cell), "a huck misses that step and the huck stays dark")
+	_check(linsey_step["result"] == Rules.Result.OK and int(linsey_step["state"]["player"]["y"]) == 1 and not Rules.light_map(linsey_step["state"]).has(cell), "the same step onto a linsey succeeds and the linsey stays dark")
+	_check(jean_step["result"] == Rules.Result.OK and Rules.light_map(jean_step["state"]).has(cell), "the same step onto a jean lights it")
+	_check(_spec_result(state, spec) == "win", "the solution clears the crisp step")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the crisp step")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the crisp step")
+
+
+func _check_last_organdy() -> void:
+	var index := _organdy_room("The Last Organdy")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var left: Dictionary = Rules.apply(onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _organdy_swap(toward["state"], Rules.Tile.LONGCLOTH, true)
+	var longcloth_onto: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": -1, "dy": 0})
+	var twill := _organdy_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var nainsook_placed := _organdy_swap(onto["state"], Rules.Tile.NAINSOOK, true)
+	var nainsook_leave: Dictionary = Rules.apply(nainsook_placed, {"type": "move", "dx": 1, "dy": 0})
+	var osnaburg := _organdy_swap(toward["state"], Rules.Tile.OSNABURG, true)
+	var osnaburg_onto: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": -1, "dy": 0})
+	var osnaburg_leave: Dictionary = Rules.apply(osnaburg_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var dimity := _organdy_swap(toward["state"], Rules.Tile.DIMITY, true)
+	var dimity_onto: Dictionary = Rules.apply(dimity, {"type": "move", "dx": -1, "dy": 0})
+	var dimity_leave: Dictionary = Rules.apply(dimity_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var huck := _organdy_swap(toward["state"], Rules.Tile.HUCK, true)
+	var huck_onto: Dictionary = Rules.apply(huck, {"type": "move", "dx": -1, "dy": 0})
+	var linsey := _organdy_swap(onto["state"], Rules.Tile.LINSEY, true)
+	var linsey_leave: Dictionary = Rules.apply(linsey, {"type": "move", "dx": 1, "dy": 0})
+	var jean := _organdy_swap(toward["state"], Rules.Tile.JEAN, true)
+	var jean_onto: Dictionary = Rules.apply(jean, {"type": "move", "dx": -1, "dy": 0})
+	var jean_leave: Dictionary = Rules.apply(jean_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving organdy starts dark and the other organdy is dark")
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and not Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the organdy succeeds and the organdy stays dark")
+	_check(left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step fails and the organdy lights")
+	_check(longcloth_onto["reason"] == "dark" and int(longcloth_onto["state"]["player"]["x"]) == 3 and not Rules.light_map(longcloth_onto["state"]).has(lit_cloth), "a longcloth misses that step and stays dark")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(nainsook_leave["result"] == Rules.Result.OK and int(nainsook_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(nainsook_leave["state"]).has(lit_cloth), "a nainsook leave succeeds and the nainsook goes dark")
+	_check(osnaburg_onto["result"] == Rules.Result.OK and not Rules.light_map(osnaburg_onto["state"]).has(lit_cloth) and osnaburg_leave["result"] == Rules.Result.OK and int(osnaburg_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(osnaburg_leave["state"]).has(lit_cloth), "an osnaburg step succeeds and stays dark, and the osnaburg leave goes dark")
+	_check(dimity_onto["result"] == Rules.Result.OK and Rules.light_map(dimity_onto["state"]).has(lit_cloth) and dimity_leave["result"] == Rules.Result.OK and not Rules.light_map(dimity_leave["state"]).has(lit_cloth), "a dimity lights on the step and goes dark on the leave")
+	_check(huck_onto["reason"] == "dark" and int(huck_onto["state"]["player"]["x"]) == 3 and not Rules.light_map(huck_onto["state"]).has(lit_cloth), "a huck misses that step and stays dark")
+	_check(linsey_leave["reason"] == "stay" and int(linsey_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(linsey_leave["state"]).has(lit_cloth), "a linsey's leave fails and the player stays on the dark linsey")
+	_check(jean_onto["result"] == Rules.Result.OK and Rules.light_map(jean_onto["state"]).has(lit_cloth) and jean_leave["reason"] == "stay" and Rules.light_map(jean_leave["state"]).has(lit_cloth), "a jean leave fails and the jean stays lit")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the organdy")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last organdy")
+	_check(_spec_result(_organdy_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last organdy")
+
+
+func _check_organdy_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S!G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var left: Dictionary = Rules.apply(stepped["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _organdy_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var longcloth_placed := _organdy_swap(placed, Rules.Tile.LONGCLOTH, true)
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _organdy_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var nainsook_placed := _organdy_swap(placed, Rules.Tile.NAINSOOK, true)
+	var nainsook_leave: Dictionary = Rules.apply(nainsook_placed, {"type": "move", "dx": 1, "dy": 0})
+	var osnaburg := _organdy_swap(state, Rules.Tile.OSNABURG, true)
+	var osnaburg_step: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": 1, "dy": 0})
+	var osnaburg_leave: Dictionary = Rules.apply(osnaburg_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var dimity := _organdy_swap(state, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 1, "dy": 0})
+	var dimity_leave: Dictionary = Rules.apply(dimity_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var huck := _organdy_swap(state, Rules.Tile.HUCK, true)
+	var huck_step: Dictionary = Rules.apply(huck, {"type": "move", "dx": 1, "dy": 0})
+	var linsey := _organdy_swap(state, Rules.Tile.LINSEY, true)
+	var linsey_step: Dictionary = Rules.apply(linsey, {"type": "move", "dx": 1, "dy": 0})
+	var linsey_leave: Dictionary = Rules.apply(linsey_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var jean := _organdy_swap(state, Rules.Tile.JEAN, true)
+	var jean_step: Dictionary = Rules.apply(jean, {"type": "move", "dx": 1, "dy": 0})
+	var jean_leave: Dictionary = Rules.apply(jean_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _organdy_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the organdy starts dark and the light passes")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and not Rules.light_map(stepped["state"]).has(cell), "the step onto the dark organdy succeeds and the organdy stays dark")
+	_check(left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(cell), "the leaving step fails and the organdy lights under the player")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["x"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 3 and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth leave fails and the longcloth lights")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(nainsook_leave["result"] == Rules.Result.OK and int(nainsook_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(nainsook_leave["state"]).has(cell), "a nainsook leave succeeds and the nainsook goes dark")
+	_check(osnaburg_step["result"] == Rules.Result.OK and not Rules.light_map(osnaburg_step["state"]).has(cell) and osnaburg_leave["result"] == Rules.Result.OK and int(osnaburg_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(osnaburg_leave["state"]).has(cell), "an osnaburg step succeeds and stays dark, and the osnaburg leave goes dark")
+	_check(dimity_step["result"] == Rules.Result.OK and Rules.light_map(dimity_step["state"]).has(cell) and dimity_leave["result"] == Rules.Result.OK and int(dimity_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(dimity_leave["state"]).has(cell), "a dimity lights on the step and goes dark on the leave")
+	_check(huck_step["reason"] == "dark" and int(huck_step["state"]["player"]["x"]) == 2 and not Rules.light_map(huck_step["state"]).has(cell), "a huck misses that step and stays dark")
+	_check(linsey_step["result"] == Rules.Result.OK and linsey_leave["reason"] == "stay" and int(linsey_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(linsey_leave["state"]).has(cell), "a linsey's leave fails and the linsey stays dark")
+	_check(jean_step["result"] == Rules.Result.OK and Rules.light_map(jean_step["state"]).has(cell) and jean_leave["reason"] == "stay" and Rules.light_map(jean_leave["state"]).has(cell), "a jean leave fails and the jean stays lit")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light an organdy lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_organdy_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the organdy and cannot enter a voile")
+
+func _check_tarlatan_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Tarlatan Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_tarlatan_rooms() -> void:
+	_check_tarlatan_identity()
+	_check_earlier_wings_have_no_tarlatans()
+	_check_dark_tarlatan()
+	_check_hidden_tarlatan()
+	_check_passed_starch()
+	_check_open_tarlatan()
+	_check_stiff_step()
+	_check_last_tarlatan()
+	_check_tarlatan_leave_goes_dark()
+
+
+func _check_tarlatan_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Tarlatan Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Tarlatan Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each tarlatan room has its own layout")
+	_check(title_ok, "each tarlatan room has its own name")
+	_check(once and wing_titles.size() == 6, "the tarlatan titles are not reused")
+
+
+func _tarlatan_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Tarlatan Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_tarlatans() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Tarlatan Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("$"):
+				clean = false
+	_check(clean, "earlier wings have no tarlatans")
+
+
+func _tarlatan_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.TARLATAN:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_tarlatan() -> void:
+	var index := _tarlatan_room("The Dark Tarlatan")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.TARLATAN)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the tarlatan starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark tarlatan, because the light stops")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark tarlatan, because a guard cannot enter it")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark tarlatan is a huck")
+
+
+func _check_hidden_tarlatan() -> void:
+	var index := _tarlatan_room("The Hidden Tarlatan")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _tarlatan_swap(state, Rules.Tile.DRILL)
+	var canvas := _tarlatan_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark tarlatan")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden tarlatan")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden tarlatan")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden tarlatan")
+
+
+func _check_passed_starch() -> void:
+	var index := _tarlatan_room("The Passed Starch")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.TARLATAN)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark tarlatan")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the tarlatan")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed starch, because its second lamp stops")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed starch")
+
+
+
+
+
+func _check_open_tarlatan() -> void:
+	var index := _tarlatan_room("The Open Tarlatan")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.TARLATAN)
+	var spec := _solution_spec(puzzle)
+	var voile := _tarlatan_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _tarlatan_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _tarlatan_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _tarlatan_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var osnaburg := _tarlatan_swap(beside, Rules.Tile.OSNABURG, true)
+	var osnaburg_step: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": 0, "dy": -1})
+	var dimity := _tarlatan_swap(beside, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 0, "dy": -1})
+	var huck := _tarlatan_swap(beside, Rules.Tile.HUCK, true)
+	var huck_step: Dictionary = Rules.apply(huck, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark tarlatan, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the tarlatan and walks around a voile")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark tarlatan succeeds and the tarlatan lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step")
+	_check(osnaburg_step["result"] == Rules.Result.OK and int(osnaburg_step["state"]["player"]["y"]) == 1 and not Rules.light_map(osnaburg_step["state"]).has(cell), "an osnaburg step succeeds and stays dark")
+	_check(dimity_step["result"] == Rules.Result.OK and Rules.light_map(dimity_step["state"]).has(cell), "a dimity would light on that step")
+	_check(huck_step["reason"] == "dark" and int(huck_step["state"]["player"]["y"]) == 2 and not Rules.light_map(huck_step["state"]).has(cell), "a huck misses that step and stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open tarlatan")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open tarlatan")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open tarlatan, because the guard cannot enter it")
+
+
+func _check_stiff_step() -> void:
+	var index := _tarlatan_room("The Stiff Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _tarlatan_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _tarlatan_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _tarlatan_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var osnaburg := _tarlatan_swap(beside, Rules.Tile.OSNABURG, true)
+	var osnaburg_step: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": 0, "dy": -1})
+	var nainsook := _tarlatan_swap(beside, Rules.Tile.NAINSOOK, true)
+	var nainsook_step: Dictionary = Rules.apply(nainsook, {"type": "move", "dx": 0, "dy": -1})
+	var dimity := _tarlatan_swap(beside, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 0, "dy": -1})
+	var huck := _tarlatan_swap(beside, Rules.Tile.HUCK, true)
+	var huck_step: Dictionary = Rules.apply(huck, {"type": "move", "dx": 0, "dy": -1})
+	var linsey := _tarlatan_swap(beside, Rules.Tile.LINSEY, true)
+	var linsey_step: Dictionary = Rules.apply(linsey, {"type": "move", "dx": 0, "dy": -1})
+	var jean := _tarlatan_swap(beside, Rules.Tile.JEAN, true)
+	var jean_step: Dictionary = Rules.apply(jean, {"type": "move", "dx": 0, "dy": -1})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark tarlatan succeeds and the tarlatan lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(not Rules.light_map(twill).has(cell) and twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step")
+	_check(osnaburg_step["result"] == Rules.Result.OK and int(osnaburg_step["state"]["player"]["y"]) == 1 and not Rules.light_map(osnaburg_step["state"]).has(cell), "an osnaburg step succeeds and the osnaburg stays dark")
+	_check(nainsook_step["reason"] == "dark" and int(nainsook_step["state"]["player"]["y"]) == 2 and not Rules.light_map(nainsook_step["state"]).has(cell), "a nainsook misses that step and stays dark")
+	_check(dimity_step["result"] == Rules.Result.OK and Rules.light_map(dimity_step["state"]).has(cell), "a dimity would light on the stiff step")
+	_check(huck_step["reason"] == "dark" and int(huck_step["state"]["player"]["y"]) == 2 and not Rules.light_map(huck_step["state"]).has(cell), "a huck misses that step and the huck stays dark")
+	_check(linsey_step["result"] == Rules.Result.OK and int(linsey_step["state"]["player"]["y"]) == 1 and not Rules.light_map(linsey_step["state"]).has(cell), "the same step onto a linsey succeeds and the linsey stays dark")
+	_check(jean_step["result"] == Rules.Result.OK and Rules.light_map(jean_step["state"]).has(cell), "the same step onto a jean lights it")
+	_check(_spec_result(state, spec) == "win", "the solution clears the stiff step")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the stiff step")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the stiff step")
+
+
+func _check_last_tarlatan() -> void:
+	var index := _tarlatan_room("The Last Tarlatan")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var left: Dictionary = Rules.apply(onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _tarlatan_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _tarlatan_swap(toward["state"], Rules.Tile.LONGCLOTH, true)
+	var longcloth_onto: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": -1, "dy": 0})
+	var twill := _tarlatan_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var nainsook_placed := _tarlatan_swap(placed, Rules.Tile.NAINSOOK, true)
+	var nainsook_leave: Dictionary = Rules.apply(nainsook_placed, {"type": "move", "dx": 1, "dy": 0})
+	var osnaburg := _tarlatan_swap(toward["state"], Rules.Tile.OSNABURG, true)
+	var osnaburg_onto: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": -1, "dy": 0})
+	var osnaburg_leave: Dictionary = Rules.apply(osnaburg_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var dimity := _tarlatan_swap(toward["state"], Rules.Tile.DIMITY, true)
+	var dimity_onto: Dictionary = Rules.apply(dimity, {"type": "move", "dx": -1, "dy": 0})
+	var dimity_leave: Dictionary = Rules.apply(dimity_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var huck := _tarlatan_swap(toward["state"], Rules.Tile.HUCK, true)
+	var huck_onto: Dictionary = Rules.apply(huck, {"type": "move", "dx": -1, "dy": 0})
+	var linsey := _tarlatan_swap(toward["state"], Rules.Tile.LINSEY, true)
+	var linsey_onto: Dictionary = Rules.apply(linsey, {"type": "move", "dx": -1, "dy": 0})
+	var linsey_leave: Dictionary = Rules.apply(linsey_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var jean := _tarlatan_swap(toward["state"], Rules.Tile.JEAN, true)
+	var jean_onto: Dictionary = Rules.apply(jean, {"type": "move", "dx": -1, "dy": 0})
+	var jean_leave: Dictionary = Rules.apply(jean_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving tarlatan starts dark and the other tarlatan is dark")
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the tarlatan succeeds and the tarlatan lights")
+	_check(left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and not Rules.light_map(left["state"]).has(lit_cloth), "the leaving step fails and the tarlatan goes dark")
+	_check(organdy_onto["result"] == Rules.Result.OK and int(organdy_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_onto["reason"] == "dark" and int(longcloth_onto["state"]["player"]["x"]) == 3 and not Rules.light_map(longcloth_onto["state"]).has(lit_cloth), "a longcloth misses that step and stays dark")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(nainsook_leave["result"] == Rules.Result.OK and int(nainsook_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(nainsook_leave["state"]).has(lit_cloth), "a nainsook leave succeeds and the nainsook goes dark")
+	_check(osnaburg_onto["result"] == Rules.Result.OK and not Rules.light_map(osnaburg_onto["state"]).has(lit_cloth) and osnaburg_leave["result"] == Rules.Result.OK and int(osnaburg_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(osnaburg_leave["state"]).has(lit_cloth), "an osnaburg step succeeds and stays dark, and the osnaburg leave goes dark")
+	_check(dimity_onto["result"] == Rules.Result.OK and Rules.light_map(dimity_onto["state"]).has(lit_cloth) and dimity_leave["result"] == Rules.Result.OK and not Rules.light_map(dimity_leave["state"]).has(lit_cloth), "a dimity lights on the step and goes dark on the leave")
+	_check(huck_onto["reason"] == "dark" and int(huck_onto["state"]["player"]["x"]) == 3 and not Rules.light_map(huck_onto["state"]).has(lit_cloth), "a huck misses that step and stays dark")
+	_check(linsey_onto["result"] == Rules.Result.OK and not Rules.light_map(linsey_onto["state"]).has(lit_cloth) and linsey_leave["reason"] == "stay" and int(linsey_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(linsey_leave["state"]).has(lit_cloth), "a linsey's leave fails and the player stays on the dark linsey")
+	_check(jean_onto["result"] == Rules.Result.OK and Rules.light_map(jean_onto["state"]).has(lit_cloth) and jean_leave["reason"] == "stay" and Rules.light_map(jean_leave["state"]).has(lit_cloth), "a jean leave fails and the jean stays lit")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the tarlatan")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last tarlatan")
+	_check(_spec_result(_tarlatan_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last tarlatan")
+
+
+func _check_tarlatan_leave_goes_dark() -> void:
+	var rows := PackedStringArray(["######", "#.S$G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var left: Dictionary = Rules.apply(stepped["state"], {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _tarlatan_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _tarlatan_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var longcloth_placed := _tarlatan_swap(placed, Rules.Tile.LONGCLOTH, true)
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _tarlatan_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var nainsook_placed := _tarlatan_swap(placed, Rules.Tile.NAINSOOK, true)
+	var nainsook_leave: Dictionary = Rules.apply(nainsook_placed, {"type": "move", "dx": 1, "dy": 0})
+	var osnaburg := _tarlatan_swap(state, Rules.Tile.OSNABURG, true)
+	var osnaburg_step: Dictionary = Rules.apply(osnaburg, {"type": "move", "dx": 1, "dy": 0})
+	var osnaburg_leave: Dictionary = Rules.apply(osnaburg_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var dimity := _tarlatan_swap(state, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 1, "dy": 0})
+	var dimity_leave: Dictionary = Rules.apply(dimity_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var huck := _tarlatan_swap(state, Rules.Tile.HUCK, true)
+	var huck_step: Dictionary = Rules.apply(huck, {"type": "move", "dx": 1, "dy": 0})
+	var linsey := _tarlatan_swap(state, Rules.Tile.LINSEY, true)
+	var linsey_step: Dictionary = Rules.apply(linsey, {"type": "move", "dx": 1, "dy": 0})
+	var linsey_leave: Dictionary = Rules.apply(linsey_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var jean := _tarlatan_swap(state, Rules.Tile.JEAN, true)
+	var jean_step: Dictionary = Rules.apply(jean, {"type": "move", "dx": 1, "dy": 0})
+	var jean_leave: Dictionary = Rules.apply(jean_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _tarlatan_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the tarlatan starts dark and the light passes")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark tarlatan succeeds and the tarlatan lights")
+	_check(left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 3 and not Rules.light_map(left["state"]).has(cell), "the leaving step fails and the tarlatan goes dark under the player")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["x"]) == 3 and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["x"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 3 and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth leave fails and the longcloth lights")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(nainsook_leave["result"] == Rules.Result.OK and int(nainsook_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(nainsook_leave["state"]).has(cell), "a nainsook leave succeeds and the nainsook goes dark")
+	_check(osnaburg_step["result"] == Rules.Result.OK and not Rules.light_map(osnaburg_step["state"]).has(cell) and osnaburg_leave["result"] == Rules.Result.OK and int(osnaburg_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(osnaburg_leave["state"]).has(cell), "an osnaburg step succeeds and stays dark, and the osnaburg leave goes dark")
+	_check(dimity_step["result"] == Rules.Result.OK and Rules.light_map(dimity_step["state"]).has(cell) and dimity_leave["result"] == Rules.Result.OK and int(dimity_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(dimity_leave["state"]).has(cell), "a dimity lights on the step and goes dark on the leave")
+	_check(huck_step["reason"] == "dark" and int(huck_step["state"]["player"]["x"]) == 2 and not Rules.light_map(huck_step["state"]).has(cell), "a huck misses that step and stays dark")
+	_check(linsey_step["result"] == Rules.Result.OK and linsey_leave["reason"] == "stay" and int(linsey_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(linsey_leave["state"]).has(cell), "a linsey's leave fails and the linsey stays dark")
+	_check(jean_step["result"] == Rules.Result.OK and Rules.light_map(jean_step["state"]).has(cell) and jean_leave["reason"] == "stay" and Rules.light_map(jean_leave["state"]).has(cell), "a jean leave fails and the jean stays lit")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a tarlatan lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_tarlatan_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the tarlatan and cannot enter a voile")
+
+func _check_percale_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Percale Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_percale_rooms() -> void:
+	_check_percale_identity()
+	_check_earlier_wings_have_no_percales()
+	_check_dark_percale()
+	_check_hidden_percale()
+	_check_passed_sheen()
+	_check_open_percale()
+	_check_refused_step()
+	_check_last_percale()
+	_check_percale_leave_lights()
+
+
+func _check_percale_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Percale Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Percale Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each percale room has its own layout")
+	_check(title_ok, "each percale room has its own name")
+	_check(once and wing_titles.size() == 6, "the percale titles are not reused")
+
+
+func _percale_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Percale Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_percales() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Percale Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("?"):
+				clean = false
+	_check(clean, "earlier wings have no percales")
+
+
+func _percale_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.PERCALE:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_percale() -> void:
+	var index := _percale_room("The Dark Percale")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.PERCALE)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the percale starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark percale, because the light stops")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark percale, because a guard cannot enter it")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark percale is a huck")
+
+
+func _check_hidden_percale() -> void:
+	var index := _percale_room("The Hidden Percale")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _percale_swap(state, Rules.Tile.DRILL)
+	var canvas := _percale_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark percale")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden percale")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden percale")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden percale")
+
+
+func _check_passed_sheen() -> void:
+	var index := _percale_room("The Passed Sheen")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.PERCALE)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark percale")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the percale")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed sheen, because its second lamp stops")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed sheen")
+
+
+
+
+
+
+
+func _check_open_percale() -> void:
+	var index := _percale_room("The Open Percale")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.PERCALE)
+	var spec := _solution_spec(puzzle)
+	var voile := _percale_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _percale_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _percale_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _percale_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _percale_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark percale, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the percale and walks around a voile")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark percale fails and the percale stays dark")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth also refuses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step")
+	_check(tarlatan_step["result"] == Rules.Result.OK and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on that step")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open percale")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open percale")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open percale, because the guard cannot enter it")
+
+
+func _check_refused_step() -> void:
+	var index := _percale_room("The Refused Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _percale_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _percale_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _percale_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _percale_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var dimity := _percale_swap(beside, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 0, "dy": -1})
+	var huck := _percale_swap(beside, Rules.Tile.HUCK, true)
+	var huck_step: Dictionary = Rules.apply(huck, {"type": "move", "dx": 0, "dy": -1})
+	var linsey := _percale_swap(beside, Rules.Tile.LINSEY, true)
+	var linsey_step: Dictionary = Rules.apply(linsey, {"type": "move", "dx": 0, "dy": -1})
+	var jean := _percale_swap(beside, Rules.Tile.JEAN, true)
+	var jean_step: Dictionary = Rules.apply(jean, {"type": "move", "dx": 0, "dy": -1})
+	_check(not Rules.light_map(beside).has(cell) and stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark percale fails and the percale stays dark")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth also refuses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step")
+	_check(tarlatan_step["result"] == Rules.Result.OK and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on that step")
+	_check(dimity_step["result"] == Rules.Result.OK and Rules.light_map(dimity_step["state"]).has(cell), "a dimity would light on the refused step")
+	_check(huck_step["reason"] == "dark" and int(huck_step["state"]["player"]["y"]) == 2 and not Rules.light_map(huck_step["state"]).has(cell), "a huck misses that step and the huck stays dark")
+	_check(linsey_step["result"] == Rules.Result.OK and int(linsey_step["state"]["player"]["y"]) == 1 and not Rules.light_map(linsey_step["state"]).has(cell), "the same step onto a linsey succeeds and the linsey stays dark")
+	_check(jean_step["result"] == Rules.Result.OK and Rules.light_map(jean_step["state"]).has(cell), "the same step onto a jean lights it")
+	_check(_spec_result(state, spec) == "win", "the solution clears the refused step")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the refused step")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the refused step")
+
+
+func _check_last_percale() -> void:
+	var index := _percale_room("The Last Percale")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _percale_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _percale_swap(placed, Rules.Tile.LONGCLOTH, true)
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _percale_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _percale_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var dimity := _percale_swap(toward["state"], Rules.Tile.DIMITY, true)
+	var dimity_onto: Dictionary = Rules.apply(dimity, {"type": "move", "dx": -1, "dy": 0})
+	var dimity_leave: Dictionary = Rules.apply(dimity_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var jean := _percale_swap(toward["state"], Rules.Tile.JEAN, true)
+	var jean_onto: Dictionary = Rules.apply(jean, {"type": "move", "dx": -1, "dy": 0})
+	var jean_leave: Dictionary = Rules.apply(jean_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving percale starts dark and the other percale is dark")
+	_check(onto["reason"] == "dark" and int(onto["state"]["player"]["x"]) == 3 and not Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the percale fails and the percale stays dark")
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and the percale lights")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and int(organdy_leave["state"]["player"]["x"]) == 2 and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and int(tarlatan_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan lights on the step and the failed leave puts it dark")
+	_check(dimity_onto["result"] == Rules.Result.OK and Rules.light_map(dimity_onto["state"]).has(lit_cloth) and dimity_leave["result"] == Rules.Result.OK and not Rules.light_map(dimity_leave["state"]).has(lit_cloth), "a dimity lights on the step and goes dark on the leave")
+	_check(jean_onto["result"] == Rules.Result.OK and Rules.light_map(jean_onto["state"]).has(lit_cloth) and jean_leave["reason"] == "stay" and Rules.light_map(jean_leave["state"]).has(lit_cloth), "a jean leave fails and the jean stays lit")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the percale")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last percale")
+	_check(_spec_result(_percale_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last percale")
+
+
+func _check_percale_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S?G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _percale_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _percale_swap(placed, Rules.Tile.LONGCLOTH, true)
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _percale_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _percale_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var dimity := _percale_swap(state, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 1, "dy": 0})
+	var dimity_leave: Dictionary = Rules.apply(dimity_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var jean := _percale_swap(state, Rules.Tile.JEAN, true)
+	var jean_step: Dictionary = Rules.apply(jean, {"type": "move", "dx": 1, "dy": 0})
+	var jean_leave: Dictionary = Rules.apply(jean_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _percale_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the percale starts dark and the light passes")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["x"]) == 2 and not Rules.light_map(stepped["state"]).has(cell), "the step onto the dark percale fails and the percale stays dark")
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and the percale lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and int(organdy_leave["state"]["player"]["x"]) == 3 and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 3 and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth leave fails and the longcloth lights")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan lights on the step and the failed leave puts it dark")
+	_check(dimity_step["result"] == Rules.Result.OK and Rules.light_map(dimity_step["state"]).has(cell) and dimity_leave["result"] == Rules.Result.OK and int(dimity_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(dimity_leave["state"]).has(cell), "a dimity lights on the step and goes dark on the leave")
+	_check(jean_step["result"] == Rules.Result.OK and Rules.light_map(jean_step["state"]).has(cell) and jean_leave["reason"] == "stay" and Rules.light_map(jean_leave["state"]).has(cell), "a jean leave fails and the jean stays lit")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a percale lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_percale_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the percale and cannot enter a voile")
+
+func _check_batiste_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Batiste Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_batiste_rooms() -> void:
+	_check_batiste_identity()
+	_check_earlier_wings_have_no_batistes()
+	_check_dark_batiste()
+	_check_hidden_batiste()
+	_check_passed_gloss()
+	_check_open_batiste()
+	_check_flash_step()
+	_check_last_batiste()
+	_check_batiste_leave_goes_dark()
+
+
+func _check_batiste_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Batiste Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Batiste Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each batiste room has its own layout")
+	_check(title_ok, "each batiste room has its own name")
+	_check(once and wing_titles.size() == 6, "the batiste titles are not reused")
+
+
+func _batiste_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Batiste Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_batistes() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Batiste Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("`"):
+				clean = false
+	_check(clean, "earlier wings have no batistes")
+
+
+func _batiste_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.BATISTE:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_batiste() -> void:
+	var index := _batiste_room("The Dark Batiste")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.BATISTE)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the batiste starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark batiste, because the light stops")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark batiste, because a guard cannot enter it")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark batiste is a huck")
+
+
+func _check_hidden_batiste() -> void:
+	var index := _batiste_room("The Hidden Batiste")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _batiste_swap(state, Rules.Tile.DRILL)
+	var canvas := _batiste_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark batiste")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden batiste")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden batiste")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden batiste")
+
+
+func _check_passed_gloss() -> void:
+	var index := _batiste_room("The Passed Gloss")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.BATISTE)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark batiste")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the batiste")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed gloss, because its second lamp stops")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed gloss")
+
+
+
+
+
+
+
+
+
+func _check_open_batiste() -> void:
+	var index := _batiste_room("The Open Batiste")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.BATISTE)
+	var spec := _solution_spec(puzzle)
+	var voile := _batiste_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _batiste_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _batiste_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _batiste_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _batiste_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _batiste_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark batiste, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the batiste and walks around a voile")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark batiste fails and the batiste lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open batiste")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open batiste")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open batiste, because the guard cannot enter it")
+
+
+func _check_flash_step() -> void:
+	var index := _batiste_room("The Flash Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _batiste_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _batiste_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _batiste_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _batiste_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _batiste_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var dimity := _batiste_swap(beside, Rules.Tile.DIMITY, true)
+	var dimity_step: Dictionary = Rules.apply(dimity, {"type": "move", "dx": 0, "dy": -1})
+	var huck := _batiste_swap(beside, Rules.Tile.HUCK, true)
+	var huck_step: Dictionary = Rules.apply(huck, {"type": "move", "dx": 0, "dy": -1})
+	_check(not Rules.light_map(beside).has(cell) and stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark batiste fails and the batiste lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(dimity_step["result"] == Rules.Result.OK and Rules.light_map(dimity_step["state"]).has(cell), "a dimity would light on the flash step")
+	_check(huck_step["reason"] == "dark" and int(huck_step["state"]["player"]["y"]) == 2 and not Rules.light_map(huck_step["state"]).has(cell), "a huck misses that step and the huck stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the flash step")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the flash step")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the flash step")
+
+
+func _check_last_batiste() -> void:
+	var index := _batiste_room("The Last Batiste")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	placed["out"].erase(lit_cloth)
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _batiste_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _batiste_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _batiste_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _batiste_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _batiste_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _batiste_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving batiste starts dark and the other batiste is dark")
+	_check(onto["reason"] == "dark" and int(onto["state"]["player"]["x"]) == 3 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the batiste fails and the batiste lights")
+	_check(Rules.light_map(placed).has(lit_cloth) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and not Rules.light_map(left["state"]).has(lit_cloth), "the leaving step fails and the batiste goes dark")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and int(organdy_leave["state"]["player"]["x"]) == 2 and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and int(tarlatan_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and int(percale_onto["state"]["player"]["x"]) == 3 and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the batiste")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last batiste")
+	_check(_spec_result(_batiste_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last batiste")
+
+
+func _check_batiste_leave_goes_dark() -> void:
+	var rows := PackedStringArray(["######", "#.S`G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	placed["out"].erase(cell)
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _batiste_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _batiste_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _batiste_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _batiste_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _batiste_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _batiste_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _batiste_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the batiste starts dark and the light passes")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["x"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark batiste fails and the batiste lights")
+	_check(Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 3 and not Rules.light_map(left["state"]).has(cell), "the leaving step fails and the batiste goes dark")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and int(organdy_leave["state"]["player"]["x"]) == 3 and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["x"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 3 and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale leave succeeds and the percale lights")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a batiste lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_batiste_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the batiste and cannot enter a voile")
+
+func _check_broadcloth_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Broadcloth Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_broadcloth_rooms() -> void:
+	_check_broadcloth_identity()
+	_check_earlier_wings_have_no_broadcloths()
+	_check_dark_broadcloth()
+	_check_hidden_broadcloth()
+	_check_passed_grain()
+	_check_open_broadcloth()
+	_check_firm_step()
+	_check_last_broadcloth()
+	_check_broadcloth_leave_lights()
+
+
+func _check_broadcloth_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Broadcloth Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Broadcloth Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each broadcloth room has its own layout")
+	_check(title_ok, "each broadcloth room has its own name")
+	_check(once and wing_titles.size() == 6, "the broadcloth titles are not reused")
+
+
+func _broadcloth_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Broadcloth Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_broadcloths() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Broadcloth Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains(">"):
+				clean = false
+	_check(clean, "earlier wings have no broadcloths")
+
+
+func _broadcloth_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.BROADCLOTH:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_broadcloth() -> void:
+	var index := _broadcloth_room("The Dark Broadcloth")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.BROADCLOTH)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the broadcloth starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark broadcloth, because the light stops")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark broadcloth, because a guard cannot enter it")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark broadcloth is a huck")
+
+
+func _check_hidden_broadcloth() -> void:
+	var index := _broadcloth_room("The Hidden Broadcloth")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _broadcloth_swap(state, Rules.Tile.DRILL)
+	var canvas := _broadcloth_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark broadcloth")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden broadcloth")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden broadcloth")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden broadcloth")
+
+
+func _check_passed_grain() -> void:
+	var index := _broadcloth_room("The Passed Grain")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.BROADCLOTH)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark broadcloth")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the broadcloth")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed grain, because its second lamp stops")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed grain")
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_broadcloth() -> void:
+	var index := _broadcloth_room("The Open Broadcloth")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.BROADCLOTH)
+	var spec := _solution_spec(puzzle)
+	var voile := _broadcloth_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _broadcloth_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _broadcloth_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _broadcloth_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _broadcloth_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _broadcloth_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _broadcloth_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark broadcloth, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the broadcloth and walks around a voile")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark broadcloth fails and the broadcloth lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open broadcloth")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open broadcloth")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open broadcloth, because the guard cannot enter it")
+
+
+func _check_firm_step() -> void:
+	var index := _broadcloth_room("The Firm Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _broadcloth_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _broadcloth_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _broadcloth_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 0, "dy": 1})
+	var batiste_placed := _broadcloth_swap(placed, Rules.Tile.BATISTE, true)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": 0, "dy": 1})
+	_check(not Rules.light_map(beside).has(cell) and stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark broadcloth fails and the broadcloth lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(not Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["y"]) == 1 and Rules.light_map(left["state"]).has(cell), "the leaving step fails and the broadcloth lights")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["y"]) == 1 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the firm step")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the firm step")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the firm step")
+
+
+func _check_last_broadcloth() -> void:
+	var index := _broadcloth_room("The Last Broadcloth")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _broadcloth_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _broadcloth_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _broadcloth_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _broadcloth_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _broadcloth_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _broadcloth_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _broadcloth_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving broadcloth starts dark and the other broadcloth is dark")
+	_check(onto["reason"] == "dark" and int(onto["state"]["player"]["x"]) == 3 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the broadcloth fails and the broadcloth lights")
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step fails and the broadcloth lights")
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["reason"] == "stay" and int(lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit broadcloth stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the broadcloth")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last broadcloth")
+	_check(_spec_result(_broadcloth_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last broadcloth")
+
+
+func _check_broadcloth_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S>G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _broadcloth_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _broadcloth_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _broadcloth_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _broadcloth_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _broadcloth_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _broadcloth_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _broadcloth_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _broadcloth_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _broadcloth_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the broadcloth starts dark and the light passes")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["x"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark broadcloth fails and the broadcloth lights")
+	_check(not Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(cell), "the leaving step fails and the broadcloth lights")
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["reason"] == "stay" and Rules.light_map(lit_leave["state"]).has(cell), "a lit broadcloth stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a broadcloth lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_broadcloth_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the broadcloth and cannot enter a voile")
+
+func _check_chambray_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Chambray Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_chambray_rooms() -> void:
+	_check_chambray_identity()
+	_check_earlier_wings_have_no_chambrays()
+	_check_dark_chambray()
+	_check_hidden_chambray()
+	_check_passed_check()
+	_check_open_chambray()
+	_check_crossed_step()
+	_check_last_chambray()
+	_check_chambray_leave_goes_dark()
+
+
+func _check_chambray_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Chambray Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Chambray Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each chambray room has its own layout")
+	_check(title_ok, "each chambray room has its own name")
+	_check(once and wing_titles.size() == 6, "the chambray titles are not reused")
+
+
+func _chambray_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Chambray Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_chambrays() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Chambray Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("<"):
+				clean = false
+	_check(clean, "earlier wings have no chambrays")
+
+
+func _chambray_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.CHAMBRAY:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_chambray() -> void:
+	var index := _chambray_room("The Dark Chambray")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHAMBRAY)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the chambray starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark chambray, because the light stops")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark chambray, because a guard cannot enter it")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark chambray is a huck")
+
+
+func _check_hidden_chambray() -> void:
+	var index := _chambray_room("The Hidden Chambray")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _chambray_swap(state, Rules.Tile.DRILL)
+	var canvas := _chambray_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark chambray")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden chambray")
+
+
+func _check_passed_check() -> void:
+	var index := _chambray_room("The Passed Check")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHAMBRAY)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark chambray")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed check, because its second lamp stops")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed check")
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_chambray() -> void:
+	var index := _chambray_room("The Open Chambray")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHAMBRAY)
+	var spec := _solution_spec(puzzle)
+	var voile := _chambray_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _chambray_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _chambray_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _chambray_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _chambray_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _chambray_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _chambray_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _chambray_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark chambray, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the chambray and walks around a voile")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark chambray fails and the chambray lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open chambray")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open chambray, because the guard cannot enter it")
+
+
+func _check_crossed_step() -> void:
+	var index := _chambray_room("The Crossed Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _chambray_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _chambray_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _chambray_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _chambray_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _chambray_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark chambray fails and the chambray lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and the chambray goes dark")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(_spec_result(state, spec) == "win", "the solution clears the crossed step")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the crossed step")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the crossed step")
+
+
+func _check_last_chambray() -> void:
+	var index := _chambray_room("The Last Chambray")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _chambray_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _chambray_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _chambray_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _chambray_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _chambray_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _chambray_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _chambray_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _chambray_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving chambray starts dark and the other chambray is dark")
+	_check(onto["reason"] == "dark" and int(onto["state"]["player"]["x"]) == 3 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the chambray fails and the chambray lights")
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and not Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and the chambray stays dark")
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last chambray")
+	_check(_spec_result(_chambray_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last chambray")
+
+
+func _check_chambray_leave_goes_dark() -> void:
+	var rows := PackedStringArray(["######", "#.S<G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _chambray_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _chambray_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _chambray_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _chambray_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _chambray_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _chambray_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _chambray_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _chambray_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _chambray_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _chambray_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the chambray starts dark and the light passes")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["x"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark chambray fails and the chambray lights")
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and the chambray stays dark")
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a chambray lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_chambray_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the chambray and cannot enter a voile")
+
+func _check_seersucker_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Seersucker Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_seersucker_rooms() -> void:
+	_check_seersucker_identity()
+	_check_earlier_wings_have_no_seersuckers()
+	_check_dark_seersucker()
+	_check_hidden_seersucker()
+	_check_passed_pucker()
+	_check_open_seersucker()
+	_check_puckered_step()
+	_check_last_seersucker()
+	_check_seersucker_leave_lights()
+
+
+func _check_seersucker_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Seersucker Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Seersucker Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each seersucker room has its own layout")
+	_check(title_ok, "each seersucker room has its own name")
+	_check(once and wing_titles.size() == 6, "the seersucker titles are not reused")
+
+
+func _seersucker_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Seersucker Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_seersuckers() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Seersucker Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("/"):
+				clean = false
+	_check(clean, "earlier wings have no seersuckers")
+
+
+func _seersucker_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.SEERSUCKER:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_seersucker() -> void:
+	var index := _seersucker_room("The Dark Seersucker")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.SEERSUCKER)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the seersucker starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark seersucker, because the light stops")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark seersucker, because a guard cannot enter it")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark seersucker is a huck")
+
+
+func _check_hidden_seersucker() -> void:
+	var index := _seersucker_room("The Hidden Seersucker")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _seersucker_swap(state, Rules.Tile.DRILL)
+	var canvas := _seersucker_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark seersucker")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden seersucker")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden seersucker")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden seersucker")
+
+
+func _check_passed_pucker() -> void:
+	var index := _seersucker_room("The Passed Pucker")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.SEERSUCKER)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark seersucker")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the seersucker")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed pucker, because its second lamp stops")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed pucker")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_seersucker() -> void:
+	var index := _seersucker_room("The Open Seersucker")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.SEERSUCKER)
+	var spec := _solution_spec(puzzle)
+	var voile := _seersucker_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _seersucker_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _seersucker_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _seersucker_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _seersucker_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _seersucker_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _seersucker_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _seersucker_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _seersucker_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark seersucker, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the seersucker and walks around a voile")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark seersucker fails and the seersucker lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open seersucker")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open seersucker")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open seersucker, because the guard cannot enter it")
+
+
+func _check_puckered_step() -> void:
+	var index := _seersucker_room("The Puckered Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _seersucker_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _seersucker_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _seersucker_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _seersucker_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _seersucker_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _seersucker_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["reason"] == "dark" and int(stepped["state"]["player"]["y"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark seersucker fails and the seersucker lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy misses that step and stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and the seersucker stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the puckered step")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the puckered step")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the puckered step")
+
+
+func _check_last_seersucker() -> void:
+	var index := _seersucker_room("The Last Seersucker")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _seersucker_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _seersucker_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _seersucker_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _seersucker_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _seersucker_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _seersucker_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _seersucker_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _seersucker_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _seersucker_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _seersucker_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving seersucker starts dark and the other seersucker is dark")
+	_check(onto["reason"] == "dark" and int(onto["state"]["player"]["x"]) == 3 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the seersucker fails and the seersucker lights")
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and the seersucker lights")
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit seersucker stays lit when the leave succeeds")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the seersucker")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last seersucker")
+	_check(_spec_result(_seersucker_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last seersucker")
+
+
+func _check_seersucker_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S/G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _seersucker_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _seersucker_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _seersucker_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _seersucker_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _seersucker_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _seersucker_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _seersucker_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _seersucker_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _seersucker_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _seersucker_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _seersucker_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _seersucker_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _seersucker_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the seersucker starts dark and the light passes")
+	_check(stepped["reason"] == "dark" and int(stepped["state"]["player"]["x"]) == 2 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark seersucker fails and the seersucker lights")
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and the seersucker lights")
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and Rules.light_map(lit_leave["state"]).has(cell), "a lit seersucker stays lit when the leave succeeds")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a seersucker lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_seersucker_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the seersucker and cannot enter a voile")
+
+func _check_gingham_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Gingham Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_gingham_rooms() -> void:
+	_check_gingham_identity()
+	_check_earlier_wings_have_no_ginghams()
+	_check_dark_gingham()
+	_check_hidden_gingham()
+	_check_passed_square()
+	_check_open_gingham()
+	_check_checked_step()
+	_check_last_gingham()
+	_check_gingham_leave_lights()
+
+
+func _check_gingham_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Gingham Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Gingham Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each gingham room has its own layout")
+	_check(title_ok, "each gingham room has its own name")
+	_check(once and wing_titles.size() == 6, "the gingham titles are not reused")
+
+
+func _gingham_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Gingham Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_ginghams() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Gingham Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("{"):
+				clean = false
+	_check(clean, "earlier wings have no ginghams")
+
+
+func _gingham_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.GINGHAM:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_gingham() -> void:
+	var index := _gingham_room("The Dark Gingham")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.GINGHAM)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the gingham starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark gingham, because the light stops")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark gingham, because a guard cannot enter it")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark gingham is a huck")
+
+
+func _check_hidden_gingham() -> void:
+	var index := _gingham_room("The Hidden Gingham")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _gingham_swap(state, Rules.Tile.DRILL)
+	var canvas := _gingham_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark gingham")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden gingham")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden gingham")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden gingham")
+
+
+func _check_passed_square() -> void:
+	var index := _gingham_room("The Passed Square")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.GINGHAM)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark gingham")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the gingham")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed square, because its second lamp stops")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed square")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_gingham() -> void:
+	var index := _gingham_room("The Open Gingham")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.GINGHAM)
+	var spec := _solution_spec(puzzle)
+	var voile := _gingham_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _gingham_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _gingham_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _gingham_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _gingham_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _gingham_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _gingham_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _gingham_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _gingham_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _gingham_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark gingham, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the gingham and walks around a voile")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark gingham succeeds and the gingham stays dark")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open gingham")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open gingham")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open gingham, because the guard cannot enter it")
+
+
+func _check_checked_step() -> void:
+	var index := _gingham_room("The Checked Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _gingham_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _gingham_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _gingham_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _gingham_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _gingham_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _gingham_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark gingham succeeds and the gingham stays dark")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and the gingham stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the checked step")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the checked step")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the checked step")
+
+
+func _check_last_gingham() -> void:
+	var index := _gingham_room("The Last Gingham")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _gingham_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _gingham_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _gingham_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _gingham_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _gingham_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _gingham_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _gingham_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _gingham_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _gingham_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _gingham_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _gingham_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving gingham starts dark and the other gingham is dark")
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and not Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the gingham succeeds and the gingham stays dark")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and the gingham lights")
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit gingham stays lit when the leave succeeds")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the gingham")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last gingham")
+	_check(_spec_result(_gingham_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last gingham")
+
+
+func _check_gingham_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S{G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _gingham_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _gingham_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _gingham_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _gingham_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _gingham_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _gingham_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _gingham_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _gingham_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _gingham_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _gingham_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _gingham_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _gingham_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _gingham_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _gingham_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the gingham starts dark and the light passes")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and not Rules.light_map(stepped["state"]).has(cell), "the step onto the dark gingham succeeds and the gingham stays dark")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and the gingham lights")
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and Rules.light_map(lit_leave["state"]).has(cell), "a lit gingham stays lit when the leave succeeds")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a gingham lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_gingham_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the gingham and cannot enter a voile")
+
+func _check_shirting_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Shirting Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_shirting_rooms() -> void:
+	_check_shirting_identity()
+	_check_earlier_wings_have_no_shirtings()
+	_check_dark_shirting()
+	_check_hidden_shirting()
+	_check_passed_selvage()
+	_check_open_shirting()
+	_check_woven_step()
+	_check_last_shirting()
+	_check_shirting_leave_lights()
+
+
+func _check_shirting_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Shirting Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Shirting Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each shirting room has its own layout")
+	_check(title_ok, "each shirting room has its own name")
+	_check(once and wing_titles.size() == 6, "the shirting titles are not reused")
+
+
+func _shirting_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Shirting Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_shirtings() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Shirting Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("}"):
+				clean = false
+	_check(clean, "earlier wings have no shirtings")
+
+
+func _shirting_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.SHIRTING:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_shirting() -> void:
+	var index := _shirting_room("The Dark Shirting")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.SHIRTING)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the shirting starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark shirting, because the light stops")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark shirting, because a guard cannot enter it")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark shirting is a huck")
+
+
+func _check_hidden_shirting() -> void:
+	var index := _shirting_room("The Hidden Shirting")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _shirting_swap(state, Rules.Tile.DRILL)
+	var canvas := _shirting_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark shirting")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden shirting")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden shirting")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden shirting")
+
+
+func _check_passed_selvage() -> void:
+	var index := _shirting_room("The Passed Selvage")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.SHIRTING)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark shirting")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the shirting")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed selvage, because its second lamp stops")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed selvage")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_shirting() -> void:
+	var index := _shirting_room("The Open Shirting")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.SHIRTING)
+	var spec := _solution_spec(puzzle)
+	var voile := _shirting_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _shirting_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _shirting_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _shirting_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _shirting_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _shirting_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _shirting_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _shirting_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _shirting_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _shirting_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _shirting_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark shirting, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the shirting and walks around a voile")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark shirting succeeds and the shirting lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open shirting")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open shirting")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open shirting, because the guard cannot enter it")
+
+
+func _check_woven_step() -> void:
+	var index := _shirting_room("The Woven Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _shirting_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _shirting_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _shirting_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _shirting_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _shirting_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _shirting_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark shirting succeeds and the shirting lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the woven step")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the woven step")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the woven step")
+
+
+func _check_last_shirting() -> void:
+	var index := _shirting_room("The Last Shirting")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _shirting_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _shirting_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _shirting_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _shirting_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _shirting_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _shirting_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _shirting_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _shirting_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _shirting_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _shirting_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _shirting_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _shirting_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving shirting starts dark and the other shirting is dark")
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the shirting succeeds and the shirting lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and the shirting lights")
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit shirting stays lit when the leave succeeds")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the shirting")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last shirting")
+	_check(_spec_result(_shirting_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last shirting")
+
+
+func _check_shirting_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S}G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _shirting_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _shirting_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _shirting_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _shirting_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _shirting_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _shirting_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _shirting_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _shirting_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _shirting_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _shirting_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _shirting_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _shirting_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _shirting_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _shirting_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _shirting_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the shirting starts dark and the light passes")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark shirting succeeds and the shirting lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and the shirting lights")
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and Rules.light_map(lit_leave["state"]).has(cell), "a lit shirting stays lit when the leave succeeds")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a shirting lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_shirting_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the shirting and cannot enter a voile")
+
+func _check_zephyr_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Zephyr Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_zephyr_rooms() -> void:
+	_check_zephyr_identity()
+	_check_earlier_wings_have_no_zephyrs()
+	_check_dark_zephyr()
+	_check_hidden_zephyr()
+	_check_passed_breeze()
+	_check_open_zephyr()
+	_check_airy_step()
+	_check_last_zephyr()
+	_check_zephyr_leave_lights()
+
+
+func _check_zephyr_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Zephyr Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Zephyr Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each zephyr room has its own layout")
+	_check(title_ok, "each zephyr room has its own name")
+	_check(once and wing_titles.size() == 6, "the zephyr titles are not reused")
+
+
+func _zephyr_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Zephyr Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_zephyrs() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Zephyr Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("["):
+				clean = false
+	_check(clean, "earlier wings have no zephyrs")
+
+
+func _zephyr_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.ZEPHYR:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_zephyr() -> void:
+	var index := _zephyr_room("The Dark Zephyr")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.ZEPHYR)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the zephyr starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark zephyr, because the light stops")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark zephyr, because a guard cannot enter it")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark zephyr is a huck")
+
+
+func _check_hidden_zephyr() -> void:
+	var index := _zephyr_room("The Hidden Zephyr")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _zephyr_swap(state, Rules.Tile.DRILL)
+	var canvas := _zephyr_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark zephyr")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden zephyr")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden zephyr")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden zephyr")
+
+
+func _check_passed_breeze() -> void:
+	var index := _zephyr_room("The Passed Breeze")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.ZEPHYR)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark zephyr")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the zephyr")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed breeze, because its second lamp stops")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed breeze")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_zephyr() -> void:
+	var index := _zephyr_room("The Open Zephyr")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.ZEPHYR)
+	var spec := _solution_spec(puzzle)
+	var voile := _zephyr_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _zephyr_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _zephyr_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _zephyr_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _zephyr_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _zephyr_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _zephyr_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _zephyr_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _zephyr_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _zephyr_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _zephyr_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark zephyr, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the zephyr and walks around a voile")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark zephyr succeeds and the zephyr lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open zephyr")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open zephyr")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open zephyr, because the guard cannot enter it")
+
+
+func _check_airy_step() -> void:
+	var index := _zephyr_room("The Airy Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _zephyr_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _zephyr_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _zephyr_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _zephyr_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _zephyr_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _zephyr_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark zephyr succeeds and the zephyr lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _zephyr_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and Rules.light_map(left["state"]).has(cell), "the leaving step fails and the zephyr stays lit")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the airy step")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the airy step")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the airy step")
+
+
+func _check_last_zephyr() -> void:
+	var index := _zephyr_room("The Last Zephyr")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _zephyr_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _zephyr_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _zephyr_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _zephyr_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _zephyr_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _zephyr_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _zephyr_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _zephyr_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _zephyr_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _zephyr_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _zephyr_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _zephyr_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving zephyr starts dark and the other zephyr is dark")
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the zephyr succeeds and the zephyr lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _zephyr_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step fails and the zephyr lights")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["reason"] == "stay" and int(lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the zephyr")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last zephyr")
+	_check(_spec_result(_zephyr_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last zephyr")
+
+
+func _check_zephyr_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S[G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _zephyr_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _zephyr_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _zephyr_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _zephyr_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _zephyr_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _zephyr_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _zephyr_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _zephyr_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _zephyr_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _zephyr_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _zephyr_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _zephyr_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _zephyr_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _zephyr_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _zephyr_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the zephyr starts dark and the light passes")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark zephyr succeeds and the zephyr lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _zephyr_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(cell), "the leaving step fails and the zephyr lights")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["reason"] == "stay" and int(lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a zephyr lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_zephyr_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the zephyr and cannot enter a voile")
+
+func _check_poplin_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Poplin Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_poplin_rooms() -> void:
+	_check_poplin_identity()
+	_check_earlier_wings_have_no_poplins()
+	_check_dark_poplin()
+	_check_hidden_poplin()
+	_check_passed_rib()
+	_check_open_poplin()
+	_check_ribbed_step()
+	_check_last_poplin()
+	_check_poplin_leave_lights()
+
+
+func _check_poplin_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Poplin Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Poplin Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each poplin room has its own layout")
+	_check(title_ok, "each poplin room has its own name")
+	_check(once and wing_titles.size() == 6, "the poplin titles are not reused")
+
+
+func _poplin_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Poplin Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_poplins() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Poplin Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("]"):
+				clean = false
+	_check(clean, "earlier wings have no poplins")
+
+
+func _poplin_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.POPLIN:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_poplin() -> void:
+	var index := _poplin_room("The Dark Poplin")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.POPLIN)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the poplin starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark poplin, because the light stops")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark poplin, because a guard cannot enter it")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark poplin is a huck")
+
+
+func _check_hidden_poplin() -> void:
+	var index := _poplin_room("The Hidden Poplin")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _poplin_swap(state, Rules.Tile.DRILL)
+	var canvas := _poplin_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark poplin")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden poplin")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden poplin")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden poplin")
+
+
+func _check_passed_rib() -> void:
+	var index := _poplin_room("The Passed Rib")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.POPLIN)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark poplin")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the poplin")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed rib, because its second lamp stops")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed rib")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_poplin() -> void:
+	var index := _poplin_room("The Open Poplin")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.POPLIN)
+	var spec := _solution_spec(puzzle)
+	var voile := _poplin_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _poplin_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _poplin_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _poplin_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _poplin_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _poplin_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _poplin_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _poplin_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _poplin_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _poplin_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _poplin_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark poplin, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the poplin and walks around a voile")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark poplin succeeds and the poplin lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open poplin")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open poplin")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open poplin, because the guard cannot enter it")
+
+
+func _check_ribbed_step() -> void:
+	var index := _poplin_room("The Ribbed Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _poplin_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _poplin_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _poplin_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _poplin_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _poplin_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _poplin_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark poplin succeeds and the poplin lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _poplin_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	var zephyr_lit := _poplin_swap(placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and not Rules.light_map(left["state"]).has(cell), "the leaving step fails and a lit poplin goes dark")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the ribbed step")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the ribbed step")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the ribbed step")
+
+
+func _check_last_poplin() -> void:
+	var index := _poplin_room("The Last Poplin")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _poplin_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _poplin_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _poplin_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _poplin_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _poplin_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _poplin_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _poplin_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _poplin_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _poplin_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _poplin_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _poplin_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _poplin_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving poplin starts dark and the other poplin is dark")
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the poplin succeeds and the poplin lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _poplin_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step fails and the poplin lights")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _poplin_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["reason"] == "stay" and int(lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the poplin")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last poplin")
+	_check(_spec_result(_poplin_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last poplin")
+
+
+func _check_poplin_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S]G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _poplin_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _poplin_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _poplin_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _poplin_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _poplin_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _poplin_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _poplin_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _poplin_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _poplin_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _poplin_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _poplin_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _poplin_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _poplin_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _poplin_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _poplin_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the poplin starts dark and the light passes")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark poplin succeeds and the poplin lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _poplin_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(cell), "the leaving step fails and the poplin lights")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _poplin_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["reason"] == "stay" and int(lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a poplin lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_poplin_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the poplin and cannot enter a voile")
+
+func _check_sateen_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Sateen Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_sateen_rooms() -> void:
+	_check_sateen_identity()
+	_check_earlier_wings_have_no_sateens()
+	_check_dark_sateen()
+	_check_hidden_sateen()
+	_check_passed_luster()
+	_check_open_sateen()
+	_check_lustrous_step()
+	_check_last_sateen()
+	_check_sateen_leave_lights()
+
+
+func _check_sateen_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Sateen Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Sateen Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each sateen room has its own layout")
+	_check(title_ok, "each sateen room has its own name")
+	_check(once and wing_titles.size() == 6, "the sateen titles are not reused")
+
+
+func _sateen_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Sateen Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_sateens() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Sateen Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains(":"):
+				clean = false
+	_check(clean, "earlier wings have no sateens")
+
+
+func _sateen_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.SATEEN:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_sateen() -> void:
+	var index := _sateen_room("The Dark Sateen")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.SATEEN)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the sateen starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark sateen, because the light stops")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark sateen, because a guard cannot enter it")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark sateen is a huck")
+
+
+func _check_hidden_sateen() -> void:
+	var index := _sateen_room("The Hidden Sateen")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _sateen_swap(state, Rules.Tile.DRILL)
+	var canvas := _sateen_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark sateen")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden sateen")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden sateen")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden sateen")
+
+
+func _check_passed_luster() -> void:
+	var index := _sateen_room("The Passed Luster")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.SATEEN)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark sateen")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the sateen")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed luster, because its second lamp stops")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed luster")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_sateen() -> void:
+	var index := _sateen_room("The Open Sateen")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.SATEEN)
+	var spec := _solution_spec(puzzle)
+	var voile := _sateen_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _sateen_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _sateen_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _sateen_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _sateen_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _sateen_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _sateen_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _sateen_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _sateen_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _sateen_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _sateen_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark sateen, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the sateen and walks around a voile")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark sateen succeeds and the sateen lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open sateen")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open sateen")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open sateen, because the guard cannot enter it")
+
+
+func _check_lustrous_step() -> void:
+	var index := _sateen_room("The Lustrous Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _sateen_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _sateen_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _sateen_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _sateen_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _sateen_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _sateen_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark sateen succeeds and the sateen lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _sateen_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	var zephyr_lit := _sateen_swap(placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": -1, "dy": 0})
+	var poplin_lit := _sateen_swap(placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and Rules.light_map(left["state"]).has(cell), "the leaving step fails and a lit sateen stays lit")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the lustrous step")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the lustrous step")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the lustrous step")
+
+
+func _check_last_sateen() -> void:
+	var index := _sateen_room("The Last Sateen")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _sateen_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _sateen_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _sateen_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _sateen_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _sateen_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _sateen_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _sateen_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _sateen_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _sateen_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _sateen_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _sateen_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _sateen_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving sateen starts dark and the other sateen is dark")
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the sateen succeeds and the sateen lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _sateen_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _sateen_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _sateen_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and not Rules.light_map(left["state"]).has(lit_cloth), "the leaving step fails and a dark sateen stays dark")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(poplin_dark_leave["state"]).has(lit_cloth), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_dark_leave["state"]).has(lit_cloth), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _sateen_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _sateen_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["reason"] == "stay" and int(lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(lit_cloth), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the sateen")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last sateen")
+	_check(_spec_result(_sateen_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last sateen")
+
+
+func _check_sateen_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S:G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _sateen_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _sateen_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _sateen_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _sateen_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _sateen_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _sateen_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _sateen_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _sateen_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _sateen_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _sateen_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _sateen_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _sateen_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _sateen_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _sateen_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _sateen_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the sateen starts dark and the light passes")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark sateen succeeds and the sateen lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _sateen_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _sateen_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _sateen_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 3 and not Rules.light_map(left["state"]).has(cell), "the leaving step fails and a dark sateen stays dark")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(poplin_dark_leave["state"]).has(cell), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_dark_leave["state"]).has(cell), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _sateen_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _sateen_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["reason"] == "stay" and int(lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a sateen lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_sateen_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the sateen and cannot enter a voile")
+
+func _check_faille_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Faille Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_faille_rooms() -> void:
+	_check_faille_identity()
+	_check_earlier_wings_have_no_failles()
+	_check_dark_faille()
+	_check_hidden_faille()
+	_check_passed_ridge()
+	_check_open_faille()
+	_check_ridged_step()
+	_check_last_faille()
+	_check_faille_leave_lights()
+
+
+func _check_faille_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Faille Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Faille Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each faille room has its own layout")
+	_check(title_ok, "each faille room has its own name")
+	_check(once and wing_titles.size() == 6, "the faille titles are not reused")
+
+
+func _faille_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Faille Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_failles() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Faille Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("_"):
+				clean = false
+	_check(clean, "earlier wings have no failles")
+
+
+func _faille_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.FAILLE:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_faille() -> void:
+	var index := _faille_room("The Dark Faille")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.FAILLE)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the faille starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark faille, because the light stops")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark faille, because a guard cannot enter it")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark faille is a huck")
+
+
+func _check_hidden_faille() -> void:
+	var index := _faille_room("The Hidden Faille")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _faille_swap(state, Rules.Tile.DRILL)
+	var canvas := _faille_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark faille")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden faille")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden faille")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden faille")
+
+
+func _check_passed_ridge() -> void:
+	var index := _faille_room("The Passed Ridge")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.FAILLE)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark faille")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the faille")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed ridge, because its second lamp stops")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed ridge")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_faille() -> void:
+	var index := _faille_room("The Open Faille")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.FAILLE)
+	var spec := _solution_spec(puzzle)
+	var voile := _faille_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _faille_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _faille_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _faille_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _faille_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _faille_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _faille_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _faille_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _faille_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _faille_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _faille_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark faille, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the faille and walks around a voile")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark faille succeeds and the faille lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open faille")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open faille")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open faille, because the guard cannot enter it")
+
+
+func _check_ridged_step() -> void:
+	var index := _faille_room("The Ridged Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _faille_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _faille_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _faille_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _faille_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _faille_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _faille_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark faille succeeds and the faille lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _faille_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	var zephyr_lit := _faille_swap(placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": -1, "dy": 0})
+	var poplin_lit := _faille_swap(placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": -1, "dy": 0})
+	var sateen_lit := _faille_swap(placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and not Rules.light_map(left["state"]).has(cell), "the leaving step fails and a lit faille goes dark")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the ridged step")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the ridged step")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the ridged step")
+
+
+func _check_last_faille() -> void:
+	var index := _faille_room("The Last Faille")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _faille_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _faille_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _faille_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _faille_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _faille_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _faille_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _faille_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _faille_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _faille_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _faille_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _faille_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _faille_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving faille starts dark and the other faille is dark")
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the faille succeeds and the faille lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _faille_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _faille_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _faille_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _faille_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and not Rules.light_map(left["state"]).has(lit_cloth), "the leaving step fails and a dark faille stays dark")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(sateen_dark_leave["state"]).has(lit_cloth), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(poplin_dark_leave["state"]).has(lit_cloth), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_dark_leave["state"]).has(lit_cloth), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _faille_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _faille_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _faille_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["reason"] == "stay" and int(lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(lit_cloth), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(lit_cloth), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the faille")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last faille")
+	_check(_spec_result(_faille_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last faille")
+
+
+func _check_faille_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S_G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _faille_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _faille_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _faille_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _faille_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _faille_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _faille_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _faille_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _faille_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _faille_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _faille_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _faille_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _faille_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _faille_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _faille_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _faille_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the faille starts dark and the light passes")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark faille succeeds and the faille lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _faille_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _faille_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _faille_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _faille_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 3 and not Rules.light_map(left["state"]).has(cell), "the leaving step fails and a dark faille stays dark")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(sateen_dark_leave["state"]).has(cell), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(poplin_dark_leave["state"]).has(cell), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_dark_leave["state"]).has(cell), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _faille_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _faille_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _faille_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["reason"] == "stay" and int(lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a faille lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_faille_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the faille and cannot enter a voile")
+
+func _check_grosgrain_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Grosgrain Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_grosgrain_rooms() -> void:
+	_check_grosgrain_identity()
+	_check_earlier_wings_have_no_grosgrains()
+	_check_dark_grosgrain()
+	_check_hidden_grosgrain()
+	_check_passed_ribbon()
+	_check_open_grosgrain()
+	_check_ribboned_step()
+	_check_last_grosgrain()
+	_check_grosgrain_leave_lights()
+
+
+func _check_grosgrain_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Grosgrain Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Grosgrain Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each grosgrain room has its own layout")
+	_check(title_ok, "each grosgrain room has its own name")
+	_check(once and wing_titles.size() == 6, "the grosgrain titles are not reused")
+
+
+func _grosgrain_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Grosgrain Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_grosgrains() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Grosgrain Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("-"):
+				clean = false
+	_check(clean, "earlier wings have no grosgrains")
+
+
+func _grosgrain_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.GROSGRAIN:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_grosgrain() -> void:
+	var index := _grosgrain_room("The Dark Grosgrain")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.GROSGRAIN)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the grosgrain starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark grosgrain, because the light stops")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark grosgrain, because a guard cannot enter it")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark grosgrain is a huck")
+
+
+func _check_hidden_grosgrain() -> void:
+	var index := _grosgrain_room("The Hidden Grosgrain")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _grosgrain_swap(state, Rules.Tile.DRILL)
+	var canvas := _grosgrain_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark grosgrain")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden grosgrain")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden grosgrain")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden grosgrain")
+
+
+func _check_passed_ribbon() -> void:
+	var index := _grosgrain_room("The Passed Ribbon")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.GROSGRAIN)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark grosgrain")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the grosgrain")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed ribbon, because its second lamp stops")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed ribbon")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_grosgrain() -> void:
+	var index := _grosgrain_room("The Open Grosgrain")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.GROSGRAIN)
+	var spec := _solution_spec(puzzle)
+	var voile := _grosgrain_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _grosgrain_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _grosgrain_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _grosgrain_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _grosgrain_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _grosgrain_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _grosgrain_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _grosgrain_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _grosgrain_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _grosgrain_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _grosgrain_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark grosgrain, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the grosgrain and walks around a voile")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark grosgrain succeeds and the grosgrain lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open grosgrain")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open grosgrain")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open grosgrain, because the guard cannot enter it")
+
+
+func _check_ribboned_step() -> void:
+	var index := _grosgrain_room("The Ribboned Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _grosgrain_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _grosgrain_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _grosgrain_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _grosgrain_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _grosgrain_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _grosgrain_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark grosgrain succeeds and the grosgrain lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _grosgrain_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	var zephyr_lit := _grosgrain_swap(placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": -1, "dy": 0})
+	var poplin_lit := _grosgrain_swap(placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": -1, "dy": 0})
+	var sateen_lit := _grosgrain_swap(placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": -1, "dy": 0})
+	var faille_lit := _grosgrain_swap(placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and Rules.light_map(left["state"]).has(cell), "the leaving step fails and a lit grosgrain stays lit")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the ribboned step")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the ribboned step")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the ribboned step")
+
+
+func _check_last_grosgrain() -> void:
+	var index := _grosgrain_room("The Last Grosgrain")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _grosgrain_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _grosgrain_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _grosgrain_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _grosgrain_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _grosgrain_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _grosgrain_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _grosgrain_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _grosgrain_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _grosgrain_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _grosgrain_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _grosgrain_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _grosgrain_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving grosgrain starts dark and the other grosgrain is dark")
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the grosgrain succeeds and the grosgrain lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _grosgrain_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _grosgrain_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _grosgrain_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _grosgrain_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _grosgrain_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 2 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step fails and a dark grosgrain lights")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_dark_leave["state"]).has(lit_cloth), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(sateen_dark_leave["state"]).has(lit_cloth), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(poplin_dark_leave["state"]).has(lit_cloth), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_dark_leave["state"]).has(lit_cloth), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _grosgrain_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _grosgrain_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _grosgrain_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _grosgrain_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["reason"] == "stay" and int(lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(lit_cloth), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(lit_cloth), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(lit_cloth), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the grosgrain")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last grosgrain")
+	_check(_spec_result(_grosgrain_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last grosgrain")
+
+
+func _check_grosgrain_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S-G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _grosgrain_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _grosgrain_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _grosgrain_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _grosgrain_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _grosgrain_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _grosgrain_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _grosgrain_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _grosgrain_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _grosgrain_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _grosgrain_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _grosgrain_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _grosgrain_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _grosgrain_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _grosgrain_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _grosgrain_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the grosgrain starts dark and the light passes")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark grosgrain succeeds and the grosgrain lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _grosgrain_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _grosgrain_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _grosgrain_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _grosgrain_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _grosgrain_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["reason"] == "stay" and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(cell), "the leaving step fails and a dark grosgrain lights")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_dark_leave["state"]).has(cell), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(sateen_dark_leave["state"]).has(cell), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(poplin_dark_leave["state"]).has(cell), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_dark_leave["state"]).has(cell), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _grosgrain_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _grosgrain_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _grosgrain_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _grosgrain_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["reason"] == "stay" and int(lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a grosgrain lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_grosgrain_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the grosgrain and cannot enter a voile")
+
+func _check_taffeta_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Taffeta Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_taffeta_rooms() -> void:
+	_check_taffeta_identity()
+	_check_earlier_wings_have_no_taffetas()
+	_check_dark_taffeta()
+	_check_hidden_taffeta()
+	_check_passed_rustle()
+	_check_open_taffeta()
+	_check_rustling_step()
+	_check_last_taffeta()
+	_check_taffeta_leave_lights()
+
+
+func _check_taffeta_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Taffeta Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Taffeta Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each taffeta room has its own layout")
+	_check(title_ok, "each taffeta room has its own name")
+	_check(once and wing_titles.size() == 6, "the taffeta titles are not reused")
+
+
+func _taffeta_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Taffeta Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_taffetas() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Taffeta Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("("):
+				clean = false
+	_check(clean, "earlier wings have no taffetas")
+
+
+func _taffeta_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.TAFFETA:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_taffeta() -> void:
+	var index := _taffeta_room("The Dark Taffeta")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.TAFFETA)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the taffeta starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark taffeta, because the light stops")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark taffeta, because a guard cannot enter it")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark taffeta is a huck")
+
+
+func _check_hidden_taffeta() -> void:
+	var index := _taffeta_room("The Hidden Taffeta")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _taffeta_swap(state, Rules.Tile.DRILL)
+	var canvas := _taffeta_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark taffeta")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden taffeta")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden taffeta")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden taffeta")
+
+
+func _check_passed_rustle() -> void:
+	var index := _taffeta_room("The Passed Rustle")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.TAFFETA)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark taffeta")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the taffeta")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed rustle, because its second lamp stops")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed rustle")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_taffeta() -> void:
+	var index := _taffeta_room("The Open Taffeta")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.TAFFETA)
+	var spec := _solution_spec(puzzle)
+	var voile := _taffeta_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _taffeta_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _taffeta_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _taffeta_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _taffeta_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _taffeta_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _taffeta_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _taffeta_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _taffeta_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _taffeta_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _taffeta_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark taffeta, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the taffeta and walks around a voile")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark taffeta succeeds and the taffeta lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open taffeta")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open taffeta")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open taffeta, because the guard cannot enter it")
+
+
+func _check_rustling_step() -> void:
+	var index := _taffeta_room("The Rustling Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _taffeta_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _taffeta_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _taffeta_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _taffeta_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _taffeta_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _taffeta_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark taffeta succeeds and the taffeta lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _taffeta_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	var zephyr_lit := _taffeta_swap(placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": -1, "dy": 0})
+	var poplin_lit := _taffeta_swap(placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": -1, "dy": 0})
+	var sateen_lit := _taffeta_swap(placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": -1, "dy": 0})
+	var faille_lit := _taffeta_swap(placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": -1, "dy": 0})
+	var grosgrain_lit := _taffeta_swap(placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a lit taffeta goes dark")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the rustling step")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the rustling step")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the rustling step")
+
+
+func _check_last_taffeta() -> void:
+	var index := _taffeta_room("The Last Taffeta")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _taffeta_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _taffeta_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _taffeta_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _taffeta_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _taffeta_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _taffeta_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _taffeta_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _taffeta_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _taffeta_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _taffeta_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _taffeta_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _taffeta_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving taffeta starts dark and the other taffeta is dark")
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the taffeta succeeds and the taffeta lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _taffeta_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _taffeta_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _taffeta_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _taffeta_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _taffeta_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _taffeta_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and a dark taffeta lights")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_dark_leave["state"]).has(lit_cloth), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_dark_leave["state"]).has(lit_cloth), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(sateen_dark_leave["state"]).has(lit_cloth), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(poplin_dark_leave["state"]).has(lit_cloth), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_dark_leave["state"]).has(lit_cloth), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _taffeta_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _taffeta_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _taffeta_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _taffeta_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _taffeta_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(lit_cloth), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(lit_cloth), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(lit_cloth), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(lit_cloth), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the taffeta")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last taffeta")
+	_check(_spec_result(_taffeta_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last taffeta")
+
+
+func _check_taffeta_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S(G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _taffeta_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _taffeta_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _taffeta_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _taffeta_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _taffeta_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _taffeta_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _taffeta_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _taffeta_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _taffeta_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _taffeta_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _taffeta_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _taffeta_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _taffeta_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _taffeta_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _taffeta_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the taffeta starts dark and the light passes")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark taffeta succeeds and the taffeta lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _taffeta_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _taffeta_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _taffeta_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _taffeta_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _taffeta_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _taffeta_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a dark taffeta lights")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_dark_leave["state"]).has(cell), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_dark_leave["state"]).has(cell), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(sateen_dark_leave["state"]).has(cell), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(poplin_dark_leave["state"]).has(cell), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_dark_leave["state"]).has(cell), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _taffeta_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _taffeta_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _taffeta_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _taffeta_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _taffeta_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a taffeta lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_taffeta_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the taffeta and cannot enter a voile")
+
+func _check_organza_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Organza Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_organza_rooms() -> void:
+	_check_organza_identity()
+	_check_earlier_wings_have_no_organzas()
+	_check_dark_organza()
+	_check_hidden_organza()
+	_check_passed_gossamer()
+	_check_open_organza()
+	_check_gossamer_step()
+	_check_last_organza()
+	_check_organza_leave_lights()
+
+
+func _check_organza_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Organza Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Organza Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each organza room has its own layout")
+	_check(title_ok, "each organza room has its own name")
+	_check(once and wing_titles.size() == 6, "the organza titles are not reused")
+
+
+func _organza_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Organza Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_organzas() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Organza Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains(")"):
+				clean = false
+	_check(clean, "earlier wings have no organzas")
+
+
+func _organza_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.ORGANZA:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_organza() -> void:
+	var index := _organza_room("The Dark Organza")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.ORGANZA)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the organza starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark organza, because the light stops")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark organza, because a guard cannot enter it")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark organza is a huck")
+
+
+func _check_hidden_organza() -> void:
+	var index := _organza_room("The Hidden Organza")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _organza_swap(state, Rules.Tile.DRILL)
+	var canvas := _organza_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark organza")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden organza")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden organza")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden organza")
+
+
+func _check_passed_gossamer() -> void:
+	var index := _organza_room("The Passed Gossamer")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.ORGANZA)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark organza")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the organza")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed gossamer, because its second lamp stops")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed gossamer")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_organza() -> void:
+	var index := _organza_room("The Open Organza")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.ORGANZA)
+	var spec := _solution_spec(puzzle)
+	var voile := _organza_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _organza_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _organza_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _organza_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _organza_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _organza_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _organza_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _organza_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _organza_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _organza_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _organza_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark organza, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the organza and walks around a voile")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark organza succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open organza")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open organza")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open organza, because the guard cannot enter it")
+
+
+func _check_gossamer_step() -> void:
+	var index := _organza_room("The Gossamer Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _organza_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _organza_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _organza_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _organza_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _organza_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _organza_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark organza succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _organza_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	var zephyr_lit := _organza_swap(placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": -1, "dy": 0})
+	var poplin_lit := _organza_swap(placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": -1, "dy": 0})
+	var sateen_lit := _organza_swap(placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": -1, "dy": 0})
+	var faille_lit := _organza_swap(placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": -1, "dy": 0})
+	var grosgrain_lit := _organza_swap(placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": -1, "dy": 0})
+	var taffeta_lit := _organza_swap(placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a lit organza goes dark")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the gossamer step")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the gossamer step")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the gossamer step")
+
+
+func _check_last_organza() -> void:
+	var index := _organza_room("The Last Organza")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _organza_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _organza_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _organza_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _organza_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _organza_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _organza_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _organza_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _organza_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _organza_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _organza_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _organza_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _organza_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving organza starts dark and the other organza is dark")
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the organza succeeds and the organza lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _organza_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _organza_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _organza_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _organza_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _organza_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _organza_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _organza_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and not Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and a dark organza stays dark")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(taffeta_dark_leave["state"]).has(lit_cloth), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_dark_leave["state"]).has(lit_cloth), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_dark_leave["state"]).has(lit_cloth), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(sateen_dark_leave["state"]).has(lit_cloth), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(poplin_dark_leave["state"]).has(lit_cloth), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_dark_leave["state"]).has(lit_cloth), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _organza_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _organza_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _organza_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _organza_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _organza_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _organza_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(taffeta_lit_leave["state"]).has(lit_cloth), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(lit_cloth), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(lit_cloth), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(lit_cloth), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(lit_cloth), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the organza")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last organza")
+	_check(_spec_result(_organza_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last organza")
+
+
+func _check_organza_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S)G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _organza_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _organza_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _organza_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _organza_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _organza_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _organza_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _organza_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _organza_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _organza_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _organza_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _organza_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _organza_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _organza_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _organza_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _organza_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the organza starts dark and the light passes")
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark organza succeeds and the organza lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _organza_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _organza_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _organza_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _organza_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _organza_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _organza_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _organza_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a dark organza stays dark")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(taffeta_dark_leave["state"]).has(cell), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_dark_leave["state"]).has(cell), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_dark_leave["state"]).has(cell), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(sateen_dark_leave["state"]).has(cell), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(poplin_dark_leave["state"]).has(cell), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_dark_leave["state"]).has(cell), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _organza_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _organza_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _organza_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _organza_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _organza_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _organza_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(lit_leave["state"]).has(cell), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a organza lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_organza_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the organza and cannot enter a voile")
+
+func _check_chiffon_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Chiffon Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_chiffon_rooms() -> void:
+	_check_chiffon_identity()
+	_check_earlier_wings_have_no_chiffons()
+	_check_dark_chiffon()
+	_check_hidden_chiffon()
+	_check_passed_float()
+	_check_open_chiffon()
+	_check_floating_step()
+	_check_last_chiffon()
+	_check_chiffon_leave_lights()
+
+
+func _check_chiffon_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Chiffon Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Chiffon Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each chiffon room has its own layout")
+	_check(title_ok, "each chiffon room has its own name")
+	_check(once and wing_titles.size() == 6, "the chiffon titles are not reused")
+
+
+func _chiffon_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Chiffon Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_chiffons() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Chiffon Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("'"):
+				clean = false
+	_check(clean, "earlier wings have no chiffons")
+
+
+func _chiffon_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.CHIFFON:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_chiffon() -> void:
+	var index := _chiffon_room("The Dark Chiffon")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHIFFON)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the chiffon starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark chiffon, because the light stops")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark chiffon, because a guard cannot enter it")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark chiffon is a huck")
+
+
+func _check_hidden_chiffon() -> void:
+	var index := _chiffon_room("The Hidden Chiffon")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _chiffon_swap(state, Rules.Tile.DRILL)
+	var canvas := _chiffon_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark chiffon")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden chiffon")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden chiffon")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden chiffon")
+
+
+func _check_passed_float() -> void:
+	var index := _chiffon_room("The Passed Float")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHIFFON)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark chiffon")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the chiffon")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed float, because its second lamp stops")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed float")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_chiffon() -> void:
+	var index := _chiffon_room("The Open Chiffon")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHIFFON)
+	var spec := _solution_spec(puzzle)
+	var voile := _chiffon_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _chiffon_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _chiffon_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _chiffon_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _chiffon_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _chiffon_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _chiffon_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _chiffon_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _chiffon_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _chiffon_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _chiffon_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark chiffon, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the chiffon and walks around a voile")
+	var organza_beside := _chiffon_swap(beside, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_beside, {"type": "move", "dx": 0, "dy": -1})
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark chiffon succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and int(organza_step["state"]["player"]["y"]) == 1 and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open chiffon")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open chiffon")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open chiffon, because the guard cannot enter it")
+
+
+func _check_floating_step() -> void:
+	var index := _chiffon_room("The Floating Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _chiffon_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _chiffon_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _chiffon_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _chiffon_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _chiffon_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _chiffon_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	var organza_beside := _chiffon_swap(beside, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_beside, {"type": "move", "dx": 0, "dy": -1})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark chiffon succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _chiffon_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	var zephyr_lit := _chiffon_swap(placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": -1, "dy": 0})
+	var poplin_lit := _chiffon_swap(placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": -1, "dy": 0})
+	var sateen_lit := _chiffon_swap(placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": -1, "dy": 0})
+	var faille_lit := _chiffon_swap(placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": -1, "dy": 0})
+	var grosgrain_lit := _chiffon_swap(placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": -1, "dy": 0})
+	var taffeta_lit := _chiffon_swap(placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": -1, "dy": 0})
+	var organza_lit := _chiffon_swap(placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a lit chiffon goes dark")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(organza_lit_leave["state"]).has(cell), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the floating step")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the floating step")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the floating step")
+
+
+func _check_last_chiffon() -> void:
+	var index := _chiffon_room("The Last Chiffon")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _chiffon_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _chiffon_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _chiffon_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _chiffon_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _chiffon_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _chiffon_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _chiffon_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _chiffon_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _chiffon_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _chiffon_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _chiffon_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _chiffon_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving chiffon starts dark and the other chiffon is dark")
+	var organza_toward := _chiffon_swap(toward["state"], Rules.Tile.ORGANZA, true)
+	var organza_onto: Dictionary = Rules.apply(organza_toward, {"type": "move", "dx": -1, "dy": 0})
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and not Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the chiffon succeeds and the chiffon stays dark")
+	_check(organza_onto["result"] == Rules.Result.OK and int(organza_onto["state"]["player"]["x"]) == 2 and Rules.light_map(organza_onto["state"]).has(lit_cloth), "an organza step succeeds and the organza lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _chiffon_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _chiffon_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _chiffon_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _chiffon_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _chiffon_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _chiffon_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _chiffon_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	var organza_dark := _chiffon_swap(placed, Rules.Tile.ORGANZA, true)
+	var organza_dark_leave: Dictionary = Rules.apply(organza_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and a dark chiffon lights")
+	_check(organza_dark_leave["result"] == Rules.Result.OK and int(organza_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(organza_dark_leave["state"]).has(lit_cloth), "a dark organza stays dark when the leave succeeds")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(taffeta_dark_leave["state"]).has(lit_cloth), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_dark_leave["state"]).has(lit_cloth), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_dark_leave["state"]).has(lit_cloth), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(sateen_dark_leave["state"]).has(lit_cloth), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(poplin_dark_leave["state"]).has(lit_cloth), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_dark_leave["state"]).has(lit_cloth), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _chiffon_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _chiffon_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _chiffon_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _chiffon_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _chiffon_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _chiffon_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	var organza_lit := _chiffon_swap(lit_placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(organza_lit_leave["state"]).has(lit_cloth), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(taffeta_lit_leave["state"]).has(lit_cloth), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(lit_cloth), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(lit_cloth), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(lit_cloth), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(lit_cloth), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the chiffon")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last chiffon")
+	_check(_spec_result(_chiffon_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last chiffon")
+
+
+func _check_chiffon_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.S'G#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _chiffon_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _chiffon_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _chiffon_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _chiffon_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _chiffon_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _chiffon_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _chiffon_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _chiffon_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _chiffon_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _chiffon_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _chiffon_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _chiffon_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _chiffon_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _chiffon_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _chiffon_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the chiffon starts dark and the light passes")
+	var organza_state := _chiffon_swap(state, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_state, {"type": "move", "dx": 1, "dy": 0})
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and not Rules.light_map(stepped["state"]).has(cell), "the step onto the dark chiffon succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and int(organza_step["state"]["player"]["x"]) == 3 and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _chiffon_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _chiffon_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _chiffon_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _chiffon_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _chiffon_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _chiffon_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _chiffon_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	var organza_dark := _chiffon_swap(placed, Rules.Tile.ORGANZA, true)
+	var organza_dark_leave: Dictionary = Rules.apply(organza_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a dark chiffon lights")
+	_check(organza_dark_leave["result"] == Rules.Result.OK and int(organza_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(organza_dark_leave["state"]).has(cell), "a dark organza stays dark when the leave succeeds")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(taffeta_dark_leave["state"]).has(cell), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_dark_leave["state"]).has(cell), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_dark_leave["state"]).has(cell), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(sateen_dark_leave["state"]).has(cell), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(poplin_dark_leave["state"]).has(cell), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_dark_leave["state"]).has(cell), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _chiffon_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _chiffon_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _chiffon_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _chiffon_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _chiffon_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _chiffon_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	var organza_lit := _chiffon_swap(lit_placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(lit_leave["state"]).has(cell), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(organza_lit_leave["state"]).has(cell), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a chiffon lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_chiffon_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the chiffon and cannot enter a voile")
+
+func _check_georgette_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Georgette Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_georgette_rooms() -> void:
+	_check_georgette_identity()
+	_check_earlier_wings_have_no_georgettes()
+	_check_dark_georgette()
+	_check_hidden_georgette()
+	_check_passed_crinkle()
+	_check_open_georgette()
+	_check_crinkled_step()
+	_check_last_georgette()
+	_check_georgette_leave_lights()
+
+
+func _check_georgette_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Georgette Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Georgette Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each georgette room has its own layout")
+	_check(title_ok, "each georgette room has its own name")
+	_check(once and wing_titles.size() == 6, "the georgette titles are not reused")
+
+
+func _georgette_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Georgette Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_georgettes() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Georgette Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("q"):
+				clean = false
+	_check(clean, "earlier wings have no georgettes")
+
+
+func _georgette_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.GEORGETTE:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_georgette() -> void:
+	var index := _georgette_room("The Dark Georgette")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.GEORGETTE)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the georgette starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark georgette, because the light stops")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark georgette, because a guard cannot enter it")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark georgette is a huck")
+
+
+func _check_hidden_georgette() -> void:
+	var index := _georgette_room("The Hidden Georgette")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _georgette_swap(state, Rules.Tile.DRILL)
+	var canvas := _georgette_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark georgette")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden georgette")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden georgette")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden georgette")
+
+
+func _check_passed_crinkle() -> void:
+	var index := _georgette_room("The Passed Crinkle")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.GEORGETTE)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark georgette")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the georgette")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed crinkle, because its second lamp stops")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed crinkle")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_georgette() -> void:
+	var index := _georgette_room("The Open Georgette")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.GEORGETTE)
+	var spec := _solution_spec(puzzle)
+	var voile := _georgette_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _georgette_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _georgette_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _georgette_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _georgette_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _georgette_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _georgette_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _georgette_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _georgette_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _georgette_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _georgette_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark georgette, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the georgette and walks around a voile")
+	var organza_beside := _georgette_swap(beside, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_beside, {"type": "move", "dx": 0, "dy": -1})
+	var chiffon_beside := _georgette_swap(beside, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_beside, {"type": "move", "dx": 0, "dy": -1})
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark georgette succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and int(chiffon_step["state"]["player"]["y"]) == 1 and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and int(organza_step["state"]["player"]["y"]) == 1 and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open georgette")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open georgette")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open georgette, because the guard cannot enter it")
+
+
+func _check_crinkled_step() -> void:
+	var index := _georgette_room("The Crinkled Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _georgette_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _georgette_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _georgette_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _georgette_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _georgette_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _georgette_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	var organza_beside := _georgette_swap(beside, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_beside, {"type": "move", "dx": 0, "dy": -1})
+	var chiffon_beside := _georgette_swap(beside, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_beside, {"type": "move", "dx": 0, "dy": -1})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark georgette succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _georgette_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	var zephyr_lit := _georgette_swap(placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": -1, "dy": 0})
+	var poplin_lit := _georgette_swap(placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": -1, "dy": 0})
+	var sateen_lit := _georgette_swap(placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": -1, "dy": 0})
+	var faille_lit := _georgette_swap(placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": -1, "dy": 0})
+	var grosgrain_lit := _georgette_swap(placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": -1, "dy": 0})
+	var taffeta_lit := _georgette_swap(placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": -1, "dy": 0})
+	var organza_lit := _georgette_swap(placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": -1, "dy": 0})
+	var chiffon_lit := _georgette_swap(placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a lit georgette goes dark")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chiffon_lit_leave["state"]).has(cell), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(organza_lit_leave["state"]).has(cell), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the crinkled step")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the crinkled step")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the crinkled step")
+
+
+func _check_last_georgette() -> void:
+	var index := _georgette_room("The Last Georgette")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _georgette_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _georgette_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _georgette_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _georgette_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _georgette_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _georgette_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _georgette_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _georgette_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _georgette_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _georgette_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _georgette_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _georgette_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving georgette starts dark and the other georgette is dark")
+	var organza_toward := _georgette_swap(toward["state"], Rules.Tile.ORGANZA, true)
+	var organza_onto: Dictionary = Rules.apply(organza_toward, {"type": "move", "dx": -1, "dy": 0})
+	var chiffon_toward := _georgette_swap(toward["state"], Rules.Tile.CHIFFON, true)
+	var chiffon_onto: Dictionary = Rules.apply(chiffon_toward, {"type": "move", "dx": -1, "dy": 0})
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the georgette succeeds and the georgette lights")
+	_check(chiffon_onto["result"] == Rules.Result.OK and int(chiffon_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(chiffon_onto["state"]).has(lit_cloth), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_onto["result"] == Rules.Result.OK and int(organza_onto["state"]["player"]["x"]) == 2 and Rules.light_map(organza_onto["state"]).has(lit_cloth), "an organza step succeeds and the organza lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _georgette_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _georgette_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _georgette_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _georgette_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _georgette_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _georgette_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _georgette_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	var organza_dark := _georgette_swap(placed, Rules.Tile.ORGANZA, true)
+	var organza_dark_leave: Dictionary = Rules.apply(organza_dark, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_dark := _georgette_swap(placed, Rules.Tile.CHIFFON, true)
+	var chiffon_dark_leave: Dictionary = Rules.apply(chiffon_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and not Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and a dark georgette stays dark")
+	_check(chiffon_dark_leave["result"] == Rules.Result.OK and int(chiffon_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(chiffon_dark_leave["state"]).has(lit_cloth), "a dark chiffon lights when the leave succeeds")
+	_check(organza_dark_leave["result"] == Rules.Result.OK and int(organza_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(organza_dark_leave["state"]).has(lit_cloth), "a dark organza stays dark when the leave succeeds")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(taffeta_dark_leave["state"]).has(lit_cloth), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_dark_leave["state"]).has(lit_cloth), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_dark_leave["state"]).has(lit_cloth), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(sateen_dark_leave["state"]).has(lit_cloth), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(poplin_dark_leave["state"]).has(lit_cloth), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_dark_leave["state"]).has(lit_cloth), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _georgette_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _georgette_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _georgette_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _georgette_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _georgette_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _georgette_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	var organza_lit := _georgette_swap(lit_placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_lit := _georgette_swap(lit_placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit georgette goes dark when the leave succeeds")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(chiffon_lit_leave["state"]).has(lit_cloth), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(organza_lit_leave["state"]).has(lit_cloth), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(taffeta_lit_leave["state"]).has(lit_cloth), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(lit_cloth), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(lit_cloth), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(lit_cloth), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(lit_cloth), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the georgette")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last georgette")
+	_check(_spec_result(_georgette_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last georgette")
+
+
+func _check_georgette_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.SqG#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _georgette_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _georgette_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _georgette_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _georgette_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _georgette_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _georgette_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _georgette_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _georgette_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _georgette_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _georgette_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _georgette_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _georgette_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _georgette_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _georgette_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _georgette_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the georgette starts dark and the light passes")
+	var organza_state := _georgette_swap(state, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_state, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_state := _georgette_swap(state, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_state, {"type": "move", "dx": 1, "dy": 0})
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark georgette succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and int(chiffon_step["state"]["player"]["x"]) == 3 and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and int(organza_step["state"]["player"]["x"]) == 3 and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _georgette_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _georgette_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _georgette_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _georgette_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _georgette_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _georgette_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _georgette_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	var organza_dark := _georgette_swap(placed, Rules.Tile.ORGANZA, true)
+	var organza_dark_leave: Dictionary = Rules.apply(organza_dark, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_dark := _georgette_swap(placed, Rules.Tile.CHIFFON, true)
+	var chiffon_dark_leave: Dictionary = Rules.apply(chiffon_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a dark georgette stays dark")
+	_check(chiffon_dark_leave["result"] == Rules.Result.OK and int(chiffon_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(chiffon_dark_leave["state"]).has(cell), "a dark chiffon lights when the leave succeeds")
+	_check(organza_dark_leave["result"] == Rules.Result.OK and int(organza_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(organza_dark_leave["state"]).has(cell), "a dark organza stays dark when the leave succeeds")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(taffeta_dark_leave["state"]).has(cell), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_dark_leave["state"]).has(cell), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_dark_leave["state"]).has(cell), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(sateen_dark_leave["state"]).has(cell), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(poplin_dark_leave["state"]).has(cell), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_dark_leave["state"]).has(cell), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _georgette_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _georgette_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _georgette_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _georgette_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _georgette_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _georgette_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	var organza_lit := _georgette_swap(lit_placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_lit := _georgette_swap(lit_placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(lit_leave["state"]).has(cell), "a lit georgette goes dark when the leave succeeds")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(chiffon_lit_leave["state"]).has(cell), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(organza_lit_leave["state"]).has(cell), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a georgette lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_georgette_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the georgette and cannot enter a voile")
+
+func _check_ninon_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Ninon Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_ninon_rooms() -> void:
+	_check_ninon_identity()
+	_check_earlier_wings_have_no_ninons()
+	_check_dark_ninon()
+	_check_hidden_ninon()
+	_check_passed_web()
+	_check_open_ninon()
+	_check_webbed_step()
+	_check_last_ninon()
+	_check_ninon_leave_lights()
+
+
+func _check_ninon_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Ninon Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Ninon Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each ninon room has its own layout")
+	_check(title_ok, "each ninon room has its own name")
+	_check(once and wing_titles.size() == 6, "the ninon titles are not reused")
+
+
+func _ninon_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Ninon Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_ninons() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Ninon Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("j"):
+				clean = false
+	_check(clean, "earlier wings have no ninons")
+
+
+func _ninon_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.NINON:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_ninon() -> void:
+	var index := _ninon_room("The Dark Ninon")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.NINON)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the ninon starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark ninon, because the light stops")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark ninon, because a guard cannot enter it")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark ninon is a huck")
+
+
+func _check_hidden_ninon() -> void:
+	var index := _ninon_room("The Hidden Ninon")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _ninon_swap(state, Rules.Tile.DRILL)
+	var canvas := _ninon_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark ninon")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden ninon")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden ninon")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden ninon")
+
+
+func _check_passed_web() -> void:
+	var index := _ninon_room("The Passed Web")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.NINON)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark ninon")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the ninon")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed web, because its second lamp stops")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed web")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_ninon() -> void:
+	var index := _ninon_room("The Open Ninon")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.NINON)
+	var spec := _solution_spec(puzzle)
+	var voile := _ninon_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _ninon_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _ninon_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _ninon_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _ninon_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _ninon_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _ninon_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _ninon_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _ninon_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _ninon_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _ninon_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark ninon, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the ninon and walks around a voile")
+	var organza_beside := _ninon_swap(beside, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_beside, {"type": "move", "dx": 0, "dy": -1})
+	var chiffon_beside := _ninon_swap(beside, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_beside, {"type": "move", "dx": 0, "dy": -1})
+	var georgette_beside := _ninon_swap(beside, Rules.Tile.GEORGETTE, true)
+	var georgette_step: Dictionary = Rules.apply(georgette_beside, {"type": "move", "dx": 0, "dy": -1})
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark ninon succeeds and the ninon stays dark")
+	_check(georgette_step["result"] == Rules.Result.OK and int(georgette_step["state"]["player"]["y"]) == 1 and Rules.light_map(georgette_step["state"]).has(cell), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and int(chiffon_step["state"]["player"]["y"]) == 1 and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and int(organza_step["state"]["player"]["y"]) == 1 and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open ninon")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open ninon")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open ninon, because the guard cannot enter it")
+
+
+func _check_webbed_step() -> void:
+	var index := _ninon_room("The Webbed Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _ninon_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _ninon_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _ninon_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _ninon_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _ninon_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _ninon_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	var organza_beside := _ninon_swap(beside, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_beside, {"type": "move", "dx": 0, "dy": -1})
+	var chiffon_beside := _ninon_swap(beside, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_beside, {"type": "move", "dx": 0, "dy": -1})
+	var georgette_beside := _ninon_swap(beside, Rules.Tile.GEORGETTE, true)
+	var georgette_step: Dictionary = Rules.apply(georgette_beside, {"type": "move", "dx": 0, "dy": -1})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark ninon succeeds and the ninon stays dark")
+	_check(georgette_step["result"] == Rules.Result.OK and Rules.light_map(georgette_step["state"]).has(cell), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _ninon_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	var zephyr_lit := _ninon_swap(placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": -1, "dy": 0})
+	var poplin_lit := _ninon_swap(placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": -1, "dy": 0})
+	var sateen_lit := _ninon_swap(placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": -1, "dy": 0})
+	var faille_lit := _ninon_swap(placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": -1, "dy": 0})
+	var grosgrain_lit := _ninon_swap(placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": -1, "dy": 0})
+	var taffeta_lit := _ninon_swap(placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": -1, "dy": 0})
+	var organza_lit := _ninon_swap(placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": -1, "dy": 0})
+	var chiffon_lit := _ninon_swap(placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": -1, "dy": 0})
+	var georgette_lit := _ninon_swap(placed, Rules.Tile.GEORGETTE, false)
+	var georgette_lit_leave: Dictionary = Rules.apply(georgette_lit, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a lit ninon goes dark")
+	_check(georgette_lit_leave["result"] == Rules.Result.OK and int(georgette_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(georgette_lit_leave["state"]).has(cell), "a lit georgette goes dark when the leave succeeds")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chiffon_lit_leave["state"]).has(cell), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(organza_lit_leave["state"]).has(cell), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the webbed step")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the webbed step")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the webbed step")
+
+
+func _check_last_ninon() -> void:
+	var index := _ninon_room("The Last Ninon")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _ninon_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _ninon_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _ninon_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _ninon_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _ninon_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _ninon_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _ninon_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _ninon_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _ninon_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _ninon_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _ninon_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _ninon_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving ninon starts dark and the other ninon is dark")
+	var organza_toward := _ninon_swap(toward["state"], Rules.Tile.ORGANZA, true)
+	var organza_onto: Dictionary = Rules.apply(organza_toward, {"type": "move", "dx": -1, "dy": 0})
+	var chiffon_toward := _ninon_swap(toward["state"], Rules.Tile.CHIFFON, true)
+	var chiffon_onto: Dictionary = Rules.apply(chiffon_toward, {"type": "move", "dx": -1, "dy": 0})
+	var georgette_toward := _ninon_swap(toward["state"], Rules.Tile.GEORGETTE, true)
+	var georgette_onto: Dictionary = Rules.apply(georgette_toward, {"type": "move", "dx": -1, "dy": 0})
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and not Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the ninon succeeds and the ninon stays dark")
+	_check(georgette_onto["result"] == Rules.Result.OK and int(georgette_onto["state"]["player"]["x"]) == 2 and Rules.light_map(georgette_onto["state"]).has(lit_cloth), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_onto["result"] == Rules.Result.OK and int(chiffon_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(chiffon_onto["state"]).has(lit_cloth), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_onto["result"] == Rules.Result.OK and int(organza_onto["state"]["player"]["x"]) == 2 and Rules.light_map(organza_onto["state"]).has(lit_cloth), "an organza step succeeds and the organza lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _ninon_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _ninon_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _ninon_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _ninon_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _ninon_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _ninon_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _ninon_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	var organza_dark := _ninon_swap(placed, Rules.Tile.ORGANZA, true)
+	var organza_dark_leave: Dictionary = Rules.apply(organza_dark, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_dark := _ninon_swap(placed, Rules.Tile.CHIFFON, true)
+	var chiffon_dark_leave: Dictionary = Rules.apply(chiffon_dark, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_dark := _ninon_swap(placed, Rules.Tile.GEORGETTE, true)
+	var georgette_dark_leave: Dictionary = Rules.apply(georgette_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and a dark ninon lights")
+	_check(georgette_dark_leave["result"] == Rules.Result.OK and int(georgette_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(georgette_dark_leave["state"]).has(lit_cloth), "a dark georgette stays dark when the leave succeeds")
+	_check(chiffon_dark_leave["result"] == Rules.Result.OK and int(chiffon_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(chiffon_dark_leave["state"]).has(lit_cloth), "a dark chiffon lights when the leave succeeds")
+	_check(organza_dark_leave["result"] == Rules.Result.OK and int(organza_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(organza_dark_leave["state"]).has(lit_cloth), "a dark organza stays dark when the leave succeeds")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(taffeta_dark_leave["state"]).has(lit_cloth), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_dark_leave["state"]).has(lit_cloth), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_dark_leave["state"]).has(lit_cloth), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(sateen_dark_leave["state"]).has(lit_cloth), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(poplin_dark_leave["state"]).has(lit_cloth), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_dark_leave["state"]).has(lit_cloth), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _ninon_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _ninon_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _ninon_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _ninon_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _ninon_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _ninon_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	var organza_lit := _ninon_swap(lit_placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_lit := _ninon_swap(lit_placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_lit := _ninon_swap(lit_placed, Rules.Tile.GEORGETTE, false)
+	var georgette_lit_leave: Dictionary = Rules.apply(georgette_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit ninon goes dark when the leave succeeds")
+	_check(georgette_lit_leave["result"] == Rules.Result.OK and int(georgette_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(georgette_lit_leave["state"]).has(lit_cloth), "a lit georgette goes dark when the leave succeeds")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(chiffon_lit_leave["state"]).has(lit_cloth), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(organza_lit_leave["state"]).has(lit_cloth), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(taffeta_lit_leave["state"]).has(lit_cloth), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(lit_cloth), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(lit_cloth), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(lit_cloth), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(lit_cloth), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the ninon")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last ninon")
+	_check(_spec_result(_ninon_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last ninon")
+
+
+func _check_ninon_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.SjG#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _ninon_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _ninon_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _ninon_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _ninon_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _ninon_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _ninon_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _ninon_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _ninon_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _ninon_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _ninon_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _ninon_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _ninon_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _ninon_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _ninon_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _ninon_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the ninon starts dark and the light passes")
+	var organza_state := _ninon_swap(state, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_state, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_state := _ninon_swap(state, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_state, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_state := _ninon_swap(state, Rules.Tile.GEORGETTE, true)
+	var georgette_step: Dictionary = Rules.apply(georgette_state, {"type": "move", "dx": 1, "dy": 0})
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and not Rules.light_map(stepped["state"]).has(cell), "the step onto the dark ninon succeeds and the ninon stays dark")
+	_check(georgette_step["result"] == Rules.Result.OK and int(georgette_step["state"]["player"]["x"]) == 3 and Rules.light_map(georgette_step["state"]).has(cell), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and int(chiffon_step["state"]["player"]["x"]) == 3 and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and int(organza_step["state"]["player"]["x"]) == 3 and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _ninon_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _ninon_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _ninon_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _ninon_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _ninon_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _ninon_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _ninon_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	var organza_dark := _ninon_swap(placed, Rules.Tile.ORGANZA, true)
+	var organza_dark_leave: Dictionary = Rules.apply(organza_dark, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_dark := _ninon_swap(placed, Rules.Tile.CHIFFON, true)
+	var chiffon_dark_leave: Dictionary = Rules.apply(chiffon_dark, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_dark := _ninon_swap(placed, Rules.Tile.GEORGETTE, true)
+	var georgette_dark_leave: Dictionary = Rules.apply(georgette_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a dark ninon lights")
+	_check(georgette_dark_leave["result"] == Rules.Result.OK and int(georgette_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(georgette_dark_leave["state"]).has(cell), "a dark georgette stays dark when the leave succeeds")
+	_check(chiffon_dark_leave["result"] == Rules.Result.OK and int(chiffon_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(chiffon_dark_leave["state"]).has(cell), "a dark chiffon lights when the leave succeeds")
+	_check(organza_dark_leave["result"] == Rules.Result.OK and int(organza_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(organza_dark_leave["state"]).has(cell), "a dark organza stays dark when the leave succeeds")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(taffeta_dark_leave["state"]).has(cell), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_dark_leave["state"]).has(cell), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_dark_leave["state"]).has(cell), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(sateen_dark_leave["state"]).has(cell), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(poplin_dark_leave["state"]).has(cell), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_dark_leave["state"]).has(cell), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _ninon_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _ninon_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _ninon_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _ninon_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _ninon_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _ninon_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	var organza_lit := _ninon_swap(lit_placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_lit := _ninon_swap(lit_placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_lit := _ninon_swap(lit_placed, Rules.Tile.GEORGETTE, false)
+	var georgette_lit_leave: Dictionary = Rules.apply(georgette_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(lit_leave["state"]).has(cell), "a lit ninon goes dark when the leave succeeds")
+	_check(georgette_lit_leave["result"] == Rules.Result.OK and int(georgette_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(georgette_lit_leave["state"]).has(cell), "a lit georgette goes dark when the leave succeeds")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(chiffon_lit_leave["state"]).has(cell), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(organza_lit_leave["state"]).has(cell), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a ninon lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_ninon_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the ninon and cannot enter a voile")
+
+func _check_charmeuse_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Charmeuse Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_charmeuse_rooms() -> void:
+	_check_charmeuse_identity()
+	_check_earlier_wings_have_no_charmeuses()
+	_check_dark_charmeuse()
+	_check_hidden_charmeuse()
+	_check_passed_drape()
+	_check_open_charmeuse()
+	_check_draped_step()
+	_check_last_charmeuse()
+	_check_charmeuse_leave_lights()
+
+
+func _check_charmeuse_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Charmeuse Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Charmeuse Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each charmeuse room has its own layout")
+	_check(title_ok, "each charmeuse room has its own name")
+	_check(once and wing_titles.size() == 6, "the charmeuse titles are not reused")
+
+
+func _charmeuse_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Charmeuse Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_charmeuses() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Charmeuse Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("k"):
+				clean = false
+	_check(clean, "earlier wings have no charmeuses")
+
+
+func _charmeuse_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.CHARMEUSE:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_charmeuse() -> void:
+	var index := _charmeuse_room("The Dark Charmeuse")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHARMEUSE)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the charmeuse starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark charmeuse, because the light stops")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark charmeuse, because a guard cannot enter it")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark charmeuse is a huck")
+
+
+func _check_hidden_charmeuse() -> void:
+	var index := _charmeuse_room("The Hidden Charmeuse")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _charmeuse_swap(state, Rules.Tile.DRILL)
+	var canvas := _charmeuse_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark charmeuse")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden charmeuse")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden charmeuse")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden charmeuse")
+
+
+func _check_passed_drape() -> void:
+	var index := _charmeuse_room("The Passed Drape")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHARMEUSE)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark charmeuse")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the charmeuse")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed drape, because its second lamp stops")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed drape")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_charmeuse() -> void:
+	var index := _charmeuse_room("The Open Charmeuse")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.CHARMEUSE)
+	var spec := _solution_spec(puzzle)
+	var voile := _charmeuse_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _charmeuse_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _charmeuse_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _charmeuse_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _charmeuse_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _charmeuse_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _charmeuse_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _charmeuse_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _charmeuse_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _charmeuse_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _charmeuse_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark charmeuse, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the charmeuse and walks around a voile")
+	var organza_beside := _charmeuse_swap(beside, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_beside, {"type": "move", "dx": 0, "dy": -1})
+	var chiffon_beside := _charmeuse_swap(beside, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_beside, {"type": "move", "dx": 0, "dy": -1})
+	var georgette_beside := _charmeuse_swap(beside, Rules.Tile.GEORGETTE, true)
+	var georgette_step: Dictionary = Rules.apply(georgette_beside, {"type": "move", "dx": 0, "dy": -1})
+	var ninon_beside := _charmeuse_swap(beside, Rules.Tile.NINON, true)
+	var ninon_step: Dictionary = Rules.apply(ninon_beside, {"type": "move", "dx": 0, "dy": -1})
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark charmeuse succeeds and the charmeuse lights")
+	_check(ninon_step["result"] == Rules.Result.OK and int(ninon_step["state"]["player"]["y"]) == 1 and not Rules.light_map(ninon_step["state"]).has(cell), "a ninon step succeeds and the ninon stays dark")
+	_check(georgette_step["result"] == Rules.Result.OK and int(georgette_step["state"]["player"]["y"]) == 1 and Rules.light_map(georgette_step["state"]).has(cell), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and int(chiffon_step["state"]["player"]["y"]) == 1 and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and int(organza_step["state"]["player"]["y"]) == 1 and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open charmeuse")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open charmeuse")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open charmeuse, because the guard cannot enter it")
+
+
+func _check_draped_step() -> void:
+	var index := _charmeuse_room("The Draped Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _charmeuse_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _charmeuse_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _charmeuse_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _charmeuse_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _charmeuse_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _charmeuse_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	var organza_beside := _charmeuse_swap(beside, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_beside, {"type": "move", "dx": 0, "dy": -1})
+	var chiffon_beside := _charmeuse_swap(beside, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_beside, {"type": "move", "dx": 0, "dy": -1})
+	var georgette_beside := _charmeuse_swap(beside, Rules.Tile.GEORGETTE, true)
+	var georgette_step: Dictionary = Rules.apply(georgette_beside, {"type": "move", "dx": 0, "dy": -1})
+	var ninon_beside := _charmeuse_swap(beside, Rules.Tile.NINON, true)
+	var ninon_step: Dictionary = Rules.apply(ninon_beside, {"type": "move", "dx": 0, "dy": -1})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark charmeuse succeeds and the charmeuse lights")
+	_check(ninon_step["result"] == Rules.Result.OK and not Rules.light_map(ninon_step["state"]).has(cell), "a ninon step succeeds and the ninon stays dark")
+	_check(georgette_step["result"] == Rules.Result.OK and Rules.light_map(georgette_step["state"]).has(cell), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _charmeuse_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	var zephyr_lit := _charmeuse_swap(placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": -1, "dy": 0})
+	var poplin_lit := _charmeuse_swap(placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": -1, "dy": 0})
+	var sateen_lit := _charmeuse_swap(placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": -1, "dy": 0})
+	var faille_lit := _charmeuse_swap(placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": -1, "dy": 0})
+	var grosgrain_lit := _charmeuse_swap(placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": -1, "dy": 0})
+	var taffeta_lit := _charmeuse_swap(placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": -1, "dy": 0})
+	var organza_lit := _charmeuse_swap(placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": -1, "dy": 0})
+	var chiffon_lit := _charmeuse_swap(placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": -1, "dy": 0})
+	var georgette_lit := _charmeuse_swap(placed, Rules.Tile.GEORGETTE, false)
+	var georgette_lit_leave: Dictionary = Rules.apply(georgette_lit, {"type": "move", "dx": -1, "dy": 0})
+	var ninon_lit := _charmeuse_swap(placed, Rules.Tile.NINON, false)
+	var ninon_lit_leave: Dictionary = Rules.apply(ninon_lit, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a lit charmeuse goes dark")
+	_check(ninon_lit_leave["result"] == Rules.Result.OK and int(ninon_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(ninon_lit_leave["state"]).has(cell), "a lit ninon goes dark when the leave succeeds")
+	_check(georgette_lit_leave["result"] == Rules.Result.OK and int(georgette_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(georgette_lit_leave["state"]).has(cell), "a lit georgette goes dark when the leave succeeds")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chiffon_lit_leave["state"]).has(cell), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(organza_lit_leave["state"]).has(cell), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the draped step")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the draped step")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the draped step")
+
+
+func _check_last_charmeuse() -> void:
+	var index := _charmeuse_room("The Last Charmeuse")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _charmeuse_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _charmeuse_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _charmeuse_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _charmeuse_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _charmeuse_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _charmeuse_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _charmeuse_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _charmeuse_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _charmeuse_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _charmeuse_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _charmeuse_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _charmeuse_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving charmeuse starts dark and the other charmeuse is dark")
+	var organza_toward := _charmeuse_swap(toward["state"], Rules.Tile.ORGANZA, true)
+	var organza_onto: Dictionary = Rules.apply(organza_toward, {"type": "move", "dx": -1, "dy": 0})
+	var chiffon_toward := _charmeuse_swap(toward["state"], Rules.Tile.CHIFFON, true)
+	var chiffon_onto: Dictionary = Rules.apply(chiffon_toward, {"type": "move", "dx": -1, "dy": 0})
+	var georgette_toward := _charmeuse_swap(toward["state"], Rules.Tile.GEORGETTE, true)
+	var georgette_onto: Dictionary = Rules.apply(georgette_toward, {"type": "move", "dx": -1, "dy": 0})
+	var ninon_toward := _charmeuse_swap(toward["state"], Rules.Tile.NINON, true)
+	var ninon_onto: Dictionary = Rules.apply(ninon_toward, {"type": "move", "dx": -1, "dy": 0})
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the charmeuse succeeds and the charmeuse lights")
+	_check(ninon_onto["result"] == Rules.Result.OK and int(ninon_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(ninon_onto["state"]).has(lit_cloth), "a ninon step succeeds and the ninon stays dark")
+	_check(georgette_onto["result"] == Rules.Result.OK and int(georgette_onto["state"]["player"]["x"]) == 2 and Rules.light_map(georgette_onto["state"]).has(lit_cloth), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_onto["result"] == Rules.Result.OK and int(chiffon_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(chiffon_onto["state"]).has(lit_cloth), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_onto["result"] == Rules.Result.OK and int(organza_onto["state"]["player"]["x"]) == 2 and Rules.light_map(organza_onto["state"]).has(lit_cloth), "an organza step succeeds and the organza lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _charmeuse_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _charmeuse_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _charmeuse_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _charmeuse_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _charmeuse_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _charmeuse_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _charmeuse_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	var organza_dark := _charmeuse_swap(placed, Rules.Tile.ORGANZA, true)
+	var organza_dark_leave: Dictionary = Rules.apply(organza_dark, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_dark := _charmeuse_swap(placed, Rules.Tile.CHIFFON, true)
+	var chiffon_dark_leave: Dictionary = Rules.apply(chiffon_dark, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_dark := _charmeuse_swap(placed, Rules.Tile.GEORGETTE, true)
+	var georgette_dark_leave: Dictionary = Rules.apply(georgette_dark, {"type": "move", "dx": 1, "dy": 0})
+	var ninon_dark := _charmeuse_swap(placed, Rules.Tile.NINON, true)
+	var ninon_dark_leave: Dictionary = Rules.apply(ninon_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and not Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and a dark charmeuse stays dark")
+	_check(ninon_dark_leave["result"] == Rules.Result.OK and int(ninon_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(ninon_dark_leave["state"]).has(lit_cloth), "a dark ninon lights when the leave succeeds")
+	_check(georgette_dark_leave["result"] == Rules.Result.OK and int(georgette_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(georgette_dark_leave["state"]).has(lit_cloth), "a dark georgette stays dark when the leave succeeds")
+	_check(chiffon_dark_leave["result"] == Rules.Result.OK and int(chiffon_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(chiffon_dark_leave["state"]).has(lit_cloth), "a dark chiffon lights when the leave succeeds")
+	_check(organza_dark_leave["result"] == Rules.Result.OK and int(organza_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(organza_dark_leave["state"]).has(lit_cloth), "a dark organza stays dark when the leave succeeds")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(taffeta_dark_leave["state"]).has(lit_cloth), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_dark_leave["state"]).has(lit_cloth), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_dark_leave["state"]).has(lit_cloth), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(sateen_dark_leave["state"]).has(lit_cloth), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(poplin_dark_leave["state"]).has(lit_cloth), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_dark_leave["state"]).has(lit_cloth), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _charmeuse_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _charmeuse_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _charmeuse_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _charmeuse_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _charmeuse_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _charmeuse_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	var organza_lit := _charmeuse_swap(lit_placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_lit := _charmeuse_swap(lit_placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_lit := _charmeuse_swap(lit_placed, Rules.Tile.GEORGETTE, false)
+	var georgette_lit_leave: Dictionary = Rules.apply(georgette_lit, {"type": "move", "dx": 1, "dy": 0})
+	var ninon_lit := _charmeuse_swap(lit_placed, Rules.Tile.NINON, false)
+	var ninon_lit_leave: Dictionary = Rules.apply(ninon_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit charmeuse goes dark when the leave succeeds")
+	_check(ninon_lit_leave["result"] == Rules.Result.OK and int(ninon_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(ninon_lit_leave["state"]).has(lit_cloth), "a lit ninon goes dark when the leave succeeds")
+	_check(georgette_lit_leave["result"] == Rules.Result.OK and int(georgette_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(georgette_lit_leave["state"]).has(lit_cloth), "a lit georgette goes dark when the leave succeeds")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(chiffon_lit_leave["state"]).has(lit_cloth), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(organza_lit_leave["state"]).has(lit_cloth), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(taffeta_lit_leave["state"]).has(lit_cloth), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(lit_cloth), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(lit_cloth), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(lit_cloth), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(lit_cloth), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the charmeuse")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last charmeuse")
+	_check(_spec_result(_charmeuse_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last charmeuse")
+
+
+func _check_charmeuse_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.SkG#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _charmeuse_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _charmeuse_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _charmeuse_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _charmeuse_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _charmeuse_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _charmeuse_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _charmeuse_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _charmeuse_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _charmeuse_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _charmeuse_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _charmeuse_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _charmeuse_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _charmeuse_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _charmeuse_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _charmeuse_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the charmeuse starts dark and the light passes")
+	var organza_state := _charmeuse_swap(state, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_state, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_state := _charmeuse_swap(state, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_state, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_state := _charmeuse_swap(state, Rules.Tile.GEORGETTE, true)
+	var georgette_step: Dictionary = Rules.apply(georgette_state, {"type": "move", "dx": 1, "dy": 0})
+	var ninon_state := _charmeuse_swap(state, Rules.Tile.NINON, true)
+	var ninon_step: Dictionary = Rules.apply(ninon_state, {"type": "move", "dx": 1, "dy": 0})
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and Rules.light_map(stepped["state"]).has(cell), "the step onto the dark charmeuse succeeds and the charmeuse lights")
+	_check(ninon_step["result"] == Rules.Result.OK and int(ninon_step["state"]["player"]["x"]) == 3 and not Rules.light_map(ninon_step["state"]).has(cell), "a ninon step succeeds and the ninon stays dark")
+	_check(georgette_step["result"] == Rules.Result.OK and int(georgette_step["state"]["player"]["x"]) == 3 and Rules.light_map(georgette_step["state"]).has(cell), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and int(chiffon_step["state"]["player"]["x"]) == 3 and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and int(organza_step["state"]["player"]["x"]) == 3 and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _charmeuse_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _charmeuse_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _charmeuse_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _charmeuse_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _charmeuse_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _charmeuse_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _charmeuse_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	var organza_dark := _charmeuse_swap(placed, Rules.Tile.ORGANZA, true)
+	var organza_dark_leave: Dictionary = Rules.apply(organza_dark, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_dark := _charmeuse_swap(placed, Rules.Tile.CHIFFON, true)
+	var chiffon_dark_leave: Dictionary = Rules.apply(chiffon_dark, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_dark := _charmeuse_swap(placed, Rules.Tile.GEORGETTE, true)
+	var georgette_dark_leave: Dictionary = Rules.apply(georgette_dark, {"type": "move", "dx": 1, "dy": 0})
+	var ninon_dark := _charmeuse_swap(placed, Rules.Tile.NINON, true)
+	var ninon_dark_leave: Dictionary = Rules.apply(ninon_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a dark charmeuse stays dark")
+	_check(ninon_dark_leave["result"] == Rules.Result.OK and int(ninon_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(ninon_dark_leave["state"]).has(cell), "a dark ninon lights when the leave succeeds")
+	_check(georgette_dark_leave["result"] == Rules.Result.OK and int(georgette_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(georgette_dark_leave["state"]).has(cell), "a dark georgette stays dark when the leave succeeds")
+	_check(chiffon_dark_leave["result"] == Rules.Result.OK and int(chiffon_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(chiffon_dark_leave["state"]).has(cell), "a dark chiffon lights when the leave succeeds")
+	_check(organza_dark_leave["result"] == Rules.Result.OK and int(organza_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(organza_dark_leave["state"]).has(cell), "a dark organza stays dark when the leave succeeds")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(taffeta_dark_leave["state"]).has(cell), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_dark_leave["state"]).has(cell), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_dark_leave["state"]).has(cell), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(sateen_dark_leave["state"]).has(cell), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(poplin_dark_leave["state"]).has(cell), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_dark_leave["state"]).has(cell), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _charmeuse_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _charmeuse_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _charmeuse_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _charmeuse_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _charmeuse_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _charmeuse_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	var organza_lit := _charmeuse_swap(lit_placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_lit := _charmeuse_swap(lit_placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_lit := _charmeuse_swap(lit_placed, Rules.Tile.GEORGETTE, false)
+	var georgette_lit_leave: Dictionary = Rules.apply(georgette_lit, {"type": "move", "dx": 1, "dy": 0})
+	var ninon_lit := _charmeuse_swap(lit_placed, Rules.Tile.NINON, false)
+	var ninon_lit_leave: Dictionary = Rules.apply(ninon_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(lit_leave["state"]).has(cell), "a lit charmeuse goes dark when the leave succeeds")
+	_check(ninon_lit_leave["result"] == Rules.Result.OK and int(ninon_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(ninon_lit_leave["state"]).has(cell), "a lit ninon goes dark when the leave succeeds")
+	_check(georgette_lit_leave["result"] == Rules.Result.OK and int(georgette_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(georgette_lit_leave["state"]).has(cell), "a lit georgette goes dark when the leave succeeds")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(chiffon_lit_leave["state"]).has(cell), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(organza_lit_leave["state"]).has(cell), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a charmeuse lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_charmeuse_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the charmeuse and cannot enter a voile")
+
+func _check_tulle_snuffs_are_required() -> void:
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Tulle Wing":
+			continue
+		var uses := false
+		for action in puzzle["solution"]:
+			if str(action["type"]) == "toggle":
+				uses = true
+		if uses:
+			_check_toggles_required(index)
+
+
+func _check_tulle_rooms() -> void:
+	_check_tulle_identity()
+	_check_earlier_wings_have_no_tulles()
+	_check_dark_tulle()
+	_check_hidden_tulle()
+	_check_passed_net()
+	_check_open_tulle()
+	_check_netted_step()
+	_check_last_tulle()
+	_check_tulle_leave_lights()
+
+
+func _check_tulle_identity() -> void:
+	var seen := {}
+	var titles := {}
+	var layout_ok := true
+	var title_ok := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) != "Tulle Wing":
+			continue
+		var rows := ""
+		for row in puzzle["rows"]:
+			rows += str(row)
+		if seen.has(rows):
+			layout_ok = false
+		seen[rows] = true
+		var title := str(puzzle["title"])
+		if titles.has(title):
+			title_ok = false
+		titles[title] = true
+	var once := true
+	var wing_titles: Array = titles.keys()
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Tulle Wing":
+			continue
+		if titles.has(str(puzzle["title"])):
+			once = false
+	_check(layout_ok, "each tulle room has its own layout")
+	_check(title_ok, "each tulle room has its own name")
+	_check(once and wing_titles.size() == 6, "the tulle titles are not reused")
+
+
+func _tulle_room(title: String) -> int:
+	for i in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(i)
+		if str(puzzle["wing"]) == "Tulle Wing" and str(puzzle["title"]) == title:
+			return i
+	return -1
+
+
+func _check_earlier_wings_have_no_tulles() -> void:
+	var clean := true
+	for index in Puzzles.count():
+		var puzzle: Dictionary = Puzzles.get_puzzle(index)
+		if str(puzzle["wing"]) == "Tulle Wing":
+			continue
+		for row in puzzle["rows"]:
+			if str(row).contains("v"):
+				clean = false
+	_check(clean, "earlier wings have no tulles")
+
+
+func _tulle_swap(state: Dictionary, kind: int, keep_dark: bool = false) -> Dictionary:
+	var copy := Rules.clone(state)
+	for i in copy["tiles"].size():
+		if copy["tiles"][i] == Rules.Tile.TULLE:
+			copy["tiles"][i] = kind
+	if not keep_dark:
+		copy["out"] = {}
+	return copy
+
+
+func _check_dark_tulle() -> void:
+	var index := _tulle_room("The Dark Tulle")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.TULLE)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(cell == Vector2i(2, 1) and not lit.has(cell) and lit.has(Vector2i(3, 3)), "the tulle starts dark")
+	_check(_spec_result(state, spec) == "win" and _visited(state, puzzle, Vector2i(3, 3)), "the solution crosses the lit gap and leaves")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the dark tulle, because the light stops")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the dark tulle, because a guard cannot enter it")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.HUCK, true), spec) == "win", "the chase still clears when the dark tulle is a huck")
+
+
+func _check_hidden_tulle() -> void:
+	var index := _tulle_room("The Hidden Tulle")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var lit: Dictionary = Rules.light_map(state)
+	var cloth := Vector2i(3, 7)
+	var beyond := Vector2i(3, 6)
+	var watched: Dictionary = Rules.watched_tiles(state, lit)
+	var drill := _tulle_swap(state, Rules.Tile.DRILL)
+	var canvas := _tulle_swap(state, Rules.Tile.CANVAS)
+	_check(not lit.has(cloth) and lit.has(beyond) and not watched.has(cloth) and not watched.has(beyond), "the guard does not see a lit tile through the dark tulle")
+	_check(Rules.light_map(drill).has(cloth) and Rules.watched_tiles(drill, Rules.light_map(drill)).has(cloth) and not Rules.watched_tiles(drill, Rules.light_map(drill)).has(beyond), "a drill is lit, and the guard still does not see through it")
+	_check(Rules.watched_tiles(canvas, Rules.light_map(canvas)).has(beyond), "a canvas lets the guard see that lit tile")
+	_check(_spec_result(state, spec) == "win", "the solution leaves the hidden tulle")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the hidden tulle")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the hidden tulle")
+
+
+func _check_passed_net() -> void:
+	var index := _tulle_room("The Passed Net")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.TULLE)
+	var spec := _solution_spec(puzzle)
+	var past := Vector2i(3, 4)
+	var lit: Dictionary = Rules.light_map(state)
+	_check(not lit.has(cell) and lit.has(past), "a second lamp's light passes through the dark tulle")
+	_check(not Rules.light_map(_with_tile(state, cell.x, cell.y, Rules.Tile.CAMBRIC)).has(past), "a cambric stops that second lamp")
+	_check(_spec_result(state, spec) == "win", "the solution crosses the lit gap past the tulle")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the passed net, because its second lamp stops")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the passed net")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_open_tulle() -> void:
+	var index := _tulle_room("The Open Tulle")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var cell := _find_tile(state, Rules.Tile.TULLE)
+	var spec := _solution_spec(puzzle)
+	var voile := _tulle_swap(state, Rules.Tile.VOILE)
+	var through: Array = Rules.bfs_path(state, 1, 1, 3, 1)["path"]
+	var around: Array = Rules.bfs_path(voile, 1, 1, 3, 1)["path"]
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _tulle_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _tulle_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var twill := _tulle_swap(beside, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 0, "dy": -1})
+	var tarlatan := _tulle_swap(beside, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _tulle_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var batiste := _tulle_swap(beside, Rules.Tile.BATISTE, true)
+	var batiste_step: Dictionary = Rules.apply(batiste, {"type": "move", "dx": 0, "dy": -1})
+	var broadcloth := _tulle_swap(beside, Rules.Tile.BROADCLOTH, true)
+	var broadcloth_step: Dictionary = Rules.apply(broadcloth, {"type": "move", "dx": 0, "dy": -1})
+	var chambray := _tulle_swap(beside, Rules.Tile.CHAMBRAY, true)
+	var chambray_step: Dictionary = Rules.apply(chambray, {"type": "move", "dx": 0, "dy": -1})
+	var seersucker := _tulle_swap(beside, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 0, "dy": -1})
+	var gingham := _tulle_swap(beside, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 0, "dy": -1})
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(voile, cell.x, cell.y), "a guard can enter the dark tulle, and a guard cannot enter the voile")
+	_check(_path_has(through, cell) and not _path_has(around, cell), "the called guard walks the tulle and walks around a voile")
+	var organza_beside := _tulle_swap(beside, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_beside, {"type": "move", "dx": 0, "dy": -1})
+	var chiffon_beside := _tulle_swap(beside, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_beside, {"type": "move", "dx": 0, "dy": -1})
+	var georgette_beside := _tulle_swap(beside, Rules.Tile.GEORGETTE, true)
+	var georgette_step: Dictionary = Rules.apply(georgette_beside, {"type": "move", "dx": 0, "dy": -1})
+	var ninon_beside := _tulle_swap(beside, Rules.Tile.NINON, true)
+	var ninon_step: Dictionary = Rules.apply(ninon_beside, {"type": "move", "dx": 0, "dy": -1})
+	var charmeuse_beside := _tulle_swap(beside, Rules.Tile.CHARMEUSE, true)
+	var charmeuse_step: Dictionary = Rules.apply(charmeuse_beside, {"type": "move", "dx": 0, "dy": -1})
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark tulle succeeds and the tulle stays dark")
+	_check(charmeuse_step["result"] == Rules.Result.OK and int(charmeuse_step["state"]["player"]["y"]) == 1 and Rules.light_map(charmeuse_step["state"]).has(cell), "a charmeuse step succeeds and the charmeuse lights")
+	_check(ninon_step["result"] == Rules.Result.OK and int(ninon_step["state"]["player"]["y"]) == 1 and not Rules.light_map(ninon_step["state"]).has(cell), "a ninon step succeeds and the ninon stays dark")
+	_check(georgette_step["result"] == Rules.Result.OK and int(georgette_step["state"]["player"]["y"]) == 1 and Rules.light_map(georgette_step["state"]).has(cell), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and int(chiffon_step["state"]["player"]["y"]) == 1 and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and int(organza_step["state"]["player"]["y"]) == 1 and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and int(organdy_step["state"]["player"]["y"]) == 1 and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and int(longcloth_step["state"]["player"]["y"]) == 2 and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(twill_step["result"] == Rules.Result.OK and int(twill_step["state"]["player"]["y"]) == 1 and Rules.light_map(twill_step["state"]).has(cell), "a twill lights on that step and the player moves")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["y"]) == 1 and Rules.light_map(tarlatan_step["state"]).has(cell), "a tarlatan lights on a successful step")
+	_check(percale_step["reason"] == "dark" and int(percale_step["state"]["player"]["y"]) == 2 and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	_check(batiste_step["reason"] == "dark" and int(batiste_step["state"]["player"]["y"]) == 2 and Rules.light_map(batiste_step["state"]).has(cell), "a batiste also fails that step and lights")
+	_check(broadcloth_step["reason"] == "dark" and int(broadcloth_step["state"]["player"]["y"]) == 2 and Rules.light_map(broadcloth_step["state"]).has(cell), "a broadcloth also fails that step and lights")
+	_check(chambray_step["reason"] == "dark" and int(chambray_step["state"]["player"]["y"]) == 2 and Rules.light_map(chambray_step["state"]).has(cell), "a chambray also fails that step and lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["y"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker fails that step and lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["y"]) == 1 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the open tulle")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the open tulle")
+	_check(_spec_result(voile, spec) == "guard", "a voile does not clear the open tulle, because the guard cannot enter it")
+
+
+func _check_netted_step() -> void:
+	var index := _tulle_room("The Netted Step")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var spec := _solution_spec(puzzle)
+	var beside := Rules.clone(state)
+	beside["player"]["x"] = 2
+	beside["player"]["y"] = 2
+	var cell := Vector2i(2, 1)
+	var stepped: Dictionary = Rules.apply(beside, {"type": "move", "dx": 0, "dy": -1})
+	var organdy := _tulle_swap(beside, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 0, "dy": -1})
+	var longcloth := _tulle_swap(beside, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 0, "dy": -1})
+	var percale := _tulle_swap(beside, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 0, "dy": -1})
+	var placed := Rules.clone(beside)
+	placed["player"]["y"] = 1
+	placed["out"].erase(cell)
+	placed["guards"][0]["x"] = 6
+	placed["guards"][0]["y"] = 4
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": -1, "dy": 0})
+	var batiste_placed := _tulle_swap(placed, Rules.Tile.BATISTE, true)
+	batiste_placed["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_placed, {"type": "move", "dx": -1, "dy": 0})
+	var broad_placed := _tulle_swap(placed, Rules.Tile.BROADCLOTH, true)
+	broad_placed["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_placed, {"type": "move", "dx": -1, "dy": 0})
+	var chambray_placed := _tulle_swap(placed, Rules.Tile.CHAMBRAY, true)
+	chambray_placed["out"].erase(cell)
+	var chambray_leave: Dictionary = Rules.apply(chambray_placed, {"type": "move", "dx": -1, "dy": 0})
+	var organza_beside := _tulle_swap(beside, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_beside, {"type": "move", "dx": 0, "dy": -1})
+	var chiffon_beside := _tulle_swap(beside, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_beside, {"type": "move", "dx": 0, "dy": -1})
+	var georgette_beside := _tulle_swap(beside, Rules.Tile.GEORGETTE, true)
+	var georgette_step: Dictionary = Rules.apply(georgette_beside, {"type": "move", "dx": 0, "dy": -1})
+	var ninon_beside := _tulle_swap(beside, Rules.Tile.NINON, true)
+	var ninon_step: Dictionary = Rules.apply(ninon_beside, {"type": "move", "dx": 0, "dy": -1})
+	var charmeuse_beside := _tulle_swap(beside, Rules.Tile.CHARMEUSE, true)
+	var charmeuse_step: Dictionary = Rules.apply(charmeuse_beside, {"type": "move", "dx": 0, "dy": -1})
+	_check(not Rules.light_map(beside).has(cell) and stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["y"]) == 1 and not Rules.light_map(stepped["state"]).has(cell), "the early step onto the dark tulle succeeds and the tulle stays dark")
+	_check(charmeuse_step["result"] == Rules.Result.OK and Rules.light_map(charmeuse_step["state"]).has(cell), "a charmeuse step succeeds and the charmeuse lights")
+	_check(ninon_step["result"] == Rules.Result.OK and not Rules.light_map(ninon_step["state"]).has(cell), "a ninon step succeeds and the ninon stays dark")
+	_check(georgette_step["result"] == Rules.Result.OK and Rules.light_map(georgette_step["state"]).has(cell), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell), "an organdy step also stays dark")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell), "a longcloth misses that step and stays dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell), "a percale misses that step and stays dark")
+	var shirting_placed := _tulle_swap(placed, Rules.Tile.SHIRTING, true)
+	shirting_placed["out"].erase(cell)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": -1, "dy": 0})
+	var zephyr_lit := _tulle_swap(placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": -1, "dy": 0})
+	var poplin_lit := _tulle_swap(placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": -1, "dy": 0})
+	var sateen_lit := _tulle_swap(placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": -1, "dy": 0})
+	var faille_lit := _tulle_swap(placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": -1, "dy": 0})
+	var grosgrain_lit := _tulle_swap(placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": -1, "dy": 0})
+	var taffeta_lit := _tulle_swap(placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": -1, "dy": 0})
+	var organza_lit := _tulle_swap(placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": -1, "dy": 0})
+	var chiffon_lit := _tulle_swap(placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": -1, "dy": 0})
+	var georgette_lit := _tulle_swap(placed, Rules.Tile.GEORGETTE, false)
+	var georgette_lit_leave: Dictionary = Rules.apply(georgette_lit, {"type": "move", "dx": -1, "dy": 0})
+	var ninon_lit := _tulle_swap(placed, Rules.Tile.NINON, false)
+	var ninon_lit_leave: Dictionary = Rules.apply(ninon_lit, {"type": "move", "dx": -1, "dy": 0})
+	var charmeuse_lit := _tulle_swap(placed, Rules.Tile.CHARMEUSE, false)
+	var charmeuse_lit_leave: Dictionary = Rules.apply(charmeuse_lit, {"type": "move", "dx": -1, "dy": 0})
+	_check(Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 1 and not Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a lit tulle goes dark")
+	_check(charmeuse_lit_leave["result"] == Rules.Result.OK and int(charmeuse_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(charmeuse_lit_leave["state"]).has(cell), "a lit charmeuse goes dark when the leave succeeds")
+	_check(ninon_lit_leave["result"] == Rules.Result.OK and int(ninon_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(ninon_lit_leave["state"]).has(cell), "a lit ninon goes dark when the leave succeeds")
+	_check(georgette_lit_leave["result"] == Rules.Result.OK and int(georgette_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(georgette_lit_leave["state"]).has(cell), "a lit georgette goes dark when the leave succeeds")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chiffon_lit_leave["state"]).has(cell), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(organza_lit_leave["state"]).has(cell), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 1 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting stays lit")
+	_check(batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(chambray_leave["result"] == Rules.Result.OK and int(chambray_leave["state"]["player"]["x"]) == 1 and not Rules.light_map(chambray_leave["state"]).has(cell), "a chambray leave succeeds and the chambray goes dark")
+	_check(_spec_result(state, spec) == "win", "the solution clears the netted step")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the netted step")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the netted step")
+
+
+func _check_last_tulle() -> void:
+	var index := _tulle_room("The Last Tulle")
+	var puzzle: Dictionary = Puzzles.get_puzzle(index)
+	var state := Puzzles.initial_state(index)
+	var lit_cloth := Vector2i(2, 3)
+	var dark_cloth := Vector2i(2, 5)
+	var spec := _solution_spec(puzzle)
+	var toward: Dictionary = Rules.apply(state, {"type": "move", "dx": -1, "dy": 0})
+	var onto: Dictionary = Rules.apply(toward["state"], {"type": "move", "dx": -1, "dy": 0})
+	var seersucker := _tulle_swap(toward["state"], Rules.Tile.SEERSUCKER, true)
+	var seersucker_onto: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": -1, "dy": 0})
+	var gingham := _tulle_swap(toward["state"], Rules.Tile.GINGHAM, true)
+	var gingham_onto: Dictionary = Rules.apply(gingham, {"type": "move", "dx": -1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 2
+	placed["player"]["y"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(lit_cloth)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _tulle_swap(toward["state"], Rules.Tile.ORGANDY, true)
+	var organdy_onto: Dictionary = Rules.apply(organdy, {"type": "move", "dx": -1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _tulle_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 2
+	longcloth_placed["player"]["y"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _tulle_swap(toward["state"], Rules.Tile.TWILL, true)
+	var twill_onto: Dictionary = Rules.apply(twill, {"type": "move", "dx": -1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _tulle_swap(toward["state"], Rules.Tile.TARLATAN, true)
+	var tarlatan_onto: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": -1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_onto["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _tulle_swap(toward["state"], Rules.Tile.PERCALE, true)
+	var percale_onto: Dictionary = Rules.apply(percale, {"type": "move", "dx": -1, "dy": 0})
+	var percale_placed := _tulle_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 2
+	percale_placed["player"]["y"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _tulle_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(lit_cloth)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _tulle_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(lit_cloth)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _tulle_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _tulle_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(lit_cloth)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(state).has(lit_cloth) and not Rules.light_map(state).has(dark_cloth), "the leaving tulle starts dark and the other tulle is dark")
+	var organza_toward := _tulle_swap(toward["state"], Rules.Tile.ORGANZA, true)
+	var organza_onto: Dictionary = Rules.apply(organza_toward, {"type": "move", "dx": -1, "dy": 0})
+	var chiffon_toward := _tulle_swap(toward["state"], Rules.Tile.CHIFFON, true)
+	var chiffon_onto: Dictionary = Rules.apply(chiffon_toward, {"type": "move", "dx": -1, "dy": 0})
+	var georgette_toward := _tulle_swap(toward["state"], Rules.Tile.GEORGETTE, true)
+	var georgette_onto: Dictionary = Rules.apply(georgette_toward, {"type": "move", "dx": -1, "dy": 0})
+	var ninon_toward := _tulle_swap(toward["state"], Rules.Tile.NINON, true)
+	var ninon_onto: Dictionary = Rules.apply(ninon_toward, {"type": "move", "dx": -1, "dy": 0})
+	var charmeuse_toward := _tulle_swap(toward["state"], Rules.Tile.CHARMEUSE, true)
+	var charmeuse_onto: Dictionary = Rules.apply(charmeuse_toward, {"type": "move", "dx": -1, "dy": 0})
+	_check(onto["result"] == Rules.Result.OK and int(onto["state"]["player"]["x"]) == 2 and not Rules.light_map(onto["state"]).has(lit_cloth), "the early step onto the tulle succeeds and the tulle stays dark")
+	_check(charmeuse_onto["result"] == Rules.Result.OK and int(charmeuse_onto["state"]["player"]["x"]) == 2 and Rules.light_map(charmeuse_onto["state"]).has(lit_cloth), "a charmeuse step succeeds and the charmeuse lights")
+	_check(ninon_onto["result"] == Rules.Result.OK and int(ninon_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(ninon_onto["state"]).has(lit_cloth), "a ninon step succeeds and the ninon stays dark")
+	_check(georgette_onto["result"] == Rules.Result.OK and int(georgette_onto["state"]["player"]["x"]) == 2 and Rules.light_map(georgette_onto["state"]).has(lit_cloth), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_onto["result"] == Rules.Result.OK and int(chiffon_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(chiffon_onto["state"]).has(lit_cloth), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_onto["result"] == Rules.Result.OK and int(organza_onto["state"]["player"]["x"]) == 2 and Rules.light_map(organza_onto["state"]).has(lit_cloth), "an organza step succeeds and the organza lights")
+	_check(seersucker_onto["reason"] == "dark" and int(seersucker_onto["state"]["player"]["x"]) == 3 and Rules.light_map(seersucker_onto["state"]).has(lit_cloth), "a seersucker step fails and the seersucker lights")
+	_check(gingham_onto["result"] == Rules.Result.OK and int(gingham_onto["state"]["player"]["x"]) == 2 and not Rules.light_map(gingham_onto["state"]).has(lit_cloth), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _tulle_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _tulle_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _tulle_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _tulle_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _tulle_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _tulle_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _tulle_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	var organza_dark := _tulle_swap(placed, Rules.Tile.ORGANZA, true)
+	var organza_dark_leave: Dictionary = Rules.apply(organza_dark, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_dark := _tulle_swap(placed, Rules.Tile.CHIFFON, true)
+	var chiffon_dark_leave: Dictionary = Rules.apply(chiffon_dark, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_dark := _tulle_swap(placed, Rules.Tile.GEORGETTE, true)
+	var georgette_dark_leave: Dictionary = Rules.apply(georgette_dark, {"type": "move", "dx": 1, "dy": 0})
+	var ninon_dark := _tulle_swap(placed, Rules.Tile.NINON, true)
+	var ninon_dark_leave: Dictionary = Rules.apply(ninon_dark, {"type": "move", "dx": 1, "dy": 0})
+	var charmeuse_dark := _tulle_swap(placed, Rules.Tile.CHARMEUSE, true)
+	var charmeuse_dark_leave: Dictionary = Rules.apply(charmeuse_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(lit_cloth) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 3 and Rules.light_map(left["state"]).has(lit_cloth), "the leaving step succeeds and a dark tulle lights")
+	_check(charmeuse_dark_leave["result"] == Rules.Result.OK and int(charmeuse_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(charmeuse_dark_leave["state"]).has(lit_cloth), "a dark charmeuse stays dark when the leave succeeds")
+	_check(ninon_dark_leave["result"] == Rules.Result.OK and int(ninon_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(ninon_dark_leave["state"]).has(lit_cloth), "a dark ninon lights when the leave succeeds")
+	_check(georgette_dark_leave["result"] == Rules.Result.OK and int(georgette_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(georgette_dark_leave["state"]).has(lit_cloth), "a dark georgette stays dark when the leave succeeds")
+	_check(chiffon_dark_leave["result"] == Rules.Result.OK and int(chiffon_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(chiffon_dark_leave["state"]).has(lit_cloth), "a dark chiffon lights when the leave succeeds")
+	_check(organza_dark_leave["result"] == Rules.Result.OK and int(organza_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(organza_dark_leave["state"]).has(lit_cloth), "a dark organza stays dark when the leave succeeds")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(taffeta_dark_leave["state"]).has(lit_cloth), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_dark_leave["state"]).has(lit_cloth), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_dark_leave["state"]).has(lit_cloth), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(sateen_dark_leave["state"]).has(lit_cloth), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(poplin_dark_leave["state"]).has(lit_cloth), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_dark_leave["state"]).has(lit_cloth), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 3 and Rules.light_map(shirting_leave["state"]).has(lit_cloth), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _tulle_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _tulle_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _tulle_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _tulle_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _tulle_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _tulle_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	var organza_lit := _tulle_swap(lit_placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_lit := _tulle_swap(lit_placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_lit := _tulle_swap(lit_placed, Rules.Tile.GEORGETTE, false)
+	var georgette_lit_leave: Dictionary = Rules.apply(georgette_lit, {"type": "move", "dx": 1, "dy": 0})
+	var ninon_lit := _tulle_swap(lit_placed, Rules.Tile.NINON, false)
+	var ninon_lit_leave: Dictionary = Rules.apply(ninon_lit, {"type": "move", "dx": 1, "dy": 0})
+	var charmeuse_lit := _tulle_swap(lit_placed, Rules.Tile.CHARMEUSE, false)
+	var charmeuse_lit_leave: Dictionary = Rules.apply(charmeuse_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(lit_cloth) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(lit_leave["state"]).has(lit_cloth), "a lit tulle goes dark when the leave succeeds")
+	_check(charmeuse_lit_leave["result"] == Rules.Result.OK and int(charmeuse_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(charmeuse_lit_leave["state"]).has(lit_cloth), "a lit charmeuse goes dark when the leave succeeds")
+	_check(ninon_lit_leave["result"] == Rules.Result.OK and int(ninon_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(ninon_lit_leave["state"]).has(lit_cloth), "a lit ninon goes dark when the leave succeeds")
+	_check(georgette_lit_leave["result"] == Rules.Result.OK and int(georgette_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(georgette_lit_leave["state"]).has(lit_cloth), "a lit georgette goes dark when the leave succeeds")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(chiffon_lit_leave["state"]).has(lit_cloth), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(organza_lit_leave["state"]).has(lit_cloth), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(taffeta_lit_leave["state"]).has(lit_cloth), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(grosgrain_lit_leave["state"]).has(lit_cloth), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(faille_lit_leave["state"]).has(lit_cloth), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(sateen_lit_leave["state"]).has(lit_cloth), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(poplin_lit_leave["state"]).has(lit_cloth), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 2 and Rules.light_map(zephyr_lit_leave["state"]).has(lit_cloth), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_onto["result"] == Rules.Result.OK and not Rules.light_map(organdy_onto["state"]).has(lit_cloth) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(lit_cloth), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_leave["reason"] == "stay" and int(longcloth_leave["state"]["player"]["x"]) == 2 and Rules.light_map(longcloth_leave["state"]).has(lit_cloth), "a longcloth leave fails and the longcloth lights")
+	_check(twill_onto["result"] == Rules.Result.OK and Rules.light_map(twill_onto["state"]).has(lit_cloth) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 3 and Rules.light_map(twill_leave["state"]).has(lit_cloth), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_onto["result"] == Rules.Result.OK and int(tarlatan_onto["state"]["player"]["x"]) == 2 and Rules.light_map(tarlatan_onto["state"]).has(lit_cloth) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(lit_cloth), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_onto["reason"] == "dark" and not Rules.light_map(percale_onto["state"]).has(lit_cloth) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 3 and Rules.light_map(percale_leave["state"]).has(lit_cloth), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(lit_cloth) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 2 and not Rules.light_map(batiste_leave["state"]).has(lit_cloth), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(lit_cloth) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 2 and Rules.light_map(broad_leave["state"]).has(lit_cloth), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_dark_leave["state"]).has(lit_cloth), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(cham_lit_leave["state"]).has(lit_cloth), "a lit chambray goes dark when the leave succeeds")
+	_check(_spec_result(state, spec) == "win" and not _visited(state, puzzle, lit_cloth) and not _visited(state, puzzle, dark_cloth), "the solution leaves without stepping on the tulle")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.CAMBRIC), spec) == "darkgap", "a cambric does not clear the last tulle")
+	_check(_spec_result(_tulle_swap(state, Rules.Tile.VOILE), spec) == "guard", "a voile does not clear the last tulle")
+
+
+func _check_tulle_leave_lights() -> void:
+	var rows := PackedStringArray(["######", "#.SvG#", "######"])
+	var lamps: Array = [{"x": 1, "y": 1, "facing": "e", "radius": 3, "lit": true}]
+	var state := Rules.build(rows, lamps, [{"x": 1, "y": 1, "vision": 0, "rail": [Vector2i(1, 1)]}])
+	var cell := Vector2i(3, 1)
+	var gap := Vector2i(4, 1)
+	var lit: Dictionary = Rules.light_map(state)
+	var stepped: Dictionary = Rules.apply(state, {"type": "move", "dx": 1, "dy": 0})
+	var placed := Rules.clone(state)
+	placed["player"]["x"] = 3
+	var left: Dictionary = Rules.apply(placed, {"type": "move", "dx": 1, "dy": 0})
+	var lit_placed := Rules.clone(placed)
+	lit_placed["out"].erase(cell)
+	var lit_leave: Dictionary = Rules.apply(lit_placed, {"type": "move", "dx": 1, "dy": 0})
+	var organdy := _tulle_swap(state, Rules.Tile.ORGANDY, true)
+	var organdy_step: Dictionary = Rules.apply(organdy, {"type": "move", "dx": 1, "dy": 0})
+	var organdy_leave: Dictionary = Rules.apply(organdy_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var longcloth := _tulle_swap(state, Rules.Tile.LONGCLOTH, true)
+	var longcloth_step: Dictionary = Rules.apply(longcloth, {"type": "move", "dx": 1, "dy": 0})
+	var longcloth_placed := _tulle_swap(Rules.clone(state), Rules.Tile.LONGCLOTH, true)
+	longcloth_placed["player"]["x"] = 3
+	var longcloth_leave: Dictionary = Rules.apply(longcloth_placed, {"type": "move", "dx": 1, "dy": 0})
+	var twill := _tulle_swap(state, Rules.Tile.TWILL, true)
+	var twill_step: Dictionary = Rules.apply(twill, {"type": "move", "dx": 1, "dy": 0})
+	var twill_leave: Dictionary = Rules.apply(twill_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan := _tulle_swap(state, Rules.Tile.TARLATAN, true)
+	var tarlatan_step: Dictionary = Rules.apply(tarlatan, {"type": "move", "dx": 1, "dy": 0})
+	var tarlatan_leave: Dictionary = Rules.apply(tarlatan_step["state"], {"type": "move", "dx": 1, "dy": 0})
+	var percale := _tulle_swap(state, Rules.Tile.PERCALE, true)
+	var percale_step: Dictionary = Rules.apply(percale, {"type": "move", "dx": 1, "dy": 0})
+	var percale_placed := _tulle_swap(Rules.clone(state), Rules.Tile.PERCALE, true)
+	percale_placed["player"]["x"] = 3
+	var percale_leave: Dictionary = Rules.apply(percale_placed, {"type": "move", "dx": 1, "dy": 0})
+	var batiste_lit := _tulle_swap(lit_placed, Rules.Tile.BATISTE, true)
+	batiste_lit["out"].erase(cell)
+	var batiste_leave: Dictionary = Rules.apply(batiste_lit, {"type": "move", "dx": 1, "dy": 0})
+	var broad_lit := _tulle_swap(lit_placed, Rules.Tile.BROADCLOTH, true)
+	broad_lit["out"].erase(cell)
+	var broad_leave: Dictionary = Rules.apply(broad_lit, {"type": "move", "dx": 1, "dy": 0})
+	var cham_dark := _tulle_swap(placed, Rules.Tile.CHAMBRAY, true)
+	var cham_dark_leave: Dictionary = Rules.apply(cham_dark, {"type": "move", "dx": 1, "dy": 0})
+	var cham_lit := _tulle_swap(lit_placed, Rules.Tile.CHAMBRAY, true)
+	cham_lit["out"].erase(cell)
+	var cham_lit_leave: Dictionary = Rules.apply(cham_lit, {"type": "move", "dx": 1, "dy": 0})
+	var twill_dark := _tulle_swap(placed, Rules.Tile.TWILL, true)
+	var twill_dark_leave: Dictionary = Rules.apply(twill_dark, {"type": "move", "dx": 1, "dy": 0})
+	var seersucker := _tulle_swap(state, Rules.Tile.SEERSUCKER, true)
+	var seersucker_step: Dictionary = Rules.apply(seersucker, {"type": "move", "dx": 1, "dy": 0})
+	var gingham := _tulle_swap(state, Rules.Tile.GINGHAM, true)
+	var gingham_step: Dictionary = Rules.apply(gingham, {"type": "move", "dx": 1, "dy": 0})
+	var cambric := _tulle_swap(state, Rules.Tile.CAMBRIC)
+	_check(not lit.has(cell) and lit.has(Vector2i(2, 1)) and lit.has(gap), "the tulle starts dark and the light passes")
+	var organza_state := _tulle_swap(state, Rules.Tile.ORGANZA, true)
+	var organza_step: Dictionary = Rules.apply(organza_state, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_state := _tulle_swap(state, Rules.Tile.CHIFFON, true)
+	var chiffon_step: Dictionary = Rules.apply(chiffon_state, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_state := _tulle_swap(state, Rules.Tile.GEORGETTE, true)
+	var georgette_step: Dictionary = Rules.apply(georgette_state, {"type": "move", "dx": 1, "dy": 0})
+	var ninon_state := _tulle_swap(state, Rules.Tile.NINON, true)
+	var ninon_step: Dictionary = Rules.apply(ninon_state, {"type": "move", "dx": 1, "dy": 0})
+	var charmeuse_state := _tulle_swap(state, Rules.Tile.CHARMEUSE, true)
+	var charmeuse_step: Dictionary = Rules.apply(charmeuse_state, {"type": "move", "dx": 1, "dy": 0})
+	_check(stepped["result"] == Rules.Result.OK and int(stepped["state"]["player"]["x"]) == 3 and not Rules.light_map(stepped["state"]).has(cell), "the step onto the dark tulle succeeds and the tulle stays dark")
+	_check(charmeuse_step["result"] == Rules.Result.OK and int(charmeuse_step["state"]["player"]["x"]) == 3 and Rules.light_map(charmeuse_step["state"]).has(cell), "a charmeuse step succeeds and the charmeuse lights")
+	_check(ninon_step["result"] == Rules.Result.OK and int(ninon_step["state"]["player"]["x"]) == 3 and not Rules.light_map(ninon_step["state"]).has(cell), "a ninon step succeeds and the ninon stays dark")
+	_check(georgette_step["result"] == Rules.Result.OK and int(georgette_step["state"]["player"]["x"]) == 3 and Rules.light_map(georgette_step["state"]).has(cell), "a georgette step succeeds and the georgette lights")
+	_check(chiffon_step["result"] == Rules.Result.OK and int(chiffon_step["state"]["player"]["x"]) == 3 and not Rules.light_map(chiffon_step["state"]).has(cell), "a chiffon step succeeds and the chiffon stays dark")
+	_check(organza_step["result"] == Rules.Result.OK and int(organza_step["state"]["player"]["x"]) == 3 and Rules.light_map(organza_step["state"]).has(cell), "an organza step succeeds and the organza lights")
+	_check(seersucker_step["reason"] == "dark" and int(seersucker_step["state"]["player"]["x"]) == 2 and Rules.light_map(seersucker_step["state"]).has(cell), "a seersucker step fails and the seersucker lights")
+	_check(gingham_step["result"] == Rules.Result.OK and int(gingham_step["state"]["player"]["x"]) == 3 and not Rules.light_map(gingham_step["state"]).has(cell), "a gingham step succeeds and the gingham stays dark")
+	var shirting_placed := _tulle_swap(placed, Rules.Tile.SHIRTING, true)
+	var shirting_leave: Dictionary = Rules.apply(shirting_placed, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_dark := _tulle_swap(placed, Rules.Tile.POPLIN, true)
+	var poplin_dark_leave: Dictionary = Rules.apply(poplin_dark, {"type": "move", "dx": 1, "dy": 0})
+	var zephyr_dark := _tulle_swap(placed, Rules.Tile.ZEPHYR, true)
+	var zephyr_dark_leave: Dictionary = Rules.apply(zephyr_dark, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_dark := _tulle_swap(placed, Rules.Tile.SATEEN, true)
+	var sateen_dark_leave: Dictionary = Rules.apply(sateen_dark, {"type": "move", "dx": 1, "dy": 0})
+	var faille_dark := _tulle_swap(placed, Rules.Tile.FAILLE, true)
+	var faille_dark_leave: Dictionary = Rules.apply(faille_dark, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_dark := _tulle_swap(placed, Rules.Tile.GROSGRAIN, true)
+	var grosgrain_dark_leave: Dictionary = Rules.apply(grosgrain_dark, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_dark := _tulle_swap(placed, Rules.Tile.TAFFETA, true)
+	var taffeta_dark_leave: Dictionary = Rules.apply(taffeta_dark, {"type": "move", "dx": 1, "dy": 0})
+	var organza_dark := _tulle_swap(placed, Rules.Tile.ORGANZA, true)
+	var organza_dark_leave: Dictionary = Rules.apply(organza_dark, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_dark := _tulle_swap(placed, Rules.Tile.CHIFFON, true)
+	var chiffon_dark_leave: Dictionary = Rules.apply(chiffon_dark, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_dark := _tulle_swap(placed, Rules.Tile.GEORGETTE, true)
+	var georgette_dark_leave: Dictionary = Rules.apply(georgette_dark, {"type": "move", "dx": 1, "dy": 0})
+	var ninon_dark := _tulle_swap(placed, Rules.Tile.NINON, true)
+	var ninon_dark_leave: Dictionary = Rules.apply(ninon_dark, {"type": "move", "dx": 1, "dy": 0})
+	var charmeuse_dark := _tulle_swap(placed, Rules.Tile.CHARMEUSE, true)
+	var charmeuse_dark_leave: Dictionary = Rules.apply(charmeuse_dark, {"type": "move", "dx": 1, "dy": 0})
+	_check(not Rules.light_map(placed).has(cell) and left["result"] == Rules.Result.OK and int(left["state"]["player"]["x"]) == 4 and Rules.light_map(left["state"]).has(cell), "the leaving step succeeds and a dark tulle lights")
+	_check(charmeuse_dark_leave["result"] == Rules.Result.OK and int(charmeuse_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(charmeuse_dark_leave["state"]).has(cell), "a dark charmeuse stays dark when the leave succeeds")
+	_check(ninon_dark_leave["result"] == Rules.Result.OK and int(ninon_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(ninon_dark_leave["state"]).has(cell), "a dark ninon lights when the leave succeeds")
+	_check(georgette_dark_leave["result"] == Rules.Result.OK and int(georgette_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(georgette_dark_leave["state"]).has(cell), "a dark georgette stays dark when the leave succeeds")
+	_check(chiffon_dark_leave["result"] == Rules.Result.OK and int(chiffon_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(chiffon_dark_leave["state"]).has(cell), "a dark chiffon lights when the leave succeeds")
+	_check(organza_dark_leave["result"] == Rules.Result.OK and int(organza_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(organza_dark_leave["state"]).has(cell), "a dark organza stays dark when the leave succeeds")
+	_check(taffeta_dark_leave["result"] == Rules.Result.OK and int(taffeta_dark_leave["state"]["player"]["x"]) == 4 and Rules.light_map(taffeta_dark_leave["state"]).has(cell), "a dark taffeta lights when the leave succeeds")
+	_check(grosgrain_dark_leave["reason"] == "stay" and int(grosgrain_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_dark_leave["state"]).has(cell), "a dark grosgrain lights when the leave fails")
+	_check(faille_dark_leave["reason"] == "stay" and int(faille_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_dark_leave["state"]).has(cell), "a dark faille stays dark when the leave fails")
+	_check(sateen_dark_leave["reason"] == "stay" and int(sateen_dark_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(sateen_dark_leave["state"]).has(cell), "a dark sateen stays dark when the leave fails")
+	_check(poplin_dark_leave["reason"] == "stay" and int(poplin_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(poplin_dark_leave["state"]).has(cell), "a dark poplin lights when the leave fails")
+	_check(zephyr_dark_leave["reason"] == "stay" and int(zephyr_dark_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_dark_leave["state"]).has(cell), "a dark zephyr lights when the leave fails")
+	_check(shirting_leave["result"] == Rules.Result.OK and int(shirting_leave["state"]["player"]["x"]) == 4 and Rules.light_map(shirting_leave["state"]).has(cell), "a shirting leave succeeds and the shirting lights")
+	var zephyr_lit := _tulle_swap(lit_placed, Rules.Tile.ZEPHYR, false)
+	var zephyr_lit_leave: Dictionary = Rules.apply(zephyr_lit, {"type": "move", "dx": 1, "dy": 0})
+	var poplin_lit := _tulle_swap(lit_placed, Rules.Tile.POPLIN, false)
+	var poplin_lit_leave: Dictionary = Rules.apply(poplin_lit, {"type": "move", "dx": 1, "dy": 0})
+	var sateen_lit := _tulle_swap(lit_placed, Rules.Tile.SATEEN, false)
+	var sateen_lit_leave: Dictionary = Rules.apply(sateen_lit, {"type": "move", "dx": 1, "dy": 0})
+	var faille_lit := _tulle_swap(lit_placed, Rules.Tile.FAILLE, false)
+	var faille_lit_leave: Dictionary = Rules.apply(faille_lit, {"type": "move", "dx": 1, "dy": 0})
+	var grosgrain_lit := _tulle_swap(lit_placed, Rules.Tile.GROSGRAIN, false)
+	var grosgrain_lit_leave: Dictionary = Rules.apply(grosgrain_lit, {"type": "move", "dx": 1, "dy": 0})
+	var taffeta_lit := _tulle_swap(lit_placed, Rules.Tile.TAFFETA, false)
+	var taffeta_lit_leave: Dictionary = Rules.apply(taffeta_lit, {"type": "move", "dx": 1, "dy": 0})
+	var organza_lit := _tulle_swap(lit_placed, Rules.Tile.ORGANZA, false)
+	var organza_lit_leave: Dictionary = Rules.apply(organza_lit, {"type": "move", "dx": 1, "dy": 0})
+	var chiffon_lit := _tulle_swap(lit_placed, Rules.Tile.CHIFFON, false)
+	var chiffon_lit_leave: Dictionary = Rules.apply(chiffon_lit, {"type": "move", "dx": 1, "dy": 0})
+	var georgette_lit := _tulle_swap(lit_placed, Rules.Tile.GEORGETTE, false)
+	var georgette_lit_leave: Dictionary = Rules.apply(georgette_lit, {"type": "move", "dx": 1, "dy": 0})
+	var ninon_lit := _tulle_swap(lit_placed, Rules.Tile.NINON, false)
+	var ninon_lit_leave: Dictionary = Rules.apply(ninon_lit, {"type": "move", "dx": 1, "dy": 0})
+	var charmeuse_lit := _tulle_swap(lit_placed, Rules.Tile.CHARMEUSE, false)
+	var charmeuse_lit_leave: Dictionary = Rules.apply(charmeuse_lit, {"type": "move", "dx": 1, "dy": 0})
+	_check(Rules.light_map(lit_placed).has(cell) and lit_leave["result"] == Rules.Result.OK and int(lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(lit_leave["state"]).has(cell), "a lit tulle goes dark when the leave succeeds")
+	_check(charmeuse_lit_leave["result"] == Rules.Result.OK and int(charmeuse_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(charmeuse_lit_leave["state"]).has(cell), "a lit charmeuse goes dark when the leave succeeds")
+	_check(ninon_lit_leave["result"] == Rules.Result.OK and int(ninon_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(ninon_lit_leave["state"]).has(cell), "a lit ninon goes dark when the leave succeeds")
+	_check(georgette_lit_leave["result"] == Rules.Result.OK and int(georgette_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(georgette_lit_leave["state"]).has(cell), "a lit georgette goes dark when the leave succeeds")
+	_check(chiffon_lit_leave["result"] == Rules.Result.OK and int(chiffon_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(chiffon_lit_leave["state"]).has(cell), "a lit chiffon goes dark when the leave succeeds")
+	_check(organza_lit_leave["result"] == Rules.Result.OK and int(organza_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(organza_lit_leave["state"]).has(cell), "a lit organza goes dark when the leave succeeds")
+	_check(taffeta_lit_leave["result"] == Rules.Result.OK and int(taffeta_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(taffeta_lit_leave["state"]).has(cell), "a lit taffeta goes dark when the leave succeeds")
+	_check(grosgrain_lit_leave["reason"] == "stay" and int(grosgrain_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(grosgrain_lit_leave["state"]).has(cell), "a lit grosgrain stays lit when the leave fails")
+	_check(faille_lit_leave["reason"] == "stay" and int(faille_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(faille_lit_leave["state"]).has(cell), "a lit faille goes dark when the leave fails")
+	_check(sateen_lit_leave["reason"] == "stay" and int(sateen_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(sateen_lit_leave["state"]).has(cell), "a lit sateen stays lit when the leave fails")
+	_check(poplin_lit_leave["reason"] == "stay" and int(poplin_lit_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(poplin_lit_leave["state"]).has(cell), "a lit poplin goes dark when the leave fails")
+	_check(zephyr_lit_leave["reason"] == "stay" and int(zephyr_lit_leave["state"]["player"]["x"]) == 3 and Rules.light_map(zephyr_lit_leave["state"]).has(cell), "a lit zephyr stays lit when the leave fails")
+	_check(organdy_step["result"] == Rules.Result.OK and not Rules.light_map(organdy_step["state"]).has(cell) and organdy_leave["reason"] == "stay" and Rules.light_map(organdy_leave["state"]).has(cell), "an organdy step stays dark and the failed leave lights it")
+	_check(longcloth_step["reason"] == "dark" and not Rules.light_map(longcloth_step["state"]).has(cell) and longcloth_leave["reason"] == "stay" and Rules.light_map(longcloth_leave["state"]).has(cell), "a longcloth step stays dark and the failed leave lights it")
+	_check(twill_step["result"] == Rules.Result.OK and Rules.light_map(twill_step["state"]).has(cell) and twill_leave["result"] == Rules.Result.OK and int(twill_leave["state"]["player"]["x"]) == 4 and Rules.light_map(twill_leave["state"]).has(cell), "a twill leave succeeds and the twill stays lit")
+	_check(tarlatan_step["result"] == Rules.Result.OK and int(tarlatan_step["state"]["player"]["x"]) == 3 and Rules.light_map(tarlatan_step["state"]).has(cell) and tarlatan_leave["reason"] == "stay" and not Rules.light_map(tarlatan_leave["state"]).has(cell), "a tarlatan step succeeds and lights, and the failed leave puts it dark")
+	_check(percale_step["reason"] == "dark" and not Rules.light_map(percale_step["state"]).has(cell) and percale_leave["result"] == Rules.Result.OK and int(percale_leave["state"]["player"]["x"]) == 4 and Rules.light_map(percale_leave["state"]).has(cell), "a percale step stays dark and the leaving step lights it")
+	_check(Rules.light_map(batiste_lit).has(cell) and batiste_leave["reason"] == "stay" and int(batiste_leave["state"]["player"]["x"]) == 3 and not Rules.light_map(batiste_leave["state"]).has(cell), "a batiste leave fails and the batiste goes dark")
+	_check(Rules.light_map(broad_lit).has(cell) and broad_leave["reason"] == "stay" and int(broad_leave["state"]["player"]["x"]) == 3 and Rules.light_map(broad_leave["state"]).has(cell), "a broadcloth leave fails and the broadcloth stays lit")
+	_check(cham_dark_leave["result"] == Rules.Result.OK and int(cham_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_dark_leave["state"]).has(cell), "a chambray leave succeeds and the chambray stays dark")
+	_check(cham_lit_leave["result"] == Rules.Result.OK and int(cham_lit_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(cham_lit_leave["state"]).has(cell), "a lit chambray goes dark when the leave succeeds")
+	_check(twill_dark_leave["result"] == Rules.Result.OK and int(twill_dark_leave["state"]["player"]["x"]) == 4 and not Rules.light_map(twill_dark_leave["state"]).has(cell), "a dark twill leave succeeds and the twill stays dark")
+	_check(not Rules.light_map(cambric).has(gap), "a cambric stops the light a tulle lets through")
+	_check(Rules.guard_walkable(state, cell.x, cell.y) and not Rules.guard_walkable(_tulle_swap(state, Rules.Tile.VOILE), cell.x, cell.y), "a guard can enter the tulle and cannot enter a voile")

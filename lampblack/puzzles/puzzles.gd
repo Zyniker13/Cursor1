@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Thirty-nine wings of the closed museum. Each solution is a list of actions the rules
+## Sixty-one wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -135,6 +135,50 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 224
 	elif wing == "Nainsook Wing":
 		wing_number = number - 230
+	elif wing == "Longcloth Wing":
+		wing_number = number - 236
+	elif wing == "Organdy Wing":
+		wing_number = number - 242
+	elif wing == "Tarlatan Wing":
+		wing_number = number - 248
+	elif wing == "Percale Wing":
+		wing_number = number - 254
+	elif wing == "Batiste Wing":
+		wing_number = number - 260
+	elif wing == "Broadcloth Wing":
+		wing_number = number - 266
+	elif wing == "Chambray Wing":
+		wing_number = number - 272
+	elif wing == "Seersucker Wing":
+		wing_number = number - 278
+	elif wing == "Gingham Wing":
+		wing_number = number - 284
+	elif wing == "Shirting Wing":
+		wing_number = number - 290
+	elif wing == "Zephyr Wing":
+		wing_number = number - 296
+	elif wing == "Poplin Wing":
+		wing_number = number - 302
+	elif wing == "Sateen Wing":
+		wing_number = number - 308
+	elif wing == "Faille Wing":
+		wing_number = number - 314
+	elif wing == "Grosgrain Wing":
+		wing_number = number - 320
+	elif wing == "Taffeta Wing":
+		wing_number = number - 326
+	elif wing == "Organza Wing":
+		wing_number = number - 332
+	elif wing == "Chiffon Wing":
+		wing_number = number - 338
+	elif wing == "Georgette Wing":
+		wing_number = number - 344
+	elif wing == "Ninon Wing":
+		wing_number = number - 350
+	elif wing == "Charmeuse Wing":
+		wing_number = number - 356
+	elif wing == "Tulle Wing":
+		wing_number = number - 362
 	return {
 		"number": number,
 		"wing": wing,
@@ -203,6 +247,28 @@ static func _all() -> Array:
 	puzzles.append_array(_dimity_wing())
 	puzzles.append_array(_osnaburg_wing())
 	puzzles.append_array(_nainsook_wing())
+	puzzles.append_array(_longcloth_wing())
+	puzzles.append_array(_organdy_wing())
+	puzzles.append_array(_tarlatan_wing())
+	puzzles.append_array(_percale_wing())
+	puzzles.append_array(_batiste_wing())
+	puzzles.append_array(_broadcloth_wing())
+	puzzles.append_array(_chambray_wing())
+	puzzles.append_array(_seersucker_wing())
+	puzzles.append_array(_gingham_wing())
+	puzzles.append_array(_shirting_wing())
+	puzzles.append_array(_zephyr_wing())
+	puzzles.append_array(_poplin_wing())
+	puzzles.append_array(_sateen_wing())
+	puzzles.append_array(_faille_wing())
+	puzzles.append_array(_grosgrain_wing())
+	puzzles.append_array(_taffeta_wing())
+	puzzles.append_array(_organza_wing())
+	puzzles.append_array(_chiffon_wing())
+	puzzles.append_array(_georgette_wing())
+	puzzles.append_array(_ninon_wing())
+	puzzles.append_array(_charmeuse_wing())
+	puzzles.append_array(_tulle_wing())
 	return puzzles
 
 
@@ -4547,5 +4613,2491 @@ static func _nainsook_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Nainsook Wing"
+		),
+	]
+
+static func _longcloth_wing() -> Array:
+	return [
+		_puzzle(
+			237,
+			"The Dark Longcloth",
+			"This room is about the rule that the longcloth starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G|.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Longcloth Wing"
+		),
+		_puzzle(
+			238,
+			"The Hidden Longcloth",
+			"This room is about the rule that the guard does not see a lit tile through the dark longcloth.",
+			PackedStringArray([
+				"#########",
+				"#G|.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..|....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Longcloth Wing"
+		),
+		_puzzle(
+			239,
+			"The Passed Warp",
+			"This room is about the rule that a second lamp's light passes through the dark longcloth.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G|.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Longcloth Wing"
+		),
+		_puzzle(
+			240,
+			"The Open Longcloth",
+			"This room is about the rule that a guard can enter the dark longcloth.",
+			PackedStringArray([
+				"##########",
+				"#G|.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Longcloth Wing"
+		),
+		_puzzle(
+			241,
+			"The Held Step",
+			"This room is about the rule that the early step onto the dark longcloth fails and the longcloth stays dark.",
+			PackedStringArray([
+				"#########",
+				"#G|.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Longcloth Wing"
+		),
+		_puzzle(
+			242,
+			"The Last Longcloth",
+			"This room is about the rule that the leaving step fails and the longcloth lights.",
+			PackedStringArray([
+				"#########",
+				"#G|.....#",
+				"#..#....#",
+				"#.|GS...#",
+				"#X......#",
+				"#.|.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Longcloth Wing"
+		),
+	]
+
+static func _organdy_wing() -> Array:
+	return [
+		_puzzle(
+			243,
+			"The Dark Organdy",
+			"This room is about the rule that the organdy starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G!.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organdy Wing"
+		),
+		_puzzle(
+			244,
+			"The Hidden Organdy",
+			"This room is about the rule that the guard does not see a lit tile through the dark organdy.",
+			PackedStringArray([
+				"#########",
+				"#G!.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..!....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Organdy Wing"
+		),
+		_puzzle(
+			245,
+			"The Passed Sheer",
+			"This room is about the rule that a second lamp's light passes through the dark organdy.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G!.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organdy Wing"
+		),
+		_puzzle(
+			246,
+			"The Open Organdy",
+			"This room is about the rule that a guard can enter the dark organdy.",
+			PackedStringArray([
+				"##########",
+				"#G!.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organdy Wing"
+		),
+		_puzzle(
+			247,
+			"The Crisp Step",
+			"This room is about the rule that the early step onto the dark organdy succeeds and the organdy stays dark.",
+			PackedStringArray([
+				"#########",
+				"#G!.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organdy Wing"
+		),
+		_puzzle(
+			248,
+			"The Last Organdy",
+			"This room is about the rule that the leaving step fails and the organdy lights.",
+			PackedStringArray([
+				"#########",
+				"#G!.....#",
+				"#..#....#",
+				"#.!GS...#",
+				"#X......#",
+				"#.!.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organdy Wing"
+		),
+	]
+
+static func _tarlatan_wing() -> Array:
+	return [
+		_puzzle(
+			249,
+			"The Dark Tarlatan",
+			"This room is about the rule that the tarlatan starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G$.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Tarlatan Wing"
+		),
+		_puzzle(
+			250,
+			"The Hidden Tarlatan",
+			"This room is about the rule that the guard does not see a lit tile through the dark tarlatan.",
+			PackedStringArray([
+				"#########",
+				"#G$.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..$....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Tarlatan Wing"
+		),
+		_puzzle(
+			251,
+			"The Passed Starch",
+			"This room is about the rule that a second lamp's light passes through the dark tarlatan.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G$.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Tarlatan Wing"
+		),
+		_puzzle(
+			252,
+			"The Open Tarlatan",
+			"This room is about the rule that a guard can enter the dark tarlatan.",
+			PackedStringArray([
+				"##########",
+				"#G$.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Tarlatan Wing"
+		),
+		_puzzle(
+			253,
+			"The Stiff Step",
+			"This room is about the rule that the early step onto the dark tarlatan succeeds and the tarlatan lights.",
+			PackedStringArray([
+				"#########",
+				"#G$.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Tarlatan Wing"
+		),
+		_puzzle(
+			254,
+			"The Last Tarlatan",
+			"This room is about the rule that the leaving step fails and the tarlatan goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G$.....#",
+				"#..#....#",
+				"#.$GS...#",
+				"#X......#",
+				"#.$.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Tarlatan Wing"
+		),
+	]
+
+static func _percale_wing() -> Array:
+	return [
+		_puzzle(
+			255,
+			"The Dark Percale",
+			"This room is about the rule that the percale starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G?.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
+		),
+		_puzzle(
+			256,
+			"The Hidden Percale",
+			"This room is about the rule that the guard does not see a lit tile through the dark percale.",
+			PackedStringArray([
+				"#########",
+				"#G?.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..?....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
+		),
+		_puzzle(
+			257,
+			"The Passed Sheen",
+			"This room is about the rule that a second lamp's light passes through the dark percale.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G?.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
+		),
+		_puzzle(
+			258,
+			"The Open Percale",
+			"This room is about the rule that a guard can enter the dark percale.",
+			PackedStringArray([
+				"##########",
+				"#G?.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
+		),
+		_puzzle(
+			259,
+			"The Refused Step",
+			"This room is about the rule that the early step onto the dark percale fails and the percale stays dark.",
+			PackedStringArray([
+				"#########",
+				"#G?.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
+		),
+		_puzzle(
+			260,
+			"The Last Percale",
+			"This room is about the rule that the leaving step succeeds and the percale lights.",
+			PackedStringArray([
+				"#########",
+				"#G?.....#",
+				"#..#....#",
+				"#.?GS...#",
+				"#X......#",
+				"#.?.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Percale Wing"
+		),
+	]
+
+static func _batiste_wing() -> Array:
+	return [
+		_puzzle(
+			261,
+			"The Dark Batiste",
+			"This room is about the rule that the batiste starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G`.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
+		),
+		_puzzle(
+			262,
+			"The Hidden Batiste",
+			"This room is about the rule that the guard does not see a lit tile through the dark batiste.",
+			PackedStringArray([
+				"#########",
+				"#G`.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..`....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
+		),
+		_puzzle(
+			263,
+			"The Passed Gloss",
+			"This room is about the rule that a second lamp's light passes through the dark batiste.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G`.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
+		),
+		_puzzle(
+			264,
+			"The Open Batiste",
+			"This room is about the rule that a guard can enter the dark batiste.",
+			PackedStringArray([
+				"##########",
+				"#G`.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
+		),
+		_puzzle(
+			265,
+			"The Flash Step",
+			"This room is about the rule that the early step onto the dark batiste fails and the batiste lights.",
+			PackedStringArray([
+				"#########",
+				"#G`.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
+		),
+		_puzzle(
+			266,
+			"The Last Batiste",
+			"This room is about the rule that the leaving step fails and the batiste goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G`.....#",
+				"#..#....#",
+				"#.`GS...#",
+				"#X......#",
+				"#.`.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Batiste Wing"
+		),
+	]
+
+static func _broadcloth_wing() -> Array:
+	return [
+		_puzzle(
+			267,
+			"The Dark Broadcloth",
+			"This room is about the rule that the broadcloth starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G>.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Broadcloth Wing"
+		),
+		_puzzle(
+			268,
+			"The Hidden Broadcloth",
+			"This room is about the rule that the guard does not see a lit tile through the dark broadcloth.",
+			PackedStringArray([
+				"#########",
+				"#G>.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..>....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Broadcloth Wing"
+		),
+		_puzzle(
+			269,
+			"The Passed Grain",
+			"This room is about the rule that a second lamp's light passes through the dark broadcloth.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G>.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Broadcloth Wing"
+		),
+		_puzzle(
+			270,
+			"The Open Broadcloth",
+			"This room is about the rule that a guard can enter the dark broadcloth.",
+			PackedStringArray([
+				"##########",
+				"#G>.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Broadcloth Wing"
+		),
+		_puzzle(
+			271,
+			"The Firm Step",
+			"This room is about the rule that the early step onto the dark broadcloth fails and the broadcloth lights.",
+			PackedStringArray([
+				"#########",
+				"#G>.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Broadcloth Wing"
+		),
+		_puzzle(
+			272,
+			"The Last Broadcloth",
+			"This room is about the rule that the leaving step fails and the broadcloth lights.",
+			PackedStringArray([
+				"#########",
+				"#G>.....#",
+				"#..#....#",
+				"#.>GS...#",
+				"#X......#",
+				"#.>.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Broadcloth Wing"
+		),
+	]
+
+static func _chambray_wing() -> Array:
+	return [
+		_puzzle(
+			273,
+			"The Dark Chambray",
+			"This room is about the rule that the chambray starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G<.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chambray Wing"
+		),
+		_puzzle(
+			274,
+			"The Hidden Chambray",
+			"This room is about the rule that the guard does not see a lit tile through the dark chambray.",
+			PackedStringArray([
+				"#########",
+				"#G<.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..<....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Chambray Wing"
+		),
+		_puzzle(
+			275,
+			"The Passed Check",
+			"This room is about the rule that a second lamp's light passes through the dark chambray.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G<.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chambray Wing"
+		),
+		_puzzle(
+			276,
+			"The Open Chambray",
+			"This room is about the rule that a guard can enter the dark chambray.",
+			PackedStringArray([
+				"##########",
+				"#G<.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chambray Wing"
+		),
+		_puzzle(
+			277,
+			"The Crossed Step",
+			"This room is about the rule that the early step onto the dark chambray fails and the chambray lights.",
+			PackedStringArray([
+				"#########",
+				"#G<.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chambray Wing"
+		),
+		_puzzle(
+			278,
+			"The Last Chambray",
+			"This room is about the rule that the leaving step succeeds and the chambray goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G<.....#",
+				"#..#....#",
+				"#.<GS...#",
+				"#X......#",
+				"#.<.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chambray Wing"
+		),
+	]
+
+static func _seersucker_wing() -> Array:
+	return [
+		_puzzle(
+			279,
+			"The Dark Seersucker",
+			"This room is about the rule that the seersucker starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G/.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
+		),
+		_puzzle(
+			280,
+			"The Hidden Seersucker",
+			"This room is about the rule that the guard does not see a lit tile through the dark seersucker.",
+			PackedStringArray([
+				"#########",
+				"#G/.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#../....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
+		),
+		_puzzle(
+			281,
+			"The Passed Pucker",
+			"This room is about the rule that a second lamp's light passes through the dark seersucker.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G/.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
+		),
+		_puzzle(
+			282,
+			"The Open Seersucker",
+			"This room is about the rule that a guard can enter the dark seersucker.",
+			PackedStringArray([
+				"##########",
+				"#G/.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
+		),
+		_puzzle(
+			283,
+			"The Puckered Step",
+			"This room is about the rule that the early step onto the dark seersucker fails and the seersucker lights.",
+			PackedStringArray([
+				"#########",
+				"#G/.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
+		),
+		_puzzle(
+			284,
+			"The Last Seersucker",
+			"This room is about the rule that the leaving step succeeds and the seersucker lights.",
+			PackedStringArray([
+				"#########",
+				"#G/.....#",
+				"#..#....#",
+				"#./GS...#",
+				"#X......#",
+				"#./.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Seersucker Wing"
+		),
+	]
+
+static func _gingham_wing() -> Array:
+	return [
+		_puzzle(
+			285,
+			"The Dark Gingham",
+			"This room is about the rule that the gingham starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G{.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
+		),
+		_puzzle(
+			286,
+			"The Hidden Gingham",
+			"This room is about the rule that the guard does not see a lit tile through the dark gingham.",
+			PackedStringArray([
+				"#########",
+				"#G{.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..{....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
+		),
+		_puzzle(
+			287,
+			"The Passed Square",
+			"This room is about the rule that a second lamp's light passes through the dark gingham.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G{.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
+		),
+		_puzzle(
+			288,
+			"The Open Gingham",
+			"This room is about the rule that a guard can enter the dark gingham.",
+			PackedStringArray([
+				"##########",
+				"#G{.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
+		),
+		_puzzle(
+			289,
+			"The Checked Step",
+			"This room is about the rule that the early step onto the dark gingham succeeds and the gingham stays dark.",
+			PackedStringArray([
+				"#########",
+				"#G{.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
+		),
+		_puzzle(
+			290,
+			"The Last Gingham",
+			"This room is about the rule that the leaving step succeeds and the gingham lights.",
+			PackedStringArray([
+				"#########",
+				"#G{.....#",
+				"#..#....#",
+				"#.{GS...#",
+				"#X......#",
+				"#.{.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Gingham Wing"
+		),
+	]
+
+static func _shirting_wing() -> Array:
+	return [
+		_puzzle(
+			291,
+			"The Dark Shirting",
+			"This room is about the rule that the shirting starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G}.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Shirting Wing"
+		),
+		_puzzle(
+			292,
+			"The Hidden Shirting",
+			"This room is about the rule that the guard does not see a lit tile through the dark shirting.",
+			PackedStringArray([
+				"#########",
+				"#G}.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..}....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Shirting Wing"
+		),
+		_puzzle(
+			293,
+			"The Passed Selvage",
+			"This room is about the rule that a second lamp's light passes through the dark shirting.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G}.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Shirting Wing"
+		),
+		_puzzle(
+			294,
+			"The Open Shirting",
+			"This room is about the rule that a guard can enter the dark shirting.",
+			PackedStringArray([
+				"##########",
+				"#G}.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Shirting Wing"
+		),
+		_puzzle(
+			295,
+			"The Woven Step",
+			"This room is about the rule that the early step onto the dark shirting succeeds and the shirting lights.",
+			PackedStringArray([
+				"#########",
+				"#G}.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Shirting Wing"
+		),
+		_puzzle(
+			296,
+			"The Last Shirting",
+			"This room is about the rule that the leaving step succeeds and the shirting lights.",
+			PackedStringArray([
+				"#########",
+				"#G}.....#",
+				"#..#....#",
+				"#.}GS...#",
+				"#X......#",
+				"#.}.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Shirting Wing"
+		),
+	]
+
+static func _zephyr_wing() -> Array:
+	return [
+		_puzzle(
+			297,
+			"The Dark Zephyr",
+			"This room is about the rule that the zephyr starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G[.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
+		),
+		_puzzle(
+			298,
+			"The Hidden Zephyr",
+			"This room is about the rule that the guard does not see a lit tile through the dark zephyr.",
+			PackedStringArray([
+				"#########",
+				"#G[.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..[....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
+		),
+		_puzzle(
+			299,
+			"The Passed Breeze",
+			"This room is about the rule that a second lamp's light passes through the dark zephyr.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G[.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
+		),
+		_puzzle(
+			300,
+			"The Open Zephyr",
+			"This room is about the rule that a guard can enter the dark zephyr.",
+			PackedStringArray([
+				"##########",
+				"#G[.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
+		),
+		_puzzle(
+			301,
+			"The Airy Step",
+			"This room is about the rule that the early step onto the dark zephyr succeeds and the zephyr lights.",
+			PackedStringArray([
+				"#########",
+				"#G[.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
+		),
+		_puzzle(
+			302,
+			"The Last Zephyr",
+			"This room is about the rule that the leaving step fails and the zephyr lights.",
+			PackedStringArray([
+				"#########",
+				"#G[.....#",
+				"#..#....#",
+				"#.[GS...#",
+				"#X......#",
+				"#.[.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Zephyr Wing"
+		),
+	]
+
+static func _poplin_wing() -> Array:
+	return [
+		_puzzle(
+			303,
+			"The Dark Poplin",
+			"This room is about the rule that the poplin starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G].....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Poplin Wing"
+		),
+		_puzzle(
+			304,
+			"The Hidden Poplin",
+			"This room is about the rule that the guard does not see a lit tile through the dark poplin.",
+			PackedStringArray([
+				"#########",
+				"#G].....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..]....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Poplin Wing"
+		),
+		_puzzle(
+			305,
+			"The Passed Rib",
+			"This room is about the rule that a second lamp's light passes through the dark poplin.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G].....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Poplin Wing"
+		),
+		_puzzle(
+			306,
+			"The Open Poplin",
+			"This room is about the rule that a guard can enter the dark poplin.",
+			PackedStringArray([
+				"##########",
+				"#G].....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Poplin Wing"
+		),
+		_puzzle(
+			307,
+			"The Ribbed Step",
+			"This room is about the rule that the early step onto the dark poplin succeeds and the poplin lights.",
+			PackedStringArray([
+				"#########",
+				"#G].....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Poplin Wing"
+		),
+		_puzzle(
+			308,
+			"The Last Poplin",
+			"This room is about the rule that the leaving step fails, a dark poplin lights, and a lit poplin goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G].....#",
+				"#..#....#",
+				"#.]GS...#",
+				"#X......#",
+				"#.].....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Poplin Wing"
+		),
+	]
+
+static func _sateen_wing() -> Array:
+	return [
+		_puzzle(
+			309,
+			"The Dark Sateen",
+			"This room is about the rule that the sateen starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G:.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Sateen Wing"
+		),
+		_puzzle(
+			310,
+			"The Hidden Sateen",
+			"This room is about the rule that the guard does not see a lit tile through the dark sateen.",
+			PackedStringArray([
+				"#########",
+				"#G:.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..:....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Sateen Wing"
+		),
+		_puzzle(
+			311,
+			"The Passed Luster",
+			"This room is about the rule that a second lamp's light passes through the dark sateen.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G:.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Sateen Wing"
+		),
+		_puzzle(
+			312,
+			"The Open Sateen",
+			"This room is about the rule that a guard can enter the dark sateen.",
+			PackedStringArray([
+				"##########",
+				"#G:.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Sateen Wing"
+		),
+		_puzzle(
+			313,
+			"The Lustrous Step",
+			"This room is about the rule that the early step onto the dark sateen succeeds and the sateen lights.",
+			PackedStringArray([
+				"#########",
+				"#G:.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Sateen Wing"
+		),
+		_puzzle(
+			314,
+			"The Last Sateen",
+			"This room is about the rule that the leaving step fails, a dark sateen stays dark, and a lit sateen stays lit.",
+			PackedStringArray([
+				"#########",
+				"#G:.....#",
+				"#..#....#",
+				"#.:GS...#",
+				"#X......#",
+				"#.:.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Sateen Wing"
+		),
+	]
+
+static func _faille_wing() -> Array:
+	return [
+		_puzzle(
+			315,
+			"The Dark Faille",
+			"This room is about the rule that the faille starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G_.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
+		),
+		_puzzle(
+			316,
+			"The Hidden Faille",
+			"This room is about the rule that the guard does not see a lit tile through the dark faille.",
+			PackedStringArray([
+				"#########",
+				"#G_.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#.._....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
+		),
+		_puzzle(
+			317,
+			"The Passed Ridge",
+			"This room is about the rule that a second lamp's light passes through the dark faille.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G_.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
+		),
+		_puzzle(
+			318,
+			"The Open Faille",
+			"This room is about the rule that a guard can enter the dark faille.",
+			PackedStringArray([
+				"##########",
+				"#G_.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
+		),
+		_puzzle(
+			319,
+			"The Ridged Step",
+			"This room is about the rule that the early step onto the dark faille succeeds and the faille lights.",
+			PackedStringArray([
+				"#########",
+				"#G_.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
+		),
+		_puzzle(
+			320,
+			"The Last Faille",
+			"This room is about the rule that the leaving step fails, a dark faille stays dark, and a lit faille goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G_.....#",
+				"#..#....#",
+				"#._GS...#",
+				"#X......#",
+				"#._.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Faille Wing"
+		),
+	]
+
+static func _grosgrain_wing() -> Array:
+	return [
+		_puzzle(
+			321,
+			"The Dark Grosgrain",
+			"This room is about the rule that the grosgrain starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G-.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
+		),
+		_puzzle(
+			322,
+			"The Hidden Grosgrain",
+			"This room is about the rule that the guard does not see a lit tile through the dark grosgrain.",
+			PackedStringArray([
+				"#########",
+				"#G-.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..-....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
+		),
+		_puzzle(
+			323,
+			"The Passed Ribbon",
+			"This room is about the rule that a second lamp's light passes through the dark grosgrain.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G-.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
+		),
+		_puzzle(
+			324,
+			"The Open Grosgrain",
+			"This room is about the rule that a guard can enter the dark grosgrain.",
+			PackedStringArray([
+				"##########",
+				"#G-.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
+		),
+		_puzzle(
+			325,
+			"The Ribboned Step",
+			"This room is about the rule that the early step onto the dark grosgrain succeeds and the grosgrain lights.",
+			PackedStringArray([
+				"#########",
+				"#G-.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
+		),
+		_puzzle(
+			326,
+			"The Last Grosgrain",
+			"This room is about the rule that the leaving step fails, a dark grosgrain lights, and a lit grosgrain stays lit.",
+			PackedStringArray([
+				"#########",
+				"#G-.....#",
+				"#..#....#",
+				"#.-GS...#",
+				"#X......#",
+				"#.-.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Grosgrain Wing"
+		),
+	]
+
+static func _taffeta_wing() -> Array:
+	return [
+		_puzzle(
+			327,
+			"The Dark Taffeta",
+			"This room is about the rule that the taffeta starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G(.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Taffeta Wing"
+		),
+		_puzzle(
+			328,
+			"The Hidden Taffeta",
+			"This room is about the rule that the guard does not see a lit tile through the dark taffeta.",
+			PackedStringArray([
+				"#########",
+				"#G(.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..(....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Taffeta Wing"
+		),
+		_puzzle(
+			329,
+			"The Passed Rustle",
+			"This room is about the rule that a second lamp's light passes through the dark taffeta.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G(.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Taffeta Wing"
+		),
+		_puzzle(
+			330,
+			"The Open Taffeta",
+			"This room is about the rule that a guard can enter the dark taffeta.",
+			PackedStringArray([
+				"##########",
+				"#G(.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Taffeta Wing"
+		),
+		_puzzle(
+			331,
+			"The Rustling Step",
+			"This room is about the rule that the early step onto the dark taffeta succeeds and the taffeta lights.",
+			PackedStringArray([
+				"#########",
+				"#G(.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Taffeta Wing"
+		),
+		_puzzle(
+			332,
+			"The Last Taffeta",
+			"This room is about the rule that the leaving step succeeds, a dark taffeta lights, and a lit taffeta goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G(.....#",
+				"#..#....#",
+				"#.(GS...#",
+				"#X......#",
+				"#.(.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Taffeta Wing"
+		),
+	]
+
+static func _organza_wing() -> Array:
+	return [
+		_puzzle(
+			333,
+			"The Dark Organza",
+			"This room is about the rule that the organza starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G).....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
+		),
+		_puzzle(
+			334,
+			"The Hidden Organza",
+			"This room is about the rule that the guard does not see a lit tile through the dark organza.",
+			PackedStringArray([
+				"#########",
+				"#G).....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..)....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
+		),
+		_puzzle(
+			335,
+			"The Passed Gossamer",
+			"This room is about the rule that a second lamp's light passes through the dark organza.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G).....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
+		),
+		_puzzle(
+			336,
+			"The Open Organza",
+			"This room is about the rule that a guard can enter the dark organza.",
+			PackedStringArray([
+				"##########",
+				"#G).....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
+		),
+		_puzzle(
+			337,
+			"The Gossamer Step",
+			"This room is about the rule that the early step onto the dark organza succeeds and the organza lights.",
+			PackedStringArray([
+				"#########",
+				"#G).....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
+		),
+		_puzzle(
+			338,
+			"The Last Organza",
+			"This room is about the rule that the leaving step succeeds, a dark organza stays dark, and a lit organza goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G).....#",
+				"#..#....#",
+				"#.)GS...#",
+				"#X......#",
+				"#.).....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Organza Wing"
+		),
+	]
+
+static func _chiffon_wing() -> Array:
+	return [
+		_puzzle(
+			339,
+			"The Dark Chiffon",
+			"This room is about the rule that the chiffon starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G'.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
+		),
+		_puzzle(
+			340,
+			"The Hidden Chiffon",
+			"This room is about the rule that the guard does not see a lit tile through the dark chiffon.",
+			PackedStringArray([
+				"#########",
+				"#G'.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..'....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
+		),
+		_puzzle(
+			341,
+			"The Passed Float",
+			"This room is about the rule that a second lamp's light passes through the dark chiffon.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G'.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
+		),
+		_puzzle(
+			342,
+			"The Open Chiffon",
+			"This room is about the rule that a guard can enter the dark chiffon.",
+			PackedStringArray([
+				"##########",
+				"#G'.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
+		),
+		_puzzle(
+			343,
+			"The Floating Step",
+			"This room is about the rule that the early step onto the dark chiffon succeeds and the chiffon stays dark.",
+			PackedStringArray([
+				"#########",
+				"#G'.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
+		),
+		_puzzle(
+			344,
+			"The Last Chiffon",
+			"This room is about the rule that the leaving step succeeds, a dark chiffon lights, and a lit chiffon goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G'.....#",
+				"#..#....#",
+				"#.'GS...#",
+				"#X......#",
+				"#.'.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Chiffon Wing"
+		),
+	]
+
+static func _georgette_wing() -> Array:
+	return [
+		_puzzle(
+			345,
+			"The Dark Georgette",
+			"This room is about the rule that the georgette starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gq.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
+		),
+		_puzzle(
+			346,
+			"The Hidden Georgette",
+			"This room is about the rule that the guard does not see a lit tile through the dark georgette.",
+			PackedStringArray([
+				"#########",
+				"#Gq.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..q....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
+		),
+		_puzzle(
+			347,
+			"The Passed Crinkle",
+			"This room is about the rule that a second lamp's light passes through the dark georgette.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gq.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
+		),
+		_puzzle(
+			348,
+			"The Open Georgette",
+			"This room is about the rule that a guard can enter the dark georgette.",
+			PackedStringArray([
+				"##########",
+				"#Gq.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
+		),
+		_puzzle(
+			349,
+			"The Crinkled Step",
+			"This room is about the rule that the early step onto the dark georgette succeeds and the georgette lights.",
+			PackedStringArray([
+				"#########",
+				"#Gq.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
+		),
+		_puzzle(
+			350,
+			"The Last Georgette",
+			"This room is about the rule that the leaving step succeeds, a dark georgette stays dark, and a lit georgette goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gq.....#",
+				"#..#....#",
+				"#.qGS...#",
+				"#X......#",
+				"#.q.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Georgette Wing"
+		),
+	]
+
+static func _ninon_wing() -> Array:
+	return [
+		_puzzle(
+			351,
+			"The Dark Ninon",
+			"This room is about the rule that the ninon starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gj.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Ninon Wing"
+		),
+		_puzzle(
+			352,
+			"The Hidden Ninon",
+			"This room is about the rule that the guard does not see a lit tile through the dark ninon.",
+			PackedStringArray([
+				"#########",
+				"#Gj.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..j....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Ninon Wing"
+		),
+		_puzzle(
+			353,
+			"The Passed Web",
+			"This room is about the rule that a second lamp's light passes through the dark ninon.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gj.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Ninon Wing"
+		),
+		_puzzle(
+			354,
+			"The Open Ninon",
+			"This room is about the rule that a guard can enter the dark ninon.",
+			PackedStringArray([
+				"##########",
+				"#Gj.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Ninon Wing"
+		),
+		_puzzle(
+			355,
+			"The Webbed Step",
+			"This room is about the rule that the early step onto the dark ninon succeeds and the ninon stays dark.",
+			PackedStringArray([
+				"#########",
+				"#Gj.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Ninon Wing"
+		),
+		_puzzle(
+			356,
+			"The Last Ninon",
+			"This room is about the rule that the leaving step succeeds, a dark ninon lights, and a lit ninon goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gj.....#",
+				"#..#....#",
+				"#.jGS...#",
+				"#X......#",
+				"#.j.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Ninon Wing"
+		),
+	]
+
+static func _charmeuse_wing() -> Array:
+	return [
+		_puzzle(
+			357,
+			"The Dark Charmeuse",
+			"This room is about the rule that the charmeuse starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gk.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Charmeuse Wing"
+		),
+		_puzzle(
+			358,
+			"The Hidden Charmeuse",
+			"This room is about the rule that the guard does not see a lit tile through the dark charmeuse.",
+			PackedStringArray([
+				"#########",
+				"#Gk.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..k....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Charmeuse Wing"
+		),
+		_puzzle(
+			359,
+			"The Passed Drape",
+			"This room is about the rule that a second lamp's light passes through the dark charmeuse.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gk.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Charmeuse Wing"
+		),
+		_puzzle(
+			360,
+			"The Open Charmeuse",
+			"This room is about the rule that a guard can enter the dark charmeuse.",
+			PackedStringArray([
+				"##########",
+				"#Gk.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Charmeuse Wing"
+		),
+		_puzzle(
+			361,
+			"The Draped Step",
+			"This room is about the rule that the early step onto the dark charmeuse succeeds and the charmeuse lights.",
+			PackedStringArray([
+				"#########",
+				"#Gk.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Charmeuse Wing"
+		),
+		_puzzle(
+			362,
+			"The Last Charmeuse",
+			"This room is about the rule that the leaving step succeeds, a dark charmeuse stays dark, and a lit charmeuse goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gk.....#",
+				"#..#....#",
+				"#.kGS...#",
+				"#X......#",
+				"#.k.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Charmeuse Wing"
+		),
+	]
+
+static func _tulle_wing() -> Array:
+	return [
+		_puzzle(
+			363,
+			"The Dark Tulle",
+			"This room is about the rule that the tulle starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gv.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Tulle Wing"
+		),
+		_puzzle(
+			364,
+			"The Hidden Tulle",
+			"This room is about the rule that the guard does not see a lit tile through the dark tulle.",
+			PackedStringArray([
+				"#########",
+				"#Gv.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..v....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Tulle Wing"
+		),
+		_puzzle(
+			365,
+			"The Passed Net",
+			"This room is about the rule that a second lamp's light passes through the dark tulle.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gv.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Tulle Wing"
+		),
+		_puzzle(
+			366,
+			"The Open Tulle",
+			"This room is about the rule that a guard can enter the dark tulle.",
+			PackedStringArray([
+				"##########",
+				"#Gv.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Tulle Wing"
+		),
+		_puzzle(
+			367,
+			"The Netted Step",
+			"This room is about the rule that the early step onto the dark tulle succeeds and the tulle stays dark.",
+			PackedStringArray([
+				"#########",
+				"#Gv.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Tulle Wing"
+		),
+		_puzzle(
+			368,
+			"The Last Tulle",
+			"This room is about the rule that the leaving step succeeds, a dark tulle lights, and a lit tulle goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gv.....#",
+				"#..#....#",
+				"#.vGS...#",
+				"#X......#",
+				"#.v.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Tulle Wing"
 		),
 	]

@@ -61,6 +61,28 @@ extends RefCounted
 ## A dimity does not stop the flood. The dimity itself starts dark.
 ## An osnaburg does not stop the flood. The osnaburg itself starts dark, and the step leaves it dark.
 ## A nainsook does not stop the flood. The nainsook itself starts dark, and the failed step leaves it dark.
+## A longcloth does not stop the flood. The longcloth itself starts dark, and the failed step leaves it dark.
+## An organdy does not stop the flood. The organdy itself starts dark, and the step leaves it dark.
+## A tarlatan does not stop the flood. The tarlatan itself starts dark, and the step lights it.
+## A percale does not stop the flood. The percale itself starts dark, and the failed step leaves it dark.
+## A batiste does not stop the flood. The batiste itself starts dark, and the failed step lights it.
+## A broadcloth does not stop the flood. The broadcloth itself starts dark, and the failed step lights it.
+## A chambray does not stop the flood. The chambray itself starts dark, and the failed step lights it.
+## A seersucker does not stop the flood. The seersucker itself starts dark, and the failed step lights it.
+## A gingham does not stop the flood. The gingham itself starts dark, and the step leaves it dark.
+## A shirting does not stop the flood. The shirting itself starts dark, and the step lights it.
+## A zephyr does not stop the flood. The zephyr itself starts dark, and the step lights it.
+## A poplin does not stop the flood. The poplin itself starts dark, and the step lights it.
+## A sateen does not stop the flood. The sateen itself starts dark, and the step lights it.
+## A faille does not stop the flood. The faille itself starts dark, and the step lights it.
+## A grosgrain does not stop the flood. The grosgrain itself starts dark, and the step lights it.
+## A taffeta does not stop the flood. The taffeta itself starts dark, and the step lights it.
+## An organza does not stop the flood. The organza itself starts dark, and the step lights it.
+## A chiffon does not stop the flood. The chiffon itself starts dark, and the step leaves it dark.
+## A georgette does not stop the flood. The georgette itself starts dark, and the step lights it.
+## A ninon does not stop the flood. The ninon itself starts dark, and the step leaves it dark.
+## A charmeuse does not stop the flood. The charmeuse itself starts dark, and the step lights it.
+## A tulle does not stop the flood. The tulle itself starts dark, and the step leaves it dark.
 ## A jean does not stop the flood. The jean itself starts dark.
 ##
 ## Movement
@@ -185,6 +207,340 @@ extends RefCounted
 ## jean lights and the leaving step fails. A twill leaves and stays lit. A
 ## duck's leave succeeds and the duck stays dark.
 ##
+## A longcloth is floor. It starts dark. The early step onto it fails, and the
+## longcloth stays dark. The leaving step fails, and the cloth lights under
+## the player who stays. A twill already lights on the step, the leaving step
+## succeeds, and the cloth stays lit, so that pair is not this cloth. An
+## osnaburg step succeeds and stays dark, and its leave goes dark. A nainsook
+## leave succeeds and goes dark. A dimity lights on the step and goes dark on
+## the leave. A huck misses the step and the leave fails. A linsey's leave
+## fails on the dark cloth. A jean lights and the leave fails, so it stays lit.
+##
+## An organdy is floor. It starts dark. The early step onto it succeeds, and the
+## organdy stays dark. The leaving step fails, and the cloth lights under the
+## player who stays. A longcloth misses that step: the step fails and the
+## longcloth stays dark. A twill misses it too: the step lights the twill, and
+## the leave succeeds while the twill stays lit. An osnaburg step succeeds and
+## stays dark, and its leave goes dark. A nainsook step fails and its leave
+## goes dark. A dimity lights on the step and goes dark on the leave. A huck
+## misses the step and the leave fails. A linsey's leave fails on the dark cloth.
+## A jean lights and the leave fails, so it stays lit.
+##
+## A tarlatan is floor. It starts dark. The early step onto it succeeds, and the
+## tarlatan lights. The leaving step fails, and the cloth goes dark under the
+## player who stays. An organdy misses that step: the step succeeds and the
+## organdy stays dark, and its failed leave lights the cloth. A longcloth misses
+## the step: the step fails and the longcloth stays dark, and its failed leave
+## lights the cloth. A twill misses the leave: the step lights the twill, and the
+## leave succeeds while the twill stays lit. A jean lights and the leave fails,
+## so it stays lit.
+##
+## A percale is floor. It starts dark. The early step onto it fails, and the
+## percale stays dark. The leaving step succeeds, and the cloth lights as the
+## player leaves. An organdy misses that step: the step succeeds and the organdy
+## stays dark, and the failed leave lights the cloth under the player who stays.
+## A longcloth misses the leave: the step fails and the longcloth stays dark, and
+## the failed leave lights the cloth under the player who stays. A twill misses
+## it: the step lights the twill, and the leave succeeds while the twill stays lit.
+##
+## A batiste is floor. It starts dark. The early step onto it fails, and the
+## batiste lights. The leaving step fails, and the cloth goes dark under the
+## player who stays. An organdy misses that step: the step succeeds and the
+## organdy stays dark, and the failed leave lights the cloth under the player
+## who stays. A longcloth misses it: the step fails and the longcloth stays
+## dark, and the failed leave lights the cloth under the player who stays. A
+## twill misses it: the step lights the twill, and the leave succeeds while the
+## twill stays lit. A tarlatan misses the step: the step succeeds and the
+## tarlatan lights, and the failed leave puts it dark.
+##
+## A broadcloth is floor. It starts dark. The early step onto it fails, and the
+## broadcloth lights. The leaving step fails, and the cloth lights under the
+## player who stays. An organdy misses that step: the step succeeds and the
+## organdy stays dark, and the failed leave lights the cloth. A longcloth misses
+## the step: the step fails and the longcloth stays dark, and the failed leave
+## lights the cloth. A twill misses it: the step lights the twill, and the leave
+## succeeds while the twill stays lit. A tarlatan misses the step: the step
+## succeeds and the tarlatan lights, and the failed leave puts it dark. A percale
+## misses it: the step fails and the percale stays dark, and the leaving step
+## succeeds and the cloth lights. A batiste misses the leave: the failed step
+## lights it, and the failed leave puts it dark.
+##
+## A chambray is floor. It starts dark. The early step onto it fails, and the
+## chambray lights. The leaving step succeeds, and the cloth goes dark. An
+## organdy misses that step: the step succeeds and the organdy stays dark, and
+## the failed leave lights the cloth. A longcloth misses the step: the step fails
+## and the longcloth stays dark, and the failed leave lights the cloth. A twill
+## misses it: the step lights the twill, and the leave succeeds while the twill
+## stays lit. A tarlatan misses the step: the step succeeds and the tarlatan
+## lights, and the failed leave puts it dark. A percale misses it: the step fails
+## and the percale stays dark, and the leaving step succeeds and the cloth lights.
+## A batiste misses the leave: the failed step lights it, and the failed leave
+## puts it dark under the player who stays. A broadcloth misses the leave: the
+## failed step lights it, and the failed leave lights it under the player who stays.
+##
+## A seersucker is floor. It starts dark. The early step onto it fails, and the
+## seersucker lights. The leaving step succeeds, and the cloth lights. An organdy
+## misses that step: the step succeeds and the organdy stays dark, and the failed
+## leave lights the cloth. A longcloth misses the step: the step fails and the
+## longcloth stays dark, and the failed leave lights the cloth. A twill misses it:
+## the step lights the twill and the player moves, and a dark twill stays dark
+## when the leave succeeds. A tarlatan misses the step: the step succeeds and the
+## tarlatan lights, and the failed leave puts it dark. A percale misses the step:
+## the step fails and the percale stays dark, and the leaving step succeeds and
+## the cloth lights. A batiste misses the leave: the failed step lights it, and
+## the failed leave puts it dark under the player who stays. A broadcloth misses
+## the leave: the failed step lights it, and the failed leave lights it under the
+## player who stays. A chambray misses the leave: the failed step lights it, and
+## the leaving step succeeds and the cloth goes dark.
+##
+## A gingham is floor. It starts dark. The early step onto it succeeds, and the
+## gingham stays dark. The leaving step succeeds, and the cloth lights. An organdy
+## matches that step and misses the leave: the failed leave lights the cloth under
+## the player who stays. A longcloth misses both: the step fails and the cloth stays
+## dark, and the failed leave lights it. A twill misses both: the step lights the
+## cloth and the player moves, and a dark twill stays dark when the leave succeeds.
+## A tarlatan misses both: the step succeeds and the cloth lights, and the failed
+## leave puts it dark under the player who stays. A percale misses the step: it fails
+## and the cloth stays dark, while the leaving step succeeds and the cloth lights.
+## A batiste misses both: the step fails and the cloth lights, and the failed leave
+## puts it dark. A broadcloth misses both: the step fails and the cloth lights, and
+## the failed leave lights it under the player who stays. A chambray misses both: the
+## step fails and the cloth lights, and the leaving step succeeds and the cloth goes
+## dark. A seersucker misses the step: it fails and the cloth lights, while the
+## leaving step succeeds and the cloth lights.
+##
+## A shirting is floor. It starts dark. The early step onto it succeeds, and the
+## shirting lights. The leaving step succeeds, and the cloth lights. An organdy
+## misses both: the step stays dark, and the failed leave lights the cloth under
+## the player who stays. A longcloth misses both: the step fails and the cloth stays
+## dark, and the failed leave lights it. A twill matches the step and misses the
+## leave: the step lights the cloth and the player moves, and a dark twill stays
+## dark when the leave succeeds. A tarlatan matches the step and misses the leave:
+## the step succeeds and the cloth lights, and the failed leave puts it dark. A
+## percale misses the step: it fails and the cloth stays dark, while the leaving
+## step succeeds and the cloth lights. A batiste misses both: the step fails and
+## the cloth lights, and the failed leave puts it dark. A broadcloth misses both:
+## the step fails and the cloth lights, and the failed leave lights it. A chambray
+## misses both: the step fails and the cloth lights, and the leaving step succeeds
+## and the cloth goes dark. A seersucker misses the step: it fails and the cloth
+## lights, while the leaving step succeeds and the cloth lights. A gingham misses
+## the step: it succeeds and the cloth stays dark, while the leaving step succeeds
+## and the cloth lights.
+##
+## A zephyr is floor. It starts dark. The early step onto it succeeds, and the
+## zephyr lights. The leaving step fails, and the cloth lights under the player
+## who stays. An organdy misses the step: it succeeds and the cloth stays dark,
+## while the failed leave lights the cloth. A longcloth misses the step: it fails
+## and the cloth stays dark, while the failed leave lights the cloth. A twill
+## matches the step and misses the leave: the step lights the cloth and the player
+## moves, and a dark twill stays dark when the leave succeeds. A tarlatan matches
+## the step and misses the leave: the step succeeds and the cloth lights, and the
+## failed leave puts it dark. A percale misses both: the step fails and the cloth
+## stays dark, and the leaving step succeeds and the cloth lights. A batiste misses
+## both: the step fails and the cloth lights, and the failed leave puts it dark.
+## A broadcloth misses the step: it fails and the cloth lights, while the failed
+## leave lights the cloth under the player who stays. A chambray misses both: the
+## step fails and the cloth lights, and the leaving step succeeds and the cloth
+## goes dark. A seersucker misses both: the step fails and the cloth lights, and
+## the leaving step succeeds and the cloth lights. A gingham misses both: the step
+## succeeds and the cloth stays dark, and the leaving step succeeds and the cloth
+## lights. A shirting matches the step and misses the leave: the step succeeds and
+## the cloth lights, and the leaving step succeeds and the cloth lights.
+##
+## A poplin is floor. It starts dark. The early step onto it succeeds, and the
+## poplin lights. The leaving step fails. A dark poplin lights under the player
+## who stays, and a lit poplin goes dark under the player who stays. An organdy
+## misses the step: it succeeds and the cloth stays dark, while the failed leave
+## lights the cloth. A longcloth misses the step: it fails and the cloth stays
+## dark, while the failed leave lights the cloth. A twill matches the step and
+## misses the leave: the step lights the cloth and the player moves, and a dark
+## twill stays dark when the leave succeeds. A tarlatan matches the step and
+## misses the leave: the failed leave puts a dark cloth dark. A percale misses
+## both: the step fails and the cloth stays dark, and the leaving step succeeds
+## and the cloth lights. A batiste misses both: the step fails and the cloth
+## lights, and the failed leave puts a dark cloth dark. A broadcloth misses the
+## step: it fails and the cloth lights, while a lit broadcloth stays lit. A
+## chambray misses both: the step fails and the cloth lights, and the leaving
+## step succeeds and the cloth goes dark. A seersucker misses both: the step
+## fails and the cloth lights, and the leaving step succeeds and the cloth
+## lights. A gingham misses both: the step succeeds and the cloth stays dark,
+## and the leaving step succeeds and the cloth lights. A shirting matches the
+## step and misses the leave: the leaving step succeeds and the cloth lights.
+## A zephyr matches the step and the dark leave, and misses the lit leave: a lit
+## zephyr stays lit when the leave fails.
+##
+## A sateen is floor. It starts dark. The early step onto it succeeds, and the
+## sateen lights. The leaving step fails. A dark sateen stays dark under the
+## player who stays, and a lit sateen stays lit under the player who stays. An
+## organdy misses the step and the dark leave: the step succeeds and the cloth
+## stays dark, and the failed leave lights the cloth. A longcloth misses the
+## step and the dark leave: the step fails and the cloth stays dark, and the
+## failed leave lights the cloth. A twill matches the step and misses the leave:
+## the step lights the cloth and the player moves, and the leave succeeds while
+## the cloth stays as it is. A tarlatan matches the step and the dark leave, and
+## misses the lit leave: a lit tarlatan goes dark. A percale misses both: the
+## step fails and the cloth stays dark, and the leaving step succeeds and the
+## cloth lights. A batiste misses the step and the lit leave: the step fails and
+## the cloth lights, and a lit batiste goes dark. A broadcloth misses the step
+## and the dark leave: the step fails and the cloth lights, and the failed leave
+## lights a dark cloth. A chambray misses both: the step fails and the cloth
+## lights, and the leaving step succeeds and the cloth goes dark. A seersucker
+## misses both: the step fails and the cloth lights, and the leaving step
+## succeeds and the cloth lights. A gingham misses both: the step succeeds and
+## the cloth stays dark, and the leaving step succeeds and the cloth lights. A
+## shirting matches the step and misses the leave: the leaving step succeeds and
+## the cloth lights. A zephyr matches the step and the lit leave, and misses the
+## dark leave: a dark zephyr lights when the leave fails. A poplin matches the
+## step and misses the leave: a dark poplin lights and a lit poplin goes dark.
+##
+## A faille is floor. It starts dark. The early step onto it succeeds, and the
+## faille lights. The leaving step fails. A dark faille stays dark under the
+## player who stays, and a lit faille goes dark under the player who stays. An
+## organdy misses the step and the leave: the step succeeds and the cloth stays
+## dark, the failed leave lights a dark cloth, and a lit organdy stays lit. A
+## longcloth misses the step and the leave: the step fails and the cloth stays
+## dark, and the failed leave lights a dark cloth. A twill matches the step and
+## misses the leave: the step lights the cloth and the player moves, and the
+## leave succeeds while a lit twill stays lit. A tarlatan matches the step and
+## the leave: the failed leave puts the cloth dark. A percale misses both: the
+## step fails and the cloth stays dark, and the leaving step succeeds and the
+## cloth lights. A batiste misses the step: it fails and the cloth lights, and
+## the failed leave puts the cloth dark. A broadcloth misses the step and the
+## leave: the step fails and the cloth lights, the failed leave lights a dark
+## cloth, and a lit broadcloth stays lit. A chambray misses the step and the
+## leave: the step fails and the cloth lights, and the leaving step succeeds and
+## the cloth goes dark. A seersucker misses both: the step fails and the cloth
+## lights, and the leaving step succeeds and the cloth lights. A gingham misses
+## both: the step succeeds and the cloth stays dark, and the leaving step
+## succeeds and the cloth lights. A shirting matches the step and misses the
+## leave: the leaving step succeeds and the cloth lights. A zephyr matches the
+## step and misses the leave: a dark zephyr lights and a lit zephyr stays lit. A
+## poplin matches the step and the lit leave, and misses the dark leave: a dark
+## poplin lights and a lit poplin goes dark. A sateen matches the step and the
+## dark leave, and misses the lit leave: a lit sateen stays lit.
+##
+## A grosgrain is floor. It starts dark. The early step onto it succeeds, and the
+## grosgrain lights. The leaving step fails. A dark grosgrain lights under the
+## player who stays, and a lit grosgrain stays lit under the player who stays. An
+## organdy misses the step: the step succeeds and the cloth stays dark, and the
+## failed leave lights the cloth. A longcloth misses the step: the step fails and
+## the cloth stays dark, and the failed leave lights the cloth. A twill matches
+## the step and misses the leave: the step lights the cloth and the player moves,
+## and the leave succeeds while a lit twill stays lit. A tarlatan matches the step
+## and misses the leave: the failed leave puts the cloth dark. A percale misses
+## both: the step fails and the cloth stays dark, and the leaving step succeeds
+## and the cloth lights. A batiste misses both: the step fails and the cloth
+## lights, and the failed leave puts the cloth dark. A broadcloth misses the step:
+## the step fails and the cloth lights, and the failed leave lights a dark cloth.
+## A chambray misses both: the step fails and the cloth lights, and the leaving
+## step succeeds and the cloth goes dark. A seersucker misses both: the step fails
+## and the cloth lights, and the leaving step succeeds and the cloth lights. A
+## gingham misses both: the step succeeds and the cloth stays dark, and the
+## leaving step succeeds and the cloth lights. A shirting matches the step and
+## misses the leave: the leaving step succeeds and the cloth lights. A zephyr
+## matches the step and the leave: a dark zephyr lights and a lit zephyr stays lit.
+## A poplin matches the step and the dark leave, and misses the lit leave: a lit
+## poplin goes dark. A sateen matches the step and the lit leave, and misses the
+## dark leave: a dark sateen stays dark. A faille matches the step and misses the
+## leave: a dark faille stays dark and a lit faille goes dark.
+##
+## A taffeta is floor. It starts dark. The early step onto it succeeds, and the
+## taffeta lights. The leaving step succeeds. A dark taffeta lights as the player
+## leaves, and a lit taffeta goes dark as the player leaves. An organdy misses the
+## step and the leave: the step succeeds and the cloth stays dark, and the failed
+## leave lights the cloth. A longcloth misses the step and the leave: the step
+## fails and the cloth stays dark, and the failed leave lights the cloth. A twill
+## matches the step and misses the leave: the leave succeeds while a dark twill
+## stays dark and a lit twill stays lit. A tarlatan matches the step and the lit
+## leave, and misses the leave: the leave fails and a dark tarlatan stays dark. A
+## percale misses the step and the lit leave: the step fails and the cloth stays
+## dark, and the leaving step succeeds and the cloth lights. A batiste misses
+## both: the step fails and the cloth lights, and the failed leave puts the cloth
+## dark. A broadcloth misses both: the step fails and the cloth lights, and the
+## failed leave lights a dark cloth. A chambray misses the step and the dark
+## leave: the step fails and the cloth lights, and a dark chambray stays dark
+## when the leave succeeds. A seersucker misses the step and the lit leave: the
+## step fails and the cloth lights, and a lit seersucker stays lit when the leave
+## succeeds. A gingham misses the step and the lit leave: the step succeeds and
+## the cloth stays dark, and a lit gingham stays lit when the leave succeeds. A
+## shirting matches the step and the dark leave, and misses the lit leave: a lit
+## shirting stays lit when the leave succeeds. A zephyr matches the step and the
+## dark leave, and misses the leave: the leave fails and a lit zephyr stays lit.
+## A poplin matches the step and the cloth pair, and misses the leave: the leave
+## fails, a dark poplin lights, and a lit poplin goes dark. A sateen matches the
+## step and misses the leave: the leave fails, a dark sateen stays dark, and a
+## lit sateen stays lit. A faille matches the step and the lit leave, and misses
+## the leave: the leave fails and a dark faille stays dark. A grosgrain matches
+## the step and the dark leave, and misses the leave: the leave fails and a lit
+## grosgrain stays lit.
+##
+## An organza is floor. It starts dark. The early step onto it succeeds, and the
+## organza lights. The leaving step succeeds. A dark organza stays dark as the
+## player leaves, and a lit organza goes dark as the player leaves. A taffeta
+## matches the step, the leave, and the lit cloth, and misses the dark cloth: a
+## dark taffeta lights. An organdy misses the step and the leave. A longcloth
+## misses the step and the leave. A twill matches the step and the dark leave,
+## and a lit twill stays lit. A tarlatan matches the step and the cloth pair, and
+## the leave fails. A percale misses the step and the dark leave. A batiste
+## misses the step and the leave. A broadcloth misses both. A chambray misses
+## the step: the leave succeeds, a dark chambray stays dark, and a lit chambray
+## goes dark. A seersucker misses the step and the cloth. A gingham misses the
+## step and the cloth. A shirting matches the step and the leave, and misses the
+## cloth. A zephyr matches the step and misses the leave. A poplin matches the
+## step and the lit cloth, and misses the leave. A sateen matches the step and
+## the dark cloth, and misses the leave. A faille matches the step and the cloth
+## pair, and misses the leave. A grosgrain matches the step and misses the leave.
+##
+## A chiffon is floor. It starts dark. The early step onto it succeeds, and the
+## chiffon stays dark. The leaving step succeeds. A dark chiffon lights as the
+## player leaves, and a lit chiffon goes dark as the player leaves. An organza
+## matches the leave and the lit cloth, and misses the step and the dark cloth:
+## the step lights the organza, and a dark organza stays dark. A taffeta matches
+## the leave, the dark cloth, and the lit cloth, and misses the step. A gingham
+## matches the step and the dark leave, and a lit gingham stays lit. An organdy
+## matches the step and misses the leave. A longcloth misses the step and the
+## leave. A twill misses the step. A tarlatan misses the step and the leave. A
+## percale misses the step. A batiste misses the step and the leave. A
+## broadcloth misses both. A chambray misses the step and the dark leave. A
+## seersucker misses the step and the cloth. A shirting misses the step and the
+## lit leave. A zephyr misses the step and the leave. A poplin misses the step
+## and the leave. A sateen misses the step and the leave. A faille misses the
+## step and the leave. A grosgrain misses the step and the leave.
+##
+## A georgette is floor. It starts dark. The early step onto it succeeds, and the
+## georgette lights. The leaving step succeeds. A dark georgette stays dark as the
+## player leaves, and a lit georgette goes dark as the player leaves. A chiffon
+## matches the leave and the lit cloth, and misses the step and the dark cloth:
+## the step leaves the chiffon dark, and a dark chiffon lights. Organza's
+## comparisons stay the ones recorded against the chiffon.
+##
+## A ninon is floor. It starts dark. The early step onto it succeeds, and the
+## ninon stays dark. The leaving step succeeds. A dark ninon lights as the
+## player leaves, and a lit ninon goes dark as the player leaves. A georgette
+## matches the leave and the lit cloth, and misses the step and the dark cloth:
+## the step lights the georgette, and a dark georgette stays dark. Chiffon's
+## comparisons stay the ones recorded against the georgette. Organza's
+## comparisons stay the ones recorded against the chiffon.
+##
+## A charmeuse is floor. It starts dark. The early step onto it succeeds, and the
+## charmeuse lights. The leaving step succeeds. A dark charmeuse stays dark as the
+## player leaves, and a lit charmeuse goes dark as the player leaves. A ninon
+## matches the leave and the lit cloth, and misses the step and the dark cloth:
+## the step leaves the ninon dark, and a dark ninon lights. Georgette's
+## comparisons stay the ones recorded against the ninon. Chiffon's comparisons
+## stay the ones recorded against the georgette. Organza's comparisons stay the
+## ones recorded against the chiffon.
+##
+## A tulle is floor. It starts dark. The early step onto it succeeds, and the
+## tulle stays dark. The leaving step succeeds. A dark tulle lights as the
+## player leaves, and a lit tulle goes dark as the player leaves. A charmeuse
+## matches the leave and the lit cloth, and misses the step and the dark cloth:
+## the step lights the charmeuse, and a dark charmeuse stays dark. Ninon's
+## comparisons stay the ones recorded against the charmeuse. Georgette's
+## comparisons stay the ones recorded against the ninon. Chiffon's comparisons
+## stay the ones recorded against the georgette. Organza's comparisons stay the
+## ones recorded against the chiffon.
+##
 ## Plates
 ## The turn the player steps onto a plate calls the nearest guard, by the same rule as a
 ## snuff: Manhattan distance to that plate, and the lowest guard index wins a tie. The
@@ -204,7 +560,7 @@ extends RefCounted
 ## floor path. A sill is not a floor path. A pane is not a floor path. A curtain is a
 ## floor path. A shade is not a floor path. A screen is not a floor path. A glaze is
 ## not a floor path. A mica is not a floor path. A baize is not a floor path.
-## A scrim is not a floor path. A gauze is not a floor path. A voile is not a floor path. A lawn is not a floor path. A muslin is a floor path. A cambric is a floor path. A holland is a floor path. A buckram is a floor path. A ticking is a floor path. A denim is a floor path. A canvas is a floor path. A drill is a floor path. A twill is a floor path. A duck is a floor path. A nankeen is a floor path. A jean is a floor path. A linsey is a floor path. A huck is a floor path. A dimity is a floor path. An osnaburg is a floor path. A nainsook is a floor path.
+## A scrim is not a floor path. A gauze is not a floor path. A voile is not a floor path. A lawn is not a floor path. A muslin is a floor path. A cambric is a floor path. A holland is a floor path. A buckram is a floor path. A ticking is a floor path. A denim is a floor path. A canvas is a floor path. A drill is a floor path. A twill is a floor path. A duck is a floor path. A nankeen is a floor path. A jean is a floor path. A linsey is a floor path. A huck is a floor path. A dimity is a floor path. An osnaburg is a floor path. A nainsook is a floor path. A longcloth is a floor path. An organdy is a floor path. A tarlatan is a floor path. A percale is a floor path. A batiste is a floor path. A broadcloth is a floor path. A chambray is a floor path. A seersucker is a floor path. A gingham is a floor path. A shirting is a floor path. A zephyr is a floor path. A poplin is a floor path. A sateen is a floor path. A faille is a floor path. A grosgrain is a floor path. A taffeta is a floor path. An organza is a floor path. A chiffon is a floor path. A georgette is a floor path. A ninon is a floor path. A charmeuse is a floor path. A tulle is a floor path.
 ##
 ## Grates
 ## A grate is floor you may enter. It is never lit, even when a lamp's diamond covers
@@ -755,6 +1111,386 @@ extends RefCounted
 ## lamp. A voile still keeps a guard out. A nainsook calls nobody. It is
 ## never a hold.
 ##
+## Longcloths
+## A longcloth is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark longcloth. The early step onto it fails, and the longcloth stays
+## dark. The leaving step fails, and the cloth lights under the player who
+## stays. A twill already lights on the step and stays lit after a successful
+## leave. An osnaburg step succeeds and stays dark, and the leave puts it dark.
+## A nainsook leave succeeds and puts the cloth dark. A dimity lights on the
+## step and goes dark on the leave. A huck refuses the early step and the
+## leave, and stays dark. A linsey's leave fails on the dark cloth. A jean
+## lights and the leave fails, so the player stays on the lit cloth. Sight
+## does not pass through the longcloth. A cambric still stops a second lamp.
+## A voile still keeps a guard out. A longcloth calls nobody. It is never a hold.
+##
+## Organdies
+## An organdy is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark organdy. The early step onto it succeeds, and the organdy stays
+## dark. The leaving step fails, and the cloth lights under the player who
+## stays. A longcloth misses that step and stays dark. A twill lights on the
+## step and stays lit after a successful leave. An osnaburg step succeeds and
+## stays dark, and the leave puts it dark. A nainsook step fails, and its leave
+## puts the cloth dark. A dimity lights on the step and goes dark on the leave.
+## A huck refuses the early step and the leave, and stays dark. A linsey's leave
+## fails on the dark cloth. A jean lights and the leave fails, so the player
+## stays on the lit cloth. Sight does not pass through the organdy. A cambric
+## still stops a second lamp. A voile still keeps a guard out. An organdy calls
+## nobody. It is never a hold.
+##
+## Tarlatans
+## A tarlatan is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark tarlatan. The early step onto it succeeds, and the tarlatan lights.
+## The leaving step fails, and the cloth goes dark under the player who stays.
+## An organdy misses that step and stays dark. Its failed leave lights the cloth.
+## A longcloth misses the step and stays dark. Its failed leave lights the cloth.
+## A twill lights on the step and stays lit after a successful leave. A jean
+## lights and the leave fails, so the player stays on the lit cloth. Sight does
+## not pass through the tarlatan. A cambric still stops a second lamp. A voile
+## still keeps a guard out. A tarlatan calls nobody. It is never a hold.
+##
+## Percales
+## A percale is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark percale. The early step onto it fails, and the percale stays dark.
+## The leaving step succeeds, and the cloth lights as the player leaves. An
+## organdy misses that step and stays dark. Its failed leave lights the cloth.
+## A longcloth misses the leave and lights the cloth under the player who stays.
+## A twill lights on the step and stays lit after a successful leave. Sight does
+## not pass through the percale. A cambric still stops a second lamp. A voile
+## still keeps a guard out. A percale calls nobody. It is never a hold.
+##
+## Batistes
+## A batiste is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark batiste. The early step onto it fails, and the batiste lights. The
+## leaving step fails, and the cloth goes dark under the player who stays. An
+## organdy misses that step and stays dark. Its failed leave lights the cloth.
+## A longcloth misses the step and stays dark. Its failed leave lights the cloth.
+## A twill lights on the step and stays lit after a successful leave. A tarlatan
+## lights on a successful step, and the failed leave puts it dark. Sight does
+## not pass through the batiste. A cambric still stops a second lamp. A voile
+## still keeps a guard out. A batiste calls nobody. It is never a hold.
+##
+## Broadcloths
+## A broadcloth is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark broadcloth. The early step onto it fails, and the broadcloth lights.
+## The leaving step fails, and the cloth lights under the player who stays. An
+## organdy misses that step and stays dark. A longcloth misses the step and stays
+## dark. A twill lights on the step and stays lit after a successful leave. A
+## tarlatan lights on a successful step, and the failed leave puts it dark. A
+## percale step stays dark, and the leaving step succeeds and lights the cloth.
+## A batiste failed leave puts the cloth dark. Sight does not pass through the
+## broadcloth. A cambric still stops a second lamp. A voile still keeps a guard
+## out. A broadcloth calls nobody. It is never a hold.
+##
+## Chambrays
+## A chambray is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark chambray. The early step onto it fails, and the chambray lights. The
+## leaving step succeeds, and the cloth goes dark. An organdy misses that step
+## and stays dark. A longcloth misses the step and stays dark. A twill lights on
+## the step and stays lit after a successful leave. A tarlatan lights on a
+## successful step, and the failed leave puts it dark. A percale step stays dark,
+## and the leaving step succeeds and lights the cloth. A batiste failed leave
+## puts the cloth dark under the player who stays. A broadcloth failed leave
+## lights the cloth under the player who stays. Sight does not pass through the
+## chambray. A cambric still stops a second lamp. A voile still keeps a guard
+## out. A chambray calls nobody. It is never a hold.
+##
+## Seersuckers
+## A seersucker is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark seersucker. The early step onto it fails, and the seersucker lights.
+## The leaving step succeeds, and the cloth lights. An organdy misses that step
+## and stays dark. A longcloth misses the step and stays dark. A twill lights on
+## the step and the player moves. A tarlatan lights on a successful step, and the
+## failed leave puts it dark. A percale step stays dark, and the leaving step
+## succeeds and lights the cloth. A batiste failed leave puts the cloth dark
+## under the player who stays. A broadcloth failed leave lights the cloth under
+## the player who stays. A chambray leaving step succeeds and puts the cloth
+## dark. Sight does not pass through the seersucker. A cambric still stops a
+## second lamp. A voile still keeps a guard out. A seersucker calls nobody. It
+## is never a hold.
+##
+## Ginghams
+## A gingham is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark gingham. The early step onto it succeeds, and the gingham stays dark.
+## The leaving step succeeds, and the cloth lights. An organdy matches that step
+## and misses the leave. A longcloth misses both. A twill lights on the step, and
+## a dark twill stays dark when the leave succeeds. A tarlatan lights on a
+## successful step, and the failed leave puts it dark. A percale stays dark on the
+## failed step and lights on a successful leave. A batiste leave fails and puts
+## the cloth dark. A broadcloth leave fails and the cloth stays lit. A chambray
+## leave succeeds and puts the cloth dark. A seersucker step fails and lights the
+## cloth. Sight does not pass through the gingham. A cambric still stops a second
+## lamp. A voile still keeps a guard out. A gingham calls nobody. It is never a
+## hold.
+##
+## Shirtings
+## A shirting is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark shirting. The early step onto it succeeds, and the shirting lights.
+## The leaving step succeeds, and the cloth lights. An organdy misses both. A
+## longcloth misses both. A twill lights on the step, and a dark twill stays dark
+## when the leave succeeds. A tarlatan lights on a successful step, and the failed
+## leave puts it dark. A percale stays dark on the failed step and lights on a
+## successful leave. A batiste leave fails and puts the cloth dark. A broadcloth
+## leave fails and the cloth stays lit. A chambray leave succeeds and puts the
+## cloth dark. A seersucker step fails and lights the cloth. A gingham step
+## succeeds and the cloth stays dark. Sight does not pass through the shirting.
+## A cambric still stops a second lamp. A voile still keeps a guard out. A
+## shirting calls nobody. It is never a hold.
+##
+## Zephyrs
+## A zephyr is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark zephyr. The early step onto it succeeds, and the zephyr lights. The
+## leaving step fails, and the cloth lights under the player who stays. An organdy
+## misses the step. A longcloth misses the step. A twill lights on the step, and a
+## dark twill stays dark when the leave succeeds. A tarlatan lights on a successful
+## step, and the failed leave puts it dark. A percale stays dark on the failed step
+## and lights on a successful leave. A batiste leave fails and puts the cloth dark.
+## A broadcloth step fails and lights the cloth. A chambray leave succeeds and puts
+## the cloth dark. A seersucker step fails and the leave succeeds. A gingham step
+## succeeds and the cloth stays dark. A shirting leave succeeds and the cloth
+## lights. Sight does not pass through the zephyr. A cambric still stops a second
+## lamp. A voile still keeps a guard out. A zephyr calls nobody. It is never a hold.
+##
+## Poplins
+## A poplin is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark poplin. The early step onto it succeeds, and the poplin lights. The
+## leaving step fails. A dark poplin lights, and a lit poplin goes dark. An
+## organdy misses the step. A longcloth misses the step. A twill lights on the
+## step, and a dark twill stays dark when the leave succeeds. A tarlatan lights
+## on a successful step, and the failed leave puts a dark cloth dark. A percale
+## stays dark on the failed step and lights on a successful leave. A batiste
+## leave fails and puts a dark cloth dark. A broadcloth step fails and a lit
+## broadcloth stays lit. A chambray leave succeeds and puts the cloth dark. A
+## seersucker step fails and the leave succeeds. A gingham step succeeds and the
+## cloth stays dark. A shirting leave succeeds and the cloth lights. A lit zephyr
+## stays lit when the leave fails. Sight does not pass through the poplin. A
+## cambric still stops a second lamp. A voile still keeps a guard out. A poplin
+## calls nobody. It is never a hold.
+##
+## Sateens
+## A sateen is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark sateen. The early step onto it succeeds, and the sateen lights. The
+## leaving step fails. A dark sateen stays dark, and a lit sateen stays lit. An
+## organdy misses the step and the dark leave. A longcloth misses the step and
+## the dark leave. A twill lights on the step, and the leave succeeds while the
+## cloth stays as it is. A tarlatan matches the dark leave, and a lit tarlatan
+## goes dark. A percale stays dark on the failed step and lights on a successful
+## leave. A batiste step fails and a lit batiste goes dark. A broadcloth step
+## fails and the failed leave lights a dark cloth. A chambray leave succeeds and
+## puts the cloth dark. A seersucker step fails and the leave succeeds. A
+## gingham step succeeds and the cloth stays dark. A shirting leave succeeds and
+## the cloth lights. A dark zephyr lights when the leave fails. A dark poplin
+## lights and a lit poplin goes dark. Sight does not pass through the sateen. A
+## cambric still stops a second lamp. A voile still keeps a guard out. A sateen
+## calls nobody. It is never a hold.
+##
+## Failles
+## A faille is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark faille. The early step onto it succeeds, and the faille lights. The
+## leaving step fails. A dark faille stays dark, and a lit faille goes dark. An
+## organdy misses the step and the leave. A longcloth misses the step and the
+## leave. A twill lights on the step, and the leave succeeds while a lit twill
+## stays lit. A tarlatan matches the leave and puts the cloth dark. A percale
+## stays dark on the failed step and lights on a successful leave. A batiste
+## step fails and the failed leave puts the cloth dark. A broadcloth step fails
+## and a lit broadcloth stays lit. A chambray leave succeeds and puts the cloth
+## dark. A seersucker step fails and the leave succeeds. A gingham step succeeds
+## and the cloth stays dark. A shirting leave succeeds and the cloth lights. A
+## dark zephyr lights and a lit zephyr stays lit. A dark poplin lights and a lit
+## poplin goes dark. A lit sateen stays lit when the leave fails. Sight does not
+## pass through the faille. A cambric still stops a second lamp. A voile still
+## keeps a guard out. A faille calls nobody. It is never a hold.
+##
+## Grosgrains
+## A grosgrain is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark grosgrain. The early step onto it succeeds, and the grosgrain lights.
+## The leaving step fails. A dark grosgrain lights, and a lit grosgrain stays lit.
+## An organdy misses the step. A longcloth misses the step. A twill lights on the
+## step, and the leave succeeds while a lit twill stays lit. A tarlatan matches
+## the step and the failed leave puts the cloth dark. A percale stays dark on the
+## failed step and lights on a successful leave. A batiste step fails and the
+## failed leave puts the cloth dark. A broadcloth step fails and the failed leave
+## lights a dark cloth. A chambray leave succeeds and puts the cloth dark. A
+## seersucker step fails and the leave succeeds. A gingham step succeeds and the
+## cloth stays dark. A shirting leave succeeds and the cloth lights. A zephyr
+## matches the leave: a dark zephyr lights and a lit zephyr stays lit. A lit
+## poplin goes dark when the leave fails. A dark sateen stays dark when the leave
+## fails. A dark faille stays dark and a lit faille goes dark. Sight does not
+## pass through the grosgrain. A cambric still stops a second lamp. A voile still
+## keeps a guard out. A grosgrain calls nobody. It is never a hold.
+##
+## Taffetas
+## A taffeta is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark taffeta. The early step onto it succeeds, and the taffeta lights.
+## The leaving step succeeds. A dark taffeta lights, and a lit taffeta goes dark.
+## An organdy misses the step and the leave. A longcloth misses the step and the
+## leave. A twill leave succeeds while a dark twill stays dark and a lit twill
+## stays lit. A tarlatan leave fails and a dark tarlatan stays dark. A percale
+## stays dark on the failed step and lights on a successful leave. A batiste
+## step fails and the failed leave puts the cloth dark. A broadcloth step fails
+## and the failed leave lights a dark cloth. A chambray step fails and a dark
+## chambray stays dark when the leave succeeds. A seersucker step fails and a
+## lit seersucker stays lit when the leave succeeds. A gingham step succeeds and
+## the cloth stays dark. A lit shirting stays lit when the leave succeeds. A lit
+## zephyr stays lit when the leave fails. A dark poplin lights and a lit poplin
+## goes dark when the leave fails. A dark sateen stays dark and a lit sateen
+## stays lit when the leave fails. A dark faille stays dark when the leave fails.
+## A lit grosgrain stays lit when the leave fails. Sight does not pass through
+## the taffeta. A cambric still stops a second lamp. A voile still keeps a guard
+## out. A taffeta calls nobody. It is never a hold.
+##
+## Organzas
+## An organza is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark organza. The early step onto it succeeds, and the organza lights.
+## The leaving step succeeds. A dark organza stays dark, and a lit organza goes
+## dark. A taffeta matches the step, the leave, and the lit cloth. A dark taffeta
+## lights, so the taffeta misses the dark cloth. An organdy misses the step and
+## the leave. A longcloth misses the step and the leave. A lit twill stays lit
+## when the leave succeeds. A tarlatan leave fails and both cloths end dark. A
+## percale stays dark on the failed step and lights on a successful leave. A
+## batiste step fails and the failed leave puts the cloth dark. A broadcloth
+## step fails and the failed leave lights a dark cloth. A chambray step fails,
+## and a dark chambray stays dark when the leave succeeds. A seersucker step
+## fails and a lit seersucker stays lit when the leave succeeds. A gingham step
+## succeeds and the cloth stays dark. A shirting leave succeeds and both cloths
+## end lit. A zephyr leave fails and a lit zephyr stays lit. A poplin leave fails,
+## a dark poplin lights, and a lit poplin goes dark. A sateen leave fails, a dark
+## sateen stays dark, and a lit sateen stays lit. A faille leave fails and a dark
+## faille stays dark. A grosgrain leave fails and a lit grosgrain stays lit.
+## Sight does not pass through the organza. A cambric still stops a second lamp.
+## A voile still keeps a guard out. An organza calls nobody. It is never a hold.
+##
+## Chiffons
+## A chiffon is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark chiffon. The early step onto it succeeds, and the chiffon stays dark.
+## The leaving step succeeds. A dark chiffon lights, and a lit chiffon goes dark.
+## An organza matches the leave and the lit cloth. The organza step lights the
+## cloth, and a dark organza stays dark. A taffeta step lights the cloth. A
+## gingham step stays dark, and a lit gingham stays lit when the leave succeeds.
+## An organdy step stays dark and the leave fails. A longcloth misses the step
+## and the leave. A twill step lights the cloth. A tarlatan step lights the cloth
+## and the leave fails. A percale step fails and stays dark. A batiste step fails
+## and the failed leave puts the cloth dark. A broadcloth step fails and the
+## failed leave lights a dark cloth. A chambray step fails and a dark chambray
+## stays dark when the leave succeeds. A seersucker step fails and a lit
+## seersucker stays lit. A shirting step lights the cloth and a lit shirting
+## stays lit. A zephyr leave fails. A poplin leave fails. A sateen leave fails.
+## A faille leave fails. A grosgrain leave fails. Sight does not pass through the
+## chiffon. A cambric still stops a second lamp. A voile still keeps a guard out.
+## A chiffon calls nobody. It is never a hold.
+##
+## Georgettes
+## A georgette is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark georgette. The early step onto it succeeds, and the georgette lights.
+## The leaving step succeeds. A dark georgette stays dark, and a lit georgette
+## goes dark. A chiffon matches the leave and the lit cloth. The chiffon step
+## leaves the cloth dark, and a dark chiffon lights. Organza's comparisons stay
+## the ones recorded against the chiffon: the organza step lights the cloth, a
+## dark organza stays dark, and a lit organza goes dark. A taffeta step lights
+## the cloth, and a dark taffeta lights. A gingham step stays dark. An organdy
+## step stays dark and the leave fails. A longcloth misses the step and the
+## leave. A twill step lights the cloth. A tarlatan step lights the cloth and the
+## leave fails. A percale step fails and stays dark. A batiste step fails and the
+## failed leave puts the cloth dark. A broadcloth step fails and the failed leave
+## lights a dark cloth. A chambray step fails and a dark chambray stays dark when
+## the leave succeeds. A seersucker step fails and a lit seersucker stays lit. A
+## shirting step lights the cloth and a lit shirting stays lit. A zephyr leave
+## fails. A poplin leave fails. A sateen leave fails. A faille leave fails. A
+## grosgrain leave fails. Sight does not pass through the georgette. A cambric
+## still stops a second lamp. A voile still keeps a guard out. A georgette calls
+## nobody. It is never a hold.
+##
+## Ninons
+## A ninon is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark ninon. The early step onto it succeeds, and the ninon stays dark.
+## The leaving step succeeds. A dark ninon lights, and a lit ninon goes dark.
+## A georgette matches the leave and the lit cloth. The georgette step lights
+## the cloth, and a dark georgette stays dark. Chiffon's comparisons stay the
+## ones recorded against the georgette: the chiffon step leaves the cloth dark,
+## a dark chiffon lights, and a lit chiffon goes dark. Organza's comparisons
+## stay the ones recorded against the chiffon. A taffeta step lights the cloth,
+## and a dark taffeta lights. A gingham step stays dark. An organdy step stays
+## dark and the leave fails. A longcloth misses the step and the leave. A twill
+## step lights the cloth. A tarlatan step lights the cloth and the leave fails.
+## A percale step fails and stays dark. A batiste step fails and the failed
+## leave puts the cloth dark. A broadcloth step fails and the failed leave
+## lights a dark cloth. A chambray step fails and a dark chambray stays dark
+## when the leave succeeds. A seersucker step fails and a lit seersucker stays
+## lit. A shirting step lights the cloth and a lit shirting stays lit. A zephyr
+## leave fails. A poplin leave fails. A sateen leave fails. A faille leave
+## fails. A grosgrain leave fails. Sight does not pass through the ninon. A
+## cambric still stops a second lamp. A voile still keeps a guard out. A ninon
+## calls nobody. It is never a hold.
+##
+## Charmeuses
+## A charmeuse is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark charmeuse. The early step onto it succeeds, and the charmeuse lights.
+## The leaving step succeeds. A dark charmeuse stays dark, and a lit charmeuse
+## goes dark. A ninon matches the leave and the lit cloth. The ninon step leaves
+## the cloth dark, and a dark ninon lights. Georgette's comparisons stay the ones
+## recorded against the ninon: the georgette step lights the cloth, a dark
+## georgette stays dark, and a lit georgette goes dark. Chiffon's comparisons stay
+## the ones recorded against the georgette. Organza's comparisons stay the ones
+## recorded against the chiffon. A taffeta step lights the cloth, and a dark
+## taffeta lights. A gingham step stays dark. An organdy step stays dark and the
+## leave fails. A longcloth misses the step and the leave. A twill step lights
+## the cloth. A tarlatan step lights the cloth and the leave fails. A percale
+## step fails and stays dark. A batiste step fails and the failed leave puts the
+## cloth dark. A broadcloth step fails and the failed leave lights a dark cloth.
+## A chambray step fails and a dark chambray stays dark when the leave succeeds.
+## A seersucker step fails and a lit seersucker stays lit. A shirting step lights
+## the cloth and a lit shirting stays lit. A zephyr leave fails. A poplin leave
+## fails. A sateen leave fails. A faille leave fails. A grosgrain leave fails.
+## Sight does not pass through the charmeuse. A cambric still stops a second
+## lamp. A voile still keeps a guard out. A charmeuse calls nobody. It is never
+## a hold.
+##
+## Tulles
+## A tulle is floor. It starts dark even where a lamp reaches it. The flood
+## still passes, so a second lamp can light a tile beyond it. A guard can enter
+## the dark tulle. The early step onto it succeeds, and the tulle stays dark.
+## The leaving step succeeds. A dark tulle lights, and a lit tulle goes dark.
+## A charmeuse matches the leave and the lit cloth. The charmeuse step lights
+## the cloth, and a dark charmeuse stays dark. Ninon's comparisons stay the
+## ones recorded against the charmeuse: the ninon step leaves the cloth dark,
+## a dark ninon lights, and a lit ninon goes dark. Georgette's comparisons stay
+## the ones recorded against the ninon. Chiffon's comparisons stay the ones
+## recorded against the georgette. Organza's comparisons stay the ones
+## recorded against the chiffon. A taffeta step lights the cloth, and a dark
+## taffeta
+## lights. A gingham step stays dark. An organdy step stays dark and the leave
+## fails. A longcloth misses the step and the leave. A twill step lights the
+## cloth. A tarlatan step lights the cloth and the leave fails. A percale step
+## fails and stays dark. A batiste step fails and the failed leave puts the
+## cloth dark. A broadcloth step fails and the failed leave lights a dark cloth.
+## A chambray step fails and a dark chambray stays dark when the leave succeeds.
+## A seersucker step fails and a lit seersucker stays lit. A shirting step lights
+## the cloth and a lit shirting stays lit. A zephyr leave fails. A poplin leave
+## fails. A sateen leave fails. A faille leave fails. A grosgrain leave fails.
+## Sight does not pass through the tulle. A cambric still stops a second lamp.
+## A voile still keeps a guard out. A tulle calls nobody. It is never a hold.
+##
 ## Vision
 ## Each guard watches a Manhattan diamond of their vision radius, and only on tiles that
 ## are currently lit. Walls and dark tiles block vision. A grate stays dark, so it blocks
@@ -821,6 +1557,72 @@ extends RefCounted
 ## The step that leaves it dark does not open the sight. The leave puts it dark again.
 ## A nainsook starts dark, so sight stops there the same way any dark floor does.
 ## The failed step does not open the sight. The leave puts it dark again.
+## A longcloth starts dark, so sight stops there the same way any dark floor does.
+## The failed step does not open the sight. The failed leave lights the cloth,
+## and sight still stops on that longcloth.
+## An organdy starts dark, so sight stops there the same way any dark floor does.
+## The step that leaves it dark does not open the sight. The failed leave lights
+## the cloth, and sight still stops on that organdy.
+## A tarlatan starts dark, so sight stops there the same way any dark floor does.
+## The step that lights it does not open the sight. The failed leave puts the
+## cloth dark again, and sight still stops on that tarlatan.
+## A percale starts dark, so sight stops there the same way any dark floor does.
+## The failed step does not open the sight. The leave lights the cloth, and
+## sight still stops on that percale.
+## A batiste starts dark, so sight stops there the same way any dark floor does.
+## The failed step lights the cloth, and sight still stops on that batiste. The
+## failed leave puts the cloth dark again, and sight still stops there.
+## A broadcloth starts dark, so sight stops there the same way any dark floor does.
+## The failed step lights the cloth, and sight still stops on that broadcloth. The
+## failed leave lights the cloth, and sight still stops there.
+## A chambray starts dark, so sight stops there the same way any dark floor does.
+## The failed step lights the cloth, and sight still stops on that chambray. The
+## leaving step puts the cloth dark again, and sight still stops there.
+## A seersucker starts dark, so sight stops there the same way any dark floor does.
+## The failed step lights the cloth, and sight still stops on that seersucker. The
+## leaving step lights the cloth, and sight still stops there.
+## A gingham starts dark, so sight stops there the same way any dark floor does.
+## The step leaves the cloth dark, and sight still stops on that gingham. The
+## leaving step lights the cloth, and sight still stops there.
+## A shirting starts dark, so sight stops there the same way any dark floor does.
+## The step lights the cloth, and sight still stops on that shirting. The
+## leaving step lights the cloth, and sight still stops there.
+## A zephyr starts dark, so sight stops there the same way any dark floor does.
+## The step lights the cloth, and sight still stops on that zephyr. The leaving
+## step fails and the cloth lights, and sight still stops there.
+## A poplin starts dark, so sight stops there the same way any dark floor does.
+## The step lights the cloth, and sight still stops on that poplin. The leaving
+## step fails, a dark poplin lights, a lit poplin goes dark, and sight still stops.
+## A sateen starts dark, so sight stops there the same way any dark floor does.
+## The step lights the cloth, and sight still stops on that sateen. The leaving
+## step fails, a dark sateen stays dark, a lit sateen stays lit, and sight still stops.
+## A faille starts dark, so sight stops there the same way any dark floor does.
+## The step lights the cloth, and sight still stops on that faille. The leaving
+## step fails, a dark faille stays dark, a lit faille goes dark, and sight still stops.
+## A grosgrain starts dark, so sight stops there the same way any dark floor does.
+## The step lights the cloth, and sight still stops on that grosgrain. The leaving
+## step fails, a dark grosgrain lights, a lit grosgrain stays lit, and sight still stops.
+## A taffeta starts dark, so sight stops there the same way any dark floor does.
+## The step lights the cloth, and sight still stops on that taffeta. The leaving
+## step succeeds, a dark taffeta lights, a lit taffeta goes dark, and sight still stops.
+## An organza starts dark, so sight stops there the same way any dark floor does.
+## The step lights the cloth, and sight still stops on that organza. The leaving
+## step succeeds, a dark organza stays dark, a lit organza goes dark, and sight still stops.
+## A chiffon starts dark, so sight stops there the same way any dark floor does.
+## The step leaves the cloth dark, and sight still stops on that chiffon. The leaving
+## step succeeds, a dark chiffon lights, a lit chiffon goes dark, and sight still stops.
+## A georgette starts dark, so sight stops there the same way any dark floor does.
+## The step lights the cloth, and sight still stops on that georgette. The leaving
+## step succeeds, a dark georgette stays dark, a lit georgette goes dark, and sight still stops.
+## A ninon starts dark, so sight stops there the same way any dark floor does.
+## The step leaves the cloth dark, and sight still stops on that ninon. The leaving
+## step succeeds, a dark ninon lights, a lit ninon goes dark, and sight still stops.
+## A charmeuse starts dark, so sight stops there the same way any dark floor does.
+## The step lights the cloth, and sight still stops on that charmeuse. The leaving
+## step succeeds, a dark charmeuse stays dark, a lit charmeuse goes dark, and sight still stops.
+## A tulle starts dark, so sight stops there the same way any dark floor does.
+## The step leaves the cloth dark, and sight still stops on that tulle. The leaving
+## step succeeds, a dark tulle lights, a lit tulle goes dark, and sight still stops.
 ## A jean starts dark, so sight stops there the same way any dark floor does.
 ## The step that lights it does not open the sight.
 ## A guard standing in the dark can still look into an adjacent lit tile. The
@@ -830,7 +1632,7 @@ extends RefCounted
 ## Alerted guards take one step along a shortest 4-neighbor path to the tile they were
 ## called to, a lamp, a plate, or a bell. Neighbors are expanded north, east, south,
 ## then west, and that order breaks ties. They may walk on floor, plate, bell, exit,
-## and curtain tiles, lit or dark, and through muslins, cambrics, hollands, buckrams, tickings, denims, canvases, drills, twills, ducks, nankeens, jeans, linseys, hucks, dimities, osnaburgs, and nainsooks, but not through walls, gaps, grates, sills, panes, shades, screens, glazes, micas, baizes, scrims, gauzes, voiles, or lawns. When they step onto that tile
+## and curtain tiles, lit or dark, and through muslins, cambrics, hollands, buckrams, tickings, denims, canvases, drills, twills, ducks, nankeens, jeans, linseys, hucks, dimities, osnaburgs, nainsooks, longcloths, organdies, tarlatans, percales, batistes, broadcloths, chambrays, seersuckers, ginghams, shirtings, zephyrs, poplins, sateens, failles, grosgrains, taffetas, organzas, chiffons, georgettes, ninons, charmeuses, and tulles, but not through walls, gaps, grates, sills, panes, shades, screens, glazes, micas, baizes, scrims, gauzes, voiles, or lawns. When they step onto that tile
 ## they hold there. They do not resume the rail unless a later snuff, plate, or bell calls them.
 ## A guard who is not alert and not holding patrols their rail. The rail is a list of
 ## waypoints. rail_index is the waypoint they are walking toward, and rail_dir is +1 or -1.
@@ -842,7 +1644,7 @@ extends RefCounted
 ## every lamp's lit flag, and every guard's position, rail index, rail direction, alert
 ## target, and hold flag.
 
-enum Tile { WALL, FLOOR, GAP, EXIT, PLATE, BELL, GRATE, SILL, PANE, CURTAIN, SHADE, SCREEN, GLAZE, MICA, BAIZE, SCRIM, GAUZE, VOILE, LAWN, MUSLIN, CAMBRIC, HOLLAND, BUCKRAM, TICKING, DENIM, CANVAS, DRILL, TWILL, DUCK, NANKEEN, JEAN, LINSEY, HUCK, DIMITY, OSNABURG, NAINSOOK }
+enum Tile { WALL, FLOOR, GAP, EXIT, PLATE, BELL, GRATE, SILL, PANE, CURTAIN, SHADE, SCREEN, GLAZE, MICA, BAIZE, SCRIM, GAUZE, VOILE, LAWN, MUSLIN, CAMBRIC, HOLLAND, BUCKRAM, TICKING, DENIM, CANVAS, DRILL, TWILL, DUCK, NANKEEN, JEAN, LINSEY, HUCK, DIMITY, OSNABURG, NAINSOOK, LONGCLOTH, ORGANDY, TARLATAN, PERCALE, BATISTE, BROADCLOTH, CHAMBRAY, SEERSUCKER, GINGHAM, SHIRTING, ZEPHYR, POPLIN, SATEEN, FAILLE, GROSGRAIN, TAFFETA, ORGANZA, CHIFFON, GEORGETTE, NINON, CHARMEUSE, TULLE }
 enum Result { OK, WIN, LOSS, ILLEGAL }
 
 const DIRS := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
@@ -943,6 +1745,50 @@ static func build(rows: PackedStringArray, lamps: Array, guards: Array) -> Dicti
 					kind = Tile.OSNABURG
 				";":
 					kind = Tile.NAINSOOK
+				"|":
+					kind = Tile.LONGCLOTH
+				"!":
+					kind = Tile.ORGANDY
+				"$":
+					kind = Tile.TARLATAN
+				"?":
+					kind = Tile.PERCALE
+				"`":
+					kind = Tile.BATISTE
+				">":
+					kind = Tile.BROADCLOTH
+				"<":
+					kind = Tile.CHAMBRAY
+				"/":
+					kind = Tile.SEERSUCKER
+				"{":
+					kind = Tile.GINGHAM
+				"}":
+					kind = Tile.SHIRTING
+				"[":
+					kind = Tile.ZEPHYR
+				"]":
+					kind = Tile.POPLIN
+				":":
+					kind = Tile.SATEEN
+				"_":
+					kind = Tile.FAILLE
+				"-":
+					kind = Tile.GROSGRAIN
+				"(":
+					kind = Tile.TAFFETA
+				")":
+					kind = Tile.ORGANZA
+				"'":
+					kind = Tile.CHIFFON
+				"q":
+					kind = Tile.GEORGETTE
+				"j":
+					kind = Tile.NINON
+				"k":
+					kind = Tile.CHARMEUSE
+				"v":
+					kind = Tile.TULLE
 				_:
 					push_error("bad tile '%s'" % ch)
 			tiles[y * width + x] = kind
@@ -982,7 +1828,7 @@ static func build(rows: PackedStringArray, lamps: Array, guards: Array) -> Dicti
 	var cold := {}
 	for ty in height:
 		for tx in width:
-			if tiles[ty * width + tx] == Tile.TWILL or tiles[ty * width + tx] == Tile.DUCK or tiles[ty * width + tx] == Tile.NANKEEN or tiles[ty * width + tx] == Tile.JEAN or tiles[ty * width + tx] == Tile.LINSEY or tiles[ty * width + tx] == Tile.HUCK or tiles[ty * width + tx] == Tile.DIMITY or tiles[ty * width + tx] == Tile.OSNABURG or tiles[ty * width + tx] == Tile.NAINSOOK:
+			if tiles[ty * width + tx] == Tile.TWILL or tiles[ty * width + tx] == Tile.DUCK or tiles[ty * width + tx] == Tile.NANKEEN or tiles[ty * width + tx] == Tile.JEAN or tiles[ty * width + tx] == Tile.LINSEY or tiles[ty * width + tx] == Tile.HUCK or tiles[ty * width + tx] == Tile.DIMITY or tiles[ty * width + tx] == Tile.OSNABURG or tiles[ty * width + tx] == Tile.NAINSOOK or tiles[ty * width + tx] == Tile.LONGCLOTH or tiles[ty * width + tx] == Tile.ORGANDY or tiles[ty * width + tx] == Tile.TARLATAN or tiles[ty * width + tx] == Tile.PERCALE or tiles[ty * width + tx] == Tile.BATISTE or tiles[ty * width + tx] == Tile.BROADCLOTH or tiles[ty * width + tx] == Tile.CHAMBRAY or tiles[ty * width + tx] == Tile.SEERSUCKER or tiles[ty * width + tx] == Tile.GINGHAM or tiles[ty * width + tx] == Tile.SHIRTING or tiles[ty * width + tx] == Tile.ZEPHYR or tiles[ty * width + tx] == Tile.POPLIN or tiles[ty * width + tx] == Tile.SATEEN or tiles[ty * width + tx] == Tile.FAILLE or tiles[ty * width + tx] == Tile.GROSGRAIN or tiles[ty * width + tx] == Tile.TAFFETA or tiles[ty * width + tx] == Tile.ORGANZA or tiles[ty * width + tx] == Tile.CHIFFON or tiles[ty * width + tx] == Tile.GEORGETTE or tiles[ty * width + tx] == Tile.NINON or tiles[ty * width + tx] == Tile.CHARMEUSE or tiles[ty * width + tx] == Tile.TULLE:
 				cold[Vector2i(tx, ty)] = true
 	return {
 		"w": width,
@@ -1065,7 +1911,7 @@ static func lamp_lights(state: Dictionary, lamp: Dictionary) -> Array:
 		queue.append(origin)
 	# A lamp standing on a sill, a shade, a baize, a scrim, or a gauze does not shine past that tile.
 	# Every other lamp still seeds its neighbors. A grate and a pane let the flood through.
-	if origin_kind != Tile.SILL and origin_kind != Tile.SHADE and origin_kind != Tile.BAIZE and origin_kind != Tile.SCRIM and origin_kind != Tile.GAUZE and origin_kind != Tile.VOILE and origin_kind != Tile.LAWN and origin_kind != Tile.MUSLIN and origin_kind != Tile.CAMBRIC and origin_kind != Tile.HOLLAND and origin_kind != Tile.BUCKRAM and origin_kind != Tile.TICKING and origin_kind != Tile.DENIM and origin_kind != Tile.CANVAS and origin_kind != Tile.DRILL and origin_kind != Tile.TWILL and origin_kind != Tile.DUCK and origin_kind != Tile.NANKEEN and origin_kind != Tile.JEAN and origin_kind != Tile.LINSEY and origin_kind != Tile.HUCK and origin_kind != Tile.DIMITY and origin_kind != Tile.OSNABURG and origin_kind != Tile.NAINSOOK:
+	if origin_kind != Tile.SILL and origin_kind != Tile.SHADE and origin_kind != Tile.BAIZE and origin_kind != Tile.SCRIM and origin_kind != Tile.GAUZE and origin_kind != Tile.VOILE and origin_kind != Tile.LAWN and origin_kind != Tile.MUSLIN and origin_kind != Tile.CAMBRIC and origin_kind != Tile.HOLLAND and origin_kind != Tile.BUCKRAM and origin_kind != Tile.TICKING and origin_kind != Tile.DENIM and origin_kind != Tile.CANVAS and origin_kind != Tile.DRILL and origin_kind != Tile.TWILL and origin_kind != Tile.DUCK and origin_kind != Tile.NANKEEN and origin_kind != Tile.JEAN and origin_kind != Tile.LINSEY and origin_kind != Tile.HUCK and origin_kind != Tile.DIMITY and origin_kind != Tile.OSNABURG and origin_kind != Tile.NAINSOOK and origin_kind != Tile.LONGCLOTH and origin_kind != Tile.ORGANDY and origin_kind != Tile.TARLATAN and origin_kind != Tile.PERCALE and origin_kind != Tile.BATISTE and origin_kind != Tile.BROADCLOTH and origin_kind != Tile.CHAMBRAY and origin_kind != Tile.SEERSUCKER and origin_kind != Tile.GINGHAM and origin_kind != Tile.SHIRTING and origin_kind != Tile.ZEPHYR and origin_kind != Tile.POPLIN and origin_kind != Tile.SATEEN and origin_kind != Tile.FAILLE and origin_kind != Tile.GROSGRAIN and origin_kind != Tile.TAFFETA and origin_kind != Tile.ORGANZA and origin_kind != Tile.CHIFFON and origin_kind != Tile.GEORGETTE and origin_kind != Tile.NINON and origin_kind != Tile.CHARMEUSE and origin_kind != Tile.TULLE:
 		for dir in DIRS:
 			var nxt: Vector2i = origin + dir
 			var seed_kind := tile_at(state, nxt.x, nxt.y)
@@ -1115,10 +1961,10 @@ static func lamp_lights(state: Dictionary, lamp: Dictionary) -> Array:
 		# and it still passes after the canvas itself is dark. A lamp standing
 		# on the canvas does not shine past it. The early step onto the lit
 		# canvas succeeds and puts that cell out.
-		var cloth_out: bool = (cell_kind == Tile.CANVAS or cell_kind == Tile.DRILL or cell_kind == Tile.TWILL or cell_kind == Tile.DUCK or cell_kind == Tile.NANKEEN or cell_kind == Tile.JEAN or cell_kind == Tile.LINSEY or cell_kind == Tile.HUCK or cell_kind == Tile.DIMITY or cell_kind == Tile.OSNABURG or cell_kind == Tile.NAINSOOK) and state.has("out") and state["out"].has(cell)
+		var cloth_out: bool = (cell_kind == Tile.CANVAS or cell_kind == Tile.DRILL or cell_kind == Tile.TWILL or cell_kind == Tile.DUCK or cell_kind == Tile.NANKEEN or cell_kind == Tile.JEAN or cell_kind == Tile.LINSEY or cell_kind == Tile.HUCK or cell_kind == Tile.DIMITY or cell_kind == Tile.OSNABURG or cell_kind == Tile.NAINSOOK or cell_kind == Tile.LONGCLOTH or cell_kind == Tile.ORGANDY or cell_kind == Tile.TARLATAN or cell_kind == Tile.PERCALE or cell_kind == Tile.BATISTE or cell_kind == Tile.BROADCLOTH or cell_kind == Tile.CHAMBRAY or cell_kind == Tile.SEERSUCKER or cell_kind == Tile.GINGHAM or cell_kind == Tile.SHIRTING or cell_kind == Tile.ZEPHYR or cell_kind == Tile.POPLIN or cell_kind == Tile.SATEEN or cell_kind == Tile.FAILLE or cell_kind == Tile.GROSGRAIN or cell_kind == Tile.TAFFETA or cell_kind == Tile.ORGANZA or cell_kind == Tile.CHIFFON or cell_kind == Tile.GEORGETTE or cell_kind == Tile.NINON or cell_kind == Tile.CHARMEUSE or cell_kind == Tile.TULLE) and state.has("out") and state["out"].has(cell)
 		if cell_kind != Tile.GRATE and cell_kind != Tile.PANE and cell_kind != Tile.SHADE and cell_kind != Tile.MICA and cell_kind != Tile.BAIZE and not cloth_out:
 			lit.append(cell)
-		if (cell_kind == Tile.GAUZE or cell_kind == Tile.VOILE or cell_kind == Tile.HOLLAND or cell_kind == Tile.BUCKRAM or cell_kind == Tile.TICKING or cell_kind == Tile.DENIM or cell_kind == Tile.CANVAS or cell_kind == Tile.DRILL or cell_kind == Tile.TWILL or cell_kind == Tile.DUCK or cell_kind == Tile.NANKEEN or cell_kind == Tile.JEAN or cell_kind == Tile.LINSEY or cell_kind == Tile.HUCK or cell_kind == Tile.DIMITY or cell_kind == Tile.OSNABURG or cell_kind == Tile.NAINSOOK) and cell == origin:
+		if (cell_kind == Tile.GAUZE or cell_kind == Tile.VOILE or cell_kind == Tile.HOLLAND or cell_kind == Tile.BUCKRAM or cell_kind == Tile.TICKING or cell_kind == Tile.DENIM or cell_kind == Tile.CANVAS or cell_kind == Tile.DRILL or cell_kind == Tile.TWILL or cell_kind == Tile.DUCK or cell_kind == Tile.NANKEEN or cell_kind == Tile.JEAN or cell_kind == Tile.LINSEY or cell_kind == Tile.HUCK or cell_kind == Tile.DIMITY or cell_kind == Tile.OSNABURG or cell_kind == Tile.NAINSOOK or cell_kind == Tile.LONGCLOTH or cell_kind == Tile.ORGANDY or cell_kind == Tile.TARLATAN or cell_kind == Tile.PERCALE or cell_kind == Tile.BATISTE or cell_kind == Tile.BROADCLOTH or cell_kind == Tile.CHAMBRAY or cell_kind == Tile.SEERSUCKER or cell_kind == Tile.GINGHAM or cell_kind == Tile.SHIRTING or cell_kind == Tile.ZEPHYR or cell_kind == Tile.POPLIN or cell_kind == Tile.SATEEN or cell_kind == Tile.FAILLE or cell_kind == Tile.GROSGRAIN or cell_kind == Tile.TAFFETA or cell_kind == Tile.ORGANZA or cell_kind == Tile.CHIFFON or cell_kind == Tile.GEORGETTE or cell_kind == Tile.NINON or cell_kind == Tile.CHARMEUSE or cell_kind == Tile.TULLE) and cell == origin:
 			continue
 		if cell_kind == Tile.SILL or cell_kind == Tile.SHADE or cell_kind == Tile.BAIZE or cell_kind == Tile.SCRIM or cell_kind == Tile.LAWN or cell_kind == Tile.MUSLIN or cell_kind == Tile.CAMBRIC:
 			continue
@@ -1180,7 +2026,7 @@ static func watched_tiles(state: Dictionary, lit: Dictionary = {}) -> Dictionary
 			# the gauze itself can be watched. A dark gauze is ordinary dark
 			# floor, so sight stops there.
 			var kind := tile_at(state, cell.x, cell.y)
-			if kind == Tile.SILL or ((kind == Tile.CURTAIN or kind == Tile.SCREEN or kind == Tile.TICKING or kind == Tile.DRILL or kind == Tile.TWILL or kind == Tile.DUCK or kind == Tile.NANKEEN or kind == Tile.JEAN or kind == Tile.LINSEY or kind == Tile.HUCK or kind == Tile.DIMITY or kind == Tile.OSNABURG or kind == Tile.NAINSOOK) and dist > 0):
+			if kind == Tile.SILL or ((kind == Tile.CURTAIN or kind == Tile.SCREEN or kind == Tile.TICKING or kind == Tile.DRILL or kind == Tile.TWILL or kind == Tile.DUCK or kind == Tile.NANKEEN or kind == Tile.JEAN or kind == Tile.LINSEY or kind == Tile.HUCK or kind == Tile.DIMITY or kind == Tile.OSNABURG or kind == Tile.NAINSOOK or kind == Tile.LONGCLOTH or kind == Tile.ORGANDY or kind == Tile.TARLATAN or kind == Tile.PERCALE or kind == Tile.BATISTE or kind == Tile.BROADCLOTH or kind == Tile.CHAMBRAY or kind == Tile.SEERSUCKER or kind == Tile.GINGHAM or kind == Tile.SHIRTING or kind == Tile.ZEPHYR or kind == Tile.POPLIN or kind == Tile.SATEEN or kind == Tile.FAILLE or kind == Tile.GROSGRAIN or kind == Tile.TAFFETA or kind == Tile.ORGANZA or kind == Tile.CHIFFON or kind == Tile.GEORGETTE or kind == Tile.NINON or kind == Tile.CHARMEUSE or kind == Tile.TULLE) and dist > 0):
 				continue
 			if dist >= int(guard["vision"]):
 				continue
@@ -1228,7 +2074,7 @@ static func loss_reason(state: Dictionary, lit: Dictionary = {}) -> String:
 
 static func guard_walkable(state: Dictionary, x: int, y: int) -> bool:
 	var kind := tile_at(state, x, y)
-	return kind == Tile.FLOOR or kind == Tile.EXIT or kind == Tile.PLATE or kind == Tile.BELL or kind == Tile.CURTAIN or kind == Tile.MUSLIN or kind == Tile.CAMBRIC or kind == Tile.HOLLAND or kind == Tile.BUCKRAM or kind == Tile.TICKING or kind == Tile.DENIM or kind == Tile.CANVAS or kind == Tile.DRILL or kind == Tile.TWILL or kind == Tile.DUCK or kind == Tile.NANKEEN or kind == Tile.JEAN or kind == Tile.LINSEY or kind == Tile.HUCK or kind == Tile.DIMITY or kind == Tile.OSNABURG or kind == Tile.NAINSOOK
+	return kind == Tile.FLOOR or kind == Tile.EXIT or kind == Tile.PLATE or kind == Tile.BELL or kind == Tile.CURTAIN or kind == Tile.MUSLIN or kind == Tile.CAMBRIC or kind == Tile.HOLLAND or kind == Tile.BUCKRAM or kind == Tile.TICKING or kind == Tile.DENIM or kind == Tile.CANVAS or kind == Tile.DRILL or kind == Tile.TWILL or kind == Tile.DUCK or kind == Tile.NANKEEN or kind == Tile.JEAN or kind == Tile.LINSEY or kind == Tile.HUCK or kind == Tile.DIMITY or kind == Tile.OSNABURG or kind == Tile.NAINSOOK or kind == Tile.LONGCLOTH or kind == Tile.ORGANDY or kind == Tile.TARLATAN or kind == Tile.PERCALE or kind == Tile.BATISTE or kind == Tile.BROADCLOTH or kind == Tile.CHAMBRAY or kind == Tile.SEERSUCKER or kind == Tile.GINGHAM or kind == Tile.SHIRTING or kind == Tile.ZEPHYR or kind == Tile.POPLIN or kind == Tile.SATEEN or kind == Tile.FAILLE or kind == Tile.GROSGRAIN or kind == Tile.TAFFETA or kind == Tile.ORGANZA or kind == Tile.CHIFFON or kind == Tile.GEORGETTE or kind == Tile.NINON or kind == Tile.CHARMEUSE or kind == Tile.TULLE
 
 
 static func bfs_path(state: Dictionary, sx: int, sy: int, gx: int, gy: int) -> Dictionary:
@@ -1384,6 +2230,47 @@ static func apply(state: Dictionary, action: Dictionary, allow_toggle: bool = tr
 			return _finish(state, Result.ILLEGAL, -1, Vector2i(-1, -1), "stay")
 		if tile_at(state, px, py) == Tile.HUCK:
 			return _finish(state, Result.ILLEGAL, -1, Vector2i(-1, -1), "stay")
+		if tile_at(st, px, py) == Tile.LONGCLOTH or tile_at(st, px, py) == Tile.ORGANDY:
+			if st.has("out"):
+				st["out"].erase(Vector2i(px, py))
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "stay")
+		if tile_at(st, px, py) == Tile.TARLATAN:
+			if not st.has("out"):
+				st["out"] = {}
+			st["out"][Vector2i(px, py)] = true
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "stay")
+		if tile_at(st, px, py) == Tile.BATISTE:
+			if not st.has("out"):
+				st["out"] = {}
+			st["out"][Vector2i(px, py)] = true
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "stay")
+		if tile_at(st, px, py) == Tile.BROADCLOTH:
+			if st.has("out"):
+				st["out"].erase(Vector2i(px, py))
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "stay")
+		if tile_at(st, px, py) == Tile.ZEPHYR:
+			if st.has("out"):
+				st["out"].erase(Vector2i(px, py))
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "stay")
+		if tile_at(st, px, py) == Tile.POPLIN:
+			if light_map(state).has(Vector2i(px, py)):
+				if not st.has("out"):
+					st["out"] = {}
+				st["out"][Vector2i(px, py)] = true
+			elif st.has("out"):
+				st["out"].erase(Vector2i(px, py))
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "stay")
+		if tile_at(st, px, py) == Tile.SATEEN:
+			return _finish(state, Result.ILLEGAL, -1, Vector2i(-1, -1), "stay")
+		if tile_at(st, px, py) == Tile.FAILLE:
+			if not st.has("out"):
+				st["out"] = {}
+			st["out"][Vector2i(px, py)] = true
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "stay")
+		if tile_at(st, px, py) == Tile.GROSGRAIN:
+			if st.has("out"):
+				st["out"].erase(Vector2i(px, py))
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "stay")
 		var lit := light_map(st)
 		var watch := watched_tiles(st, lit)
 		if watch.has(Vector2i(nx, ny)):
@@ -1392,7 +2279,23 @@ static func apply(state: Dictionary, action: Dictionary, allow_toggle: bool = tr
 			player["fx"] = dx
 			player["fy"] = dy
 			return _finish(st, Result.LOSS, -1, Vector2i(-1, -1), "watched")
-		if dest == Tile.DUCK or dest == Tile.HUCK or dest == Tile.NAINSOOK:
+		if dest == Tile.BATISTE:
+			if st.has("out"):
+				st["out"].erase(Vector2i(nx, ny))
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "dark")
+		if dest == Tile.BROADCLOTH:
+			if st.has("out"):
+				st["out"].erase(Vector2i(nx, ny))
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "dark")
+		if dest == Tile.CHAMBRAY:
+			if st.has("out"):
+				st["out"].erase(Vector2i(nx, ny))
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "dark")
+		if dest == Tile.SEERSUCKER:
+			if st.has("out"):
+				st["out"].erase(Vector2i(nx, ny))
+			return _finish(st, Result.ILLEGAL, -1, Vector2i(-1, -1), "dark")
+		if dest == Tile.DUCK or dest == Tile.HUCK or dest == Tile.NAINSOOK or dest == Tile.LONGCLOTH or dest == Tile.PERCALE:
 			return _finish(state, Result.ILLEGAL, -1, Vector2i(-1, -1), "dark")
 		if dest == Tile.DENIM:
 			if not lit.has(Vector2i(nx, ny)):
@@ -1400,7 +2303,7 @@ static func apply(state: Dictionary, action: Dictionary, allow_toggle: bool = tr
 		elif dest == Tile.GAP:
 			if not lit.has(Vector2i(nx, ny)):
 				return _finish(state, Result.ILLEGAL, -1, Vector2i(-1, -1), "darkgap")
-		elif dest == Tile.GRATE or dest == Tile.SHADE or dest == Tile.MICA or dest == Tile.BAIZE or dest == Tile.VOILE or dest == Tile.LAWN or dest == Tile.CAMBRIC or dest == Tile.HOLLAND or dest == Tile.TICKING or dest == Tile.CANVAS or dest == Tile.DRILL or dest == Tile.TWILL or dest == Tile.NANKEEN or dest == Tile.JEAN or dest == Tile.LINSEY or dest == Tile.DIMITY or dest == Tile.OSNABURG:
+		elif dest == Tile.GRATE or dest == Tile.SHADE or dest == Tile.MICA or dest == Tile.BAIZE or dest == Tile.VOILE or dest == Tile.LAWN or dest == Tile.CAMBRIC or dest == Tile.HOLLAND or dest == Tile.TICKING or dest == Tile.CANVAS or dest == Tile.DRILL or dest == Tile.TWILL or dest == Tile.NANKEEN or dest == Tile.JEAN or dest == Tile.LINSEY or dest == Tile.DIMITY or dest == Tile.OSNABURG or dest == Tile.ORGANDY or dest == Tile.TARLATAN or dest == Tile.GINGHAM or dest == Tile.SHIRTING or dest == Tile.ZEPHYR or dest == Tile.POPLIN or dest == Tile.SATEEN or dest == Tile.FAILLE or dest == Tile.GROSGRAIN or dest == Tile.TAFFETA or dest == Tile.ORGANZA or dest == Tile.CHIFFON or dest == Tile.GEORGETTE or dest == Tile.NINON or dest == Tile.CHARMEUSE or dest == Tile.TULLE:
 			pass
 		elif dest == Tile.FLOOR or dest == Tile.EXIT or dest == Tile.PLATE or dest == Tile.BELL or dest == Tile.SILL or dest == Tile.CURTAIN or dest == Tile.SCREEN or dest == Tile.GLAZE or dest == Tile.SCRIM or dest == Tile.GAUZE or dest == Tile.MUSLIN or dest == Tile.BUCKRAM:
 			if lit.has(Vector2i(nx, ny)):
@@ -1428,10 +2331,84 @@ static func apply(state: Dictionary, action: Dictionary, allow_toggle: bool = tr
 			st["out"].erase(Vector2i(nx, ny))
 		elif dest == Tile.DIMITY and st.has("out"):
 			st["out"].erase(Vector2i(nx, ny))
+		elif dest == Tile.TARLATAN and st.has("out"):
+			st["out"].erase(Vector2i(nx, ny))
+		elif dest == Tile.SHIRTING and st.has("out"):
+			st["out"].erase(Vector2i(nx, ny))
+		elif dest == Tile.ZEPHYR and st.has("out"):
+			st["out"].erase(Vector2i(nx, ny))
+		elif dest == Tile.POPLIN and st.has("out"):
+			st["out"].erase(Vector2i(nx, ny))
+		elif dest == Tile.SATEEN and st.has("out"):
+			st["out"].erase(Vector2i(nx, ny))
+		elif dest == Tile.FAILLE and st.has("out"):
+			st["out"].erase(Vector2i(nx, ny))
+		elif dest == Tile.GROSGRAIN and st.has("out"):
+			st["out"].erase(Vector2i(nx, ny))
+		elif dest == Tile.TAFFETA and st.has("out"):
+			st["out"].erase(Vector2i(nx, ny))
+		elif dest == Tile.ORGANZA and st.has("out"):
+			st["out"].erase(Vector2i(nx, ny))
+		elif dest == Tile.GEORGETTE and st.has("out"):
+			st["out"].erase(Vector2i(nx, ny))
+		elif dest == Tile.CHARMEUSE and st.has("out"):
+			st["out"].erase(Vector2i(nx, ny))
 		if tile_at(st, px, py) == Tile.DIMITY or tile_at(st, px, py) == Tile.OSNABURG or tile_at(st, px, py) == Tile.NAINSOOK:
 			if not st.has("out"):
 				st["out"] = {}
 			st["out"][Vector2i(px, py)] = true
+		if tile_at(st, px, py) == Tile.PERCALE and st.has("out"):
+			st["out"].erase(Vector2i(px, py))
+		if tile_at(st, px, py) == Tile.CHAMBRAY:
+			if not st.has("out"):
+				st["out"] = {}
+			st["out"][Vector2i(px, py)] = true
+		if tile_at(st, px, py) == Tile.SEERSUCKER and st.has("out"):
+			st["out"].erase(Vector2i(px, py))
+		if tile_at(st, px, py) == Tile.GINGHAM and st.has("out"):
+			st["out"].erase(Vector2i(px, py))
+		if tile_at(st, px, py) == Tile.SHIRTING and st.has("out"):
+			st["out"].erase(Vector2i(px, py))
+		if tile_at(st, px, py) == Tile.TAFFETA:
+			if light_map(state).has(Vector2i(px, py)):
+				if not st.has("out"):
+					st["out"] = {}
+				st["out"][Vector2i(px, py)] = true
+			elif st.has("out"):
+				st["out"].erase(Vector2i(px, py))
+		if tile_at(st, px, py) == Tile.ORGANZA:
+			if not st.has("out"):
+				st["out"] = {}
+			st["out"][Vector2i(px, py)] = true
+		if tile_at(st, px, py) == Tile.CHIFFON:
+			if light_map(state).has(Vector2i(px, py)):
+				if not st.has("out"):
+					st["out"] = {}
+				st["out"][Vector2i(px, py)] = true
+			elif st.has("out"):
+				st["out"].erase(Vector2i(px, py))
+		if tile_at(st, px, py) == Tile.GEORGETTE:
+			if not st.has("out"):
+				st["out"] = {}
+			st["out"][Vector2i(px, py)] = true
+		if tile_at(st, px, py) == Tile.NINON:
+			if light_map(state).has(Vector2i(px, py)):
+				if not st.has("out"):
+					st["out"] = {}
+				st["out"][Vector2i(px, py)] = true
+			elif st.has("out"):
+				st["out"].erase(Vector2i(px, py))
+		if tile_at(st, px, py) == Tile.CHARMEUSE:
+			if not st.has("out"):
+				st["out"] = {}
+			st["out"][Vector2i(px, py)] = true
+		if tile_at(st, px, py) == Tile.TULLE:
+			if light_map(state).has(Vector2i(px, py)):
+				if not st.has("out"):
+					st["out"] = {}
+				st["out"][Vector2i(px, py)] = true
+			elif st.has("out"):
+				st["out"].erase(Vector2i(px, py))
 		if dest == Tile.PLATE:
 			var plate_guard := nearest_guard(st, {"x": nx, "y": ny})
 			if plate_guard >= 0:
@@ -1451,7 +2428,7 @@ static func apply(state: Dictionary, action: Dictionary, allow_toggle: bool = tr
 		if absi(int(lamp["x"]) - int(player["x"])) + absi(int(lamp["y"]) - int(player["y"])) != 1:
 			return _finish(state, Result.ILLEGAL, -1, Vector2i(-1, -1), "range")
 		var here := tile_at(st, player["x"], player["y"])
-		if here != Tile.FLOOR and here != Tile.EXIT and here != Tile.PLATE and here != Tile.BELL and here != Tile.GRATE and here != Tile.SILL and here != Tile.CURTAIN and here != Tile.SHADE and here != Tile.SCREEN and here != Tile.GLAZE and here != Tile.MICA and here != Tile.BAIZE and here != Tile.SCRIM and here != Tile.GAUZE and here != Tile.VOILE and here != Tile.LAWN and here != Tile.MUSLIN and here != Tile.CAMBRIC and here != Tile.HOLLAND and here != Tile.BUCKRAM and here != Tile.TICKING and here != Tile.DENIM and here != Tile.CANVAS and here != Tile.DRILL and here != Tile.TWILL and here != Tile.DUCK and here != Tile.NANKEEN and here != Tile.JEAN and here != Tile.LINSEY and here != Tile.HUCK and here != Tile.DIMITY and here != Tile.OSNABURG and here != Tile.NAINSOOK:
+		if here != Tile.FLOOR and here != Tile.EXIT and here != Tile.PLATE and here != Tile.BELL and here != Tile.GRATE and here != Tile.SILL and here != Tile.CURTAIN and here != Tile.SHADE and here != Tile.SCREEN and here != Tile.GLAZE and here != Tile.MICA and here != Tile.BAIZE and here != Tile.SCRIM and here != Tile.GAUZE and here != Tile.VOILE and here != Tile.LAWN and here != Tile.MUSLIN and here != Tile.CAMBRIC and here != Tile.HOLLAND and here != Tile.BUCKRAM and here != Tile.TICKING and here != Tile.DENIM and here != Tile.CANVAS and here != Tile.DRILL and here != Tile.TWILL and here != Tile.DUCK and here != Tile.NANKEEN and here != Tile.JEAN and here != Tile.LINSEY and here != Tile.HUCK and here != Tile.DIMITY and here != Tile.OSNABURG and here != Tile.NAINSOOK and here != Tile.LONGCLOTH and here != Tile.ORGANDY and here != Tile.TARLATAN and here != Tile.PERCALE and here != Tile.BATISTE and here != Tile.BROADCLOTH and here != Tile.CHAMBRAY and here != Tile.SEERSUCKER and here != Tile.GINGHAM and here != Tile.SHIRTING and here != Tile.ZEPHYR and here != Tile.POPLIN and here != Tile.SATEEN and here != Tile.FAILLE and here != Tile.GROSGRAIN and here != Tile.TAFFETA and here != Tile.ORGANZA and here != Tile.CHIFFON and here != Tile.GEORGETTE and here != Tile.NINON and here != Tile.CHARMEUSE and here != Tile.TULLE:
 			return _finish(state, Result.ILLEGAL, -1, Vector2i(-1, -1), "range")
 		var was_lit: bool = lamp["lit"]
 		lamp["lit"] = not was_lit
