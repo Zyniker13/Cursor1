@@ -62,6 +62,7 @@ const COL_FIFTIETH := Color("5A6A7A")
 const COL_FIFTY_FIRST := Color("7A685A")
 const COL_FIFTY_SECOND := Color("5A7A68")
 const COL_FIFTY_THIRD := Color("4A8A6A")
+const COL_FIFTY_FOURTH := Color("3A6A8A")
 const COL_BAD := Color("E07A6A")
 const COL_GOOD := Color("8FCB7A")
 
@@ -736,7 +737,9 @@ func _office_help_text() -> String:
 		return "The schedule lists twenty-five matches and one bye every week. Watch and Skip play your match, and the other twenty-four matches are recorded with it. On a bye there is no match to watch. The other twenty-five matches are recorded, and training still drills. One hundred two weeks means one hundred two drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 51st, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
 	if Sport.CLUB_COUNT == 52:
 		return "The schedule lists all twenty-six matches every week. There is no bye. Watch and Skip play your match, and the other twenty-five matches are recorded with it. Training still drills. One hundred two weeks means one hundred two drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 52nd, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
-	return "The schedule lists twenty-six matches and one bye every week. Watch and Skip play your match, and the other twenty-five matches are recorded with it. On a bye there is no match to watch. The other twenty-six matches are recorded, and training still drills. One hundred six weeks means one hundred six drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 53rd, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	if Sport.CLUB_COUNT == 53:
+		return "The schedule lists twenty-six matches and one bye every week. Watch and Skip play your match, and the other twenty-five matches are recorded with it. On a bye there is no match to watch. The other twenty-six matches are recorded, and training still drills. One hundred six weeks means one hundred six drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 53rd, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
+	return "The schedule lists all twenty-seven matches every week. There is no bye. Watch and Skip play your match, and the other twenty-six matches are recorded with it. Training still drills. One hundred six weeks means one hundred six drills. The final is a series, and the same lineup, tactic, training, Watch, and Skip work for every final game. A tie in a final game is not a win for either side, and the series continues until one club has two wins. If Lumen Reedmice finish 3rd through 54th, the season ends on the board. Keyboard: Tab then Enter. Keys 1-4 pick a slot, Left/Right change that batter, T tactic, Y training, W watch, S skip, N continue, R restart on the office or the board."
 
 
 func _board_intro_text() -> String:
@@ -806,7 +809,9 @@ func _board_intro_text() -> String:
 		return "One-hundred-two-week double round-robin in %s, twenty-five matches and one bye a week, then a best-of-three final." % Sport.TOWN
 	if Sport.CLUB_COUNT == 52:
 		return "One-hundred-two-week double round-robin in %s, twenty-six matches a week and no bye, then a best-of-three final." % Sport.TOWN
-	return "One-hundred-six-week double round-robin in %s, twenty-six matches and one bye a week, then a best-of-three final." % Sport.TOWN
+	if Sport.CLUB_COUNT == 53:
+		return "One-hundred-six-week double round-robin in %s, twenty-six matches and one bye a week, then a best-of-three final." % Sport.TOWN
+	return "One-hundred-six-week double round-robin in %s, twenty-seven matches a week and no bye, then a best-of-three final." % Sport.TOWN
 
 
 func _refresh_season_copy() -> void:
@@ -918,7 +923,7 @@ func _refresh_office() -> void:
 		]
 	elif on_bye:
 		tactic_help.text = tactic_line + " This week is a bye, so the tactic is not used. There is no match to watch."
-		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else ("sixteen" if Sport.MATCHES_PER_WEEK == 16 else ("seventeen" if Sport.MATCHES_PER_WEEK == 17 else ("eighteen" if Sport.MATCHES_PER_WEEK == 18 else ("nineteen" if Sport.MATCHES_PER_WEEK == 19 else ("twenty" if Sport.MATCHES_PER_WEEK == 20 else ("twenty-one" if Sport.MATCHES_PER_WEEK == 21 else ("twenty-two" if Sport.MATCHES_PER_WEEK == 22 else ("twenty-three" if Sport.MATCHES_PER_WEEK == 23 else ("twenty-four" if Sport.MATCHES_PER_WEEK == 24 else ("twenty-five" if Sport.MATCHES_PER_WEEK == 25 else "twenty-six")))))))))))))))
+		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else ("sixteen" if Sport.MATCHES_PER_WEEK == 16 else ("seventeen" if Sport.MATCHES_PER_WEEK == 17 else ("eighteen" if Sport.MATCHES_PER_WEEK == 18 else ("nineteen" if Sport.MATCHES_PER_WEEK == 19 else ("twenty" if Sport.MATCHES_PER_WEEK == 20 else ("twenty-one" if Sport.MATCHES_PER_WEEK == 21 else ("twenty-two" if Sport.MATCHES_PER_WEEK == 22 else ("twenty-three" if Sport.MATCHES_PER_WEEK == 23 else ("twenty-four" if Sport.MATCHES_PER_WEEK == 24 else ("twenty-five" if Sport.MATCHES_PER_WEEK == 25 else ("twenty-six" if Sport.MATCHES_PER_WEEK == 26 else "twenty-seven"))))))))))))))))
 		training_help.text = "After the week, every %s player gains +1 %s, capped at %d. All %d clubs drill every week, including the bye. The other %s matches are recorded." % [
 			Sport.PLAYER_CLUB, Sport.STAT_LABEL[training], Sport.STAT_CAP, Sport.CLUB_COUNT, bye_word,
 		]
@@ -981,7 +986,7 @@ func _opponent_blurb() -> String:
 	var card: Dictionary = series.fixture()
 	if bool(card.get("is_bye", false)):
 		var bye_lines: Array = []
-		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else ("sixteen" if Sport.MATCHES_PER_WEEK == 16 else ("seventeen" if Sport.MATCHES_PER_WEEK == 17 else ("eighteen" if Sport.MATCHES_PER_WEEK == 18 else ("nineteen" if Sport.MATCHES_PER_WEEK == 19 else ("twenty" if Sport.MATCHES_PER_WEEK == 20 else ("twenty-one" if Sport.MATCHES_PER_WEEK == 21 else ("twenty-two" if Sport.MATCHES_PER_WEEK == 22 else ("twenty-three" if Sport.MATCHES_PER_WEEK == 23 else ("twenty-four" if Sport.MATCHES_PER_WEEK == 24 else ("twenty-five" if Sport.MATCHES_PER_WEEK == 25 else "twenty-six")))))))))))))))
+		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else ("sixteen" if Sport.MATCHES_PER_WEEK == 16 else ("seventeen" if Sport.MATCHES_PER_WEEK == 17 else ("eighteen" if Sport.MATCHES_PER_WEEK == 18 else ("nineteen" if Sport.MATCHES_PER_WEEK == 19 else ("twenty" if Sport.MATCHES_PER_WEEK == 20 else ("twenty-one" if Sport.MATCHES_PER_WEEK == 21 else ("twenty-two" if Sport.MATCHES_PER_WEEK == 22 else ("twenty-three" if Sport.MATCHES_PER_WEEK == 23 else ("twenty-four" if Sport.MATCHES_PER_WEEK == 24 else ("twenty-five" if Sport.MATCHES_PER_WEEK == 25 else ("twenty-six" if Sport.MATCHES_PER_WEEK == 26 else "twenty-seven"))))))))))))))))
 		bye_lines.append("Bye. There is no match to watch. The other %s matches are recorded. No match is recorded for %s." % [bye_word, str(card["bye_club"])])
 		for other in series.other_fixtures():
 			bye_lines.append(_other_fixture_line(other, int(series.week)))
@@ -1310,7 +1315,7 @@ func _result_text(played: Dictionary) -> String:
 		])
 		lines.append(_series_follow(played))
 	elif str(played.get("player_result", "")) == "bye":
-		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else ("sixteen" if Sport.MATCHES_PER_WEEK == 16 else ("seventeen" if Sport.MATCHES_PER_WEEK == 17 else ("eighteen" if Sport.MATCHES_PER_WEEK == 18 else ("nineteen" if Sport.MATCHES_PER_WEEK == 19 else ("twenty" if Sport.MATCHES_PER_WEEK == 20 else ("twenty-one" if Sport.MATCHES_PER_WEEK == 21 else ("twenty-two" if Sport.MATCHES_PER_WEEK == 22 else ("twenty-three" if Sport.MATCHES_PER_WEEK == 23 else ("twenty-four" if Sport.MATCHES_PER_WEEK == 24 else ("twenty-five" if Sport.MATCHES_PER_WEEK == 25 else "twenty-six")))))))))))))))
+		var bye_word: String = "ten" if Sport.MATCHES_PER_WEEK == 10 else ("eleven" if Sport.MATCHES_PER_WEEK == 11 else ("twelve" if Sport.MATCHES_PER_WEEK == 12 else ("thirteen" if Sport.MATCHES_PER_WEEK == 13 else ("fourteen" if Sport.MATCHES_PER_WEEK == 14 else ("fifteen" if Sport.MATCHES_PER_WEEK == 15 else ("sixteen" if Sport.MATCHES_PER_WEEK == 16 else ("seventeen" if Sport.MATCHES_PER_WEEK == 17 else ("eighteen" if Sport.MATCHES_PER_WEEK == 18 else ("nineteen" if Sport.MATCHES_PER_WEEK == 19 else ("twenty" if Sport.MATCHES_PER_WEEK == 20 else ("twenty-one" if Sport.MATCHES_PER_WEEK == 21 else ("twenty-two" if Sport.MATCHES_PER_WEEK == 22 else ("twenty-three" if Sport.MATCHES_PER_WEEK == 23 else ("twenty-four" if Sport.MATCHES_PER_WEEK == 24 else ("twenty-five" if Sport.MATCHES_PER_WEEK == 25 else ("twenty-six" if Sport.MATCHES_PER_WEEK == 26 else "twenty-seven"))))))))))))))))
 		lines.append("Bye. There is no match to watch. The other %s matches are recorded. No match is recorded for %s." % [bye_word, str(played.get("bye_club", ""))])
 		if played.has("other_matches"):
 			for other in played["other_matches"]:
@@ -1580,6 +1585,8 @@ func _club_color(club: String) -> Color:
 		return COL_FIFTY_SECOND
 	if Sport.CLUB_NAMES.size() > 52 and club == str(Sport.CLUB_NAMES[52]):
 		return COL_FIFTY_THIRD
+	if Sport.CLUB_NAMES.size() > 53 and club == str(Sport.CLUB_NAMES[53]):
+		return COL_FIFTY_FOURTH
 	return COL_MUTED
 
 
