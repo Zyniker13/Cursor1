@@ -1492,6 +1492,14 @@ static func all() -> Array:
 		gadolinizing_scrap(),
 		gadolinizing_bin(),
 		gadolinizing_hold(),
+		terbizing_step(),
+		still_terbizing(),
+		seat_terbizing(),
+		terbizing_gate(),
+		two_terbizings(),
+		terbizing_scrap(),
+		terbizing_bin(),
+		terbizing_hold(),
 	]
 
 
@@ -50084,5 +50092,409 @@ static func europizing_hold() -> Dictionary:
 	}
 
 
+static func terbizing_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1169,
+		"name": "Terbizing Step",
+		"blurb": "The first item arrives from ahead and leaves left, through four sources, into a kiln. The plate leaves behind, through four sources.",
+		"rule": "The first item is ore. It arrives from ahead and leaves left. Four cells directly left are only sources, so the ore steps through all four into the kiln. The plate leaves behind. Four cells directly behind are only sources, so the plate steps through all four onto the plate bin. The tool faces south, so the ore goes east and the plate goes north. A quenching steps through three sources on each path and does not take the fourth. A drawing steps through two sources on each path and does not take the third. A bolster steps the ore through one left source and does not step the plate. A raising steps through one source on each path and does not take the second. A bridle does not step the ore through a left source. A spheroidizing sends the ore behind onto the plate bin. " + COBALTIZING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(1, 6, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(2, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(1, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(7, 5, [rules.Mat.INGOT]),
+			sink(1, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(0, 5),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.TERBIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.TERBIZING, 1, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 6, 5, rules.Dir.EAST),
+		],
+	}
 
 
+static func still_terbizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1170,
+		"name": "Still Terbizing",
+		"blurb": "The tray has one belt, on the crossing. The terbizing faces south. The first item arrives from ahead and leaves left, and the later item leaves behind.",
+		"rule": "The tray has one belt, on the crossing. The terbizing faces south and takes the pair from ahead. The ore leaves left, through four sources, into the kiln, and the plate leaves behind through four sources onto the plate bin. The belt carries the ingot off that lane. A filter scraps a side stream. A quenching does not step through the fourth source. A spheroidizing sends the ore behind onto the plate bin. " + COBALTIZING_MISS + " A belt on the terbizing cell refuses an arrival from ahead.",
+		"w": 10,
+		"h": 7,
+		"sources": [
+			source(2, 6, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(0, 4, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(9, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(1, 3),
+		],
+		"walls": [
+			cell(1, 5),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.TERBIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.TERBIZING, 2, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 8, 5, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 3, rules.Dir.NORTH),
+		],
+	}
+
+
+static func seat_terbizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1171,
+		"name": "Seat Terbizing",
+		"blurb": "The terbizing starts off the lane. Seat it where the ore arrives from ahead and leaves left.",
+		"rule": "The terbizing starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves left, through four sources, into the kiln, and the plate leaves behind through four sources. Leaving it parked misses. A quenching does not step through the fourth source. A spheroidizing sends the ore behind onto the plate bin. " + COBALTIZING_MISS + "",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(1, 6, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(2, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(1, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(7, 5, [rules.Mat.INGOT]),
+			sink(1, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(0, 5),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.TERBIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+			piece(rules.Kind.TERBIZING, 0, 6, rules.Dir.SOUTH),
+		],
+		"solution": [
+			piece(rules.Kind.TERBIZING, 1, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 6, 5, rules.Dir.EAST),
+		],
+	}
+
+
+static func terbizing_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1172,
+		"name": "Terbizing Gate",
+		"blurb": "A wall closes the side. The ore still leaves left, through four sources, into the kiln, and the plate leaves behind.",
+		"rule": "A wall closes the side. The first item arrives from ahead and leaves left. Four cells directly left are only sources, so the ore steps through all four into the kiln. The plate leaves behind and steps through four sources. A quenching does not step through the fourth source. A spheroidizing sends the ore behind onto the plate bin. " + COBALTIZING_MISS + "",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(1, 6, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(2, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(1, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(7, 5, [rules.Mat.INGOT]),
+			sink(1, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(0, 5),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.TERBIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 59,
+			rules.Mat.PLATE, 60,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.TERBIZING, 1, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 6, 5, rules.Dir.EAST),
+		],
+	}
+
+
+static func two_terbizings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1173,
+		"name": "Two Terbizings",
+		"blurb": "Two terbizings take two lanes from ahead. Each ore leaves left, through four sources, and each plate leaves behind.",
+		"rule": "Two terbizings take two lanes from ahead. Each first item leaves left and steps through four sources into its kiln. Each plate leaves behind and steps through four sources onto its plate bin. One lane is half. A quenching does not step through the fourth source. A spheroidizing sends the ore behind onto the plate bin. " + COBALTIZING_MISS + "",
+		"w": 16,
+		"h": 7,
+		"sources": [
+			source(1, 6, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(2, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(1, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(1, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(9, 6, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(10, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(11, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(12, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(13, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(9, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(9, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(9, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(9, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(7, 5, [rules.Mat.INGOT]),
+			sink(1, 0, [rules.Mat.PLATE]),
+			sink(15, 5, [rules.Mat.INGOT]),
+			sink(9, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(0, 5),
+			cell(8, 5),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.TERBIZING, 2,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 118,
+			rules.Mat.PLATE, 120,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.TERBIZING, 1, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 6, 5, rules.Dir.EAST),
+			piece(rules.Kind.TERBIZING, 9, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 14, 5, rules.Dir.EAST),
+		],
+	}
+
+
+static func terbizing_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1174,
+		"name": "Terbizing Scrap",
+		"blurb": "The ore leaves left, away from the scrap, and the plate leaves behind.",
+		"rule": "The first item arrives from ahead and leaves left, through four sources, into the kiln, away from the scrap. The plate leaves behind through four sources onto the plate bin. A filter throws its own stream east into the chute. A quenching does not step through the fourth source. A spheroidizing sends the ore behind onto the plate bin. " + COBALTIZING_MISS + "",
+		"w": 10,
+		"h": 7,
+		"sources": [
+			source(2, 6, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(0, 4, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(9, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(1, 3),
+		],
+		"walls": [
+			cell(1, 5),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.TERBIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.TERBIZING, 2, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 8, 5, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 3, rules.Dir.NORTH),
+		],
+	}
+
+
+static func terbizing_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1175,
+		"name": "Terbizing Bin",
+		"blurb": "The ore leaves left, through four sources, into the split, and the plate leaves behind. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves left. Four cells directly left are only sources, so the ore steps through all four into the kiln. The plate leaves behind through four sources onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. A quenching does not step through the fourth source. A spheroidizing sends the ore behind onto the plate bin. " + COBALTIZING_MISS + "",
+		"w": 11,
+		"h": 7,
+		"sources": [
+			source(2, 6, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(0, 6, rules.Dir.EAST, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(10, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+			sink(6, 6, [rules.Mat.PLATE]),
+			sink(1, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(1, 5),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 2,
+			rules.Kind.TERBIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 104,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.TERBIZING, 2, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+			piece(rules.Kind.SPLITTER, 8, 5, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 9, 5, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 8, 6, rules.Dir.WEST),
+			piece(rules.Kind.PRESS, 7, 6, rules.Dir.WEST),
+		],
+	}
+
+
+static func terbizing_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1176,
+		"name": "Terbizing Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter left and arrival behind, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter left through four sources and the arrival behind through four sources, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + COBALTIZING_HOLD_MISS + "",
+		"w": 10,
+		"h": 7,
+		"sources": [
+			source(2, 6, rules.Dir.NORTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(9, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(1, 5),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.TERBIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.TERBIZING, 2, 5, rules.Dir.SOUTH),
+			piece(rules.Kind.BELT, 8, 5, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+		],
+	}
