@@ -523,9 +523,6 @@ func _build_ui() -> void:
 	var book_row_al := HBoxContainer.new()
 	book_row_al.add_theme_constant_override("separation", 6)
 	book_col.add_child(book_row_al)
-	var book_row_am := HBoxContainer.new()
-	book_row_am.add_theme_constant_override("separation", 6)
-	book_col.add_child(book_row_am)
 	quay_book_button = _button("Quay")
 	quay_book_button.tooltip_text = Charts.HARBOR
 	quay_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -965,7 +962,7 @@ func _build_ui() -> void:
 	nonfoil_book_button.tooltip_text = Charts.NONFOIL
 	nonfoil_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nonfoil_book_button.pressed.connect(_on_book_pressed.bind(150))
-	book_row_am.add_child(nonfoil_book_button)
+	book_row_al.add_child(nonfoil_book_button)
 	billet_book_button = _button("Billet")
 	billet_book_button.tooltip_text = Charts.BILLET
 	billet_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
