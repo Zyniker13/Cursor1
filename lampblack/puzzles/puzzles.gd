@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Eighty wings of the closed museum. Each solution is a list of actions the rules
+## Eighty-one wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -217,6 +217,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 470
 	elif wing == "Merino Wing":
 		wing_number = number - 476
+	elif wing == "Mockado Wing":
+		wing_number = number - 482
 	return {
 		"number": number,
 		"wing": wing,
@@ -326,6 +328,7 @@ static func _all() -> Array:
 	puzzles.append_array(_kersey_wing())
 	puzzles.append_array(_melton_wing())
 	puzzles.append_array(_merino_wing())
+	puzzles.append_array(_mockado_wing())
 	return puzzles
 
 
@@ -9303,6 +9306,120 @@ static func _merino_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Merino Wing"
+		),
+	]
+
+
+static func _mockado_wing() -> Array:
+	return [
+		_puzzle(
+			483,
+			"The Dark Mockado",
+			"This room is about the rule that the mockado starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gt.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Mockado Wing"
+		),
+		_puzzle(
+			484,
+			"The Hidden Mockado",
+			"This room is about the rule that the guard does not see a lit tile through the dark mockado.",
+			PackedStringArray([
+				"#########",
+				"#Gt.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..t....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Mockado Wing"
+		),
+		_puzzle(
+			485,
+			"The Passed Mockado",
+			"This room is about the rule that a second lamp's light passes through the dark mockado.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gt.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Mockado Wing"
+		),
+		_puzzle(
+			486,
+			"The Open Mockado",
+			"This room is about the rule that a guard can enter the dark mockado.",
+			PackedStringArray([
+				"##########",
+				"#Gt.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Mockado Wing"
+		),
+		_puzzle(
+			487,
+			"The Mockado Step",
+			"This room is about the rule that the early step onto the dark mockado succeeds and the mockado stays dark.",
+			PackedStringArray([
+				"#########",
+				"#Gt.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Mockado Wing"
+		),
+		_puzzle(
+			488,
+			"The Last Mockado",
+			"This room is about the rule that the leaving step succeeds, a dark mockado lights, and a lit mockado goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gt.....#",
+				"#..#....#",
+				"#.tGS...#",
+				"#X......#",
+				"#.t.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Mockado Wing"
 		),
 	]
 
