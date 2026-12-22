@@ -421,6 +421,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_nonfoil(at, rot)
 		"unifoil":
 			_draw_unifoil(at, rot)
+		"foilwork":
+			_draw_foilwork(at, rot)
 		"heptfoil":
 			_draw_heptfoil(at, rot)
 		"sexfoil":
@@ -3060,6 +3062,55 @@ func _draw_unifoil(at: Vector2i, rot: int) -> void:
 	else:
 		_unifoil_tick(center, Tracer.rotate_dir(facing, 1), mark)
 		_unifoil_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_foilwork(at: Vector2i, rot: int) -> void:
+	# A raised foilwork. Mixed lobes around the hub.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.foilwork_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var base: Array[Vector2] = [Vector2(0, -0.042), Vector2(-0.03, -0.12), Vector2(0, -0.22), Vector2(0.03, -0.12)]
+	for petal_i in 10:
+		var ang := float(petal_i) * TAU / 10.0
+		var cs := cos(ang)
+		var sn := sin(ang)
+		var prev := Vector2.ZERO
+		var first := Vector2.ZERO
+		for i in base.size():
+			var point: Vector2 = base[i]
+			var spun := Vector2(point.x * cs - point.y * sn, point.x * sn + point.y * cs)
+			if i == 0:
+				first = spun
+				prev = spun
+			else:
+				draw_line(center + prev * cell, center + spun * cell, mark, 2.0)
+				prev = spun
+		draw_line(center + prev * cell, center + first * cell, mark, 2.0)
+	var hub: Array[Vector2] = [Vector2(0.042, 0), Vector2(0.03, 0.03), Vector2(0, 0.042), Vector2(-0.03, 0.03), Vector2(-0.042, 0), Vector2(-0.03, -0.03), Vector2(0, -0.042), Vector2(0.03, -0.03)]
+	for i in hub.size():
+		var a: Vector2 = hub[i]
+		var b: Vector2 = hub[(i + 1) % hub.size()]
+		draw_line(center + a * cell, center + b * cell, mark, 2.0)
+	_foilwork_tick(center, facing, mark)
+	if flooded:
+		_foilwork_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_foilwork_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_foilwork_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _foilwork_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.UP
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.08, center + outward * cell * 0.28, mark, 2.0)
 
 func _unifoil_tick(center: Vector2, dir: String, mark: Color) -> void:
 	var outward := Vector2.UP
