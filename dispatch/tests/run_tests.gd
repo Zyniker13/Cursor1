@@ -37454,10 +37454,10 @@ func _building_one_hundred_four() -> void:
 	_check(puzzles.size() == 736, "building 104 adds routes 730 through 736")
 	_check(int(puzzles[728]["id"]) == 729, "route 729 is the last route before the senniting")
 	_check(int(puzzles[729]["id"]) == 730, "the senniting begins at route 730")
-	_check(Puzzles.INTRO.size() == 107 and Puzzles.INTRO[106] == "senniting", "the senniting is the block building 104 teaches")
+	_check(Puzzles.INTRO.size() == 108 and Puzzles.INTRO[107] == "senniting", "the senniting is the block building 104 teaches")
 	_check(not Puzzles.unlocked_at(728).has("senniting"), "the senniting stays locked through route 729")
 	_check(Puzzles.unlocked_at(729).has("senniting"), "route 730 unlocks the senniting")
-	_check(Puzzles.unlocked_at(735).size() == 107, "building 104 ends with every block")
+	_check(Puzzles.unlocked_at(735).size() == 108, "building 104 ends with every block")
 	var pars := {
 		730: [6, 3],
 		731: [7, 4],
