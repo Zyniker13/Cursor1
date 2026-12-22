@@ -1500,6 +1500,14 @@ static func all() -> Array:
 		terbizing_scrap(),
 		terbizing_bin(),
 		terbizing_hold(),
+		dysprosizing_step(),
+		still_dysprosizing(),
+		seat_dysprosizing(),
+		dysprosizing_gate(),
+		two_dysprosizings(),
+		dysprosizing_scrap(),
+		dysprosizing_bin(),
+		dysprosizing_hold(),
 	]
 
 
@@ -50498,3 +50506,404 @@ static func terbizing_hold() -> Dictionary:
 			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
 		],
 	}
+
+
+static func dysprosizing_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1177,
+		"name": "Dysprosizing Step",
+		"blurb": "The first item arrives from ahead and leaves forward, through four sources, into a kiln. The plate leaves left, through four sources.",
+		"rule": "The first item is ore. It arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves left. Four cells directly left are only sources, so the plate steps through all four onto the plate bin. The tool faces west, so the ore goes west and the plate goes south. A carburizing steps through three sources on each path and does not take the fourth. An upsetting steps through two sources on each path and does not take the third. A hardie steps the ore through one forward source and does not step the plate. An embossing steps through one source on each path and does not take the second. A frog does not step the ore through a forward source. An austempering sends the ore left onto the plate bin. " + IRIDIZING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(6, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(7, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.DYSPROSIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.DYSPROSIZING, 7, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 1, rules.Dir.WEST),
+		],
+	}
+
+
+static func still_dysprosizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1178,
+		"name": "Still Dysprosizing",
+		"blurb": "The tray has one belt, on the crossing. The dysprosizing faces west. The first item arrives from ahead and leaves forward, and the later item leaves left.",
+		"rule": "The tray has one belt, on the crossing. The dysprosizing faces west and takes the pair from ahead. The ore leaves forward, through four sources, into the kiln, and the plate leaves left through four sources onto the plate bin. The belt carries the ingot off that lane. A filter scraps a side stream. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + IRIDIZING_MISS + " A belt on the dysprosizing cell refuses an arrival from ahead.",
+		"w": 9,
+		"h": 7,
+		"sources": [
+			source(7, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(8, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(0, 4, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(8, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(1, 3),
+		],
+		"walls": [
+			cell(8, 0),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.DYSPROSIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.DYSPROSIZING, 8, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 1, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 1, rules.Dir.WEST),
+			piece(rules.Kind.FILTER, 0, 3, rules.Dir.NORTH),
+		],
+	}
+
+
+static func seat_dysprosizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1179,
+		"name": "Seat Dysprosizing",
+		"blurb": "The dysprosizing starts off the lane. Seat it where the ore arrives from ahead and leaves forward.",
+		"rule": "The dysprosizing starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves forward, through four sources, into the kiln, and the plate leaves left through four sources. Leaving it parked misses. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + IRIDIZING_MISS + "",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(6, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(7, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.DYSPROSIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+			piece(rules.Kind.DYSPROSIZING, 0, 6, rules.Dir.WEST),
+		],
+		"solution": [
+			piece(rules.Kind.DYSPROSIZING, 7, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 1, rules.Dir.WEST),
+		],
+	}
+
+
+static func dysprosizing_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1180,
+		"name": "Dysprosizing Gate",
+		"blurb": "A wall closes the side. The ore still leaves forward, through four sources, into the kiln, and the plate leaves left.",
+		"rule": "A wall closes the side. The first item arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves left and steps through four sources. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + IRIDIZING_MISS + "",
+		"w": 8,
+		"h": 7,
+		"sources": [
+			source(6, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(7, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.DYSPROSIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 59,
+			rules.Mat.PLATE, 60,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.DYSPROSIZING, 7, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 1, rules.Dir.WEST),
+		],
+	}
+
+
+static func two_dysprosizings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1181,
+		"name": "Two Dysprosizings",
+		"blurb": "Two dysprosizings take two lanes from ahead. Each ore leaves forward, through four sources, and each plate leaves left.",
+		"rule": "Two dysprosizings take two lanes from ahead. Each first item leaves forward and steps through four sources into its kiln. Each plate leaves left and steps through four sources onto its plate bin. One lane is half. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + IRIDIZING_MISS + "",
+		"w": 16,
+		"h": 7,
+		"sources": [
+			source(6, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(3, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(7, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(14, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(13, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(12, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(11, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(15, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(15, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(15, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(15, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(7, 6, [rules.Mat.PLATE]),
+			sink(9, 1, [rules.Mat.INGOT]),
+			sink(15, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(7, 0),
+			cell(15, 0),
+		],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.DYSPROSIZING, 2,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 118,
+			rules.Mat.PLATE, 120,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.DYSPROSIZING, 7, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 1, rules.Dir.WEST),
+			piece(rules.Kind.DYSPROSIZING, 15, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 10, 1, rules.Dir.WEST),
+		],
+	}
+
+
+static func dysprosizing_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1182,
+		"name": "Dysprosizing Scrap",
+		"blurb": "The ore leaves forward, away from the scrap, and the plate leaves left.",
+		"rule": "The first item arrives from ahead and leaves forward, through four sources, into the kiln, away from the scrap. The plate leaves left through four sources onto the plate bin. A filter throws its own stream east into the chute. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + IRIDIZING_MISS + "",
+		"w": 9,
+		"h": 7,
+		"sources": [
+			source(7, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(8, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(0, 4, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(8, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [
+			cell(1, 3),
+		],
+		"walls": [
+			cell(8, 0),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.DYSPROSIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.DYSPROSIZING, 8, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 1, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 1, rules.Dir.WEST),
+			piece(rules.Kind.FILTER, 0, 3, rules.Dir.NORTH),
+		],
+	}
+
+
+static func dysprosizing_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1183,
+		"name": "Dysprosizing Bin",
+		"blurb": "The ore leaves forward, through four sources, into the split, and the plate leaves left. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the ore steps through all four into the kiln. The plate leaves left through four sources onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. A carburizing does not step through the fourth source. An austempering sends the ore left onto the plate bin. " + IRIDIZING_MISS + "",
+		"w": 10,
+		"h": 8,
+		"sources": [
+			source(8, 2, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(7, 2, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(6, 2, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(5, 2, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(9, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(9, 6, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(0, 6, rules.Dir.EAST, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(1, 2, [rules.Mat.INGOT]),
+			sink(9, 7, [rules.Mat.PLATE]),
+			sink(5, 1, [rules.Mat.PLATE]),
+			sink(1, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(9, 1),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 2,
+			rules.Kind.DYSPROSIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 104,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.DYSPROSIZING, 9, 2, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 4, 2, rules.Dir.WEST),
+			piece(rules.Kind.SPLITTER, 3, 2, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 2, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 3, 1, rules.Dir.EAST),
+			piece(rules.Kind.PRESS, 4, 1, rules.Dir.EAST),
+		],
+	}
+
+
+static func dysprosizing_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1184,
+		"name": "Dysprosizing Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter forward and arrival left, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter forward through four sources and the arrival left through four sources, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + IRIDIZING_HOLD_MISS + "",
+		"w": 9,
+		"h": 7,
+		"sources": [
+			source(7, 1, rules.Dir.EAST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(5, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.SOUTH, [rules.Mat.INGOT], 80),
+			source(8, 2, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 3, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 4, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+			source(8, 5, rules.Dir.WEST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(1, 1, [rules.Mat.INGOT]),
+			sink(8, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [
+			cell(8, 0),
+		],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.DYSPROSIZING, 1,
+		]),
+		"quota": kv([
+			rules.Mat.INGOT, 29,
+			rules.Mat.PLATE, 30,
+		]),
+		"initial": [
+
+		],
+		"solution": [
+			piece(rules.Kind.DYSPROSIZING, 8, 1, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 1, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 3, 1, rules.Dir.WEST),
+		],
+	}
+
+
