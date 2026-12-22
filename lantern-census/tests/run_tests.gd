@@ -230,6 +230,8 @@ func _run() -> int:
 	_check("cubiculum census accepts the true sheet and rejects a wrong one", _cubiculum_census())
 	_check("hypogeum census accepts the true sheet and rejects a wrong one", _hypogeum_census())
 	_check("catacomb census accepts the true sheet and rejects a wrong one", _catacomb_census())
+	_check("a long gallery ray reaches the far wall", _long_gallery_ray())
+	_check("a wide sheet keeps marks large enough to read", _wide_sheet_cells())
 	if _failed > 0:
 		return 1
 	return 0
@@ -557,6 +559,74 @@ func _scene_builds() -> String:
 		return "the opening flask was offered for sale"
 	town.free()
 	descent.free()
+	return ""
+
+
+func _long_gallery_ray() -> String:
+	var plan := Rules.Floor.new()
+	plan.id = "gallery"
+	var gap := 70
+	var mid := "#S" + ".".repeat(gap - 1) + "#"
+	var wall := "#".repeat(mid.length())
+	plan.rows = PackedStringArray([wall, mid, wall])
+	var view = load("res://scripts/descent_view.gd").new()
+	view.state = Rules.new_run(Rules.LARGE_FLASK_OIL, plan)
+	var hit: Dictionary = view._cast(Vector2(1.5, 1.5), Vector2(1, 0))
+	var cell: Vector2i = hit.cell
+	if Rules.tile_at(cell, plan) != Rules.Tile.WALL:
+		view.free()
+		return "gallery ray stopped on %s glyph %s" % [cell, Rules.glyph_at(cell, plan)]
+	if cell.x < gap + 1:
+		view.free()
+		return "gallery ray hit %s short of the end wall" % cell
+	var cellar = Rules.floor_named("cellar")
+	view.state = Rules.new_run(Rules.SMALL_FLASK_OIL, cellar)
+	var near: Dictionary = view._cast(Vector2(1.5, 1.5), Vector2(1, 0))
+	var near_cell: Vector2i = near.cell
+	view.free()
+	if Rules.tile_at(near_cell, cellar) != Rules.Tile.WALL:
+		return "cellar ray stopped on %s" % near_cell
+	if near_cell.x > 8:
+		return "cellar ray traveled to %s" % near_cell
+	return ""
+
+
+func _wide_sheet_cells() -> String:
+	var view = load("res://scripts/descent_view.gd").new()
+	var catacomb = Rules.floor_named("catacomb")
+	view.state = Rules.new_run(Rules.LARGE_FLASK_OIL, catacomb)
+	var grid := Rect2(Vector2(16, 56), Vector2(454, 360))
+	var opening_pos: Vector2i = Rules.start_pos(catacomb)
+	view.state.pos = opening_pos
+	var opening: Dictionary = view._sheet_view(grid)
+	if float(opening.cell) < 12.0:
+		view.free()
+		return "opening catacomb sheet cell is %s" % opening.cell
+	if int(opening.x0) > opening_pos.x or int(opening.x1) <= opening_pos.x:
+		view.free()
+		return "opening sheet window %s..%s hid the start" % [opening.x0, opening.x1]
+	var swing: Vector2i = Rules.telegraph_tile(0, catacomb)
+	if swing.x < int(opening.x0) or swing.x >= int(opening.x1) or swing.y < int(opening.y0) or swing.y >= int(opening.y1):
+		view.free()
+		return "opening sheet hid the swing at %s" % swing
+	var far_x := Rules.width(catacomb) - 6
+	view.state.pos = Vector2i(far_x, opening_pos.y)
+	var far: Dictionary = view._sheet_view(grid)
+	view.free()
+	if float(far.cell) < 12.0:
+		return "far catacomb sheet cell is %s" % far.cell
+	if int(far.x0) > far_x or int(far.x1) <= far_x:
+		return "far sheet window %s..%s dropped the surveyor" % [far.x0, far.x1]
+	if int(far.x1) - int(far.x0) >= Rules.width(catacomb):
+		return "catacomb sheet still tries to fit all %d columns" % Rules.width(catacomb)
+	var cellar_view = load("res://scripts/descent_view.gd").new()
+	cellar_view.state = Rules.new_run(Rules.SMALL_FLASK_OIL, Rules.floor_named("cellar"))
+	var whole: Dictionary = cellar_view._sheet_view(grid)
+	cellar_view.free()
+	if int(whole.x0) != 0 or int(whole.x1) != Rules.width(Rules.floor_named("cellar")):
+		return "cellar sheet was cropped to %s..%s" % [whole.x0, whole.x1]
+	if int(whole.y0) != 0 or int(whole.y1) != Rules.height(Rules.floor_named("cellar")):
+		return "cellar sheet rows were cropped"
 	return ""
 
 

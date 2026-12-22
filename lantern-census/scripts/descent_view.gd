@@ -1335,7 +1335,10 @@ func _cast(origin: Vector2, ray_dir: Vector2) -> Dictionary:
 	var side_y := (float(map_y + 1) - origin.y) * delta_y if step_y > 0 else (origin.y - float(map_y)) * delta_y
 	var side := 0
 	var hit := false
-	for _i in 64:
+	# The march has to be able to leave any cell on this floor. A fixed 64-step
+	# cap stops inside the longer galleries and paints a wall on a walkable tile.
+	var span := Rules.width(state.floor) + Rules.height(state.floor) + 2
+	for _i in span:
 		if side_x < side_y:
 			side_x += delta_x
 			map_x += step_x
@@ -1799,37 +1802,94 @@ func _sprite_column(view: Rect2, column: int, col_w: float, top: float, sprite_h
 		draw_rect(Rect2(x, clip0, col_w + 0.75, clip1 - clip0), color * fog)
 
 
+func _sheet_view(grid: Rect2) -> Dictionary:
+	var cols := Rules.width(state.floor)
+	var rows := Rules.height(state.floor)
+	var fit := minf(grid.size.x / float(maxi(cols, 1)), grid.size.y / float(maxi(rows, 1)))
+	const MIN_CELL := 12.0
+	if fit >= MIN_CELL or grid.size.x < MIN_CELL or grid.size.y < MIN_CELL or cols < 1 or rows < 1:
+		var full := fit
+		var full_origin := grid.position + Vector2(
+			(grid.size.x - full * float(cols)) * 0.5,
+			(grid.size.y - full * float(rows)) * 0.5
+		)
+		return {"cell": full, "origin": full_origin, "x0": 0, "y0": 0, "x1": cols, "y1": rows}
+	var cell := minf(MIN_CELL, minf(grid.size.x, grid.size.y))
+	var view_cols := mini(cols, maxi(1, int(floor(grid.size.x / cell))))
+	var view_rows := mini(rows, maxi(1, int(floor(grid.size.y / cell))))
+	var focus := state.pos
+	var x0 := clampi(focus.x - int(view_cols / 2), 0, cols - view_cols)
+	var y0 := clampi(focus.y - int(view_rows / 2), 0, rows - view_rows)
+	var swing := Rules.telegraph_tile(state.telegraph_index, state.floor)
+	if Rules.in_bounds(swing, state.floor):
+		x0 = _slide_sheet_window(x0, view_cols, cols, focus.x, swing.x)
+		y0 = _slide_sheet_window(y0, view_rows, rows, focus.y, swing.y)
+	var used := Vector2(cell * float(view_cols), cell * float(view_rows))
+	var origin := grid.position + (grid.size - used) * 0.5
+	return {"cell": cell, "origin": origin, "x0": x0, "y0": y0, "x1": x0 + view_cols, "y1": y0 + view_rows}
+
+
+func _slide_sheet_window(origin: int, span: int, limit: int, anchor: int, other: int) -> int:
+	var lo := mini(anchor, other)
+	var hi := maxi(anchor, other)
+	if hi - lo >= span:
+		return origin
+	var extra := span - (hi - lo + 1)
+	var start := maxi(0, lo - int(extra / 2))
+	if start + span > limit:
+		start = maxi(0, limit - span)
+	if start > anchor or start + span <= anchor:
+		return origin
+	return start
+
+
+func _cell_on_sheet(sheet_view: Dictionary, p: Vector2i) -> Rect2:
+	var x0 := int(sheet_view.x0)
+	var y0 := int(sheet_view.y0)
+	var x1 := int(sheet_view.x1)
+	var y1 := int(sheet_view.y1)
+	if p.x < x0 or p.x >= x1 or p.y < y0 or p.y >= y1:
+		return Rect2()
+	var cell: float = sheet_view.cell
+	var origin: Vector2 = sheet_view.origin
+	return Rect2(origin + Vector2(p.x - x0, p.y - y0) * cell, Vector2(cell, cell))
+
+
 func _draw_sheet(sheet: Rect2) -> void:
 	draw_rect(sheet.grow(3), Color(0.28, 0.18, 0.10))
 	draw_rect(sheet, PARCHMENT)
 	draw_rect(sheet.grow(-6), PARCHMENT_DARK, false, 2.0)
 	draw_string(_font, sheet.position + Vector2(16, 24), "FIELD SHEET", HORIZONTAL_ALIGNMENT_LEFT, sheet.size.x - 64, 18, INK)
 	draw_string(_font, sheet.position + Vector2(16, 44), state.floor.title, HORIZONTAL_ALIGNMENT_LEFT, sheet.size.x - 64, 16, INK)
-	var cols := Rules.width(state.floor)
-	var rows := Rules.height(state.floor)
 	var grid := Rect2(sheet.position + Vector2(16, 56), Vector2(sheet.size.x - 32, sheet.size.y - 140))
-	var cell := minf(grid.size.x / float(cols), grid.size.y / float(rows))
-	var origin := grid.position + Vector2(
-		(grid.size.x - cell * cols) * 0.5,
-		(grid.size.y - cell * rows) * 0.5
-	)
-	for y in rows:
-		for x in cols:
-			var rect := Rect2(origin + Vector2(x, y) * cell, Vector2(cell, cell))
+	var sheet_view := _sheet_view(grid)
+	var cell: float = sheet_view.cell
+	var x0 := int(sheet_view.x0)
+	var y0 := int(sheet_view.y0)
+	var x1 := int(sheet_view.x1)
+	var y1 := int(sheet_view.y1)
+	for y in range(y0, y1):
+		for x in range(x0, x1):
+			var rect := _cell_on_sheet(sheet_view, Vector2i(x, y))
 			draw_rect(rect, Color(0.84, 0.75, 0.56, 0.35), false, 1.0)
 			var p := Vector2i(x, y)
 			_draw_mark(rect, int(state.marks.get(p, Rules.Mark.NONE)), Rules.tile_at(p, state.floor))
 	var faced := state.pos + Rules.dir_vector(state.facing)
-	if Rules.in_bounds(faced, state.floor):
-		var faced_rect := Rect2(origin + Vector2(faced) * cell, Vector2(cell, cell))
+	var faced_rect := _cell_on_sheet(sheet_view, faced)
+	if faced_rect.size.x > 0.0:
 		draw_rect(faced_rect.grow(-1), AMBER, false, 2.0)
 	var pulse := 0.5 + 0.5 * sin(float(Time.get_ticks_msec()) / 180.0)
 	var swing := Rules.telegraph_tile(state.telegraph_index, state.floor)
-	if Rules.in_bounds(swing, state.floor):
-		var center := origin + Vector2(swing) * cell + Vector2(cell, cell) * 0.5
+	var swing_rect := _cell_on_sheet(sheet_view, swing)
+	if swing_rect.size.x > 0.0:
+		var center := swing_rect.position + swing_rect.size * 0.5
 		draw_arc(center, cell * (0.30 + 0.05 * pulse), 0, TAU, 18, Color(0.75, 0.22, 0.12), 2.0, true)
-	_draw_warden_token(origin + Vector2(Rules.enemy_pos(state.floor)) * cell, cell)
-	_draw_player_token(origin + Vector2(state.pos) * cell, cell, Rules.dir_vector(state.facing))
+	var warden_rect := _cell_on_sheet(sheet_view, Rules.enemy_pos(state.floor))
+	if warden_rect.size.x > 0.0:
+		_draw_warden_token(warden_rect.position, cell)
+	var player_rect := _cell_on_sheet(sheet_view, state.pos)
+	if player_rect.size.x > 0.0:
+		_draw_player_token(player_rect.position, cell, Rules.dir_vector(state.facing))
 	var legend_y := sheet.position.y + sheet.size.y - 56
 	var legend := "Square wall    dot corridor    triangle hazard"
 	if state.floor.id == "cistern":
