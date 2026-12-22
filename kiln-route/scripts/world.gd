@@ -1069,8 +1069,9 @@ func _can_take(machine: Machine, mat: int, arrival: int) -> bool:
 		or machine.kind == Rules.Kind.PRASEODYMIZING
 		or machine.kind == Rules.Kind.NEODYMIZING
 		or machine.kind == Rules.Kind.SAMARIZING
+		or machine.kind == Rules.Kind.EUROPIZING
 	):
-		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, a straightpeen, a raising, a planishing, an embossing, a fluting, a chasing, a sinking, an upsetting, a drawing, a scarfing, a shouldering, a riveting, a welding, a brazing, a soldering, a tempering, an annealing, a normalizing, or a quenching, or a carburizing, or a nitriding, or a spheroidizing, or an austempering, or a martempering, or a cyaniding, or a carbonitriding, or a boriding, or a sherardizing, or a calorizing, or a chromizing, or an aluminizing, or a siliconizing, or a vanadizing, or a titanizing, or a niobizing, or a stannizing, or a zirconizing, or a manganizing, or a molybdenizing, or a phosphatizing, or a platinizing, or a palladizing, or a cobaltizing, or a boronizing, or a tantalizing, or a beryllizing, or a berylizing, or an iridizing, or a parkerizing, or a galvanizing, or a sulphidizing, or a ruthenizing, or an anodizing, or an oxidizing, or a graphitizing, or an austenitizing, or a homogenizing, or a cadmizing, or a selenizing, or a tellurizing, or an argentizing, or an aurizing, or a nickelizing, or a columbizing, or a hafnizing, or a rhenizing, or an indiumizing, or an antimonizing, or a bismuthizing, or a wolframizing, or a tungstenizing, or a germanizing, or a rhodizing, or an osmizing, or a thallizing, or a yttrizing, or a scandizing, or a technetizing, or a promethizing, or a lanthanizing, or a cerizing, or a praseodymizing, or a neodymizing, or a samarizing may already be holding.
+		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, a straightpeen, a raising, a planishing, an embossing, a fluting, a chasing, a sinking, an upsetting, a drawing, a scarfing, a shouldering, a riveting, a welding, a brazing, a soldering, a tempering, an annealing, a normalizing, or a quenching, or a carburizing, or a nitriding, or a spheroidizing, or an austempering, or a martempering, or a cyaniding, or a carbonitriding, or a boriding, or a sherardizing, or a calorizing, or a chromizing, or an aluminizing, or a siliconizing, or a vanadizing, or a titanizing, or a niobizing, or a stannizing, or a zirconizing, or a manganizing, or a molybdenizing, or a phosphatizing, or a platinizing, or a palladizing, or a cobaltizing, or a boronizing, or a tantalizing, or a beryllizing, or a berylizing, or an iridizing, or a parkerizing, or a galvanizing, or a sulphidizing, or a ruthenizing, or an anodizing, or an oxidizing, or a graphitizing, or an austenitizing, or a homogenizing, or a cadmizing, or a selenizing, or a tellurizing, or an argentizing, or an aurizing, or a nickelizing, or a columbizing, or a hafnizing, or a rhenizing, or an indiumizing, or an antimonizing, or a bismuthizing, or a wolframizing, or a tungstenizing, or a germanizing, or a rhodizing, or an osmizing, or a thallizing, or a yttrizing, or a scandizing, or a technetizing, or a promethizing, or a lanthanizing, or a cerizing, or a praseodymizing, or a neodymizing, or a samarizing, or a europizing may already be holding.
 		return false
 	if machine.kind == Rules.Kind.BRIDGE:
 		if arrival == machine.dir:
@@ -1384,6 +1385,8 @@ func _accept(dest: Vector2i, mat: int, arrival: int) -> bool:
 		return _accept_neodymizing(dest, machine, mat, arrival)
 	if machine.kind == Rules.Kind.SAMARIZING:
 		return _accept_samarizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.EUROPIZING:
+		return _accept_europizing(dest, machine, mat, arrival)
 	if not _can_take(machine, mat, arrival):
 		return false
 	if _holder(machine.kind):
@@ -10150,3 +10153,71 @@ func _accept_samarizing(pos: Vector2i, machine: Machine, mat: int, arrival: int)
 	machine.moved = false
 	return true
 
+
+## A europizing holds one waiting item. It accepts any material, but only
+## from ahead. The first item waits. The same material does not release the
+## waiter. When a later item of a different material arrives from ahead, on
+## that tick the waiting item moves one cell right and the arrival moves one
+## cell forward. Right is one turn clockwise. Forward is the facing. The
+## europizing faces north, so right is east and forward is north. The waiter
+## steps through four right sources. The arrival steps through four forward
+## sources. A nitriding steps the waiter through four right sources and the
+## arrival through four forward sources. An annealing steps three right
+## sources and three forward sources. A normalizing steps three behind
+## sources and three right sources. A tempering steps the waiter through two
+## behind sources and the arrival through two forward sources. A soldering
+## steps the waiter through two forward sources and the arrival through two
+## behind sources. A brazing steps the waiter through two right sources and
+## the arrival through two left sources. A welding steps the waiter through
+## two left sources and the arrival through two right sources. The ore
+## enters only through the right sources. A lone item never leaves.
+func _accept_europizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var right_dir := Rules.right(machine.dir)
+	var forward_dir := machine.dir
+	var mark := _checkpoint()
+	machine.pairing = true
+	var right_pos := pos + Rules.vec(right_dir)
+	var right_sent: bool = _accept(right_pos, machine.hold, right_dir)
+	if not right_sent and _source_only(right_pos):
+		var right_next := right_pos + Rules.vec(right_dir)
+		right_sent = _accept(right_next, machine.hold, right_dir)
+		if not right_sent and _source_only(right_next):
+			var right_third := right_next + Rules.vec(right_dir)
+			right_sent = _accept(right_third, machine.hold, right_dir)
+			if not right_sent and _source_only(right_third):
+				var right_fourth := right_third + Rules.vec(right_dir)
+				right_sent = _accept(right_fourth, machine.hold, right_dir)
+				if not right_sent and _source_only(right_fourth):
+					right_sent = _accept(right_fourth + Rules.vec(right_dir), machine.hold, right_dir)
+	var forward_sent := false
+	if right_sent:
+		var forward_pos := pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_pos, mat, forward_dir)
+		if not forward_sent and _source_only(forward_pos):
+			var forward_next := forward_pos + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_next, mat, forward_dir)
+			if not forward_sent and _source_only(forward_next):
+				var forward_third := forward_next + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_third, mat, forward_dir)
+				if not forward_sent and _source_only(forward_third):
+					var forward_fourth := forward_third + Rules.vec(forward_dir)
+					forward_sent = _accept(forward_fourth, mat, forward_dir)
+					if not forward_sent and _source_only(forward_fourth):
+						forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), mat, forward_dir)
+	if not right_sent or not forward_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true

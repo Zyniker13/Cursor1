@@ -1476,6 +1476,14 @@ static func all() -> Array:
 		samarizing_scrap(),
 		samarizing_bin(),
 		samarizing_hold(),
+		europizing_step(),
+		still_europizing(),
+		seat_europizing(),
+		europizing_gate(),
+		two_europizings(),
+		europizing_scrap(),
+		europizing_bin(),
+		europizing_hold(),
 	]
 
 
@@ -49376,4 +49384,347 @@ static func samarizing_hold() -> Dictionary:
 			piece(rules.Kind.KILN, 3, 1, rules.Dir.WEST),
 		],
 	}
+
+
+static func europizing_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1153,
+		"name": "Europizing Step",
+		"blurb": "The first item arrives from ahead and leaves right, through four sources, into a kiln. The plate leaves forward, through four sources.",
+		"rule": "The first item is ore. It arrives from ahead and leaves right. Four cells directly right are only sources, so the ore steps through all four into the kiln. The plate leaves forward. The cell directly forward is the pair source, and the next three cells forward are only sources, so the plate steps through all four onto the plate bin. An annealing steps through three sources on each path and does not take the fourth. A fluting steps through two sources on each path and does not take the third. A punch steps the ore through one right source and does not step the plate. A carburizing does not step the ore through the fourth forward source. " + TANTALIZING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 9,
+		"h": 6,
+		"sources": [
+			source(2, 4, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(8, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 5)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.EUROPIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.EUROPIZING, 2, 5, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+		],
+	}
+
+
+static func still_europizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1154,
+		"name": "Still Europizing",
+		"blurb": "The tray has one belt, on the crossing. The europizing faces north. The first item arrives from ahead and leaves right, and the later item leaves forward.",
+		"rule": "The tray has one belt, on the crossing. The europizing faces north and takes the pair from ahead. The ore leaves right, through four sources, into the kiln, and the plate leaves forward through four sources onto the plate bin. The belt carries the ingot off that lane. A filter scraps a side stream. An annealing does not step through the fourth source. A carburizing does not step the ore through the fourth forward source. " + TANTALIZING_MISS + " A belt on the europizing cell refuses an arrival from ahead.",
+		"w": 10,
+		"h": 6,
+		"sources": [
+			source(2, 4, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 2, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(9, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 1)],
+		"walls": [cell(1, 5)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.EUROPIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.EUROPIZING, 2, 5, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 8, 5, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 1, rules.Dir.NORTH),
+		],
+	}
+
+
+static func seat_europizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1155,
+		"name": "Seat Europizing",
+		"blurb": "The europizing starts off the lane. Seat it where the ore arrives from ahead and leaves right.",
+		"rule": "The europizing starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves right, through four sources, into the kiln, and the plate leaves forward through four sources. Leaving it parked misses. An annealing does not step through the fourth source. A carburizing does not step the ore through the fourth forward source. " + TANTALIZING_MISS + "",
+		"w": 9,
+		"h": 6,
+		"sources": [
+			source(2, 4, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(8, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 5)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.EUROPIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [
+			piece(rules.Kind.EUROPIZING, 8, 0, rules.Dir.EAST),
+		],
+		"solution": [
+			piece(rules.Kind.EUROPIZING, 2, 5, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+		],
+	}
+
+
+static func europizing_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1156,
+		"name": "Europizing Gate",
+		"blurb": "A wall closes the side. The ore still leaves right, through four sources, into the kiln, and the plate leaves forward.",
+		"rule": "A wall closes the side. The first item arrives from ahead and leaves right. Four cells directly right are only sources, so the ore steps through all four into the kiln. The plate leaves forward and steps through four sources. An annealing does not step through the fourth source. A carburizing does not step the ore through the fourth forward source. " + TANTALIZING_MISS + "",
+		"w": 9,
+		"h": 6,
+		"sources": [
+			source(2, 4, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(8, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 5)],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.EUROPIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 59, rules.Mat.PLATE, 60]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.EUROPIZING, 2, 5, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+		],
+	}
+
+
+static func two_europizings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1157,
+		"name": "Two Europizings",
+		"blurb": "Two europizings take two lanes from ahead. Each ore leaves right, through four sources, and each plate leaves forward.",
+		"rule": "Two europizings take two lanes from ahead. Each first item leaves right and steps through four sources into its kiln. Each plate leaves forward and steps through four sources onto its plate bin. One lane is half. An annealing does not step through the fourth source. A carburizing does not step the ore through the fourth forward source. " + TANTALIZING_MISS + "",
+		"w": 18,
+		"h": 6,
+		"sources": [
+			source(2, 4, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(11, 4, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(11, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(11, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(11, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(12, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(13, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(14, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(15, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(8, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+			sink(17, 5, [rules.Mat.INGOT]),
+			sink(11, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 5), cell(10, 5)],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.EUROPIZING, 2,
+		]),
+		"quota": kv([rules.Mat.INGOT, 118, rules.Mat.PLATE, 120]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.EUROPIZING, 2, 5, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+			piece(rules.Kind.EUROPIZING, 11, 5, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 16, 5, rules.Dir.EAST),
+		],
+	}
+
+
+static func europizing_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1158,
+		"name": "Europizing Scrap",
+		"blurb": "The ore leaves right, away from the scrap, and the plate leaves forward.",
+		"rule": "The first item arrives from ahead and leaves right, through four sources, into the kiln, away from the scrap. The plate leaves forward through four sources onto the plate bin. A filter throws its own stream north into the chute. An annealing does not step through the fourth source. A carburizing does not step the ore through the fourth forward source. " + TANTALIZING_MISS + "",
+		"w": 10,
+		"h": 6,
+		"sources": [
+			source(2, 4, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 2, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(9, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 1)],
+		"walls": [cell(1, 5)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.EUROPIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.EUROPIZING, 2, 5, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 8, 5, rules.Dir.EAST),
+			piece(rules.Kind.FILTER, 0, 1, rules.Dir.NORTH),
+		],
+	}
+
+
+static func europizing_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1159,
+		"name": "Europizing Bin",
+		"blurb": "The ore leaves right, through four sources, into the split, and the plate leaves forward. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves right. Four cells directly right are only sources, so the ore steps through all four into the kiln. The plate leaves forward through four sources onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. An annealing does not step through the fourth source. A carburizing does not step the ore through the fourth forward source. " + TANTALIZING_MISS + "",
+		"w": 11,
+		"h": 7,
+		"sources": [
+			source(2, 4, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(0, 6, rules.Dir.EAST, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(10, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+			sink(6, 6, [rules.Mat.PLATE]),
+			sink(1, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 5), cell(2, 6)],
+		"budget": kv([
+			rules.Kind.BELT, 2,
+			rules.Kind.EUROPIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 104]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.EUROPIZING, 2, 5, rules.Dir.NORTH),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+			piece(rules.Kind.SPLITTER, 8, 5, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 9, 5, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 8, 6, rules.Dir.WEST),
+			piece(rules.Kind.PRESS, 7, 6, rules.Dir.WEST),
+		],
+	}
+
+
+static func europizing_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1160,
+		"name": "Europizing Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter right and arrival forward, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter right through four sources and the arrival forward through four sources, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + TANTALIZING_HOLD_MISS + "",
+		"w": 10,
+		"h": 6,
+		"sources": [
+			source(2, 4, rules.Dir.SOUTH, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(2, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(2, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(3, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 5, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(9, 5, [rules.Mat.INGOT]),
+			sink(2, 0, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(1, 5)],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.EUROPIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.EUROPIZING, 2, 5, rules.Dir.NORTH),
+			piece(rules.Kind.BELT, 8, 5, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
+		],
+	}
+
+
+
 
