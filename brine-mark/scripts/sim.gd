@@ -14,7 +14,7 @@ class_name BrineSim
 #   stays unwalkable, and shore rakes no longer touch water.
 # - The anthill is the fixed cell ANTHILL (14, 5). It is walkable, not
 #   paintable, and the only place workers spawn.
-# - Rows run from GRID_NORTH through GRID_H - 1. GRID_NORTH is forty-four rows north
+# - Rows run from GRID_NORTH through GRID_H - 1. GRID_NORTH is forty-five rows north
 #   of the old shore edge, so a loft can sit one cell north of a bunk on row 0,
 #   a gate can sit one cell north of that loft, a wage can sit one cell
 #   north of that gate, a relief can sit one cell north of that wage, a
@@ -1084,6 +1084,7 @@ const HUMETTY := 62
 const ENDORS := 63
 const CHAMPAGNE := 64
 const CHAPÉ := 65
+const CHAUSSE := 66
 
 const WET := 0
 const DRY := 1
@@ -1150,6 +1151,7 @@ const HUMETTYING := 58
 const ENDORSING := 59
 const CHAMPAGNEING := 60
 const CHAPÉING := 61
+const CHAUSSEING := 62
 
 const GRID_W := 17
 const GRID_H := 12
@@ -1158,8 +1160,8 @@ const GRID_H := 12
 # watch is row -5, the lamp is row -6, the bell is row -7, the horn is row -8,
 # the flag is row -9, the banner is row -10, the pennant is row -11, the
 # standard is row -12, the jack is row -13, the ensign is row -14, the
-# burgee is row -15, the cornet is row -16, the guidon is row -17, the fanion is row -18, the pennon is row -19, the gonfalon is row -20, the oriflamme is row -21, the vexillum is row -22, the labarum is row -23, the signum is row -24, the streamer is row -25, the bannerol is row -26, the pendant is row -27, the wheft is row -28, and the ancient is row -29, and the gonfanon is row -30, and the colour is row -31, and the banneret is row -32, and the pavilion is row -33, and the banderole is row -34, and the swallowtail is row -35, and the pennoncel is row -36, and the gyron is row -37, and the pile is row -38, and the fess is row -39, and the chief is row -40, and the saltire is row -41, and the orle is row -42, and the tressure is row -43, and the flaunch is row -44, and the bordure is row -45, and the flanch is row -46, and the gore is row -47, and the gusset is row -48, and the fusil is row -49, and the mascle is row -50, and the cottise is row -51, and the humetty is row -52, and the endors is row -53, and the champagne is row -54, and the chapé is row -55.
-const GRID_NORTH := -55
+# burgee is row -15, the cornet is row -16, the guidon is row -17, the fanion is row -18, the pennon is row -19, the gonfalon is row -20, the oriflamme is row -21, the vexillum is row -22, the labarum is row -23, the signum is row -24, the streamer is row -25, the bannerol is row -26, the pendant is row -27, the wheft is row -28, and the ancient is row -29, and the gonfanon is row -30, and the colour is row -31, and the banneret is row -32, and the pavilion is row -33, and the banderole is row -34, and the swallowtail is row -35, and the pennoncel is row -36, and the gyron is row -37, and the pile is row -38, and the fess is row -39, and the chief is row -40, and the saltire is row -41, and the orle is row -42, and the tressure is row -43, and the flaunch is row -44, and the bordure is row -45, and the flanch is row -46, and the gore is row -47, and the gusset is row -48, and the fusil is row -49, and the mascle is row -50, and the cottise is row -51, and the humetty is row -52, and the endors is row -53, and the champagne is row -54, and the chapé is row -55, and the chausse is row -56.
+const GRID_NORTH := -56
 # The only cell that accepts a pennant. One cell north of the banner at (14, -10).
 const PENNANT_CELL := Vector2i(14, -11)
 # The only cell that accepts a standard. One cell north of the pennant.
@@ -1250,6 +1252,8 @@ const ENDORS_CELL := Vector2i(14, -53)
 const CHAMPAGNE_CELL := Vector2i(14, -54)
 # The only cell that accepts a chapé. One cell north of the champagne.
 const CHAPÉ_CELL := Vector2i(14, -55)
+# The only cell that accepts a chausse. One cell north of the chapé.
+const CHAUSSE_CELL := Vector2i(14, -56)
 const COAST_X := 0
 const ANTHILL := Vector2i(14, 5)
 
@@ -1319,6 +1323,7 @@ const HUMETTY_TICK := 100
 const ENDORS_TICK := 100
 const CHAMPAGNE_TICK := 100
 const CHAPÉ_TICK := 100
+const CHAUSSE_TICK := 100
 const TICK_HZ := 10
 const HIRE_COST := 100
 # Coins one payment takes from the yard. A shorter purse pays nobody.
@@ -1423,6 +1428,8 @@ const ENDORS_CAP := 1
 const CHAMPAGNE_CAP := 1
 # Total potentyed hires the chapé flories. Past this the beat stops moving them.
 const CHAPÉ_CAP := 1
+# Total floryed hires the chausse nowies. Past this the beat stops moving them.
+const CHAUSSE_CAP := 1
 # Total embattled hires the fusil dancetties. Past this the beat stops moving them.
 const FUSIL_CAP := 1
 # Total gemeled hires the gusset embattles. Past this the beat stops moving them.
@@ -1512,6 +1519,7 @@ var _humetty: Dictionary = {}
 var _endors: Dictionary = {}
 var _champagne: Dictionary = {}
 var _chapé: Dictionary = {}
+var _chausse: Dictionary = {}
 var _workers: Array = []
 
 var _next_id: int = 0
@@ -1603,6 +1611,7 @@ func restart() -> void:
 	_endors.clear()
 	_champagne.clear()
 	_chapé.clear()
+	_chausse.clear()
 	_workers.clear()
 	_next_id = 0
 	_tick_index = 0
@@ -1625,7 +1634,7 @@ func paint_cell(x: int, y: int, mode: int) -> bool:
 		return false
 	if not _paintable(x, y):
 		return false
-	if mode < EMPTY or mode > CHAPÉ:
+	if mode < EMPTY or mode > CHAUSSE:
 		return false
 	# The pennant row accepts a pennant only at PENNANT_CELL. A banner stays
 	# one cell south, and that cell rejects a pennant. The standard row accepts
@@ -1826,6 +1835,10 @@ func paint_cell(x: int, y: int, mode: int) -> bool:
 		return false
 	if y == CHAPÉ_CELL.y and mode != CHAPÉ and mode != EMPTY:
 		return false
+	if mode == CHAUSSE and Vector2i(x, y) != CHAUSSE_CELL:
+		return false
+	if y == CHAUSSE_CELL.y and mode != CHAUSSE and mode != EMPTY:
+		return false
 	var cell := Vector2i(x, y)
 	if mode == EMPTY:
 		_paint.erase(cell)
@@ -1978,6 +1991,10 @@ func _endors_painted() -> bool:
 	return _paint_at(ENDORS_CELL) == ENDORS
 
 
+func _chausse_painted() -> bool:
+	return _paint_at(CHAUSSE_CELL) == CHAUSSE
+
+
 func _chapé_painted() -> bool:
 	return _paint_at(CHAPÉ_CELL) == CHAPÉ
 
@@ -1989,116 +2006,119 @@ func _champagne_painted() -> bool:
 func _scenario_end_tick() -> int:
 	var end_tick := RAIN_TICK + DRY_TICK + CART_TICK + SHIP_TICK + MARKET_TICK + YARD_TICK + BUNK_TICK + LOFT_TICK + GATE_TICK + WAGE_TICK + RELIEF_TICK + WATCH_TICK + LAMP_TICK + BELL_TICK + HORN_TICK + FLAG_TICK + BANNER_TICK + PENNANT_TICK + STANDARD_TICK + JACK_TICK + ENSIGN_TICK + BURGEE_TICK + CORNET_TICK + GUIDON_TICK + FANION_TICK
 	# A painted pennon opens one more beat. With no pennon, the fanion still ends the scenario.
-	if _phase == PENNONING or _pennon_painted() or _phase == GONFALONING or _gonfalon_painted() or _phase == ORIFLAMMING or _oriflamme_painted() or _phase == VEXILLUMING or _vexillum_painted() or _phase == LABARUMING or _labarum_painted() or _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == PENNONING or _pennon_painted() or _phase == GONFALONING or _gonfalon_painted() or _phase == ORIFLAMMING or _oriflamme_painted() or _phase == VEXILLUMING or _vexillum_painted() or _phase == LABARUMING or _labarum_painted() or _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += PENNON_TICK
 	# A painted gonfalon opens one more beat after the pennon. With no gonfalon, the pennon still ends the scenario.
-	if _phase == GONFALONING or _gonfalon_painted() or _phase == ORIFLAMMING or _oriflamme_painted() or _phase == VEXILLUMING or _vexillum_painted() or _phase == LABARUMING or _labarum_painted() or _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == GONFALONING or _gonfalon_painted() or _phase == ORIFLAMMING or _oriflamme_painted() or _phase == VEXILLUMING or _vexillum_painted() or _phase == LABARUMING or _labarum_painted() or _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += GONFALON_TICK
 	# A painted oriflamme opens one more beat after the gonfalon. With no oriflamme, the gonfalon still ends the scenario.
-	if _phase == ORIFLAMMING or _oriflamme_painted() or _phase == VEXILLUMING or _vexillum_painted() or _phase == LABARUMING or _labarum_painted() or _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == ORIFLAMMING or _oriflamme_painted() or _phase == VEXILLUMING or _vexillum_painted() or _phase == LABARUMING or _labarum_painted() or _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += ORIFLAMME_TICK
 	# A painted vexillum opens one more beat after the oriflamme. With no vexillum, the oriflamme still ends the scenario.
-	if _phase == VEXILLUMING or _vexillum_painted() or _phase == LABARUMING or _labarum_painted() or _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == VEXILLUMING or _vexillum_painted() or _phase == LABARUMING or _labarum_painted() or _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += VEXILLUM_TICK
 	# A painted labarum opens one more beat after the vexillum. With no labarum, the vexillum still ends the scenario.
-	if _phase == LABARUMING or _labarum_painted() or _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == LABARUMING or _labarum_painted() or _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += LABARUM_TICK
 	# A painted signum opens one more beat after the labarum. With no signum, the labarum still ends the scenario.
-	if _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == SIGNUMING or _signum_painted() or _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += SIGNUM_TICK
 	# A painted streamer opens one more beat after the signum. With no streamer, the signum still ends the scenario.
-	if _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == STREAMERING or _streamer_painted() or _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += STREAMER_TICK
 	# A painted bannerol opens one more beat after the streamer. With no bannerol, the streamer still ends the scenario.
-	if _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == BANNEROLING or _bannerol_painted() or _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += BANNEROL_TICK
 	# A painted pendant opens one more beat after the bannerol. With no pendant, the bannerol still ends the scenario.
-	if _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == PENDANTING or _pendant_painted() or _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += PENDANT_TICK
 	# A painted wheft opens one more beat after the pendant. With no wheft, the pendant still ends the scenario.
-	if _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == WHEFTING or _wheft_painted() or _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += WHEFT_TICK
 	# A painted ancient opens one more beat after the wheft. With no ancient, the wheft still ends the scenario.
-	if _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == ANCIENTING or _ancient_painted() or _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += ANCIENT_TICK
 	# A painted gonfanon opens one more beat after the ancient. With no gonfanon, the ancient still ends the scenario.
-	if _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == GONFANONING or _gonfanon_painted() or _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += GONFANON_TICK
 	# A painted colour opens one more beat after the gonfanon. With no colour, the gonfanon still ends the scenario.
-	if _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == COLOURING or _colour_painted() or _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += COLOUR_TICK
 	# A painted banneret opens one more beat after the colour. With no banneret, the colour still ends the scenario.
-	if _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == BANNERETING or _banneret_painted() or _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += BANNERET_TICK
 	# A painted pavilion opens one more beat after the banneret. With no pavilion, the banneret still ends the scenario.
-	if _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == PAVILIONING or _pavilion_painted() or _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += PAVILION_TICK
 	# A painted banderole opens one more beat after the pavilion. With no banderole, the pavilion still ends the scenario.
-	if _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == BANDEROLEING or _banderole_painted() or _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += BANDEROLE_TICK
 	# A painted swallowtail opens one more beat after the banderole. With no swallowtail, the banderole still ends the scenario.
-	if _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == SWALLOWTAILING or _swallowtail_painted() or _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += SWALLOWTAIL_TICK
 	# A painted pennoncel opens one more beat after the swallowtail. With no pennoncel, the swallowtail still ends the scenario.
-	if _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == PENNONCELING or _pennoncel_painted() or _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += PENNONCEL_TICK
 	# A painted gyron opens one more beat after the pennoncel. With no gyron, the pennoncel still ends the scenario.
-	if _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == GYRONING or _gyron_painted() or _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += GYRON_TICK
 	# A painted pile opens one more beat after the gyron. With no pile, the gyron still ends the scenario.
-	if _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == PILEING or _pile_painted() or _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += PILE_TICK
 	# A painted fess opens one more beat after the pile. With no fess, the pile still ends the scenario.
-	if _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == FESSING or _fess_painted() or _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += FESS_TICK
 	# A painted chief opens one more beat after the fess. With no chief, the fess still ends the scenario.
-	if _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == CHIEFING or _chief_painted() or _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += CHIEF_TICK
 	# A painted saltire opens one more beat after the chief. With no saltire, the chief still ends the scenario.
-	if _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == SALTIREING or _saltire_painted() or _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += SALTIRE_TICK
 	# A painted orle opens one more beat after the saltire. With no orle, the saltire still ends the scenario.
-	if _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == ORLEING or _orle_painted() or _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += ORLE_TICK
 	# A painted tressure opens one more beat after the orle. With no tressure, the orle still ends the scenario.
-	if _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == TRESSUREING or _tressure_painted() or _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += TRESSURE_TICK
 	# A painted flaunch opens one more beat after the tressure. With no flaunch, the tressure still ends the scenario.
-	if _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == FLAUNCHING or _flaunch_painted() or _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += FLAUNCH_TICK
 	# A painted bordure opens one more beat after the flaunch. With no bordure, the flaunch still ends the scenario.
-	if _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == BORDUREING or _bordure_painted() or _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += BORDURE_TICK
 	# A painted flanch opens one more beat after the bordure. With no flanch, the bordure still ends the scenario.
-	if _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == FLANCHING or _flanch_painted() or _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += FLANCH_TICK
 	# A painted gore opens one more beat after the flanch. With no gore, the flanch still ends the scenario.
-	if _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == GOREING or _gore_painted() or _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += GORE_TICK
 	# A painted gusset opens one more beat after the gore. With no gusset, the gore still ends the scenario.
-	if _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == GUSSETING or _gusset_painted() or _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += GUSSET_TICK
 	# A painted fusil opens one more beat after the gusset. With no fusil, the gusset still ends the scenario.
-	if _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == FUSILING or _fusil_painted() or _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += FUSIL_TICK
 	# A painted mascle opens one more beat after the fusil. With no mascle, the fusil still ends the scenario.
-	if _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == MASCLEING or _mascle_painted() or _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += MASCLE_TICK
 	# A painted cottise opens one more beat after the mascle. With no cottise, the mascle still ends the scenario.
-	if _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == COTTISEING or _cottise_painted() or _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += COTTISE_TICK
 	# A painted humetty opens one more beat after the cottise. With no humetty, the cottise still ends the scenario.
-	if _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == HUMETTYING or _humetty_painted() or _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += HUMETTY_TICK
 	# A painted endors opens one more beat after the humetty. With no endors, the humetty still ends the scenario.
-	if _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == ENDORSING or _endors_painted() or _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += ENDORS_TICK
 	# A painted champagne opens one more beat after the endors. With no champagne, the endors still ends the scenario.
-	if _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted():
+	if _phase == CHAMPAGNEING or _champagne_painted() or _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += CHAMPAGNE_TICK
 	# A painted chapé opens one more beat after the champagne. With no chapé, the champagne still ends the scenario.
-	if _phase == CHAPÉING or _chapé_painted():
+	if _phase == CHAPÉING or _chapé_painted() or _phase == CHAUSSEING or _chausse_painted():
 		end_tick += CHAPÉ_TICK
+	# A painted chausse opens one more beat after the chapé. With no chausse, the chapé still ends the scenario.
+	if _phase == CHAUSSEING or _chausse_painted():
+		end_tick += CHAUSSE_TICK
 	return end_tick
 
 
@@ -2349,13 +2369,18 @@ func tick() -> void:
 			_open_chapé()
 		else:
 			_finish()
+	elif _tick_index == RAIN_TICK + DRY_TICK + CART_TICK + SHIP_TICK + MARKET_TICK + YARD_TICK + BUNK_TICK + LOFT_TICK + GATE_TICK + WAGE_TICK + RELIEF_TICK + WATCH_TICK + LAMP_TICK + BELL_TICK + HORN_TICK + FLAG_TICK + BANNER_TICK + PENNANT_TICK + STANDARD_TICK + JACK_TICK + ENSIGN_TICK + BURGEE_TICK + CORNET_TICK + GUIDON_TICK + FANION_TICK + PENNON_TICK + GONFALON_TICK + ORIFLAMME_TICK + VEXILLUM_TICK + LABARUM_TICK + SIGNUM_TICK + STREAMER_TICK + BANNEROL_TICK + PENDANT_TICK + WHEFT_TICK + ANCIENT_TICK + GONFANON_TICK + COLOUR_TICK + BANNERET_TICK + PAVILION_TICK + BANDEROLE_TICK + SWALLOWTAIL_TICK + PENNONCEL_TICK + GYRON_TICK + PILE_TICK + FESS_TICK + CHIEF_TICK + SALTIRE_TICK + ORLE_TICK + TRESSURE_TICK + FLAUNCH_TICK + BORDURE_TICK + FLANCH_TICK + GORE_TICK + GUSSET_TICK + FUSIL_TICK + MASCLE_TICK + COTTISE_TICK + HUMETTY_TICK + ENDORS_TICK + CHAMPAGNE_TICK + CHAPÉ_TICK:
+		if _chausse_painted():
+			_open_chausse()
+		else:
+			_finish()
 	elif _tick_index >= end_tick:
 		_finish()
 
 
 func run_until_rain() -> void:
 	var guard := 0
-	var limit := RAIN_TICK + DRY_TICK + CART_TICK + SHIP_TICK + MARKET_TICK + YARD_TICK + BUNK_TICK + LOFT_TICK + GATE_TICK + WAGE_TICK + RELIEF_TICK + WATCH_TICK + LAMP_TICK + BELL_TICK + HORN_TICK + FLAG_TICK + BANNER_TICK + PENNANT_TICK + STANDARD_TICK + JACK_TICK + ENSIGN_TICK + BURGEE_TICK + CORNET_TICK + GUIDON_TICK + FANION_TICK + PENNON_TICK + GONFALON_TICK + ORIFLAMME_TICK + VEXILLUM_TICK + LABARUM_TICK + SIGNUM_TICK + STREAMER_TICK + BANNEROL_TICK + PENDANT_TICK + WHEFT_TICK + ANCIENT_TICK + GONFANON_TICK + COLOUR_TICK + BANNERET_TICK + PAVILION_TICK + BANDEROLE_TICK + SWALLOWTAIL_TICK + PENNONCEL_TICK + GYRON_TICK + PILE_TICK + FESS_TICK + CHIEF_TICK + SALTIRE_TICK + ORLE_TICK + TRESSURE_TICK + FLAUNCH_TICK + BORDURE_TICK + FLANCH_TICK + GORE_TICK + GUSSET_TICK + FUSIL_TICK + MASCLE_TICK + COTTISE_TICK + HUMETTY_TICK + ENDORS_TICK + CHAMPAGNE_TICK + CHAPÉ_TICK + 2
+	var limit := RAIN_TICK + DRY_TICK + CART_TICK + SHIP_TICK + MARKET_TICK + YARD_TICK + BUNK_TICK + LOFT_TICK + GATE_TICK + WAGE_TICK + RELIEF_TICK + WATCH_TICK + LAMP_TICK + BELL_TICK + HORN_TICK + FLAG_TICK + BANNER_TICK + PENNANT_TICK + STANDARD_TICK + JACK_TICK + ENSIGN_TICK + BURGEE_TICK + CORNET_TICK + GUIDON_TICK + FANION_TICK + PENNON_TICK + GONFALON_TICK + ORIFLAMME_TICK + VEXILLUM_TICK + LABARUM_TICK + SIGNUM_TICK + STREAMER_TICK + BANNEROL_TICK + PENDANT_TICK + WHEFT_TICK + ANCIENT_TICK + GONFANON_TICK + COLOUR_TICK + BANNERET_TICK + PAVILION_TICK + BANDEROLE_TICK + SWALLOWTAIL_TICK + PENNONCEL_TICK + GYRON_TICK + PILE_TICK + FESS_TICK + CHIEF_TICK + SALTIRE_TICK + ORLE_TICK + TRESSURE_TICK + FLAUNCH_TICK + BORDURE_TICK + FLANCH_TICK + GORE_TICK + GUSSET_TICK + FUSIL_TICK + MASCLE_TICK + COTTISE_TICK + HUMETTY_TICK + ENDORS_TICK + CHAMPAGNE_TICK + CHAPÉ_TICK + CHAUSSE_TICK + 2
 	while not _rain_done and guard < limit:
 		tick()
 		guard += 1
@@ -2381,7 +2406,7 @@ func get_season() -> int:
 	return _season
 
 
-# WET, DRY, CART, SHIPPING, MARKET, YARDING, BUNKING, LOFTING, GATING, WAGING, RELIEVING, WATCHING, LAMPING, BELLING, HORNING, FLAGGING, BANNERING, PENNANTING, STANDARDING, JACKING, ENSIGNING, BURGEEING, CORNETING, GUIDONING, FANIONING, PENNONING, GONFALONING, ORIFLAMMING, VEXILLUMING, LABARUMING, SIGNUMING, STREAMERING, BANNEROLING, PENDANTING, WHEFTING, ANCIENTING, or GONFANONING, or COLOURING, or BANNERETING, or PAVILIONING, or BANDEROLEING, or SWALLOWTAILING, or PENNONCELING, or GYRONING, or PILEING, or FESSING, or CHIEFING, or SALTIREING, or ORLEING, or TRESSUREING, or FLAUNCHING, or BORDUREING, or FLANCHING, or GOREING, or GUSSETING, or FUSILING, or MASCLEING, or COTTISEING, or HUMETTYING, or ENDORSING, or CHAMPAGNEING, or CHAPÉING. Weather stays dry after the first rain.
+# WET, DRY, CART, SHIPPING, MARKET, YARDING, BUNKING, LOFTING, GATING, WAGING, RELIEVING, WATCHING, LAMPING, BELLING, HORNING, FLAGGING, BANNERING, PENNANTING, STANDARDING, JACKING, ENSIGNING, BURGEEING, CORNETING, GUIDONING, FANIONING, PENNONING, GONFALONING, ORIFLAMMING, VEXILLUMING, LABARUMING, SIGNUMING, STREAMERING, BANNEROLING, PENDANTING, WHEFTING, ANCIENTING, or GONFANONING, or COLOURING, or BANNERETING, or PAVILIONING, or BANDEROLEING, or SWALLOWTAILING, or PENNONCELING, or GYRONING, or PILEING, or FESSING, or CHIEFING, or SALTIREING, or ORLEING, or TRESSUREING, or FLAUNCHING, or BORDUREING, or FLANCHING, or GOREING, or GUSSETING, or FUSILING, or MASCLEING, or COTTISEING, or HUMETTYING, or ENDORSING, or CHAMPAGNEING, or CHAPÉING, or CHAUSSEING. Weather stays dry after the first rain.
 func get_beat() -> int:
 	return _phase
 
@@ -2430,7 +2455,7 @@ func get_yard_left() -> int:
 # posted to a relief, hires later stood on a watch, and hires later lit
 # by a lamp. One hire costs HIRE_COST. Nothing is rolled.
 func get_hired() -> int:
-	return _sum(_bunk) + _sum(_loft) + _sum(_gate) + _sum(_wage) + _sum(_relief) + _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_bunk) + _sum(_loft) + _sum(_gate) + _sum(_wage) + _sum(_relief) + _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires still sitting at a bunk. Lofting moves these one at a time.
@@ -2442,7 +2467,7 @@ func get_bunk_left() -> int:
 # hires later paid a wage, hires later posted, hires later stood, and hires
 # later lit. The hire total still counts these.
 func get_lofted() -> int:
-	return _sum(_loft) + _sum(_gate) + _sum(_wage) + _sum(_relief) + _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_loft) + _sum(_gate) + _sum(_wage) + _sum(_relief) + _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires still sitting in a loft. The gate moves these one at a time.
@@ -2454,7 +2479,7 @@ func get_loft_left() -> int:
 # hires later posted, hires later stood, and hires later lit. Nothing is
 # rolled. The loft total and the hire total still count these.
 func get_gated() -> int:
-	return _sum(_gate) + _sum(_wage) + _sum(_relief) + _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_gate) + _sum(_wage) + _sum(_relief) + _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who passed a gate and have not been paid. The wage pays these one at a time.
@@ -2466,7 +2491,7 @@ func get_gate_left() -> int:
 # hires later lit. Pay is WAGE_COST coins from the yard. Nothing is rolled.
 # The gate total and the hire total still count these.
 func get_paid() -> int:
-	return _sum(_wage) + _sum(_relief) + _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_wage) + _sum(_relief) + _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were paid and have not been posted. The relief posts these one at a time.
@@ -2478,7 +2503,7 @@ func get_wage_left() -> int:
 # on a watch and hires later lit by a lamp. Nothing is rolled. The paid
 # total and the hire total still count these. Posting spends no coins.
 func get_posted() -> int:
-	return _sum(_relief) + _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_relief) + _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were posted and have not been stood. The watch stands these one at a time.
@@ -2490,7 +2515,7 @@ func get_relief_left() -> int:
 # lamp. Nothing is rolled. The posted total and the hire total still count
 # these. Standing spends no coins and does not change the posted count.
 func get_stood() -> int:
-	return _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_watch) + _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were stood and have not been lit. The lamp lights these one at a time.
@@ -2503,7 +2528,7 @@ func get_watch_left() -> int:
 # and the hire total still count these. Lighting spends no coins and does not
 # change the stood count or the posted count.
 func get_lit() -> int:
-	return _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_lamp) + _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were lit and have not been rung. The bell rings these one at a time.
@@ -2516,7 +2541,7 @@ func get_lamp_left() -> int:
 # Ringing spends no coins and does not change the lit count, the stood count,
 # or the posted count.
 func get_rung() -> int:
-	return _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_bell) + _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were rung and have not been sounded. The horn sounds these one at a time.
@@ -2530,7 +2555,7 @@ func get_bell_left() -> int:
 # does not change the rung count, the lit count, the stood count, or the
 # posted count.
 func get_sounded() -> int:
-	return _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_horn) + _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were sounded and have not been raised. The flag raises these one at a time.
@@ -2544,7 +2569,7 @@ func get_horn_left() -> int:
 # the rung count, the lit count, the stood count, or the posted count.
 # The raised total still counts a hire who was later hoisted.
 func get_raised() -> int:
-	return _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_flag) + _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were raised and have not been hoisted. The banner hoists these one at a time.
@@ -2558,7 +2583,7 @@ func get_flag_left() -> int:
 # the sounded count, the rung count, the lit count, the stood count, or the
 # posted count. The hoisted total still counts a hire who was later flown.
 func get_hoisted() -> int:
-	return _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_banner) + _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were hoisted and have not been flown. The pennant flies these one at a time.
@@ -2573,7 +2598,7 @@ func get_banner_left() -> int:
 # count, or the posted count. The flown total still counts a hire who was later
 # carried.
 func get_flown() -> int:
-	return _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_pennant) + _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were flown and have not been carried. The standard carries these one at a time.
@@ -2588,7 +2613,7 @@ func get_pennant_left() -> int:
 # lit count, the stood count, or the posted count. The carried total still
 # counts a hire who was later shown.
 func get_carried() -> int:
-	return _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_standard) + _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were carried and have not been shown. The jack shows these one at a time.
@@ -2604,7 +2629,7 @@ func get_standard_left() -> int:
 # count, the lit count, the stood count, or the posted count. The shown total
 # still counts a hire who was later broken, struck, or dipped.
 func get_shown() -> int:
-	return _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_jack) + _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were shown and have not been broken. The ensign breaks these one at a time.
@@ -2620,7 +2645,7 @@ func get_jack_left() -> int:
 # the stood count, or the posted count. The broken total still counts a hire
 # who was later struck or dipped.
 func get_broken() -> int:
-	return _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_ensign) + _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were broken and have not been struck. The burgee strikes these one at a time.
@@ -2636,7 +2661,7 @@ func get_ensign_left() -> int:
 # the rung count, the lit count, the stood count, or the posted count. The
 # struck total still counts a hire who was later dipped or saluted.
 func get_struck() -> int:
-	return _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_burgee) + _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were struck and have not been dipped. The cornet dips these one at a time.
@@ -2652,7 +2677,7 @@ func get_burgee_left() -> int:
 # count, the stood count, or the posted count. The dipped total still counts
 # a hire who was later saluted.
 func get_dipped() -> int:
-	return _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_cornet) + _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were dipped and have not been saluted. The guidon salutes these one at a time.
@@ -2668,7 +2693,7 @@ func get_cornet_left() -> int:
 # count, the lit count, the stood count, or the posted count. The saluted total
 # still counts a hire who was later presented.
 func get_saluted() -> int:
-	return _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_guidon) + _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were saluted and have not been presented. The fanion presents these one at a time.
@@ -2684,7 +2709,7 @@ func get_guidon_left() -> int:
 # sounded count, the rung count, the lit count, the stood count, or the posted
 # count. The presented total still counts a hire who was later furled.
 func get_presented() -> int:
-	return _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_fanion) + _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were presented and have not been furled. The pennon furls these one at a time.
@@ -2697,7 +2722,7 @@ func get_fanion_left() -> int:
 # count these. Furling spends no coins and does not change the presented count
 # or any earlier count. The furled total still counts a hire who was later dipped.
 func get_furled() -> int:
-	return _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_pennon) + _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were furled and have not been dipped on a gonfalon. The gonfalon dips these one at a time.
@@ -2712,7 +2737,7 @@ func get_pennon_left() -> int:
 # dipped total still counts a hire who was later lowered. The cornet's dipped
 # total is get_dipped().
 func get_gonfalon_dipped() -> int:
-	return _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_gonfalon) + _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were dipped on a gonfalon and have not been lowered. The oriflamme lowers these one at a time.
@@ -2726,7 +2751,7 @@ func get_gonfalon_left() -> int:
 # the gonfalon dipped count, the furled count, the presented count, or any
 # earlier count. The lowered total still counts a hire who was later housed.
 func get_oriflamme_lowered() -> int:
-	return _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_oriflamme) + _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were lowered on an oriflamme and have not been housed. The vexillum houses these one at a time.
@@ -2740,7 +2765,7 @@ func get_oriflamme_left() -> int:
 # the lowered count, the gonfalon dipped count, the furled count, the presented
 # count, or any earlier count. The housed total still counts a hire who was later cased.
 func get_vexillum_housed() -> int:
-	return _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_vexillum) + _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were housed on a vexillum and have not been cased. The labarum cases these one at a time.
@@ -2754,7 +2779,7 @@ func get_vexillum_left() -> int:
 # count, the lowered count, or any earlier count. The cased total still counts
 # a hire who was later sleeved.
 func get_labarum_cased() -> int:
-	return _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_labarum) + _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were cased on a labarum and have not been sleeved. The signum sleeves these one at a time.
@@ -2768,7 +2793,7 @@ func get_labarum_left() -> int:
 # count, the housed count, or any earlier count. The sleeved total still counts
 # a hire who was later rolled.
 func get_signum_sleeved() -> int:
-	return _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_signum) + _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were sleeved on a signum and have not been rolled. The streamer rolls these one at a time.
@@ -2782,7 +2807,7 @@ func get_signum_left() -> int:
 # count, the cased count, or any earlier count. The rolled total still counts
 # a hire who was later bent.
 func get_streamer_rolled() -> int:
-	return _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_streamer) + _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were rolled on a streamer and have not been bent. The bannerol bends these one at a time.
@@ -2796,7 +2821,7 @@ func get_streamer_left() -> int:
 # count, the sleeved count, or any earlier count. The bent total still counts
 # a hire who was later stopped.
 func get_bannerol_bent() -> int:
-	return _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_bannerol) + _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were bent on a bannerol and have not been stopped. The pendant stops these one at a time.
@@ -2810,7 +2835,7 @@ func get_bannerol_left() -> int:
 # count, the rolled count, or any earlier count. The stopped total still counts
 # a hire who was later laced.
 func get_pendant_stopped() -> int:
-	return _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_pendant) + _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were stopped on a pendant and have not been laced. The wheft laces these one at a time.
@@ -2824,7 +2849,7 @@ func get_pendant_left() -> int:
 # stopped count, the bent count, or any earlier count. The laced total still
 # counts a hire who was later tailed.
 func get_wheft_laced() -> int:
-	return _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_wheft) + _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were laced on a wheft and have not been tailed. The ancient tails these one at a time.
@@ -2838,7 +2863,7 @@ func get_wheft_left() -> int:
 # count, the stopped count, or any earlier count. The tailed total still
 # counts a hire who was later hemmed.
 func get_ancient_tailed() -> int:
-	return _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_ancient) + _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were tailed on an ancient and have not been hemmed. The gonfanon hems these one at a time.
@@ -2852,7 +2877,7 @@ func get_ancient_left() -> int:
 # count, the laced count, or any earlier count. The hemmed total still counts
 # a hire who was later fringed.
 func get_gonfanon_hemmed() -> int:
-	return _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_gonfanon) + _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were hemmed on a gonfanon and have not been fringed. The colour fringes these one at a time.
@@ -2866,7 +2891,7 @@ func get_gonfanon_left() -> int:
 # count, the tailed count, or any earlier count. The fringed total still counts
 # a hire who was later tasseled.
 func get_colour_fringed() -> int:
-	return _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_colour) + _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were fringed on a colour and have not been tasseled. The banneret tassels these one at a time.
@@ -2880,7 +2905,7 @@ func get_colour_left() -> int:
 # count, the hemmed count, or any earlier count. The tasseled total still counts
 # a hire who was later tufted.
 func get_banneret_tasseled() -> int:
-	return _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_banneret) + _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were tasseled on a banneret and have not been tufted. The pavilion tufts these one at a time.
@@ -2894,7 +2919,7 @@ func get_banneret_left() -> int:
 # count, the fringed count, or any earlier count. The tufted total still counts
 # a hire who was later corded.
 func get_pavilion_tufted() -> int:
-	return _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_pavilion) + _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were tufted on a pavilion and have not been corded. The banderole cords these one at a time.
@@ -2908,7 +2933,7 @@ func get_pavilion_left() -> int:
 # the tasseled count, or any earlier count. The corded total still counts a hire
 # who was later braided.
 func get_banderole_corded() -> int:
-	return _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_banderole) + _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were corded on a banderole and have not been braided. The swallowtail braids these one at a time.
@@ -2922,7 +2947,7 @@ func get_banderole_left() -> int:
 # the tufted count, or any earlier count. The braided total still counts a hire
 # who was later crested.
 func get_swallowtail_braided() -> int:
-	return _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_swallowtail) + _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were braided on a swallowtail and have not been crested. The pennoncel crests these one at a time.
@@ -2936,7 +2961,7 @@ func get_swallowtail_left() -> int:
 # the corded count, or any earlier count. The crested total still counts a hire
 # who was later plumed.
 func get_pennoncel_crested() -> int:
-	return _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_pennoncel) + _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were crested on a pennoncel and have not been plumed. The gyron plumes these one at a time.
@@ -2950,7 +2975,7 @@ func get_pennoncel_left() -> int:
 # the braided count, or any earlier count. The plumed total still counts a hire
 # who was later crowned.
 func get_gyron_plumed() -> int:
-	return _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_gyron) + _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were plumed on a gyron and have not been crowned. The pile crowns these one at a time.
@@ -2962,7 +2987,7 @@ func get_gyron_left() -> int:
 # plumed total and the hire total still count these. Crowning spends no coins and
 # does not change the plumed count, the crested count, or any earlier count.
 func get_pile_crowned() -> int:
-	return _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_pile) + _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were crowned on a pile and have not been tipped. The fess tips these one at a time.
@@ -2975,7 +3000,7 @@ func get_pile_left() -> int:
 # does not change the crowned count, the plumed count, or any earlier count.
 # The tipped total still counts a hire who was later banded.
 func get_fess_tipped() -> int:
-	return _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_fess) + _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were tipped on a fess and have not been banded. The chief bands these one at a time.
@@ -2987,7 +3012,7 @@ func get_fess_left() -> int:
 # tipped total and the hire total still count these. Banding spends no coins and
 # does not change the tipped count, the crowned count, or any earlier count.
 func get_chief_banded() -> int:
-	return _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_chief) + _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were banded on a chief and have not been edged. The saltire edges these one at a time.
@@ -2997,7 +3022,7 @@ func get_chief_left() -> int:
 
 # Hires edged on a saltire, at most SALTIRE_CAP. The chief banded total still counts these.
 func get_saltire_edged() -> int:
-	return _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_saltire) + _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were edged on a saltire and have not been wreathed. The orle wreathes these one at a time.
@@ -3007,7 +3032,7 @@ func get_saltire_left() -> int:
 
 # Hires wreathed on an orle, at most ORLE_CAP. The saltire edged total still counts these, including a hire the tressure later fimbriates.
 func get_orle_wreathed() -> int:
-	return _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_orle) + _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were wreathed on an orle and have not been fimbriated. The tressure fimbriates these one at a time.
@@ -3017,7 +3042,7 @@ func get_orle_left() -> int:
 
 # Hires fimbriated on a tressure, at most TRESSURE_CAP. The orle wreathed total still counts these, including a hire the flaunch later charges.
 func get_tressure_fimbriated() -> int:
-	return _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_tressure) + _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were fimbriated on a tressure and have not been charged. The flaunch charges these one at a time.
@@ -3027,7 +3052,7 @@ func get_tressure_left() -> int:
 
 # Hires charged on a flaunch, at most FLAUNCH_CAP. The tressure fimbriated total still counts these, including a hire the bordure later mantles.
 func get_flaunch_charged() -> int:
-	return _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_flaunch) + _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were charged on a flaunch and have not been mantled. The bordure mantles these one at a time.
@@ -3037,7 +3062,7 @@ func get_flaunch_left() -> int:
 
 # Hires mantled on a bordure, at most BORDURE_CAP. The flaunch charged total still counts these, including a hire the flanch later cotises.
 func get_bordure_mantled() -> int:
-	return _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_bordure) + _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were mantled on a bordure and have not been cotised. The flanch cotises these one at a time.
@@ -3047,7 +3072,7 @@ func get_bordure_left() -> int:
 
 # Hires cotised on a flanch, at most FLANCH_CAP. The bordure mantled total still counts these, including a hire the gore later gemels.
 func get_flanch_cotised() -> int:
-	return _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_flanch) + _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were cotised on a flanch and have not been gemeled. The gore gemels these one at a time.
@@ -3057,7 +3082,7 @@ func get_flanch_left() -> int:
 
 # Hires gemeled on a gore, at most GORE_CAP. The flanch cotised total still counts these, including a hire the gusset later embattles.
 func get_gore_gemeled() -> int:
-	return _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_gore) + _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were gemeled on a gore and have not been embattled. The gusset embattles these one at a time.
@@ -3067,7 +3092,7 @@ func get_gore_left() -> int:
 
 # Hires embattled on a gusset, at most GUSSET_CAP. The gore gemeled total still counts these, including a hire the fusil later dancetties.
 func get_gusset_embattled() -> int:
-	return _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_gusset) + _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were embattled on a gusset and have not been dancettyed. The fusil dancetties these one at a time.
@@ -3077,7 +3102,7 @@ func get_gusset_left() -> int:
 
 # Hires dancettyed on a fusil, at most FUSIL_CAP. The gusset embattled total still counts these, including a hire the mascle later wavies.
 func get_fusil_dancettyed() -> int:
-	return _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_fusil) + _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were dancettyed on a fusil and have not been wavyed. The mascle wavies these one at a time.
@@ -3087,7 +3112,7 @@ func get_fusil_left() -> int:
 
 # Hires wavyed on a mascle, at most MASCLE_CAP. The fusil dancettyed total still counts these, including a hire the cottise later nebulies.
 func get_mascle_wavyed() -> int:
-	return _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_mascle) + _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were wavyed on a mascle and have not been nebulyed. The cottise nebulies these one at a time.
@@ -3097,7 +3122,7 @@ func get_mascle_left() -> int:
 
 # Hires nebulyed on a cottise, at most COTTISE_CAP. The mascle wavyed total still counts these, including a hire the humetty later invecteds.
 func get_cottise_nebulyed() -> int:
-	return _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_cottise) + _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were nebulyed on a cottise and have not been invecteded. The humetty invecteds these one at a time.
@@ -3107,7 +3132,7 @@ func get_cottise_left() -> int:
 
 # Hires invecteded on a humetty, at most HUMETTY_CAP. The cottise nebulyed total still counts these, including a hire the endors later ragulies.
 func get_humetty_invecteded() -> int:
-	return _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_humetty) + _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were invecteded on a humetty and have not been ragulyed. The endors ragulies these one at a time.
@@ -3117,7 +3142,7 @@ func get_humetty_left() -> int:
 
 # Hires ragulyed on an endors, at most ENDORS_CAP. The humetty invecteded total still counts these, including a hire the champagne later potenties.
 func get_endors_ragulyed() -> int:
-	return _sum(_endors) + _sum(_champagne) + _sum(_chapé)
+	return _sum(_endors) + _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were ragulyed on an endors and have not been potentyed. The champagne potenties these one at a time.
@@ -3127,7 +3152,7 @@ func get_endors_left() -> int:
 
 # Hires potentyed on a champagne, at most CHAMPAGNE_CAP. The endors ragulyed total still counts these, including a hire the chapé later flories.
 func get_champagne_potentyed() -> int:
-	return _sum(_champagne) + _sum(_chapé)
+	return _sum(_champagne) + _sum(_chapé) + _sum(_chausse)
 
 
 # Hires who were potentyed on a champagne and have not been floryed. The chapé flories these one at a time.
@@ -3135,9 +3160,19 @@ func get_champagne_left() -> int:
 	return _sum(_champagne)
 
 
-# Hires floryed on a chapé, at most CHAPÉ_CAP. The champagne potentyed total still counts these.
+# Hires floryed on a chapé, at most CHAPÉ_CAP. The champagne potentyed total still counts these, including a hire the chausse later nowies.
 func get_chapé_floryed() -> int:
+	return _sum(_chapé) + _sum(_chausse)
+
+
+# Hires who were floryed on a chapé and have not been nowyed. The chausse nowies these one at a time.
+func get_chapé_left() -> int:
 	return _sum(_chapé)
+
+
+# Hires nowyed on a chausse, at most CHAUSSE_CAP. The chapé floryed total still counts these.
+func get_chausse_nowyed() -> int:
+	return _sum(_chausse)
 
 
 func _hired_coins() -> int:
@@ -3228,6 +3263,8 @@ func get_ticks_until_rain() -> int:
 		horizon = RAIN_TICK + DRY_TICK + CART_TICK + SHIP_TICK + MARKET_TICK + YARD_TICK + BUNK_TICK + LOFT_TICK + GATE_TICK + WAGE_TICK + RELIEF_TICK + WATCH_TICK + LAMP_TICK + BELL_TICK + HORN_TICK + FLAG_TICK + BANNER_TICK + PENNANT_TICK + STANDARD_TICK + JACK_TICK + ENSIGN_TICK + BURGEE_TICK + CORNET_TICK + GUIDON_TICK + FANION_TICK + PENNON_TICK
 	elif _phase == GONFALONING:
 		horizon = RAIN_TICK + DRY_TICK + CART_TICK + SHIP_TICK + MARKET_TICK + YARD_TICK + BUNK_TICK + LOFT_TICK + GATE_TICK + WAGE_TICK + RELIEF_TICK + WATCH_TICK + LAMP_TICK + BELL_TICK + HORN_TICK + FLAG_TICK + BANNER_TICK + PENNANT_TICK + STANDARD_TICK + JACK_TICK + ENSIGN_TICK + BURGEE_TICK + CORNET_TICK + GUIDON_TICK + FANION_TICK + PENNON_TICK + GONFALON_TICK
+	elif _phase == CHAUSSEING:
+		horizon = RAIN_TICK + DRY_TICK + CART_TICK + SHIP_TICK + MARKET_TICK + YARD_TICK + BUNK_TICK + LOFT_TICK + GATE_TICK + WAGE_TICK + RELIEF_TICK + WATCH_TICK + LAMP_TICK + BELL_TICK + HORN_TICK + FLAG_TICK + BANNER_TICK + PENNANT_TICK + STANDARD_TICK + JACK_TICK + ENSIGN_TICK + BURGEE_TICK + CORNET_TICK + GUIDON_TICK + FANION_TICK + PENNON_TICK + GONFALON_TICK + ORIFLAMME_TICK + VEXILLUM_TICK + LABARUM_TICK + SIGNUM_TICK + STREAMER_TICK + BANNEROL_TICK + PENDANT_TICK + WHEFT_TICK + ANCIENT_TICK + GONFANON_TICK + COLOUR_TICK + BANNERET_TICK + PAVILION_TICK + BANDEROLE_TICK + SWALLOWTAIL_TICK + PENNONCEL_TICK + GYRON_TICK + PILE_TICK + FESS_TICK + CHIEF_TICK + SALTIRE_TICK + ORLE_TICK + TRESSURE_TICK + FLAUNCH_TICK + BORDURE_TICK + FLANCH_TICK + GORE_TICK + GUSSET_TICK + FUSIL_TICK + MASCLE_TICK + COTTISE_TICK + HUMETTY_TICK + ENDORS_TICK + CHAMPAGNE_TICK + CHAPÉ_TICK + CHAUSSE_TICK
 	elif _phase == CHAPÉING:
 		horizon = RAIN_TICK + DRY_TICK + CART_TICK + SHIP_TICK + MARKET_TICK + YARD_TICK + BUNK_TICK + LOFT_TICK + GATE_TICK + WAGE_TICK + RELIEF_TICK + WATCH_TICK + LAMP_TICK + BELL_TICK + HORN_TICK + FLAG_TICK + BANNER_TICK + PENNANT_TICK + STANDARD_TICK + JACK_TICK + ENSIGN_TICK + BURGEE_TICK + CORNET_TICK + GUIDON_TICK + FANION_TICK + PENNON_TICK + GONFALON_TICK + ORIFLAMME_TICK + VEXILLUM_TICK + LABARUM_TICK + SIGNUM_TICK + STREAMER_TICK + BANNEROL_TICK + PENDANT_TICK + WHEFT_TICK + ANCIENT_TICK + GONFANON_TICK + COLOUR_TICK + BANNERET_TICK + PAVILION_TICK + BANDEROLE_TICK + SWALLOWTAIL_TICK + PENNONCEL_TICK + GYRON_TICK + PILE_TICK + FESS_TICK + CHIEF_TICK + SALTIRE_TICK + ORLE_TICK + TRESSURE_TICK + FLAUNCH_TICK + BORDURE_TICK + FLANCH_TICK + GORE_TICK + GUSSET_TICK + FUSIL_TICK + MASCLE_TICK + COTTISE_TICK + HUMETTY_TICK + ENDORS_TICK + CHAMPAGNE_TICK + CHAPÉ_TICK
 	elif _phase == CHAMPAGNEING:
@@ -3375,6 +3412,7 @@ func get_cell_salt(x: int, y: int) -> Dictionary:
 		"endors": _amount(_endors, cell),
 		"champagne": _amount(_champagne, cell),
 		"chapé": _amount(_chapé, cell),
+		"chausse": _amount(_chausse, cell),
 	}
 
 
@@ -3717,6 +3755,8 @@ func _walkable(x: int, y: int) -> bool:
 		return false
 	if paint == CHAPÉ and _phase < CHAPÉING:
 		return false
+	if paint == CHAUSSE and _phase < CHAUSSEING:
+		return false
 	return true
 
 
@@ -3931,6 +3971,13 @@ func _flows() -> Dictionary:
 			JOB_GATHER: dipping,
 			JOB_STACK: dipping,
 			JOB_COVER: dipping,
+		}
+	if _phase == CHAUSSEING:
+		var nowying := _build_flow(_chausse_goals())
+		return {
+			JOB_GATHER: nowying,
+			JOB_STACK: nowying,
+			JOB_COVER: nowying,
 		}
 	if _phase == CHAPÉING:
 		var florying := _build_flow(_chapé_goals())
@@ -4528,6 +4575,21 @@ func _fanion_goals() -> Array:
 			if _paint_at(cell) != FANION:
 				continue
 			if _amount(_fanion, cell) >= FANION_CAP:
+				continue
+			goals.append(cell)
+	return goals
+
+
+func _chausse_goals() -> Array:
+	var goals: Array = []
+	if get_chausse_nowyed() >= CHAUSSE_CAP or get_chapé_left() <= 0:
+		return goals
+	for y in range(GRID_NORTH, GRID_H):
+		for x in GRID_W:
+			var cell := Vector2i(x, y)
+			if _paint_at(cell) != CHAUSSE:
+				continue
+			if _amount(_chausse, cell) >= CHAUSSE_CAP:
 				continue
 			goals.append(cell)
 	return goals
@@ -5259,6 +5321,9 @@ func _work(worker: Worker) -> void:
 	if _phase == GONFALONING:
 		_dip_gonfalon(worker)
 		return
+	if _phase == CHAUSSEING:
+		_nowy_chausse(worker)
+		return
 	if _phase == CHAPÉING:
 		_flory_chapé(worker)
 		return
@@ -5711,6 +5776,26 @@ func _hoist_banner(worker: Worker) -> void:
 				continue
 			_put(_flag, src, amount - 1)
 			_put(_banner, cell, held + 1)
+			return
+
+
+func _nowy_chausse(worker: Worker) -> void:
+	var cell := Vector2i(worker.x, worker.y)
+	if _paint_at(cell) != CHAUSSE:
+		return
+	if get_chausse_nowyed() >= CHAUSSE_CAP:
+		return
+	var held := _amount(_chausse, cell)
+	if held >= CHAUSSE_CAP:
+		return
+	for y in range(GRID_NORTH, GRID_H):
+		for x in GRID_W:
+			var src := Vector2i(x, y)
+			var amount := _amount(_chapé, src)
+			if amount <= 0:
+				continue
+			_put(_chapé, src, amount - 1)
+			_put(_chausse, cell, held + 1)
 			return
 
 
@@ -6909,6 +6994,12 @@ func _open_pennoncel() -> void:
 	_phase = PENNONCELING
 
 
+func _open_chausse() -> void:
+	if _phase != CHAPÉING or _rain_done or not _chausse_painted():
+		return
+	_phase = CHAUSSEING
+
+
 func _open_chapé() -> void:
 	if _phase != CHAMPAGNEING or _rain_done or not _chapé_painted():
 		return
@@ -7193,4 +7284,6 @@ func _make_summary() -> String:
 		message += " Potentyed %d on the champagne. Left %d at the endors." % [get_champagne_potentyed(), get_endors_left()]
 	if get_chapé_floryed() > 0:
 		message += " Floryed %d on the chapé. Left %d at the champagne." % [get_chapé_floryed(), get_champagne_left()]
+	if get_chausse_nowyed() > 0:
+		message += " Nowyed %d on the chausse. Left %d at the chapé." % [get_chausse_nowyed(), get_chapé_left()]
 	return message
