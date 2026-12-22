@@ -417,6 +417,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_multifoil(at, rot)
 		"polyfoil":
 			_draw_polyfoil(at, rot)
+		"nonfoil":
+			_draw_nonfoil(at, rot)
 		"heptfoil":
 			_draw_heptfoil(at, rot)
 		"sexfoil":
@@ -2977,6 +2979,55 @@ func _draw_polyfoil(at: Vector2i, rot: int) -> void:
 	else:
 		_polyfoil_tick(center, Tracer.rotate_dir(facing, 1), mark)
 		_polyfoil_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _draw_nonfoil(at: Vector2i, rot: int) -> void:
+	# A raised nonfoil. More lobes than the polyfoil.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.nonfoil_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var base: Array[Vector2] = [Vector2(0, -0.035), Vector2(-0.02, -0.1), Vector2(0, -0.18), Vector2(0.02, -0.1)]
+	for petal_i in 18:
+		var ang := float(petal_i) * TAU / 18.0
+		var cs := cos(ang)
+		var sn := sin(ang)
+		var prev := Vector2.ZERO
+		var first := Vector2.ZERO
+		for i in base.size():
+			var point: Vector2 = base[i]
+			var spun := Vector2(point.x * cs - point.y * sn, point.x * sn + point.y * cs)
+			if i == 0:
+				first = spun
+				prev = spun
+			else:
+				draw_line(center + prev * cell, center + spun * cell, mark, 2.0)
+				prev = spun
+		draw_line(center + prev * cell, center + first * cell, mark, 2.0)
+	var hub: Array[Vector2] = [Vector2(0.04, 0), Vector2(0.028, 0.028), Vector2(0, 0.04), Vector2(-0.028, 0.028), Vector2(-0.04, 0), Vector2(-0.028, -0.028), Vector2(0, -0.04), Vector2(0.028, -0.028)]
+	for i in hub.size():
+		var a: Vector2 = hub[i]
+		var b: Vector2 = hub[(i + 1) % hub.size()]
+		draw_line(center + a * cell, center + b * cell, mark, 2.0)
+	_nonfoil_tick(center, facing, mark)
+	if flooded:
+		_nonfoil_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_nonfoil_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_nonfoil_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _nonfoil_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.UP
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.08, center + outward * cell * 0.28, mark, 2.0)
 
 func _polyfoil_tick(center: Vector2, dir: String, mark: Color) -> void:
 	var outward := Vector2.UP
