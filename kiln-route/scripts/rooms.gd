@@ -136,7 +136,7 @@ extends RefCounted
 ## The bick is taught before a later room depends on it.
 ## The pritchel is taught before a later room depends on it.
 ## The mandrel is taught before a later room depends on it.
-## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking, and the upsetting, and the drawing, and the scarfing, and the shouldering, and the riveting, and the welding, and the brazing, and the soldering, and the tempering, and the annealing, and the normalizing, and the quenching, and the carburizing, and the nitriding, and the spheroidizing, and the austempering, and the martempering, and the cyaniding, and the carbonitriding, and the boriding, and the sherardizing, and the calorizing, and the chromizing, and the aluminizing, and the siliconizing, and the vanadizing, and the titanizing, and the niobizing, and the stannizing, and the zirconizing, and the manganizing, and the molybdenizing, and the phosphatizing, and the platinizing, and the palladizing, and the cobaltizing, and the boronizing, and the tantalizing, and the beryllizing, and the berylizing, and the iridizing, and the parkerizing, and the galvanizing, and the sulphidizing, and the ruthenizing, and the anodizing, and the oxidizing, and the graphitizing, and the austenitizing, and the homogenizing, and the cadmizing, and the selenizing, and the tellurizing, and the argentizing, and the aurizing, and the nickelizing, and the columbizing, and the hafnizing, and the rhenizing, and the indiumizing, and the antimonizing, and the bismuthizing, and the wolframizing, and the tungstenizing, and the germanizing, and the rhodizing, and the osmizing, and the thallizing, and the yttrizing, and the scandizing, and the technetizing, and the promethizing, and the lanthanizing, and the cerizing are taught before a later room depends on them.
+## The roller, the weir, the bridge, the grate, the hook, the arm, the drop, the lift, the dwell, the twin, the pass, the slip, the shed, the rake, the hoe, the harrow, the fork, the prong, the share, the coulter, the moldboard, the landside, the slade, the heel, the stilt, the clevis, the beam, the hake, the sole, the frog, the shin, the point, the throat, the wrest, the jointer, the bridle, the trashboard, the gauge, the breast, the hardie, the fuller, the swage, the flatter, the drift, the punch, the sett, the bolster, the snap, the anvil, the sledge, the bick, the pritchel, the mandrel, the stake, the creaser, the rounder, the header, the crosspeen, the sethammer, and the ballpeen, and the straightpeen, and the raising, and the planishing, and the embossing, and the fluting, and the chasing, and the sinking, and the upsetting, and the drawing, and the scarfing, and the shouldering, and the riveting, and the welding, and the brazing, and the soldering, and the tempering, and the annealing, and the normalizing, and the quenching, and the carburizing, and the nitriding, and the spheroidizing, and the austempering, and the martempering, and the cyaniding, and the carbonitriding, and the boriding, and the sherardizing, and the calorizing, and the chromizing, and the aluminizing, and the siliconizing, and the vanadizing, and the titanizing, and the niobizing, and the stannizing, and the zirconizing, and the manganizing, and the molybdenizing, and the phosphatizing, and the platinizing, and the palladizing, and the cobaltizing, and the boronizing, and the tantalizing, and the beryllizing, and the berylizing, and the iridizing, and the parkerizing, and the galvanizing, and the sulphidizing, and the ruthenizing, and the anodizing, and the oxidizing, and the graphitizing, and the austenitizing, and the homogenizing, and the cadmizing, and the selenizing, and the tellurizing, and the argentizing, and the aurizing, and the nickelizing, and the columbizing, and the hafnizing, and the rhenizing, and the indiumizing, and the antimonizing, and the bismuthizing, and the wolframizing, and the tungstenizing, and the germanizing, and the rhodizing, and the osmizing, and the thallizing, and the yttrizing, and the scandizing, and the technetizing, and the promethizing, and the lanthanizing, and the cerizing, and the praseodymizing are taught before a later room depends on them.
 ## Each solution is a full layout, not a delta from the initial pieces.
 ## Quotas are minimums inside SIM_TICKS.
 
@@ -1452,6 +1452,14 @@ static func all() -> Array:
 		cerizing_scrap(),
 		cerizing_bin(),
 		cerizing_hold(),
+		praseodymizing_step(),
+		still_praseodymizing(),
+		seat_praseodymizing(),
+		praseodymizing_gate(),
+		two_praseodymizings(),
+		praseodymizing_scrap(),
+		praseodymizing_bin(),
+		praseodymizing_hold(),
 	]
 
 
@@ -48192,5 +48200,355 @@ static func cerizing_hold() -> Dictionary:
 		],
 	}
 
+
+
+
+static func praseodymizing_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1129,
+		"name": "Praseodymizing Step",
+		"blurb": "The first item arrives from ahead and leaves behind, through four sources, into a kiln. The plate leaves right, through four sources.",
+		"rule": "The first item is ore. It arrives from ahead and leaves behind. Four cells directly behind are only sources, so the ore steps through all four into the kiln. The plate leaves right. Four cells directly right are only sources, so the plate steps through all four onto the plate bin. The tool faces east, so the ore goes west and the plate goes south. A normalizing steps through three sources on each path and does not take the fourth. A chasing steps through two sources on each path and does not take the third. A sledge steps the ore through one behind source and does not step the plate. A ballpeen steps through one source on each path and does not take the second. A hake does not step the ore through the behind source. A nitriding sends the ore right onto the plate bin. " + PALLADIZING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(7, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(6, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.PRASEODYMIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PRASEODYMIZING, 6, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 1, 0, rules.Dir.WEST),
+		],
+	}
+
+
+static func still_praseodymizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1130,
+		"name": "Still Praseodymizing",
+		"blurb": "The tray has one belt, on the crossing. The praseodymizing faces east. The first item arrives from ahead and leaves behind, and the later item leaves right.",
+		"rule": "The tray has one belt, on the crossing. The praseodymizing faces east and takes the pair from ahead. The ore leaves behind, through four sources, into the kiln, and the plate leaves right through four sources onto the plate bin. The belt carries the ingot off that lane. A filter scraps a side stream. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + PALLADIZING_MISS + " A belt on the praseodymizing cell refuses an arrival from ahead.",
+		"w": 9,
+		"h": 6,
+		"sources": [
+			source(8, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(7, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(7, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 2)],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.PRASEODYMIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PRASEODYMIZING, 7, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 2, 0, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 1, 0, rules.Dir.WEST),
+			piece(rules.Kind.FILTER, 0, 2, rules.Dir.NORTH),
+		],
+	}
+
+
+static func seat_praseodymizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1131,
+		"name": "Seat Praseodymizing",
+		"blurb": "The praseodymizing starts off the lane. Seat it where the ore arrives from ahead and leaves behind.",
+		"rule": "The praseodymizing starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves behind, through four sources, into the kiln, and the plate leaves right through four sources. Leaving it parked misses. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + PALLADIZING_MISS + "",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(7, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(6, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.PRASEODYMIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [
+			piece(rules.Kind.PRASEODYMIZING, 0, 5, rules.Dir.EAST),
+		],
+		"solution": [
+			piece(rules.Kind.PRASEODYMIZING, 6, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 1, 0, rules.Dir.WEST),
+		],
+	}
+
+
+static func praseodymizing_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1132,
+		"name": "Praseodymizing Gate",
+		"blurb": "The left side is off the board. The ore still leaves behind, through four sources, into the kiln, and the plate leaves right.",
+		"rule": "The left side is off the board. The first item arrives from ahead and leaves behind. Four cells directly behind are only sources, so the ore steps through all four into the kiln. The plate leaves right and steps through four sources. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + PALLADIZING_MISS + "",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(7, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(6, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.PRASEODYMIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 59, rules.Mat.PLATE, 60]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PRASEODYMIZING, 6, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 1, 0, rules.Dir.WEST),
+		],
+	}
+
+
+static func two_praseodymizings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1133,
+		"name": "Two Praseodymizings",
+		"blurb": "Two praseodymizings take two lanes from ahead. Each ore leaves behind, through four sources, and each plate leaves right.",
+		"rule": "Two praseodymizings take two lanes from ahead. Each first item leaves behind and steps through four sources into its kiln. Each plate leaves right and steps through four sources onto its plate bin. One lane is half. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + PALLADIZING_MISS + "",
+		"w": 16,
+		"h": 6,
+		"sources": [
+			source(7, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(15, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(13, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(12, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(11, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(10, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(14, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(14, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(14, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(14, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(6, 5, [rules.Mat.PLATE]),
+			sink(8, 0, [rules.Mat.INGOT]),
+			sink(14, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.PRASEODYMIZING, 2,
+		]),
+		"quota": kv([rules.Mat.INGOT, 118, rules.Mat.PLATE, 120]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PRASEODYMIZING, 6, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 1, 0, rules.Dir.WEST),
+			piece(rules.Kind.PRASEODYMIZING, 14, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 9, 0, rules.Dir.WEST),
+		],
+	}
+
+
+static func praseodymizing_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1134,
+		"name": "Praseodymizing Scrap",
+		"blurb": "The ore leaves behind, away from the scrap, and the plate leaves right.",
+		"rule": "The first item arrives from ahead and leaves behind, through four sources, into the kiln, away from the scrap. The plate leaves right through four sources onto the plate bin. A filter throws its own stream north into the chute. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + PALLADIZING_MISS + "",
+		"w": 9,
+		"h": 6,
+		"sources": [
+			source(8, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(7, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(7, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 2)],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.PRASEODYMIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PRASEODYMIZING, 7, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 2, 0, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 1, 0, rules.Dir.WEST),
+			piece(rules.Kind.FILTER, 0, 2, rules.Dir.NORTH),
+		],
+	}
+
+
+static func praseodymizing_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1135,
+		"name": "Praseodymizing Bin",
+		"blurb": "The ore leaves behind, through four sources, into the split, and the plate leaves right. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves behind. Four cells directly behind are only sources, so the ore steps through all four into the kiln. The plate leaves right through four sources onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + PALLADIZING_MISS + "",
+		"w": 11,
+		"h": 7,
+		"sources": [
+			source(9, 1, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(7, 1, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 1, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 1, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(8, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(8, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(8, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(8, 5, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(4, 6, rules.Dir.EAST, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(0, 1, [rules.Mat.INGOT]),
+			sink(8, 6, [rules.Mat.PLATE]),
+			sink(0, 0, [rules.Mat.PLATE]),
+			sink(5, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(8, 0)],
+		"budget": kv([
+			rules.Kind.BELT, 2,
+			rules.Kind.PRASEODYMIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 104]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PRASEODYMIZING, 8, 1, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 3, 1, rules.Dir.WEST),
+			piece(rules.Kind.SPLITTER, 2, 1, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 1, 1, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 0, rules.Dir.WEST),
+			piece(rules.Kind.PRESS, 1, 0, rules.Dir.WEST),
+		],
+	}
+
+
+static func praseodymizing_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1136,
+		"name": "Praseodymizing Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter behind and arrival right, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter behind through four sources and the arrival right through four sources, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + PALLADIZING_HOLD_MISS + "",
+		"w": 9,
+		"h": 6,
+		"sources": [
+			source(8, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(7, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(7, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.PRASEODYMIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.PRASEODYMIZING, 7, 0, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 1, 0, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 0, rules.Dir.WEST),
+		],
+	}
 
 
