@@ -72,6 +72,7 @@ const KEY_F100 := 4194431
 const KEY_F101 := 4194432
 # 4194433 through 4194447 are the keypad multiply, divide, subtract, period, add, and digit keys.
 const KEY_F102 := 4194448
+const KEY_F103 := 4194449
 
 const SAVE_PATH := "user://kiln_route.cfg"
 const TICK_SEC := 0.05
@@ -403,6 +404,7 @@ func _kind_for_key(code: int) -> int:
 	KEY_F100: Rules.Kind.NEODYMIZING,
 	KEY_F101: Rules.Kind.SAMARIZING,
 	KEY_F102: Rules.Kind.EUROPIZING,
+	KEY_F103: Rules.Kind.GADOLINIZING,
 	}
 	if not map.has(code):
 		return -1
@@ -697,6 +699,7 @@ func _kind_order() -> Array:
 		Rules.Kind.NEODYMIZING,
 		Rules.Kind.SAMARIZING,
 		Rules.Kind.EUROPIZING,
+		Rules.Kind.GADOLINIZING,
 	]
 
 
@@ -724,7 +727,7 @@ func _counts_now() -> Dictionary:
 
 
 func _layout() -> Dictionary:
-	var size := Vector2(3653, 720)
+	var size := Vector2(3686, 720)
 	if is_inside_tree():
 		var view := get_viewport_rect().size
 		if view.x >= 100.0 and view.y >= 100.0:
@@ -1132,6 +1135,9 @@ func _layout() -> Dictionary:
 # F102 makes the footer 3605 px, so the window is 3653 wide and each tab is 353.3 px.
 # The hundred-and-forty-fifth wing fills row 116. Row 116 ends full. Row 117 stays closed.
 # The row count stays 116, so the gap stays -315/115. The cell stays 15 px and the last tab stays at 500.
+# F103 makes the footer 3638 px, so the window is 3686 wide and each tab is 356.6 px.
+# The hundred-and-forty-sixth wing opens row 117. Row 116 stays full. Row 117 takes eight seats and leaves two. Row 118 stays closed.
+# The row count is 117, so the gap moves to -322/116. The cell stays 15 px and the last tab stays at 500.
 	# Shorter tabs give that row back so the rule text keeps its space.
 	var per_row := 8
 	var tab_h := 30.0
@@ -1190,7 +1196,9 @@ func _layout() -> Dictionary:
 		row_gap = 2.0
 	elif rooms.size() > 24:
 		per_row = 11
-	if rooms.size() > 1144:
+	if rooms.size() > 1160:
+		row_gap = -322.0 / 116.0
+	elif rooms.size() > 1144:
 		row_gap = -315.0 / 115.0
 	elif rooms.size() > 1136:
 		row_gap = -308.0 / 114.0
@@ -1395,7 +1403,7 @@ func _draw() -> void:
 	var minute_y := 0.0 if rooms.size() > 600 else (10.0 if rooms.size() > 584 else (18.0 if rooms.size() > 576 else 26.0))
 	var head_size := 2 if rooms.size() > 608 else (10 if rooms.size() > 600 else 15)
 	_text(Vector2(24, title_y), "KILN ROUTE", title_size, COL_TEXT)
-	_text(Vector2(236, wing_y), "one hundred forty-five wings" if rooms.size() > 1152 else ("one hundred forty-four wings" if rooms.size() > 1144 else ("one hundred forty-three wings" if rooms.size() > 1136 else ("one hundred forty-two wings" if rooms.size() > 1128 else ("one hundred forty-one wings" if rooms.size() > 1120 else ("one hundred forty wings" if rooms.size() > 1112 else ("one hundred thirty-nine wings" if rooms.size() > 1104 else ("one hundred thirty-eight wings" if rooms.size() > 1096 else ("one hundred thirty-seven wings" if rooms.size() > 1088 else ("one hundred thirty-six wings" if rooms.size() > 1080 else ("one hundred thirty-five wings" if rooms.size() > 1072 else ("one hundred thirty-four wings" if rooms.size() > 1064 else ("one hundred thirty-three wings" if rooms.size() > 1056 else ("one hundred thirty-two wings" if rooms.size() > 1048 else ("one hundred thirty-one wings" if rooms.size() > 1040 else ("one hundred thirty wings" if rooms.size() > 1032 else ("one hundred twenty-nine wings" if rooms.size() > 1024 else ("one hundred twenty-eight wings" if rooms.size() > 1016 else ("one hundred twenty-seven wings" if rooms.size() > 1008 else ("one hundred twenty-six wings" if rooms.size() > 1000 else ("one hundred twenty-five wings" if rooms.size() > 992 else ("one hundred twenty-four wings" if rooms.size() > 984 else ("one hundred twenty-three wings" if rooms.size() > 976 else ("one hundred twenty-two wings" if rooms.size() > 968 else ("one hundred twenty-one wings" if rooms.size() > 960 else ("one hundred twenty wings" if rooms.size() > 952 else ("one hundred nineteen wings" if rooms.size() > 944 else ("one hundred eighteen wings" if rooms.size() > 936 else ("one hundred seventeen wings" if rooms.size() > 928 else ("one hundred sixteen wings" if rooms.size() > 920 else ("one hundred fifteen wings" if rooms.size() > 912 else ("one hundred fourteen wings" if rooms.size() > 904 else ("one hundred thirteen wings" if rooms.size() > 896 else ("one hundred twelve wings" if rooms.size() > 888 else ("one hundred eleven wings" if rooms.size() > 880 else ("one hundred ten wings" if rooms.size() > 872 else ("one hundred nine wings" if rooms.size() > 864 else ("one hundred eight wings" if rooms.size() > 856 else ("one hundred seven wings" if rooms.size() > 848 else ("one hundred six wings" if rooms.size() > 840 else ("one hundred five wings" if rooms.size() > 832 else ("one hundred four wings" if rooms.size() > 824 else ("one hundred three wings" if rooms.size() > 816 else ("one hundred two wings" if rooms.size() > 808 else ("one hundred one wings" if rooms.size() > 800 else ("one hundred wings" if rooms.size() > 792 else ("ninety-nine wings" if rooms.size() > 784 else ("ninety-eight wings" if rooms.size() > 776 else ("ninety-seven wings" if rooms.size() > 768 else ("ninety-six wings" if rooms.size() > 760 else ("ninety-five wings" if rooms.size() > 752 else ("ninety-four wings" if rooms.size() > 744 else ("ninety-three wings" if rooms.size() > 736 else ("ninety-two wings" if rooms.size() > 728 else ("ninety-one wings" if rooms.size() > 720 else ("ninety wings" if rooms.size() > 712 else ("eighty-nine wings" if rooms.size() > 704 else ("eighty-eight wings" if rooms.size() > 696 else ("eighty-seven wings" if rooms.size() > 688 else ("eighty-six wings" if rooms.size() > 680 else ("eighty-five wings" if rooms.size() > 672 else ("eighty-four wings" if rooms.size() > 664 else ("eighty-three wings" if rooms.size() > 656 else ("eighty-two wings" if rooms.size() > 648 else ("eighty-one wings" if rooms.size() > 640 else ("eighty wings" if rooms.size() > 632 else ("seventy-nine wings" if rooms.size() > 624 else ("seventy-eight wings" if rooms.size() > 616 else ("seventy-seven wings" if rooms.size() > 608 else ("seventy-six wings" if rooms.size() > 600 else ("seventy-five wings" if rooms.size() > 592 else ("seventy-four wings" if rooms.size() > 584 else ("seventy-three wings" if rooms.size() > 576 else ("seventy-two wings" if rooms.size() > 568 else "seventy-one wings"))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))), head_size, COL_DIM)
+	_text(Vector2(236, wing_y), "one hundred forty-six wings" if rooms.size() > 1160 else ("one hundred forty-five wings" if rooms.size() > 1152 else ("one hundred forty-four wings" if rooms.size() > 1144 else ("one hundred forty-three wings" if rooms.size() > 1136 else ("one hundred forty-two wings" if rooms.size() > 1128 else ("one hundred forty-one wings" if rooms.size() > 1120 else ("one hundred forty wings" if rooms.size() > 1112 else ("one hundred thirty-nine wings" if rooms.size() > 1104 else ("one hundred thirty-eight wings" if rooms.size() > 1096 else ("one hundred thirty-seven wings" if rooms.size() > 1088 else ("one hundred thirty-six wings" if rooms.size() > 1080 else ("one hundred thirty-five wings" if rooms.size() > 1072 else ("one hundred thirty-four wings" if rooms.size() > 1064 else ("one hundred thirty-three wings" if rooms.size() > 1056 else ("one hundred thirty-two wings" if rooms.size() > 1048 else ("one hundred thirty-one wings" if rooms.size() > 1040 else ("one hundred thirty wings" if rooms.size() > 1032 else ("one hundred twenty-nine wings" if rooms.size() > 1024 else ("one hundred twenty-eight wings" if rooms.size() > 1016 else ("one hundred twenty-seven wings" if rooms.size() > 1008 else ("one hundred twenty-six wings" if rooms.size() > 1000 else ("one hundred twenty-five wings" if rooms.size() > 992 else ("one hundred twenty-four wings" if rooms.size() > 984 else ("one hundred twenty-three wings" if rooms.size() > 976 else ("one hundred twenty-two wings" if rooms.size() > 968 else ("one hundred twenty-one wings" if rooms.size() > 960 else ("one hundred twenty wings" if rooms.size() > 952 else ("one hundred nineteen wings" if rooms.size() > 944 else ("one hundred eighteen wings" if rooms.size() > 936 else ("one hundred seventeen wings" if rooms.size() > 928 else ("one hundred sixteen wings" if rooms.size() > 920 else ("one hundred fifteen wings" if rooms.size() > 912 else ("one hundred fourteen wings" if rooms.size() > 904 else ("one hundred thirteen wings" if rooms.size() > 896 else ("one hundred twelve wings" if rooms.size() > 888 else ("one hundred eleven wings" if rooms.size() > 880 else ("one hundred ten wings" if rooms.size() > 872 else ("one hundred nine wings" if rooms.size() > 864 else ("one hundred eight wings" if rooms.size() > 856 else ("one hundred seven wings" if rooms.size() > 848 else ("one hundred six wings" if rooms.size() > 840 else ("one hundred five wings" if rooms.size() > 832 else ("one hundred four wings" if rooms.size() > 824 else ("one hundred three wings" if rooms.size() > 816 else ("one hundred two wings" if rooms.size() > 808 else ("one hundred one wings" if rooms.size() > 800 else ("one hundred wings" if rooms.size() > 792 else ("ninety-nine wings" if rooms.size() > 784 else ("ninety-eight wings" if rooms.size() > 776 else ("ninety-seven wings" if rooms.size() > 768 else ("ninety-six wings" if rooms.size() > 760 else ("ninety-five wings" if rooms.size() > 752 else ("ninety-four wings" if rooms.size() > 744 else ("ninety-three wings" if rooms.size() > 736 else ("ninety-two wings" if rooms.size() > 728 else ("ninety-one wings" if rooms.size() > 720 else ("ninety wings" if rooms.size() > 712 else ("eighty-nine wings" if rooms.size() > 704 else ("eighty-eight wings" if rooms.size() > 696 else ("eighty-seven wings" if rooms.size() > 688 else ("eighty-six wings" if rooms.size() > 680 else ("eighty-five wings" if rooms.size() > 672 else ("eighty-four wings" if rooms.size() > 664 else ("eighty-three wings" if rooms.size() > 656 else ("eighty-two wings" if rooms.size() > 648 else ("eighty-one wings" if rooms.size() > 640 else ("eighty wings" if rooms.size() > 632 else ("seventy-nine wings" if rooms.size() > 624 else ("seventy-eight wings" if rooms.size() > 616 else ("seventy-seven wings" if rooms.size() > 608 else ("seventy-six wings" if rooms.size() > 600 else ("seventy-five wings" if rooms.size() > 592 else ("seventy-four wings" if rooms.size() > 584 else ("seventy-three wings" if rooms.size() > 576 else ("seventy-two wings" if rooms.size() > 568 else "seventy-one wings")))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))), head_size, COL_DIM)
 	var minute := "minute  %d / %d" % [_shown_tick(), Rules.SIM_TICKS]
 	var minute_w := font.get_string_size(minute, HORIZONTAL_ALIGNMENT_LEFT, -1, head_size).x
 	_text(Vector2(size.x - 24 - minute_w, minute_y), minute, head_size, COL_DIM)
@@ -1408,7 +1416,7 @@ func _draw() -> void:
 	_draw_grid(lay)
 	_draw_side(lay)
 	_draw_tray(lay)
-	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F60 F61 F62 F63 F64 F65 F66 F67 F68 F69 F70 F71 F72 F73 F74 F75 F76 F77 F78 F79 F80 F81 F82 F83 F84 F85 F86 F87 F88 F89 F90 F91 F92 F93 F94 F95 F96 F97 F98 F99 F100 F101 F102 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
+	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F60 F61 F62 F63 F64 F65 F66 F67 F68 F69 F70 F71 F72 F73 F74 F75 F76 F77 F78 F79 F80 F81 F82 F83 F84 F85 F86 F87 F88 F89 F90 F91 F92 F93 F94 F95 F96 F97 F98 F99 F100 F101 F102 F103 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
 
 
 func _draw_tabs(lay: Dictionary) -> void:
@@ -3222,6 +3230,17 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var hip_erf := center + eur_forward_v * body.size.x * 0.1
 		draw_line(hip_err, hip_err + eur_right_v * body.size.x * 0.36, eur_ink, eur_thick)
 		draw_line(hip_erf, hip_erf + eur_forward_v * body.size.x * 0.36, eur_ink, eur_thick)
+	elif kind == Rules.Kind.GADOLINIZING:
+		# Entry is from ahead. The waiter leaves behind and can step through four sources.
+		# The arrival leaves right and can step through four sources.
+		var gad_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var gad_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var gad_ink := Color("d8e0c4", 0.95 * alpha)
+		var gad_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_gbe := center + gad_behind_v * body.size.x * 0.1
+		var hip_grt := center + gad_right_v * body.size.x * 0.1
+		draw_line(hip_gbe, hip_gbe + gad_behind_v * body.size.x * 0.36, gad_ink, gad_thick)
+		draw_line(hip_grt, hip_grt + gad_right_v * body.size.x * 0.36, gad_ink, gad_thick)
 	elif kind == Rules.Kind.GRATE:
 		var along := Vector2(Rules.vec(dir))
 		var across := Vector2(Rules.vec(Rules.right(dir)))
@@ -3241,7 +3260,7 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 	var forward := light
 	if kind == Rules.Kind.GRATE:
 		forward = Color("d7dee6")
-	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING and kind != Rules.Kind.FLUTING and kind != Rules.Kind.CHASING and kind != Rules.Kind.SINKING and kind != Rules.Kind.UPSETTING and kind != Rules.Kind.DRAWING and kind != Rules.Kind.SCARFING and kind != Rules.Kind.SHOULDERING and kind != Rules.Kind.RIVETING and kind != Rules.Kind.WELDING and kind != Rules.Kind.BRAZING and kind != Rules.Kind.SOLDERING and kind != Rules.Kind.TEMPERING and kind != Rules.Kind.ANNEALING and kind != Rules.Kind.NORMALIZING and kind != Rules.Kind.QUENCHING and kind != Rules.Kind.CARBURIZING and kind != Rules.Kind.NITRIDING and kind != Rules.Kind.SPHEROIDIZING and kind != Rules.Kind.AUSTEMPERING and kind != Rules.Kind.MARTEMPERING and kind != Rules.Kind.CYANIDING and kind != Rules.Kind.CARBONITRIDING and kind != Rules.Kind.BORIDING and kind != Rules.Kind.SHERARDIZING and kind != Rules.Kind.CALORIZING and kind != Rules.Kind.CHROMIZING and kind != Rules.Kind.ALUMINIZING and kind != Rules.Kind.SILICONIZING and kind != Rules.Kind.VANADIZING and kind != Rules.Kind.TITANIZING and kind != Rules.Kind.NIOBIZING and kind != Rules.Kind.STANNIZING and kind != Rules.Kind.ZIRCONIZING and kind != Rules.Kind.MANGANIZING and kind != Rules.Kind.MOLYBDENIZING and kind != Rules.Kind.PHOSPHATIZING and kind != Rules.Kind.PLATINIZING and kind != Rules.Kind.PALLADIZING and kind != Rules.Kind.COBALTIZING and kind != Rules.Kind.BORONIZING and kind != Rules.Kind.TANTALIZING and kind != Rules.Kind.BERYLLIZING and kind != Rules.Kind.BERYLIZING and kind != Rules.Kind.IRIDIZING and kind != Rules.Kind.PARKERIZING and kind != Rules.Kind.GALVANIZING and kind != Rules.Kind.SULPHIDIZING and kind != Rules.Kind.RUTHENIZING and kind != Rules.Kind.ANODIZING and kind != Rules.Kind.OXIDIZING and kind != Rules.Kind.GRAPHITIZING and kind != Rules.Kind.AUSTENITIZING and kind != Rules.Kind.HOMOGENIZING and kind != Rules.Kind.CADMIZING and kind != Rules.Kind.SELENIZING and kind != Rules.Kind.TELLURIZING and kind != Rules.Kind.ARGENTIZING and kind != Rules.Kind.AURIZING and kind != Rules.Kind.NICKELIZING and kind != Rules.Kind.COLUMBIZING and kind != Rules.Kind.HAFNIZING and kind != Rules.Kind.RHENIZING and kind != Rules.Kind.INDIUMIZING and kind != Rules.Kind.ANTIMONIZING and kind != Rules.Kind.BISMUTHIZING and kind != Rules.Kind.WOLFRAMIZING and kind != Rules.Kind.TUNGSTENIZING and kind != Rules.Kind.GERMANIZING and kind != Rules.Kind.RHODIZING and kind != Rules.Kind.OSMIZING and kind != Rules.Kind.THALLIZING and kind != Rules.Kind.YTTRIZING and kind != Rules.Kind.SCANDIZING and kind != Rules.Kind.TECHNETIZING and kind != Rules.Kind.PROMETHIZING and kind != Rules.Kind.LANTHANIZING and kind != Rules.Kind.CERIZING and kind != Rules.Kind.PRASEODYMIZING and kind != Rules.Kind.NEODYMIZING and kind != Rules.Kind.SAMARIZING and kind != Rules.Kind.EUROPIZING:
+	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING and kind != Rules.Kind.FLUTING and kind != Rules.Kind.CHASING and kind != Rules.Kind.SINKING and kind != Rules.Kind.UPSETTING and kind != Rules.Kind.DRAWING and kind != Rules.Kind.SCARFING and kind != Rules.Kind.SHOULDERING and kind != Rules.Kind.RIVETING and kind != Rules.Kind.WELDING and kind != Rules.Kind.BRAZING and kind != Rules.Kind.SOLDERING and kind != Rules.Kind.TEMPERING and kind != Rules.Kind.ANNEALING and kind != Rules.Kind.NORMALIZING and kind != Rules.Kind.QUENCHING and kind != Rules.Kind.CARBURIZING and kind != Rules.Kind.NITRIDING and kind != Rules.Kind.SPHEROIDIZING and kind != Rules.Kind.AUSTEMPERING and kind != Rules.Kind.MARTEMPERING and kind != Rules.Kind.CYANIDING and kind != Rules.Kind.CARBONITRIDING and kind != Rules.Kind.BORIDING and kind != Rules.Kind.SHERARDIZING and kind != Rules.Kind.CALORIZING and kind != Rules.Kind.CHROMIZING and kind != Rules.Kind.ALUMINIZING and kind != Rules.Kind.SILICONIZING and kind != Rules.Kind.VANADIZING and kind != Rules.Kind.TITANIZING and kind != Rules.Kind.NIOBIZING and kind != Rules.Kind.STANNIZING and kind != Rules.Kind.ZIRCONIZING and kind != Rules.Kind.MANGANIZING and kind != Rules.Kind.MOLYBDENIZING and kind != Rules.Kind.PHOSPHATIZING and kind != Rules.Kind.PLATINIZING and kind != Rules.Kind.PALLADIZING and kind != Rules.Kind.COBALTIZING and kind != Rules.Kind.BORONIZING and kind != Rules.Kind.TANTALIZING and kind != Rules.Kind.BERYLLIZING and kind != Rules.Kind.BERYLIZING and kind != Rules.Kind.IRIDIZING and kind != Rules.Kind.PARKERIZING and kind != Rules.Kind.GALVANIZING and kind != Rules.Kind.SULPHIDIZING and kind != Rules.Kind.RUTHENIZING and kind != Rules.Kind.ANODIZING and kind != Rules.Kind.OXIDIZING and kind != Rules.Kind.GRAPHITIZING and kind != Rules.Kind.AUSTENITIZING and kind != Rules.Kind.HOMOGENIZING and kind != Rules.Kind.CADMIZING and kind != Rules.Kind.SELENIZING and kind != Rules.Kind.TELLURIZING and kind != Rules.Kind.ARGENTIZING and kind != Rules.Kind.AURIZING and kind != Rules.Kind.NICKELIZING and kind != Rules.Kind.COLUMBIZING and kind != Rules.Kind.HAFNIZING and kind != Rules.Kind.RHENIZING and kind != Rules.Kind.INDIUMIZING and kind != Rules.Kind.ANTIMONIZING and kind != Rules.Kind.BISMUTHIZING and kind != Rules.Kind.WOLFRAMIZING and kind != Rules.Kind.TUNGSTENIZING and kind != Rules.Kind.GERMANIZING and kind != Rules.Kind.RHODIZING and kind != Rules.Kind.OSMIZING and kind != Rules.Kind.THALLIZING and kind != Rules.Kind.YTTRIZING and kind != Rules.Kind.SCANDIZING and kind != Rules.Kind.TECHNETIZING and kind != Rules.Kind.PROMETHIZING and kind != Rules.Kind.LANTHANIZING and kind != Rules.Kind.CERIZING and kind != Rules.Kind.PRASEODYMIZING and kind != Rules.Kind.NEODYMIZING and kind != Rules.Kind.SAMARIZING and kind != Rules.Kind.EUROPIZING and kind != Rules.Kind.GADOLINIZING:
 		_arrow(front, dir, body.size.x * 0.2, body.size.x * 0.12, Color(forward.r, forward.g, forward.b, forward_alpha))
 	if kind == Rules.Kind.HOOK:
 		var turn := Rules.left(dir)
@@ -4276,6 +4295,14 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var eur_forward_side := center + Vector2(Rules.vec(eur_forward_turn)) * body.size.x * 0.28
 		_arrow(eur_right_side, eur_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(eur_mark.r, eur_mark.g, eur_mark.b, alpha))
 		_arrow(eur_forward_side, eur_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(eur_mark.r, eur_mark.g, eur_mark.b, alpha))
+	elif kind == Rules.Kind.GADOLINIZING:
+		var gad_mark := Color("d8e0c4")
+		var gad_behind_turn := Rules.opposite(dir)
+		var gad_right_turn := Rules.right(dir)
+		var gad_behind_side := center + Vector2(Rules.vec(gad_behind_turn)) * body.size.x * 0.28
+		var gad_right_side := center + Vector2(Rules.vec(gad_right_turn)) * body.size.x * 0.28
+		_arrow(gad_behind_side, gad_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(gad_mark.r, gad_mark.g, gad_mark.b, alpha))
+		_arrow(gad_right_side, gad_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(gad_mark.r, gad_mark.g, gad_mark.b, alpha))
 	elif kind == Rules.Kind.DROP:
 		var turn := Rules.right(dir)
 		var side := center + Vector2(Rules.vec(turn)) * body.size.x * 0.2
@@ -4581,6 +4608,8 @@ func _key_label(kind: int) -> String:
 		return "F41"
 	if kind == Rules.Kind.CYANIDING:
 		return "F42"
+	if kind == Rules.Kind.GADOLINIZING:
+		return "F103"
 	if kind == Rules.Kind.EUROPIZING:
 		return "F102"
 	if kind == Rules.Kind.SAMARIZING:
@@ -4877,6 +4906,8 @@ func _tray_count_line(kind: int, count: int) -> String:
 		return "%d ahead" % count
 	# The carbonitriding count reads "ahead" so room 681 shows "1 ahead" beside Carbonitriding and its key.
 	# The boriding count reads "ahead" so room 689 shows "1 ahead" beside Boriding and its key.
+	if kind == Rules.Kind.GADOLINIZING:
+		return "%d ahead" % count
 	if kind == Rules.Kind.EUROPIZING:
 		return "%d ahead" % count
 	if kind == Rules.Kind.SAMARIZING:
@@ -5181,6 +5212,8 @@ func _kind_color(kind: int) -> Color:
 		return Color("201018")
 	if kind == Rules.Kind.CYANIDING:
 		return Color("10241c")
+	if kind == Rules.Kind.GADOLINIZING:
+		return Color("181c14")
 	if kind == Rules.Kind.EUROPIZING:
 		return Color("1c1810")
 	if kind == Rules.Kind.SAMARIZING:
