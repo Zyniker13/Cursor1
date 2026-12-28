@@ -1516,6 +1516,14 @@ static func all() -> Array:
 		holmizing_scrap(),
 		holmizing_bin(),
 		holmizing_hold(),
+		erbizing_step(),
+		still_erbizing(),
+		seat_erbizing(),
+		erbizing_gate(),
+		two_erbizings(),
+		erbizing_scrap(),
+		erbizing_bin(),
+		erbizing_hold(),
 	]
 
 
@@ -51253,5 +51261,355 @@ static func holmizing_hold() -> Dictionary:
 			piece(rules.Kind.KILN, 7, 5, rules.Dir.EAST),
 		],
 	}
+
+
+static func erbizing_step() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1193,
+		"name": "Erbizing Step",
+		"blurb": "The first item arrives from ahead and leaves behind, through four sources, into a kiln. The plate leaves right, through four sources.",
+		"rule": "The first item is ore. It arrives from ahead and leaves behind. Four cells directly behind are only sources, so the ore steps through all four into the kiln. The plate leaves right. Four cells directly right are only sources, so the plate steps through all four onto the plate bin. The tool faces east, so the ore goes west and the plate goes south. A normalizing steps through three sources on each path and does not take the fourth. A chasing steps through two sources on each path and does not take the third. A sledge steps the ore through one behind source and does not step the plate. A ballpeen steps through one source on each path and does not take the second. A hake does not step the ore through the behind source. A nitriding sends the ore right onto the plate bin. " + GALVANIZING_MISS + " A belt refuses an arrival from ahead.",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(7, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(6, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.ERBIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.ERBIZING, 6, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 1, 0, rules.Dir.WEST),
+		],
+	}
+
+
+static func still_erbizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1194,
+		"name": "Still Erbizing",
+		"blurb": "The tray has one belt, on the crossing. The erbizing faces east. The first item arrives from ahead and leaves behind, and the later item leaves right.",
+		"rule": "The tray has one belt, on the crossing. The erbizing faces east and takes the pair from ahead. The ore leaves behind, through four sources, into the kiln, and the plate leaves right through four sources onto the plate bin. The belt carries the ingot off that lane. A filter scraps a side stream. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + GALVANIZING_MISS + " A belt on the erbizing cell refuses an arrival from ahead.",
+		"w": 9,
+		"h": 6,
+		"sources": [
+			source(8, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(7, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(7, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 2)],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.ERBIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.ERBIZING, 7, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 2, 0, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 1, 0, rules.Dir.WEST),
+			piece(rules.Kind.FILTER, 0, 2, rules.Dir.NORTH),
+		],
+	}
+
+
+static func seat_erbizing() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1195,
+		"name": "Seat Erbizing",
+		"blurb": "The erbizing starts off the lane. Seat it where the ore arrives from ahead and leaves behind.",
+		"rule": "The erbizing starts off the lane. Pick it up and seat it where the ore arrives from ahead and leaves behind, through four sources, into the kiln, and the plate leaves right through four sources. Leaving it parked misses. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + GALVANIZING_MISS + "",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(7, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(6, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.ERBIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [
+			piece(rules.Kind.ERBIZING, 0, 5, rules.Dir.EAST),
+		],
+		"solution": [
+			piece(rules.Kind.ERBIZING, 6, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 1, 0, rules.Dir.WEST),
+		],
+	}
+
+
+static func erbizing_gate() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1196,
+		"name": "Erbizing Gate",
+		"blurb": "The left side is off the board. The ore still leaves behind, through four sources, into the kiln, and the plate leaves right.",
+		"rule": "The left side is off the board. The first item arrives from ahead and leaves behind. Four cells directly behind are only sources, so the ore steps through all four into the kiln. The plate leaves right and steps through four sources. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + GALVANIZING_MISS + "",
+		"w": 8,
+		"h": 6,
+		"sources": [
+			source(7, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(6, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.KILN, 1,
+			rules.Kind.ERBIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 59, rules.Mat.PLATE, 60]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.ERBIZING, 6, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 1, 0, rules.Dir.WEST),
+		],
+	}
+
+
+static func two_erbizings() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1197,
+		"name": "Two Erbizings",
+		"blurb": "Two erbizings take two lanes from ahead. Each ore leaves behind, through four sources, and each plate leaves right.",
+		"rule": "Two erbizings take two lanes from ahead. Each first item leaves behind and steps through four sources into its kiln. Each plate leaves right and steps through four sources onto its plate bin. One lane is half. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + GALVANIZING_MISS + "",
+		"w": 16,
+		"h": 6,
+		"sources": [
+			source(7, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(2, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(6, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(15, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(13, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(12, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(11, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(10, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(14, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(14, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(14, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(14, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(6, 5, [rules.Mat.PLATE]),
+			sink(8, 0, [rules.Mat.INGOT]),
+			sink(14, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.KILN, 2,
+			rules.Kind.ERBIZING, 2,
+		]),
+		"quota": kv([rules.Mat.INGOT, 118, rules.Mat.PLATE, 120]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.ERBIZING, 6, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 1, 0, rules.Dir.WEST),
+			piece(rules.Kind.ERBIZING, 14, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 9, 0, rules.Dir.WEST),
+		],
+	}
+
+
+static func erbizing_scrap() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1198,
+		"name": "Erbizing Scrap",
+		"blurb": "The ore leaves behind, away from the scrap, and the plate leaves right.",
+		"rule": "The first item arrives from ahead and leaves behind, through four sources, into the kiln, away from the scrap. The plate leaves right through four sources onto the plate bin. A filter throws its own stream north into the chute. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + GALVANIZING_MISS + "",
+		"w": 9,
+		"h": 6,
+		"sources": [
+			source(8, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(7, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(0, 3, rules.Dir.NORTH, [rules.Mat.INGOT], 4),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(7, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [cell(1, 2)],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.ERBIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.FILTER, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.ERBIZING, 7, 0, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 2, 0, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 1, 0, rules.Dir.WEST),
+			piece(rules.Kind.FILTER, 0, 2, rules.Dir.NORTH),
+		],
+	}
+
+
+static func erbizing_bin() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1199,
+		"name": "Erbizing Bin",
+		"blurb": "The ore leaves behind, through four sources, into the split, and the plate leaves right. The lower stream is not enough on its own.",
+		"rule": "The first item arrives from ahead and leaves behind. Four cells directly behind are only sources, so the ore steps through all four into the kiln. The plate leaves right through four sources onto the plate bin. The kiln feeds a splitter, and the press plates join a lower stream that is not enough on its own. Pressing every ingot misses the ingot quota. A normalizing does not step through the fourth source. A nitriding sends the ore right onto the plate bin. " + GALVANIZING_MISS + "",
+		"w": 11,
+		"h": 7,
+		"sources": [
+			source(9, 1, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 1),
+			source(7, 1, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(6, 1, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 1, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 1, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(8, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(8, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(8, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(8, 5, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(4, 6, rules.Dir.EAST, [rules.Mat.PLATE], 4),
+		],
+		"sinks": [
+			sink(0, 1, [rules.Mat.INGOT]),
+			sink(8, 6, [rules.Mat.PLATE]),
+			sink(0, 0, [rules.Mat.PLATE]),
+			sink(5, 6, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [cell(8, 0)],
+		"budget": kv([
+			rules.Kind.BELT, 2,
+			rules.Kind.ERBIZING, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.SPLITTER, 1,
+			rules.Kind.PRESS, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 104]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.ERBIZING, 8, 1, rules.Dir.EAST),
+			piece(rules.Kind.KILN, 3, 1, rules.Dir.WEST),
+			piece(rules.Kind.SPLITTER, 2, 1, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 1, 1, rules.Dir.WEST),
+			piece(rules.Kind.BELT, 2, 0, rules.Dir.WEST),
+			piece(rules.Kind.PRESS, 1, 0, rules.Dir.WEST),
+		],
+	}
+
+
+static func erbizing_hold() -> Dictionary:
+	var rules = Rules
+	return {
+		"id": 1200,
+		"name": "Erbizing Hold",
+		"blurb": "The pair leaves on the arrival tick, waiter behind and arrival right, and the cell is empty afterward.",
+		"rule": "The first item arrives from ahead and waits through a tick with nothing beside it, then the pair leaves on the arrival tick, the waiter behind through four sources and the arrival right through four sources, and the cell is empty afterward. A belt refuses that arrival from ahead, so the first item never steps onto the next cell. " + GALVANIZING_HOLD_MISS + "",
+		"w": 9,
+		"h": 6,
+		"sources": [
+			source(8, 0, rules.Dir.WEST, [rules.Mat.ORE, rules.Mat.PLATE], 2),
+			source(6, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(5, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(4, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(3, 0, rules.Dir.NORTH, [rules.Mat.INGOT], 80),
+			source(7, 1, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 2, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 3, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+			source(7, 4, rules.Dir.EAST, [rules.Mat.INGOT], 80),
+		],
+		"sinks": [
+			sink(0, 0, [rules.Mat.INGOT]),
+			sink(7, 5, [rules.Mat.PLATE]),
+		],
+		"chutes": [],
+		"walls": [],
+		"budget": kv([
+			rules.Kind.BELT, 1,
+			rules.Kind.KILN, 1,
+			rules.Kind.ERBIZING, 1,
+		]),
+		"quota": kv([rules.Mat.INGOT, 29, rules.Mat.PLATE, 30]),
+		"initial": [],
+		"solution": [
+			piece(rules.Kind.ERBIZING, 7, 0, rules.Dir.EAST),
+			piece(rules.Kind.BELT, 1, 0, rules.Dir.WEST),
+			piece(rules.Kind.KILN, 2, 0, rules.Dir.WEST),
+		],
+	}
+
 
 

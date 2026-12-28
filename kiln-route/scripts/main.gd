@@ -76,6 +76,7 @@ const KEY_F103 := 4194449
 const KEY_F104 := 4194450
 const KEY_F105 := 4194451
 const KEY_F106 := 4194452
+const KEY_F107 := 4194453
 
 const SAVE_PATH := "user://kiln_route.cfg"
 const TICK_SEC := 0.05
@@ -411,6 +412,7 @@ func _kind_for_key(code: int) -> int:
 	KEY_F104: Rules.Kind.TERBIZING,
 	KEY_F105: Rules.Kind.DYSPROSIZING,
 	KEY_F106: Rules.Kind.HOLMIZING,
+	KEY_F107: Rules.Kind.ERBIZING,
 	}
 	if not map.has(code):
 		return -1
@@ -709,6 +711,7 @@ func _kind_order() -> Array:
 		Rules.Kind.TERBIZING,
 		Rules.Kind.DYSPROSIZING,
 		Rules.Kind.HOLMIZING,
+		Rules.Kind.ERBIZING,
 	]
 
 
@@ -736,7 +739,7 @@ func _counts_now() -> Dictionary:
 
 
 func _layout() -> Dictionary:
-	var size := Vector2(3784, 720)
+	var size := Vector2(3816, 720)
 	if is_inside_tree():
 		var view := get_viewport_rect().size
 		if view.x >= 100.0 and view.y >= 100.0:
@@ -1156,6 +1159,9 @@ func _layout() -> Dictionary:
 # F106 makes the footer 3736 px, so the window is 3784 wide and each tab is 366.4 px.
 # The hundred-and-forty-ninth wing fills row 119 and opens row 120. Row 119 ends full. Row 120 takes two seats and leaves eight. Row 121 stays closed.
 # The row count is 120, so the gap moves to -343/119. The cell stays 15 px and the last tab stays at 500.
+# F107 makes the footer 3768 px, so the window is 3816 wide and each tab is 369.6 px.
+# The hundred-and-fiftieth wing fills row 120. Row 120 ends full. Row 121 stays closed.
+# The row count stays 120, so the gap stays -343/119. The cell stays 15 px and the last tab stays at 500.
 	# Shorter tabs give that row back so the rule text keeps its space.
 	var per_row := 8
 	var tab_h := 30.0
@@ -1440,7 +1446,7 @@ func _draw() -> void:
 	_draw_grid(lay)
 	_draw_side(lay)
 	_draw_tray(lay)
-	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F60 F61 F62 F63 F64 F65 F66 F67 F68 F69 F70 F71 F72 F73 F74 F75 F76 F77 F78 F79 F80 F81 F82 F83 F84 F85 F86 F87 F88 F89 F90 F91 F92 F93 F94 F95 F96 F97 F98 F99 F100 F101 F102 F103 F104 F105 F106 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
+	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F60 F61 F62 F63 F64 F65 F66 F67 F68 F69 F70 F71 F72 F73 F74 F75 F76 F77 F78 F79 F80 F81 F82 F83 F84 F85 F86 F87 F88 F89 F90 F91 F92 F93 F94 F95 F96 F97 F98 F99 F100 F101 F102 F103 F104 F105 F106 F107 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
 
 
 func _draw_tabs(lay: Dictionary) -> void:
@@ -3298,6 +3304,17 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var hip_hfo := center + hol_forward_v * body.size.x * 0.1
 		draw_line(hip_hrt, hip_hrt + hol_right_v * body.size.x * 0.36, hol_ink, hol_thick)
 		draw_line(hip_hfo, hip_hfo + hol_forward_v * body.size.x * 0.36, hol_ink, hol_thick)
+	elif kind == Rules.Kind.ERBIZING:
+		# Entry is from ahead. The waiter leaves behind and can step through four sources.
+		# The arrival leaves right and can step through four sources.
+		var erb_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var erb_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var erb_ink := Color("d4e0cc", 0.95 * alpha)
+		var erb_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_ebe := center + erb_behind_v * body.size.x * 0.1
+		var hip_ert := center + erb_right_v * body.size.x * 0.1
+		draw_line(hip_ebe, hip_ebe + erb_behind_v * body.size.x * 0.36, erb_ink, erb_thick)
+		draw_line(hip_ert, hip_ert + erb_right_v * body.size.x * 0.36, erb_ink, erb_thick)
 	elif kind == Rules.Kind.GRATE:
 		var along := Vector2(Rules.vec(dir))
 		var across := Vector2(Rules.vec(Rules.right(dir)))
@@ -3317,7 +3334,7 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 	var forward := light
 	if kind == Rules.Kind.GRATE:
 		forward = Color("d7dee6")
-	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING and kind != Rules.Kind.FLUTING and kind != Rules.Kind.CHASING and kind != Rules.Kind.SINKING and kind != Rules.Kind.UPSETTING and kind != Rules.Kind.DRAWING and kind != Rules.Kind.SCARFING and kind != Rules.Kind.SHOULDERING and kind != Rules.Kind.RIVETING and kind != Rules.Kind.WELDING and kind != Rules.Kind.BRAZING and kind != Rules.Kind.SOLDERING and kind != Rules.Kind.TEMPERING and kind != Rules.Kind.ANNEALING and kind != Rules.Kind.NORMALIZING and kind != Rules.Kind.QUENCHING and kind != Rules.Kind.CARBURIZING and kind != Rules.Kind.NITRIDING and kind != Rules.Kind.SPHEROIDIZING and kind != Rules.Kind.AUSTEMPERING and kind != Rules.Kind.MARTEMPERING and kind != Rules.Kind.CYANIDING and kind != Rules.Kind.CARBONITRIDING and kind != Rules.Kind.BORIDING and kind != Rules.Kind.SHERARDIZING and kind != Rules.Kind.CALORIZING and kind != Rules.Kind.CHROMIZING and kind != Rules.Kind.ALUMINIZING and kind != Rules.Kind.SILICONIZING and kind != Rules.Kind.VANADIZING and kind != Rules.Kind.TITANIZING and kind != Rules.Kind.NIOBIZING and kind != Rules.Kind.STANNIZING and kind != Rules.Kind.ZIRCONIZING and kind != Rules.Kind.MANGANIZING and kind != Rules.Kind.MOLYBDENIZING and kind != Rules.Kind.PHOSPHATIZING and kind != Rules.Kind.PLATINIZING and kind != Rules.Kind.PALLADIZING and kind != Rules.Kind.COBALTIZING and kind != Rules.Kind.BORONIZING and kind != Rules.Kind.TANTALIZING and kind != Rules.Kind.BERYLLIZING and kind != Rules.Kind.BERYLIZING and kind != Rules.Kind.IRIDIZING and kind != Rules.Kind.PARKERIZING and kind != Rules.Kind.GALVANIZING and kind != Rules.Kind.SULPHIDIZING and kind != Rules.Kind.RUTHENIZING and kind != Rules.Kind.ANODIZING and kind != Rules.Kind.OXIDIZING and kind != Rules.Kind.GRAPHITIZING and kind != Rules.Kind.AUSTENITIZING and kind != Rules.Kind.HOMOGENIZING and kind != Rules.Kind.CADMIZING and kind != Rules.Kind.SELENIZING and kind != Rules.Kind.TELLURIZING and kind != Rules.Kind.ARGENTIZING and kind != Rules.Kind.AURIZING and kind != Rules.Kind.NICKELIZING and kind != Rules.Kind.COLUMBIZING and kind != Rules.Kind.HAFNIZING and kind != Rules.Kind.RHENIZING and kind != Rules.Kind.INDIUMIZING and kind != Rules.Kind.ANTIMONIZING and kind != Rules.Kind.BISMUTHIZING and kind != Rules.Kind.WOLFRAMIZING and kind != Rules.Kind.TUNGSTENIZING and kind != Rules.Kind.GERMANIZING and kind != Rules.Kind.RHODIZING and kind != Rules.Kind.OSMIZING and kind != Rules.Kind.THALLIZING and kind != Rules.Kind.YTTRIZING and kind != Rules.Kind.SCANDIZING and kind != Rules.Kind.TECHNETIZING and kind != Rules.Kind.PROMETHIZING and kind != Rules.Kind.LANTHANIZING and kind != Rules.Kind.CERIZING and kind != Rules.Kind.PRASEODYMIZING and kind != Rules.Kind.NEODYMIZING and kind != Rules.Kind.SAMARIZING and kind != Rules.Kind.EUROPIZING and kind != Rules.Kind.GADOLINIZING and kind != Rules.Kind.TERBIZING and kind != Rules.Kind.DYSPROSIZING and kind != Rules.Kind.HOLMIZING:
+	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING and kind != Rules.Kind.FLUTING and kind != Rules.Kind.CHASING and kind != Rules.Kind.SINKING and kind != Rules.Kind.UPSETTING and kind != Rules.Kind.DRAWING and kind != Rules.Kind.SCARFING and kind != Rules.Kind.SHOULDERING and kind != Rules.Kind.RIVETING and kind != Rules.Kind.WELDING and kind != Rules.Kind.BRAZING and kind != Rules.Kind.SOLDERING and kind != Rules.Kind.TEMPERING and kind != Rules.Kind.ANNEALING and kind != Rules.Kind.NORMALIZING and kind != Rules.Kind.QUENCHING and kind != Rules.Kind.CARBURIZING and kind != Rules.Kind.NITRIDING and kind != Rules.Kind.SPHEROIDIZING and kind != Rules.Kind.AUSTEMPERING and kind != Rules.Kind.MARTEMPERING and kind != Rules.Kind.CYANIDING and kind != Rules.Kind.CARBONITRIDING and kind != Rules.Kind.BORIDING and kind != Rules.Kind.SHERARDIZING and kind != Rules.Kind.CALORIZING and kind != Rules.Kind.CHROMIZING and kind != Rules.Kind.ALUMINIZING and kind != Rules.Kind.SILICONIZING and kind != Rules.Kind.VANADIZING and kind != Rules.Kind.TITANIZING and kind != Rules.Kind.NIOBIZING and kind != Rules.Kind.STANNIZING and kind != Rules.Kind.ZIRCONIZING and kind != Rules.Kind.MANGANIZING and kind != Rules.Kind.MOLYBDENIZING and kind != Rules.Kind.PHOSPHATIZING and kind != Rules.Kind.PLATINIZING and kind != Rules.Kind.PALLADIZING and kind != Rules.Kind.COBALTIZING and kind != Rules.Kind.BORONIZING and kind != Rules.Kind.TANTALIZING and kind != Rules.Kind.BERYLLIZING and kind != Rules.Kind.BERYLIZING and kind != Rules.Kind.IRIDIZING and kind != Rules.Kind.PARKERIZING and kind != Rules.Kind.GALVANIZING and kind != Rules.Kind.SULPHIDIZING and kind != Rules.Kind.RUTHENIZING and kind != Rules.Kind.ANODIZING and kind != Rules.Kind.OXIDIZING and kind != Rules.Kind.GRAPHITIZING and kind != Rules.Kind.AUSTENITIZING and kind != Rules.Kind.HOMOGENIZING and kind != Rules.Kind.CADMIZING and kind != Rules.Kind.SELENIZING and kind != Rules.Kind.TELLURIZING and kind != Rules.Kind.ARGENTIZING and kind != Rules.Kind.AURIZING and kind != Rules.Kind.NICKELIZING and kind != Rules.Kind.COLUMBIZING and kind != Rules.Kind.HAFNIZING and kind != Rules.Kind.RHENIZING and kind != Rules.Kind.INDIUMIZING and kind != Rules.Kind.ANTIMONIZING and kind != Rules.Kind.BISMUTHIZING and kind != Rules.Kind.WOLFRAMIZING and kind != Rules.Kind.TUNGSTENIZING and kind != Rules.Kind.GERMANIZING and kind != Rules.Kind.RHODIZING and kind != Rules.Kind.OSMIZING and kind != Rules.Kind.THALLIZING and kind != Rules.Kind.YTTRIZING and kind != Rules.Kind.SCANDIZING and kind != Rules.Kind.TECHNETIZING and kind != Rules.Kind.PROMETHIZING and kind != Rules.Kind.LANTHANIZING and kind != Rules.Kind.CERIZING and kind != Rules.Kind.PRASEODYMIZING and kind != Rules.Kind.NEODYMIZING and kind != Rules.Kind.SAMARIZING and kind != Rules.Kind.EUROPIZING and kind != Rules.Kind.GADOLINIZING and kind != Rules.Kind.TERBIZING and kind != Rules.Kind.DYSPROSIZING and kind != Rules.Kind.HOLMIZING and kind != Rules.Kind.ERBIZING:
 		_arrow(front, dir, body.size.x * 0.2, body.size.x * 0.12, Color(forward.r, forward.g, forward.b, forward_alpha))
 	if kind == Rules.Kind.HOOK:
 		var turn := Rules.left(dir)
@@ -4384,6 +4401,14 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var hol_forward_side := center + Vector2(Rules.vec(hol_forward_turn)) * body.size.x * 0.28
 		_arrow(hol_right_side, hol_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(hol_mark.r, hol_mark.g, hol_mark.b, alpha))
 		_arrow(hol_forward_side, hol_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(hol_mark.r, hol_mark.g, hol_mark.b, alpha))
+	elif kind == Rules.Kind.ERBIZING:
+		var erb_mark := Color("d4e0cc")
+		var erb_behind_turn := Rules.opposite(dir)
+		var erb_right_turn := Rules.right(dir)
+		var erb_behind_side := center + Vector2(Rules.vec(erb_behind_turn)) * body.size.x * 0.28
+		var erb_right_side := center + Vector2(Rules.vec(erb_right_turn)) * body.size.x * 0.28
+		_arrow(erb_behind_side, erb_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(erb_mark.r, erb_mark.g, erb_mark.b, alpha))
+		_arrow(erb_right_side, erb_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(erb_mark.r, erb_mark.g, erb_mark.b, alpha))
 	elif kind == Rules.Kind.DROP:
 		var turn := Rules.right(dir)
 		var side := center + Vector2(Rules.vec(turn)) * body.size.x * 0.2
@@ -4689,6 +4714,8 @@ func _key_label(kind: int) -> String:
 		return "F41"
 	if kind == Rules.Kind.CYANIDING:
 		return "F42"
+	if kind == Rules.Kind.ERBIZING:
+		return "F107"
 	if kind == Rules.Kind.HOLMIZING:
 		return "F106"
 	if kind == Rules.Kind.DYSPROSIZING:
@@ -4993,6 +5020,8 @@ func _tray_count_line(kind: int, count: int) -> String:
 		return "%d ahead" % count
 	# The carbonitriding count reads "ahead" so room 681 shows "1 ahead" beside Carbonitriding and its key.
 	# The boriding count reads "ahead" so room 689 shows "1 ahead" beside Boriding and its key.
+	if kind == Rules.Kind.ERBIZING:
+		return "%d ahead" % count
 	if kind == Rules.Kind.HOLMIZING:
 		return "%d ahead" % count
 	if kind == Rules.Kind.DYSPROSIZING:
@@ -5305,6 +5334,8 @@ func _kind_color(kind: int) -> Color:
 		return Color("201018")
 	if kind == Rules.Kind.CYANIDING:
 		return Color("10241c")
+	if kind == Rules.Kind.ERBIZING:
+		return Color("161814")
 	if kind == Rules.Kind.HOLMIZING:
 		return Color("141816")
 	if kind == Rules.Kind.DYSPROSIZING:

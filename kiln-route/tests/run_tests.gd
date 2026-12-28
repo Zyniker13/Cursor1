@@ -78,6 +78,7 @@ const KEY_F103 := 4194449
 const KEY_F104 := 4194450
 const KEY_F105 := 4194451
 const KEY_F106 := 4194452
+const KEY_F107 := 4194453
 
 var passed := 0
 var failed := 0
@@ -715,6 +716,10 @@ func _run() -> void:
 	_test_holmizing_refuses_left_right_and_behind()
 	_test_holmizing_blocked_does_not_spill()
 	_test_wing149_lessons()
+	_test_erbizing_splits_behind_and_right()
+	_test_erbizing_refuses_left_right_and_behind()
+	_test_erbizing_blocked_does_not_spill()
+	_test_wing150_lessons()
 	_test_game_object()
 
 
@@ -1569,7 +1574,7 @@ func _arm_lane(pattern: Array) -> Dictionary:
 
 func _test_rooms() -> void:
 	var catalog := Rooms.all()
-	check(catalog.size() == 1192, "one hundred forty-nine wings have 1192 rooms")
+	check(catalog.size() == 1200, "one hundred fifty wings have 1200 rooms")
 	check(catalog[0].name == "Haul" and catalog[7].name == "Two Orders", "rooms 1 through 8 stay the first wing")
 	check(catalog[8].name == "Straight" and catalog[15].name == "Balance", "rooms 9 through 16 are the second wing")
 	check(catalog[16].name == "Span" and catalog[23].name == "Ledger", "rooms 17 through 24 are the third wing")
@@ -1719,6 +1724,7 @@ func _test_rooms() -> void:
 	check(catalog[1168].name == "Terbizing Step" and catalog[1175].name == "Terbizing Hold", "rooms 1169 through 1176 are the hundred-and-forty-seventh wing")
 	check(catalog[1176].name == "Dysprosizing Step" and catalog[1183].name == "Dysprosizing Hold", "rooms 1177 through 1184 are the hundred-and-forty-eighth wing")
 	check(catalog[1184].name == "Holmizing Step" and catalog[1191].name == "Holmizing Hold", "rooms 1185 through 1192 are the hundred-and-forty-ninth wing")
+	check(catalog[1192].name == "Erbizing Step" and catalog[1199].name == "Erbizing Hold", "rooms 1193 through 1200 are the hundred-and-fiftieth wing")
 	for index in catalog.size():
 		var bridge_count := int(catalog[index].budget.get(Rules.Kind.BRIDGE, 0))
 		var grate_count := int(catalog[index].budget.get(Rules.Kind.GRATE, 0))
@@ -1867,28 +1873,36 @@ func _test_rooms() -> void:
 		var terbizing_count := int(catalog[index].budget.get(Rules.Kind.TERBIZING, 0))
 		var dysprosizing_count := int(catalog[index].budget.get(Rules.Kind.DYSPROSIZING, 0))
 		var holmizing_count := int(catalog[index].budget.get(Rules.Kind.HOLMIZING, 0))
+		var erbizing_count := int(catalog[index].budget.get(Rules.Kind.ERBIZING, 0))
+		if index < 1192:
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1176:
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1168:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1160:
 			check(gadolinizing_count == 0, "room %d does not use the gadolinizing" % (index + 1))
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1152:
 			check(europizing_count == 0, "room %d does not use the europizing" % (index + 1))
 			check(gadolinizing_count == 0, "room %d does not use the gadolinizing" % (index + 1))
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(gadolinizing_count == 0, "room %d does not use the gadolinizing" % (index + 1))
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1144:
 			check(samarizing_count == 0, "room %d does not use the samarizing" % (index + 1))
 			check(europizing_count == 0, "room %d does not use the europizing" % (index + 1))
@@ -1896,6 +1910,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1136:
 			check(neodymizing_count == 0, "room %d does not use the neodymizing" % (index + 1))
 			check(samarizing_count == 0, "room %d does not use the samarizing" % (index + 1))
@@ -1904,6 +1919,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1128:
 			check(praseodymizing_count == 0, "room %d does not use the praseodymizing" % (index + 1))
 			check(neodymizing_count == 0, "room %d does not use the neodymizing" % (index + 1))
@@ -1913,6 +1929,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1120:
 			check(cerizing_count == 0, "room %d does not use the cerizing" % (index + 1))
 			check(praseodymizing_count == 0, "room %d does not use the praseodymizing" % (index + 1))
@@ -1923,6 +1940,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1112:
 			check(lanthanizing_count == 0, "room %d does not use the lanthanizing" % (index + 1))
 			check(cerizing_count == 0, "room %d does not use the cerizing" % (index + 1))
@@ -1934,6 +1952,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1104:
 			check(promethizing_count == 0, "room %d does not use the promethizing" % (index + 1))
 			check(lanthanizing_count == 0, "room %d does not use the lanthanizing" % (index + 1))
@@ -1946,6 +1965,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1096:
 			check(technetizing_count == 0, "room %d does not use the technetizing" % (index + 1))
 			check(promethizing_count == 0, "room %d does not use the promethizing" % (index + 1))
@@ -1959,6 +1979,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1088:
 			check(scandizing_count == 0, "room %d does not use the scandizing" % (index + 1))
 			check(technetizing_count == 0, "room %d does not use the technetizing" % (index + 1))
@@ -1973,6 +1994,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1080:
 			check(yttrizing_count == 0, "room %d does not use the yttrizing" % (index + 1))
 			check(scandizing_count == 0, "room %d does not use the scandizing" % (index + 1))
@@ -1988,6 +2010,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1072:
 			check(thallizing_count == 0, "room %d does not use the thallizing" % (index + 1))
 			check(yttrizing_count == 0, "room %d does not use the yttrizing" % (index + 1))
@@ -2004,6 +2027,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1064:
 			check(osmizing_count == 0, "room %d does not use the osmizing" % (index + 1))
 			check(thallizing_count == 0, "room %d does not use the thallizing" % (index + 1))
@@ -2021,6 +2045,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1056:
 			check(rhodizing_count == 0, "room %d does not use the rhodizing" % (index + 1))
 			check(osmizing_count == 0, "room %d does not use the osmizing" % (index + 1))
@@ -2039,6 +2064,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1048:
 			check(germanizing_count == 0, "room %d does not use the germanizing" % (index + 1))
 			check(rhodizing_count == 0, "room %d does not use the rhodizing" % (index + 1))
@@ -2058,6 +2084,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1040:
 			check(tungstenizing_count == 0, "room %d does not use the tungstenizing" % (index + 1))
 			check(germanizing_count == 0, "room %d does not use the germanizing" % (index + 1))
@@ -2078,6 +2105,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1032:
 			check(wolframizing_count == 0, "room %d does not use the wolframizing" % (index + 1))
 			check(tungstenizing_count == 0, "room %d does not use the tungstenizing" % (index + 1))
@@ -2099,6 +2127,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1024:
 			check(bismuthizing_count == 0, "room %d does not use the bismuthizing" % (index + 1))
 			check(wolframizing_count == 0, "room %d does not use the wolframizing" % (index + 1))
@@ -2121,6 +2150,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1016:
 			check(antimonizing_count == 0, "room %d does not use the antimonizing" % (index + 1))
 			check(bismuthizing_count == 0, "room %d does not use the bismuthizing" % (index + 1))
@@ -2144,6 +2174,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1008:
 			check(indiumizing_count == 0, "room %d does not use the indiumizing" % (index + 1))
 			check(antimonizing_count == 0, "room %d does not use the antimonizing" % (index + 1))
@@ -2168,6 +2199,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 1000:
 			check(rhenizing_count == 0, "room %d does not use the rhenizing" % (index + 1))
 			check(indiumizing_count == 0, "room %d does not use the indiumizing" % (index + 1))
@@ -2193,6 +2225,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 992:
 			check(hafnizing_count == 0, "room %d does not use the hafnizing" % (index + 1))
 			check(rhenizing_count == 0, "room %d does not use the rhenizing" % (index + 1))
@@ -2219,6 +2252,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 984:
 			check(columbizing_count == 0, "room %d does not use the columbizing" % (index + 1))
 			check(hafnizing_count == 0, "room %d does not use the hafnizing" % (index + 1))
@@ -2246,6 +2280,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 976:
 			check(nickelizing_count == 0, "room %d does not use the nickelizing" % (index + 1))
 			check(columbizing_count == 0, "room %d does not use the columbizing" % (index + 1))
@@ -2274,6 +2309,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 968:
 			check(aurizing_count == 0, "room %d does not use the aurizing" % (index + 1))
 			check(nickelizing_count == 0, "room %d does not use the nickelizing" % (index + 1))
@@ -2303,6 +2339,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 960:
 			check(argentizing_count == 0, "room %d does not use the argentizing" % (index + 1))
 			check(aurizing_count == 0, "room %d does not use the aurizing" % (index + 1))
@@ -2333,6 +2370,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 952:
 			check(tellurizing_count == 0, "room %d does not use the tellurizing" % (index + 1))
 			check(argentizing_count == 0, "room %d does not use the argentizing" % (index + 1))
@@ -2364,6 +2402,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 944:
 			check(selenizing_count == 0, "room %d does not use the selenizing" % (index + 1))
 			check(tellurizing_count == 0, "room %d does not use the tellurizing" % (index + 1))
@@ -2396,6 +2435,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 936:
 			check(cadmizing_count == 0, "room %d does not use the cadmizing" % (index + 1))
 			check(selenizing_count == 0, "room %d does not use the selenizing" % (index + 1))
@@ -2429,6 +2469,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 928:
 			check(homogenizing_count == 0, "room %d does not use the homogenizing" % (index + 1))
 			check(cadmizing_count == 0, "room %d does not use the cadmizing" % (index + 1))
@@ -2463,6 +2504,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 920:
 			check(austenitizing_count == 0, "room %d does not use the austenitizing" % (index + 1))
 			check(homogenizing_count == 0, "room %d does not use the homogenizing" % (index + 1))
@@ -2498,6 +2540,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 912:
 			check(graphitizing_count == 0, "room %d does not use the graphitizing" % (index + 1))
 			check(austenitizing_count == 0, "room %d does not use the austenitizing" % (index + 1))
@@ -2534,6 +2577,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 904:
 			check(oxidizing_count == 0, "room %d does not use the oxidizing" % (index + 1))
 			check(graphitizing_count == 0, "room %d does not use the graphitizing" % (index + 1))
@@ -2571,6 +2615,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 896:
 			check(anodizing_count == 0, "room %d does not use the anodizing" % (index + 1))
 			check(oxidizing_count == 0, "room %d does not use the oxidizing" % (index + 1))
@@ -2609,6 +2654,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 888:
 			check(ruthenizing_count == 0, "room %d does not use the ruthenizing" % (index + 1))
 			check(anodizing_count == 0, "room %d does not use the anodizing" % (index + 1))
@@ -2648,6 +2694,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 880:
 			check(sulphidizing_count == 0, "room %d does not use the sulphidizing" % (index + 1))
 			check(ruthenizing_count == 0, "room %d does not use the ruthenizing" % (index + 1))
@@ -2688,6 +2735,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 872:
 			check(galvanizing_count == 0, "room %d does not use the galvanizing" % (index + 1))
 			check(sulphidizing_count == 0, "room %d does not use the sulphidizing" % (index + 1))
@@ -2729,6 +2777,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 864:
 			check(parkerizing_count == 0, "room %d does not use the parkerizing" % (index + 1))
 			check(galvanizing_count == 0, "room %d does not use the galvanizing" % (index + 1))
@@ -2771,6 +2820,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 856:
 			check(iridizing_count == 0, "room %d does not use the iridizing" % (index + 1))
 			check(parkerizing_count == 0, "room %d does not use the parkerizing" % (index + 1))
@@ -2814,6 +2864,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 848:
 			check(berylizing_count == 0, "room %d does not use the berylizing" % (index + 1))
 			check(iridizing_count == 0, "room %d does not use the iridizing" % (index + 1))
@@ -2858,6 +2909,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 840:
 			check(beryllizing_count == 0, "room %d does not use the beryllizing" % (index + 1))
 			check(berylizing_count == 0, "room %d does not use the berylizing" % (index + 1))
@@ -2903,6 +2955,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 832:
 			check(tantalizing_count == 0, "room %d does not use the tantalizing" % (index + 1))
 			check(beryllizing_count == 0, "room %d does not use the beryllizing" % (index + 1))
@@ -2949,6 +3002,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 824:
 			check(boronizing_count == 0, "room %d does not use the boronizing" % (index + 1))
 			check(tantalizing_count == 0, "room %d does not use the tantalizing" % (index + 1))
@@ -2996,6 +3050,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 816:
 			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 			check(boronizing_count == 0, "room %d does not use the boronizing" % (index + 1))
@@ -3044,6 +3099,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 808:
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
 			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
@@ -3093,6 +3149,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 800:
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
@@ -3143,6 +3200,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 792:
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
@@ -3194,6 +3252,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 784:
 			check(molybdenizing_count == 0, "room %d does not use the molybdenizing" % (index + 1))
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
@@ -3246,6 +3305,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 776:
 			check(manganizing_count == 0, "room %d does not use the manganizing" % (index + 1))
 			check(molybdenizing_count == 0, "room %d does not use the molybdenizing" % (index + 1))
@@ -3299,6 +3359,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 768:
 			check(zirconizing_count == 0, "room %d does not use the zirconizing" % (index + 1))
 			check(manganizing_count == 0, "room %d does not use the manganizing" % (index + 1))
@@ -3353,6 +3414,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 760:
 			check(stannizing_count == 0, "room %d does not use the stannizing" % (index + 1))
 			check(zirconizing_count == 0, "room %d does not use the zirconizing" % (index + 1))
@@ -3408,6 +3470,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		if index < 752:
 			check(niobizing_count == 0, "room %d does not use the niobizing" % (index + 1))
 		if index < 744:
@@ -7754,6 +7817,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(siliconizing_count == 0, "room %d does not use the siliconizing" % (index + 1))
 			check(aluminizing_count == 0, "room %d does not use the aluminizing" % (index + 1))
 			check(chromizing_count == 0, "room %d does not use the chromizing" % (index + 1))
@@ -7899,6 +7963,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(vanadizing_count == 0, "room %d does not use the vanadizing" % (index + 1))
 			check(siliconizing_count == 0, "room %d does not use the siliconizing" % (index + 1))
 			check(aluminizing_count == 0, "room %d does not use the aluminizing" % (index + 1))
@@ -8044,6 +8109,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(titanizing_count == 0, "room %d does not use the titanizing" % (index + 1))
 			check(vanadizing_count == 0, "room %d does not use the vanadizing" % (index + 1))
 			check(siliconizing_count == 0, "room %d does not use the siliconizing" % (index + 1))
@@ -8189,6 +8255,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(niobizing_count == 0, "room %d does not use the niobizing" % (index + 1))
 			check(titanizing_count == 0, "room %d does not use the titanizing" % (index + 1))
 			check(vanadizing_count == 0, "room %d does not use the vanadizing" % (index + 1))
@@ -8334,6 +8401,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(stannizing_count == 0, "room %d does not use the stannizing" % (index + 1))
 			check(niobizing_count == 0, "room %d does not use the niobizing" % (index + 1))
 			check(titanizing_count == 0, "room %d does not use the titanizing" % (index + 1))
@@ -8479,6 +8547,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(zirconizing_count == 0, "room %d does not use the zirconizing" % (index + 1))
 			check(stannizing_count == 0, "room %d does not use the stannizing" % (index + 1))
 			check(niobizing_count == 0, "room %d does not use the niobizing" % (index + 1))
@@ -8624,6 +8693,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(manganizing_count == 0, "room %d does not use the manganizing" % (index + 1))
 			check(zirconizing_count == 0, "room %d does not use the zirconizing" % (index + 1))
 			check(stannizing_count == 0, "room %d does not use the stannizing" % (index + 1))
@@ -8769,6 +8839,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(molybdenizing_count == 0, "room %d does not use the molybdenizing" % (index + 1))
 			check(manganizing_count == 0, "room %d does not use the manganizing" % (index + 1))
 			check(zirconizing_count == 0, "room %d does not use the zirconizing" % (index + 1))
@@ -8914,6 +8985,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(molybdenizing_count == 0, "room %d does not use the molybdenizing" % (index + 1))
 			check(manganizing_count == 0, "room %d does not use the manganizing" % (index + 1))
@@ -9059,6 +9131,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
 			check(molybdenizing_count == 0, "room %d does not use the molybdenizing" % (index + 1))
@@ -9204,6 +9277,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
 			check(phosphatizing_count == 0, "room %d does not use the phosphatizing" % (index + 1))
@@ -9349,6 +9423,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
 			check(platinizing_count == 0, "room %d does not use the platinizing" % (index + 1))
@@ -9494,6 +9569,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(boronizing_count == 0, "room %d does not use the boronizing" % (index + 1))
 			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
 			check(palladizing_count == 0, "room %d does not use the palladizing" % (index + 1))
@@ -9639,6 +9715,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(tantalizing_count == 0, "room %d does not use the tantalizing" % (index + 1))
 			check(boronizing_count == 0, "room %d does not use the boronizing" % (index + 1))
 			check(cobaltizing_count == 0, "room %d does not use the cobaltizing" % (index + 1))
@@ -9784,6 +9861,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(beryllizing_count == 0, "room %d does not use the beryllizing" % (index + 1))
 			check(tantalizing_count == 0, "room %d does not use the tantalizing" % (index + 1))
 			check(boronizing_count == 0, "room %d does not use the boronizing" % (index + 1))
@@ -9929,6 +10007,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(berylizing_count == 0, "room %d does not use the berylizing" % (index + 1))
 			check(beryllizing_count == 0, "room %d does not use the beryllizing" % (index + 1))
 			check(tantalizing_count == 0, "room %d does not use the tantalizing" % (index + 1))
@@ -10074,6 +10153,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(iridizing_count == 0, "room %d does not use the iridizing" % (index + 1))
 			check(berylizing_count == 0, "room %d does not use the berylizing" % (index + 1))
 			check(beryllizing_count == 0, "room %d does not use the beryllizing" % (index + 1))
@@ -10219,6 +10299,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(parkerizing_count == 0, "room %d does not use the parkerizing" % (index + 1))
 			check(iridizing_count == 0, "room %d does not use the iridizing" % (index + 1))
 			check(berylizing_count == 0, "room %d does not use the berylizing" % (index + 1))
@@ -10364,6 +10445,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(galvanizing_count == 0, "room %d does not use the galvanizing" % (index + 1))
 			check(parkerizing_count == 0, "room %d does not use the parkerizing" % (index + 1))
 			check(iridizing_count == 0, "room %d does not use the iridizing" % (index + 1))
@@ -10509,6 +10591,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(sulphidizing_count == 0, "room %d does not use the sulphidizing" % (index + 1))
 			check(galvanizing_count == 0, "room %d does not use the galvanizing" % (index + 1))
 			check(parkerizing_count == 0, "room %d does not use the parkerizing" % (index + 1))
@@ -10654,6 +10737,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(ruthenizing_count == 0, "room %d does not use the ruthenizing" % (index + 1))
 			check(sulphidizing_count == 0, "room %d does not use the sulphidizing" % (index + 1))
 			check(galvanizing_count == 0, "room %d does not use the galvanizing" % (index + 1))
@@ -10799,6 +10883,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(anodizing_count == 0, "room %d does not use the anodizing" % (index + 1))
 			check(ruthenizing_count == 0, "room %d does not use the ruthenizing" % (index + 1))
 			check(sulphidizing_count == 0, "room %d does not use the sulphidizing" % (index + 1))
@@ -10944,6 +11029,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(oxidizing_count == 0, "room %d does not use the oxidizing" % (index + 1))
 			check(anodizing_count == 0, "room %d does not use the anodizing" % (index + 1))
 			check(ruthenizing_count == 0, "room %d does not use the ruthenizing" % (index + 1))
@@ -11089,6 +11175,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(graphitizing_count == 0, "room %d does not use the graphitizing" % (index + 1))
 			check(oxidizing_count == 0, "room %d does not use the oxidizing" % (index + 1))
 			check(anodizing_count == 0, "room %d does not use the anodizing" % (index + 1))
@@ -11234,6 +11321,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(austenitizing_count == 0, "room %d does not use the austenitizing" % (index + 1))
 			check(graphitizing_count == 0, "room %d does not use the graphitizing" % (index + 1))
 			check(oxidizing_count == 0, "room %d does not use the oxidizing" % (index + 1))
@@ -11379,6 +11467,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(homogenizing_count == 0, "room %d does not use the homogenizing" % (index + 1))
 			check(austenitizing_count == 0, "room %d does not use the austenitizing" % (index + 1))
 			check(graphitizing_count == 0, "room %d does not use the graphitizing" % (index + 1))
@@ -11524,6 +11613,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(cadmizing_count == 0, "room %d does not use the cadmizing" % (index + 1))
 			check(homogenizing_count == 0, "room %d does not use the homogenizing" % (index + 1))
 			check(austenitizing_count == 0, "room %d does not use the austenitizing" % (index + 1))
@@ -11669,6 +11759,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(selenizing_count == 0, "room %d does not use the selenizing" % (index + 1))
 			check(cadmizing_count == 0, "room %d does not use the cadmizing" % (index + 1))
 			check(homogenizing_count == 0, "room %d does not use the homogenizing" % (index + 1))
@@ -11814,6 +11905,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(tellurizing_count == 0, "room %d does not use the tellurizing" % (index + 1))
 			check(selenizing_count == 0, "room %d does not use the selenizing" % (index + 1))
 			check(cadmizing_count == 0, "room %d does not use the cadmizing" % (index + 1))
@@ -11959,6 +12051,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(argentizing_count == 0, "room %d does not use the argentizing" % (index + 1))
 			check(tellurizing_count == 0, "room %d does not use the tellurizing" % (index + 1))
 			check(selenizing_count == 0, "room %d does not use the selenizing" % (index + 1))
@@ -12104,6 +12197,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(aurizing_count == 0, "room %d does not use the aurizing" % (index + 1))
 			check(argentizing_count == 0, "room %d does not use the argentizing" % (index + 1))
 			check(tellurizing_count == 0, "room %d does not use the tellurizing" % (index + 1))
@@ -12249,6 +12343,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(nickelizing_count == 0, "room %d does not use the nickelizing" % (index + 1))
 			check(aurizing_count == 0, "room %d does not use the aurizing" % (index + 1))
 			check(argentizing_count == 0, "room %d does not use the argentizing" % (index + 1))
@@ -12394,6 +12489,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(columbizing_count == 0, "room %d does not use the columbizing" % (index + 1))
 			check(nickelizing_count == 0, "room %d does not use the nickelizing" % (index + 1))
 			check(aurizing_count == 0, "room %d does not use the aurizing" % (index + 1))
@@ -12539,6 +12635,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(hafnizing_count == 0, "room %d does not use the hafnizing" % (index + 1))
 			check(columbizing_count == 0, "room %d does not use the columbizing" % (index + 1))
 			check(nickelizing_count == 0, "room %d does not use the nickelizing" % (index + 1))
@@ -12684,6 +12781,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(rhenizing_count == 0, "room %d does not use the rhenizing" % (index + 1))
 			check(hafnizing_count == 0, "room %d does not use the hafnizing" % (index + 1))
 			check(columbizing_count == 0, "room %d does not use the columbizing" % (index + 1))
@@ -12829,6 +12927,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(indiumizing_count == 0, "room %d does not use the indiumizing" % (index + 1))
 			check(rhenizing_count == 0, "room %d does not use the rhenizing" % (index + 1))
 			check(hafnizing_count == 0, "room %d does not use the hafnizing" % (index + 1))
@@ -12974,6 +13073,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(antimonizing_count == 0, "room %d does not use the antimonizing" % (index + 1))
 			check(indiumizing_count == 0, "room %d does not use the indiumizing" % (index + 1))
 			check(rhenizing_count == 0, "room %d does not use the rhenizing" % (index + 1))
@@ -13119,6 +13219,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(bismuthizing_count == 0, "room %d does not use the bismuthizing" % (index + 1))
 			check(antimonizing_count == 0, "room %d does not use the antimonizing" % (index + 1))
 			check(indiumizing_count == 0, "room %d does not use the indiumizing" % (index + 1))
@@ -13264,6 +13365,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(wolframizing_count == 0, "room %d does not use the wolframizing" % (index + 1))
 			check(bismuthizing_count == 0, "room %d does not use the bismuthizing" % (index + 1))
 			check(antimonizing_count == 0, "room %d does not use the antimonizing" % (index + 1))
@@ -13409,6 +13511,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(tungstenizing_count == 0, "room %d does not use the tungstenizing" % (index + 1))
 			check(wolframizing_count == 0, "room %d does not use the wolframizing" % (index + 1))
 			check(bismuthizing_count == 0, "room %d does not use the bismuthizing" % (index + 1))
@@ -13554,6 +13657,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(germanizing_count == 0, "room %d does not use the germanizing" % (index + 1))
 			check(tungstenizing_count == 0, "room %d does not use the tungstenizing" % (index + 1))
 			check(wolframizing_count == 0, "room %d does not use the wolframizing" % (index + 1))
@@ -13699,6 +13803,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(rhodizing_count == 0, "room %d does not use the rhodizing" % (index + 1))
 			check(germanizing_count == 0, "room %d does not use the germanizing" % (index + 1))
 			check(tungstenizing_count == 0, "room %d does not use the tungstenizing" % (index + 1))
@@ -13844,6 +13949,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(osmizing_count == 0, "room %d does not use the osmizing" % (index + 1))
 			check(rhodizing_count == 0, "room %d does not use the rhodizing" % (index + 1))
 			check(germanizing_count == 0, "room %d does not use the germanizing" % (index + 1))
@@ -13989,6 +14095,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(thallizing_count == 0, "room %d does not use the thallizing" % (index + 1))
 			check(osmizing_count == 0, "room %d does not use the osmizing" % (index + 1))
 			check(rhodizing_count == 0, "room %d does not use the rhodizing" % (index + 1))
@@ -14134,6 +14241,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(yttrizing_count == 0, "room %d does not use the yttrizing" % (index + 1))
 			check(thallizing_count == 0, "room %d does not use the thallizing" % (index + 1))
 			check(osmizing_count == 0, "room %d does not use the osmizing" % (index + 1))
@@ -14279,6 +14387,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(scandizing_count == 0, "room %d does not use the scandizing" % (index + 1))
 			check(yttrizing_count == 0, "room %d does not use the yttrizing" % (index + 1))
 			check(thallizing_count == 0, "room %d does not use the thallizing" % (index + 1))
@@ -14424,6 +14533,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(technetizing_count == 0, "room %d does not use the technetizing" % (index + 1))
 			check(scandizing_count == 0, "room %d does not use the scandizing" % (index + 1))
 			check(yttrizing_count == 0, "room %d does not use the yttrizing" % (index + 1))
@@ -14569,6 +14679,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(promethizing_count == 0, "room %d does not use the promethizing" % (index + 1))
 			check(technetizing_count == 0, "room %d does not use the technetizing" % (index + 1))
 			check(scandizing_count == 0, "room %d does not use the scandizing" % (index + 1))
@@ -14714,6 +14825,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(lanthanizing_count == 0, "room %d does not use the lanthanizing" % (index + 1))
 			check(promethizing_count == 0, "room %d does not use the promethizing" % (index + 1))
 			check(technetizing_count == 0, "room %d does not use the technetizing" % (index + 1))
@@ -14859,6 +14971,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(cerizing_count == 0, "room %d does not use the cerizing" % (index + 1))
 			check(lanthanizing_count == 0, "room %d does not use the lanthanizing" % (index + 1))
 			check(promethizing_count == 0, "room %d does not use the promethizing" % (index + 1))
@@ -15004,6 +15117,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(praseodymizing_count == 0, "room %d does not use the praseodymizing" % (index + 1))
 			check(cerizing_count == 0, "room %d does not use the cerizing" % (index + 1))
 			check(lanthanizing_count == 0, "room %d does not use the lanthanizing" % (index + 1))
@@ -15149,10 +15263,12 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(gadolinizing_count == 0, "room %d does not use the gadolinizing" % (index + 1))
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(neodymizing_count == 0, "room %d does not use the neodymizing" % (index + 1))
 			check(praseodymizing_count == 0, "room %d does not use the praseodymizing" % (index + 1))
 			check(cerizing_count == 0, "room %d does not use the cerizing" % (index + 1))
@@ -15298,6 +15414,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(samarizing_count == 0, "room %d does not use the samarizing" % (index + 1))
 			check(neodymizing_count == 0, "room %d does not use the neodymizing" % (index + 1))
 			check(praseodymizing_count == 0, "room %d does not use the praseodymizing" % (index + 1))
@@ -15584,6 +15701,7 @@ func _test_rooms() -> void:
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		elif index < 1176:
 			check(terbizing_count >= 1, "room %d depends on the terbizing" % (index + 1))
 			check(gadolinizing_count == 0, "room %d does not use the gadolinizing" % (index + 1))
@@ -15730,9 +15848,11 @@ func _test_rooms() -> void:
 			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 		elif index < 1184:
 			check(dysprosizing_count >= 1, "room %d depends on the dysprosizing" % (index + 1))
 			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(gadolinizing_count == 0, "room %d does not use the gadolinizing" % (index + 1))
 			check(europizing_count == 0, "room %d does not use the europizing" % (index + 1))
@@ -15876,8 +15996,16 @@ func _test_rooms() -> void:
 			check(drop_count == 0, "room %d does not use the drop" % (index + 1))
 			check(arm_count == 0, "room %d does not use the arm" % (index + 1))
 			check(hook_count == 0, "room %d does not use the hook" % (index + 1))
-		else:
+		elif index < 1192:
 			check(holmizing_count >= 1, "room %d depends on the holmizing" % (index + 1))
+			check(erbizing_count == 0, "room %d does not use the erbizing" % (index + 1))
+			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
+			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
+			check(gadolinizing_count == 0, "room %d does not use the gadolinizing" % (index + 1))
+			check(europizing_count == 0, "room %d does not use the europizing" % (index + 1))
+		else:
+			check(erbizing_count >= 1, "room %d depends on the erbizing" % (index + 1))
+			check(holmizing_count == 0, "room %d does not use the holmizing" % (index + 1))
 			check(dysprosizing_count == 0, "room %d does not use the dysprosizing" % (index + 1))
 			check(terbizing_count == 0, "room %d does not use the terbizing" % (index + 1))
 			check(gadolinizing_count == 0, "room %d does not use the gadolinizing" % (index + 1))
@@ -30676,6 +30804,341 @@ func _test_wing146_lessons() -> void:
 
 
 
+func _test_erbizing_splits_behind_and_right() -> void:
+	var open := {
+		"id": 0, "name": "open erbizing", "blurb": "", "rule": "", "w": 24, "h": 25,
+		"sources": [Rooms.source(17, 12, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4)],
+		"sinks": [
+			Rooms.sink(17, 12, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(16, 13, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(16, 11, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(15, 12, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(18, 12, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(16, 14, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(14, 12, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(16, 10, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var stepped := {
+		"id": 0, "name": "stepped erbizing", "blurb": "", "rule": "", "w": 9, "h": 18,
+		"sources": [
+			Rooms.source(8, 12, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(6, 12, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(5, 12, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(4, 12, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(3, 12, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(7, 13, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(7, 14, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(7, 15, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(7, 16, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(2, 12, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(7, 17, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	check(int(open.w) == 24 and int(open.h) == 25, "the open board is 24 by 25")
+	check(int(stepped.w) == 9 and int(stepped.h) == 18, "the stepped board is 9 by 18")
+	var sent := World.simulate(open, [Rooms.piece(Rules.Kind.ERBIZING, 16, 12, Rules.Dir.EAST)], 8)
+	var walked := World.simulate(stepped, [Rooms.piece(Rules.Kind.ERBIZING, 7, 12, Rules.Dir.EAST)], 16)
+	var early := World.simulate(stepped, [Rooms.piece(Rules.Kind.ERBIZING, 7, 12, Rules.Dir.EAST)], 8)
+	check(_trace(sent) == "5:15,12:0|5:16,13:1", "erbizing takes the open lane, got %s" % _trace(sent))
+	check(_trace(walked) == "5:2,12:0|5:7,17:1|13:2,12:0|13:7,17:1", "erbizing takes the stepped lane, got %s" % _trace(walked))
+	check(_trace(early) == "5:2,12:0|5:7,17:1", "the first eight ticks of the stepped lane stay on the board, got %s" % _trace(early))
+	var both_kinds := [Rules.Kind.SPHEROIDIZING, Rules.Kind.CARBONITRIDING, Rules.Kind.TITANIZING, Rules.Kind.MANGANIZING, Rules.Kind.PALLADIZING, Rules.Kind.BERYLLIZING, Rules.Kind.GALVANIZING, Rules.Kind.OXIDIZING, Rules.Kind.CADMIZING, Rules.Kind.AURIZING, Rules.Kind.RHENIZING, Rules.Kind.OSMIZING, Rules.Kind.TECHNETIZING, Rules.Kind.PRASEODYMIZING, Rules.Kind.GADOLINIZING]
+	for kind in both_kinds:
+		var both_name: String = Rules.KIND_NAME[kind]
+		var both_open: Dictionary = World.simulate(open, [Rooms.piece(kind, 16, 12, Rules.Dir.EAST)], 8)
+		var both_step: Dictionary = World.simulate(stepped, [Rooms.piece(kind, 7, 12, Rules.Dir.EAST)], 16)
+		check(_trace(both_open) == "5:15,12:0|5:16,13:1" and _trace(both_step) == "5:2,12:0|5:7,17:1|13:2,12:0|13:7,17:1", "%s shares the open lane and the stepped lane (%s / %s)" % [both_name, _trace(both_open), _trace(both_step)])
+	var open_kinds := [Rules.Kind.HAKE, Rules.Kind.SLEDGE, Rules.Kind.BALLPEEN, Rules.Kind.CHASING, Rules.Kind.NORMALIZING]
+	for kind in open_kinds:
+		var open_name: String = Rules.KIND_NAME[kind]
+		var open_only: Dictionary = World.simulate(open, [Rooms.piece(kind, 16, 12, Rules.Dir.EAST)], 8)
+		var open_held: Dictionary = World.simulate(stepped, [Rooms.piece(kind, 7, 12, Rules.Dir.EAST)], 16)
+		check(_trace(open_only) == "5:15,12:0|5:16,13:1" and _trace(open_held).is_empty() and open_held.world.machines[Vector2i(7, 12)].hold == Rules.Mat.ORE, "%s shares the open lane and holds on the step" % open_name)
+	var right_kinds := [Rules.Kind.POINT, Rules.Kind.SWAGE, Rules.Kind.PUNCH, Rules.Kind.STAKE, Rules.Kind.FLUTING, Rules.Kind.ANNEALING, Rules.Kind.NITRIDING, Rules.Kind.CYANIDING, Rules.Kind.VANADIZING, Rules.Kind.ZIRCONIZING, Rules.Kind.PLATINIZING, Rules.Kind.TANTALIZING, Rules.Kind.PARKERIZING, Rules.Kind.ANODIZING, Rules.Kind.HOMOGENIZING, Rules.Kind.ARGENTIZING, Rules.Kind.HAFNIZING, Rules.Kind.RHODIZING, Rules.Kind.SCANDIZING, Rules.Kind.CERIZING, Rules.Kind.EUROPIZING, Rules.Kind.HOLMIZING]
+	for kind in right_kinds:
+		var right_name: String = Rules.KIND_NAME[kind]
+		var right_open: Dictionary = World.simulate(open, [Rooms.piece(kind, 16, 12, Rules.Dir.EAST)], 8)
+		var right_held: Dictionary = World.simulate(stepped, [Rooms.piece(kind, 7, 12, Rules.Dir.EAST)], 16)
+		check(_trace(right_open) == "5:16,13:0|5:17,12:1" and _trace(right_held).is_empty() and right_held.world.machines[Vector2i(7, 12)].hold == Rules.Mat.ORE, "%s keeps the right-and-forward lane and holds on the step" % right_name)
+	var left_kinds := [Rules.Kind.BRIDLE, Rules.Kind.BOLSTER, Rules.Kind.RAISING, Rules.Kind.DRAWING, Rules.Kind.QUENCHING, Rules.Kind.AUSTEMPERING, Rules.Kind.ALUMINIZING, Rules.Kind.NIOBIZING, Rules.Kind.MOLYBDENIZING, Rules.Kind.COBALTIZING, Rules.Kind.BERYLIZING, Rules.Kind.SULPHIDIZING, Rules.Kind.GRAPHITIZING, Rules.Kind.SELENIZING, Rules.Kind.NICKELIZING, Rules.Kind.TUNGSTENIZING, Rules.Kind.THALLIZING, Rules.Kind.PROMETHIZING, Rules.Kind.NEODYMIZING, Rules.Kind.TERBIZING]
+	for kind in left_kinds:
+		var left_name: String = Rules.KIND_NAME[kind]
+		var left_open: Dictionary = World.simulate(open, [Rooms.piece(kind, 16, 12, Rules.Dir.EAST)], 8)
+		var left_held: Dictionary = World.simulate(stepped, [Rooms.piece(kind, 7, 12, Rules.Dir.EAST)], 16)
+		check(_trace(left_open) == "5:16,11:0|5:15,12:1" and _trace(left_held).is_empty() and left_held.world.machines[Vector2i(7, 12)].hold == Rules.Mat.ORE, "%s keeps the left-and-behind lane and holds on the step" % left_name)
+	var forward_kinds := [Rules.Kind.FROG, Rules.Kind.HARDIE, Rules.Kind.EMBOSSING, Rules.Kind.UPSETTING, Rules.Kind.CARBURIZING, Rules.Kind.MARTEMPERING, Rules.Kind.SILICONIZING, Rules.Kind.STANNIZING, Rules.Kind.PHOSPHATIZING, Rules.Kind.BORONIZING, Rules.Kind.IRIDIZING, Rules.Kind.RUTHENIZING, Rules.Kind.AUSTENITIZING, Rules.Kind.TELLURIZING, Rules.Kind.COLUMBIZING, Rules.Kind.GERMANIZING, Rules.Kind.YTTRIZING, Rules.Kind.LANTHANIZING, Rules.Kind.SAMARIZING, Rules.Kind.DYSPROSIZING]
+	for kind in forward_kinds:
+		var forward_name: String = Rules.KIND_NAME[kind]
+		var forward_open: Dictionary = World.simulate(open, [Rooms.piece(kind, 16, 12, Rules.Dir.EAST)], 8)
+		var forward_held: Dictionary = World.simulate(stepped, [Rooms.piece(kind, 7, 12, Rules.Dir.EAST)], 16)
+		check(_trace(forward_open) == "5:17,12:0|5:16,11:1" and _trace(forward_held).is_empty() and forward_held.world.machines[Vector2i(7, 12)].hold == Rules.Mat.ORE, "%s keeps the forward-and-left lane and holds on the step" % forward_name)
+	var boride_kinds := [Rules.Kind.SOLE, Rules.Kind.ANVIL, Rules.Kind.CREASER, Rules.Kind.SCARFING, Rules.Kind.BORIDING, Rules.Kind.SHERARDIZING, Rules.Kind.CALORIZING, Rules.Kind.CHROMIZING, Rules.Kind.INDIUMIZING, Rules.Kind.ANTIMONIZING, Rules.Kind.BISMUTHIZING, Rules.Kind.WOLFRAMIZING]
+	for kind in boride_kinds:
+		var boride_name: String = Rules.KIND_NAME[kind]
+		var boride_open: Dictionary = World.simulate(open, [Rooms.piece(kind, 16, 12, Rules.Dir.EAST)], 8)
+		var boride_held: Dictionary = World.simulate(stepped, [Rooms.piece(kind, 7, 12, Rules.Dir.EAST)], 16)
+		check(_trace(boride_open) == "5:17,12:0|5:16,13:1" and _trace(boride_held).is_empty() and boride_held.world.machines[Vector2i(7, 12)].hold == Rules.Mat.ORE, "%s keeps the boriding open lane and holds on the step" % boride_name)
+	var lone := {
+		"id": 0, "name": "lone erbizing", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.ORE], 4)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var stayed := World.simulate(lone, [Rooms.piece(Rules.Kind.ERBIZING, 1, 1, Rules.Dir.EAST)], 3)
+	check(stayed.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and stayed.trace.is_empty(), "a lone erbizing ore stays")
+	var same := {
+		"id": 0, "name": "same erbizing", "blurb": "", "rule": "", "w": 4, "h": 3,
+		"sources": [Rooms.source(2, 1, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.ORE], 1)],
+		"sinks": [], "chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var kept := World.simulate(same, [Rooms.piece(Rules.Kind.ERBIZING, 1, 1, Rules.Dir.EAST)], 6)
+	check(kept.world.machines[Vector2i(1, 1)].hold == Rules.Mat.ORE and int(kept.world.sources[0].pending) == Rules.Mat.ORE, "the same material does not release an erbizing")
+	var past := World.simulate(Rooms.all()[1192], Rooms.all()[1192].solution, 121)
+	check(int(past.counts[Rules.Mat.INGOT]) == 30 and int(past.counts[Rules.Mat.PLATE]) == 30, "the extra erbizing ingot arrives at tick 121, past the minute (%s)" % past.text)
+
+
+func _test_erbizing_blocked_does_not_spill() -> void:
+	var fourth_bin := {
+		"id": 0, "name": "blocked erbizing", "blurb": "", "rule": "", "w": 10, "h": 18,
+		"sources": [
+			Rooms.source(7, 13, Rules.Dir.WEST, [Rules.Mat.ORE, Rules.Mat.INGOT], 4),
+			Rooms.source(5, 13, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(4, 13, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(3, 13, Rules.Dir.NORTH, [Rules.Mat.PLATE], 80),
+			Rooms.source(6, 14, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(6, 15, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+			Rooms.source(6, 16, Rules.Dir.EAST, [Rules.Mat.PLATE], 80),
+		],
+		"sinks": [
+			Rooms.sink(2, 13, [Rules.Mat.PLATE]),
+			Rooms.sink(6, 17, [Rules.Mat.PLATE]),
+			Rooms.sink(6, 12, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(8, 13, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(1, 13, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+			Rooms.sink(9, 13, [Rules.Mat.ORE, Rules.Mat.INGOT]),
+		],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var blocked := World.simulate(fourth_bin, [Rooms.piece(Rules.Kind.ERBIZING, 6, 13, Rules.Dir.EAST)], 8)
+	var spilled := World.simulate(fourth_bin, [Rooms.piece(Rules.Kind.CARBURIZING, 6, 13, Rules.Dir.EAST)], 8)
+	check(_trace(blocked).is_empty() and blocked.world.machines[Vector2i(6, 13)].hold == Rules.Mat.ORE and int(blocked.world.sources[0].pending) == Rules.Mat.INGOT, "a blocked fourth exit leaves both items in place")
+	check(_trace(spilled) == "5:8,13:0|5:6,12:1", "a carburizing spills the pair the erbizing holds, got %s" % _trace(spilled))
+	check(int(fourth_bin.w) == 10 and int(fourth_bin.h) == 18, "the spill board is 10 by 18")
+	var spill_cases := [
+		[Rules.Kind.HARDIE, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.EMBOSSING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.UPSETTING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.CARBURIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.MARTEMPERING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.SILICONIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.STANNIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.PHOSPHATIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.BORONIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.IRIDIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.RUTHENIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.AUSTENITIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.TELLURIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.COLUMBIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.GERMANIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.YTTRIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.LANTHANIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.SAMARIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.DYSPROSIZING, "5:8,13:0|5:6,12:1"],
+		[Rules.Kind.FULLER, "5:6,12:0|5:8,13:1"],
+		[Rules.Kind.ROUNDER, "5:6,12:0|5:8,13:1"],
+		[Rules.Kind.SINKING, "5:6,12:0|5:8,13:1"],
+	]
+	for spill_case in spill_cases:
+		var spill_kind: int = spill_case[0]
+		var spill_trace: String = spill_case[1]
+		var spill_run: Dictionary = World.simulate(fourth_bin, [Rooms.piece(spill_kind, 6, 13, Rules.Dir.EAST)], 8)
+		check(_trace(spill_run) == spill_trace, "%s spills %s, got %s" % [Rules.KIND_NAME[spill_kind], spill_trace, _trace(spill_run)])
+	var hold_kinds := [Rules.Kind.ERBIZING, Rules.Kind.GADOLINIZING, Rules.Kind.HOLMIZING, Rules.Kind.TERBIZING, Rules.Kind.PRASEODYMIZING, Rules.Kind.EUROPIZING, Rules.Kind.NEODYMIZING, Rules.Kind.TECHNETIZING, Rules.Kind.OSMIZING, Rules.Kind.PALLADIZING, Rules.Kind.CERIZING, Rules.Kind.SCANDIZING, Rules.Kind.NITRIDING, Rules.Kind.PROMETHIZING, Rules.Kind.AUSTEMPERING, Rules.Kind.FROG, Rules.Kind.BORIDING, Rules.Kind.WOLFRAMIZING, Rules.Kind.DROP, Rules.Kind.TRASHBOARD, Rules.Kind.SNAP, Rules.Kind.PLANISHING, Rules.Kind.SHOULDERING, Rules.Kind.BEAM, Rules.Kind.BICK, Rules.Kind.SETHAMMER, Rules.Kind.RIVETING]
+	for kind in hold_kinds:
+		var held: Dictionary = World.simulate(fourth_bin, [Rooms.piece(kind, 6, 13, Rules.Dir.EAST)], 8)
+		check(_trace(held).is_empty() and held.world.machines[Vector2i(6, 13)].hold == Rules.Mat.ORE, "%s holds on the erbizing spill board" % Rules.KIND_NAME[kind])
+
+
+func _test_erbizing_refuses_left_right_and_behind() -> void:
+	var left_side := {
+		"id": 0, "name": "left", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 0, Rules.Dir.SOUTH, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(2, 1, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var belt_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.EAST)], 4)
+	var board_left := World.simulate(left_side, [Rooms.piece(Rules.Kind.ERBIZING, 1, 1, Rules.Dir.EAST)], 4)
+	check(int(belt_left.counts[Rules.Mat.PLATE]) == 3, "a belt accepts a plate from the left")
+	check(int(board_left.counts[Rules.Mat.PLATE]) == 0 and int(board_left.world.sources[0].pending) == Rules.Mat.PLATE, "an erbizing refuses a plate from the left")
+	var right_side := {
+		"id": 0, "name": "right", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(1, 2, Rules.Dir.NORTH, [Rules.Mat.INGOT], 1)],
+		"sinks": [Rooms.sink(2, 1, [Rules.Mat.INGOT])],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var belt_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.EAST)], 4)
+	var board_right := World.simulate(right_side, [Rooms.piece(Rules.Kind.ERBIZING, 1, 1, Rules.Dir.EAST)], 4)
+	check(int(belt_right.counts[Rules.Mat.INGOT]) == 3, "a belt accepts an ingot from the right")
+	check(int(board_right.counts[Rules.Mat.INGOT]) == 0 and int(board_right.world.sources[0].pending) == Rules.Mat.INGOT, "an erbizing refuses an ingot from the right")
+	var behind := {
+		"id": 0, "name": "behind", "blurb": "", "rule": "", "w": 3, "h": 3,
+		"sources": [Rooms.source(0, 1, Rules.Dir.EAST, [Rules.Mat.PLATE], 1)],
+		"sinks": [Rooms.sink(1, 0, [Rules.Mat.PLATE])],
+		"chutes": [], "walls": [], "budget": {}, "quota": {}, "initial": [], "solution": [],
+	}
+	var belt_behind := World.simulate(behind, [Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.NORTH)], 4)
+	var board_behind := World.simulate(behind, [Rooms.piece(Rules.Kind.ERBIZING, 1, 1, Rules.Dir.EAST)], 4)
+	check(int(belt_behind.counts[Rules.Mat.PLATE]) == 3, "a belt accepts a plate from behind")
+	check(int(board_behind.counts[Rules.Mat.PLATE]) == 0 and int(board_behind.world.sources[0].pending) == Rules.Mat.PLATE, "an erbizing refuses a plate from behind")
+
+
+
+func _test_wing150_lessons() -> void:
+	var wrong_kinds := [
+		Rules.Kind.BELT, Rules.Kind.DWELL, Rules.Kind.TWIN, Rules.Kind.PASS, Rules.Kind.SLIP,
+		Rules.Kind.SHED, Rules.Kind.HOOK, Rules.Kind.RAKE, Rules.Kind.HOE, Rules.Kind.HARROW,
+		Rules.Kind.FLATTER, Rules.Kind.PUNCH, Rules.Kind.THROAT, Rules.Kind.FULLER, Rules.Kind.DRIFT,
+		Rules.Kind.SWAGE, Rules.Kind.HARDIE, Rules.Kind.GAUGE, Rules.Kind.TRASHBOARD, Rules.Kind.BRIDLE,
+		Rules.Kind.JOINTER, Rules.Kind.WREST, Rules.Kind.SHIN, Rules.Kind.FROG, Rules.Kind.SOLE,
+		Rules.Kind.HAKE, Rules.Kind.BEAM, Rules.Kind.CLEVIS, Rules.Kind.STILT, Rules.Kind.HEEL,
+		Rules.Kind.SLADE, Rules.Kind.LANDSIDE, Rules.Kind.MOLDBOARD, Rules.Kind.COULTER, Rules.Kind.SHARE,
+		Rules.Kind.FORK, Rules.Kind.PRONG, Rules.Kind.SETT, Rules.Kind.BOLSTER, Rules.Kind.SNAP,
+		Rules.Kind.ANVIL, Rules.Kind.SLEDGE, Rules.Kind.BREAST, Rules.Kind.BICK, Rules.Kind.PRITCHEL,
+		Rules.Kind.MANDREL, Rules.Kind.STAKE, Rules.Kind.CREASER, Rules.Kind.ROUNDER, Rules.Kind.HEADER,
+		Rules.Kind.CROSSPEEN, Rules.Kind.SETHAMMER, Rules.Kind.BALLPEEN, Rules.Kind.STRAIGHTPEEN,
+		Rules.Kind.RAISING, Rules.Kind.PLANISHING, Rules.Kind.EMBOSSING, Rules.Kind.FLUTING,
+		Rules.Kind.CHASING, Rules.Kind.SINKING, Rules.Kind.UPSETTING, Rules.Kind.DRAWING,
+		Rules.Kind.SCARFING, Rules.Kind.SHOULDERING, Rules.Kind.RIVETING, Rules.Kind.WELDING,
+		Rules.Kind.BRAZING, Rules.Kind.SOLDERING, Rules.Kind.TEMPERING, Rules.Kind.ANNEALING,
+		Rules.Kind.NORMALIZING, Rules.Kind.QUENCHING, Rules.Kind.CARBURIZING, Rules.Kind.SILICONIZING,
+		Rules.Kind.VANADIZING, Rules.Kind.CYANIDING, Rules.Kind.NITRIDING, Rules.Kind.AUSTEMPERING,
+		Rules.Kind.ALUMINIZING, Rules.Kind.CHROMIZING, Rules.Kind.CALORIZING, Rules.Kind.SHERARDIZING, Rules.Kind.BORIDING, Rules.Kind.MARTEMPERING, Rules.Kind.NIOBIZING,
+		Rules.Kind.STANNIZING, Rules.Kind.ZIRCONIZING,
+		Rules.Kind.KILN, Rules.Kind.PRESS, Rules.Kind.FILTER, Rules.Kind.SPLITTER,
+		Rules.Kind.ROLLER, Rules.Kind.WEIR, Rules.Kind.BRIDGE, Rules.Kind.GRATE,
+		Rules.Kind.ARM, Rules.Kind.DROP, Rules.Kind.LIFT, Rules.Kind.POINT,
+		Rules.Kind.MOLYBDENIZING, Rules.Kind.PHOSPHATIZING, Rules.Kind.PLATINIZING,
+		Rules.Kind.COBALTIZING, Rules.Kind.BORONIZING, Rules.Kind.TANTALIZING,
+		Rules.Kind.BERYLIZING, Rules.Kind.IRIDIZING, Rules.Kind.PARKERIZING,
+		Rules.Kind.SULPHIDIZING, Rules.Kind.RUTHENIZING, Rules.Kind.ANODIZING,
+		Rules.Kind.GRAPHITIZING, Rules.Kind.AUSTENITIZING, Rules.Kind.HOMOGENIZING,
+		Rules.Kind.SELENIZING, Rules.Kind.TELLURIZING, Rules.Kind.ARGENTIZING,
+		Rules.Kind.NICKELIZING, Rules.Kind.COLUMBIZING, Rules.Kind.HAFNIZING,
+		Rules.Kind.INDIUMIZING, Rules.Kind.ANTIMONIZING, Rules.Kind.BISMUTHIZING,
+		Rules.Kind.WOLFRAMIZING, Rules.Kind.TUNGSTENIZING, Rules.Kind.GERMANIZING,
+		Rules.Kind.RHODIZING, Rules.Kind.THALLIZING, Rules.Kind.YTTRIZING,
+		Rules.Kind.SCANDIZING,
+		Rules.Kind.PROMETHIZING, Rules.Kind.LANTHANIZING, Rules.Kind.CERIZING,
+		Rules.Kind.NEODYMIZING, Rules.Kind.SAMARIZING, Rules.Kind.EUROPIZING,
+		Rules.Kind.TERBIZING, Rules.Kind.DYSPROSIZING, Rules.Kind.HOLMIZING,
+	]
+	for index in range(1192, 1200):
+		var room: Dictionary = Rooms.all()[index]
+		var solved: Dictionary = World.simulate(room, room.solution)
+		check(solved.quota_ok and solved.error == "", "room %d erbizing clears (%s)" % [room.id, solved.text])
+		for kind in wrong_kinds:
+			var missed: Dictionary = World.simulate(room, _swap_kind(room.solution, Rules.Kind.ERBIZING, kind))
+			check(not missed.quota_ok, "%s misses room %d (%s)" % [Rules.KIND_NAME[kind], room.id, missed.text])
+	var still: Dictionary = Rooms.all()[1193]
+	var belt_still: Dictionary = World.simulate(still, _swap_kind(still.solution, Rules.Kind.ERBIZING, Rules.Kind.BELT), 2)
+	check(belt_still.world.machines[Vector2i(1, 0)].hold < 0 and int(belt_still.world.sources[0].pending) == Rules.Mat.ORE, "still erbizing's belt leaves the first ore on the source")
+	var seat: Dictionary = Rooms.all()[1194]
+	var parked := []
+	for piece in seat.solution:
+		if int(piece.kind) != Rules.Kind.ERBIZING:
+			parked.append(piece)
+	parked.append(Rooms.piece(Rules.Kind.ERBIZING, 0, 5, Rules.Dir.EAST))
+	var left: Dictionary = World.simulate(seat, parked)
+	check(not left.quota_ok, "leaving the seat erbizing parked misses (%s)" % left.text)
+	var gate: Dictionary = Rooms.all()[1195]
+	var gate_run: Dictionary = World.simulate(gate, gate.solution)
+	check(int(gate_run.counts[Rules.Mat.INGOT]) == 59 and int(gate_run.counts[Rules.Mat.PLATE]) == 60, "erbizing gate is the one-tick pair (%s)" % gate_run.text)
+	var two: Dictionary = Rooms.all()[1196]
+	var one := []
+	for piece in two.solution:
+		if int(piece.x) >= 8:
+			one.append(piece)
+	var lane: Dictionary = World.simulate(two, one)
+	check(int(lane.counts[Rules.Mat.INGOT]) == 59 and int(lane.counts[Rules.Mat.PLATE]) == 60 and not lane.success, "one erbizing lane is half of two erbizings (%s)" % lane.text)
+	var scrap: Dictionary = Rooms.all()[1197]
+	var scrap_run: Dictionary = World.simulate(scrap, scrap.solution)
+	check(int(scrap_run.discarded) > 0 and int(scrap_run.counts[Rules.Mat.INGOT]) == 29 and int(scrap_run.counts[Rules.Mat.PLATE]) == 30, "erbizing scrap discards the extra stream (%s)" % scrap_run.text)
+	var bin: Dictionary = Rooms.all()[1198]
+	var lower := []
+	for piece in bin.solution:
+		if int(piece.kind) != Rules.Kind.ERBIZING:
+			lower.append(piece)
+	var stream: Dictionary = World.simulate(bin, lower)
+	check(int(stream.counts[Rules.Mat.INGOT]) == 0 and int(stream.counts[Rules.Mat.PLATE]) == 30 and not stream.success, "the lower stream is not the erbizing bin quota (%s)" % stream.text)
+	var pressed: Dictionary = World.simulate(bin, [
+		Rooms.piece(Rules.Kind.ERBIZING, 8, 1, Rules.Dir.EAST),
+		Rooms.piece(Rules.Kind.KILN, 3, 1, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.BELT, 2, 1, Rules.Dir.NORTH),
+		Rooms.piece(Rules.Kind.BELT, 1, 1, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.BELT, 2, 0, Rules.Dir.WEST),
+		Rooms.piece(Rules.Kind.PRESS, 1, 0, Rules.Dir.WEST),
+	])
+	check(int(pressed.counts[Rules.Mat.INGOT]) == 0 and int(pressed.counts[Rules.Mat.PLATE]) == 118 and not pressed.success, "pressing every ingot misses the erbizing bin (%s)" % pressed.text)
+	var held_room: Dictionary = Rooms.all()[1199]
+	var waiting: Dictionary = World.simulate(held_room, held_room.solution, 2)
+	var leaving: Dictionary = World.simulate(held_room, held_room.solution, 3)
+	var finished: Dictionary = World.simulate(held_room, held_room.solution)
+	var later: Dictionary = World.simulate(held_room, held_room.solution, 121)
+	var belt_early: Dictionary = World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.BELT), 2)
+	check(waiting.world.machines[Vector2i(7, 0)].hold == Rules.Mat.ORE and waiting.trace.is_empty(), "erbizing hold keeps the first ore through the empty tick")
+	check(leaving.world.machines[Vector2i(7, 0)].hold < 0 and _trace(leaving) == "3:7,5:2", "erbizing hold leaves on the arrival tick and the cell is empty, got %s" % _trace(leaving))
+	check(belt_early.world.machines[Vector2i(1, 0)].hold < 0 and int(belt_early.world.sources[0].pending) == Rules.Mat.ORE, "a belt refuses the ahead arrival, so the first ore stays on the source")
+	check(int(finished.counts[Rules.Mat.INGOT]) == 29 and int(finished.counts[Rules.Mat.PLATE]) == 30, "erbizing hold feeds the kiln and the plate bin (%s)" % finished.text)
+	check(int(later.counts[Rules.Mat.INGOT]) == 29 and int(later.counts[Rules.Mat.PLATE]) == 30, "erbizing hold stays 29 and 30 at tick 121 (%s)" % later.text)
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.CHASING)).quota_ok, "erbizing hold's chasing misses because it does not step the ore through the third behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.BALLPEEN)).quota_ok, "erbizing hold's ballpeen misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.FLUTING)).quota_ok, "erbizing hold's fluting misses because it does not step the ore through the third right source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.ROUNDER)).quota_ok, "erbizing hold's rounder misses because it sends the ore left off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.STAKE)).quota_ok, "erbizing hold's stake misses because it does not step the ore through the second right source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.EMBOSSING)).quota_ok, "erbizing hold's embossing misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.PLANISHING)).quota_ok, "erbizing hold's planishing misses because it does not step the ore through the second right source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.SNAP)).quota_ok, "erbizing hold's snap misses because it does not step the ore through the second right source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.RAISING)).quota_ok, "erbizing hold's raising misses because it sends the ore left off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.HARDIE)).quota_ok, "erbizing hold's hardie misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.STRAIGHTPEEN)).quota_ok, "erbizing hold's straightpeen misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.GAUGE)).quota_ok, "erbizing hold's gauge misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.SETHAMMER)).quota_ok, "erbizing hold's sethammer misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.BICK)).quota_ok, "erbizing hold's bick misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.BREAST)).quota_ok, "erbizing hold's breast misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.CROSSPEEN)).quota_ok, "erbizing hold's crosspeen misses because it does not step the ore through the second right source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.HEADER)).quota_ok, "erbizing hold's header misses because it sends the ore left off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.CREASER)).quota_ok, "erbizing hold's creaser misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.ANVIL)).quota_ok, "erbizing hold's anvil misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.PUNCH)).quota_ok, "erbizing hold's punch misses because it does not step the ore through the second right source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.MANDREL)).quota_ok, "erbizing hold's mandrel misses because it sends the ore left off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.PRITCHEL)).quota_ok, "erbizing hold's pritchel misses because it does not step the ore through the second right source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.SINKING)).quota_ok, "erbizing hold's sinking misses because it sends the ore left off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.UPSETTING)).quota_ok, "erbizing hold's upsetting misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.SCARFING)).quota_ok, "erbizing hold's scarfing misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.DRAWING)).quota_ok, "erbizing hold's drawing misses because it sends the ore left off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.SHOULDERING)).quota_ok, "erbizing hold's shouldering misses because it does not step the ore through the third right source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.RIVETING)).quota_ok, "erbizing hold's riveting misses because it does not step the ore through the third behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.WELDING)).quota_ok, "erbizing hold's welding misses because it sends the ore left off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.BRAZING)).quota_ok, "erbizing hold's brazing misses because it does not step the ore through the third right source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.SOLDERING)).quota_ok, "erbizing hold's soldering misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.TEMPERING)).quota_ok, "erbizing hold's tempering misses because it does not step the ore through the third behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.ANNEALING)).quota_ok, "erbizing hold's annealing misses because it does not step the ore through the fourth right source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.NORMALIZING)).quota_ok, "erbizing hold's normalizing misses because it does not step the ore through the fourth behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.QUENCHING)).quota_ok, "erbizing hold's quenching misses because it sends the ore left off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.CARBURIZING)).quota_ok, "erbizing hold's carburizing misses because it sends the ore forward off the board, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.NITRIDING)).quota_ok, "erbizing hold's nitriding misses because it sends the ore right onto the plate bin, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.SLEDGE)).quota_ok, "erbizing hold's sledge misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.HAKE)).quota_ok, "erbizing hold's hake misses because it does not step the ore through the behind source, so the ore does not stay in the kiln")
+	check(not World.simulate(held_room, _swap_kind(held_room.solution, Rules.Kind.ERBIZING, Rules.Kind.SETT)).quota_ok, "erbizing hold's sett misses because it does not step the ore through the second behind source, so the ore does not stay in the kiln")
+
+
+
+
+
 func _test_game_object() -> void:
 	var packed: PackedScene = load("res://scenes/main.tscn")
 	var main = packed.instantiate()
@@ -32493,6 +32956,13 @@ func _test_game_object() -> void:
 	check(main.KEY_F105 == 4194451, "F105 is 4194451")
 	check(main._kind_for_key(KEY_F106) == Rules.Kind.HOLMIZING, "F106 selects the holmizing")
 	check(main.KEY_F106 == 4194452, "F106 is 4194452")
+	check(main._kind_for_key(KEY_F107) == Rules.Kind.ERBIZING, "F107 selects the erbizing")
+	check(main.KEY_F107 == 4194453, "F107 is 4194453")
+	check(main._kind_for_key(KEY_KP_MULTIPLY) == Rules.Kind.LIFT, "keypad multiply stays on the lift beside the erbizing")
+	check(main._key_label(Rules.Kind.ERBIZING) == "F107", "erbizing key is F107")
+	check(Rules.KIND_NAME[Rules.Kind.ERBIZING] == "Erbizing", "the tray labels the erbizing")
+	check(main._tray_count_line(Rules.Kind.ERBIZING, 1) == "1 ahead", "the erbizing count reads 1 ahead")
+	check(main._key_label(Rules.Kind.ERBIZING) != "F106", "erbizing does not take the holmizing key")
 	check(main._kind_for_key(KEY_KP_MULTIPLY) == Rules.Kind.LIFT, "keypad multiply stays on the lift beside the holmizing")
 	check(main._key_label(Rules.Kind.HOLMIZING) == "F106", "holmizing key is F106")
 	check(Rules.KIND_NAME[Rules.Kind.HOLMIZING] == "Holmizing", "the tray labels the holmizing")
@@ -33320,7 +33790,11 @@ func _test_game_object() -> void:
 			check(not main.is_unlocked(1186), "room 1186 stays locked until room 1185 is cleared")
 		if index == 1191:
 			check(main.is_unlocked(1192), "clearing room 1191 unlocks room 1192")
-			check(not main.is_unlocked(1193), "there is no room 1193")
+			check(main.is_unlocked(1193), "clearing room 1192 unlocks room 1193")
+			check(not main.is_unlocked(1194), "room 1194 stays locked until room 1193 is cleared")
+		if index == 1199:
+			check(main.is_unlocked(1200), "clearing room 1199 unlocks room 1200")
+			check(not main.is_unlocked(1201), "there is no room 1201")
 	check(main.is_unlocked(72), "clearing room 71 unlocks room 72")
 	check(main.is_unlocked(80), "clearing room 79 unlocks room 80")
 	check(main.is_unlocked(88), "clearing room 87 unlocks room 88")
@@ -33596,8 +34070,10 @@ func _test_game_object() -> void:
 	check(main.is_unlocked(1184), "clearing room 1183 unlocks room 1184")
 	check(main.is_unlocked(1185), "clearing room 1184 unlocks room 1185")
 	check(main.is_unlocked(1192), "clearing room 1191 unlocks room 1192")
-	check(not main.is_unlocked(1193), "there is no room 1193 to unlock")
-	check(not main.testing_select(1192), "room select rejects an unknown room")
+	check(main.is_unlocked(1193), "clearing room 1192 unlocks room 1193")
+	check(main.is_unlocked(1200), "clearing room 1199 unlocks room 1200")
+	check(not main.is_unlocked(1201), "there is no room 1201 to unlock")
+	check(not main.testing_select(1200), "room select rejects an unknown room")
 	_check_window(main)
 	main.queue_free()
 
@@ -34304,7 +34780,7 @@ func _check_window(main) -> void:
 	check(main.testing_select(103), "select the shed side bin to measure the window")
 	var shed_lay: Dictionary = main._layout()
 	var size: Vector2 = shed_lay.size
-	check(size.x == 3784.0 and size.y == 720.0, "the window is 3784 by 720 (%s)" % size)
+	check(size.x == 3816.0 and size.y == 720.0, "the window is 3816 by 720 (%s)" % size)
 	_check_tray_fits(shed_lay, "shed side bin")
 	var shed_tab: Rect2 = shed_lay.tabs[103]
 	check(shed_tab.position.y + shed_tab.size.y < (shed_lay.play as Rect2).position.y, "the shed room tab stays above the board")
@@ -35621,7 +36097,7 @@ func _check_window(main) -> void:
 	check(carb_tab.position.y + carb_tab.size.y < (nit_lay.play as Rect2).position.y, "the carburizing step tab stays above the board beside the nitriding")
 	check(absf(nit_tab.size.y - 7.0) < 0.01, "the nitriding tab is 7 px tall (%s)" % nit_tab.size.y)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the eighty-first wing opens row 65 and leaves two seats")
-	check(Rooms.all().size() - 65 * 10 == 542, "row 65 leaves two seats")
+	check(Rooms.all().size() - 65 * 10 == 550, "row 65 leaves two seats")
 	check(main.testing_pickup(2, 5), "pickup returns the room 641 nitriding")
 	check(main.testing_tray(Rules.Kind.NITRIDING) == 1, "room 641 tray holds one nitriding")
 	check(Rules.KIND_NAME[Rules.Kind.NITRIDING] == "Nitriding", "room 641 tray labels the nitriding")
@@ -35645,7 +36121,7 @@ func _check_window(main) -> void:
 	check(nit_tab.position.y + nit_tab.size.y < (sph_lay.play as Rect2).position.y, "the nitriding step tab stays above the board beside the spheroidizing")
 	check(absf(sph_tab.size.y - 7.0) < 0.01, "the spheroidizing tab is 7 px tall (%s)" % sph_tab.size.y)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the eighty-second wing opens row 66 and leaves four seats")
-	check(Rooms.all().size() - 66 * 10 == 532, "row 66 leaves four seats")
+	check(Rooms.all().size() - 66 * 10 == 540, "row 66 leaves four seats")
 	check(main.testing_pickup(6, 0), "pickup returns the room 649 spheroidizing")
 	check(main.testing_tray(Rules.Kind.SPHEROIDIZING) == 1, "room 649 tray holds one spheroidizing")
 	check(Rules.KIND_NAME[Rules.Kind.SPHEROIDIZING] == "Spheroidizing", "room 649 tray labels the spheroidizing")
@@ -35668,7 +36144,7 @@ func _check_window(main) -> void:
 	check(sph_tab.position.y + sph_tab.size.y < (aus_lay.play as Rect2).position.y, "the spheroidizing step tab stays above the board beside the austempering")
 	check(absf(aus_tab.size.y - 7.0) < 0.01, "the austempering tab is 7 px tall (%s)" % aus_tab.size.y)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the eighty-third wing opens row 67 and leaves six seats")
-	check(Rooms.all().size() - 67 * 10 == 522, "row 67 leaves six seats")
+	check(Rooms.all().size() - 67 * 10 == 530, "row 67 leaves six seats")
 	check(main.testing_pickup(1, 5), "pickup returns the room 657 austempering")
 	check(main.testing_tray(Rules.Kind.AUSTEMPERING) == 1, "room 657 tray holds one austempering")
 	check(Rules.KIND_NAME[Rules.Kind.AUSTEMPERING] == "Austempering", "room 657 tray labels the austempering")
@@ -35690,7 +36166,7 @@ func _check_window(main) -> void:
 	check(aus_tab.position.y + aus_tab.size.y < (mar_lay.play as Rect2).position.y, "the austempering step tab stays above the board beside the martempering")
 	check(absf(mar_tab.size.y - 7.0) < 0.01, "the martempering tab is 7 px tall (%s)" % mar_tab.size.y)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the eighty-fourth wing opens row 68 and leaves eight seats")
-	check(68 * 10 - Rooms.all().size() == -512, "row 68 leaves eight seats")
+	check(68 * 10 - Rooms.all().size() == -520, "row 68 leaves eight seats")
 	check(main.testing_pickup(7, 1), "pickup returns the room 665 martempering")
 	check(main.testing_tray(Rules.Kind.MARTEMPERING) == 1, "room 665 tray holds one martempering")
 	check(Rules.KIND_NAME[Rules.Kind.MARTEMPERING] == "Martempering", "room 665 tray labels the martempering")
@@ -35712,7 +36188,7 @@ func _check_window(main) -> void:
 	check(mar_tab.position.y + mar_tab.size.y < (cya_lay.play as Rect2).position.y, "the martempering step tab stays above the board beside the cyaniding")
 	check(absf(cya_tab.size.y - 7.0) < 0.01, "the cyaniding tab is 7 px tall (%s)" % cya_tab.size.y)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the eighty-fifth wing fills row 68 and leaves zero seats")
-	check(Rooms.all().size() == 76 * 10 + 432, "row 68 has no seats left")
+	check(Rooms.all().size() == 76 * 10 + 440, "row 68 has no seats left")
 	check(main.testing_pickup(2, 5), "pickup returns the room 673 cyaniding")
 	check(main.testing_tray(Rules.Kind.CYANIDING) == 1, "room 673 tray holds one cyaniding")
 	check(Rules.KIND_NAME[Rules.Kind.CYANIDING] == "Cyaniding", "room 673 tray labels the cyaniding")
@@ -35734,7 +36210,7 @@ func _check_window(main) -> void:
 	check(cya_tab.position.y + cya_tab.size.y < (crr_lay.play as Rect2).position.y, "the cyaniding step tab stays above the board beside the carbonitriding")
 	check(absf(crr_tab.size.y - 7.0) < 0.01, "the carbonitriding tab is 7 px tall (%s)" % crr_tab.size.y)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the eighty-sixth wing opens row 69 and leaves two seats")
-	check(69 * 10 - Rooms.all().size() == -502, "row 69 leaves two seats")
+	check(69 * 10 - Rooms.all().size() == -510, "row 69 leaves two seats")
 	check(main.testing_pickup(6, 0), "pickup returns the room 681 carbonitriding")
 	check(main.testing_tray(Rules.Kind.CARBONITRIDING) == 1, "room 681 tray holds one carbonitriding")
 	check(Rules.KIND_NAME[Rules.Kind.CARBONITRIDING] == "Carbonitriding", "room 681 tray labels the carbonitriding")
@@ -35756,7 +36232,7 @@ func _check_window(main) -> void:
 	check(crr_tab.position.y + crr_tab.size.y < (bor_lay.play as Rect2).position.y, "the carbonitriding step tab stays above the board beside the boriding")
 	check(absf(bor_tab.size.y - 7.0) < 0.01, "the boriding tab is 7 px tall (%s)" % bor_tab.size.y)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the eighty-seventh wing opens row 70 and leaves four seats")
-	check(70 * 10 - Rooms.all().size() == -492, "row 70 has no seats left")
+	check(70 * 10 - Rooms.all().size() == -500, "row 70 has no seats left")
 	check(main.testing_pickup(5, 0), "pickup returns the room 689 boriding")
 	check(main.testing_tray(Rules.Kind.BORIDING) == 1, "room 689 tray holds one boriding")
 	check(Rules.KIND_NAME[Rules.Kind.BORIDING] == "Boriding", "room 689 tray labels the boriding")
@@ -35778,7 +36254,7 @@ func _check_window(main) -> void:
 	check(bor_tab.position.y + bor_tab.size.y < (shr_lay.play as Rect2).position.y, "the boriding step tab stays above the board beside the sherardizing")
 	check(absf(shr_tab.size.y - 7.0) < 0.01, "the sherardizing tab is 7 px tall (%s)" % shr_tab.size.y)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the eighty-eighth wing opens row 71 and leaves six seats")
-	check(71 * 10 - Rooms.all().size() == -482, "row 71 has no seats left")
+	check(71 * 10 - Rooms.all().size() == -490, "row 71 has no seats left")
 	check(main.testing_pickup(7, 5), "pickup returns the room 697 sherardizing")
 	check(main.testing_tray(Rules.Kind.SHERARDIZING) == 1, "room 697 tray holds one sherardizing")
 	check(Rules.KIND_NAME[Rules.Kind.SHERARDIZING] == "Sherardizing", "room 697 tray labels the sherardizing")
@@ -35802,7 +36278,7 @@ func _check_window(main) -> void:
 	var cal_strip: Rect2 = cal_lay.tabs[0]
 	check(absf(cal_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 (%s)" % cal_strip.position.y)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the eighty-ninth wing opens row 72 and leaves eight seats")
-	check(72 * 10 - Rooms.all().size() == -472, "row 72 has no seats left")
+	check(72 * 10 - Rooms.all().size() == -480, "row 72 has no seats left")
 	check(main.testing_pickup(1, 7), "pickup returns the room 705 calorizing")
 	check(main.testing_tray(Rules.Kind.CALORIZING) == 1, "room 705 tray holds one calorizing")
 	check(Rules.KIND_NAME[Rules.Kind.CALORIZING] == "Calorizing", "room 705 tray labels the calorizing")
@@ -35826,7 +36302,7 @@ func _check_window(main) -> void:
 	var chm_strip: Rect2 = chm_lay.tabs[0]
 	check(absf(chm_strip.position.y - 3.0) < 0.01, "the tab strip starts at y=3 (%s)" % chm_strip.position.y)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the ninetieth wing fills row 72 and leaves zero seats")
-	check(72 * 10 - Rooms.all().size() == -472, "row 72 leaves zero seats")
+	check(72 * 10 - Rooms.all().size() == -480, "row 72 leaves zero seats")
 	check(main.testing_pickup(0, 1), "pickup returns the room 713 chromizing")
 	check(main.testing_tray(Rules.Kind.CHROMIZING) == 1, "room 713 tray holds one chromizing")
 	check(Rules.KIND_NAME[Rules.Kind.CHROMIZING] == "Chromizing", "room 713 tray labels the chromizing")
@@ -35854,7 +36330,7 @@ func _check_window(main) -> void:
 	var alu_gap: float = alu_next.position.y - alu_first.position.y - alu_first.size.y
 	check(absf(alu_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % alu_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the ninety-first wing opens row 73 and leaves two seats")
-	check(73 * 10 - Rooms.all().size() == -462, "row 73 leaves two seats")
+	check(73 * 10 - Rooms.all().size() == -470, "row 73 leaves two seats")
 	check(main.testing_pickup(1, 5), "pickup returns the room 721 aluminizing")
 	check(main.testing_tray(Rules.Kind.ALUMINIZING) == 1, "room 721 tray holds one aluminizing")
 	check(Rules.KIND_NAME[Rules.Kind.ALUMINIZING] == "Aluminizing", "room 721 tray labels the aluminizing")
@@ -35895,7 +36371,7 @@ func _check_window(main) -> void:
 	var sil_gap: float = sil_next.position.y - sil_strip.position.y - sil_strip.size.y
 	check(absf(sil_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % sil_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the ninety-second wing fills row 73 and opens row 74")
-	check(74 * 10 - Rooms.all().size() == -452, "row 74 leaves four seats")
+	check(74 * 10 - Rooms.all().size() == -460, "row 74 leaves four seats")
 	check(main.testing_pickup(7, 1), "pickup returns the room 729 siliconizing")
 	check(main.testing_tray(Rules.Kind.SILICONIZING) == 1, "room 729 tray holds one siliconizing")
 	check(Rules.KIND_NAME[Rules.Kind.SILICONIZING] == "Siliconizing", "room 729 tray labels the siliconizing")
@@ -35920,7 +36396,7 @@ func _check_window(main) -> void:
 	var van_gap: float = van_next.position.y - van_strip.position.y - van_strip.size.y
 	check(absf(van_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % van_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the ninety-third wing fills row 74 and opens row 75")
-	check(75 * 10 - Rooms.all().size() == -442, "row 75 leaves six seats")
+	check(75 * 10 - Rooms.all().size() == -450, "row 75 leaves six seats")
 	check(main.testing_pickup(2, 5), "pickup returns the room 737 vanadizing")
 	check(main.testing_tray(Rules.Kind.VANADIZING) == 1, "room 737 tray holds one vanadizing")
 	check(Rules.KIND_NAME[Rules.Kind.VANADIZING] == "Vanadizing", "room 737 tray labels the vanadizing")
@@ -35945,7 +36421,7 @@ func _check_window(main) -> void:
 	var tit_gap: float = tit_next.position.y - tit_strip.position.y - tit_strip.size.y
 	check(absf(tit_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % tit_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the ninety-fourth wing fills row 75 and opens row 76")
-	check(76 * 10 - Rooms.all().size() == -432, "row 76 leaves eight seats")
+	check(76 * 10 - Rooms.all().size() == -440, "row 76 leaves eight seats")
 	check(main.testing_pickup(6, 0), "pickup returns the room 745 titanizing")
 	check(main.testing_tray(Rules.Kind.TITANIZING) == 1, "room 745 tray holds one titanizing")
 	check(Rules.KIND_NAME[Rules.Kind.TITANIZING] == "Titanizing", "room 745 tray labels the titanizing")
@@ -35970,7 +36446,7 @@ func _check_window(main) -> void:
 	var nio_gap: float = nio_next.position.y - nio_strip.position.y - nio_strip.size.y
 	check(absf(nio_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % nio_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the ninety-fifth wing fills row 76")
-	check(76 * 10 - Rooms.all().size() == -432, "row 76 leaves zero seats")
+	check(76 * 10 - Rooms.all().size() == -440, "row 76 leaves zero seats")
 	check(main.testing_pickup(1, 5), "pickup returns the room 753 niobizing")
 	check(main.testing_tray(Rules.Kind.NIOBIZING) == 1, "room 753 tray holds one niobizing")
 	check(Rules.KIND_NAME[Rules.Kind.NIOBIZING] == "Niobizing", "room 753 tray labels the niobizing")
@@ -35995,7 +36471,7 @@ func _check_window(main) -> void:
 	var sta_gap: float = sta_next.position.y - sta_strip.position.y - sta_strip.size.y
 	check(absf(sta_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % sta_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the ninety-sixth wing opens row 77")
-	check(77 * 10 - Rooms.all().size() == -422, "row 77 takes eight seats and leaves two")
+	check(77 * 10 - Rooms.all().size() == -430, "row 77 takes eight seats and leaves two")
 	check(main.testing_pickup(7, 1), "pickup returns the room 761 stannizing")
 	check(main.testing_tray(Rules.Kind.STANNIZING) == 1, "room 761 tray holds one stannizing")
 	check(Rules.KIND_NAME[Rules.Kind.STANNIZING] == "Stannizing", "room 761 tray labels the stannizing")
@@ -36020,7 +36496,7 @@ func _check_window(main) -> void:
 	var zir_gap: float = zir_next.position.y - zir_strip.position.y - zir_strip.size.y
 	check(absf(zir_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % zir_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the ninety-seventh wing opens row 78")
-	check(78 * 10 - Rooms.all().size() == -412, "row 78 takes six seats and leaves four")
+	check(78 * 10 - Rooms.all().size() == -420, "row 78 takes six seats and leaves four")
 	check(main.testing_pickup(2, 5), "pickup returns the room 769 zirconizing")
 	check(main.testing_tray(Rules.Kind.ZIRCONIZING) == 1, "room 769 tray holds one zirconizing")
 	check(Rules.KIND_NAME[Rules.Kind.ZIRCONIZING] == "Zirconizing", "room 769 tray labels the zirconizing")
@@ -36045,7 +36521,7 @@ func _check_window(main) -> void:
 	var man_gap: float = man_next.position.y - man_strip.position.y - man_strip.size.y
 	check(absf(man_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % man_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the ninety-eighth wing opens row 79")
-	check(79 * 10 - Rooms.all().size() == -402, "row 79 takes four seats and leaves six")
+	check(79 * 10 - Rooms.all().size() == -410, "row 79 takes four seats and leaves six")
 	check(main.testing_pickup(6, 0), "pickup returns the room 777 manganizing")
 	check(main.testing_tray(Rules.Kind.MANGANIZING) == 1, "room 777 tray holds one manganizing")
 	check(Rules.KIND_NAME[Rules.Kind.MANGANIZING] == "Manganizing", "room 777 tray labels the manganizing")
@@ -36070,7 +36546,7 @@ func _check_window(main) -> void:
 	var mol_gap: float = mol_next.position.y - mol_strip.position.y - mol_strip.size.y
 	check(absf(mol_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % mol_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the ninety-ninth wing opens row 80")
-	check(80 * 10 - Rooms.all().size() == -392, "row 80 takes two seats and leaves eight")
+	check(80 * 10 - Rooms.all().size() == -400, "row 80 takes two seats and leaves eight")
 	check(main.testing_pickup(1, 5), "pickup returns the room 785 molybdenizing")
 	check(main.testing_tray(Rules.Kind.MOLYBDENIZING) == 1, "room 785 tray holds one molybdenizing")
 	check(Rules.KIND_NAME[Rules.Kind.MOLYBDENIZING] == "Molybdenizing", "room 785 tray labels the molybdenizing")
@@ -36095,7 +36571,7 @@ func _check_window(main) -> void:
 	var pho_gap: float = pho_next.position.y - pho_strip.position.y - pho_strip.size.y
 	check(absf(pho_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % pho_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the hundredth wing fills row 80 and leaves row 81 closed")
-	check(80 * 10 - Rooms.all().size() == -392, "row 80 fills and leaves zero")
+	check(80 * 10 - Rooms.all().size() == -400, "row 80 fills and leaves zero")
 	check(main.testing_pickup(7, 1), "pickup returns the room 793 phosphatizing")
 	check(main.testing_tray(Rules.Kind.PHOSPHATIZING) == 1, "room 793 tray holds one phosphatizing")
 	check(Rules.KIND_NAME[Rules.Kind.PHOSPHATIZING] == "Phosphatizing", "room 793 tray labels the phosphatizing")
@@ -36120,7 +36596,7 @@ func _check_window(main) -> void:
 	var pla_gap: float = pla_next.position.y - pla_strip.position.y - pla_strip.size.y
 	check(absf(pla_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % pla_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the hundred-and-first wing opens row 81")
-	check(81 * 10 - Rooms.all().size() == -382, "row 81 takes eight seats and leaves two")
+	check(81 * 10 - Rooms.all().size() == -390, "row 81 takes eight seats and leaves two")
 	var pla_last: Rect2 = pla_lay.tabs[pla_lay.tabs.size() - 1]
 	check(absf(pla_last.position.y + pla_last.size.y - 500.0) < 0.01, "the last tab ends at 500 (%s)" % (pla_last.position.y + pla_last.size.y))
 	check(absf((pla_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px (%s)" % ((pla_lay.play as Rect2).size.y / 6.0))
@@ -36148,7 +36624,7 @@ func _check_window(main) -> void:
 	var pal_gap: float = pal_next.position.y - pal_strip.position.y - pal_strip.size.y
 	check(absf(pal_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % pal_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the hundred-and-second wing fills row 81 and opens row 82")
-	check(82 * 10 - Rooms.all().size() == -372, "row 82 takes six seats and leaves four")
+	check(82 * 10 - Rooms.all().size() == -380, "row 82 takes six seats and leaves four")
 	var pal_last: Rect2 = pal_lay.tabs[pal_lay.tabs.size() - 1]
 	check(absf(pal_last.position.y + pal_last.size.y - 500.0) < 0.01, "the last tab ends at 500 beside the palladizing (%s)" % (pal_last.position.y + pal_last.size.y))
 	check(absf((pal_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px beside the palladizing (%s)" % ((pal_lay.play as Rect2).size.y / 6.0))
@@ -36176,7 +36652,7 @@ func _check_window(main) -> void:
 	var cob_gap: float = cob_next.position.y - cob_strip.position.y - cob_strip.size.y
 	check(absf(cob_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % cob_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the hundred-and-third wing fills row 82 and opens row 83")
-	check(83 * 10 - Rooms.all().size() == -362, "row 83 takes four seats and leaves six")
+	check(83 * 10 - Rooms.all().size() == -370, "row 83 takes four seats and leaves six")
 	var cob_last: Rect2 = cob_lay.tabs[cob_lay.tabs.size() - 1]
 	check(absf(cob_last.position.y + cob_last.size.y - 500.0) < 0.01, "the last tab ends at 500 beside the cobaltizing (%s)" % (cob_last.position.y + cob_last.size.y))
 	check(absf((cob_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px beside the cobaltizing (%s)" % ((cob_lay.play as Rect2).size.y / 6.0))
@@ -36204,7 +36680,7 @@ func _check_window(main) -> void:
 	var boro_gap: float = boro_next.position.y - boro_strip.position.y - boro_strip.size.y
 	check(absf(boro_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % boro_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the hundred-and-fourth wing fills row 83 and opens row 84")
-	check(84 * 10 - Rooms.all().size() == -352, "row 84 takes two seats and leaves eight")
+	check(84 * 10 - Rooms.all().size() == -360, "row 84 takes two seats and leaves eight")
 	var boro_last: Rect2 = boro_lay.tabs[boro_lay.tabs.size() - 1]
 	check(absf(boro_last.position.y + boro_last.size.y - 500.0) < 0.01, "the last tab ends at 500 beside the boronizing (%s)" % (boro_last.position.y + boro_last.size.y))
 	check(absf((boro_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px beside the boronizing (%s)" % ((boro_lay.play as Rect2).size.y / 6.0))
@@ -36232,7 +36708,7 @@ func _check_window(main) -> void:
 	var tanta_gap: float = tanta_next.position.y - tanta_strip.position.y - tanta_strip.size.y
 	check(absf(tanta_gap - (-343.0 / 119.0)) < 0.01, "the row gap stays -147/91 (%s)" % tanta_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the hundred-and-fifth wing fills row 84")
-	check(84 * 10 - Rooms.all().size() == -352, "row 84 ends full and leaves zero")
+	check(84 * 10 - Rooms.all().size() == -360, "row 84 ends full and leaves zero")
 	var tanta_last: Rect2 = tanta_lay.tabs[tanta_lay.tabs.size() - 1]
 	check(absf(tanta_last.position.y + tanta_last.size.y - 500.0) < 0.01, "the last tab ends at 500 beside the tantalizing (%s)" % (tanta_last.position.y + tanta_last.size.y))
 	check(absf((tanta_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px beside the tantalizing (%s)" % ((tanta_lay.play as Rect2).size.y / 6.0))
@@ -36260,7 +36736,7 @@ func _check_window(main) -> void:
 	var bery_gap: float = bery_next.position.y - bery_strip.position.y - bery_strip.size.y
 	check(absf(bery_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % bery_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the hundred-and-sixth wing opens row 85")
-	check(85 * 10 - Rooms.all().size() == -342, "row 85 takes eight seats and leaves two")
+	check(85 * 10 - Rooms.all().size() == -350, "row 85 takes eight seats and leaves two")
 	var bery_last: Rect2 = bery_lay.tabs[bery_lay.tabs.size() - 1]
 	check(absf(bery_last.position.y + bery_last.size.y - 500.0) < 0.01, "the last tab ends at 500 beside the beryllizing (%s)" % (bery_last.position.y + bery_last.size.y))
 	check(absf((bery_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px beside the beryllizing (%s)" % ((bery_lay.play as Rect2).size.y / 6.0))
@@ -36288,7 +36764,7 @@ func _check_window(main) -> void:
 	var beryl_gap: float = beryl_next.position.y - beryl_strip.position.y - beryl_strip.size.y
 	check(absf(beryl_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % beryl_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the hundred-and-seventh wing opens row 86")
-	check(86 * 10 - Rooms.all().size() == -332, "row 86 takes six seats and leaves four")
+	check(86 * 10 - Rooms.all().size() == -340, "row 86 takes six seats and leaves four")
 	var beryl_last: Rect2 = beryl_lay.tabs[beryl_lay.tabs.size() - 1]
 	check(absf(beryl_last.position.y + beryl_last.size.y - 500.0) < 0.01, "the last tab ends at 500 beside the berylizing (%s)" % (beryl_last.position.y + beryl_last.size.y))
 	check(absf((beryl_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px beside the berylizing (%s)" % ((beryl_lay.play as Rect2).size.y / 6.0))
@@ -36316,7 +36792,7 @@ func _check_window(main) -> void:
 	var irid_gap: float = irid_next.position.y - irid_strip.position.y - irid_strip.size.y
 	check(absf(irid_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % irid_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the hundred-and-eighth wing opens row 87")
-	check(87 * 10 - Rooms.all().size() == -322, "row 87 takes four seats and leaves six")
+	check(87 * 10 - Rooms.all().size() == -330, "row 87 takes four seats and leaves six")
 	var irid_last: Rect2 = irid_lay.tabs[irid_lay.tabs.size() - 1]
 	check(absf(irid_last.position.y + irid_last.size.y - 500.0) < 0.01, "the last tab ends at 500 beside the iridizing (%s)" % (irid_last.position.y + irid_last.size.y))
 	check(absf((irid_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px beside the iridizing (%s)" % ((irid_lay.play as Rect2).size.y / 6.0))
@@ -36344,7 +36820,7 @@ func _check_window(main) -> void:
 	var park_gap: float = park_next.position.y - park_strip.position.y - park_strip.size.y
 	check(absf(park_gap - (-343.0 / 119.0)) < 0.01, "the row gap is -147/91 (%s)" % park_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the hundred-and-ninth wing opens row 88")
-	check(88 * 10 - Rooms.all().size() == -312, "row 88 takes two seats and leaves eight")
+	check(88 * 10 - Rooms.all().size() == -320, "row 88 takes two seats and leaves eight")
 	var park_last: Rect2 = park_lay.tabs[park_lay.tabs.size() - 1]
 	check(absf(park_last.position.y + park_last.size.y - 500.0) < 0.01, "the last tab ends at 500 beside the parkerizing (%s)" % (park_last.position.y + park_last.size.y))
 	check(absf((park_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px beside the parkerizing (%s)" % ((park_lay.play as Rect2).size.y / 6.0))
@@ -36372,7 +36848,7 @@ func _check_window(main) -> void:
 	var galv_gap: float = galv_next.position.y - galv_strip.position.y - galv_strip.size.y
 	check(absf(galv_gap - (-343.0 / 119.0)) < 0.01, "the row gap stays -147/91 (%s)" % galv_gap)
 	check(ceili(float(Rooms.all().size()) / 10.0) == 120, "the hundred-and-tenth wing fills row 88")
-	check(88 * 10 - Rooms.all().size() == -312, "row 88 ends full and leaves zero")
+	check(88 * 10 - Rooms.all().size() == -320, "row 88 ends full and leaves zero")
 	var galv_last: Rect2 = galv_lay.tabs[galv_lay.tabs.size() - 1]
 	check(absf(galv_last.position.y + galv_last.size.y - 500.0) < 0.01, "the last tab ends at 500 beside the galvanizing (%s)" % (galv_last.position.y + galv_last.size.y))
 	check(absf((galv_lay.play as Rect2).size.y / 6.0 - 15.0) < 0.01, "a six-row cell stays 15 px beside the galvanizing (%s)" % ((galv_lay.play as Rect2).size.y / 6.0))
@@ -36401,8 +36877,8 @@ func _check_window(main) -> void:
 	var sulph_tab: Rect2 = sulph_lay.tabs[880]
 	var sulph_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(sulph_rows == 120, "the hundred-and-twelfth wing opens row 90")
-	check(89 * 10 - Rooms.all().size() == -302, "row 89 takes eight seats and leaves two")
-	check(90 * 10 - Rooms.all().size() == -292, "row 90 takes six seats and leaves four")
+	check(89 * 10 - Rooms.all().size() == -310, "row 89 takes eight seats and leaves two")
+	check(90 * 10 - Rooms.all().size() == -300, "row 90 takes six seats and leaves four")
 	var sulph_last: Rect2 = sulph_lay.tabs[sulph_lay.tabs.size() - 1]
 	check(absf(sulph_last.position.y + sulph_last.size.y - 500.0) < 0.01, "the last sulphidizing tab stays at 500")
 	var sulph_cell: float = (sulph_lay.play as Rect2).size.y / 6.0
@@ -36426,7 +36902,7 @@ func _check_window(main) -> void:
 	var ruth_tab: Rect2 = ruth_lay.tabs[888]
 	var ruth_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(ruth_rows == 120, "row 90 is the open row")
-	check(90 * 10 - Rooms.all().size() == -292, "row 90 takes six seats and leaves four")
+	check(90 * 10 - Rooms.all().size() == -300, "row 90 takes six seats and leaves four")
 	var ruth_last: Rect2 = ruth_lay.tabs[ruth_lay.tabs.size() - 1]
 	check(absf(ruth_last.position.y + ruth_last.size.y - 500.0) < 0.01, "the last ruthenizing tab stays at 500")
 	var ruth_cell: float = (ruth_lay.play as Rect2).size.y / 6.0
@@ -36450,8 +36926,8 @@ func _check_window(main) -> void:
 	var anod_tab: Rect2 = anod_lay.tabs[896]
 	var anod_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(anod_rows == 120, "row 91 is the open row")
-	check(90 * 10 - Rooms.all().size() == -292, "row 90 ends full")
-	check(91 * 10 - Rooms.all().size() == -282, "row 91 takes four seats and leaves six")
+	check(90 * 10 - Rooms.all().size() == -300, "row 90 ends full")
+	check(91 * 10 - Rooms.all().size() == -290, "row 91 takes four seats and leaves six")
 	var anod_last: Rect2 = anod_lay.tabs[anod_lay.tabs.size() - 1]
 	check(absf(anod_last.position.y + anod_last.size.y - 500.0) < 0.01, "the last anodizing tab stays at 500")
 	var anod_cell: float = (anod_lay.play as Rect2).size.y / 6.0
@@ -36475,8 +36951,8 @@ func _check_window(main) -> void:
 	var oxid_tab: Rect2 = oxid_lay.tabs[904]
 	var oxid_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(oxid_rows == 120, "row 92 is the open row")
-	check(91 * 10 - Rooms.all().size() == -282, "row 91 ends full")
-	check(92 * 10 - Rooms.all().size() == -272, "row 92 takes two seats and leaves eight")
+	check(91 * 10 - Rooms.all().size() == -290, "row 91 ends full")
+	check(92 * 10 - Rooms.all().size() == -280, "row 92 takes two seats and leaves eight")
 	var oxid_last: Rect2 = oxid_lay.tabs[oxid_lay.tabs.size() - 1]
 	check(absf(oxid_last.position.y + oxid_last.size.y - 500.0) < 0.01, "the last oxidizing tab stays at 500")
 	var oxid_cell: float = (oxid_lay.play as Rect2).size.y / 6.0
@@ -36500,7 +36976,7 @@ func _check_window(main) -> void:
 	var graph_tab: Rect2 = graph_lay.tabs[912]
 	var graph_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(graph_rows == 120, "row 92 ends full and row 93 stays closed")
-	check(92 * 10 - Rooms.all().size() == -272, "row 92 ends full")
+	check(92 * 10 - Rooms.all().size() == -280, "row 92 ends full")
 	var graph_last: Rect2 = graph_lay.tabs[graph_lay.tabs.size() - 1]
 	check(absf(graph_last.position.y + graph_last.size.y - 500.0) < 0.01, "the last graphitizing tab stays at 500")
 	var graph_cell: float = (graph_lay.play as Rect2).size.y / 6.0
@@ -36524,8 +37000,8 @@ func _check_window(main) -> void:
 	var austen_tab: Rect2 = austen_lay.tabs[920]
 	var austen_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(austen_rows == 120, "row 93 is the open row")
-	check(92 * 10 - Rooms.all().size() == -272, "row 92 ends full")
-	check(93 * 10 - Rooms.all().size() == -262, "row 93 takes eight seats and leaves two")
+	check(92 * 10 - Rooms.all().size() == -280, "row 92 ends full")
+	check(93 * 10 - Rooms.all().size() == -270, "row 93 takes eight seats and leaves two")
 	var austen_last: Rect2 = austen_lay.tabs[austen_lay.tabs.size() - 1]
 	check(absf(austen_last.position.y + austen_last.size.y - 500.0) < 0.01, "the last austenitizing tab stays at 500")
 	var austen_cell: float = (austen_lay.play as Rect2).size.y / 6.0
@@ -36549,8 +37025,8 @@ func _check_window(main) -> void:
 	var homo_tab: Rect2 = homo_lay.tabs[928]
 	var homo_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(homo_rows == 120, "row 94 is the open row")
-	check(93 * 10 - Rooms.all().size() == -262, "row 93 ends full")
-	check(94 * 10 - Rooms.all().size() == -252, "row 94 takes six seats and leaves four")
+	check(93 * 10 - Rooms.all().size() == -270, "row 93 ends full")
+	check(94 * 10 - Rooms.all().size() == -260, "row 94 takes six seats and leaves four")
 	var homo_last: Rect2 = homo_lay.tabs[homo_lay.tabs.size() - 1]
 	check(absf(homo_last.position.y + homo_last.size.y - 500.0) < 0.01, "the last homogenizing tab stays at 500")
 	var homo_cell: float = (homo_lay.play as Rect2).size.y / 6.0
@@ -36574,8 +37050,8 @@ func _check_window(main) -> void:
 	var cadm_tab: Rect2 = cadm_lay.tabs[936]
 	var cadm_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(cadm_rows == 120, "row 95 is the open row")
-	check(94 * 10 - Rooms.all().size() == -252, "row 94 ends full")
-	check(95 * 10 - Rooms.all().size() == -242, "row 95 takes four seats and leaves six")
+	check(94 * 10 - Rooms.all().size() == -260, "row 94 ends full")
+	check(95 * 10 - Rooms.all().size() == -250, "row 95 takes four seats and leaves six")
 	var cadm_last: Rect2 = cadm_lay.tabs[cadm_lay.tabs.size() - 1]
 	check(absf(cadm_last.position.y + cadm_last.size.y - 500.0) < 0.01, "the last cadmizing tab stays at 500")
 	var cadm_cell: float = (cadm_lay.play as Rect2).size.y / 6.0
@@ -36599,8 +37075,8 @@ func _check_window(main) -> void:
 	var sel_tab: Rect2 = sel_lay.tabs[944]
 	var sel_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(sel_rows == 120, "row 96 is the open row")
-	check(95 * 10 - Rooms.all().size() == -242, "row 95 ends full")
-	check(96 * 10 - Rooms.all().size() == -232, "row 96 takes two seats and leaves eight")
+	check(95 * 10 - Rooms.all().size() == -250, "row 95 ends full")
+	check(96 * 10 - Rooms.all().size() == -240, "row 96 takes two seats and leaves eight")
 	var sel_last: Rect2 = sel_lay.tabs[sel_lay.tabs.size() - 1]
 	check(absf(sel_last.position.y + sel_last.size.y - 500.0) < 0.01, "the last selenizing tab stays at 500")
 	var sel_cell: float = (sel_lay.play as Rect2).size.y / 6.0
@@ -36624,8 +37100,8 @@ func _check_window(main) -> void:
 	var tell_tab: Rect2 = tell_lay.tabs[952]
 	var tell_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(tell_rows == 120, "row 96 stays the last row")
-	check(96 * 10 - Rooms.all().size() == -232, "row 96 ends full")
-	check(97 * 10 - Rooms.all().size() == -222, "row 97 stays closed")
+	check(96 * 10 - Rooms.all().size() == -240, "row 96 ends full")
+	check(97 * 10 - Rooms.all().size() == -230, "row 97 stays closed")
 	var tell_last: Rect2 = tell_lay.tabs[tell_lay.tabs.size() - 1]
 	check(absf(tell_last.position.y + tell_last.size.y - 500.0) < 0.01, "the last tellurizing tab stays at 500")
 	var tell_cell: float = (tell_lay.play as Rect2).size.y / 6.0
@@ -36649,9 +37125,9 @@ func _check_window(main) -> void:
 	var arg_tab: Rect2 = arg_lay.tabs[960]
 	var arg_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(arg_rows == 120, "row 97 is the open row")
-	check(96 * 10 - Rooms.all().size() == -232, "row 96 ends full")
-	check(97 * 10 - Rooms.all().size() == -222, "row 97 takes eight seats and leaves two")
-	check(98 * 10 - Rooms.all().size() == -212, "row 98 stays closed")
+	check(96 * 10 - Rooms.all().size() == -240, "row 96 ends full")
+	check(97 * 10 - Rooms.all().size() == -230, "row 97 takes eight seats and leaves two")
+	check(98 * 10 - Rooms.all().size() == -220, "row 98 stays closed")
 	var arg_last: Rect2 = arg_lay.tabs[arg_lay.tabs.size() - 1]
 	check(absf(arg_last.position.y + arg_last.size.y - 500.0) < 0.01, "the last argentizing tab stays at 500")
 	var arg_cell: float = (arg_lay.play as Rect2).size.y / 6.0
@@ -36675,9 +37151,9 @@ func _check_window(main) -> void:
 	var aur_tab: Rect2 = aur_lay.tabs[968]
 	var aur_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(aur_rows == 120, "row 98 is the open row")
-	check(97 * 10 - Rooms.all().size() == -222, "row 97 ends full")
-	check(98 * 10 - Rooms.all().size() == -212, "row 98 takes six seats and leaves four")
-	check(99 * 10 - Rooms.all().size() == -202, "row 99 stays closed")
+	check(97 * 10 - Rooms.all().size() == -230, "row 97 ends full")
+	check(98 * 10 - Rooms.all().size() == -220, "row 98 takes six seats and leaves four")
+	check(99 * 10 - Rooms.all().size() == -210, "row 99 stays closed")
 	var aur_last: Rect2 = aur_lay.tabs[aur_lay.tabs.size() - 1]
 	check(absf(aur_last.position.y + aur_last.size.y - 500.0) < 0.01, "the last aurizing tab stays at 500")
 	var aur_cell: float = (aur_lay.play as Rect2).size.y / 6.0
@@ -36701,9 +37177,9 @@ func _check_window(main) -> void:
 	var nick_tab: Rect2 = nick_lay.tabs[976]
 	var nick_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(nick_rows == 120, "row 99 is the open row")
-	check(98 * 10 - Rooms.all().size() == -212, "row 98 ends full")
-	check(99 * 10 - Rooms.all().size() == -202, "row 99 takes four seats and leaves six")
-	check(100 * 10 - Rooms.all().size() == -192, "row 100 stays closed")
+	check(98 * 10 - Rooms.all().size() == -220, "row 98 ends full")
+	check(99 * 10 - Rooms.all().size() == -210, "row 99 takes four seats and leaves six")
+	check(100 * 10 - Rooms.all().size() == -200, "row 100 stays closed")
 	var nick_last: Rect2 = nick_lay.tabs[nick_lay.tabs.size() - 1]
 	check(absf(nick_last.position.y + nick_last.size.y - 500.0) < 0.01, "the last nickelizing tab stays at 500")
 	var nick_cell: float = (nick_lay.play as Rect2).size.y / 6.0
@@ -36727,9 +37203,9 @@ func _check_window(main) -> void:
 	var colu_tab: Rect2 = colu_lay.tabs[984]
 	var colu_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(colu_rows == 120, "row 100 is the open row")
-	check(99 * 10 - Rooms.all().size() == -202, "row 99 ends full")
-	check(100 * 10 - Rooms.all().size() == -192, "row 100 takes two seats and leaves eight")
-	check(101 * 10 - Rooms.all().size() == -182, "row 101 stays closed")
+	check(99 * 10 - Rooms.all().size() == -210, "row 99 ends full")
+	check(100 * 10 - Rooms.all().size() == -200, "row 100 takes two seats and leaves eight")
+	check(101 * 10 - Rooms.all().size() == -190, "row 101 stays closed")
 	var colu_last: Rect2 = colu_lay.tabs[colu_lay.tabs.size() - 1]
 	check(absf(colu_last.position.y + colu_last.size.y - 500.0) < 0.01, "the last columbizing tab stays at 500")
 	var colu_cell: float = (colu_lay.play as Rect2).size.y / 6.0
@@ -36753,9 +37229,9 @@ func _check_window(main) -> void:
 	var haf_tab: Rect2 = haf_lay.tabs[992]
 	var haf_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(haf_rows == 120, "row 100 is the last open row")
-	check(99 * 10 - Rooms.all().size() == -202, "row 99 stays full")
-	check(100 * 10 - Rooms.all().size() == -192, "row 100 ends full")
-	check(101 * 10 - Rooms.all().size() == -182, "row 101 stays closed")
+	check(99 * 10 - Rooms.all().size() == -210, "row 99 stays full")
+	check(100 * 10 - Rooms.all().size() == -200, "row 100 ends full")
+	check(101 * 10 - Rooms.all().size() == -190, "row 101 stays closed")
 	var haf_last: Rect2 = haf_lay.tabs[haf_lay.tabs.size() - 1]
 	check(absf(haf_last.position.y + haf_last.size.y - 500.0) < 0.01, "the last hafnizing tab stays at 500")
 	var haf_cell: float = (haf_lay.play as Rect2).size.y / 6.0
@@ -36779,9 +37255,9 @@ func _check_window(main) -> void:
 	var rhe_tab: Rect2 = rhe_lay.tabs[1000]
 	var rhe_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(rhe_rows == 120, "row 101 is the last open row")
-	check(100 * 10 - Rooms.all().size() == -192, "row 100 stays full")
-	check(101 * 10 - Rooms.all().size() == -182, "row 101 takes eight seats and leaves two")
-	check(102 * 10 - Rooms.all().size() == -172, "row 102 stays closed")
+	check(100 * 10 - Rooms.all().size() == -200, "row 100 stays full")
+	check(101 * 10 - Rooms.all().size() == -190, "row 101 takes eight seats and leaves two")
+	check(102 * 10 - Rooms.all().size() == -180, "row 102 stays closed")
 	var rhe_last: Rect2 = rhe_lay.tabs[rhe_lay.tabs.size() - 1]
 	check(absf(rhe_last.position.y + rhe_last.size.y - 500.0) < 0.01, "the last rhenizing tab stays at 500")
 	var rhe_cell: float = (rhe_lay.play as Rect2).size.y / 6.0
@@ -36807,11 +37283,11 @@ func _check_window(main) -> void:
 	var ind_tab: Rect2 = ind_lay.tabs[1008]
 	var ind_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(ind_rows == 120, "row 102 is the last open row")
-	check(Rooms.all().size() == 1192, "indiumizing brings the route to 1016 rooms")
-	check(100 * 10 - Rooms.all().size() == -192, "row 100 stays full")
-	check(101 * 10 - Rooms.all().size() == -182, "row 101 is full")
-	check(102 * 10 - Rooms.all().size() == -172, "row 102 takes six seats and leaves four")
-	check(103 * 10 - Rooms.all().size() == -162, "row 103 stays closed")
+	check(Rooms.all().size() == 1200, "indiumizing brings the route to 1016 rooms")
+	check(100 * 10 - Rooms.all().size() == -200, "row 100 stays full")
+	check(101 * 10 - Rooms.all().size() == -190, "row 101 is full")
+	check(102 * 10 - Rooms.all().size() == -180, "row 102 takes six seats and leaves four")
+	check(103 * 10 - Rooms.all().size() == -170, "row 103 stays closed")
 	var ind_last: Rect2 = ind_lay.tabs[ind_lay.tabs.size() - 1]
 	check(absf(ind_last.position.y + ind_last.size.y - 500.0) < 0.01, "the last indiumizing tab stays at 500")
 	var ind_cell: float = (ind_lay.play as Rect2).size.y / 6.0
@@ -36839,12 +37315,12 @@ func _check_window(main) -> void:
 	var amo_tab: Rect2 = amo_lay.tabs[1016]
 	var amo_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(amo_rows == 120, "row 103 is the last open row")
-	check(Rooms.all().size() == 1192, "antimonizing brings the route to 1024 rooms")
-	check(100 * 10 - Rooms.all().size() == -192, "row 100 stays full")
-	check(101 * 10 - Rooms.all().size() == -182, "row 101 is full")
-	check(102 * 10 - Rooms.all().size() == -172, "row 102 is full")
-	check(103 * 10 - Rooms.all().size() == -162, "row 103 takes four seats and leaves six")
-	check(104 * 10 - Rooms.all().size() == -152, "row 104 stays closed")
+	check(Rooms.all().size() == 1200, "antimonizing brings the route to 1024 rooms")
+	check(100 * 10 - Rooms.all().size() == -200, "row 100 stays full")
+	check(101 * 10 - Rooms.all().size() == -190, "row 101 is full")
+	check(102 * 10 - Rooms.all().size() == -180, "row 102 is full")
+	check(103 * 10 - Rooms.all().size() == -170, "row 103 takes four seats and leaves six")
+	check(104 * 10 - Rooms.all().size() == -160, "row 104 stays closed")
 	var amo_last: Rect2 = amo_lay.tabs[amo_lay.tabs.size() - 1]
 	check(absf(amo_last.position.y + amo_last.size.y - 500.0) < 0.01, "the last antimonizing tab stays at 500")
 	var amo_cell: float = (amo_lay.play as Rect2).size.y / 6.0
@@ -36872,13 +37348,13 @@ func _check_window(main) -> void:
 	var bmu_tab: Rect2 = bmu_lay.tabs[1024]
 	var bmu_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(bmu_rows == 120, "row 104 is the last open row")
-	check(Rooms.all().size() == 1192, "bismuthizing brings the route to 1032 rooms")
-	check(100 * 10 - Rooms.all().size() == -192, "row 100 stays full")
-	check(101 * 10 - Rooms.all().size() == -182, "row 101 is full")
-	check(102 * 10 - Rooms.all().size() == -172, "row 102 is full")
-	check(103 * 10 - Rooms.all().size() == -162, "row 103 is full")
-	check(104 * 10 - Rooms.all().size() == -152, "row 104 takes two seats and leaves eight")
-	check(105 * 10 - Rooms.all().size() == -142, "row 105 stays closed")
+	check(Rooms.all().size() == 1200, "bismuthizing brings the route to 1032 rooms")
+	check(100 * 10 - Rooms.all().size() == -200, "row 100 stays full")
+	check(101 * 10 - Rooms.all().size() == -190, "row 101 is full")
+	check(102 * 10 - Rooms.all().size() == -180, "row 102 is full")
+	check(103 * 10 - Rooms.all().size() == -170, "row 103 is full")
+	check(104 * 10 - Rooms.all().size() == -160, "row 104 takes two seats and leaves eight")
+	check(105 * 10 - Rooms.all().size() == -150, "row 105 stays closed")
 	var bmu_last: Rect2 = bmu_lay.tabs[bmu_lay.tabs.size() - 1]
 	check(absf(bmu_last.position.y + bmu_last.size.y - 500.0) < 0.01, "the last bismuthizing tab stays at 500")
 	var bmu_cell: float = (bmu_lay.play as Rect2).size.y / 6.0
@@ -36906,13 +37382,13 @@ func _check_window(main) -> void:
 	var wlf_tab: Rect2 = wlf_lay.tabs[1032]
 	var wlf_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(wlf_rows == 120, "row 104 is the last open row")
-	check(Rooms.all().size() == 1192, "wolframizing brings the route to 1040 rooms")
-	check(100 * 10 - Rooms.all().size() == -192, "row 100 stays full")
-	check(101 * 10 - Rooms.all().size() == -182, "row 101 is full")
-	check(102 * 10 - Rooms.all().size() == -172, "row 102 is full")
-	check(103 * 10 - Rooms.all().size() == -162, "row 103 is full")
-	check(104 * 10 - Rooms.all().size() == -152, "row 104 is full")
-	check(105 * 10 - Rooms.all().size() == -142, "row 105 stays closed")
+	check(Rooms.all().size() == 1200, "wolframizing brings the route to 1040 rooms")
+	check(100 * 10 - Rooms.all().size() == -200, "row 100 stays full")
+	check(101 * 10 - Rooms.all().size() == -190, "row 101 is full")
+	check(102 * 10 - Rooms.all().size() == -180, "row 102 is full")
+	check(103 * 10 - Rooms.all().size() == -170, "row 103 is full")
+	check(104 * 10 - Rooms.all().size() == -160, "row 104 is full")
+	check(105 * 10 - Rooms.all().size() == -150, "row 105 stays closed")
 	var wlf_last: Rect2 = wlf_lay.tabs[wlf_lay.tabs.size() - 1]
 	check(absf(wlf_last.position.y + wlf_last.size.y - 500.0) < 0.01, "the last wolframizing tab stays at 500")
 	var wlf_cell: float = (wlf_lay.play as Rect2).size.y / 6.0
@@ -36940,10 +37416,10 @@ func _check_window(main) -> void:
 	var tng_tab: Rect2 = tng_lay.tabs[1040]
 	var tng_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(tng_rows == 120, "row 105 is the last open row")
-	check(Rooms.all().size() == 1192, "tungstenizing brings the route to 1048 rooms")
-	check(104 * 10 - Rooms.all().size() == -152, "row 104 stays full")
-	check(105 * 10 - Rooms.all().size() == -142, "row 105 takes eight seats and leaves two")
-	check(106 * 10 - Rooms.all().size() == -132, "row 106 stays closed")
+	check(Rooms.all().size() == 1200, "tungstenizing brings the route to 1048 rooms")
+	check(104 * 10 - Rooms.all().size() == -160, "row 104 stays full")
+	check(105 * 10 - Rooms.all().size() == -150, "row 105 takes eight seats and leaves two")
+	check(106 * 10 - Rooms.all().size() == -140, "row 106 stays closed")
 	var tng_last: Rect2 = tng_lay.tabs[tng_lay.tabs.size() - 1]
 	check(absf(tng_last.position.y + tng_last.size.y - 500.0) < 0.01, "the last tungstenizing tab stays at 500")
 	var tng_cell: float = (tng_lay.play as Rect2).size.y / 6.0
@@ -36971,10 +37447,10 @@ func _check_window(main) -> void:
 	var ger_tab: Rect2 = ger_lay.tabs[1048]
 	var ger_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(ger_rows == 120, "row 106 is the last open row")
-	check(Rooms.all().size() == 1192, "germanizing brings the route to 1056 rooms")
-	check(105 * 10 - Rooms.all().size() == -142, "row 105 ends full")
-	check(106 * 10 - Rooms.all().size() == -132, "row 106 takes six seats and leaves four")
-	check(107 * 10 - Rooms.all().size() == -122, "row 107 stays closed")
+	check(Rooms.all().size() == 1200, "germanizing brings the route to 1056 rooms")
+	check(105 * 10 - Rooms.all().size() == -150, "row 105 ends full")
+	check(106 * 10 - Rooms.all().size() == -140, "row 106 takes six seats and leaves four")
+	check(107 * 10 - Rooms.all().size() == -130, "row 107 stays closed")
 	var ger_last: Rect2 = ger_lay.tabs[ger_lay.tabs.size() - 1]
 	check(absf(ger_last.position.y + ger_last.size.y - 500.0) < 0.01, "the last germanizing tab stays at 500")
 	var ger_cell: float = (ger_lay.play as Rect2).size.y / 6.0
@@ -37002,10 +37478,10 @@ func _check_window(main) -> void:
 	var rho_tab: Rect2 = rho_lay.tabs[1056]
 	var rho_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(rho_rows == 120, "row 107 is the last open row")
-	check(Rooms.all().size() == 1192, "rhodizing brings the route to 1064 rooms")
-	check(106 * 10 - Rooms.all().size() == -132, "row 106 ends full")
-	check(107 * 10 - Rooms.all().size() == -122, "row 107 takes four seats and leaves six")
-	check(108 * 10 - Rooms.all().size() == -112, "row 108 stays closed")
+	check(Rooms.all().size() == 1200, "rhodizing brings the route to 1064 rooms")
+	check(106 * 10 - Rooms.all().size() == -140, "row 106 ends full")
+	check(107 * 10 - Rooms.all().size() == -130, "row 107 takes four seats and leaves six")
+	check(108 * 10 - Rooms.all().size() == -120, "row 108 stays closed")
 	var rho_last: Rect2 = rho_lay.tabs[rho_lay.tabs.size() - 1]
 	check(absf(rho_last.position.y + rho_last.size.y - 500.0) < 0.01, "the last rhodizing tab stays at 500")
 	var rho_cell: float = (rho_lay.play as Rect2).size.y / 6.0
@@ -37033,10 +37509,10 @@ func _check_window(main) -> void:
 	var osm_tab: Rect2 = osm_lay.tabs[1064]
 	var osm_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(osm_rows == 120, "row 108 is the last open row")
-	check(Rooms.all().size() == 1192, "osmizing brings the route to 1072 rooms")
-	check(107 * 10 - Rooms.all().size() == -122, "row 107 ends full")
-	check(108 * 10 - Rooms.all().size() == -112, "row 108 takes two seats and leaves eight")
-	check(109 * 10 - Rooms.all().size() == -102, "row 109 stays closed")
+	check(Rooms.all().size() == 1200, "osmizing brings the route to 1072 rooms")
+	check(107 * 10 - Rooms.all().size() == -130, "row 107 ends full")
+	check(108 * 10 - Rooms.all().size() == -120, "row 108 takes two seats and leaves eight")
+	check(109 * 10 - Rooms.all().size() == -110, "row 109 stays closed")
 	var osm_last: Rect2 = osm_lay.tabs[osm_lay.tabs.size() - 1]
 	check(absf(osm_last.position.y + osm_last.size.y - 500.0) < 0.01, "the last osmizing tab stays at 500")
 	var osm_cell: float = (osm_lay.play as Rect2).size.y / 6.0
@@ -37064,9 +37540,9 @@ func _check_window(main) -> void:
 	var tha_tab: Rect2 = tha_lay.tabs[1072]
 	var tha_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(tha_rows == 120, "row 108 stays the last open row")
-	check(Rooms.all().size() == 1192, "thallizing brings the route to 1080 rooms")
-	check(108 * 10 - Rooms.all().size() == -112, "row 108 ends full")
-	check(109 * 10 - Rooms.all().size() == -102, "row 109 stays closed")
+	check(Rooms.all().size() == 1200, "thallizing brings the route to 1080 rooms")
+	check(108 * 10 - Rooms.all().size() == -120, "row 108 ends full")
+	check(109 * 10 - Rooms.all().size() == -110, "row 109 stays closed")
 	var tha_last: Rect2 = tha_lay.tabs[tha_lay.tabs.size() - 1]
 	check(absf(tha_last.position.y + tha_last.size.y - 500.0) < 0.01, "the last thallizing tab stays at 500")
 	var tha_cell: float = (tha_lay.play as Rect2).size.y / 6.0
@@ -37093,10 +37569,10 @@ func _check_window(main) -> void:
 	var ytt_tab: Rect2 = ytt_lay.tabs[1080]
 	var ytt_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(ytt_rows == 120, "row 109 is the last open row")
-	check(Rooms.all().size() == 1192, "yttrizing brings the route to 1088 rooms")
-	check(108 * 10 - Rooms.all().size() == -112, "row 108 stays full")
-	check(109 * 10 - Rooms.all().size() == -102, "row 109 takes eight seats and leaves two")
-	check(110 * 10 - Rooms.all().size() == -92, "row 110 stays closed")
+	check(Rooms.all().size() == 1200, "yttrizing brings the route to 1088 rooms")
+	check(108 * 10 - Rooms.all().size() == -120, "row 108 stays full")
+	check(109 * 10 - Rooms.all().size() == -110, "row 109 takes eight seats and leaves two")
+	check(110 * 10 - Rooms.all().size() == -100, "row 110 stays closed")
 	var ytt_last: Rect2 = ytt_lay.tabs[ytt_lay.tabs.size() - 1]
 	check(absf(ytt_last.position.y + ytt_last.size.y - 500.0) < 0.01, "the last yttrizing tab stays at 500")
 	var ytt_cell: float = (ytt_lay.play as Rect2).size.y / 6.0
@@ -37123,10 +37599,10 @@ func _check_window(main) -> void:
 	var sca_tab: Rect2 = sca_lay.tabs[1088]
 	var sca_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(sca_rows == 120, "row 110 is the last open row")
-	check(Rooms.all().size() == 1192, "scandizing brings the route to 1096 rooms")
-	check(109 * 10 - Rooms.all().size() == -102, "row 109 ends full")
-	check(110 * 10 - Rooms.all().size() == -92, "row 110 takes six seats and leaves four")
-	check(111 * 10 - Rooms.all().size() == -82, "row 111 stays closed")
+	check(Rooms.all().size() == 1200, "scandizing brings the route to 1096 rooms")
+	check(109 * 10 - Rooms.all().size() == -110, "row 109 ends full")
+	check(110 * 10 - Rooms.all().size() == -100, "row 110 takes six seats and leaves four")
+	check(111 * 10 - Rooms.all().size() == -90, "row 111 stays closed")
 	var sca_last: Rect2 = sca_lay.tabs[sca_lay.tabs.size() - 1]
 	check(absf(sca_last.position.y + sca_last.size.y - 500.0) < 0.01, "the last scandizing tab stays at 500")
 	var sca_cell: float = (sca_lay.play as Rect2).size.y / 6.0
@@ -37153,10 +37629,10 @@ func _check_window(main) -> void:
 	var tec_tab: Rect2 = tec_lay.tabs[1096]
 	var tec_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(tec_rows == 120, "row 111 is the last open row")
-	check(Rooms.all().size() == 1192, "technetizing brings the route to 1104 rooms")
-	check(110 * 10 - Rooms.all().size() == -92, "row 110 ends full")
-	check(111 * 10 - Rooms.all().size() == -82, "row 111 takes four seats and leaves six")
-	check(112 * 10 - Rooms.all().size() == -72, "row 112 stays closed")
+	check(Rooms.all().size() == 1200, "technetizing brings the route to 1104 rooms")
+	check(110 * 10 - Rooms.all().size() == -100, "row 110 ends full")
+	check(111 * 10 - Rooms.all().size() == -90, "row 111 takes four seats and leaves six")
+	check(112 * 10 - Rooms.all().size() == -80, "row 112 stays closed")
 	var tec_last: Rect2 = tec_lay.tabs[tec_lay.tabs.size() - 1]
 	check(absf(tec_last.position.y + tec_last.size.y - 500.0) < 0.01, "the last technetizing tab stays at 500")
 	var tec_cell: float = (tec_lay.play as Rect2).size.y / 6.0
@@ -37183,10 +37659,10 @@ func _check_window(main) -> void:
 	var prm_tab: Rect2 = prm_lay.tabs[1104]
 	var prm_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(prm_rows == 120, "row 112 is the last open row")
-	check(Rooms.all().size() == 1192, "promethizing brings the route to 1112 rooms")
-	check(111 * 10 - Rooms.all().size() == -82, "row 111 ends full")
-	check(112 * 10 - Rooms.all().size() == -72, "row 112 takes two seats and leaves eight")
-	check(113 * 10 - Rooms.all().size() == -62, "row 113 stays closed")
+	check(Rooms.all().size() == 1200, "promethizing brings the route to 1112 rooms")
+	check(111 * 10 - Rooms.all().size() == -90, "row 111 ends full")
+	check(112 * 10 - Rooms.all().size() == -80, "row 112 takes two seats and leaves eight")
+	check(113 * 10 - Rooms.all().size() == -70, "row 113 stays closed")
 	var prm_last: Rect2 = prm_lay.tabs[prm_lay.tabs.size() - 1]
 	check(absf(prm_last.position.y + prm_last.size.y - 500.0) < 0.01, "the last promethizing tab stays at 500")
 	var prm_cell: float = (prm_lay.play as Rect2).size.y / 6.0
@@ -37213,9 +37689,9 @@ func _check_window(main) -> void:
 	var lnt_tab: Rect2 = lnt_lay.tabs[1112]
 	var lnt_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(lnt_rows == 120, "the row count stays 112")
-	check(Rooms.all().size() == 1192, "lanthanizing brings the route to 1120 rooms")
-	check(112 * 10 - Rooms.all().size() == -72, "row 112 ends full")
-	check(113 * 10 - Rooms.all().size() == -62, "row 113 stays closed")
+	check(Rooms.all().size() == 1200, "lanthanizing brings the route to 1120 rooms")
+	check(112 * 10 - Rooms.all().size() == -80, "row 112 ends full")
+	check(113 * 10 - Rooms.all().size() == -70, "row 113 stays closed")
 	var lnt_last: Rect2 = lnt_lay.tabs[lnt_lay.tabs.size() - 1]
 	check(absf(lnt_last.position.y + lnt_last.size.y - 500.0) < 0.01, "the last lanthanizing tab stays at 500")
 	var lnt_cell: float = (lnt_lay.play as Rect2).size.y / 6.0
@@ -37242,10 +37718,10 @@ func _check_window(main) -> void:
 	var cer_tab: Rect2 = cer_lay.tabs[1120]
 	var cer_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(cer_rows == 120, "the row count is 113")
-	check(Rooms.all().size() == 1192, "cerizing brings the route to 1128 rooms")
-	check(112 * 10 - Rooms.all().size() == -72, "row 112 ends full")
-	check(113 * 10 - Rooms.all().size() == -62, "row 113 holds eight and leaves two")
-	check(114 * 10 - Rooms.all().size() == -52, "row 114 stays closed")
+	check(Rooms.all().size() == 1200, "cerizing brings the route to 1128 rooms")
+	check(112 * 10 - Rooms.all().size() == -80, "row 112 ends full")
+	check(113 * 10 - Rooms.all().size() == -70, "row 113 holds eight and leaves two")
+	check(114 * 10 - Rooms.all().size() == -60, "row 114 stays closed")
 	var cer_last: Rect2 = cer_lay.tabs[cer_lay.tabs.size() - 1]
 	check(absf(cer_last.position.y + cer_last.size.y - 500.0) < 0.01, "the last cerizing tab stays at 500")
 	var cer_cell: float = (cer_lay.play as Rect2).size.y / 6.0
@@ -37272,10 +37748,10 @@ func _check_window(main) -> void:
 	var pra_tab: Rect2 = pra_lay.tabs[1128]
 	var pra_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(pra_rows == 120, "the row count is 114")
-	check(Rooms.all().size() == 1192, "praseodymizing brings the route to 1136 rooms")
-	check(113 * 10 - Rooms.all().size() == -62, "row 113 ends full")
-	check(114 * 10 - Rooms.all().size() == -52, "row 114 holds six and leaves four")
-	check(115 * 10 - Rooms.all().size() == -42, "row 115 stays closed")
+	check(Rooms.all().size() == 1200, "praseodymizing brings the route to 1136 rooms")
+	check(113 * 10 - Rooms.all().size() == -70, "row 113 ends full")
+	check(114 * 10 - Rooms.all().size() == -60, "row 114 holds six and leaves four")
+	check(115 * 10 - Rooms.all().size() == -50, "row 115 stays closed")
 	var pra_last: Rect2 = pra_lay.tabs[pra_lay.tabs.size() - 1]
 	check(absf(pra_last.position.y + pra_last.size.y - 500.0) < 0.01, "the last praseodymizing tab stays at 500")
 	var pra_cell: float = (pra_lay.play as Rect2).size.y / 6.0
@@ -37302,10 +37778,10 @@ func _check_window(main) -> void:
 	var neo_tab: Rect2 = neo_lay.tabs[1136]
 	var neo_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(neo_rows == 120, "the row count is 115")
-	check(Rooms.all().size() == 1192, "neodymizing brings the route to 1144 rooms")
-	check(114 * 10 - Rooms.all().size() == -52, "row 114 ends full")
-	check(115 * 10 - Rooms.all().size() == -42, "row 115 holds four and leaves six")
-	check(116 * 10 - Rooms.all().size() == -32, "row 116 stays closed")
+	check(Rooms.all().size() == 1200, "neodymizing brings the route to 1144 rooms")
+	check(114 * 10 - Rooms.all().size() == -60, "row 114 ends full")
+	check(115 * 10 - Rooms.all().size() == -50, "row 115 holds four and leaves six")
+	check(116 * 10 - Rooms.all().size() == -40, "row 116 stays closed")
 	var neo_last: Rect2 = neo_lay.tabs[neo_lay.tabs.size() - 1]
 	check(absf(neo_last.position.y + neo_last.size.y - 500.0) < 0.01, "the last neodymizing tab stays at 500")
 	var neo_cell: float = (neo_lay.play as Rect2).size.y / 6.0
@@ -37332,10 +37808,10 @@ func _check_window(main) -> void:
 	var sam_tab: Rect2 = sam_lay.tabs[1144]
 	var sam_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(sam_rows == 120, "the row count is 116")
-	check(Rooms.all().size() == 1192, "samarizing brings the route to 1152 rooms")
-	check(115 * 10 - Rooms.all().size() == -42, "row 115 ends full")
-	check(116 * 10 - Rooms.all().size() == -32, "row 116 holds two and leaves eight")
-	check(117 * 10 - Rooms.all().size() == -22, "row 117 stays closed")
+	check(Rooms.all().size() == 1200, "samarizing brings the route to 1152 rooms")
+	check(115 * 10 - Rooms.all().size() == -50, "row 115 ends full")
+	check(116 * 10 - Rooms.all().size() == -40, "row 116 holds two and leaves eight")
+	check(117 * 10 - Rooms.all().size() == -30, "row 117 stays closed")
 	var sam_last: Rect2 = sam_lay.tabs[sam_lay.tabs.size() - 1]
 	check(absf(sam_last.position.y + sam_last.size.y - 500.0) < 0.01, "the last samarizing tab stays at 500")
 	var sam_cell: float = (sam_lay.play as Rect2).size.y / 6.0
@@ -37362,9 +37838,9 @@ func _check_window(main) -> void:
 	var eur_tab: Rect2 = eur_lay.tabs[1152]
 	var eur_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(eur_rows == 120, "the row count is 116")
-	check(Rooms.all().size() == 1192, "europizing brings the route to 1160 rooms")
-	check(116 * 10 - Rooms.all().size() == -32, "row 116 ends full")
-	check(117 * 10 - Rooms.all().size() == -22, "row 117 stays closed")
+	check(Rooms.all().size() == 1200, "europizing brings the route to 1160 rooms")
+	check(116 * 10 - Rooms.all().size() == -40, "row 116 ends full")
+	check(117 * 10 - Rooms.all().size() == -30, "row 117 stays closed")
 	var eur_last: Rect2 = eur_lay.tabs[eur_lay.tabs.size() - 1]
 	check(absf(eur_last.position.y + eur_last.size.y - 500.0) < 0.01, "the last europizing tab stays at 500")
 	var eur_cell: float = (eur_lay.play as Rect2).size.y / 6.0
@@ -37391,10 +37867,10 @@ func _check_window(main) -> void:
 	var gad_tab: Rect2 = gad_lay.tabs[1160]
 	var gad_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(gad_rows == 120, "the row count is 117")
-	check(Rooms.all().size() == 1192, "gadolinizing brings the route to 1168 rooms")
-	check(116 * 10 - Rooms.all().size() == -32, "row 116 ends full")
-	check(117 * 10 - Rooms.all().size() == -22, "row 117 holds eight and leaves two")
-	check(118 * 10 - Rooms.all().size() == -12, "row 118 stays closed")
+	check(Rooms.all().size() == 1200, "gadolinizing brings the route to 1168 rooms")
+	check(116 * 10 - Rooms.all().size() == -40, "row 116 ends full")
+	check(117 * 10 - Rooms.all().size() == -30, "row 117 holds eight and leaves two")
+	check(118 * 10 - Rooms.all().size() == -20, "row 118 stays closed")
 	var gad_last: Rect2 = gad_lay.tabs[gad_lay.tabs.size() - 1]
 	check(absf(gad_last.position.y + gad_last.size.y - 500.0) < 0.01, "the last gadolinizing tab stays at 500")
 	var gad_cell: float = (gad_lay.play as Rect2).size.y / 6.0
@@ -37422,10 +37898,10 @@ func _check_window(main) -> void:
 	var ter_tab: Rect2 = ter_lay.tabs[1168]
 	var ter_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(ter_rows == 120, "the row count is 118")
-	check(Rooms.all().size() == 1192, "terbizing brings the route to 1176 rooms")
-	check(117 * 10 - Rooms.all().size() == -22, "row 117 ends full")
-	check(118 * 10 - Rooms.all().size() == -12, "row 118 holds six and leaves four")
-	check(119 * 10 - Rooms.all().size() == -2, "row 119 stays closed")
+	check(Rooms.all().size() == 1200, "terbizing brings the route to 1176 rooms")
+	check(117 * 10 - Rooms.all().size() == -30, "row 117 ends full")
+	check(118 * 10 - Rooms.all().size() == -20, "row 118 holds six and leaves four")
+	check(119 * 10 - Rooms.all().size() == -10, "row 119 stays closed")
 	var ter_last: Rect2 = ter_lay.tabs[ter_lay.tabs.size() - 1]
 	check(absf(ter_last.position.y + ter_last.size.y - 500.0) < 0.01, "the last terbizing tab stays at 500")
 	var ter_cell: float = (ter_lay.play as Rect2).size.y / 6.0
@@ -37453,10 +37929,10 @@ func _check_window(main) -> void:
 	var dys_tab: Rect2 = dys_lay.tabs[1176]
 	var dys_rows := ceili(float(Rooms.all().size()) / 10.0)
 	check(dys_rows == 120, "the row count is 120")
-	check(Rooms.all().size() == 1192, "holmizing brings the route to 1192 rooms")
-	check(119 * 10 - Rooms.all().size() == -2, "row 119 ends full")
-	check(120 * 10 - Rooms.all().size() == 8, "row 120 holds two and leaves eight")
-	check(121 * 10 - Rooms.all().size() == 18, "row 121 stays closed")
+	check(Rooms.all().size() == 1200, "holmizing brings the route to 1192 rooms")
+	check(119 * 10 - Rooms.all().size() == -10, "row 119 ends full")
+	check(120 * 10 - Rooms.all().size() == 0, "row 120 holds two and leaves eight")
+	check(121 * 10 - Rooms.all().size() == 10, "row 121 stays closed")
 	var dys_last: Rect2 = dys_lay.tabs[dys_lay.tabs.size() - 1]
 	check(absf(dys_last.position.y + dys_last.size.y - 500.0) < 0.01, "the last dysprosizing tab stays at 500")
 	var dys_cell: float = (dys_lay.play as Rect2).size.y / 6.0
@@ -37489,6 +37965,36 @@ func _check_window(main) -> void:
 	var hol_held_tab: Rect2 = hol_held_lay.tabs[1191]
 	check(hol_held_tab.position.y > hol_tab.position.y, "the holmizing hold opens row 120")
 	check(hol_held_tab.position.y + hol_held_tab.size.y < (hol_held_lay.play as Rect2).position.y, "the holmizing hold tab stays above the board")
+
+	check(main.testing_select(1192), "select the erbizing step to measure the strip")
+	check(main.testing_pickup(6, 0), "pick up the placed erbizing")
+	var erb_piece: Dictionary = Rooms.all()[1192].solution[0]
+	check(int(erb_piece.kind) == Rules.Kind.ERBIZING and int(erb_piece.x) == 6 and int(erb_piece.y) == 0 and int(erb_piece.dir) == Rules.Dir.EAST, "the erbizing step tool faces east at (6, 0)")
+	var erb_lay: Dictionary = main._layout()
+	var erb_strip: Rect2 = erb_lay.tabs[0]
+	var erb_next: Rect2 = erb_lay.tabs[10]
+	var erb_gap: float = erb_next.position.y - erb_strip.position.y - erb_strip.size.y
+	check(absf(erb_gap - (-343.0 / 119.0)) < 0.001, "the row gap stays -343/119 because the row count stays 120 (%s)" % erb_gap)
+	var erb_tab: Rect2 = erb_lay.tabs[1192]
+	var erb_rows := ceili(float(Rooms.all().size()) / 10.0)
+	check(erb_rows == 120, "the row count is 120")
+	check(Rooms.all().size() == 1200, "erbizing brings the route to 1200 rooms")
+	check(120 * 10 - Rooms.all().size() == 0, "row 120 ends full")
+	check(121 * 10 - Rooms.all().size() == 10, "row 121 stays closed")
+	var erb_last: Rect2 = erb_lay.tabs[erb_lay.tabs.size() - 1]
+	check(absf(erb_last.position.y + erb_last.size.y - 500.0) < 0.01, "the last erbizing tab stays at 500")
+	var erb_cell: float = (erb_lay.play as Rect2).size.y / 6.0
+	check(absf(erb_cell - 15.0) < 0.01, "a six-row erbizing cell stays 15 px")
+	check(main.testing_select(1193), "select the still erbizing to measure the strip")
+	var erb_still_lay: Dictionary = main._layout()
+	var erb_still_tab: Rect2 = erb_still_lay.tabs[1193]
+	check(absf(erb_tab.position.y - erb_still_tab.position.y) < 0.01, "erbizing step and still share row 120")
+	check(erb_still_tab.position.y + erb_still_tab.size.y < (erb_still_lay.play as Rect2).position.y, "the still erbizing tab stays above the board")
+	check(main.testing_select(1199), "select the erbizing hold to measure the window")
+	var erb_held_lay: Dictionary = main._layout()
+	var erb_held_tab: Rect2 = erb_held_lay.tabs[1199]
+	check(absf(erb_held_tab.position.y - erb_tab.position.y) < 0.01, "the erbizing hold stays on row 120")
+	check(erb_held_tab.position.y + erb_held_tab.size.y < (erb_held_lay.play as Rect2).position.y, "the erbizing hold tab stays above the board")
 	var gadolinizing_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F60 F61 F62 F63 F64 F65 F66 F67 F68 F69 F70 F71 F72 F73 F74 F75 F76 F77 F78 F79 F80 F81 F82 F83 F84 F85 F86 F87 F88 F89 F90 F91 F92 F93 F94 F95 F96 F97 F98 F99 F100 F101 F102 F103 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var gadolinizing_footer_w: float = main.font.get_string_size(gadolinizing_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 	check(absf(gadolinizing_footer_w - 3638.0) < 0.01, "the gadolinizing footer is 3638 px (%s)" % gadolinizing_footer_w)
@@ -37497,11 +38003,15 @@ func _check_window(main) -> void:
 	var terbizing_footer_w: float = main.font.get_string_size(terbizing_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 	check(absf(terbizing_footer_w - 3670.0) < 0.01, "the terbizing footer is 3670 px (%s)" % terbizing_footer_w)
 	check(terbizing_footer_w <= 3718.0 - 48.0, "the terbizing footer fits the 3718 window")
-	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F60 F61 F62 F63 F64 F65 F66 F67 F68 F69 F70 F71 F72 F73 F74 F75 F76 F77 F78 F79 F80 F81 F82 F83 F84 F85 F86 F87 F88 F89 F90 F91 F92 F93 F94 F95 F96 F97 F98 F99 F100 F101 F102 F103 F104 F105 F106 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var holmizing_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F60 F61 F62 F63 F64 F65 F66 F67 F68 F69 F70 F71 F72 F73 F74 F75 F76 F77 F78 F79 F80 F81 F82 F83 F84 F85 F86 F87 F88 F89 F90 F91 F92 F93 F94 F95 F96 F97 F98 F99 F100 F101 F102 F103 F104 F105 F106 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	var holmizing_footer_w: float = main.font.get_string_size(holmizing_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+	check(absf(holmizing_footer_w - 3736.0) < 0.01, "the holmizing footer is 3736 px (%s)" % holmizing_footer_w)
+	check(holmizing_footer_w <= 3784.0 - 48.0, "the holmizing footer fits the 3784 window")
+	var footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F60 F61 F62 F63 F64 F65 F66 F67 F68 F69 F70 F71 F72 F73 F74 F75 F76 F77 F78 F79 F80 F81 F82 F83 F84 F85 F86 F87 F88 F89 F90 F91 F92 F93 F94 F95 F96 F97 F98 F99 F100 F101 F102 F103 F104 F105 F106 F107 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var footer_size: Vector2 = main.font.get_string_size(footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
 	var footer_w := footer_size.x
 	check(footer_w <= size.x - 48.0, "the footer fits the window (%s px)" % footer_w)
-	check(absf(footer_w - 3736.0) < 0.01, "the footer is 3736 px (%s)" % footer_w)
+	check(absf(footer_w - 3768.0) < 0.01, "the footer is 3768 px (%s)" % footer_w)
 	var dysprosizing_footer := "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F60 F61 F62 F63 F64 F65 F66 F67 F68 F69 F70 F71 F72 F73 F74 F75 F76 F77 F78 F79 F80 F81 F82 F83 F84 F85 F86 F87 F88 F89 F90 F91 F92 F93 F94 F95 F96 F97 F98 F99 F100 F101 F102 F103 F104 F105 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 	var dysprosizing_footer_w: float = main.font.get_string_size(dysprosizing_footer, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 	check(absf(dysprosizing_footer_w - 3703.0) < 0.01, "the dysprosizing footer is 3703 px (%s)" % dysprosizing_footer_w)
@@ -37788,7 +38298,7 @@ func _check_window(main) -> void:
 	check(carbonitriding_footer_w <= 2146.0 - 48.0, "the carbonitriding footer still fits in 2146 (%s px)" % carbonitriding_footer_w)
 	check(footer_w > 600.0, "the footer stays readable (%s px)" % footer_w)
 	var tab_w: float = shed_lay.tabs[0].size.x
-	check(absf(tab_w - 366.4) < 0.01, "the room tab is 366.4 px wide (%s)" % tab_w)
+	check(absf(tab_w - 369.6) < 0.01, "the room tab is 369.6 px wide (%s)" % tab_w)
 	var worst := ""
 	var worst_w := 0.0
 	for room in Rooms.all():
@@ -37944,6 +38454,9 @@ func _check_window(main) -> void:
 	var hol_scrap_w: float = main.font.get_string_size("1190  Holmizing Scrap", HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 	check(absf(hol_scrap_w - 106.0) < 0.01, "1190 Holmizing Scrap is 106 px (%s)" % hol_scrap_w)
 	check(hol_scrap_w < pra_scrap_w, "1134 Praseodymizing Scrap stays wider than the holmizing scrap")
+	var erb_scrap_w: float = main.font.get_string_size("1198  Erbizing Scrap", HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+	check(absf(erb_scrap_w - 96.0) < 0.01, "1198 Erbizing Scrap is 96 px (%s)" % erb_scrap_w)
+	check(erb_scrap_w < pra_scrap_w, "1134 Praseodymizing Scrap stays wider than the erbizing scrap")
 
 
 func _check_tray_fits(lay: Dictionary, label: String) -> void:
