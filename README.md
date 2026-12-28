@@ -6,7 +6,7 @@ Playable slices, Godot 4. Steam packaging comes later.
 - [Brine Mark](brine-mark/) — an indirect salt-flat colony sim through the orle beat
 - [Dispatch](dispatch/) — a parcel-routing puzzle through the pointing
 - [Night Stamp](night-stamp/) — a border-desk deckbuilder through the sepultus bell
-- [Orchard Surge](orchard-surge/) — a dark-orchard wave game through night 71
+- [Orchard Surge](orchard-surge/) — a dark-orchard wave game through nights 88–89 through the almuce
 - [Lantern Census](lantern-census/) — a ninety-six-floor map survey through the Talayot
 - [Lowball](lowball/) — a sixty-six-week thirty-three-club circle through Siltfen Sandpipers
 - [Casework](casework/) — a one-hundred-thirty-five-case deduction board through the naiskos
