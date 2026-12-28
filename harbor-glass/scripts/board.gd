@@ -429,6 +429,8 @@ func _draw_kind(kind: String, rot: int, at: Vector2i, player: bool, fixed: bool)
 			_draw_trefoil(at, rot)
 		"bifoil":
 			_draw_bifoil(at, rot)
+		"hexafoil":
+			_draw_hexafoil(at, rot)
 		"heptfoil":
 			_draw_heptfoil(at, rot)
 		"sexfoil":
@@ -3242,6 +3244,55 @@ func _draw_bifoil(at: Vector2i, rot: int) -> void:
 		_bifoil_tick(center, Tracer.rotate_dir(facing, -1), mark)
 
 func _bifoil_tick(center: Vector2, dir: String, mark: Color) -> void:
+	var outward := Vector2.UP
+	match dir:
+		"N":
+			outward = Vector2.UP
+		"E":
+			outward = Vector2.RIGHT
+		"S":
+			outward = Vector2.DOWN
+		_:
+			outward = Vector2.LEFT
+	draw_line(center + outward * cell * 0.08, center + outward * cell * 0.28, mark, 2.0)
+
+func _draw_hexafoil(at: Vector2i, rot: int) -> void:
+	# A raised hexafoil. Six lobes around the hub.
+	# Dry marks sit on the facing and both neighbors. Flooded marks sit on the facing and the opposite heading.
+	var center := _center(at)
+	var facing := Tracer.hexafoil_facing(rot)
+	var flooded := Tracer.is_flooded(chart, puzzle_state, at)
+	var mark := Palette.GLASS_EDGE if not flooded else Palette.FOAM
+	var lobe: Array[Vector2] = [Vector2(0, -0.02), Vector2(-0.04, -0.08), Vector2(-0.025, -0.18), Vector2(0.025, -0.18), Vector2(0.04, -0.08)]
+	for lobe_i in 6:
+		var ang := float(lobe_i) * TAU / 6.0
+		var cs := cos(ang)
+		var sn := sin(ang)
+		var prev := Vector2.ZERO
+		var first := Vector2.ZERO
+		for i in lobe.size():
+			var point: Vector2 = lobe[i]
+			var spun := Vector2(point.x * cs - point.y * sn, point.x * sn + point.y * cs)
+			if i == 0:
+				first = spun
+				prev = spun
+			else:
+				draw_line(center + prev * cell, center + spun * cell, mark, 2.0)
+				prev = spun
+		draw_line(center + prev * cell, center + first * cell, mark, 2.0)
+	var hub: Array[Vector2] = [Vector2(0.03, 0), Vector2(0.021, 0.021), Vector2(0, 0.03), Vector2(-0.021, 0.021), Vector2(-0.03, 0), Vector2(-0.021, -0.021), Vector2(0, -0.03), Vector2(0.021, -0.021)]
+	for i in hub.size():
+		var a: Vector2 = hub[i]
+		var b: Vector2 = hub[(i + 1) % hub.size()]
+		draw_line(center + a * cell, center + b * cell, mark, 2.0)
+	_hexafoil_tick(center, facing, mark)
+	if flooded:
+		_hexafoil_tick(center, Tracer.rotate_dir(facing, 2), mark)
+	else:
+		_hexafoil_tick(center, Tracer.rotate_dir(facing, 1), mark)
+		_hexafoil_tick(center, Tracer.rotate_dir(facing, -1), mark)
+
+func _hexafoil_tick(center: Vector2, dir: String, mark: Color) -> void:
 	var outward := Vector2.UP
 	match dir:
 		"N":

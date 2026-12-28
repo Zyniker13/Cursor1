@@ -17,7 +17,7 @@ class_name ChartBook
 # The Corona holds eight more. The Bead holds eight more. The Quirk holds eight more.
 # The Cyma holds eight more. The Fascia holds eight more. The Soffit holds eight more.
 # The Drip holds eight more. The Beak holds eight more. The Hood holds eight more.
-# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds eight more. The Modillion holds eight more. The Triglyph holds eight more. The Acroterion holds eight more. The Antefix holds eight more. The Metope holds eight more. The Antepagment holds eight more. The Diazoma holds eight more. The Sima holds eight more. The Chamfer holds eight more. The Girdle holds eight more. The Trochilus holds eight more. The Talon holds eight more. The Bellcast holds eight more. The Bolection holds eight more. The Nosing holds eight more. The Embrasure holds eight more. The Splay holds eight more. The Reveal holds eight more. The Arris holds eight more. The Ingo holds eight more. The Scontion holds eight more. The Scoinson holds eight more. The Lining holds eight more. The Backband holds eight more. The Nogging holds eight more. The Chambranle holds eight more. The Dwang holds eight more. The Cripple holds eight more. The Ashlar holds eight more. The Quoin holds eight more. The Perpend holds eight more. The Closer holds eight more. The Voussoir holds eight more. The Kneeler holds eight more. The Skewback holds eight more. The Springer holds eight more. The Intrados holds eight more. The Extrados holds eight more. The Keystone holds eight more. The Dosseret holds eight more. The Spandrel holds eight more. The Tympanum holds eight more. The Respond holds eight more. The Cordon holds eight more. The Corbel holds eight more. The Cartouche holds eight more. The Console holds eight more. The Crossette holds eight more. The Crocket holds eight more. The Dart holds eight more. The Egg holds eight more. The Fleuron holds eight more. The Fret holds eight more. The Frieze holds eight more. The Fusarole holds eight more. The Gadroon holds eight more. The Gargoyle holds eight more. The Geison holds eight more. The Godroon holds eight more. The Gola holds eight more. The Gorge holds eight more. The Goutte holds eight more. The Grecque holds eight more. The Grille holds eight more. The Groin holds eight more. The Guilloche holds eight more. The Helix holds eight more. The Interlace holds eight more. The Diaper holds eight more. The Knotwork holds eight more. The Strapwork holds eight more. The Basketwork holds eight more. The Pelta holds eight more. The Rinceau holds eight more. The Palmette holds eight more. The Patera holds eight more. The Rosette holds eight more. The Roundel holds eight more. The Boss holds eight more. The Medallion holds eight more. The Quatrefoil holds eight more. The Cinquefoil holds eight more. The Sexfoil holds eight more. The Heptfoil holds eight more. The Octofoil holds eight more. The Multifoil holds eight more. The Polyfoil holds eight more. The Nonfoil holds eight more. The Unifoil holds eight more. The Foilwork holds eight more. The Foilage holds eight more. The Trefoil holds eight more. The Bifoil holds the last eight.
+# The Throat holds eight more. The Larmier holds eight more. The Cill holds eight more. The Threshold holds eight more. The Impost holds eight more. The Architrave holds eight more. The Archivolt holds eight more. The Abacus holds eight more. The Rebate holds eight more. The Echinus holds eight more. The Annulet holds eight more. The Listel holds eight more. The Necking holds eight more. The Taenia holds eight more. The Baguette holds eight more. The Reglet holds eight more. The Billet holds eight more. The Reed holds eight more. The Staff holds eight more. The Thumb holds eight more. The Roll holds eight more. The Gutta holds eight more. The Dentil holds eight more. The Cymatium holds eight more. The Regula holds eight more. The Apophyge holds eight more. The Plinth holds eight more. The Mutule holds eight more. The Modillion holds eight more. The Triglyph holds eight more. The Acroterion holds eight more. The Antefix holds eight more. The Metope holds eight more. The Antepagment holds eight more. The Diazoma holds eight more. The Sima holds eight more. The Chamfer holds eight more. The Girdle holds eight more. The Trochilus holds eight more. The Talon holds eight more. The Bellcast holds eight more. The Bolection holds eight more. The Nosing holds eight more. The Embrasure holds eight more. The Splay holds eight more. The Reveal holds eight more. The Arris holds eight more. The Ingo holds eight more. The Scontion holds eight more. The Scoinson holds eight more. The Lining holds eight more. The Backband holds eight more. The Nogging holds eight more. The Chambranle holds eight more. The Dwang holds eight more. The Cripple holds eight more. The Ashlar holds eight more. The Quoin holds eight more. The Perpend holds eight more. The Closer holds eight more. The Voussoir holds eight more. The Kneeler holds eight more. The Skewback holds eight more. The Springer holds eight more. The Intrados holds eight more. The Extrados holds eight more. The Keystone holds eight more. The Dosseret holds eight more. The Spandrel holds eight more. The Tympanum holds eight more. The Respond holds eight more. The Cordon holds eight more. The Corbel holds eight more. The Cartouche holds eight more. The Console holds eight more. The Crossette holds eight more. The Crocket holds eight more. The Dart holds eight more. The Egg holds eight more. The Fleuron holds eight more. The Fret holds eight more. The Frieze holds eight more. The Fusarole holds eight more. The Gadroon holds eight more. The Gargoyle holds eight more. The Geison holds eight more. The Godroon holds eight more. The Gola holds eight more. The Gorge holds eight more. The Goutte holds eight more. The Grecque holds eight more. The Grille holds eight more. The Groin holds eight more. The Guilloche holds eight more. The Helix holds eight more. The Interlace holds eight more. The Diaper holds eight more. The Knotwork holds eight more. The Strapwork holds eight more. The Basketwork holds eight more. The Pelta holds eight more. The Rinceau holds eight more. The Palmette holds eight more. The Patera holds eight more. The Rosette holds eight more. The Roundel holds eight more. The Boss holds eight more. The Medallion holds eight more. The Quatrefoil holds eight more. The Cinquefoil holds eight more. The Sexfoil holds eight more. The Heptfoil holds eight more. The Octofoil holds eight more. The Multifoil holds eight more. The Polyfoil holds eight more. The Nonfoil holds eight more. The Unifoil holds eight more. The Foilwork holds eight more. The Foilage holds eight more. The Trefoil holds eight more. The Bifoil holds eight more. The Hexafoil holds the last eight.
 # Piece rotations are degrees. Mirrors and panes use 0 or 90 (the other two
 # facings repeat). Prisms use 0, 90, 180, and 270. A stain uses 0 for red and
 # 90 for blue, and that number is a color, not a facing. A vane uses 0, 90,
@@ -832,6 +832,7 @@ const FOILWORK := "The Foilwork"
 const FOILAGE := "The Foilage"
 const TREFOIL := "The Trefoil"
 const BIFOIL := "The Bifoil"
+const HEXAFOIL := "The Hexafoil"
 
 static func all() -> Array:
 	var book: Array = []
@@ -991,6 +992,7 @@ static func all() -> Array:
 	book.append_array(foilage())
 	book.append_array(trefoil())
 	book.append_array(bifoil())
+	book.append_array(hexafoil())
 	return book
 
 
@@ -1567,6 +1569,9 @@ static func trefoil() -> Array:
 
 static func bifoil() -> Array:
 	return [chart_1239(), chart_1240(), chart_1241(), chart_1242(), chart_1243(), chart_1244(), chart_1245(), chart_1246()]
+
+static func hexafoil() -> Array:
+	return [chart_1247(), chart_1248(), chart_1249(), chart_1250(), chart_1251(), chart_1252(), chart_1253(), chart_1254()]
 
 static func chart_1() -> Dictionary:
 	# One mirror. "/" sends the eastbound beam north into the dock.
@@ -30981,6 +30986,157 @@ static func chart_1246() -> Dictionary:
 		0
 	)
 
+
+
+
+static func _hexafoil(id: String, name: String, x: int, y: int, start_rot: int, sol_rot: int) -> Dictionary:
+	return {
+		"id": id,
+		"name": name,
+		"kind": "hexafoil",
+		"movable": false,
+		"sockets": [{"id": "a", "x": x, "y": y}],
+		"start_socket": "a",
+		"start_rot": start_rot,
+		"solution_socket": "a",
+		"solution_rot": sol_rot,
+	}
+
+
+static func _hexafoil_chart(id: String, title: String, teach: String, win: String, start_rot: int, sol_rot: int) -> Dictionary:
+	# Wide-dry rule, one more step from the bifoil. Rot zero faces north.
+	# Dry passes the facing and both neighbors. Flooded passes the facing and
+	# the opposite heading. A half turn stops a different heading, so each
+	# chart has one dry clearing.
+	var turn := posmod(int(sol_rot / 90.0), 4)
+	var facing_i := posmod(turn, 4)
+	var opposite := posmod(facing_i + 2, 4)
+	var lanterns: Array = [
+		_lantern("Ls", 4, 1, "S", "red"),
+		_lantern("Ln", 4, 7, "N", "white"),
+		_lantern("Le", 0, 4, "E", "blue"),
+		_lantern("Lw", 6, 4, "W", "red"),
+		_lantern("Lh", 7, 1, "S", "white"),
+	]
+	return {
+		"id": id,
+		"title": title,
+		"harbor": HEXAFOIL,
+		"win": win,
+		"teach": teach,
+		"cols": 9,
+		"rows": 8,
+		"tide_phases": [0, 4],
+		"start_tide_index": 0,
+		"solution_tide_index": 0,
+		"obstacles": [],
+		"lanterns": lanterns,
+		"docks": [
+			_dock("Nd", 4, 3, "white", true, opposite == 0),
+			_dock("Kb", 3, 1, "blue", false, true),
+			_dock("Ks", 4, 5, "red", true, opposite == 2),
+			_dock("Ke", 5, 4, "blue", true, opposite == 1),
+			_dock("Kw", 2, 4, "red", true, opposite == 3),
+		],
+		"boats": [
+			_boat("Hb", 8, 3),
+		],
+		"fixtures": [
+			_fixture("Ma", "tide_mirror", 7, 4, 90),
+			_fixture("Mb", "tide_mirror", 8, 4, 0),
+		],
+		"pieces": [
+			_hexafoil("O", "Hexafoil", 4, 4, start_rot, sol_rot),
+		],
+	}
+
+
+static func chart_1247() -> Dictionary:
+	return _hexafoil_chart(
+		"1247",
+		"The Dry Hexafoil",
+		"Leave the tide below the hexafoil. It faces north. While it is dry, north, east, and west pass and south stops. While it is flooded, north and south pass and east and west stop. A north-facing cartouche matches both. A north-facing multifoil matches both. A north-facing foilwork matches both. A north-facing annulet shares only the dry mask. A south-facing nonfoil shares only the flooded mask. A south-facing trefoil shares only the flooded mask. A north-facing quoin misses both. South stays dark.",
+		"The dry hexafoil leaves the south dock dark. North, east, and west pass. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_1248() -> Dictionary:
+	return _hexafoil_chart(
+		"1248",
+		"The Turned Hexafoil",
+		"Turn the hexafoil once. It faces east. North, east, and south pass. The west dock stays dark. Under water, east and west pass and north and south stop. This turned facing is the unifoil pair. The first stop faces north and is the foilwork pair.",
+		"The turned hexafoil leaves the west dock dark. North, east, and south pass. The hull stays dark.",
+		0,
+		90
+	)
+
+
+static func chart_1249() -> Dictionary:
+	return _hexafoil_chart(
+		"1249",
+		"The South Hexafoil",
+		"Turn the hexafoil until it faces south. East, south, and west pass. The north dock stays dark. Under water, south and north pass and east and west stop. This facing is the nonfoil pair. The first stop faces north.",
+		"The south hexafoil leaves the north dock dark. East, south, and west pass. The hull stays dark.",
+		90,
+		180
+	)
+
+
+static func chart_1250() -> Dictionary:
+	return _hexafoil_chart(
+		"1250",
+		"The West Hexafoil",
+		"Turn the hexafoil until it faces west. North, south, and west pass. The east dock stays dark. Under water, west and east pass and north and south stop. This facing is the foilage pair. The first stop faces north.",
+		"The west hexafoil leaves the east dock dark. North, south, and west pass. The hull stays dark.",
+		0,
+		270
+	)
+
+
+static func chart_1251() -> Dictionary:
+	return _hexafoil_chart(
+		"1251",
+		"The West Fillet",
+		"Leave the tide below the hexafoil. It faces north. North, east, and west pass. A west-facing fillet passes only east while dry and stays shut under water. It misses both. A south-facing nonfoil shares only the flooded mask. South stays dark.",
+		"The west fillet leaves the south dock dark. North, east, and west pass. The hull stays dark.",
+		270,
+		0
+	)
+
+
+static func chart_1252() -> Dictionary:
+	return _hexafoil_chart(
+		"1252",
+		"The West Foilage",
+		"Leave the tide below the hexafoil. It faces north. North, east, and west pass. A west-facing foilage passes west, north, and south while dry and west and east under water. It misses both. A south-facing nonfoil shares only the flooded mask. South stays dark.",
+		"The west foilage leaves the south dock dark. North, east, and west pass. The hull stays dark.",
+		180,
+		0
+	)
+
+
+static func chart_1253() -> Dictionary:
+	return _hexafoil_chart(
+		"1253",
+		"The West Girdle",
+		"Leave the tide below the hexafoil. It faces north. North, east, and west pass. A west-facing girdle passes west and north while dry and east and north under water. It misses both. A south-facing nonfoil shares only the flooded mask. South stays dark.",
+		"The west girdle leaves the south dock dark. North, east, and west pass. The hull stays dark.",
+		90,
+		0
+	)
+
+
+static func chart_1254() -> Dictionary:
+	return _hexafoil_chart(
+		"1254",
+		"The Hexafoil Line",
+		"Leave the tide below the hexafoil. It faces north. While it is dry, north, east, and west pass and south stops. While it is flooded, north and south pass and east and west stop. That is the wide-dry rule turned one more step from the bifoil. The dry mask passes the facing and both neighbors. The flooded mask passes the facing and the opposite heading. Charts still solve while dry. Opposite facings do not share that dry set. A north-facing cartouche matches both at the first stop. A north-facing dart matches both at the first stop. A north-facing extrados matches both at the first stop. A north-facing frieze matches both at the first stop. A north-facing geison matches both at the first stop. A north-facing goutte matches both at the first stop. A north-facing guilloche matches both at the first stop. A north-facing kneeler matches both at the first stop. A north-facing knotwork matches both at the first stop. A north-facing rinceau matches both at the first stop. A north-facing roundel matches both at the first stop. A north-facing tympanum matches both at the first stop. A north-facing cinquefoil matches both at the first stop. A north-facing multifoil matches both at the first stop. A north-facing foilwork matches both at the first stop. A north-facing annulet shares only the dry mask. A north-facing cavetto shares only the dry mask. A north-facing echinus shares only the dry mask. A north-facing throat shares only the dry mask. A south-facing basketwork shares only the flooded mask. A south-facing heptfoil shares only the flooded mask. A south-facing nonfoil shares only the flooded mask. A south-facing trefoil shares only the flooded mask. A north-facing quoin is the slot swap and misses both. A north-facing perpend misses both. A north-facing closer misses both. A north-facing voussoir misses both. An east-facing hexafoil misses both. A west-facing hexafoil misses both. A south-facing hexafoil shares only the flooded mask. A west-facing fillet misses both. A west-facing foilage misses both. A west-facing girdle misses both. A mullion misses both. A transom misses both. A lintel misses both. The first stop is the cartouche pair. It is the dart pair. It is the extrados pair. It is the frieze pair. It is the geison pair. It is the goutte pair. It is the guilloche pair. It is the kneeler pair. It is the knotwork pair. It is the rinceau pair. It is the roundel pair. It is the tympanum pair. It is the cinquefoil pair. It is the multifoil pair. It is the foilwork pair. It is not the bifoil pair. It is not the trefoil pair. It is not the foilage pair. It is not the unifoil pair. High water lights the hull.",
+		"The dry line stands on the hexafoil. The hull stays dark.",
+		90,
+		0
+	)
 
 static func make_state(chart: Dictionary, solved: bool) -> Dictionary:
 	var pieces := {}
