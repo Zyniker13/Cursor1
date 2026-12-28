@@ -1,6 +1,6 @@
 # Casework
 
-A deduction game with seventy-seven cases, **The spare key**, **The rehearsal score**, **The gilt stamp**, **The ferry bell**, **The weather slate**, **The loom shuttle**, **The hive smoker**, **The glass pontil**, **The press proof**, **The assay cup**, **The kiln chalk**, **The tide ledger**, **The night bell**, **The salt mark**, **The wick trim**, **The glass anneal**, **The orchard graft**, **The dye vat**, **The tar kettle**, **The cork press**, **The net loft**, **The cask hoop**, **The linen fold**, **The dovetail**, **The mortise**, **The rebate**, **The housing**, **The tenon**, **The bridle**, **The dado**, **The spline**, **The mitre**, **The lap**, **The scarf**, **The finger**, **The haunch**, **The dowel**, **The tongue**, **The quirk**, **The chamfer**, **The scotia**, **The cyma**, **The cavetto**, **The reed**, **The annulet**, **The hood**, **The listel**, **The abacus**, **The girdle**, **The reglet**, **The gutta**, **The mutule**, **The modillion**, **The taenia**, **The apophyge**, **The trochilus**, **The talon**, **The bellcast**, **The metope**, **The triglyph**, **The regula**, **The bowtell**, **The cable**, **The chevron**, **The volute**, **The helix**, **The guilloche**, **The fret**, **The meander**, **The interlace**, **The diaper**, **The knotwork**, **The strapwork**, **The basketwork**, **The pelta**, **The rinceau**, and **The palmette**.
+A deduction game with one hundred thirty-five cases, **The spare key**, **The rehearsal score**, **The gilt stamp**, **The ferry bell**, **The weather slate**, **The loom shuttle**, **The hive smoker**, **The glass pontil**, **The press proof**, **The assay cup**, **The kiln chalk**, **The tide ledger**, **The night bell**, **The salt mark**, **The wick trim**, **The glass anneal**, **The orchard graft**, **The dye vat**, **The tar kettle**, **The cork press**, **The net loft**, **The cask hoop**, **The linen fold**, **The dovetail**, **The mortise**, **The rebate**, **The housing**, **The tenon**, **The bridle**, **The dado**, **The spline**, **The mitre**, **The lap**, **The scarf**, **The finger**, **The haunch**, **The dowel**, **The tongue**, **The quirk**, **The chamfer**, **The scotia**, **The cyma**, **The cavetto**, **The reed**, **The annulet**, **The hood**, **The listel**, **The abacus**, **The girdle**, **The reglet**, **The gutta**, **The mutule**, **The modillion**, **The taenia**, **The apophyge**, **The trochilus**, **The talon**, **The bellcast**, **The metope**, **The triglyph**, **The regula**, **The bowtell**, **The cable**, **The chevron**, **The volute**, **The helix**, **The guilloche**, **The fret**, **The meander**, **The interlace**, **The diaper**, **The knotwork**, **The strapwork**, **The basketwork**, **The pelta**, **The rinceau**, **The palmette**, **The patera**, **The rosette**, **The roundel**, **The boss**, **The medallion**, **The cartouche**, **The quatrefoil**, **The cinquefoil**, **The sexfoil**, **The heptfoil**, **The octofoil**, **The multifoil**, **The polyfoil**, **The nonfoil**, **The unifoil**, **The foilwork**, **The foilage**, **The mouchette**, **The soufflet**, **The dagger**, **The vesica**, **The ogive**, **The mandorla**, **The oculus**, **The lancet**, **The rosewindow**, **The ballflower**, **The nailhead**, **The pellet**, **The zigzag**, **The star**, **The saltire**, **The fleuron**, **The crocket**, **The finial**, **The gargoyle**, **The grotesque**, **The telamon**, **The bucranium**, **The aegicrane**, **The putto**, **The atlantes**, **The caryatid**, **The herm**, **The atlas**, **The canephora**, **The atlantid**, **The stylite**, **The acroterium**, **The xoanon**, **The colossus**, **The stele**, **The cippus**, **The sphinx**, **The agalma**, **The eidolon**, **The simulacrum**, and **The naiskos**.
 
 Pick a file. That file keeps a single timeline. You read the exhibits and pin who, the room, and the hour. A theory is accepted only when it fits every exhibit. A theory that does not fit comes back naming the exhibits it contradicts. An empty pin is refused by the name of the missing slot.
 
@@ -161,6 +161,122 @@ There is no voice. The papers and the board are the whole case.
 **The rinceau.** The rinceau left its peg at the joiner's spigot. Name who cut the rinceau, the room they cut it in, and the hour.
 
 **The palmette.** The palmette left its peg at the joiner's plug. Name who cut the palmette, the room they cut it in, and the hour.
+
+**The patera.** The patera left its peg at the joiner's shive. Name who cut the patera, the room they cut it in, and the hour.
+
+**The rosette.** The rosette left its peg at the joiner's stopple. Name who cut the rosette, the room they cut it in, and the hour.
+
+**The roundel.** The roundel left its peg at the joiner's tompion. Name who cut the roundel, the room they cut it in, and the hour.
+
+**The boss.** The boss left its peg at the joiner's faucet. Name who cut the boss, the room they cut it in, and the hour.
+
+**The medallion.** The medallion left its peg at the joiner's dossil. Name who cut the medallion, the room they cut it in, and the hour.
+
+**The cartouche.** The cartouche left its peg at the joiner's keystone. Name who cut the cartouche, the room they cut it in, and the hour.
+
+**The quatrefoil.** The quatrefoil left its peg at the joiner's wad. Name who cut the quatrefoil, the room they cut it in, and the hour.
+
+**The cinquefoil.** The cinquefoil left its peg at the joiner's tampon. Name who cut the cinquefoil, the room they cut it in, and the hour.
+
+**The sexfoil.** The sexfoil left its peg at the joiner's stoppel. Name who cut the sexfoil, the room they cut it in, and the hour.
+
+**The heptfoil.** The heptfoil left its peg at the joiner's bouchon. Name who cut the heptfoil, the room they cut it in, and the hour.
+
+**The octofoil.** The octofoil left its peg at the joiner's dottle. Name who cut the octofoil, the room they cut it in, and the hour.
+
+**The multifoil.** The multifoil left its peg at the joiner's fauget. Name who cut the multifoil, the room they cut it in, and the hour.
+
+**The polyfoil.** The polyfoil left its peg at the joiner's quoin. Name who cut the polyfoil, the room they cut it in, and the hour.
+
+**The nonfoil.** The nonfoil left its peg at the joiner's howel. Name who cut the nonfoil, the room they cut it in, and the hour.
+
+**The unifoil.** The unifoil left its peg at the joiner's chime. Name who cut the unifoil, the room they cut it in, and the hour.
+
+**The foilwork.** The foilwork left its peg at the joiner's bilge. Name who cut the foilwork, the room they cut it in, and the hour.
+
+**The foilage.** The foilage left its peg at the joiner's deadeye. Name who cut the foilage, the room they cut it in, and the hour.
+
+**The mouchette.** The mouchette left its peg at the joiner's sheave. Name who cut the mouchette, the room they cut it in, and the hour.
+
+**The soufflet.** The soufflet left its peg at the joiner's kevel. Name who cut the soufflet, the room they cut it in, and the hour.
+
+**The dagger.** The dagger left its peg at the joiner's belay. Name who cut the dagger, the room they cut it in, and the hour.
+
+**The vesica.** The vesica left its peg at the joiner's cringle. Name who cut the vesica, the room they cut it in, and the hour.
+
+**The ogive.** The ogive left its peg at the joiner's parrel. Name who cut the ogive, the room they cut it in, and the hour.
+
+**The mandorla.** The mandorla left its peg at the joiner's clench. Name who cut the mandorla, the room they cut it in, and the hour.
+
+**The oculus.** The oculus left its peg at the joiner's washer. Name who cut the oculus, the room they cut it in, and the hour.
+
+**The lancet.** The lancet left its peg at the joiner's eyelet. Name who cut the lancet, the room they cut it in, and the hour.
+
+**The rosewindow.** The rosewindow left its peg at the joiner's seizing. Name who cut the rosewindow, the room they cut it in, and the hour.
+
+**The ballflower.** The ballflower left its peg at the joiner's lizard. Name who cut the ballflower, the room they cut it in, and the hour.
+
+**The nailhead.** The nailhead left its peg at the joiner's fairlead. Name who cut the nailhead, the room they cut it in, and the hour.
+
+**The pellet.** The pellet left its peg at the joiner's sister. Name who cut the pellet, the room they cut it in, and the hour.
+
+**The zigzag.** The zigzag left its peg at the joiner's futtock. Name who cut the zigzag, the room they cut it in, and the hour.
+
+**The star.** The star left its peg at the joiner's hanks. Name who cut the star, the room they cut it in, and the hour.
+
+**The saltire.** The saltire left its peg at the joiner's lashing. Name who cut the saltire, the room they cut it in, and the hour.
+
+**The fleuron.** The fleuron left its peg at the joiner's pendant. Name who cut the fleuron, the room they cut it in, and the hour.
+
+**The crocket.** The crocket left its peg at the joiner's buntline. Name who cut the crocket, the room they cut it in, and the hour.
+
+**The finial.** The finial left its peg at the joiner's clewline. Name who cut the finial, the room they cut it in, and the hour.
+
+**The gargoyle.** The gargoyle left its peg at the joiner's bowline. Name who cut the gargoyle, the room they cut it in, and the hour.
+
+**The grotesque.** The grotesque left its peg at the joiner's downhaul. Name who cut the grotesque, the room they cut it in, and the hour.
+
+**The telamon.** The telamon left its peg at the joiner's outhaul. Name who cut the telamon, the room they cut it in, and the hour.
+
+**The bucranium.** The bucranium left its peg at the joiner's euphroe. Name who cut the bucranium, the room they cut it in, and the hour.
+
+**The aegicrane.** The aegicrane left its peg at the joiner's racking. Name who cut the aegicrane, the room they cut it in, and the hour.
+
+**The putto.** The putto left its peg at the joiner's serving. Name who cut the putto, the room they cut it in, and the hour.
+
+**The atlantes.** The atlantes left its peg at the joiner's worming. Name who cut the atlantes, the room they cut it in, and the hour.
+
+**The caryatid.** The caryatid left its peg at the joiner's rattling. Name who cut the caryatid, the room they cut it in, and the hour.
+
+**The herm.** The herm left its peg at the joiner's marline. Name who cut the herm, the room they cut it in, and the hour.
+
+**The atlas.** The atlas left its peg at the joiner's robands. Name who cut the atlas, the room they cut it in, and the hour.
+
+**The canephora.** The canephora left its peg at the joiner's gaskets. Name who cut the canephora, the room they cut it in, and the hour.
+
+**The atlantid.** The atlantid left its peg at the joiner's knittle. Name who cut the atlantid, the room they cut it in, and the hour.
+
+**The stylite.** The stylite left its peg at the joiner's selvagee. Name who cut the stylite, the room they cut it in, and the hour.
+
+**The acroterium.** The acroterium left its peg at the joiner's tyer. Name who cut the acroterium, the room they cut it in, and the hour.
+
+**The xoanon.** The xoanon left its peg at the joiner's earing. Name who cut the xoanon, the room they cut it in, and the hour.
+
+**The colossus.** The colossus left its peg at the joiner's earring. Name who cut the colossus, the room they cut it in, and the hour.
+
+**The stele.** The stele left its peg at the joiner's robend. Name who cut the stele, the room they cut it in, and the hour.
+
+**The cippus.** The cippus left its peg at the joiner's reeftackle. Name who cut the cippus, the room they cut it in, and the hour.
+
+**The sphinx.** The sphinx left its peg at the joiner's snubber. Name who cut the sphinx, the room they cut it in, and the hour.
+
+**The agalma.** The agalma left its peg at the joiner's splicing. Name who cut the agalma, the room they cut it in, and the hour.
+
+**The eidolon.** The eidolon left its peg at the joiner's bending. Name who cut the eidolon, the room they cut it in, and the hour.
+
+**The simulacrum.** The simulacrum left its peg at the joiner's mouse. Name who cut the simulacrum, the room they cut it in, and the hour.
+
+**The naiskos.** The naiskos left its peg at the joiner's laniard. Name who cut the naiskos, the room they cut it in, and the hour.
 
 ## Play
 
