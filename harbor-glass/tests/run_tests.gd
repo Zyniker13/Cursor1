@@ -334,6 +334,8 @@ func _run() -> void:
 	test_bifoil_book()
 	test_hexafoil_rule()
 	test_hexafoil_book()
+	test_septfoil_rule()
+	test_septfoil_book()
 	test_chart_4_boat()
 	test_one_rotation_is_not_solved()
 	test_hint_points_at_one_piece()
@@ -636,7 +638,8 @@ func test_charts() -> void:
 	check(Charts.trefoil().size() == 8, "trefoil adds eight charts")
 	check(Charts.bifoil().size() == 8, "bifoil adds eight charts")
 	check(Charts.hexafoil().size() == 8, "hexafoil adds eight charts")
-	check(book.size() == 1254, "one thousand two hundred fifty-four charts")
+	check(Charts.septfoil().size() == 8, "septfoil adds eight charts")
+	check(book.size() == 1262, "one thousand two hundred sixty-two charts")
 	check(str(book[13]["id"]) == "14" and str(book[13]["title"]) == "The Holding Line", "chart 14 stays the reach capstone")
 	check(str(book[14]["title"]) == "North Light", "chart 15 opens the basin")
 	check(str(book[21]["id"]) == "22" and str(book[21]["title"]) == "The Basin Mark", "chart 22 stays the basin capstone")
@@ -948,6 +951,8 @@ func test_charts() -> void:
 	check(str(book[1245]["id"]) == "1246" and str(book[1245]["title"]) == "The Bifoil Line", "chart 1246 stays the bifoil capstone")
 	check(str(book[1246]["title"]) == "The Dry Hexafoil", "chart 1247 opens the hexafoil")
 	check(str(book[1253]["id"]) == "1254" and str(book[1253]["title"]) == "The Hexafoil Line", "chart 1254 stays the hexafoil capstone")
+	check(str(book[1254]["title"]) == "The Dry Septfoil", "chart 1255 opens the septfoil")
+	check(str(book[1261]["id"]) == "1262" and str(book[1261]["title"]) == "The Septfoil Line", "chart 1262 stays the septfoil capstone")
 	var seen_ids := {}
 	var seen_titles := {}
 	var quay_titles := ["First Glass", "Around the Pilings", "High Water", "Sleeping Hull", "Split the White", "The Night Mark"]
@@ -15787,6 +15792,8 @@ func _kind_dry_passes(kind: String, rot: int, dir: String) -> bool:
 			return Tracer.bifoil_passes(rot, dir)
 		"hexafoil":
 			return Tracer.hexafoil_passes(rot, dir)
+		"septfoil":
+			return Tracer.septfoil_passes(rot, dir)
 		_:
 			return false
 
@@ -32562,6 +32569,208 @@ func _hexafoil_flood_of(kind: String, rot: int, dir: String) -> bool:
 	if kind == "hexafoil":
 		return Tracer.hexafoil_flood_passes(rot, dir)
 	return _bifoil_flood_of(kind, rot, dir)
+
+
+func test_septfoil_rule() -> void:
+	check(Tracer.septfoil_facing(0) == "W" and Tracer.septfoil_facing(90) == "N" and Tracer.septfoil_facing(180) == "E" and Tracer.septfoil_facing(270) == "S", "septfoil facing follows the quarter turn")
+	check(Tracer.septfoil_facing(0) != "N" and Tracer.septfoil_facing(0) != "E" and Tracer.septfoil_facing(0) != "S", "the septfoil does not face north, east, or south at the first stop")
+	check(Tracer.septfoil_passes(0, "W") and Tracer.septfoil_passes(0, "N") and Tracer.septfoil_passes(0, "S") and not Tracer.septfoil_passes(0, "E"), "a dry west septfoil passes west, north, and south and stops east")
+	check(Tracer.septfoil_passes(90, "N") and Tracer.septfoil_passes(90, "E") and Tracer.septfoil_passes(90, "W") and not Tracer.septfoil_passes(90, "S"), "one click faces the dry septfoil north and north, east, and west pass")
+	check(Tracer.septfoil_passes(180, "E") and Tracer.septfoil_passes(180, "N") and Tracer.septfoil_passes(180, "S") and not Tracer.septfoil_passes(180, "W"), "a dry east septfoil passes east, north, and south and stops west")
+	check(Tracer.septfoil_passes(270, "S") and Tracer.septfoil_passes(270, "E") and Tracer.septfoil_passes(270, "W") and not Tracer.septfoil_passes(270, "N"), "a dry south septfoil passes south, east, and west and stops north")
+	check(Tracer.septfoil_flood_passes(0, "W") and Tracer.septfoil_flood_passes(0, "E") and not Tracer.septfoil_flood_passes(0, "N") and not Tracer.septfoil_flood_passes(0, "S"), "a flooded west septfoil passes west and east and stops north and south")
+	check(Tracer.septfoil_flood_passes(90, "N") and Tracer.septfoil_flood_passes(90, "S") and not Tracer.septfoil_flood_passes(90, "E") and not Tracer.septfoil_flood_passes(90, "W"), "one click faces the flooded septfoil north and north and south pass")
+	check(Tracer.septfoil_flood_passes(180, "E") and Tracer.septfoil_flood_passes(180, "W") and not Tracer.septfoil_flood_passes(180, "N") and not Tracer.septfoil_flood_passes(180, "S"), "a flooded east septfoil passes east and west and stops north and south")
+	check(Tracer.septfoil_flood_passes(270, "S") and Tracer.septfoil_flood_passes(270, "N") and not Tracer.septfoil_flood_passes(270, "E") and not Tracer.septfoil_flood_passes(270, "W"), "a flooded south septfoil passes south and north and stops east and west")
+	check(_septfoil_mask_same("septfoil", 0, true) and _septfoil_mask_same("septfoil", 0, false) and not _septfoil_mask_same("septfoil", 90, true) and not _septfoil_mask_same("septfoil", 90, false) and not _septfoil_mask_same("septfoil", 180, true) and _septfoil_mask_same("septfoil", 180, false) and not _septfoil_mask_same("septfoil", 270, true) and not _septfoil_mask_same("septfoil", 270, false), "west septfoil matches both and is not a septfoil first stop, east septfoil shares only the flooded mask and is not a septfoil first stop, and north and south septfoil miss both")
+	var gutta_west := -1
+	var helix_west := -1
+	var heptfoil_west := -1
+	for rot in [0, 90, 180, 270]:
+		if Tracer.gutta_facing(rot) == "W":
+			gutta_west = rot
+		if Tracer.helix_facing(rot) == "W":
+			helix_west = rot
+		if Tracer.heptfoil_facing(rot) == "W":
+			heptfoil_west = rot
+	check(gutta_west == 270 and Tracer.gutta_passes(gutta_west, "W") and not Tracer.gutta_passes(gutta_west, "N") and not Tracer.gutta_passes(gutta_west, "E") and not Tracer.gutta_passes(gutta_west, "S"), "a west gutta passes only west while dry")
+	check(Tracer.gutta_flood_passes(gutta_west, "N") and Tracer.gutta_flood_passes(gutta_west, "S") and not Tracer.gutta_flood_passes(gutta_west, "E") and not Tracer.gutta_flood_passes(gutta_west, "W"), "a west gutta passes north and south under water")
+	check(not _septfoil_mask_same("gutta", gutta_west, true) and not _septfoil_mask_same("gutta", gutta_west, false), "A west-facing gutta misses both and is not a septfoil first stop")
+	check(helix_west == 0 and Tracer.helix_passes(helix_west, "W") and Tracer.helix_passes(helix_west, "N") and Tracer.helix_passes(helix_west, "S") and not Tracer.helix_passes(helix_west, "E"), "a west helix passes west, north, and south while dry")
+	check(Tracer.helix_flood_passes(helix_west, "W") and Tracer.helix_flood_passes(helix_west, "E") and not Tracer.helix_flood_passes(helix_west, "N") and not Tracer.helix_flood_passes(helix_west, "S"), "a west helix passes west and east under water")
+	check(_septfoil_mask_same("helix", helix_west, true) and _septfoil_mask_same("helix", helix_west, false), "A west-facing helix matches both and is the helix pair")
+	check(heptfoil_west == 90 and Tracer.heptfoil_passes(heptfoil_west, "W") and Tracer.heptfoil_passes(heptfoil_west, "N") and Tracer.heptfoil_passes(heptfoil_west, "S") and not Tracer.heptfoil_passes(heptfoil_west, "E"), "a west heptfoil passes west, north, and south while dry")
+	check(Tracer.heptfoil_flood_passes(heptfoil_west, "W") and Tracer.heptfoil_flood_passes(heptfoil_west, "E") and not Tracer.heptfoil_flood_passes(heptfoil_west, "N") and not Tracer.heptfoil_flood_passes(heptfoil_west, "S"), "a west heptfoil passes west and east under water")
+	check(_septfoil_mask_same("heptfoil", heptfoil_west, true) and _septfoil_mask_same("heptfoil", heptfoil_west, false), "A west-facing heptfoil matches both and is the heptfoil pair")
+	var both_stops: Array = ["boss", "console", "egg", "fusarole", "godroon", "grecque", "helix", "keystone", "palmette", "respond", "skewback", "strapwork", "sexfoil", "polyfoil", "foilage"]
+	var dry_stops: Array = ["beak", "fascia"]
+	var flood_stops: Array = ["archivolt", "cill", "corbel", "crocket", "diaper", "fret", "gargoyle", "gorge", "groin", "gutta", "intrados", "pelta", "quatrefoil", "rosette", "spandrel", "splay", "octofoil", "unifoil", "bifoil"]
+	check(not both_stops.has("septfoil") and not dry_stops.has("septfoil") and not flood_stops.has("septfoil"), "the septfoil is not its own first stop")
+	for kind in both_stops:
+		check(_septfoil_mask_same(str(kind), 0, true) and _septfoil_mask_same(str(kind), 0, false), "the first stop is the %s pair" % str(kind))
+	for kind in dry_stops:
+		check(_septfoil_mask_same(str(kind), 0, true) and not _septfoil_mask_same(str(kind), 0, false), "the dry first stop is the north %s" % str(kind))
+	for kind in flood_stops:
+		check(not _septfoil_mask_same(str(kind), 0, true) and _septfoil_mask_same(str(kind), 0, false), "the flooded first stop includes %s" % str(kind))
+	check(not _septfoil_mask_same("hexafoil", 0, true) and not _septfoil_mask_same("hexafoil", 0, false) and not _septfoil_mask_same("foilwork", 0, true) and not _septfoil_mask_same("foilwork", 0, false) and not _septfoil_mask_same("nonfoil", 0, true) and not _septfoil_mask_same("nonfoil", 0, false) and not _septfoil_mask_same("trefoil", 0, true) and not _septfoil_mask_same("trefoil", 0, false), "hexafoil, foilwork, nonfoil, and trefoil miss both at the first stop")
+	check(not _septfoil_mask_same("perpend", 0, true) and not _septfoil_mask_same("perpend", 0, false) and not _septfoil_mask_same("quoin", 270, true) and not _septfoil_mask_same("quoin", 270, false) and not _septfoil_mask_same("closer", 90, true) and not _septfoil_mask_same("closer", 90, false) and not _septfoil_mask_same("voussoir", 180, true) and not _septfoil_mask_same("voussoir", 180, false), "the west perpend stays shared with the west quoin, the west closer, and the west voussoir, and all four miss both")
+	check(Tracer.perpend_facing(0) == "W" and Tracer.quoin_facing(270) == "W" and Tracer.closer_facing(90) == "W" and Tracer.voussoir_facing(180) == "W", "the shared slot pieces face west")
+	check(Tracer.perpend_passes(0, "E") and Tracer.perpend_passes(0, "W") and not Tracer.perpend_passes(0, "N") and not Tracer.perpend_passes(0, "S"), "the west slot swap passes east and west while dry")
+	check(Tracer.perpend_flood_passes(0, "N") and Tracer.perpend_flood_passes(0, "S") and Tracer.perpend_flood_passes(0, "W") and not Tracer.perpend_flood_passes(0, "E"), "the west slot swap passes north, south, and west under water")
+	check(Tracer.hexafoil_facing(0) == "N" and Tracer.hexafoil_facing(90) == "E" and Tracer.hexafoil_facing(180) == "S" and Tracer.hexafoil_facing(270) == "W", "the hexafoil still faces north")
+	check(Tracer.hexafoil_passes(0, "N") and Tracer.hexafoil_passes(0, "E") and Tracer.hexafoil_passes(0, "W") and not Tracer.hexafoil_passes(0, "S"), "the hexafoil dry mask still passes north, east, and west and stops south")
+	check(Tracer.hexafoil_flood_passes(0, "N") and Tracer.hexafoil_flood_passes(0, "S") and not Tracer.hexafoil_flood_passes(0, "E") and not Tracer.hexafoil_flood_passes(0, "W"), "the hexafoil flooded mask still passes north and south and stops east and west")
+	check(not _hexafoil_mask_same("quoin", 0, true) and not _hexafoil_mask_same("quoin", 0, false) and not _hexafoil_mask_same("perpend", 90, true) and not _hexafoil_mask_same("perpend", 90, false) and not _hexafoil_mask_same("closer", 180, true) and not _hexafoil_mask_same("closer", 180, false) and not _hexafoil_mask_same("voussoir", 270, true) and not _hexafoil_mask_same("voussoir", 270, false), "the north quoin stays shared with the north perpend, the north closer, and the north voussoir, and all four miss both")
+	var kept_hexafoil := Charts.hexafoil()
+	check(str(kept_hexafoil[0]["title"]) == "The Dry Hexafoil" and str(kept_hexafoil[4]["title"]) == "The West Fillet" and str(kept_hexafoil[5]["title"]) == "The West Foilage" and str(kept_hexafoil[6]["title"]) == "The West Girdle" and str(kept_hexafoil[7]["title"]) == "The Hexafoil Line", "hexafoil charts 1247-1254 keep their titles")
+	var fillet_west := -1
+	var foilage_west := -1
+	var girdle_west := -1
+	for rot in [0, 90, 180, 270]:
+		if Tracer.fillet_facing(rot) == "W":
+			fillet_west = rot
+		if Tracer.foilage_facing(rot) == "W":
+			foilage_west = rot
+		if Tracer.girdle_facing(rot) == "W":
+			girdle_west = rot
+	check(fillet_west == 270 and Tracer.fillet_passes(fillet_west, "E") and not Tracer.fillet_passes(fillet_west, "N") and not Tracer.fillet_passes(fillet_west, "W") and not Tracer.fillet_passes(fillet_west, "S"), "The West Fillet stays dry only east")
+	check(not _hexafoil_flood_of("fillet", fillet_west, "N") and not _hexafoil_flood_of("fillet", fillet_west, "E") and not _hexafoil_flood_of("fillet", fillet_west, "S") and not _hexafoil_flood_of("fillet", fillet_west, "W"), "The West Fillet stays shut under water")
+	check(foilage_west == 0 and Tracer.foilage_passes(foilage_west, "W") and Tracer.foilage_passes(foilage_west, "N") and Tracer.foilage_passes(foilage_west, "S") and not Tracer.foilage_passes(foilage_west, "E"), "The West Foilage stays dry west-north-south")
+	check(Tracer.foilage_flood_passes(foilage_west, "W") and Tracer.foilage_flood_passes(foilage_west, "E") and not Tracer.foilage_flood_passes(foilage_west, "N") and not Tracer.foilage_flood_passes(foilage_west, "S"), "The West Foilage flood stays west-east")
+	check(girdle_west == 270 and Tracer.girdle_passes(girdle_west, "W") and Tracer.girdle_passes(girdle_west, "N") and not Tracer.girdle_passes(girdle_west, "E") and not Tracer.girdle_passes(girdle_west, "S"), "The West Girdle stays dry west-north")
+	check(Tracer.girdle_flood_passes(girdle_west, "E") and Tracer.girdle_flood_passes(girdle_west, "N") and not Tracer.girdle_flood_passes(girdle_west, "W") and not Tracer.girdle_flood_passes(girdle_west, "S"), "The West Girdle flood stays east-north")
+	check(Tracer.bifoil_facing(0) == "E" and Tracer.bifoil_facing(90) == "S" and Tracer.bifoil_facing(180) == "W" and Tracer.bifoil_facing(270) == "N", "the bifoil still faces east")
+	check(Tracer.bifoil_passes(0, "E") and Tracer.bifoil_passes(0, "S") and Tracer.bifoil_passes(0, "N") and not Tracer.bifoil_passes(0, "W"), "the bifoil dry mask still passes east, south, and north and stops west")
+	check(Tracer.bifoil_flood_passes(0, "E") and Tracer.bifoil_flood_passes(0, "W") and not Tracer.bifoil_flood_passes(0, "S") and not Tracer.bifoil_flood_passes(0, "N"), "the bifoil flooded mask still passes east and west and stops south and north")
+	var kept_bifoil := Charts.bifoil()
+	check(str(kept_bifoil[0]["title"]) == "The Dry Bifoil" and str(kept_bifoil[4]["title"]) == "The West Cyma" and str(kept_bifoil[5]["title"]) == "The West Cymatium" and str(kept_bifoil[6]["title"]) == "The West Dwang" and str(kept_bifoil[7]["title"]) == "The Bifoil Line", "bifoil charts 1239-1246 keep their titles")
+	check(Tracer.trefoil_facing(0) == "S" and Tracer.trefoil_facing(90) == "W" and Tracer.trefoil_facing(180) == "N" and Tracer.trefoil_facing(270) == "E", "the trefoil still faces south")
+	check(Tracer.trefoil_passes(0, "S") and Tracer.trefoil_passes(0, "W") and Tracer.trefoil_passes(0, "E") and not Tracer.trefoil_passes(0, "N"), "the trefoil dry mask still passes south, west, and east and stops north")
+	check(Tracer.trefoil_flood_passes(0, "S") and Tracer.trefoil_flood_passes(0, "N") and not Tracer.trefoil_flood_passes(0, "W") and not Tracer.trefoil_flood_passes(0, "E"), "the trefoil flooded mask still passes south and north and stops west and east")
+	var kept_trefoil := Charts.trefoil()
+	check(str(kept_trefoil[0]["title"]) == "The Dry Trefoil" and str(kept_trefoil[4]["title"]) == "The West Closer" and str(kept_trefoil[5]["title"]) == "The West Corona" and str(kept_trefoil[6]["title"]) == "The West Cripple" and str(kept_trefoil[7]["title"]) == "The Trefoil Line", "trefoil charts 1231-1238 keep their titles")
+	check(Tracer.foilage_facing(0) == "W" and Tracer.foilage_facing(90) == "N" and Tracer.foilage_facing(180) == "E" and Tracer.foilage_facing(270) == "S", "the foilage still faces west")
+	check(Tracer.foilage_passes(0, "W") and Tracer.foilage_passes(0, "N") and Tracer.foilage_passes(0, "S") and not Tracer.foilage_passes(0, "E"), "the foilage dry mask still passes west, north, and south and stops east")
+	check(Tracer.foilage_flood_passes(0, "W") and Tracer.foilage_flood_passes(0, "E") and not Tracer.foilage_flood_passes(0, "N") and not Tracer.foilage_flood_passes(0, "S"), "the foilage flooded mask still passes west and east and stops north and south")
+	var kept_foilage := Charts.foilage()
+	check(str(kept_foilage[0]["title"]) == "The Dry Foilage" and str(kept_foilage[4]["title"]) == "The West Casement" and str(kept_foilage[5]["title"]) == "The West Chambranle" and str(kept_foilage[6]["title"]) == "The West Chamfer" and str(kept_foilage[7]["title"]) == "The Foilage Line", "foilage charts 1223-1230 keep their titles")
+	check(Tracer.foilwork_facing(0) == "N" and Tracer.foilwork_facing(90) == "E" and Tracer.foilwork_facing(180) == "S" and Tracer.foilwork_facing(270) == "W", "the foilwork still faces north")
+	check(Tracer.foilwork_passes(0, "N") and Tracer.foilwork_passes(0, "E") and Tracer.foilwork_passes(0, "W") and not Tracer.foilwork_passes(0, "S"), "the foilwork dry mask still passes north, east, and west and stops south")
+	check(Tracer.foilwork_flood_passes(0, "N") and Tracer.foilwork_flood_passes(0, "S") and not Tracer.foilwork_flood_passes(0, "E") and not Tracer.foilwork_flood_passes(0, "W"), "the foilwork flooded mask still passes north and south and stops east and west")
+	var kept_foilwork := Charts.foilwork()
+	check(str(kept_foilwork[0]["title"]) == "The Dry Foilwork" and str(kept_foilwork[4]["title"]) == "The West Billet" and str(kept_foilwork[5]["title"]) == "The West Bolection" and str(kept_foilwork[6]["title"]) == "The West Boss" and str(kept_foilwork[7]["title"]) == "The Foilwork Line", "foilwork charts 1215-1222 keep their titles")
+
+
+func test_septfoil_book() -> void:
+	var book := Charts.septfoil()
+	check(book.size() == 8, "the septfoil book has eight charts")
+	var titles := ["The Dry Septfoil", "The Turned Septfoil", "The East Septfoil", "The South Septfoil", "The West Gutta", "The West Helix", "The West Heptfoil", "The Septfoil Line"]
+	for i in book.size():
+		var chart: Dictionary = book[i]
+		check(str(chart["harbor"]) == Charts.SEPTFOIL, "chart %s belongs to the septfoil" % str(chart["id"]))
+		check(str(chart["title"]) == titles[i], "chart %s keeps its title" % str(chart["id"]))
+		check(str(chart["title"]) != "The West Fillet" and str(chart["title"]) != "The West Foilage" and str(chart["title"]) != "The West Girdle" and str(chart["title"]) != "The West Godroon" and str(chart["title"]) != "The West Gola" and str(chart["title"]) != "The West Gorge" and str(chart["title"]) != "The West Goutte" and str(chart["title"]) != "The West Grecque" and str(chart["title"]) != "The West Grille" and str(chart["title"]) != "The West Groin" and str(chart["title"]) != "The West Guilloche" and str(chart["title"]) != "The West Hexafoil" and str(chart["title"]) != "The West Hood" and str(chart["title"]) != "The West Impost" and str(chart["title"]) != "The West Cyma", "used titles stay off the septfoil")
+		check(int(chart["solution_tide_index"]) == 0, "chart %s solves while dry" % str(chart["id"]))
+		check(int(chart["start_tide_index"]) == 0, "chart %s opens while dry" % str(chart["id"]))
+		_expect_septfoil_misses(chart)
+		_expect_septfoil_rotations(chart)
+	var dry_teach := str(book[0]["teach"]).to_lower()
+	check(dry_teach.contains("west, north, and south") and dry_teach.contains("boss") and dry_teach.contains("polyfoil") and dry_teach.contains("foilage") and dry_teach.contains("helix") and dry_teach.contains("beak") and dry_teach.contains("bifoil") and dry_teach.contains("perpend") and not dry_teach.contains("north, east, and west pass and south") and not dry_teach.contains("east, south, and north"), "chart 1255 names the west facing and keeps the measured dry list")
+	check(str(book[4]["teach"]).contains("misses both") and str(book[4]["teach"]).contains("only west") and str(book[4]["teach"]).contains("north and south") and str(book[4]["teach"]).contains("East stays dark."), "chart 1259 keeps the gutta mask")
+	check(str(book[5]["teach"]).contains("matches both") and str(book[5]["teach"]).contains("west, north, and south") and str(book[5]["teach"]).contains("west and east") and str(book[5]["teach"]).contains("East stays dark."), "chart 1260 keeps the helix mask")
+	check(str(book[6]["teach"]).contains("matches both") and str(book[6]["teach"]).contains("west, north, and south") and str(book[6]["teach"]).contains("west and east") and str(book[6]["teach"]).contains("East stays dark."), "chart 1261 keeps the heptfoil mask")
+	var hinted: Dictionary = book[0]
+	var solved_hint := Charts.make_state(hinted, true)
+	check(not Hints.wrong_pieces(hinted, solved_hint).has("O"), "a hint accepts the held west septfoil")
+	var opposite_hint := Charts.duplicate_state(solved_hint)
+	opposite_hint["pieces"]["O"]["rot"] = 180
+	check(Hints.wrong_pieces(hinted, opposite_hint).has("O") and not Tracer.is_cleared(hinted, opposite_hint), "the opposite septfoil facing stops, and the hint keeps the held facing")
+	var line_teach := str(book[7]["teach"]).to_lower()
+	check(line_teach.contains("it faces west") and line_teach.contains("while it is dry, west, north, and south") and line_teach.contains("while it is flooded, west and east") and line_teach.contains("wide-dry") and line_teach.contains("both neighbors") and line_teach.contains("opposite heading") and line_teach.contains("west-facing perpend is the slot swap") and line_teach.contains("west-facing quoin misses both") and line_teach.contains("west-facing closer misses both") and line_teach.contains("west-facing voussoir misses both") and line_teach.contains("west-facing boss matches both at the first stop") and line_teach.contains("is the boss pair") and line_teach.contains("west-facing polyfoil matches both at the first stop") and line_teach.contains("is the polyfoil pair") and line_teach.contains("west-facing foilage matches both at the first stop") and line_teach.contains("is the foilage pair") and line_teach.contains("west-facing helix matches both at the first stop") and line_teach.contains("is the helix pair") and line_teach.contains("north-facing beak shares only the dry") and line_teach.contains("east-facing unifoil shares only the flooded") and line_teach.contains("east-facing bifoil shares only the flooded") and line_teach.contains("not the hexafoil pair") and line_teach.contains("not the bifoil pair") and line_teach.contains("not the foilwork pair") and line_teach.contains("not the unifoil pair") and line_teach.contains("west-facing gutta misses both") and line_teach.contains("west-facing heptfoil matches both") and line_teach.contains("mullion misses both") and line_teach.contains("transom misses both") and line_teach.contains("lintel misses both") and not line_teach.contains("it faces north") and not line_teach.contains("it faces east") and not line_teach.contains("it faces south") and not line_teach.contains("is the septfoil pair") and not line_teach.contains("not the boss pair") and not line_teach.contains("not the polyfoil pair") and not line_teach.contains("not the foilage pair"), "chart 1262 names the wide-dry neighbors")
+	var line: Dictionary = book[7]
+	var lit: Dictionary = Tracer.trace(line, Charts.make_state(line, true))
+	check(not bool(lit["boats"]["Hb"]), "the septfoil line keeps the hull dark")
+	var high: Dictionary = Charts.duplicate_state(Charts.make_state(line, true))
+	high["tide_index"] = 1
+	var high_trace: Dictionary = Tracer.trace(line, high)
+	check(bool(high_trace["boats"]["Hb"]) and not Tracer.is_cleared(line, high), "high water lights the septfoil hull and does not clear")
+	check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280 and int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720, "the window stays 1280 by 720")
+
+
+func _expect_septfoil_rotations(chart: Dictionary) -> void:
+	var sol_rot := 0
+	var start_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+			start_rot = int(piece["start_rot"])
+	check(start_rot != sol_rot, "chart %s starts off the solving facing" % str(chart["id"]))
+	for rot in [0, 90, 180, 270]:
+		if rot == sol_rot:
+			_expect_septfoil_same(chart, "O", "septfoil", rot, "chart %s septfoil rotation %d shares the dry headings" % [str(chart["id"]), rot])
+		else:
+			_expect_septfoil_miss(chart, "O", "septfoil", rot, "chart %s septfoil rotation %d misses" % [str(chart["id"]), rot])
+
+
+func _expect_septfoil_misses(chart: Dictionary) -> void:
+	var kinds: Array = ["lintel", "mullion", "transom", "casement", "jamb", "astragal", "scotia", "torus", "ogee", "ovolo", "cavetto", "fillet", "corona", "bead", "quirk", "cyma", "fascia", "soffit", "drip", "beak", "hood", "throat", "larmier", "cill", "threshold", "impost", "architrave", "archivolt", "abacus", "rebate", "echinus", "annulet", "listel", "necking", "taenia", "baguette", "reglet", "billet", "reed", "staff", "thumb", "roll", "gutta", "dentil", "cymatium", "regula", "apophyge", "plinth", "mutule", "modillion", "triglyph", "acroterion", "antefix", "metope", "antepagment", "diazoma", "sima", "chamfer", "girdle", "trochilus", "talon", "bellcast", "bolection", "nosing", "embrasure", "splay", "reveal", "arris", "ingo", "scontion", "scoinson", "lining", "backband", "nogging", "chambranle", "dwang", "cripple", "ashlar", "quoin", "perpend", "closer", "voussoir", "kneeler", "skewback", "springer", "intrados", "extrados", "keystone", "dosseret", "spandrel", "tympanum", "respond", "cordon", "corbel", "cartouche", "console", "crossette", "crocket", "dart", "egg", "fleuron", "fret", "frieze", "fusarole", "gadroon", "gargoyle", "geison", "godroon", "gola", "gorge", "goutte", "grecque", "grille", "groin", "guilloche", "helix", "interlace", "diaper", "knotwork", "strapwork", "basketwork", "pelta", "rinceau", "palmette", "patera", "rosette", "roundel", "boss", "medallion", "quatrefoil", "cinquefoil", "sexfoil", "heptfoil", "octofoil", "multifoil", "polyfoil", "nonfoil", "unifoil", "foilwork", "foilage", "trefoil", "bifoil", "hexafoil"]
+	var sol_rot := 0
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["id"]) == "O":
+			sol_rot = int(piece["solution_rot"])
+	var same := 0
+	var matched: Array = []
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		var pid := str(piece["id"])
+		for kind in kinds:
+			for rot in [0, 90, 180, 270]:
+				if _septfoil_same_dry(str(kind), rot, sol_rot):
+					same += 1
+					matched.append("%s@%d" % [str(kind), rot])
+					_expect_septfoil_same(chart, pid, str(kind), rot, "chart %s %s %s at %d opens the same dry headings" % [str(chart["id"]), pid, str(kind), rot])
+				else:
+					_expect_septfoil_miss(chart, pid, str(kind), rot, "chart %s %s %s at %d misses" % [str(chart["id"]), pid, str(kind), rot])
+	check(same == 72, "chart %s shares its dry docks with seventy-two septfoil rotations (found %d: %s)" % [str(chart["id"]), same, str(matched)])
+
+
+func _septfoil_same_dry(kind: String, rot: int, septfoil_rot: int) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		if _kind_dry_passes(kind, rot, dir) != Tracer.septfoil_passes(septfoil_rot, dir):
+			return false
+	return true
+
+
+func _septfoil_mask_same(kind: String, rot: int, dry: bool) -> bool:
+	for dir in ["N", "E", "S", "W"]:
+		var theirs := _kind_dry_passes(kind, rot, dir) if dry else _septfoil_flood_of(kind, rot, dir)
+		var ours := Tracer.septfoil_passes(0, dir) if dry else Tracer.septfoil_flood_passes(0, dir)
+		if theirs != ours:
+			return false
+	return true
+
+
+func _expect_septfoil_same(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _expect_septfoil_miss(chart: Dictionary, piece_id: String, kind: String, rot: int, label: String) -> void:
+	var copy: Dictionary = chart.duplicate(true)
+	_retarget(copy, piece_id, kind, rot)
+	check(not Tracer.is_cleared(copy, Charts.make_state(copy, true)), label)
+
+
+func _septfoil_flood_of(kind: String, rot: int, dir: String) -> bool:
+	if kind == "hexafoil":
+		return Tracer.hexafoil_flood_passes(rot, dir)
+	if kind == "septfoil":
+		return Tracer.septfoil_flood_passes(rot, dir)
+	return _hexafoil_flood_of(kind, rot, dir)
+
 
 func test_heptfoil_rule() -> void:
 	check(Tracer.heptfoil_facing(0) == "S" and Tracer.heptfoil_facing(90) == "W" and Tracer.heptfoil_facing(180) == "N" and Tracer.heptfoil_facing(270) == "E", "heptfoil facing follows the quarter turn")
@@ -60079,8 +60288,53 @@ func test_smoke() -> void:
 		hexafoil_rect = main.hexafoil_book_button.get_global_rect()
 	check(hexafoil_side.grow(1.0).encloses(hexafoil_rect), "the hexafoil book button sits inside the side panel")
 	check(hexafoil_rect.size.x + 0.5 >= main.hexafoil_book_button.get_minimum_size().x, "the hexafoil label has room")
+
+	main.unlocked[1254] = false
+	main._refresh_chrome()
+	check(main.septfoil_book_button.disabled, "the septfoil stays locked until the hexafoil line is held")
+	main.unlocked[1253] = true
+	check(main.select_chart(1253), "chart 1254 opens when unlocked")
+	check(main.septfoil_book_button.disabled, "opening the hexafoil line does not unlock the septfoil")
+	main.state = Charts.duplicate_state(Charts.make_state(main.chart, true))
+	main._refresh()
+	main.try_lock()
+	check(main.board_locked and main.unlocked[1254], "holding the hexafoil line opens the septfoil")
+	main._advance_from_win()
+	check(str(main.chart["id"]) == "1255", "next chart from the hexafoil line enters The Dry Septfoil")
+	check(main.septfoil_grid.visible and not main.hexafoil_grid.visible and not main.bifoil_grid.visible, "the septfoil grid opens with The Dry Septfoil")
+	check(str(main.harbor_label.text) == Charts.SEPTFOIL, "the harbor name follows the septfoil")
+	check(str(main.tide_readout.text).to_lower().contains("septfoil") and str(main.tide_readout.text).to_lower().contains("west"), "chart 1255 names the west septfoil in the water readout")
+	var septfoil_cell := Charts.piece_cell(main.chart, main.state, "O")
+	check(str(main.selected_id) == "O" and int(main.state["pieces"]["O"]["rot"]) == 90, "chart 1255 starts one turn from west")
+	check(int(main.state["tide_index"]) == 0, "chart 1255 opens while dry")
+	_click_cell(main, septfoil_cell.x, septfoil_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 180, "a click turns the septfoil from north to east")
+	var septfoil_status := str(main.status_label.text).to_lower()
+	check(septfoil_status.contains("west") and septfoil_status.contains("it faces west") and septfoil_status.contains("the facing and both neighbors") and septfoil_status.contains("the facing and the opposite heading") and not septfoil_status.contains("counterclockwise") and not septfoil_status.contains("next clockwise") and not septfoil_status.contains("it faces east") and not septfoil_status.contains("it faces south") and not septfoil_status.contains("it faces north") and not septfoil_status.contains("only the opposite") and not septfoil_status.contains("only the facing") and not septfoil_status.contains("every heading except"), "the septfoil says it faces west, the facing and both neighbors pass while dry, and the facing and the opposite heading pass under water")
+	_click_cell(main, septfoil_cell.x, septfoil_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 270, "the next click turns the septfoil south")
+	_click_cell(main, septfoil_cell.x, septfoil_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 0, "the next click turns the septfoil west")
+	_click_cell(main, septfoil_cell.x, septfoil_cell.y, false)
+	check(int(main.state["pieces"]["O"]["rot"]) == 90, "four clicks restore the north facing")
+	main._on_book_pressed(157)
+	await process_frame
+	check(str(main.chart["id"]) == "1255", "Septfoil returns to The Dry Septfoil")
+	check(_chart_row_fits(main.septfoil_grid, main._side), "the septfoil chart row fits in the window")
+	var septfoil_rect: Rect2 = main.septfoil_book_button.get_global_rect()
+	var septfoil_side: Rect2 = main._side.get_global_rect()
+	if not septfoil_side.grow(1.0).encloses(septfoil_rect):
+		var septfoil_scroll: ScrollContainer = main._side.get_child(0)
+		if septfoil_rect.position.y < septfoil_side.position.y:
+			septfoil_scroll.scroll_vertical -= int(septfoil_side.position.y - septfoil_rect.position.y + 4)
+		else:
+			septfoil_scroll.scroll_vertical += int(septfoil_rect.end.y - septfoil_side.end.y + 4)
+		await process_frame
+		septfoil_rect = main.septfoil_book_button.get_global_rect()
+	check(septfoil_side.grow(1.0).encloses(septfoil_rect), "the septfoil book button sits inside the side panel")
+	check(septfoil_rect.size.x + 0.5 >= main.septfoil_book_button.get_minimum_size().x, "the septfoil label has room")
 	main._on_book_pressed(13)
-	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible and not main.perpend_grid.visible and not main.closer_grid.visible and not main.voussoir_grid.visible and not main.kneeler_grid.visible and not main.skewback_grid.visible and not main.springer_grid.visible and not main.intrados_grid.visible and not main.extrados_grid.visible and not main.keystone_grid.visible and not main.dosseret_grid.visible and not main.spandrel_grid.visible and not main.tympanum_grid.visible and not main.respond_grid.visible and not main.cordon_grid.visible and not main.corbel_grid.visible and not main.cartouche_grid.visible and not main.console_grid.visible and not main.crossette_grid.visible and not main.crocket_grid.visible and not main.dart_grid.visible and not main.egg_grid.visible and not main.fleuron_grid.visible and not main.fret_grid.visible and not main.frieze_grid.visible and not main.fusarole_grid.visible and not main.gadroon_grid.visible and not main.gargoyle_grid.visible and not main.geison_grid.visible and not main.godroon_grid.visible and not main.gola_grid.visible and not main.gorge_grid.visible and not main.goutte_grid.visible and not main.grecque_grid.visible and not main.grille_grid.visible and not main.groin_grid.visible and not main.guilloche_grid.visible and not main.helix_grid.visible and not main.interlace_grid.visible and not main.diaper_grid.visible and not main.knotwork_grid.visible and not main.strapwork_grid.visible and not main.basketwork_grid.visible and not main.pelta_grid.visible and not main.rinceau_grid.visible and not main.palmette_grid.visible and not main.patera_grid.visible and not main.rosette_grid.visible and not main.roundel_grid.visible and not main.boss_grid.visible and not main.medallion_grid.visible and not main.quatrefoil_grid.visible and not main.cinquefoil_grid.visible and not main.sexfoil_grid.visible and not main.heptfoil_grid.visible and not main.octofoil_grid.visible and not main.multifoil_grid.visible and not main.polyfoil_grid.visible and not main.nonfoil_grid.visible and not main.unifoil_grid.visible and not main.foilwork_grid.visible and not main.foilage_grid.visible and not main.trefoil_grid.visible and not main.bifoil_grid.visible and not main.hexafoil_grid.visible, "the weir book still opens")
+	check(main.weir_grid.visible and not main.lintel_grid.visible and not main.mullion_grid.visible and not main.transom_grid.visible and not main.casement_grid.visible and not main.jamb_grid.visible and not main.astragal_grid.visible and not main.scotia_grid.visible and not main.torus_grid.visible and not main.ogee_grid.visible and not main.ovolo_grid.visible and not main.cavetto_grid.visible and not main.fillet_grid.visible and not main.corona_grid.visible and not main.bead_grid.visible and not main.quirk_grid.visible and not main.cyma_grid.visible and not main.fascia_grid.visible and not main.soffit_grid.visible and not main.drip_grid.visible and not main.beak_grid.visible and not main.hood_grid.visible and not main.throat_grid.visible and not main.larmier_grid.visible and not main.cill_grid.visible and not main.threshold_grid.visible and not main.impost_grid.visible and not main.architrave_grid.visible and not main.archivolt_grid.visible and not main.abacus_grid.visible and not main.rebate_grid.visible and not main.echinus_grid.visible and not main.annulet_grid.visible and not main.listel_grid.visible and not main.necking_grid.visible and not main.taenia_grid.visible and not main.baguette_grid.visible and not main.reglet_grid.visible and not main.billet_grid.visible and not main.reed_grid.visible and not main.staff_grid.visible and not main.thumb_grid.visible and not main.roll_grid.visible and not main.gutta_grid.visible and not main.dentil_grid.visible and not main.cymatium_grid.visible and not main.regula_grid.visible and not main.apophyge_grid.visible and not main.plinth_grid.visible and not main.mutule_grid.visible and not main.modillion_grid.visible and not main.triglyph_grid.visible and not main.acroterion_grid.visible and not main.antefix_grid.visible and not main.metope_grid.visible and not main.antepagment_grid.visible and not main.diazoma_grid.visible and not main.sima_grid.visible and not main.chamfer_grid.visible and not main.girdle_grid.visible and not main.trochilus_grid.visible and not main.talon_grid.visible and not main.bellcast_grid.visible and not main.bolection_grid.visible and not main.nosing_grid.visible and not main.embrasure_grid.visible and not main.splay_grid.visible and not main.reveal_grid.visible and not main.arris_grid.visible and not main.ingo_grid.visible and not main.scontion_grid.visible and not main.scoinson_grid.visible and not main.lining_grid.visible and not main.backband_grid.visible and not main.nogging_grid.visible and not main.chambranle_grid.visible and not main.dwang_grid.visible and not main.cripple_grid.visible and not main.ashlar_grid.visible and not main.quoin_grid.visible and not main.perpend_grid.visible and not main.closer_grid.visible and not main.voussoir_grid.visible and not main.kneeler_grid.visible and not main.skewback_grid.visible and not main.springer_grid.visible and not main.intrados_grid.visible and not main.extrados_grid.visible and not main.keystone_grid.visible and not main.dosseret_grid.visible and not main.spandrel_grid.visible and not main.tympanum_grid.visible and not main.respond_grid.visible and not main.cordon_grid.visible and not main.corbel_grid.visible and not main.cartouche_grid.visible and not main.console_grid.visible and not main.crossette_grid.visible and not main.crocket_grid.visible and not main.dart_grid.visible and not main.egg_grid.visible and not main.fleuron_grid.visible and not main.fret_grid.visible and not main.frieze_grid.visible and not main.fusarole_grid.visible and not main.gadroon_grid.visible and not main.gargoyle_grid.visible and not main.geison_grid.visible and not main.godroon_grid.visible and not main.gola_grid.visible and not main.gorge_grid.visible and not main.goutte_grid.visible and not main.grecque_grid.visible and not main.grille_grid.visible and not main.groin_grid.visible and not main.guilloche_grid.visible and not main.helix_grid.visible and not main.interlace_grid.visible and not main.diaper_grid.visible and not main.knotwork_grid.visible and not main.strapwork_grid.visible and not main.basketwork_grid.visible and not main.pelta_grid.visible and not main.rinceau_grid.visible and not main.palmette_grid.visible and not main.patera_grid.visible and not main.rosette_grid.visible and not main.roundel_grid.visible and not main.boss_grid.visible and not main.medallion_grid.visible and not main.quatrefoil_grid.visible and not main.cinquefoil_grid.visible and not main.sexfoil_grid.visible and not main.heptfoil_grid.visible and not main.octofoil_grid.visible and not main.multifoil_grid.visible and not main.polyfoil_grid.visible and not main.nonfoil_grid.visible and not main.unifoil_grid.visible and not main.foilwork_grid.visible and not main.foilage_grid.visible and not main.trefoil_grid.visible and not main.bifoil_grid.visible and not main.hexafoil_grid.visible and not main.septfoil_grid.visible, "the weir book still opens")
 	main.select_chart(0)
 	main.restart_chart()
 	var before_rot := int(main.state["pieces"]["M"]["rot"])
@@ -60287,8 +60541,9 @@ func _walk(chart: Dictionary, state: Dictionary, index: int, found: Array) -> vo
 	# A unifoil has four facings. Rot zero faces east. Dry, east, south, and north pass. Flooded, east and west pass and south and north stop. Opposite facings do not share the dry set. An east-facing corbel owns both masks.
 	# A foilwork has four facings. Rot zero faces north. Dry, north, east, and west pass. Flooded, north and south pass and east and west stop. Opposite facings do not share the dry set. A north-facing cartouche owns both masks.
 	# A foilage has four facings. Rot zero faces west. Dry, west, north, and south pass. Flooded, west and east pass and north and south stop. Opposite facings do not share the dry set. A west-facing boss owns both masks.
+	# A septfoil has four facings. Rot zero faces west. Dry, west, north, and south pass. Flooded, west and east pass and north and south stop. Opposite facings do not share the dry set. A west-facing boss owns both masks.
 	var rots: Array = [0]
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend" or kind == "closer" or kind == "voussoir" or kind == "kneeler" or kind == "skewback" or kind == "springer" or kind == "intrados" or kind == "extrados" or kind == "keystone" or kind == "dosseret" or kind == "spandrel" or kind == "tympanum" or kind == "respond" or kind == "cordon" or kind == "corbel" or kind == "cartouche" or kind == "console" or kind == "crossette" or kind == "crocket" or kind == "dart" or kind == "egg" or kind == "fleuron" or kind == "fret" or kind == "frieze" or kind == "fusarole" or kind == "gadroon" or kind == "gargoyle" or kind == "geison" or kind == "godroon" or kind == "gola" or kind == "gorge" or kind == "goutte" or kind == "grecque" or kind == "grille" or kind == "groin" or kind == "guilloche" or kind == "helix" or kind == "interlace" or kind == "diaper" or kind == "knotwork" or kind == "strapwork" or kind == "basketwork" or kind == "pelta" or kind == "rinceau" or kind == "palmette" or kind == "patera" or kind == "rosette" or kind == "roundel" or kind == "boss" or kind == "medallion" or kind == "quatrefoil" or kind == "cinquefoil" or kind == "sexfoil" or kind == "heptfoil" or kind == "octofoil" or kind == "multifoil" or kind == "polyfoil" or kind == "nonfoil" or kind == "unifoil" or kind == "foilwork" or kind == "foilage" or kind == "trefoil" or kind == "bifoil" or kind == "hexafoil":
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend" or kind == "closer" or kind == "voussoir" or kind == "kneeler" or kind == "skewback" or kind == "springer" or kind == "intrados" or kind == "extrados" or kind == "keystone" or kind == "dosseret" or kind == "spandrel" or kind == "tympanum" or kind == "respond" or kind == "cordon" or kind == "corbel" or kind == "cartouche" or kind == "console" or kind == "crossette" or kind == "crocket" or kind == "dart" or kind == "egg" or kind == "fleuron" or kind == "fret" or kind == "frieze" or kind == "fusarole" or kind == "gadroon" or kind == "gargoyle" or kind == "geison" or kind == "godroon" or kind == "gola" or kind == "gorge" or kind == "goutte" or kind == "grecque" or kind == "grille" or kind == "groin" or kind == "guilloche" or kind == "helix" or kind == "interlace" or kind == "diaper" or kind == "knotwork" or kind == "strapwork" or kind == "basketwork" or kind == "pelta" or kind == "rinceau" or kind == "palmette" or kind == "patera" or kind == "rosette" or kind == "roundel" or kind == "boss" or kind == "medallion" or kind == "quatrefoil" or kind == "cinquefoil" or kind == "sexfoil" or kind == "heptfoil" or kind == "octofoil" or kind == "multifoil" or kind == "polyfoil" or kind == "nonfoil" or kind == "unifoil" or kind == "foilwork" or kind == "foilage" or kind == "trefoil" or kind == "bifoil" or kind == "hexafoil" or kind == "septfoil":
 		rots = [0, 90, 180, 270]
 	elif kind != "shutter" and kind != "well" and kind != "siphon" and kind != "lintel" and kind != "mullion" and kind != "transom":
 		rots = [0, 90]
