@@ -19,6 +19,9 @@ const KEY_F47 := 4194378
 const KEY_F48 := 4194379
 const KEY_F49 := 4194380
 const KEY_F50 := 4194381
+const KEY_F51 := 4194382
+const KEY_F52 := 4194383
+const KEY_F53 := 4194384
 
 # A 1920×1200 screen clips a wider window. Two footer lines need 10px more than the old one-line gap.
 const WINDOW_SIZE := Vector2(1920, 730)
@@ -61,6 +64,25 @@ var world = null
 var acc := 0.0
 var last_result := {}
 var font: Font
+var tab_view: SubViewport
+var tab_layer: Node2D
+var _layout_key := ""
+var _layout_cache: Dictionary = {}
+var _view_key := ""
+var _rule_key := ""
+var _rule_lines: PackedStringArray = PackedStringArray()
+
+
+class TabLayer extends Node2D:
+	var host
+
+	func _draw() -> void:
+		if host == null or host.font == null or host.rooms.is_empty():
+			return
+		var lay: Dictionary = host._layout()
+		var size: Vector2 = lay.size
+		draw_rect(Rect2(Vector2.ZERO, size), host.COL_BG)
+		host._draw_tabs(lay, self)
 
 
 func _ready() -> void:
@@ -81,12 +103,28 @@ func boot() -> void:
 		planners.append(Planner.new(room))
 	selected_dir = Rules.Dir.EAST
 	selected_kind = _default_kind()
+	if tab_view == null:
+		var view := SubViewport.new()
+		view.disable_3d = true
+		view.transparent_bg = false
+		view.gui_disable_input = true
+		view.handle_input_locally = false
+		view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		view.size = Vector2i(int(WINDOW_SIZE.x), int(WINDOW_SIZE.y))
+		var layer := TabLayer.new()
+		layer.host = self
+		view.add_child(layer)
+		tab_view = view
+		tab_layer = layer
+		add_child(view)
+	_refresh_tabs()
 	queue_redraw()
 
 
 func _process(delta: float) -> void:
 	if rooms.is_empty():
 		return
+	_note_view()
 	var cell := _cell_at(get_local_mouse_position())
 	if cell != hover:
 		hover = cell
@@ -99,7 +137,37 @@ func _process(delta: float) -> void:
 		acc -= TICK_SEC
 		_advance_tick()
 		steps += 1
-	queue_redraw()
+	# A tick changes the board. The room strip does not, so it stays on its own layer.
+	if steps > 0:
+		queue_redraw()
+
+
+func _note_view() -> void:
+	if not is_inside_tree():
+		return
+	var view := get_viewport_rect().size
+	if view.x < 100.0 or view.y < 100.0:
+		return
+	var key := "%d|%d" % [int(view.x), int(view.y)]
+	if key == _view_key:
+		return
+	_view_key = key
+	_layout_key = ""
+	_refresh_tabs()
+
+
+func _refresh_tabs() -> void:
+	if tab_view == null:
+		return
+	var size := WINDOW_SIZE
+	if is_inside_tree():
+		var view := get_viewport_rect().size
+		if view.x >= 100.0 and view.y >= 100.0:
+			size = view
+	tab_view.size = Vector2i(maxi(int(size.x), 1), maxi(int(size.y), 1))
+	# Bake the room strip once. Replaying hundreds of tab strings every tick dominated frame time.
+	tab_layer.queue_redraw()
+	tab_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -124,17 +192,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_click(button: int, pos: Vector2) -> void:
 	var lay := _layout()
-	for index in lay.tabs.size():
-		if lay.tabs[index].has_point(pos):
-			if is_unlocked(rooms[index].id):
-				_select_room(index)
-			return
+	# The run control is drawn above the room strip where the two overlap.
 	if lay.run_btn.has_point(pos):
 		_on_run_pressed()
 		return
 	if lay.restart_btn.has_point(pos):
 		_restart_room()
 		return
+	for index in lay.tabs.size():
+		if lay.tabs[index].has_point(pos):
+			if is_unlocked(rooms[index].id):
+				_select_room(index)
+			return
 	for slot in lay.tray:
 		if slot.rect.has_point(pos):
 			_select_kind(int(slot.kind))
@@ -307,6 +376,8 @@ func _kind_for_key(code: int) -> int:
 		KEY_F49: Rules.Kind.SILICONIZING,
 		KEY_F50: Rules.Kind.VANADIZING,
 		KEY_ESCAPE: Rules.Kind.TITANIZING,
+		KEY_F52: Rules.Kind.NIOBIZING,
+		KEY_F53: Rules.Kind.STANNIZING,
 	}
 	if not map.has(code):
 		return -1
@@ -336,6 +407,7 @@ func _select_room(index: int) -> void:
 	_back_to_edit()
 	room_index = index
 	selected_kind = _default_kind()
+	_refresh_tabs()
 	queue_redraw()
 
 
@@ -395,8 +467,12 @@ func _finish_run() -> void:
 	last_result = world.summarize(_planner().placements) if world != null else {}
 	mode = Mode.DONE
 	if not last_result.is_empty() and last_result.success:
-		cleared[int(_room().id)] = true
+		var room_id := int(_room().id)
+		var fresh := not cleared.has(room_id)
+		cleared[room_id] = true
 		_save_progress()
+		if fresh:
+			_refresh_tabs()
 	queue_redraw()
 
 
@@ -550,6 +626,8 @@ func _kind_order() -> Array:
 		Rules.Kind.SILICONIZING,
 		Rules.Kind.VANADIZING,
 		Rules.Kind.TITANIZING,
+		Rules.Kind.NIOBIZING,
+		Rules.Kind.STANNIZING,
 	]
 
 
@@ -582,6 +660,9 @@ func _layout() -> Dictionary:
 		var view := get_viewport_rect().size
 		if view.x >= 100.0 and view.y >= 100.0:
 			size = view
+	var key := "%d|%d|%d" % [int(size.x), int(size.y), room_index]
+	if key == _layout_key and not _layout_cache.is_empty():
+		return _layout_cache
 	# Past 32 rooms, rows of ten keep each name readable.
 	# The sixth wing adds a fifth row. The seventh adds a sixth.
 	# The eighth adds a seventh. The ninth adds an eighth. The tenth fills that row.
@@ -784,8 +865,16 @@ func _layout() -> Dictionary:
 # seats taken and eight left. Row 75 stays full and row 77 stays closed.
 # The row gap tightens from -28/74 px to -35/75 px so the added row does not move
 # the board. The tab strip stays at y=3. A six-row board stays at 15 px.
-# Esc selects titanizing. The window is 1920 by 730 so it fits a 1920 by 1200 screen.
+# Esc selects titanizing. F52 selects niobizing. F53 selects stannizing.
+# The window is 1920 by 730 so it fits a 1920 by 1200 screen.
 # The footer wraps inside that width, and each tab is 180 px.
+# The ninety-fifth wing fills the eight seats left on row 76. Row 76 stays full and
+# row 77 stays closed, so the strip stays 76 rows and the row gap stays -35/75.
+# The tab strip stays at y=3. A six-row board stays at 15 px.
+# The ninety-sixth wing opens row 77 and takes eight seats. Two seats stay open.
+# Row 76 stays full and row 78 stays closed. The previous gap of -35/75 would drop
+# a six-row cell under 15 px, so the measured gap tightens to -42/76 and the board
+# stays put. The tab strip stays at y=3. A six-row board stays at 15 px.
 	# Shorter tabs give that row back so the rule text keeps its space.
 	var per_row := 8
 	var tab_h := 30.0
@@ -844,7 +933,9 @@ func _layout() -> Dictionary:
 		row_gap = 2.0
 	elif rooms.size() > 24:
 		per_row = 11
-	if rooms.size() > 744:
+	if rooms.size() > 752:
+		row_gap = -42.0 / 76.0
+	elif rooms.size() > 744:
 		row_gap = -35.0 / 75.0
 	elif rooms.size() > 736:
 		row_gap = -28.0 / 74.0
@@ -925,7 +1016,8 @@ func _layout() -> Dictionary:
 			"kind": kinds[index],
 			"rect": Rect2(x0 + index * (slot.x + gap), y0, slot.x, slot.y),
 		})
-	return {
+	_layout_key = key
+	_layout_cache = {
 		"size": size,
 		"tabs": tabs,
 		"play": play,
@@ -938,6 +1030,7 @@ func _layout() -> Dictionary:
 		"tray": tray,
 		"blurb": Rect2(24, tabs_bottom + (0.0 if rooms.size() > 560 else (1.0 if rooms.size() > 528 else 6.0)), size.x - 48, 8.0 if rooms.size() > 560 else (12.0 if rooms.size() > 544 else (20.0 if rooms.size() > 536 else (24.0 if rooms.size() > 528 else 30.0)))),
 	}
+	return _layout_cache
 
 
 func _cell_at(pos: Vector2) -> Vector2i:
@@ -962,30 +1055,36 @@ func _draw() -> void:
 		return
 	var lay := _layout()
 	var size: Vector2 = lay.size
-	draw_rect(Rect2(Vector2.ZERO, size), COL_BG)
+	if tab_view != null and tab_view.get_texture() != null:
+		draw_texture(tab_view.get_texture(), Vector2.ZERO)
+	else:
+		draw_rect(Rect2(Vector2.ZERO, size), COL_BG)
 	var title_y := 0.0 if rooms.size() > 576 else (6.0 if rooms.size() > 568 else 14.0)
 	var title_size := 2 if rooms.size() > 608 else (10 if rooms.size() > 600 else (18 if rooms.size() > 584 else (26 if rooms.size() > 576 else 28)))
 	var wing_y := 0.0 if rooms.size() > 600 else (3.0 if rooms.size() > 584 else (11.0 if rooms.size() > 576 else (18.0 if rooms.size() > 568 else 26.0)))
 	var minute_y := 0.0 if rooms.size() > 600 else (10.0 if rooms.size() > 584 else (18.0 if rooms.size() > 576 else 26.0))
 	var head_size := 2 if rooms.size() > 608 else (10 if rooms.size() > 600 else 15)
 	_text(Vector2(24, title_y), "KILN ROUTE", title_size, COL_TEXT)
-	_text(Vector2(236, wing_y), "ninety-four wings" if rooms.size() > 744 else ("ninety-three wings" if rooms.size() > 736 else ("ninety-two wings" if rooms.size() > 728 else ("ninety-one wings" if rooms.size() > 720 else ("ninety wings" if rooms.size() > 712 else ("eighty-nine wings" if rooms.size() > 704 else ("eighty-eight wings" if rooms.size() > 696 else ("eighty-seven wings" if rooms.size() > 688 else ("eighty-six wings" if rooms.size() > 680 else ("eighty-five wings" if rooms.size() > 672 else ("eighty-four wings" if rooms.size() > 664 else ("eighty-three wings" if rooms.size() > 656 else ("eighty-two wings" if rooms.size() > 648 else ("eighty-one wings" if rooms.size() > 640 else ("eighty wings" if rooms.size() > 632 else ("seventy-nine wings" if rooms.size() > 624 else ("seventy-eight wings" if rooms.size() > 616 else ("seventy-seven wings" if rooms.size() > 608 else ("seventy-six wings" if rooms.size() > 600 else ("seventy-five wings" if rooms.size() > 592 else ("seventy-four wings" if rooms.size() > 584 else ("seventy-three wings" if rooms.size() > 576 else ("seventy-two wings" if rooms.size() > 568 else "seventy-one wings")))))))))))))))))))))), head_size, COL_DIM)
+	_text(Vector2(236, wing_y), "ninety-six wings" if rooms.size() > 760 else ("ninety-five wings" if rooms.size() > 752 else ("ninety-four wings" if rooms.size() > 744 else ("ninety-three wings" if rooms.size() > 736 else ("ninety-two wings" if rooms.size() > 728 else ("ninety-one wings" if rooms.size() > 720 else ("ninety wings" if rooms.size() > 712 else ("eighty-nine wings" if rooms.size() > 704 else ("eighty-eight wings" if rooms.size() > 696 else ("eighty-seven wings" if rooms.size() > 688 else ("eighty-six wings" if rooms.size() > 680 else ("eighty-five wings" if rooms.size() > 672 else ("eighty-four wings" if rooms.size() > 664 else ("eighty-three wings" if rooms.size() > 656 else ("eighty-two wings" if rooms.size() > 648 else ("eighty-one wings" if rooms.size() > 640 else ("eighty wings" if rooms.size() > 632 else ("seventy-nine wings" if rooms.size() > 624 else ("seventy-eight wings" if rooms.size() > 616 else ("seventy-seven wings" if rooms.size() > 608 else ("seventy-six wings" if rooms.size() > 600 else ("seventy-five wings" if rooms.size() > 592 else ("seventy-four wings" if rooms.size() > 584 else ("seventy-three wings" if rooms.size() > 576 else ("seventy-two wings" if rooms.size() > 568 else "seventy-one wings")))))))))))))))))))))))), head_size, COL_DIM)
 	var minute := "minute  %d / %d" % [_shown_tick(), Rules.SIM_TICKS]
 	var minute_w := font.get_string_size(minute, HORIZONTAL_ALIGNMENT_LEFT, -1, head_size).x
 	_text(Vector2(size.x - 24 - minute_w, minute_y), minute, head_size, COL_DIM)
-	_draw_tabs(lay)
 	if rooms.size() <= 536:
 		_text_in(lay.blurb, _room().blurb, 16, COL_TEXT, HORIZONTAL_ALIGNMENT_LEFT)
 	draw_rect((lay.play as Rect2).grow(8), COL_PANEL)
 	if rooms.size() > 536:
 		_text_in(lay.blurb, _room().blurb, 6 if rooms.size() > 560 else (10 if rooms.size() > 544 else 16), COL_TEXT, HORIZONTAL_ALIGNMENT_LEFT)
 	_draw_grid(lay)
+	_draw_rule_gutter(lay)
 	_draw_side(lay)
 	_draw_tray(lay)
 	_draw_footer(size)
 
 
-func _draw_tabs(lay: Dictionary) -> void:
+func _draw_tabs(lay: Dictionary, canvas: CanvasItem = null) -> void:
+	var pen: CanvasItem = self
+	if canvas != null:
+		pen = canvas
 	for index in lay.tabs.size():
 		if index >= rooms.size():
 			break
@@ -998,10 +1097,10 @@ func _draw_tabs(lay: Dictionary) -> void:
 			bg = Color("3a2618")
 		elif not unlocked:
 			bg = Color("171410")
-		draw_rect(rect, bg)
-		draw_rect(rect, COL_ACCENT if current else COL_EDGE, false, 2.0)
+		pen.draw_rect(rect, bg)
+		pen.draw_rect(rect, COL_ACCENT if current else COL_EDGE, false, 2.0)
 		if current:
-			draw_rect(Rect2(rect.position.x, rect.position.y + rect.size.y - 3, rect.size.x, 3), COL_ACCENT)
+			pen.draw_rect(Rect2(rect.position.x, rect.position.y + rect.size.y - 3, rect.size.x, 3), COL_ACCENT)
 		var label := "%d  %s" % [int(room.id), room.name]
 		var tab_size := 15
 		if rooms.size() > 56:
@@ -1012,12 +1111,12 @@ func _draw_tabs(lay: Dictionary) -> void:
 			tab_size = 12
 		elif rooms.size() > 8:
 			tab_size = 14
-		_text_in(rect, label, tab_size, COL_TEXT if unlocked else COL_LOCK)
+		_text_in(rect, label, tab_size, COL_TEXT if unlocked else COL_LOCK, HORIZONTAL_ALIGNMENT_CENTER, pen)
 		var mark := rect.position + Vector2(rect.size.x - 14, rect.size.y * 0.5)
 		if cleared.has(int(room.id)):
-			draw_circle(mark, 4.0, COL_OK)
+			pen.draw_circle(mark, 4.0, COL_OK)
 		elif not unlocked:
-			_padlock(mark)
+			_padlock(mark, pen)
 
 
 func _draw_grid(lay: Dictionary) -> void:
@@ -2235,6 +2334,28 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var hip_tr := center + tit_right_v * body.size.x * 0.1
 		draw_line(hip_tb, hip_tb + tit_behind_v * body.size.x * 0.36, tit_ink, tit_thick)
 		draw_line(hip_tr, hip_tr + tit_right_v * body.size.x * 0.36, tit_ink, tit_thick)
+	elif kind == Rules.Kind.NIOBIZING:
+		# Entry is from ahead. The waiter leaves left and can step through four sources.
+		# The arrival leaves behind and can step through four sources.
+		var nio_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var nio_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var nio_ink := Color("b8c4e8", 0.95 * alpha)
+		var nio_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_nl := center + nio_left_v * body.size.x * 0.1
+		var hip_nb := center + nio_behind_v * body.size.x * 0.1
+		draw_line(hip_nl, hip_nl + nio_left_v * body.size.x * 0.36, nio_ink, nio_thick)
+		draw_line(hip_nb, hip_nb + nio_behind_v * body.size.x * 0.36, nio_ink, nio_thick)
+	elif kind == Rules.Kind.STANNIZING:
+		# Entry is from ahead. The waiter leaves forward and can step through four sources.
+		# The arrival leaves left and can step through four sources.
+		var sta_forward_v := Vector2(Rules.vec(dir))
+		var sta_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var sta_ink := Color("d8c4a4", 0.95 * alpha)
+		var sta_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_sfw := center + sta_forward_v * body.size.x * 0.1
+		var hip_slv := center + sta_left_v * body.size.x * 0.1
+		draw_line(hip_sfw, hip_sfw + sta_forward_v * body.size.x * 0.36, sta_ink, sta_thick)
+		draw_line(hip_slv, hip_slv + sta_left_v * body.size.x * 0.36, sta_ink, sta_thick)
 	elif kind == Rules.Kind.GRATE:
 		var along := Vector2(Rules.vec(dir))
 		var across := Vector2(Rules.vec(Rules.right(dir)))
@@ -2254,7 +2375,7 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 	var forward := light
 	if kind == Rules.Kind.GRATE:
 		forward = Color("d7dee6")
-	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING and kind != Rules.Kind.FLUTING and kind != Rules.Kind.CHASING and kind != Rules.Kind.SINKING and kind != Rules.Kind.UPSETTING and kind != Rules.Kind.DRAWING and kind != Rules.Kind.SCARFING and kind != Rules.Kind.SHOULDERING and kind != Rules.Kind.RIVETING and kind != Rules.Kind.WELDING and kind != Rules.Kind.BRAZING and kind != Rules.Kind.SOLDERING and kind != Rules.Kind.TEMPERING and kind != Rules.Kind.ANNEALING and kind != Rules.Kind.NORMALIZING and kind != Rules.Kind.QUENCHING and kind != Rules.Kind.CARBURIZING and kind != Rules.Kind.NITRIDING and kind != Rules.Kind.SPHEROIDIZING and kind != Rules.Kind.AUSTEMPERING and kind != Rules.Kind.MARTEMPERING and kind != Rules.Kind.CYANIDING and kind != Rules.Kind.CARBONITRIDING and kind != Rules.Kind.BORIDING and kind != Rules.Kind.SHERARDIZING and kind != Rules.Kind.CALORIZING and kind != Rules.Kind.CHROMIZING and kind != Rules.Kind.ALUMINIZING and kind != Rules.Kind.SILICONIZING and kind != Rules.Kind.VANADIZING and kind != Rules.Kind.TITANIZING:
+	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING and kind != Rules.Kind.FLUTING and kind != Rules.Kind.CHASING and kind != Rules.Kind.SINKING and kind != Rules.Kind.UPSETTING and kind != Rules.Kind.DRAWING and kind != Rules.Kind.SCARFING and kind != Rules.Kind.SHOULDERING and kind != Rules.Kind.RIVETING and kind != Rules.Kind.WELDING and kind != Rules.Kind.BRAZING and kind != Rules.Kind.SOLDERING and kind != Rules.Kind.TEMPERING and kind != Rules.Kind.ANNEALING and kind != Rules.Kind.NORMALIZING and kind != Rules.Kind.QUENCHING and kind != Rules.Kind.CARBURIZING and kind != Rules.Kind.NITRIDING and kind != Rules.Kind.SPHEROIDIZING and kind != Rules.Kind.AUSTEMPERING and kind != Rules.Kind.MARTEMPERING and kind != Rules.Kind.CYANIDING and kind != Rules.Kind.CARBONITRIDING and kind != Rules.Kind.BORIDING and kind != Rules.Kind.SHERARDIZING and kind != Rules.Kind.CALORIZING and kind != Rules.Kind.CHROMIZING and kind != Rules.Kind.ALUMINIZING and kind != Rules.Kind.SILICONIZING and kind != Rules.Kind.VANADIZING and kind != Rules.Kind.TITANIZING and kind != Rules.Kind.NIOBIZING and kind != Rules.Kind.STANNIZING:
 		_arrow(front, dir, body.size.x * 0.2, body.size.x * 0.12, Color(forward.r, forward.g, forward.b, forward_alpha))
 	if kind == Rules.Kind.HOOK:
 		var turn := Rules.left(dir)
@@ -2881,6 +3002,22 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var tit_right_side := center + Vector2(Rules.vec(tit_right_turn)) * body.size.x * 0.28
 		_arrow(tit_behind_side, tit_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(tit_mark.r, tit_mark.g, tit_mark.b, alpha))
 		_arrow(tit_right_side, tit_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(tit_mark.r, tit_mark.g, tit_mark.b, alpha))
+	elif kind == Rules.Kind.NIOBIZING:
+		var nio_mark := Color("b8c4e8")
+		var nio_left_turn := Rules.left(dir)
+		var nio_behind_turn := Rules.opposite(dir)
+		var nio_left_side := center + Vector2(Rules.vec(nio_left_turn)) * body.size.x * 0.28
+		var nio_behind_side := center + Vector2(Rules.vec(nio_behind_turn)) * body.size.x * 0.28
+		_arrow(nio_left_side, nio_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(nio_mark.r, nio_mark.g, nio_mark.b, alpha))
+		_arrow(nio_behind_side, nio_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(nio_mark.r, nio_mark.g, nio_mark.b, alpha))
+	elif kind == Rules.Kind.STANNIZING:
+		var sta_mark := Color("d8c4a4")
+		var sta_forward_turn := dir
+		var sta_left_turn := Rules.left(dir)
+		var sta_forward_side := center + Vector2(Rules.vec(sta_forward_turn)) * body.size.x * 0.28
+		var sta_left_side := center + Vector2(Rules.vec(sta_left_turn)) * body.size.x * 0.28
+		_arrow(sta_forward_side, sta_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(sta_mark.r, sta_mark.g, sta_mark.b, alpha))
+		_arrow(sta_left_side, sta_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(sta_mark.r, sta_mark.g, sta_mark.b, alpha))
 	elif kind == Rules.Kind.DROP:
 		var turn := Rules.right(dir)
 		var side := center + Vector2(Rules.vec(turn)) * body.size.x * 0.2
@@ -2979,11 +3116,14 @@ func _button(rect: Rect2, label: String, hot: bool) -> void:
 	_text_in(rect, label, 16, Color("1a120c") if hot else COL_TEXT)
 
 
-func _padlock(center: Vector2) -> void:
-	draw_line(center + Vector2(-4, 0), center + Vector2(-4, -5), COL_LOCK, 1.5)
-	draw_line(center + Vector2(-4, -5), center + Vector2(4, -5), COL_LOCK, 1.5)
-	draw_line(center + Vector2(4, -5), center + Vector2(4, 0), COL_LOCK, 1.5)
-	draw_rect(Rect2(center + Vector2(-5, 0), Vector2(10, 8)), COL_LOCK)
+func _padlock(center: Vector2, canvas: CanvasItem = null) -> void:
+	var pen: CanvasItem = self
+	if canvas != null:
+		pen = canvas
+	pen.draw_line(center + Vector2(-4, 0), center + Vector2(-4, -5), COL_LOCK, 1.5)
+	pen.draw_line(center + Vector2(-4, -5), center + Vector2(4, -5), COL_LOCK, 1.5)
+	pen.draw_line(center + Vector2(4, -5), center + Vector2(4, 0), COL_LOCK, 1.5)
+	pen.draw_rect(Rect2(center + Vector2(-5, 0), Vector2(10, 8)), COL_LOCK)
 
 
 func _arrow(center: Vector2, dir: int, length: float, width: float, color: Color) -> void:
@@ -3186,6 +3326,10 @@ func _key_label(kind: int) -> String:
 		return "F41"
 	if kind == Rules.Kind.CYANIDING:
 		return "F42"
+	if kind == Rules.Kind.STANNIZING:
+		return "F53"
+	if kind == Rules.Kind.NIOBIZING:
+		return "F52"
 	if kind == Rules.Kind.TITANIZING:
 		return "Esc"
 	if kind == Rules.Kind.VANADIZING:
@@ -3380,6 +3524,10 @@ func _tray_count_line(kind: int, count: int) -> String:
 		return "%d ahead" % count
 	# The carbonitriding count reads "ahead" so room 681 shows "1 ahead" beside Carbonitriding and its key.
 	# The boriding count reads "ahead" so room 689 shows "1 ahead" beside Boriding and its key.
+	if kind == Rules.Kind.STANNIZING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.NIOBIZING:
+		return "%d ahead" % count
 	if kind == Rules.Kind.TITANIZING:
 		return "%d ahead" % count
 	if kind == Rules.Kind.VANADIZING:
@@ -3582,6 +3730,10 @@ func _kind_color(kind: int) -> Color:
 		return Color("201018")
 	if kind == Rules.Kind.CYANIDING:
 		return Color("10241c")
+	if kind == Rules.Kind.STANNIZING:
+		return Color("1a2018")
+	if kind == Rules.Kind.NIOBIZING:
+		return Color("1c2430")
 	if kind == Rules.Kind.TITANIZING:
 		return Color("281c24")
 	if kind == Rules.Kind.VANADIZING:
@@ -3650,17 +3802,52 @@ func _text(pos: Vector2, text: String, size: int, color: Color) -> void:
 	draw_string(font, pos + Vector2(0, font.get_ascent(size)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 
 
-func _text_in(rect: Rect2, text: String, size: int, color: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER) -> void:
+func _text_in(rect: Rect2, text: String, size: int, color: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER, canvas: CanvasItem = null) -> void:
 	if font == null:
 		return
+	var pen: CanvasItem = self
+	if canvas != null:
+		pen = canvas
 	var ascent := font.get_ascent(size)
 	var descent := font.get_descent(size)
 	var baseline := rect.position.y + (rect.size.y - ascent - descent) * 0.5 + ascent
-	draw_string(font, Vector2(rect.position.x + (8 if align == HORIZONTAL_ALIGNMENT_LEFT else 0), baseline), text, align, rect.size.x - (8 if align == HORIZONTAL_ALIGNMENT_LEFT else 0), size, color)
+	pen.draw_string(font, Vector2(rect.position.x + (8 if align == HORIZONTAL_ALIGNMENT_LEFT else 0), baseline), text, align, rect.size.x - (8 if align == HORIZONTAL_ALIGNMENT_LEFT else 0), size, color)
+
+
+func _draw_rule_gutter(lay: Dictionary) -> void:
+	# The side panel's rule clip sits above the panel once the room strip fills the window,
+	# so the rule would not be drawn at all. The space beside the board is empty.
+	var side: Rect2 = lay.side
+	var rule_y := side.position.y + 100.0 + 28.0 * float(_room().quota.size())
+	if rule_y <= (lay.run_btn as Rect2).position.y - 40.0:
+		return
+	var grid: Rect2 = lay.grid
+	var play: Rect2 = lay.play
+	var gutter := Rect2(play.position, Vector2(grid.position.x - play.position.x - 16.0, play.size.y))
+	if gutter.size.x < 220.0 or gutter.size.y < 28.0:
+		return
+	var text_size := 13 if gutter.size.y >= 72.0 else 11
+	var line_h := text_size + 3
+	var lines := _rule_lines_for(gutter.size.x, text_size)
+	var y := gutter.position.y
+	for line in lines:
+		if y + line_h > gutter.end.y:
+			break
+		_text(Vector2(gutter.position.x, y), line, text_size, COL_DIM)
+		y += line_h
+
+
+func _rule_lines_for(width: float, text_size: int) -> PackedStringArray:
+	var key := "%d|%d|%d" % [room_index, int(width), text_size]
+	if key == _rule_key:
+		return _rule_lines
+	_rule_key = key
+	_rule_lines = _wrap(str(_room().rule), width, text_size)
+	return _rule_lines
 
 
 func _footer_text() -> String:
-	return "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 Esc select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+	return "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 Esc F52 F53 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
 
 
 func _footer_lines(width: float) -> PackedStringArray:
@@ -3744,6 +3931,7 @@ func _save_progress() -> void:
 func testing_isolate() -> void:
 	save_enabled = false
 	cleared = {}
+	_refresh_tabs()
 
 
 func testing_tray(kind: int) -> int:
