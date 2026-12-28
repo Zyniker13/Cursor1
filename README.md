@@ -5,7 +5,7 @@ Playable slices, Godot 4. Steam packaging comes later.
 - [Harbor Glass](harbor-glass/) — a tide-clock light puzzle through charts 855–862, the Corbel
 - [Brine Mark](brine-mark/) — an indirect salt-flat colony sim through the orle beat
 - [Dispatch](dispatch/) — a parcel-routing puzzle through the pointing
-- [Night Stamp](night-stamp/) — a border-desk deckbuilder through the visibilium bell
+- [Night Stamp](night-stamp/) — a border-desk deckbuilder through the sepultus bell
 - [Orchard Surge](orchard-surge/) — a dark-orchard wave game through night 71
 - [Lantern Census](lantern-census/) — a ninety-six-floor map survey through the Talayot
 - [Lowball](lowball/) — a sixty-six-week thirty-three-club circle through Siltfen Sandpipers

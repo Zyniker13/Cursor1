@@ -19,6 +19,7 @@ static var _peccata_plan: Array = []
 static var _peccata_planned := false
 static var _visibilium_plan: Array = []
 static var _visibilium_planned := false
+static var _sepultus_plan: Array = []
 static var _vis_nodes := 0
 static var _vis_best := 0
 
@@ -33,6 +34,8 @@ static func _width(state) -> int:
 	if state.shift == Rules.SHIFT_PECCATA and String(Rules.traveler(state)["rule"]) == "double_bolection_fill":
 		return 8
 	if state.shift == Rules.SHIFT_VISIBILIUM and String(Rules.traveler(state)["rule"]) == "double_fluting_fill":
+		return 8
+	if state.shift == Rules.SHIFT_SEPULTUS:
 		return 8
 	return WIDTH
 
@@ -67,6 +70,50 @@ static func choose(state) -> Dictionary:
 		return {"type": "relic", "id": Rules.RELIC_DEEP_WELL}
 	if state.phase != "play":
 		return {"type": "end"}
+	if state.shift == Rules.SHIFT_SEPULTUS and String(Rules.traveler(state)["rule"]) == "drop_if_jigger_count":
+		var sepultus_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if sepultus_fresh:
+			_sepultus_plan = _sepultus_toll_script()
+		if not _sepultus_plan.is_empty():
+			var sepultus_step = _sepultus_plan[0]
+			if String(sepultus_step[0]) == "end":
+				_sepultus_plan.pop_front()
+				return {"type": "end"}
+			var sepultus_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(sepultus_step[0]):
+					sepultus_index = index
+					break
+			if sepultus_index >= 0:
+				_sepultus_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": sepultus_index,
+					"row": int(sepultus_step[1]),
+					"col": int(sepultus_step[2]),
+				}
+	if state.shift == Rules.SHIFT_SEPULTUS and String(Rules.traveler(state)["rule"]) == "double_guilloche_fill":
+		var sepultus_fill_fresh = state.traveler_index == 1 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
+		if sepultus_fill_fresh:
+			_sepultus_plan = _sepultus_fill_script()
+		if not _sepultus_plan.is_empty():
+			var fill_step = _sepultus_plan[0]
+			if String(fill_step[0]) == "end":
+				_sepultus_plan.pop_front()
+				return {"type": "end"}
+			var fill_index = -1
+			for index in state.hand.size():
+				if Rules.card_id_of(state, int(state.hand[index])) == String(fill_step[0]):
+					fill_index = index
+					break
+			if fill_index >= 0:
+				_sepultus_plan.pop_front()
+				return {
+					"type": "play",
+					"hand_index": fill_index,
+					"row": int(fill_step[1]),
+					"col": int(fill_step[2]),
+				}
 	if state.shift == Rules.SHIFT_VISIBILIUM and String(Rules.traveler(state)["rule"]) == "drop_if_crible_count":
 		var visibilium_fresh = state.traveler_index == 0 and state.turn_number <= 1 and state.progress == 0 and state.ink == Rules.ink_per_turn(state)
 		if visibilium_fresh:
@@ -232,6 +279,11 @@ static func _best_draft(state) -> int:
 		var peccata_hold = state.draft_options.find("hold")
 		if peccata_hold >= 0:
 			return peccata_hold
+	# The sepultus bell clears seed 12345 when an offered hold is drafted.
+	if state.shift == Rules.SHIFT_SEPULTUS:
+		var sepultus_hold = state.draft_options.find("hold")
+		if sepultus_hold >= 0:
+			return sepultus_hold
 	# The visibilium bell clears seed 12345 when the first draft takes pair stamp.
 	if state.shift == Rules.SHIFT_VISIBILIUM and state.traveler_index == 0:
 		var visibilium_pair = state.draft_options.find("pair_stamp")
@@ -243,6 +295,32 @@ static func _best_draft(state) -> int:
 		if visibilium_hold >= 0:
 			return visibilium_hold
 	return best_index
+
+
+static func _sepultus_toll_script() -> Array:
+	return [
+		["entry_mark", 0, 0], ["duty", 2, 0], ["surcharge", 1, 0],
+		["duty", 2, 0], ["entry_mark", 0, 0], ["entry_mark", 0, 1], ["hold", 1, 0],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["entry_mark", 0, 2], ["surcharge", 1, 0],
+		["entry_mark", 0, 0], ["hold", 1, 0], ["surcharge", 2, 0], ["duty", 2, 1],
+		["duty", 2, 0], ["duty", 2, 1], ["entry_mark", 0, 0], ["surcharge", 1, 0],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["entry_mark", 0, 2], ["hold", 1, 0],
+		["surcharge", 1, 0], ["entry_mark", 0, 0], ["entry_mark", 0, 1], ["duty", 2, 0],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["hold", 1, 0], ["duty", 2, 0],
+	]
+
+
+static func _sepultus_fill_script() -> Array:
+	return [
+		["entry_mark", 0, 0], ["hold", 0, 1], ["duty", 2, 0],
+		["hold", 0, 1], ["entry_mark", 0, 0], ["surcharge", 1, 0], ["duty", 2, 0],
+		["surcharge", 1, 0], ["entry_mark", 0, 0], ["entry_mark", 0, 1], ["duty", 2, 0],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["hold", 1, 1], ["duty", 2, 0],
+		["exemption", 0, 0], ["hold", 0, 1], ["surcharge", 1, 0], ["entry_mark", 0, 2],
+		["entry_mark", 0, 0], ["entry_mark", 0, 1], ["duty", 2, 0], ["surcharge", 1, 0],
+		["duty", 2, 0], ["entry_mark", 0, 0], ["entry_mark", 0, 1], ["entry_mark", 0, 2],
+		["hold", 0, 1], ["surcharge", 1, 1], ["surcharge", 2, 1], ["duty", 2, 0],
+	]
 
 
 static func _plan_facta_toll(state) -> Array:
@@ -883,7 +961,7 @@ static func _cheap(state, card_id: String, row: int, col: int) -> int:
 		"entry_mark", "ripple":
 			guess = 2
 		"hold":
-			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA or state.shift == Rules.SHIFT_VISIBILIUM) and col == int(Rules.traveler(state)["lane"]):
+			if (state.shift == Rules.SHIFT_SAECULA or state.shift == Rules.SHIFT_OMNIA or state.shift == Rules.SHIFT_FACTA or state.shift == Rules.SHIFT_MUNDI or state.shift == Rules.SHIFT_PECCATA or state.shift == Rules.SHIFT_VISIBILIUM or state.shift == Rules.SHIFT_SEPULTUS) and col == int(Rules.traveler(state)["lane"]):
 				guess = 8
 		"visa_dot":
 			guess = 3
