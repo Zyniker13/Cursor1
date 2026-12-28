@@ -2,7 +2,7 @@
 
 Playable slices, Godot 4. Steam packaging comes later.
 
-- [Harbor Glass](harbor-glass/) — a tide-clock light puzzle through the Regula
+- [Harbor Glass](harbor-glass/) — a tide-clock light puzzle through charts 855–862, the Corbel
 - [Brine Mark](brine-mark/) — an indirect salt-flat colony sim through the orle beat
 - [Dispatch](dispatch/) — a parcel-routing puzzle through the pawl
 - [Night Stamp](night-stamp/) — a border-desk deckbuilder through the visibilium bell
