@@ -11,7 +11,7 @@ Playable slices, Godot 4. Steam packaging comes later.
 - [Lowball](lowball/) — a sixty-six-week thirty-three-club circle through Siltfen Sandpipers
 - [Casework](casework/) — a one-hundred-thirty-five-case deduction board through the naiskos
 - [Lampblack](lampblack/) — turn-based museum stealth through the tulle
-- [Kiln Route](kiln-route/) — rooms 745–752 through the titanizing
+- [Kiln Route](kiln-route/) — rooms 761–768 through the stannizing
 
 ```bash
 godot --path harbor-glass
