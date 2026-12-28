@@ -49,10 +49,24 @@ var _puzzle_buttons: Array = []
 var _tool_buttons: Dictionary = {}
 var _swatches: Dictionary = {}
 var _order_labels: Array = []
+var _camera: Camera2D
+var _route_scroll: ScrollContainer
+var _puzzle_row: HBoxContainer
+var _tool_scroll: ScrollContainer
+var _fit_zoom := 1.0
+var _user_view := false
+var _panning := false
+var _reveal_token := 0
 
 
 func _ready() -> void:
 	_font = ThemeDB.fallback_font
+	_camera = Camera2D.new()
+	_camera.name = "BoardCamera"
+	_camera.enabled = true
+	_camera.position_smoothing_enabled = false
+	add_child(_camera)
+	_camera.make_current()
 	_puzzles = Puzzles.all()
 	_build_ui()
 	select_puzzle(0)
@@ -70,6 +84,7 @@ func select_puzzle(index: int) -> void:
 	_index = index
 	_puzzle = _puzzles[index]
 	_placed = {}
+	_user_view = false
 	_playing = false
 	_frames = []
 	_frame_i = 0
@@ -117,6 +132,8 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		var motion := event as InputEventMouseMotion
+		if _panning:
+			_pan(motion.relative)
 		var cell := _cell_at(motion.position)
 		if cell != _hover:
 			_hover = cell
@@ -124,8 +141,19 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton:
 		var button := event as InputEventMouseButton
+		if button.button_index == MOUSE_BUTTON_WHEEL_UP and button.pressed:
+			_zoom_at(button.position, 1.15)
+			return
+		if button.button_index == MOUSE_BUTTON_WHEEL_DOWN and button.pressed:
+			_zoom_at(button.position, 1.0 / 1.15)
+			return
+		if button.button_index == MOUSE_BUTTON_MIDDLE:
+			_panning = button.pressed
+			return
+		if not button.pressed:
+			return
 		if button.button_index == MOUSE_BUTTON_LEFT:
 			_on_left(button.position)
 		elif button.button_index == MOUSE_BUTTON_RIGHT:
@@ -151,6 +179,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_resized() -> void:
+	_user_view = false
 	_layout()
 	queue_redraw()
 
@@ -336,10 +365,19 @@ func _build_ui() -> void:
 	_building_label.add_theme_font_size_override("font_size", 16)
 	title_row.add_child(_building_label)
 
+	_route_scroll = ScrollContainer.new()
+	_route_scroll.name = "RouteScroll"
+	_route_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_route_scroll.custom_minimum_size = Vector2(0, 28)
+	_route_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	_route_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(_route_scroll)
 	var puzzles_row := HBoxContainer.new()
 	puzzles_row.name = "PuzzleRow"
+	puzzles_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	puzzles_row.add_theme_constant_override("separation", 2)
-	column.add_child(puzzles_row)
+	_puzzle_row = puzzles_row
+	_route_scroll.add_child(puzzles_row)
 	for i in _puzzles.size():
 		var building_now := int(_puzzles[i].get("building", 1))
 		var building_prev := 1
@@ -399,6 +437,7 @@ func _build_ui() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_tool_scroll = scroll
 	stack.add_child(scroll)
 	var upper := VBoxContainer.new()
 	upper.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -436,7 +475,7 @@ func _build_ui() -> void:
 	stack.add_child(restart)
 	var keys := Label.new()
 	keys.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	keys.text = "R rotate    Delete remove\n1-8 puzzle    [ ] step"
+	keys.text = "R rotate    Delete remove\n1-8 puzzle    [ ] step\nWheel zoom    Middle drag"
 	keys.add_theme_font_size_override("font_size", 13)
 	keys.add_theme_color_override("font_color", MUTED)
 	stack.add_child(keys)
@@ -804,7 +843,10 @@ func _layout() -> void:
 	_cell = floor(clampf(raw, 56.0, 108.0))
 	var grid_size := slots * _cell
 	_grid_origin = area_pos + (area_size - grid_size) * 0.5
+	if not _user_view:
+		_fit_camera(area_pos, area_size, grid_size)
 	_place_banner()
+	_queue_reveal()
 
 
 func _place_banner() -> void:
@@ -833,6 +875,126 @@ func _viewport_size() -> Vector2:
 	return size
 
 
+func _fit_camera(area_pos: Vector2, area_size: Vector2, grid_size: Vector2) -> void:
+	if _camera == null:
+		return
+	var vp := _viewport_size()
+	if grid_size.x < 1.0 or grid_size.y < 1.0 or area_size.x < 1.0 or area_size.y < 1.0:
+		_fit_zoom = 1.0
+		_camera.zoom = Vector2.ONE
+		_camera.position = vp * 0.5
+		return
+	var z := minf(area_size.x / grid_size.x, area_size.y / grid_size.y)
+	z = minf(z, 1.0)
+	_fit_zoom = z
+	_camera.zoom = Vector2(z, z)
+	if z >= 0.999:
+		_camera.position = vp * 0.5
+		return
+	var visual := grid_size * z
+	var visual_origin := area_pos + (area_size - visual) * 0.5
+	_camera.position = _grid_origin - (visual_origin - vp * 0.5) / z
+
+
+func _screen_to_world(screen: Vector2) -> Vector2:
+	var vp := get_viewport()
+	if vp == null:
+		return screen
+	return vp.get_canvas_transform().affine_inverse() * screen
+
+
+func _visible_world_rect() -> Rect2:
+	var vp := _viewport_size()
+	if _camera == null or not _camera.is_current():
+		return Rect2(Vector2.ZERO, vp)
+	var z := maxf(_camera.zoom.x, 0.0001)
+	var world_size := vp / z
+	var center := _camera.get_screen_center_position()
+	return Rect2(center - world_size * 0.5, world_size)
+
+
+func _zoom_at(screen: Vector2, factor: float) -> void:
+	if _camera == null:
+		return
+	var old_z := maxf(_camera.zoom.x, 0.0001)
+	var new_z := clampf(old_z * factor, maxf(_fit_zoom * 0.85, 0.05), 3.0)
+	var world := _screen_to_world(screen)
+	var vp := _viewport_size()
+	_camera.zoom = Vector2(new_z, new_z)
+	_camera.position = world - (screen - vp * 0.5) / new_z
+	_user_view = true
+	queue_redraw()
+
+
+func _pan(screen_delta: Vector2) -> void:
+	if _camera == null:
+		return
+	var z := maxf(_camera.zoom.x, 0.0001)
+	_camera.position -= screen_delta / z
+	_user_view = true
+	queue_redraw()
+
+
+func _queue_reveal() -> void:
+	var tree := get_tree()
+	if tree == null:
+		return
+	_reveal_token += 1
+	var token := _reveal_token
+	tree.process_frame.connect(func() -> void:
+		if token != _reveal_token or not is_inside_tree():
+			return
+		_scroll_routes_into_view()
+		_scroll_tools_into_view()
+	, CONNECT_ONE_SHOT)
+
+
+func _scroll_routes_into_view() -> void:
+	if _route_scroll == null or _puzzle_row == null:
+		return
+	if _index < 0 or _index >= _puzzle_buttons.size():
+		return
+	var button: Button = _puzzle_buttons[_index]
+	var building := int(_puzzle.get("building", 1))
+	var start_i := _index
+	while start_i > 0 and int(_puzzles[start_i - 1].get("building", 1)) == building:
+		start_i -= 1
+	var end_i := _index
+	while end_i + 1 < _puzzles.size() and int(_puzzles[end_i + 1].get("building", 1)) == building:
+		end_i += 1
+	var start_button: Button = _puzzle_buttons[start_i]
+	var end_button: Button = _puzzle_buttons[end_i]
+	var left_edge := start_button.position.x
+	var right_edge := end_button.position.x + end_button.size.x
+	if building > 1:
+		var mark := _puzzle_row.find_child(_building_mark_name(building), false, false)
+		if mark is Control:
+			left_edge = minf(left_edge, (mark as Control).position.x)
+	var view_w := _route_scroll.size.x
+	if view_w < 8.0:
+		return
+	var target := left_edge - 8.0
+	if right_edge - left_edge > view_w:
+		target = button.position.x + button.size.x * 0.5 - view_w * 0.5
+	var bar := _route_scroll.get_h_scroll_bar()
+	var max_scroll := 0.0
+	if bar != null:
+		max_scroll = maxf(bar.max_value - bar.page, 0.0)
+	_route_scroll.scroll_horizontal = int(clampf(target, 0.0, max_scroll))
+
+
+func _scroll_tools_into_view() -> void:
+	if _tool_scroll == null:
+		return
+	var unlocked: Array = Puzzles.unlocked_at(_index)
+	if unlocked.is_empty():
+		return
+	var newest: Button = _tool_buttons.get(str(unlocked[unlocked.size() - 1]))
+	if newest == null:
+		return
+	_tool_scroll.ensure_control_visible(newest)
+
+
 func _cell_rect(x: int, y: int) -> Rect2:
 	return Rect2(_grid_origin + Vector2(x, y) * _cell, Vector2(_cell, _cell))
 
@@ -840,7 +1002,7 @@ func _cell_rect(x: int, y: int) -> Rect2:
 func _cell_at(screen: Vector2) -> Vector2i:
 	if _puzzle.is_empty() or _cell <= 0.0:
 		return Vector2i(-1, -1)
-	var local := screen - _grid_origin
+	var local := _screen_to_world(screen) - _grid_origin
 	var x := int(floor(local.x / _cell))
 	var y := int(floor(local.y / _cell))
 	if x < 0 or y < 0 or x >= int(_puzzle["width"]) or y >= int(_puzzle["height"]):
@@ -878,8 +1040,8 @@ func _is_dock(cell: Vector2i) -> bool:
 
 
 func _draw() -> void:
-	var vp := _viewport_size()
-	draw_rect(Rect2(Vector2.ZERO, vp), Color("#12151c"))
+	var world := _visible_world_rect()
+	draw_rect(world, Color("#12151c"))
 	if _puzzle.is_empty():
 		return
 	var slots := Vector2(float(_puzzle["width"]), float(_puzzle["height"]))
@@ -911,7 +1073,7 @@ func _draw() -> void:
 	for parcel in _shown_parcels():
 		_draw_parcel(parcel)
 	if _banner_up:
-		draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.42))
+		draw_rect(_visible_world_rect(), Color(0, 0, 0, 0.42))
 
 
 func _draw_wall(x: int, y: int) -> void:

@@ -4,6 +4,29 @@ const Rules = preload("res://scripts/foundry.gd")
 const World = preload("res://scripts/world.gd")
 const Rooms = preload("res://scripts/rooms.gd")
 const Planner = preload("res://scripts/planner.gd")
+const KEY_F36 := 4194367
+const KEY_F37 := 4194368
+const KEY_F38 := 4194369
+const KEY_F39 := 4194370
+const KEY_F40 := 4194371
+const KEY_F41 := 4194372
+const KEY_F42 := 4194373
+const KEY_F43 := 4194374
+const KEY_F44 := 4194375
+const KEY_F45 := 4194376
+const KEY_F46 := 4194377
+const KEY_F47 := 4194378
+const KEY_F48 := 4194379
+const KEY_F49 := 4194380
+const KEY_F50 := 4194381
+
+# A 1920×1200 screen clips a wider window. Two footer lines need 10px more than the old one-line gap.
+const WINDOW_SIZE := Vector2(1920, 730)
+const FOOTER_FONT := 13
+const FOOTER_PAD := 4.0
+const FOOTER_LINE_H := 18.0
+const FOOTER_LINES := 2
+const FOOTER_LIFT := FOOTER_PAD + FOOTER_LINES * FOOTER_LINE_H + FOOTER_PAD - 34.0
 
 const SAVE_PATH := "user://kiln_route.cfg"
 const TICK_SEC := 0.05
@@ -251,6 +274,39 @@ func _kind_for_key(code: int) -> int:
 		KEY_F16: Rules.Kind.SETHAMMER,
 		KEY_F17: Rules.Kind.BALLPEEN,
 		KEY_F18: Rules.Kind.STRAIGHTPEEN,
+		KEY_F19: Rules.Kind.RAISING,
+		KEY_F20: Rules.Kind.PLANISHING,
+		KEY_F21: Rules.Kind.EMBOSSING,
+		KEY_F22: Rules.Kind.FLUTING,
+		KEY_F23: Rules.Kind.CHASING,
+		KEY_F24: Rules.Kind.SINKING,
+		KEY_F25: Rules.Kind.UPSETTING,
+		KEY_F26: Rules.Kind.DRAWING,
+		KEY_F27: Rules.Kind.SCARFING,
+		KEY_F28: Rules.Kind.SHOULDERING,
+		KEY_F29: Rules.Kind.RIVETING,
+		KEY_F30: Rules.Kind.WELDING,
+		KEY_F31: Rules.Kind.BRAZING,
+		KEY_F32: Rules.Kind.SOLDERING,
+		KEY_F33: Rules.Kind.TEMPERING,
+		KEY_F34: Rules.Kind.ANNEALING,
+		KEY_F35: Rules.Kind.NORMALIZING,
+		KEY_F36: Rules.Kind.QUENCHING,
+		KEY_F37: Rules.Kind.CARBURIZING,
+		KEY_F38: Rules.Kind.NITRIDING,
+		KEY_F39: Rules.Kind.SPHEROIDIZING,
+		KEY_F40: Rules.Kind.AUSTEMPERING,
+		KEY_F41: Rules.Kind.MARTEMPERING,
+		KEY_F42: Rules.Kind.CYANIDING,
+		KEY_F43: Rules.Kind.CARBONITRIDING,
+		KEY_F44: Rules.Kind.BORIDING,
+		KEY_F45: Rules.Kind.SHERARDIZING,
+		KEY_F46: Rules.Kind.CALORIZING,
+		KEY_F47: Rules.Kind.CHROMIZING,
+		KEY_F48: Rules.Kind.ALUMINIZING,
+		KEY_F49: Rules.Kind.SILICONIZING,
+		KEY_F50: Rules.Kind.VANADIZING,
+		KEY_ESCAPE: Rules.Kind.TITANIZING,
 	}
 	if not map.has(code):
 		return -1
@@ -461,6 +517,39 @@ func _kind_order() -> Array:
 		Rules.Kind.SETHAMMER,
 		Rules.Kind.BALLPEEN,
 		Rules.Kind.STRAIGHTPEEN,
+		Rules.Kind.RAISING,
+		Rules.Kind.PLANISHING,
+		Rules.Kind.EMBOSSING,
+		Rules.Kind.FLUTING,
+		Rules.Kind.CHASING,
+		Rules.Kind.SINKING,
+		Rules.Kind.UPSETTING,
+		Rules.Kind.DRAWING,
+		Rules.Kind.SCARFING,
+		Rules.Kind.SHOULDERING,
+		Rules.Kind.RIVETING,
+		Rules.Kind.WELDING,
+		Rules.Kind.BRAZING,
+		Rules.Kind.SOLDERING,
+		Rules.Kind.TEMPERING,
+		Rules.Kind.ANNEALING,
+		Rules.Kind.NORMALIZING,
+		Rules.Kind.QUENCHING,
+		Rules.Kind.CARBURIZING,
+		Rules.Kind.NITRIDING,
+		Rules.Kind.SPHEROIDIZING,
+		Rules.Kind.AUSTEMPERING,
+		Rules.Kind.MARTEMPERING,
+		Rules.Kind.CYANIDING,
+		Rules.Kind.CARBONITRIDING,
+		Rules.Kind.BORIDING,
+		Rules.Kind.SHERARDIZING,
+		Rules.Kind.CALORIZING,
+		Rules.Kind.CHROMIZING,
+		Rules.Kind.ALUMINIZING,
+		Rules.Kind.SILICONIZING,
+		Rules.Kind.VANADIZING,
+		Rules.Kind.TITANIZING,
 	]
 
 
@@ -488,7 +577,7 @@ func _counts_now() -> Dictionary:
 
 
 func _layout() -> Dictionary:
-	var size := Vector2(1542, 720)
+	var size := WINDOW_SIZE
 	if is_inside_tree():
 		var view := get_viewport_rect().size
 		if view.x >= 100.0 and view.y >= 100.0:
@@ -545,6 +634,158 @@ func _layout() -> Dictionary:
 	# F17 makes the footer 1468 px, so the window is 1516 wide and each tab is 139.6 px.
 	# The sixty-first wing adds a forty-ninth row. The layout reserve drops to 149 so a six-row board stays at 15 px.
 	# F18 makes the footer 1494 px, so the window is 1542 wide and each tab is 142.2 px.
+	# The sixty-second wing adds a fiftieth row. The layout reserve drops to 141 so a six-row board stays at 15 px.
+	# F19 makes the footer 1519 px, so the window is 1567 wide and each tab is 144.7 px.
+	# The sixty-third wing adds a fifty-first row. The layout reserve drops to 133 so a six-row board stays at 15 px.
+	# F20 makes the footer 1544 px, so the window is 1592 wide and each tab is 147.2 px.
+	# The sixty-fourth wing adds a fifty-second row. The layout reserve drops to 125 so a six-row board stays at 15 px.
+	# F21 makes the footer 1569 px, so the window is 1617 wide and each tab is 149.7 px.
+	# The sixty-fifth wing fills the fifty-second row. 520 rooms pack into 52 rows of ten.
+	# F22 makes the footer 1594 px, so the window is 1642 wide and each tab is 152.2 px.
+	# The sixty-sixth wing adds a fifty-third row. The gap under the strip drops to 37
+	# and the layout reserve drops to 122 so a six-row board stays at 15 px and the tray
+	# still meets the board. F23 makes the footer 1619 px, so the window is 1667 wide
+	# and each tab is 154.7 px.
+	# The sixty-seventh wing fills the two open seats on row 53 and adds a fifty-fourth row.
+	# The gap under the strip drops to 29 and the instruction line is 24 px tall, so a
+	# six-row board stays at 15 px and the tray still meets the board. F24 makes the footer
+	# 1645 px, so the window is 1693 wide and each tab is 157.3 px.
+	# The sixty-eighth wing fills the four open seats on row 54 and adds a fifty-fifth row.
+	# The gap under the strip drops to 21. The instruction line is drawn over the panel
+	# margin so a six-row board stays at 15 px and the tray still meets the board.
+	# F25 makes the footer 1670 px, so the window is 1718 wide and each tab is 159.8 px.
+	# The sixty-ninth wing fills the six open seats on row 55 and adds a fifty-sixth row.
+	# The gap under the strip drops to 13. The instruction line is 12 px tall over the panel
+	# margin so a six-row board stays at 15 px and the tray still meets the board.
+	# F26 makes the footer 1695 px, so the window is 1743 wide and each tab is 162.3 px.
+	# The seventieth wing fills the eight open seats on row 56, so the strip stays 56 rows.
+	# F27 makes the footer 1720 px, so the window is 1768 wide and each tab is 164.8 px.
+	# The seventy-first wing opens a fifty-seventh row. The strip starts at 45 and the gap under it
+	# drops to 8. The instruction line is 8 px in size 6 over the panel margin so a six-row board
+	# stays at 15 px and the tray still meets the board. F28 makes the footer 1745 px, so the window
+	# is 1793 wide and each tab is 167.3 px.
+	# The seventy-second wing fills the two open seats on row 57 and adds a fifty-eighth row.
+	# The strip starts at 37, one pixel under the title baseline, and the gap under the strip
+	# stays 8. The instruction line stays 8 px in size 6 over the panel margin so a six-row
+	# board stays at 15 px and the tray still meets the board. F29 makes the footer 1770 px,
+	# so the window is 1818 wide and each tab is 169.8 px.
+	# The seventy-third wing fills the four open seats on row 58 and adds a fifty-ninth row.
+	# The strip starts at 29, one pixel under the title baseline, and the gap under the strip
+	# stays 8. The title is 26 px so its body stays above the strip. The instruction line stays
+	# 8 px in size 6 over the panel margin so a six-row board stays at 15 px and the tray still
+	# meets the board. F30 makes the footer 1796 px, so the window is 1844 wide and each tab
+	# is 172.4 px.
+	# The seventy-fourth wing fills the six open seats on row 59 and adds a sixtieth row.
+	# The strip starts at 21, one pixel under the title baseline, and the gap under the strip
+	# stays 8. The title is 18 px so its body stays above the strip. The instruction line stays
+	# 8 px in size 6 over the panel margin so a six-row board stays at 15 px and the tray still
+	# meets the board. F31 makes the footer 1821 px, so the window is 1869 wide and each tab
+	# is 174.9 px.
+	# The seventy-fifth wing fills the eight open seats on row 60 and does not add a row.
+	# The strip stays at 21, the title stays 18 px, and the instruction line stays 8 px
+	# in size 6, so a six-row board stays at 15 px and the tray still meets the board.
+	# F32 is the soldering key. The footer stays the F31 line at 1821 px, so the window
+	# stays 1869 wide and each tab stays 174.9 px.
+	# The seventy-sixth wing opens row 61. The strip starts at 13, two pixels under the
+	# 10 px title baseline, and the gap under the strip stays 8. The instruction line stays
+	# 8 px in size 6 over the panel margin so a six-row board stays at 15 px and the tray
+	# still meets the board. F33 makes the footer 1846 px, so the window is 1894 wide and
+	# each tab is 177.4 px.
+	# The seventy-seventh wing fills the two open seats on row 61 and adds a sixty-second row.
+	# The strip starts at 5, two pixels under the 2 px title baseline, and the gap under the strip
+	# stays 8. The title is 2 px so its body stays above the strip. The instruction line stays
+	# 8 px in size 6 over the panel margin so a six-row board stays at 15 px and the tray still
+	# meets the board. F34 makes the footer 1871 px, so the window is 1919 wide and each tab
+	# is 179.9 px.
+	# The seventy-eighth wing fills the four open seats on row 62 and adds a sixty-third row.
+	# The strip stays at 5, two pixels under the 2 px title baseline. The row gap tightens from
+	# 1 px to 54/62 px so the added row does not move the board. The gap under the strip stays 8.
+	# The instruction line stays 8 px in size 6 over the panel margin so a six-row board stays at
+	# 15 px and the tray still meets the board. F35 makes the footer 1896 px, so the window is
+	# 1944 wide and each tab is 182.4 px.
+	# The seventy-ninth wing fills the six open seats on row 63 and adds a sixty-fourth row.
+	# The strip stays at 5, two pixels under the 2 px title baseline. The row gap tightens from
+	# 54/62 px to 47/63 px so the added row does not move the board. The gap under the strip stays 8.
+	# The instruction line stays 8 px in size 6 over the panel margin so a six-row board stays at
+	# 15 px and the tray still meets the board. F36 makes the footer 1921 px, so the window is
+	# 1969 wide and each tab is 184.9 px.
+	# The eightieth wing fills the eight open seats on row 64. The strip stays 64 rows.
+	# The row gap stays 47/63 px, so the full row does not move the board. The gap under the strip stays 8.
+	# The instruction line stays 8 px in size 6 over the panel margin so a six-row board stays at
+	# 15 px and the tray still meets the board. F37 makes the footer 1947 px, so the window is
+	# 1995 wide and each tab is 187.5 px. Digit 7 is one pixel wider than digit 6.
+	# The eighty-first wing opens row 65 and leaves two seats. The row gap tightens from
+	# 47/63 px to 40/64 px so the added row does not move the board. The gap under the strip stays 8.
+	# The instruction line stays 8 px in size 6 over the panel margin so a six-row board stays at
+	# 15 px and the tray still meets the board. F38 makes the footer 1972 px, so the window is
+	# 2020 wide and each tab is 190 px. Digit 8 is the same width as digit 7.
+	# The eighty-second wing opens row 66 and leaves four seats. Rooms 649 and 650 fill the two
+	# seats left on row 65. The row gap tightens from 40/64 px to 33/65 px so the added row does
+	# not move the board. The gap under the strip stays 8. The instruction line stays 8 px in size
+	# 6 over the panel margin so a six-row board stays at 15 px and the tray still meets the board.
+	# F39 makes the footer 1997 px, so the window is 2045 wide and each tab is 192.5 px. Digit 9 is
+	# the same width as digit 8. The new row does not change the tab width; the wider window does.
+	# The eighty-third wing opens row 67 and leaves six seats. Rooms 657-660 fill the four seats
+	# left on row 66. The row gap tightens from 33/65 px to 26/66 px so the added row does not
+	# move the board. The gap under the strip stays 8. The instruction line stays 8 px in size 6
+	# over the panel margin so a six-row board stays at 15 px and the tray still meets the board.
+	# F40 makes the footer 2022 px, so the window is 2070 wide and each tab is 195 px. Digit 4 and
+	# digit 0 are the same width as digit 9. The new row does not change the tab width; the wider
+	# window does.
+	# The eighty-fourth wing opens row 68 and leaves eight seats. Rooms 665-670 fill the six seats
+	# left on row 67. The row gap tightens from 26/66 px to 19/67 px so the added row does not
+	# move the board. The gap under the strip stays 8. The instruction line stays 8 px in size 6
+	# over the panel margin so a six-row board stays at 15 px and the tray still meets the board.
+	# F41 makes the footer 2047 px, so the window is 2095 wide and each tab is 197.5 px. Every
+	# digit in 665-672 is the same width as digit 9. The new row does not change the tab width;
+	# the wider window does. The widest label is 670 Martempering Scrap at 122 px.
+	# The eighty-fifth wing fills the eight seats left on row 68 and leaves zero seats.
+	# No row is added, so the row gap stays 19/67 px and a six-row board stays at 15 px.
+	# F42 makes the footer 2072 px, so the window is 2120 wide and each tab is 200 px. Every
+	# digit in 673-680 is the same width as digit 9.
+	# The eighty-sixth wing opens row 69 and leaves two seats. Rooms 681-688 fill eight seats on that row.
+	# The row gap tightens from 19/67 px to 12/68 px so the added row does not move the board.
+	# The gap under the strip stays 8. A six-row board stays at 15 px.
+	# F43 makes the footer 2098 px, so the window is 2146 wide and each tab is 202.6 px. Every
+	# digit in 681-688 is the same width as digit 9. 686 Carbonitriding Scrap is 122 px, tied with
+	# 670 Martempering Scrap, which stays the first label at that width.
+	# The eighty-seventh wing fills the two seats left on row 69 and opens row 70 with six seats
+	# taken and four left. The row gap tightens from 12/68 px to 5/69 px so the added row does not
+	# move the board. A six-row board stays at 15 px.
+	# F44 makes the footer 2123 px, so the window is 2171 wide and each tab is 205.1 px. Every
+	# digit in 689-696 is the same width as digit 9.
+# The eighty-eighth wing fills the four seats left on row 70 and opens row 71 with four seats
+# taken and six left. The row gap is 0 and the tab strip starts at y=3. A six-row board stays at 15 px.
+# F45 makes the footer 2148 px, so the window is 2196 wide and each tab is 207.6 px.
+# The eighty-ninth wing fills the six seats left on row 71 and opens row 72 with two seats
+# taken and eight left. The row gap tightens from 0 to -7/71 px so the added row does not move
+# the board. The tab strip stays at y=3. A six-row board stays at 15 px.
+# F46 makes the footer 2173 px, so the window is 2221 wide and each tab is 210.1 px. Every
+# digit in 705-712 is the same width as digit 9.
+# The ninetieth wing fills the eight seats left on row 72. Row 72 is full and row 73 stays closed.
+# The row gap stays -7/71 and the tab strip stays at y=3. A six-row board stays at 15 px.
+# F47 makes the footer 2198 px, so the window is 2246 wide and each tab is 212.6 px. Every
+# digit in 713-720 is the same width as digit 9.
+# The ninety-first wing opens row 73 and leaves two seats. Row 72 stays full.
+# The row gap tightens from -7/71 px to -14/72 px so the added row does not move
+# the board. The tab strip stays at y=3. A six-row board stays at 15 px.
+# F48 makes the footer 2223 px, so the window is 2271 wide and each tab is 215.1 px.
+# The ninety-second wing fills the two seats left on row 73 and opens row 74 with six
+# seats taken and four left. Row 73 stays full and row 75 stays closed.
+# The row gap tightens from -14/72 px to -21/73 px so the added row does not move
+# the board. The tab strip stays at y=3. A six-row board stays at 15 px.
+# F49 makes the footer 2249 px, so the window is 2297 wide and each tab is 217.7 px.
+# The ninety-third wing fills the four seats left on row 74 and opens row 75 with four
+# seats taken and six left. Row 74 stays full and row 76 stays closed.
+# The row gap tightens from -21/73 px to -28/74 px so the added row does not move
+# the board. The tab strip stays at y=3. A six-row board stays at 15 px.
+# F50 makes the footer 2274 px, so the window is 2322 wide and each tab is 220.2 px.
+# The ninety-fourth wing fills the six seats left on row 75 and opens row 76 with two
+# seats taken and eight left. Row 75 stays full and row 77 stays closed.
+# The row gap tightens from -28/74 px to -35/75 px so the added row does not move
+# the board. The tab strip stays at y=3. A six-row board stays at 15 px.
+# Esc selects titanizing. The window is 1920 by 730 so it fits a 1920 by 1200 screen.
+# The footer wraps inside that width, and each tab is 180 px.
 	# Shorter tabs give that row back so the rule text keeps its space.
 	var per_row := 8
 	var tab_h := 30.0
@@ -603,10 +844,38 @@ func _layout() -> Dictionary:
 		row_gap = 2.0
 	elif rooms.size() > 24:
 		per_row = 11
+	if rooms.size() > 744:
+		row_gap = -35.0 / 75.0
+	elif rooms.size() > 736:
+		row_gap = -28.0 / 74.0
+	elif rooms.size() > 728:
+		row_gap = -21.0 / 73.0
+	elif rooms.size() > 720:
+		row_gap = -14.0 / 72.0
+	elif rooms.size() > 704:
+		row_gap = -7.0 / 71.0
+	elif rooms.size() > 696:
+		row_gap = 0.0
+	elif rooms.size() > 688:
+		row_gap = 5.0 / 69.0
+	elif rooms.size() > 680:
+		row_gap = 12.0 / 68.0
+	elif rooms.size() > 656:
+		row_gap = 19.0 / 67.0
+	elif rooms.size() > 648:
+		row_gap = 26.0 / 66.0
+	elif rooms.size() > 640:
+		row_gap = 33.0 / 65.0
+	elif rooms.size() > 632:
+		row_gap = 40.0 / 64.0
+	elif rooms.size() > 624:
+		row_gap = 47.0 / 63.0
+	elif rooms.size() > 616:
+		row_gap = 54.0 / 62.0
 	var rows := 1
 	if not rooms.is_empty():
 		rows = ceili(float(rooms.size()) / float(per_row))
-	var tab_y := 48.0
+	var tab_y := 3.0 if rooms.size() > 696 else (5.0 if rooms.size() > 608 else (13.0 if rooms.size() > 600 else (21.0 if rooms.size() > 584 else (29.0 if rooms.size() > 576 else (37.0 if rooms.size() > 568 else (45.0 if rooms.size() > 560 else 48.0))))))
 	var tab_gap := 8.0
 	var tabs: Array = []
 	var tab_w := (size.x - 48.0 - tab_gap * float(per_row - 1)) / float(per_row)
@@ -615,8 +884,29 @@ func _layout() -> Dictionary:
 		var row: int = index / per_row
 		tabs.append(Rect2(24.0 + float(col) * (tab_w + tab_gap), tab_y + float(row) * (tab_h + row_gap), tab_w, tab_h))
 	var tabs_bottom := tab_y + float(rows) * tab_h + float(maxi(rows - 1, 0)) * row_gap
-	var top := tabs_bottom + 42.0
-	var footer := 149.0 if rooms.size() > 480 else 156.0
+	var head := 42.0
+	if rooms.size() > 560:
+		head = 8.0
+	elif rooms.size() > 544:
+		head = 13.0
+	elif rooms.size() > 536:
+		head = 21.0
+	elif rooms.size() > 528:
+		head = 29.0
+	elif rooms.size() > 520:
+		head = 37.0
+	var top := tabs_bottom + head
+	var footer := 156.0 + FOOTER_LIFT
+	if rooms.size() > 520:
+		footer = 122.0 + FOOTER_LIFT
+	elif rooms.size() > 504:
+		footer = 125.0 + FOOTER_LIFT
+	elif rooms.size() > 496:
+		footer = 133.0 + FOOTER_LIFT
+	elif rooms.size() > 488:
+		footer = 141.0 + FOOTER_LIFT
+	elif rooms.size() > 480:
+		footer = 149.0 + FOOTER_LIFT
 	var play := Rect2(24, top, size.x - 24 - 312, size.y - top - footer)
 	var side := Rect2(size.x - 300, top, 276, play.size.y)
 	var room := _room()
@@ -628,7 +918,7 @@ func _layout() -> Dictionary:
 	var gap := 10.0
 	var total := kinds.size() * slot.x + maxf(0, kinds.size() - 1) * gap
 	var x0 := (size.x - total) * 0.5
-	var y0 := size.y - slot.y - 34.0
+	var y0 := size.y - slot.y - 34.0 - FOOTER_LIFT
 	var tray: Array = []
 	for index in kinds.size():
 		tray.append({
@@ -646,7 +936,7 @@ func _layout() -> Dictionary:
 		"run_btn": Rect2(side.position.x + 14, side.position.y + side.size.y - 118, side.size.x - 28, 42),
 		"restart_btn": Rect2(side.position.x + 14, side.position.y + side.size.y - 68, side.size.x - 28, 36),
 		"tray": tray,
-		"blurb": Rect2(24, tabs_bottom + 6.0, size.x - 48, 30),
+		"blurb": Rect2(24, tabs_bottom + (0.0 if rooms.size() > 560 else (1.0 if rooms.size() > 528 else 6.0)), size.x - 48, 8.0 if rooms.size() > 560 else (12.0 if rooms.size() > 544 else (20.0 if rooms.size() > 536 else (24.0 if rooms.size() > 528 else 30.0)))),
 	}
 
 
@@ -673,18 +963,26 @@ func _draw() -> void:
 	var lay := _layout()
 	var size: Vector2 = lay.size
 	draw_rect(Rect2(Vector2.ZERO, size), COL_BG)
-	_text(Vector2(24, 14), "KILN ROUTE", 28, COL_TEXT)
-	_text(Vector2(236, 26), "sixty-one wings", 15, COL_DIM)
+	var title_y := 0.0 if rooms.size() > 576 else (6.0 if rooms.size() > 568 else 14.0)
+	var title_size := 2 if rooms.size() > 608 else (10 if rooms.size() > 600 else (18 if rooms.size() > 584 else (26 if rooms.size() > 576 else 28)))
+	var wing_y := 0.0 if rooms.size() > 600 else (3.0 if rooms.size() > 584 else (11.0 if rooms.size() > 576 else (18.0 if rooms.size() > 568 else 26.0)))
+	var minute_y := 0.0 if rooms.size() > 600 else (10.0 if rooms.size() > 584 else (18.0 if rooms.size() > 576 else 26.0))
+	var head_size := 2 if rooms.size() > 608 else (10 if rooms.size() > 600 else 15)
+	_text(Vector2(24, title_y), "KILN ROUTE", title_size, COL_TEXT)
+	_text(Vector2(236, wing_y), "ninety-four wings" if rooms.size() > 744 else ("ninety-three wings" if rooms.size() > 736 else ("ninety-two wings" if rooms.size() > 728 else ("ninety-one wings" if rooms.size() > 720 else ("ninety wings" if rooms.size() > 712 else ("eighty-nine wings" if rooms.size() > 704 else ("eighty-eight wings" if rooms.size() > 696 else ("eighty-seven wings" if rooms.size() > 688 else ("eighty-six wings" if rooms.size() > 680 else ("eighty-five wings" if rooms.size() > 672 else ("eighty-four wings" if rooms.size() > 664 else ("eighty-three wings" if rooms.size() > 656 else ("eighty-two wings" if rooms.size() > 648 else ("eighty-one wings" if rooms.size() > 640 else ("eighty wings" if rooms.size() > 632 else ("seventy-nine wings" if rooms.size() > 624 else ("seventy-eight wings" if rooms.size() > 616 else ("seventy-seven wings" if rooms.size() > 608 else ("seventy-six wings" if rooms.size() > 600 else ("seventy-five wings" if rooms.size() > 592 else ("seventy-four wings" if rooms.size() > 584 else ("seventy-three wings" if rooms.size() > 576 else ("seventy-two wings" if rooms.size() > 568 else "seventy-one wings")))))))))))))))))))))), head_size, COL_DIM)
 	var minute := "minute  %d / %d" % [_shown_tick(), Rules.SIM_TICKS]
-	var minute_w := font.get_string_size(minute, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-	_text(Vector2(size.x - 24 - minute_w, 26), minute, 15, COL_DIM)
+	var minute_w := font.get_string_size(minute, HORIZONTAL_ALIGNMENT_LEFT, -1, head_size).x
+	_text(Vector2(size.x - 24 - minute_w, minute_y), minute, head_size, COL_DIM)
 	_draw_tabs(lay)
-	_text_in(lay.blurb, _room().blurb, 16, COL_TEXT, HORIZONTAL_ALIGNMENT_LEFT)
+	if rooms.size() <= 536:
+		_text_in(lay.blurb, _room().blurb, 16, COL_TEXT, HORIZONTAL_ALIGNMENT_LEFT)
 	draw_rect((lay.play as Rect2).grow(8), COL_PANEL)
+	if rooms.size() > 536:
+		_text_in(lay.blurb, _room().blurb, 6 if rooms.size() > 560 else (10 if rooms.size() > 544 else 16), COL_TEXT, HORIZONTAL_ALIGNMENT_LEFT)
 	_draw_grid(lay)
 	_draw_side(lay)
 	_draw_tray(lay)
-	_text(Vector2(24, size.y - 28), "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart", 13, COL_DIM)
+	_draw_footer(size)
 
 
 func _draw_tabs(lay: Dictionary) -> void:
@@ -1574,6 +1872,369 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var hip_b := center + behind_v * body.size.x * 0.1
 		draw_line(hip_f, hip_f + forward_v * body.size.x * 0.36, ink, thick)
 		draw_line(hip_b, hip_b + behind_v * body.size.x * 0.36, ink, thick)
+	elif kind == Rules.Kind.RAISING:
+		# Entry is from ahead. The waiter leaves left and can step through a source.
+		# The arrival leaves behind and can step through a source.
+		var left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var ink := Color("8ec8f0", 0.95 * alpha)
+		var thick := maxf(2.0, body.size.x * 0.07)
+		var hip_l := center + left_v * body.size.x * 0.1
+		var hip_b := center + behind_v * body.size.x * 0.1
+		draw_line(hip_l, hip_l + left_v * body.size.x * 0.36, ink, thick)
+		draw_line(hip_b, hip_b + behind_v * body.size.x * 0.36, ink, thick)
+	elif kind == Rules.Kind.PLANISHING:
+		# Entry is from ahead. The waiter leaves right and can step through a source.
+		# The arrival leaves behind and can step through a source.
+		var right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var ink := Color("f0c090", 0.95 * alpha)
+		var thick := maxf(2.0, body.size.x * 0.07)
+		var hip_r := center + right_v * body.size.x * 0.1
+		var hip_b := center + behind_v * body.size.x * 0.1
+		draw_line(hip_r, hip_r + right_v * body.size.x * 0.36, ink, thick)
+		draw_line(hip_b, hip_b + behind_v * body.size.x * 0.36, ink, thick)
+	elif kind == Rules.Kind.EMBOSSING:
+		# Entry is from ahead. The waiter leaves forward and can step through a source.
+		# The arrival leaves left and can step through a source.
+		var forward_v := Vector2(Rules.vec(dir))
+		var left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var ink := Color("e8b0d8", 0.95 * alpha)
+		var thick := maxf(2.0, body.size.x * 0.07)
+		var hip_f := center + forward_v * body.size.x * 0.1
+		var hip_l := center + left_v * body.size.x * 0.1
+		draw_line(hip_f, hip_f + forward_v * body.size.x * 0.36, ink, thick)
+		draw_line(hip_l, hip_l + left_v * body.size.x * 0.36, ink, thick)
+	elif kind == Rules.Kind.FLUTING:
+		# Entry is from ahead. The waiter leaves right and can step through two sources.
+		# The arrival leaves forward and can step through two sources.
+		var right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var forward_v := Vector2(Rules.vec(dir))
+		var ink := Color("d0c0ff", 0.95 * alpha)
+		var thick := maxf(2.0, body.size.x * 0.07)
+		var hip_r := center + right_v * body.size.x * 0.1
+		var hip_f := center + forward_v * body.size.x * 0.1
+		draw_line(hip_r, hip_r + right_v * body.size.x * 0.36, ink, thick)
+		draw_line(hip_f, hip_f + forward_v * body.size.x * 0.36, ink, thick)
+	elif kind == Rules.Kind.CHASING:
+		# Entry is from ahead. The waiter leaves behind and can step through two sources.
+		# The arrival leaves right and can step through two sources.
+		var behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var chase_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var chase_ink := Color("f8c0a0", 0.95 * alpha)
+		var chase_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_b := center + behind_v * body.size.x * 0.1
+		var hip_cr := center + chase_right_v * body.size.x * 0.1
+		draw_line(hip_b, hip_b + behind_v * body.size.x * 0.36, chase_ink, chase_thick)
+		draw_line(hip_cr, hip_cr + chase_right_v * body.size.x * 0.36, chase_ink, chase_thick)
+	elif kind == Rules.Kind.SINKING:
+		# Entry is from ahead. The waiter leaves left and can step through two sources.
+		# The arrival leaves forward and can step through two sources.
+		var sink_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var sink_forward_v := Vector2(Rules.vec(dir))
+		var sink_ink := Color("a0e8d8", 0.95 * alpha)
+		var sink_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_sl := center + sink_left_v * body.size.x * 0.1
+		var hip_sf := center + sink_forward_v * body.size.x * 0.1
+		draw_line(hip_sl, hip_sl + sink_left_v * body.size.x * 0.36, sink_ink, sink_thick)
+		draw_line(hip_sf, hip_sf + sink_forward_v * body.size.x * 0.36, sink_ink, sink_thick)
+	elif kind == Rules.Kind.UPSETTING:
+		# Entry is from ahead. The waiter leaves forward and can step through two sources.
+		# The arrival leaves left and can step through two sources.
+		var upset_forward_v := Vector2(Rules.vec(dir))
+		var upset_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var upset_ink := Color("f0e0a0", 0.95 * alpha)
+		var upset_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_uf := center + upset_forward_v * body.size.x * 0.1
+		var hip_ul := center + upset_left_v * body.size.x * 0.1
+		draw_line(hip_uf, hip_uf + upset_forward_v * body.size.x * 0.36, upset_ink, upset_thick)
+		draw_line(hip_ul, hip_ul + upset_left_v * body.size.x * 0.36, upset_ink, upset_thick)
+	elif kind == Rules.Kind.DRAWING:
+		# Entry is from ahead. The waiter leaves left and can step through two sources.
+		# The arrival leaves behind and can step through two sources.
+		var draw_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var draw_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var draw_ink := Color("c8e0a0", 0.95 * alpha)
+		var draw_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_dl := center + draw_left_v * body.size.x * 0.1
+		var hip_db := center + draw_behind_v * body.size.x * 0.1
+		draw_line(hip_dl, hip_dl + draw_left_v * body.size.x * 0.36, draw_ink, draw_thick)
+		draw_line(hip_db, hip_db + draw_behind_v * body.size.x * 0.36, draw_ink, draw_thick)
+	elif kind == Rules.Kind.SCARFING:
+		# Entry is from ahead. The waiter leaves forward and can step through two sources.
+		# The arrival leaves right and can step through two sources.
+		var scarf_forward_v := Vector2(Rules.vec(dir))
+		var scarf_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var scarf_ink := Color("e0c8a0", 0.95 * alpha)
+		var scarf_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_sf := center + scarf_forward_v * body.size.x * 0.1
+		var hip_sr := center + scarf_right_v * body.size.x * 0.1
+		draw_line(hip_sf, hip_sf + scarf_forward_v * body.size.x * 0.36, scarf_ink, scarf_thick)
+		draw_line(hip_sr, hip_sr + scarf_right_v * body.size.x * 0.36, scarf_ink, scarf_thick)
+	elif kind == Rules.Kind.SHOULDERING:
+		# Entry is from ahead. The waiter leaves right and can step through two sources.
+		# The arrival leaves behind and can step through two sources.
+		var shoulder_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var shoulder_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var shoulder_ink := Color("a8c0d8", 0.95 * alpha)
+		var shoulder_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_shr := center + shoulder_right_v * body.size.x * 0.1
+		var hip_shb := center + shoulder_behind_v * body.size.x * 0.1
+		draw_line(hip_shr, hip_shr + shoulder_right_v * body.size.x * 0.36, shoulder_ink, shoulder_thick)
+		draw_line(hip_shb, hip_shb + shoulder_behind_v * body.size.x * 0.36, shoulder_ink, shoulder_thick)
+	elif kind == Rules.Kind.RIVETING:
+		# Entry is from ahead. The waiter leaves behind and can step through two sources.
+		# The arrival leaves left and can step through two sources.
+		var rivet_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var rivet_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var rivet_ink := Color("c8a0e0", 0.95 * alpha)
+		var rivet_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_rvb := center + rivet_behind_v * body.size.x * 0.1
+		var hip_rvl := center + rivet_left_v * body.size.x * 0.1
+		draw_line(hip_rvb, hip_rvb + rivet_behind_v * body.size.x * 0.36, rivet_ink, rivet_thick)
+		draw_line(hip_rvl, hip_rvl + rivet_left_v * body.size.x * 0.36, rivet_ink, rivet_thick)
+	elif kind == Rules.Kind.WELDING:
+		# Entry is from ahead. The waiter leaves left and can step through two sources.
+		# The arrival leaves right and can step through two sources.
+		var weld_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var weld_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var weld_ink := Color("e8c878", 0.95 * alpha)
+		var weld_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_wl := center + weld_left_v * body.size.x * 0.1
+		var hip_wr := center + weld_right_v * body.size.x * 0.1
+		draw_line(hip_wl, hip_wl + weld_left_v * body.size.x * 0.36, weld_ink, weld_thick)
+		draw_line(hip_wr, hip_wr + weld_right_v * body.size.x * 0.36, weld_ink, weld_thick)
+	elif kind == Rules.Kind.BRAZING:
+		# Entry is from ahead. The waiter leaves right and can step through two sources.
+		# The arrival leaves left and can step through two sources.
+		var braze_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var braze_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var braze_ink := Color("d87848", 0.95 * alpha)
+		var braze_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_br := center + braze_right_v * body.size.x * 0.1
+		var hip_bl := center + braze_left_v * body.size.x * 0.1
+		draw_line(hip_br, hip_br + braze_right_v * body.size.x * 0.36, braze_ink, braze_thick)
+		draw_line(hip_bl, hip_bl + braze_left_v * body.size.x * 0.36, braze_ink, braze_thick)
+	elif kind == Rules.Kind.SOLDERING:
+		# Entry is from ahead. The waiter leaves forward and can step through two sources.
+		# The arrival leaves behind and can step through two sources.
+		var solder_forward_v := Vector2(Rules.vec(dir))
+		var solder_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var solder_ink := Color("8eb4c4", 0.95 * alpha)
+		var solder_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_sf := center + solder_forward_v * body.size.x * 0.1
+		var hip_sb := center + solder_behind_v * body.size.x * 0.1
+		draw_line(hip_sf, hip_sf + solder_forward_v * body.size.x * 0.36, solder_ink, solder_thick)
+		draw_line(hip_sb, hip_sb + solder_behind_v * body.size.x * 0.36, solder_ink, solder_thick)
+	elif kind == Rules.Kind.TEMPERING:
+		# Entry is from ahead. The waiter leaves behind and can step through two sources.
+		# The arrival leaves forward and can step through two sources.
+		var temper_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var temper_forward_v := Vector2(Rules.vec(dir))
+		var temper_ink := Color("c6b07a", 0.95 * alpha)
+		var temper_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_tb := center + temper_behind_v * body.size.x * 0.1
+		var hip_tf := center + temper_forward_v * body.size.x * 0.1
+		draw_line(hip_tb, hip_tb + temper_behind_v * body.size.x * 0.36, temper_ink, temper_thick)
+		draw_line(hip_tf, hip_tf + temper_forward_v * body.size.x * 0.36, temper_ink, temper_thick)
+	elif kind == Rules.Kind.ANNEALING:
+		# Entry is from ahead. The waiter leaves right and can step through three sources.
+		# The arrival leaves forward and can step through three sources.
+		var anneal_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var anneal_forward_v := Vector2(Rules.vec(dir))
+		var anneal_ink := Color("9d8ec4", 0.95 * alpha)
+		var anneal_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_ar := center + anneal_right_v * body.size.x * 0.1
+		var hip_af := center + anneal_forward_v * body.size.x * 0.1
+		draw_line(hip_ar, hip_ar + anneal_right_v * body.size.x * 0.36, anneal_ink, anneal_thick)
+		draw_line(hip_af, hip_af + anneal_forward_v * body.size.x * 0.36, anneal_ink, anneal_thick)
+	elif kind == Rules.Kind.NORMALIZING:
+		# Entry is from ahead. The waiter leaves behind and can step through three sources.
+		# The arrival leaves right and can step through three sources.
+		var norm_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var norm_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var norm_ink := Color("c48a9d", 0.95 * alpha)
+		var norm_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_nb := center + norm_behind_v * body.size.x * 0.1
+		var hip_nr := center + norm_right_v * body.size.x * 0.1
+		draw_line(hip_nb, hip_nb + norm_behind_v * body.size.x * 0.36, norm_ink, norm_thick)
+		draw_line(hip_nr, hip_nr + norm_right_v * body.size.x * 0.36, norm_ink, norm_thick)
+	elif kind == Rules.Kind.QUENCHING:
+		# Entry is from ahead. The waiter leaves left and can step through three sources.
+		# The arrival leaves behind and can step through three sources.
+		var quench_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var quench_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var quench_ink := Color("7dcaa5", 0.95 * alpha)
+		var quench_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_ql := center + quench_left_v * body.size.x * 0.1
+		var hip_qb := center + quench_behind_v * body.size.x * 0.1
+		draw_line(hip_ql, hip_ql + quench_left_v * body.size.x * 0.36, quench_ink, quench_thick)
+		draw_line(hip_qb, hip_qb + quench_behind_v * body.size.x * 0.36, quench_ink, quench_thick)
+	elif kind == Rules.Kind.CARBURIZING:
+		# Entry is from ahead. The waiter leaves forward and can step through three sources.
+		# The arrival leaves left and can step through three sources.
+		var carb_forward_v := Vector2(Rules.vec(dir))
+		var carb_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var carb_ink := Color("d28a6a", 0.95 * alpha)
+		var carb_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_cf := center + carb_forward_v * body.size.x * 0.1
+		var hip_cl := center + carb_left_v * body.size.x * 0.1
+		draw_line(hip_cf, hip_cf + carb_forward_v * body.size.x * 0.36, carb_ink, carb_thick)
+		draw_line(hip_cl, hip_cl + carb_left_v * body.size.x * 0.36, carb_ink, carb_thick)
+	elif kind == Rules.Kind.NITRIDING:
+		# Entry is from ahead. The waiter leaves right and can step through four sources.
+		# The arrival leaves forward and can step through four sources.
+		var nit_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var nit_forward_v := Vector2(Rules.vec(dir))
+		var nit_ink := Color("9ec4b0", 0.95 * alpha)
+		var nit_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_nr := center + nit_right_v * body.size.x * 0.1
+		var hip_nf := center + nit_forward_v * body.size.x * 0.1
+		draw_line(hip_nr, hip_nr + nit_right_v * body.size.x * 0.36, nit_ink, nit_thick)
+		draw_line(hip_nf, hip_nf + nit_forward_v * body.size.x * 0.36, nit_ink, nit_thick)
+	elif kind == Rules.Kind.SPHEROIDIZING:
+		# Entry is from ahead. The waiter leaves behind and can step through four sources.
+		# The arrival leaves right and can step through four sources.
+		var sph_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var sph_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var sph_ink := Color("c4b07a", 0.95 * alpha)
+		var sph_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_sb := center + sph_behind_v * body.size.x * 0.1
+		var hip_sr := center + sph_right_v * body.size.x * 0.1
+		draw_line(hip_sb, hip_sb + sph_behind_v * body.size.x * 0.36, sph_ink, sph_thick)
+		draw_line(hip_sr, hip_sr + sph_right_v * body.size.x * 0.36, sph_ink, sph_thick)
+	elif kind == Rules.Kind.AUSTEMPERING:
+		# Entry is from ahead. The waiter leaves left and can step through four sources.
+		# The arrival leaves behind and can step through four sources.
+		var aus_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var aus_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var aus_ink := Color("7aa0c4", 0.95 * alpha)
+		var aus_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_al := center + aus_left_v * body.size.x * 0.1
+		var hip_ab := center + aus_behind_v * body.size.x * 0.1
+		draw_line(hip_al, hip_al + aus_left_v * body.size.x * 0.36, aus_ink, aus_thick)
+		draw_line(hip_ab, hip_ab + aus_behind_v * body.size.x * 0.36, aus_ink, aus_thick)
+	elif kind == Rules.Kind.MARTEMPERING:
+		# Entry is from ahead. The waiter leaves forward and can step through four sources.
+		# The arrival leaves left and can step through four sources.
+		var mar_forward_v := Vector2(Rules.vec(dir))
+		var mar_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var mar_ink := Color("c46a7a", 0.95 * alpha)
+		var mar_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_mf := center + mar_forward_v * body.size.x * 0.1
+		var hip_ml := center + mar_left_v * body.size.x * 0.1
+		draw_line(hip_mf, hip_mf + mar_forward_v * body.size.x * 0.36, mar_ink, mar_thick)
+		draw_line(hip_ml, hip_ml + mar_left_v * body.size.x * 0.36, mar_ink, mar_thick)
+	elif kind == Rules.Kind.CYANIDING:
+		# Entry is from ahead. The waiter leaves right and can step through four sources.
+		# The arrival leaves forward and can step through four sources.
+		var cya_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var cya_forward_v := Vector2(Rules.vec(dir))
+		var cya_ink := Color("8fd4c4", 0.95 * alpha)
+		var cya_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_cr := center + cya_right_v * body.size.x * 0.1
+		var hip_cf := center + cya_forward_v * body.size.x * 0.1
+		draw_line(hip_cr, hip_cr + cya_right_v * body.size.x * 0.36, cya_ink, cya_thick)
+		draw_line(hip_cf, hip_cf + cya_forward_v * body.size.x * 0.36, cya_ink, cya_thick)
+	elif kind == Rules.Kind.CARBONITRIDING:
+		# Entry is from ahead. The waiter leaves behind and can step through four sources.
+		# The arrival leaves right and can step through four sources.
+		var carb_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var carb_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var carb_ink := Color("e2c27a", 0.95 * alpha)
+		var carb_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_cb := center + carb_behind_v * body.size.x * 0.1
+		var hip_crr := center + carb_right_v * body.size.x * 0.1
+		draw_line(hip_cb, hip_cb + carb_behind_v * body.size.x * 0.36, carb_ink, carb_thick)
+		draw_line(hip_crr, hip_crr + carb_right_v * body.size.x * 0.36, carb_ink, carb_thick)
+	elif kind == Rules.Kind.BORIDING:
+		# Entry is from ahead. The waiter leaves forward and can step through four sources.
+		# The arrival leaves right and can step through four sources.
+		var bor_forward_v := Vector2(Rules.vec(dir))
+		var bor_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var bor_ink := Color("b7c4a1", 0.95 * alpha)
+		var bor_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_bf := center + bor_forward_v * body.size.x * 0.1
+		var hip_br := center + bor_right_v * body.size.x * 0.1
+		draw_line(hip_bf, hip_bf + bor_forward_v * body.size.x * 0.36, bor_ink, bor_thick)
+		draw_line(hip_br, hip_br + bor_right_v * body.size.x * 0.36, bor_ink, bor_thick)
+	elif kind == Rules.Kind.SHERARDIZING:
+		# Entry is from ahead. The waiter leaves forward and can step through four sources.
+		# The arrival leaves right and can step through four sources.
+		var shr_forward_v := Vector2(Rules.vec(dir))
+		var shr_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var shr_ink := Color("e0b07a", 0.95 * alpha)
+		var shr_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_sf := center + shr_forward_v * body.size.x * 0.1
+		var hip_sr := center + shr_right_v * body.size.x * 0.1
+		draw_line(hip_sf, hip_sf + shr_forward_v * body.size.x * 0.36, shr_ink, shr_thick)
+		draw_line(hip_sr, hip_sr + shr_right_v * body.size.x * 0.36, shr_ink, shr_thick)
+	elif kind == Rules.Kind.CALORIZING:
+		# Entry is from ahead. The waiter leaves forward and can step through four sources.
+		# The arrival leaves right and can step through four sources.
+		var cal_forward_v := Vector2(Rules.vec(dir))
+		var cal_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var cal_ink := Color("d0a0e8", 0.95 * alpha)
+		var cal_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_cf := center + cal_forward_v * body.size.x * 0.1
+		var hip_cr := center + cal_right_v * body.size.x * 0.1
+		draw_line(hip_cf, hip_cf + cal_forward_v * body.size.x * 0.36, cal_ink, cal_thick)
+		draw_line(hip_cr, hip_cr + cal_right_v * body.size.x * 0.36, cal_ink, cal_thick)
+	elif kind == Rules.Kind.CHROMIZING:
+		# Entry is from ahead. The waiter leaves forward and can step through four sources.
+		# The arrival leaves right and can step through four sources.
+		var chm_forward_v := Vector2(Rules.vec(dir))
+		var chm_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var chm_ink := Color("c5d4e4", 0.95 * alpha)
+		var chm_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_xf := center + chm_forward_v * body.size.x * 0.1
+		var hip_xr := center + chm_right_v * body.size.x * 0.1
+		draw_line(hip_xf, hip_xf + chm_forward_v * body.size.x * 0.36, chm_ink, chm_thick)
+		draw_line(hip_xr, hip_xr + chm_right_v * body.size.x * 0.36, chm_ink, chm_thick)
+	elif kind == Rules.Kind.ALUMINIZING:
+		# Entry is from ahead. The waiter leaves left and can step through four sources.
+		# The arrival leaves behind and can step through four sources.
+		var alu_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var alu_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var alu_ink := Color("e8b89a", 0.95 * alpha)
+		var alu_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_ll := center + alu_left_v * body.size.x * 0.1
+		var hip_lb := center + alu_behind_v * body.size.x * 0.1
+		draw_line(hip_ll, hip_ll + alu_left_v * body.size.x * 0.36, alu_ink, alu_thick)
+		draw_line(hip_lb, hip_lb + alu_behind_v * body.size.x * 0.36, alu_ink, alu_thick)
+	elif kind == Rules.Kind.SILICONIZING:
+		# Entry is from ahead. The waiter leaves forward and can step through four sources.
+		# The arrival leaves left and can step through four sources.
+		var sil_forward_v := Vector2(Rules.vec(dir))
+		var sil_left_v := Vector2(Rules.vec(Rules.left(dir)))
+		var sil_ink := Color("d7b48a", 0.95 * alpha)
+		var sil_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_sf := center + sil_forward_v * body.size.x * 0.1
+		var hip_sl := center + sil_left_v * body.size.x * 0.1
+		draw_line(hip_sf, hip_sf + sil_forward_v * body.size.x * 0.36, sil_ink, sil_thick)
+		draw_line(hip_sl, hip_sl + sil_left_v * body.size.x * 0.36, sil_ink, sil_thick)
+	elif kind == Rules.Kind.VANADIZING:
+		# Entry is from ahead. The waiter leaves right and can step through four sources.
+		# The arrival leaves forward and can step through four sources.
+		var van_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var van_forward_v := Vector2(Rules.vec(dir))
+		var van_ink := Color("b7d4c4", 0.95 * alpha)
+		var van_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_vr := center + van_right_v * body.size.x * 0.1
+		var hip_vf := center + van_forward_v * body.size.x * 0.1
+		draw_line(hip_vr, hip_vr + van_right_v * body.size.x * 0.36, van_ink, van_thick)
+		draw_line(hip_vf, hip_vf + van_forward_v * body.size.x * 0.36, van_ink, van_thick)
+	elif kind == Rules.Kind.TITANIZING:
+		# Entry is from ahead. The waiter leaves behind and can step through four sources.
+		# The arrival leaves right and can step through four sources.
+		var tit_behind_v := Vector2(Rules.vec(Rules.opposite(dir)))
+		var tit_right_v := Vector2(Rules.vec(Rules.right(dir)))
+		var tit_ink := Color("c9b7d4", 0.95 * alpha)
+		var tit_thick := maxf(2.0, body.size.x * 0.07)
+		var hip_tb := center + tit_behind_v * body.size.x * 0.1
+		var hip_tr := center + tit_right_v * body.size.x * 0.1
+		draw_line(hip_tb, hip_tb + tit_behind_v * body.size.x * 0.36, tit_ink, tit_thick)
+		draw_line(hip_tr, hip_tr + tit_right_v * body.size.x * 0.36, tit_ink, tit_thick)
 	elif kind == Rules.Kind.GRATE:
 		var along := Vector2(Rules.vec(dir))
 		var across := Vector2(Rules.vec(Rules.right(dir)))
@@ -1593,7 +2254,7 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 	var forward := light
 	if kind == Rules.Kind.GRATE:
 		forward = Color("d7dee6")
-	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN:
+	if kind != Rules.Kind.HOOK and kind != Rules.Kind.DROP and kind != Rules.Kind.LIFT and kind != Rules.Kind.SHED and kind != Rules.Kind.RAKE and kind != Rules.Kind.HOE and kind != Rules.Kind.HARROW and kind != Rules.Kind.FORK and kind != Rules.Kind.PRONG and kind != Rules.Kind.SHARE and kind != Rules.Kind.COULTER and kind != Rules.Kind.MOLDBOARD and kind != Rules.Kind.LANDSIDE and kind != Rules.Kind.SLADE and kind != Rules.Kind.HEEL and kind != Rules.Kind.STILT and kind != Rules.Kind.CLEVIS and kind != Rules.Kind.BEAM and kind != Rules.Kind.HAKE and kind != Rules.Kind.SOLE and kind != Rules.Kind.FROG and kind != Rules.Kind.SHIN and kind != Rules.Kind.POINT and kind != Rules.Kind.THROAT and kind != Rules.Kind.WREST and kind != Rules.Kind.JOINTER and kind != Rules.Kind.BRIDLE and kind != Rules.Kind.TRASHBOARD and kind != Rules.Kind.GAUGE and kind != Rules.Kind.BREAST and kind != Rules.Kind.HARDIE and kind != Rules.Kind.FULLER and kind != Rules.Kind.SWAGE and kind != Rules.Kind.FLATTER and kind != Rules.Kind.DRIFT and kind != Rules.Kind.PUNCH and kind != Rules.Kind.SETT and kind != Rules.Kind.BOLSTER and kind != Rules.Kind.SNAP and kind != Rules.Kind.ANVIL and kind != Rules.Kind.SLEDGE and kind != Rules.Kind.BICK and kind != Rules.Kind.PRITCHEL and kind != Rules.Kind.MANDREL and kind != Rules.Kind.STAKE and kind != Rules.Kind.CREASER and kind != Rules.Kind.ROUNDER and kind != Rules.Kind.HEADER and kind != Rules.Kind.CROSSPEEN and kind != Rules.Kind.SETHAMMER and kind != Rules.Kind.BALLPEEN and kind != Rules.Kind.STRAIGHTPEEN and kind != Rules.Kind.RAISING and kind != Rules.Kind.PLANISHING and kind != Rules.Kind.EMBOSSING and kind != Rules.Kind.FLUTING and kind != Rules.Kind.CHASING and kind != Rules.Kind.SINKING and kind != Rules.Kind.UPSETTING and kind != Rules.Kind.DRAWING and kind != Rules.Kind.SCARFING and kind != Rules.Kind.SHOULDERING and kind != Rules.Kind.RIVETING and kind != Rules.Kind.WELDING and kind != Rules.Kind.BRAZING and kind != Rules.Kind.SOLDERING and kind != Rules.Kind.TEMPERING and kind != Rules.Kind.ANNEALING and kind != Rules.Kind.NORMALIZING and kind != Rules.Kind.QUENCHING and kind != Rules.Kind.CARBURIZING and kind != Rules.Kind.NITRIDING and kind != Rules.Kind.SPHEROIDIZING and kind != Rules.Kind.AUSTEMPERING and kind != Rules.Kind.MARTEMPERING and kind != Rules.Kind.CYANIDING and kind != Rules.Kind.CARBONITRIDING and kind != Rules.Kind.BORIDING and kind != Rules.Kind.SHERARDIZING and kind != Rules.Kind.CALORIZING and kind != Rules.Kind.CHROMIZING and kind != Rules.Kind.ALUMINIZING and kind != Rules.Kind.SILICONIZING and kind != Rules.Kind.VANADIZING and kind != Rules.Kind.TITANIZING:
 		_arrow(front, dir, body.size.x * 0.2, body.size.x * 0.12, Color(forward.r, forward.g, forward.b, forward_alpha))
 	if kind == Rules.Kind.HOOK:
 		var turn := Rules.left(dir)
@@ -1956,6 +2617,270 @@ func _glyph(rect: Rect2, kind: int, dir: int, alpha: float, phase: int) -> void:
 		var behind_side := center + Vector2(Rules.vec(behind_turn)) * body.size.x * 0.28
 		_arrow(forward_side, forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(straight_mark.r, straight_mark.g, straight_mark.b, alpha))
 		_arrow(behind_side, behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(straight_mark.r, straight_mark.g, straight_mark.b, alpha))
+	elif kind == Rules.Kind.RAISING:
+		var raising_mark := Color("8ec8f0")
+		var left_turn := Rules.left(dir)
+		var behind_turn := Rules.opposite(dir)
+		var left_side := center + Vector2(Rules.vec(left_turn)) * body.size.x * 0.28
+		var behind_side := center + Vector2(Rules.vec(behind_turn)) * body.size.x * 0.28
+		_arrow(left_side, left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(raising_mark.r, raising_mark.g, raising_mark.b, alpha))
+		_arrow(behind_side, behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(raising_mark.r, raising_mark.g, raising_mark.b, alpha))
+	elif kind == Rules.Kind.PLANISHING:
+		var planish_mark := Color("f0c090")
+		var right_turn := Rules.right(dir)
+		var behind_turn := Rules.opposite(dir)
+		var right_side := center + Vector2(Rules.vec(right_turn)) * body.size.x * 0.28
+		var behind_side := center + Vector2(Rules.vec(behind_turn)) * body.size.x * 0.28
+		_arrow(right_side, right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(planish_mark.r, planish_mark.g, planish_mark.b, alpha))
+		_arrow(behind_side, behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(planish_mark.r, planish_mark.g, planish_mark.b, alpha))
+	elif kind == Rules.Kind.EMBOSSING:
+		var emboss_mark := Color("e8b0d8")
+		var forward_turn := dir
+		var left_turn := Rules.left(dir)
+		var forward_side := center + Vector2(Rules.vec(forward_turn)) * body.size.x * 0.28
+		var left_side := center + Vector2(Rules.vec(left_turn)) * body.size.x * 0.28
+		_arrow(forward_side, forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(emboss_mark.r, emboss_mark.g, emboss_mark.b, alpha))
+		_arrow(left_side, left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(emboss_mark.r, emboss_mark.g, emboss_mark.b, alpha))
+	elif kind == Rules.Kind.FLUTING:
+		var flute_mark := Color("d0c0ff")
+		var right_turn := Rules.right(dir)
+		var forward_turn := dir
+		var right_side := center + Vector2(Rules.vec(right_turn)) * body.size.x * 0.28
+		var forward_side := center + Vector2(Rules.vec(forward_turn)) * body.size.x * 0.28
+		_arrow(right_side, right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(flute_mark.r, flute_mark.g, flute_mark.b, alpha))
+		_arrow(forward_side, forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(flute_mark.r, flute_mark.g, flute_mark.b, alpha))
+	elif kind == Rules.Kind.CHASING:
+		var chase_mark := Color("f8c0a0")
+		var behind_turn := Rules.opposite(dir)
+		var chase_right_turn := Rules.right(dir)
+		var behind_side := center + Vector2(Rules.vec(behind_turn)) * body.size.x * 0.28
+		var chase_right_side := center + Vector2(Rules.vec(chase_right_turn)) * body.size.x * 0.28
+		_arrow(behind_side, behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(chase_mark.r, chase_mark.g, chase_mark.b, alpha))
+		_arrow(chase_right_side, chase_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(chase_mark.r, chase_mark.g, chase_mark.b, alpha))
+	elif kind == Rules.Kind.SINKING:
+		var sink_mark := Color("a0e8d8")
+		var sink_left_turn := Rules.left(dir)
+		var sink_forward_turn := dir
+		var sink_left_side := center + Vector2(Rules.vec(sink_left_turn)) * body.size.x * 0.28
+		var sink_forward_side := center + Vector2(Rules.vec(sink_forward_turn)) * body.size.x * 0.28
+		_arrow(sink_left_side, sink_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(sink_mark.r, sink_mark.g, sink_mark.b, alpha))
+		_arrow(sink_forward_side, sink_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(sink_mark.r, sink_mark.g, sink_mark.b, alpha))
+	elif kind == Rules.Kind.UPSETTING:
+		var upset_mark := Color("f0e0a0")
+		var upset_forward_turn := dir
+		var upset_left_turn := Rules.left(dir)
+		var upset_forward_side := center + Vector2(Rules.vec(upset_forward_turn)) * body.size.x * 0.28
+		var upset_left_side := center + Vector2(Rules.vec(upset_left_turn)) * body.size.x * 0.28
+		_arrow(upset_forward_side, upset_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(upset_mark.r, upset_mark.g, upset_mark.b, alpha))
+		_arrow(upset_left_side, upset_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(upset_mark.r, upset_mark.g, upset_mark.b, alpha))
+	elif kind == Rules.Kind.DRAWING:
+		var draw_mark := Color("c8e0a0")
+		var draw_left_turn := Rules.left(dir)
+		var draw_behind_turn := Rules.opposite(dir)
+		var draw_left_side := center + Vector2(Rules.vec(draw_left_turn)) * body.size.x * 0.28
+		var draw_behind_side := center + Vector2(Rules.vec(draw_behind_turn)) * body.size.x * 0.28
+		_arrow(draw_left_side, draw_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(draw_mark.r, draw_mark.g, draw_mark.b, alpha))
+		_arrow(draw_behind_side, draw_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(draw_mark.r, draw_mark.g, draw_mark.b, alpha))
+	elif kind == Rules.Kind.SCARFING:
+		var scarf_mark := Color("e0c8a0")
+		var scarf_forward_turn := dir
+		var scarf_right_turn := Rules.right(dir)
+		var scarf_forward_side := center + Vector2(Rules.vec(scarf_forward_turn)) * body.size.x * 0.28
+		var scarf_right_side := center + Vector2(Rules.vec(scarf_right_turn)) * body.size.x * 0.28
+		_arrow(scarf_forward_side, scarf_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(scarf_mark.r, scarf_mark.g, scarf_mark.b, alpha))
+		_arrow(scarf_right_side, scarf_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(scarf_mark.r, scarf_mark.g, scarf_mark.b, alpha))
+	elif kind == Rules.Kind.SHOULDERING:
+		var shoulder_mark := Color("a8c0d8")
+		var shoulder_right_turn := Rules.right(dir)
+		var shoulder_behind_turn := Rules.opposite(dir)
+		var shoulder_right_side := center + Vector2(Rules.vec(shoulder_right_turn)) * body.size.x * 0.28
+		var shoulder_behind_side := center + Vector2(Rules.vec(shoulder_behind_turn)) * body.size.x * 0.28
+		_arrow(shoulder_right_side, shoulder_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(shoulder_mark.r, shoulder_mark.g, shoulder_mark.b, alpha))
+		_arrow(shoulder_behind_side, shoulder_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(shoulder_mark.r, shoulder_mark.g, shoulder_mark.b, alpha))
+	elif kind == Rules.Kind.RIVETING:
+		var rivet_mark := Color("c8a0e0")
+		var rivet_behind_turn := Rules.opposite(dir)
+		var rivet_left_turn := Rules.left(dir)
+		var rivet_behind_side := center + Vector2(Rules.vec(rivet_behind_turn)) * body.size.x * 0.28
+		var rivet_left_side := center + Vector2(Rules.vec(rivet_left_turn)) * body.size.x * 0.28
+		_arrow(rivet_behind_side, rivet_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(rivet_mark.r, rivet_mark.g, rivet_mark.b, alpha))
+		_arrow(rivet_left_side, rivet_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(rivet_mark.r, rivet_mark.g, rivet_mark.b, alpha))
+	elif kind == Rules.Kind.WELDING:
+		var weld_mark := Color("e8c878")
+		var weld_left_turn := Rules.left(dir)
+		var weld_right_turn := Rules.right(dir)
+		var weld_left_side := center + Vector2(Rules.vec(weld_left_turn)) * body.size.x * 0.28
+		var weld_right_side := center + Vector2(Rules.vec(weld_right_turn)) * body.size.x * 0.28
+		_arrow(weld_left_side, weld_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(weld_mark.r, weld_mark.g, weld_mark.b, alpha))
+		_arrow(weld_right_side, weld_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(weld_mark.r, weld_mark.g, weld_mark.b, alpha))
+	elif kind == Rules.Kind.BRAZING:
+		var braze_mark := Color("d87848")
+		var braze_right_turn := Rules.right(dir)
+		var braze_left_turn := Rules.left(dir)
+		var braze_right_side := center + Vector2(Rules.vec(braze_right_turn)) * body.size.x * 0.28
+		var braze_left_side := center + Vector2(Rules.vec(braze_left_turn)) * body.size.x * 0.28
+		_arrow(braze_right_side, braze_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(braze_mark.r, braze_mark.g, braze_mark.b, alpha))
+		_arrow(braze_left_side, braze_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(braze_mark.r, braze_mark.g, braze_mark.b, alpha))
+	elif kind == Rules.Kind.SOLDERING:
+		var solder_mark := Color("8eb4c4")
+		var solder_forward_turn := dir
+		var solder_behind_turn := Rules.opposite(dir)
+		var solder_forward_side := center + Vector2(Rules.vec(solder_forward_turn)) * body.size.x * 0.28
+		var solder_behind_side := center + Vector2(Rules.vec(solder_behind_turn)) * body.size.x * 0.28
+		_arrow(solder_forward_side, solder_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(solder_mark.r, solder_mark.g, solder_mark.b, alpha))
+		_arrow(solder_behind_side, solder_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(solder_mark.r, solder_mark.g, solder_mark.b, alpha))
+	elif kind == Rules.Kind.TEMPERING:
+		var temper_mark := Color("c6b07a")
+		var temper_behind_turn := Rules.opposite(dir)
+		var temper_forward_turn := dir
+		var temper_behind_side := center + Vector2(Rules.vec(temper_behind_turn)) * body.size.x * 0.28
+		var temper_forward_side := center + Vector2(Rules.vec(temper_forward_turn)) * body.size.x * 0.28
+		_arrow(temper_behind_side, temper_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(temper_mark.r, temper_mark.g, temper_mark.b, alpha))
+		_arrow(temper_forward_side, temper_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(temper_mark.r, temper_mark.g, temper_mark.b, alpha))
+	elif kind == Rules.Kind.ANNEALING:
+		var anneal_mark := Color("9d8ec4")
+		var anneal_right_turn := Rules.right(dir)
+		var anneal_forward_turn := dir
+		var anneal_right_side := center + Vector2(Rules.vec(anneal_right_turn)) * body.size.x * 0.28
+		var anneal_forward_side := center + Vector2(Rules.vec(anneal_forward_turn)) * body.size.x * 0.28
+		_arrow(anneal_right_side, anneal_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(anneal_mark.r, anneal_mark.g, anneal_mark.b, alpha))
+		_arrow(anneal_forward_side, anneal_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(anneal_mark.r, anneal_mark.g, anneal_mark.b, alpha))
+	elif kind == Rules.Kind.NORMALIZING:
+		var norm_mark := Color("c48a9d")
+		var norm_behind_turn := Rules.opposite(dir)
+		var norm_right_turn := Rules.right(dir)
+		var norm_behind_side := center + Vector2(Rules.vec(norm_behind_turn)) * body.size.x * 0.28
+		var norm_right_side := center + Vector2(Rules.vec(norm_right_turn)) * body.size.x * 0.28
+		_arrow(norm_behind_side, norm_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(norm_mark.r, norm_mark.g, norm_mark.b, alpha))
+		_arrow(norm_right_side, norm_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(norm_mark.r, norm_mark.g, norm_mark.b, alpha))
+	elif kind == Rules.Kind.QUENCHING:
+		var quench_mark := Color("7dcaa5")
+		var quench_left_turn := Rules.left(dir)
+		var quench_behind_turn := Rules.opposite(dir)
+		var quench_left_side := center + Vector2(Rules.vec(quench_left_turn)) * body.size.x * 0.28
+		var quench_behind_side := center + Vector2(Rules.vec(quench_behind_turn)) * body.size.x * 0.28
+		_arrow(quench_left_side, quench_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(quench_mark.r, quench_mark.g, quench_mark.b, alpha))
+		_arrow(quench_behind_side, quench_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(quench_mark.r, quench_mark.g, quench_mark.b, alpha))
+	elif kind == Rules.Kind.CARBURIZING:
+		var carb_mark := Color("d28a6a")
+		var carb_forward_turn := dir
+		var carb_left_turn := Rules.left(dir)
+		var carb_forward_side := center + Vector2(Rules.vec(carb_forward_turn)) * body.size.x * 0.28
+		var carb_left_side := center + Vector2(Rules.vec(carb_left_turn)) * body.size.x * 0.28
+		_arrow(carb_forward_side, carb_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(carb_mark.r, carb_mark.g, carb_mark.b, alpha))
+		_arrow(carb_left_side, carb_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(carb_mark.r, carb_mark.g, carb_mark.b, alpha))
+	elif kind == Rules.Kind.NITRIDING:
+		var nit_mark := Color("9ec4b0")
+		var nit_right_turn := Rules.right(dir)
+		var nit_forward_turn := dir
+		var nit_right_side := center + Vector2(Rules.vec(nit_right_turn)) * body.size.x * 0.28
+		var nit_forward_side := center + Vector2(Rules.vec(nit_forward_turn)) * body.size.x * 0.28
+		_arrow(nit_right_side, nit_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(nit_mark.r, nit_mark.g, nit_mark.b, alpha))
+		_arrow(nit_forward_side, nit_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(nit_mark.r, nit_mark.g, nit_mark.b, alpha))
+	elif kind == Rules.Kind.SPHEROIDIZING:
+		var sph_mark := Color("c4b07a")
+		var sph_behind_turn := Rules.opposite(dir)
+		var sph_right_turn := Rules.right(dir)
+		var sph_behind_side := center + Vector2(Rules.vec(sph_behind_turn)) * body.size.x * 0.28
+		var sph_right_side := center + Vector2(Rules.vec(sph_right_turn)) * body.size.x * 0.28
+		_arrow(sph_behind_side, sph_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(sph_mark.r, sph_mark.g, sph_mark.b, alpha))
+		_arrow(sph_right_side, sph_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(sph_mark.r, sph_mark.g, sph_mark.b, alpha))
+	elif kind == Rules.Kind.AUSTEMPERING:
+		var aus_mark := Color("7aa0c4")
+		var aus_left_turn := Rules.left(dir)
+		var aus_behind_turn := Rules.opposite(dir)
+		var aus_left_side := center + Vector2(Rules.vec(aus_left_turn)) * body.size.x * 0.28
+		var aus_behind_side := center + Vector2(Rules.vec(aus_behind_turn)) * body.size.x * 0.28
+		_arrow(aus_left_side, aus_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(aus_mark.r, aus_mark.g, aus_mark.b, alpha))
+		_arrow(aus_behind_side, aus_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(aus_mark.r, aus_mark.g, aus_mark.b, alpha))
+	elif kind == Rules.Kind.MARTEMPERING:
+		var mar_mark := Color("c46a7a")
+		var mar_forward_turn := dir
+		var mar_left_turn := Rules.left(dir)
+		var mar_forward_side := center + Vector2(Rules.vec(mar_forward_turn)) * body.size.x * 0.28
+		var mar_left_side := center + Vector2(Rules.vec(mar_left_turn)) * body.size.x * 0.28
+		_arrow(mar_forward_side, mar_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(mar_mark.r, mar_mark.g, mar_mark.b, alpha))
+		_arrow(mar_left_side, mar_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(mar_mark.r, mar_mark.g, mar_mark.b, alpha))
+	elif kind == Rules.Kind.CYANIDING:
+		var cya_mark := Color("8fd4c4")
+		var cya_right_turn := Rules.right(dir)
+		var cya_forward_turn := dir
+		var cya_right_side := center + Vector2(Rules.vec(cya_right_turn)) * body.size.x * 0.28
+		var cya_forward_side := center + Vector2(Rules.vec(cya_forward_turn)) * body.size.x * 0.28
+		_arrow(cya_right_side, cya_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(cya_mark.r, cya_mark.g, cya_mark.b, alpha))
+		_arrow(cya_forward_side, cya_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(cya_mark.r, cya_mark.g, cya_mark.b, alpha))
+	elif kind == Rules.Kind.CARBONITRIDING:
+		var carb_mark := Color("e2c27a")
+		var carb_behind_turn := Rules.opposite(dir)
+		var carb_right_turn := Rules.right(dir)
+		var carb_behind_side := center + Vector2(Rules.vec(carb_behind_turn)) * body.size.x * 0.28
+		var carb_right_side := center + Vector2(Rules.vec(carb_right_turn)) * body.size.x * 0.28
+		_arrow(carb_behind_side, carb_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(carb_mark.r, carb_mark.g, carb_mark.b, alpha))
+		_arrow(carb_right_side, carb_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(carb_mark.r, carb_mark.g, carb_mark.b, alpha))
+	elif kind == Rules.Kind.BORIDING:
+		var bor_mark := Color("b7c4a1")
+		var bor_forward_turn := dir
+		var bor_right_turn := Rules.right(dir)
+		var bor_forward_side := center + Vector2(Rules.vec(bor_forward_turn)) * body.size.x * 0.28
+		var bor_right_side := center + Vector2(Rules.vec(bor_right_turn)) * body.size.x * 0.28
+		_arrow(bor_forward_side, bor_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(bor_mark.r, bor_mark.g, bor_mark.b, alpha))
+		_arrow(bor_right_side, bor_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(bor_mark.r, bor_mark.g, bor_mark.b, alpha))
+	elif kind == Rules.Kind.SHERARDIZING:
+		var shr_mark := Color("e0b07a")
+		var shr_forward_turn := dir
+		var shr_right_turn := Rules.right(dir)
+		var shr_forward_side := center + Vector2(Rules.vec(shr_forward_turn)) * body.size.x * 0.28
+		var shr_right_side := center + Vector2(Rules.vec(shr_right_turn)) * body.size.x * 0.28
+		_arrow(shr_forward_side, shr_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(shr_mark.r, shr_mark.g, shr_mark.b, alpha))
+		_arrow(shr_right_side, shr_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(shr_mark.r, shr_mark.g, shr_mark.b, alpha))
+	elif kind == Rules.Kind.CALORIZING:
+		var cal_mark := Color("d0a0e8")
+		var cal_forward_turn := dir
+		var cal_right_turn := Rules.right(dir)
+		var cal_forward_side := center + Vector2(Rules.vec(cal_forward_turn)) * body.size.x * 0.28
+		var cal_right_side := center + Vector2(Rules.vec(cal_right_turn)) * body.size.x * 0.28
+		_arrow(cal_forward_side, cal_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(cal_mark.r, cal_mark.g, cal_mark.b, alpha))
+		_arrow(cal_right_side, cal_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(cal_mark.r, cal_mark.g, cal_mark.b, alpha))
+	elif kind == Rules.Kind.CHROMIZING:
+		var chm_mark := Color("c5d4e4")
+		var chm_forward_turn := dir
+		var chm_right_turn := Rules.right(dir)
+		var chm_forward_side := center + Vector2(Rules.vec(chm_forward_turn)) * body.size.x * 0.28
+		var chm_right_side := center + Vector2(Rules.vec(chm_right_turn)) * body.size.x * 0.28
+		_arrow(chm_forward_side, chm_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(chm_mark.r, chm_mark.g, chm_mark.b, alpha))
+		_arrow(chm_right_side, chm_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(chm_mark.r, chm_mark.g, chm_mark.b, alpha))
+	elif kind == Rules.Kind.ALUMINIZING:
+		var alu_mark := Color("e8b89a")
+		var alu_left_turn := Rules.left(dir)
+		var alu_behind_turn := Rules.opposite(dir)
+		var alu_left_side := center + Vector2(Rules.vec(alu_left_turn)) * body.size.x * 0.28
+		var alu_behind_side := center + Vector2(Rules.vec(alu_behind_turn)) * body.size.x * 0.28
+		_arrow(alu_left_side, alu_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(alu_mark.r, alu_mark.g, alu_mark.b, alpha))
+		_arrow(alu_behind_side, alu_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(alu_mark.r, alu_mark.g, alu_mark.b, alpha))
+	elif kind == Rules.Kind.SILICONIZING:
+		var sil_mark := Color("d7b48a")
+		var sil_forward_turn := dir
+		var sil_left_turn := Rules.left(dir)
+		var sil_forward_side := center + Vector2(Rules.vec(sil_forward_turn)) * body.size.x * 0.28
+		var sil_left_side := center + Vector2(Rules.vec(sil_left_turn)) * body.size.x * 0.28
+		_arrow(sil_forward_side, sil_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(sil_mark.r, sil_mark.g, sil_mark.b, alpha))
+		_arrow(sil_left_side, sil_left_turn, body.size.x * 0.18, body.size.x * 0.09, Color(sil_mark.r, sil_mark.g, sil_mark.b, alpha))
+	elif kind == Rules.Kind.VANADIZING:
+		var van_mark := Color("b7d4c4")
+		var van_right_turn := Rules.right(dir)
+		var van_forward_turn := dir
+		var van_right_side := center + Vector2(Rules.vec(van_right_turn)) * body.size.x * 0.28
+		var van_forward_side := center + Vector2(Rules.vec(van_forward_turn)) * body.size.x * 0.28
+		_arrow(van_right_side, van_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(van_mark.r, van_mark.g, van_mark.b, alpha))
+		_arrow(van_forward_side, van_forward_turn, body.size.x * 0.18, body.size.x * 0.09, Color(van_mark.r, van_mark.g, van_mark.b, alpha))
+	elif kind == Rules.Kind.TITANIZING:
+		var tit_mark := Color("c9b7d4")
+		var tit_behind_turn := Rules.opposite(dir)
+		var tit_right_turn := Rules.right(dir)
+		var tit_behind_side := center + Vector2(Rules.vec(tit_behind_turn)) * body.size.x * 0.28
+		var tit_right_side := center + Vector2(Rules.vec(tit_right_turn)) * body.size.x * 0.28
+		_arrow(tit_behind_side, tit_behind_turn, body.size.x * 0.18, body.size.x * 0.09, Color(tit_mark.r, tit_mark.g, tit_mark.b, alpha))
+		_arrow(tit_right_side, tit_right_turn, body.size.x * 0.18, body.size.x * 0.09, Color(tit_mark.r, tit_mark.g, tit_mark.b, alpha))
 	elif kind == Rules.Kind.DROP:
 		var turn := Rules.right(dir)
 		var side := center + Vector2(Rules.vec(turn)) * body.size.x * 0.2
@@ -2213,6 +3138,72 @@ func _key_label(kind: int) -> String:
 		return "F17"
 	if kind == Rules.Kind.STRAIGHTPEEN:
 		return "F18"
+	if kind == Rules.Kind.RAISING:
+		return "F19"
+	if kind == Rules.Kind.PLANISHING:
+		return "F20"
+	if kind == Rules.Kind.EMBOSSING:
+		return "F21"
+	if kind == Rules.Kind.FLUTING:
+		return "F22"
+	if kind == Rules.Kind.CHASING:
+		return "F23"
+	if kind == Rules.Kind.SINKING:
+		return "F24"
+	if kind == Rules.Kind.UPSETTING:
+		return "F25"
+	if kind == Rules.Kind.DRAWING:
+		return "F26"
+	if kind == Rules.Kind.SCARFING:
+		return "F27"
+	if kind == Rules.Kind.SHOULDERING:
+		return "F28"
+	if kind == Rules.Kind.RIVETING:
+		return "F29"
+	if kind == Rules.Kind.WELDING:
+		return "F30"
+	if kind == Rules.Kind.BRAZING:
+		return "F31"
+	if kind == Rules.Kind.SOLDERING:
+		return "F32"
+	if kind == Rules.Kind.TEMPERING:
+		return "F33"
+	if kind == Rules.Kind.ANNEALING:
+		return "F34"
+	if kind == Rules.Kind.NORMALIZING:
+		return "F35"
+	if kind == Rules.Kind.QUENCHING:
+		return "F36"
+	if kind == Rules.Kind.CARBURIZING:
+		return "F37"
+	if kind == Rules.Kind.NITRIDING:
+		return "F38"
+	if kind == Rules.Kind.SPHEROIDIZING:
+		return "F39"
+	if kind == Rules.Kind.AUSTEMPERING:
+		return "F40"
+	if kind == Rules.Kind.MARTEMPERING:
+		return "F41"
+	if kind == Rules.Kind.CYANIDING:
+		return "F42"
+	if kind == Rules.Kind.TITANIZING:
+		return "Esc"
+	if kind == Rules.Kind.VANADIZING:
+		return "F50"
+	if kind == Rules.Kind.SILICONIZING:
+		return "F49"
+	if kind == Rules.Kind.ALUMINIZING:
+		return "F48"
+	if kind == Rules.Kind.CHROMIZING:
+		return "F47"
+	if kind == Rules.Kind.CALORIZING:
+		return "F46"
+	if kind == Rules.Kind.SHERARDIZING:
+		return "F45"
+	if kind == Rules.Kind.BORIDING:
+		return "F44"
+	if kind == Rules.Kind.CARBONITRIDING:
+		return "F43"
 	return str(kind + 1)
 
 
@@ -2324,6 +3315,88 @@ func _tray_count_line(kind: int, count: int) -> String:
 		return "%d ahead" % count
 	# The straightpeen count reads "ahead" so room 481 shows "1 ahead" beside Straightpeen and its key.
 	if kind == Rules.Kind.STRAIGHTPEEN:
+		return "%d ahead" % count
+	# The raising count reads "ahead" so room 489 shows "1 ahead" beside Raising and its key.
+	if kind == Rules.Kind.RAISING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.PLANISHING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.EMBOSSING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.FLUTING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.CHASING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.SINKING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.UPSETTING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.DRAWING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.SCARFING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.SHOULDERING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.RIVETING:
+		return "%d ahead" % count
+	# The welding count reads "ahead" so room 577 shows "1 ahead" beside Welding and its key.
+	if kind == Rules.Kind.WELDING:
+		return "%d ahead" % count
+	# The brazing count reads "ahead" so room 585 shows "1 ahead" beside Brazing and its key.
+	if kind == Rules.Kind.BRAZING:
+		return "%d ahead" % count
+	# The soldering count reads "ahead" so room 593 shows "1 ahead" beside Soldering and its key.
+	if kind == Rules.Kind.SOLDERING:
+		return "%d ahead" % count
+	# The tempering count reads "ahead" so room 601 shows "1 ahead" beside Tempering and its key.
+	if kind == Rules.Kind.TEMPERING:
+		return "%d ahead" % count
+	# The annealing count reads "ahead" so room 609 shows "1 ahead" beside Annealing and its key.
+	if kind == Rules.Kind.ANNEALING:
+		return "%d ahead" % count
+	# The normalizing count reads "ahead" so room 617 shows "1 ahead" beside Normalizing and its key.
+	if kind == Rules.Kind.NORMALIZING:
+		return "%d ahead" % count
+	# The quenching count reads "ahead" so room 625 shows "1 ahead" beside Quenching and its key.
+	if kind == Rules.Kind.QUENCHING:
+		return "%d ahead" % count
+	# The carburizing count reads "ahead" so room 633 shows "1 ahead" beside Carburizing and its key.
+	if kind == Rules.Kind.CARBURIZING:
+		return "%d ahead" % count
+	# The nitriding count reads "ahead" so room 641 shows "1 ahead" beside Nitriding and its key.
+	if kind == Rules.Kind.NITRIDING:
+		return "%d ahead" % count
+	# The spheroidizing count reads "ahead" so room 649 shows "1 ahead" beside Spheroidizing and its key.
+	if kind == Rules.Kind.SPHEROIDIZING:
+		return "%d ahead" % count
+	# The austempering count reads "ahead" so room 657 shows "1 ahead" beside Austempering and its key.
+	if kind == Rules.Kind.AUSTEMPERING:
+		return "%d ahead" % count
+	# The martempering count reads "ahead" so room 665 shows "1 ahead" beside Martempering and its key.
+	if kind == Rules.Kind.MARTEMPERING:
+		return "%d ahead" % count
+	# The cyaniding count reads "ahead" so room 673 shows "1 ahead" beside Cyaniding and its key.
+	if kind == Rules.Kind.CYANIDING:
+		return "%d ahead" % count
+	# The carbonitriding count reads "ahead" so room 681 shows "1 ahead" beside Carbonitriding and its key.
+	# The boriding count reads "ahead" so room 689 shows "1 ahead" beside Boriding and its key.
+	if kind == Rules.Kind.TITANIZING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.VANADIZING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.SILICONIZING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.ALUMINIZING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.CHROMIZING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.CALORIZING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.SHERARDIZING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.BORIDING:
+		return "%d ahead" % count
+	if kind == Rules.Kind.CARBONITRIDING:
 		return "%d ahead" % count
 	return "%d left" % count
 
@@ -2461,6 +3534,72 @@ func _kind_color(kind: int) -> Color:
 		return Color("9a4060")
 	if kind == Rules.Kind.STRAIGHTPEEN:
 		return Color("4a6a28")
+	if kind == Rules.Kind.RAISING:
+		return Color("245878")
+	if kind == Rules.Kind.PLANISHING:
+		return Color("6a4820")
+	if kind == Rules.Kind.EMBOSSING:
+		return Color("6a3858")
+	if kind == Rules.Kind.FLUTING:
+		return Color("3a2868")
+	if kind == Rules.Kind.CHASING:
+		return Color("6a3018")
+	if kind == Rules.Kind.SINKING:
+		return Color("1a4840")
+	if kind == Rules.Kind.UPSETTING:
+		return Color("5a4820")
+	if kind == Rules.Kind.DRAWING:
+		return Color("3a4820")
+	if kind == Rules.Kind.SCARFING:
+		return Color("4a3820")
+	if kind == Rules.Kind.SHOULDERING:
+		return Color("203040")
+	if kind == Rules.Kind.RIVETING:
+		return Color("402050")
+	if kind == Rules.Kind.WELDING:
+		return Color("504010")
+	if kind == Rules.Kind.BRAZING:
+		return Color("502818")
+	if kind == Rules.Kind.SOLDERING:
+		return Color("1a3038")
+	if kind == Rules.Kind.TEMPERING:
+		return Color("2a2618")
+	if kind == Rules.Kind.ANNEALING:
+		return Color("241c30")
+	if kind == Rules.Kind.NORMALIZING:
+		return Color("301824")
+	if kind == Rules.Kind.QUENCHING:
+		return Color("143028")
+	if kind == Rules.Kind.CARBURIZING:
+		return Color("2a1814")
+	if kind == Rules.Kind.NITRIDING:
+		return Color("102018")
+	if kind == Rules.Kind.SPHEROIDIZING:
+		return Color("241c10")
+	if kind == Rules.Kind.AUSTEMPERING:
+		return Color("101820")
+	if kind == Rules.Kind.MARTEMPERING:
+		return Color("201018")
+	if kind == Rules.Kind.CYANIDING:
+		return Color("10241c")
+	if kind == Rules.Kind.TITANIZING:
+		return Color("281c24")
+	if kind == Rules.Kind.VANADIZING:
+		return Color("1c2418")
+	if kind == Rules.Kind.SILICONIZING:
+		return Color("2a2214")
+	if kind == Rules.Kind.ALUMINIZING:
+		return Color("241810")
+	if kind == Rules.Kind.CHROMIZING:
+		return Color("121820")
+	if kind == Rules.Kind.CALORIZING:
+		return Color("1c1424")
+	if kind == Rules.Kind.SHERARDIZING:
+		return Color("241c12")
+	if kind == Rules.Kind.BORIDING:
+		return Color("161c14")
+	if kind == Rules.Kind.CARBONITRIDING:
+		return Color("1c1810")
 	return Color("c792ef")
 
 
@@ -2518,6 +3657,40 @@ func _text_in(rect: Rect2, text: String, size: int, color: Color, align: Horizon
 	var descent := font.get_descent(size)
 	var baseline := rect.position.y + (rect.size.y - ascent - descent) * 0.5 + ascent
 	draw_string(font, Vector2(rect.position.x + (8 if align == HORIZONTAL_ALIGNMENT_LEFT else 0), baseline), text, align, rect.size.x - (8 if align == HORIZONTAL_ALIGNMENT_LEFT else 0), size, color)
+
+
+func _footer_text() -> String:
+	return "1-9 0 - = \\ ; , ' . / ` y u i o p t g h j k l m n b v c x z d a s w Tab Home End Insert Delete Page Down Page Up F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 F25 F26 F27 F28 F29 F30 F31 F33 F34 F35 F36 F37 F38 F39 F40 F41 F42 F43 F44 F45 F46 F47 F48 F49 F50 Esc select R rotate LMB place/pickup RMB rotate Space run F skip Bksp restart"
+
+
+func _footer_lines(width: float) -> PackedStringArray:
+	return _wrap(_footer_text(), width, FOOTER_FONT)
+
+
+func _footer_layout(size: Vector2) -> Dictionary:
+	var width := size.x - 48.0
+	var lines := _footer_lines(width)
+	var line_h := FOOTER_LINE_H
+	if font != null:
+		line_h = font.get_height(FOOTER_FONT)
+	var block := float(lines.size()) * line_h
+	var top := size.y - FOOTER_PAD - block
+	return {
+		"lines": lines,
+		"top": top,
+		"line_h": line_h,
+		"bottom": top + block,
+		"width": width,
+	}
+
+
+func _draw_footer(size: Vector2) -> void:
+	var foot := _footer_layout(size)
+	var lines: PackedStringArray = foot.lines
+	var line_h: float = foot.line_h
+	var top: float = foot.top
+	for index in lines.size():
+		_text(Vector2(24, top + float(index) * line_h), lines[index], FOOTER_FONT, COL_DIM)
 
 
 func _wrap(text: String, width: float, size: int) -> PackedStringArray:
