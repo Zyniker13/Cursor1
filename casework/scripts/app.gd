@@ -127,7 +127,7 @@ func _build_menu() -> Control:
 	box.add_child(_label("FILES", 13, SEAL, _sans))
 	box.add_child(_label("Casework", 64, INK, _serif))
 	box.add_child(_rule(INK))
-	box.add_child(_wrapped("Seventy-seven files in all. Open one, then pin who, the room, and the hour together.", 20, INK, _serif, 480))
+	box.add_child(_wrapped("One hundred thirty-five files in all. Open one, then pin who, the room, and the hour together.", 20, INK, _serif, 480))
 	for book in Catalog.all():
 		_add_case_offer(box, book)
 	var how_to := _action("How to play", false)
@@ -172,25 +172,41 @@ func _open_case(book) -> void:
 
 func _build_howto() -> Control:
 	var layer := _full_layer()
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	layer.add_child(center)
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	for side in ["left", "top", "right", "bottom"]:
+		margin.add_theme_constant_override("margin_%s" % side, 24)
+	layer.add_child(margin)
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = SIZE_EXPAND_FILL
+	column.size_flags_vertical = SIZE_EXPAND_FILL
+	margin.add_child(column)
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(680, 0)
+	card.size_flags_horizontal = SIZE_SHRINK_CENTER
+	card.size_flags_vertical = SIZE_EXPAND_FILL
 	card.add_theme_stylebox_override("panel", _paper_style(Color("#f7f1e4")))
-	center.add_child(card)
+	column.add_child(card)
 	var box := VBoxContainer.new()
+	box.size_flags_vertical = SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 12)
 	card.add_child(box)
 	box.add_child(_label("How to play", 36, INK, _serif))
 	box.add_child(_rule(INK))
 	var copy := (
 		"Casework keeps one true timeline for the file you open. You do not see it written out until a theory fits every exhibit in that file.\n\n"
-		+ "Open The spare key, The rehearsal score, The gilt stamp, The ferry bell, The weather slate, The loom shuttle, The hive smoker, The glass pontil, The press proof, The assay cup, The kiln chalk, The tide ledger, The night bell, The salt mark, The wick trim, The glass anneal, The orchard graft, The dye vat, The tar kettle, The cork press, The net loft, The cask hoop, The linen fold, The dovetail, The mortise, The rebate, The housing, The tenon, The bridle, The dado, The spline, The mitre, The lap, The scarf, The finger, The haunch, The dowel, The tongue, The quirk, The chamfer, The scotia, The cyma, The cavetto, The reed, The annulet, The hood, The listel, The abacus, The girdle, The reglet, The gutta, The mutule, The modillion, The taenia, The apophyge, The trochilus, The talon, The bellcast, The metope, The triglyph, The regula, The bowtell, The cable, The chevron, The volute, The helix, The guilloche, The fret, The meander, The interlace, The diaper, The knotwork, The strapwork, The basketwork, The pelta, The rinceau, or The palmette. Each file asks three things: who, the room, and the hour. Other lines in the file are evidence. They are not extra pins.\n\n"
+		+ "Open The spare key, The rehearsal score, The gilt stamp, The ferry bell, The weather slate, The loom shuttle, The hive smoker, The glass pontil, The press proof, The assay cup, The kiln chalk, The tide ledger, The night bell, The salt mark, The wick trim, The glass anneal, The orchard graft, The dye vat, The tar kettle, The cork press, The net loft, The cask hoop, The linen fold, The dovetail, The mortise, The rebate, The housing, The tenon, The bridle, The dado, The spline, The mitre, The lap, The scarf, The finger, The haunch, The dowel, The tongue, The quirk, The chamfer, The scotia, The cyma, The cavetto, The reed, The annulet, The hood, The listel, The abacus, The girdle, The reglet, The gutta, The mutule, The modillion, The taenia, The apophyge, The trochilus, The talon, The bellcast, The metope, The triglyph, The regula, The bowtell, The cable, The chevron, The volute, The helix, The guilloche, The fret, The meander, The interlace, The diaper, The knotwork, The strapwork, The basketwork, The pelta, The rinceau, The palmette, The patera, The rosette, The roundel, The boss, The medallion, The cartouche, The quatrefoil, The cinquefoil, The sexfoil, The heptfoil, The octofoil, The multifoil, The polyfoil, The nonfoil, The unifoil, The foilwork, The foilage, The mouchette, The soufflet, The dagger, The vesica, The ogive, The mandorla, The oculus, The lancet, The rosewindow, The ballflower, The nailhead, The pellet, The zigzag, The star, The saltire, The fleuron, The crocket, The finial, The gargoyle, The grotesque, The telamon, The bucranium, The aegicrane, The putto, The atlantes, The caryatid, The herm, The atlas, The canephora, The atlantid, The stylite, The acroterium, The xoanon, The colossus, The stele, The cippus, The sphinx, The agalma, The eidolon, The simulacrum, or The naiskos. Each file asks three things: who, the room, and the hour. Other lines in the file are evidence. They are not extra pins.\n\n"
 		+ "Read every exhibit. Pin one person, one room, and one hour, then submit the theory.\n\n"
 		+ "The theory is accepted only when it fits every exhibit. If it does not, the reply names the exhibits and the claim they conflict with. If a slot is empty, the board names that slot. An empty slot is not called a wrong theory."
 	)
-	box.add_child(_wrapped(copy, 18, INK, _serif, 620))
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = SIZE_EXPAND_FILL
+	scroll.size_flags_horizontal = SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var body := _wrapped(copy, 18, INK, _serif, 600)
+	body.size_flags_horizontal = SIZE_EXPAND_FILL
+	scroll.add_child(body)
 	var back := _action("Back to the menu", false)
 	back.pressed.connect(func() -> void: _show("menu"))
 	box.add_child(back)
