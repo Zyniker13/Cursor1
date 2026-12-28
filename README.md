@@ -2,16 +2,16 @@
 
 Playable slices, Godot 4. Steam packaging comes later.
 
-- [Harbor Glass](harbor-glass/) — a tide-clock light puzzle through the Regula
-- [Brine Mark](brine-mark/) — an indirect salt-flat colony sim through the pavilion beat
+- [Harbor Glass](harbor-glass/) — a tide-clock light puzzle through charts 855–862, the Corbel
+- [Brine Mark](brine-mark/) — an indirect salt-flat colony sim through the orle beat
 - [Dispatch](dispatch/) — a parcel-routing puzzle through the pointing
-- [Night Stamp](night-stamp/) — a border-desk deckbuilder through the sanctus bell
+- [Night Stamp](night-stamp/) — a border-desk deckbuilder through the visibilium bell
 - [Orchard Surge](orchard-surge/) — a dark-orchard wave game through night 71
-- [Lantern Census](lantern-census/) — a fifty-eight-floor map survey through the Catacomb
+- [Lantern Census](lantern-census/) — a ninety-six-floor map survey through the Talayot
 - [Lowball](lowball/) — a sixty-six-week thirty-three-club circle through Siltfen Sandpipers
-- [Casework](casework/) — a seventy-seven-case deduction board through the palmette
-- [Lampblack](lampblack/) — turn-based museum stealth through the nainsook
-- [Kiln Route](kiln-route/) — a four-hundred-and-eighty-eight-room foundry puzzle through the straightpeen
+- [Casework](casework/) — a one-hundred-thirty-five-case deduction board through the naiskos
+- [Lampblack](lampblack/) — turn-based museum stealth through the tulle
+- [Kiln Route](kiln-route/) — rooms 745–752 through the titanizing
 
 ```bash
 godot --path harbor-glass

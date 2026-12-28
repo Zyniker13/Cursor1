@@ -40,6 +40,16 @@ var buttons: Array = []
 var top_panel: Panel
 var bottom_panel: Panel
 var bottom_h := 140.0
+var wing_scroll: ScrollContainer
+var wing_body: Control
+var current_wing_pinned := true
+
+const TOP_BAND := 124.0
+const BOARD_GAP := 28.0
+const BOARD_ROWS := 8.0
+const BOARD_TILE := 48.0
+const WING_ROW_Y := 126.0
+const WING_ROW_H := 36.0
 
 
 func _ready() -> void:
@@ -73,22 +83,31 @@ func _build_hud() -> void:
 	layer.add_child(bottom_panel)
 
 	controls_label = Label.new()
-	controls_label.text = "Arrows move Alt+Shift+F1–F6 oriel Alt+Shift+1–6 veil Meta+F19–F24 jean Meta+Ctrl+F19–F24 linsey Meta+Alt+F19–F24 huck Meta+Shift+F19–F24 dimity Meta+Ctrl+Alt+F19–F24 osnaburg Meta+Ctrl+Shift+F19–F24 nainsook\n1–8 east   Shift+1–6 west   Ctrl+1–6 north   Alt+1–6 south   F1–F6 attic   F7–F12 cellar   Keypad 1–6 gallery Shift+F1–F6 court Alt+F1–F6 nave Ctrl+F1–F6 cloister Ctrl+Shift+F1–F6 porch\nCtrl+Alt+1–6 shade Ctrl+Shift+1–6 screen Ctrl+Alt+Shift+1–6 glaze Ctrl+Alt+Shift+F1–F6 mica Meta+Ctrl+Alt+Shift+F1–F6 baize Meta+Ctrl+Alt+Shift+1–6 scrim Meta+Ctrl+Alt+1–6 gauze Meta+Alt+1–6 voile Meta+Alt+Shift+1–6 lawn Meta+Shift+1–6 muslin Meta+1–6 cambric Meta+Alt+Shift+F1–F6 holland Meta+F13–F18 buckram Meta+Ctrl+F13–F18 ticking Meta+Alt+F13–F18 denim Meta+Shift+F13–F18 canvas Meta+Ctrl+Alt+F13–F18 drill Meta+Ctrl+Shift+F13–F18 twill Meta+Alt+Shift+F13–F18 duck Meta+Ctrl+Alt+Shift+F13–F18 nankeen"
-	controls_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	controls_label.add_theme_font_size_override("font_size", 14)
+	controls_label.text = "Arrows moveAlt+Shift+F1–F6 orielAlt+Shift+1–6 veilMeta+F19–F24 jeanMeta+Ctrl+F19–F24 linseyMeta+Alt+F19–F24 huckMeta+Shift+F19–F24 dimityMeta+Ctrl+Alt+F19–F24 osnaburgMeta+Ctrl+Shift+F19–F24 nainsookMeta+Alt+Shift+F19–F24 longclothMeta+Ctrl+Alt+Shift+F19–F24 organdyCtrl+Alt+Shift+F19–F24 tarlatanF19–F24 percaleShift+F19–F24 batisteAlt+1–6 southF1–F6 atticF7–F12 cellarKeypad 1–6 galleryShift+F1–F6 courtAlt+F1–F6 naveCtrl+F1–F6 cloisterCtrl+Shift+F1–F6 porchAlt+Shift+F19–F24 chambrayCtrl+F19–F24 seersuckerCtrl+Alt+1–6 shadeCtrl+Shift+1–6 screenCtrl+Alt+Shift+1–6 glazeCtrl+Alt+Shift+F1–F6 micaMeta+Ctrl+Alt+Shift+F1–F6 baizeMeta+Ctrl+Alt+Shift+1–6 scrimMeta+Ctrl+Alt+1–6 gauzeMeta+Alt+1–6 voileMeta+Alt+Shift+1–6 lawnMeta+Shift+1–6 muslinMeta+Alt+Shift+F1–F6 hollandMeta+F13–18buckramMeta+Ctrl+F13–18tickingMeta+Alt+F13–18denimMeta+Shift+F13–18canvasMeta+Ctrl+Alt+F13–18drillMeta+Ctrl+Shift+F13–18twillMeta+Alt+Shift+F13–18duckMeta+Ctrl+Alt+Shift+F13–18nankeenAlt+F19–F24broadclothCtrl+Shift+F19–F24 ginghamCtrl+Alt+F19–F24 shirtingF25–F30 zephyrShift+F25–F30 poplinAlt+F25–F30 sateenAlt+Shift+F25–F30 failleCtrl+F25–F30 grosgrainCtrl+Shift+F25–F30 taffetaCtrl+Alt+F25–F30 organzaCtrl+Alt+Shift+F25–F30 chiffonCtrl+Alt+Shift+Meta+F25–F30 georgetteAlt+Shift+Meta+F25–F30 ninonShift+Meta+F25–F30 charmeuseG–L tulle"
+	controls_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	controls_label.add_theme_font_size_override("font_size", 10)
 	controls_label.add_theme_color_override("font_color", MUTED)
-	controls_label.position = Vector2(20, 4)
-	controls_label.size = Vector2(1240, 120)
+	controls_label.position = Vector2(10, 4)
+	controls_label.size = Vector2(1260, 120)
 	bottom_panel.add_child(controls_label)
+	bottom_panel.clip_contents = true
 
-	var row_y := 126.0
+	wing_scroll = ScrollContainer.new()
+	wing_scroll.position = Vector2(0, WING_ROW_Y)
+	wing_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	wing_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	bottom_panel.add_child(wing_scroll)
+	wing_body = Control.new()
+	wing_scroll.add_child(wing_body)
+
+	var row_y := WING_ROW_Y
 	var wings: Array = Puzzles.wings()
 	for wing_i in wings.size():
 		var wing: Dictionary = wings[wing_i]
 		var row := HBoxContainer.new()
 		row.position = Vector2(16, row_y)
 		row.add_theme_constant_override("separation", 8)
-		bottom_panel.add_child(row)
+		wing_body.add_child(row)
 		var wing_label := Label.new()
 		wing_label.text = str(wing["name"])
 		wing_label.custom_minimum_size = Vector2(136, 32)
@@ -115,16 +134,16 @@ func _build_hud() -> void:
 			restart.custom_minimum_size = Vector2(88, 32)
 			restart.pressed.connect(_restart)
 			row.add_child(restart)
-		row_y += 36.0
+		row_y += WING_ROW_H
 
 	legend_label = Label.new()
-	legend_label.text = "Gold diamond — lamplight, you cannot walk it.  Red diamond — a guard is watching.  Arrow — that guard's next step.  Brass disc — a plate. Step on it in the dark and the nearest guard is called.  Iron cup — a bell. Step on it in the dark and every guard who can reach it is called.  Iron bars — a grate. It stays dark, you may enter it, and a guard cannot.  Stone sill — a lamp lights it, light stops there, and a guard cannot enter or see through it.  Pale sheet — a pane. Light and sight pass through it, and neither you nor a guard can step on it.  Dark cloth — a curtain. A lamp lights it, light passes, sight stops, and a guard can step on it.  Dark louver — a shade. It stays dark, light stops, sight stops, you may step on it, and a guard cannot.  Pale lattice — a screen. A lamp lights it, light passes, sight stops, you may step on it, and a guard cannot.  Ivory sheet, bright cross — a glaze. A lamp lights it, light passes, sight passes while it is lit, you may step on it, and a guard cannot.  Pale gray sheet, dark ring — a mica. It stays dark, light passes, sight passes, you may step on it, and a guard cannot.  Deep green cloth, pale hem — a baize. It stays dark, light stops, sight passes, you may step on it, and a guard cannot.  Pale gold cloth, dark thread — a scrim. A lamp lights it, light stops, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot.  Pale cloth, open stitches — a gauze. A lamp lights it, a second lamp's light passes, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot.  Pale sheer, broken slant — a voile. A lamp lights it and a guard cannot.  Green field, short blades — a lawn. A lamp lights it and a guard cannot.  Cream cloth, loose threads — a muslin.  Pale cloth, a fine cross weave — a cambric. The early step succeeds and a guard can enter.  Warm linen, a fine rib — a holland. The early step succeeds and a guard can enter.  Stiff linen, a close rib — a buckram. The early step fails and a guard can enter.  Close stripes — a ticking. Sight stops and a guard can enter.  Blue twill — a denim.  Unbleached cloth — a canvas.  Khaki twill — a drill.  Pale herringbone — a twill.  Oatmeal cloth — a duck.  Yellow cloth — a nankeen.  Faded blue — a jean.  Mixed wool — a linsey.  Honeycomb — a huck.  Raised cord — a dimity.  Coarse fleck — an osnaburg.  Soft dimple — a nainsook."
+	legend_label.text = "Gold diamond — lamplight, you cannot walk it. Red diamond — a guard is watching. Arrow — that guard's next step. Iron cup — a bell. Iron bars — a grate. Stone sill — a lamp lights it, light stops there, and a guard cannot enter or see through it. Pale sheet — a pane. Dark cloth — a curtain. Dark louver — a shade. It stays dark, light stops, sight stops, you may step on it, and a guard cannot. Pale lattice — a screen. A lamp lights it, light passes, sight stops, you may step on it, and a guard cannot. Ivory sheet, bright cross — a glaze. A lamp lights it, light passes, sight passes while it is lit, you may step on it, and a guard cannot. Pale gray sheet, dark ring — a mica. It stays dark, light passes, sight passes, you may step on it, and a guard cannot. Deep green cloth, pale hem — a baize. It stays dark, light stops, sight passes, you may step on it, and a guard cannot. Pale gold cloth, dark thread — a scrim. A lamp lights it, light stops, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale cloth, open stitches — a gauze. A lamp lights it, a second lamp's light passes, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale sheer, broken slant — a voile. Green field, short blades — a lawn. Cream cloth, loose threads — a muslin. Pale cloth, a fine cross weave — a cambric. Warm linen, a fine rib — a holland. Stiff linen, a close rib — a buckram. Close stripes — a ticking. Blue twill — a denim. Unbleached cloth — a canvas. Khaki twill — a drill. Pale herringbone — a twill. Oatmeal cloth — a duck. Yellow cloth — a nankeen. Faded blue — a jean. Mixed wool — a linsey. Honeycomb — a huck. Raised cord — a dimity. Coarse fleck — an osnaburg. Soft dimple — a nainsook. Fine plain — a longcloth. Crisp sheer — an organdy. Stiff net — a tarlatan. Smooth sheen — a percale. Soft plain — a batiste. Firm plain — a broadcloth. Crossed weave — a chambray. Puckered stripe — a seersucker. Checked cloth — a gingham. Even weave — a shirting. Airy cloth — a zephyr. Ribbed face — a poplin. Lustrous face — a sateen. Crosswise rib — a faille. Corded ribbon — a grosgrain. Crisp rustle — a taffeta. Fine gossamer — an organza. Soft float — a chiffon. Crinkled sheer — a georgette. Open mesh — a ninon. Liquid satin — a charmeuse. Fine net — a tulle."
 	legend_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	legend_label.position = Vector2(20, row_y + 2.0)
 	legend_label.size = Vector2(1240, 260)
 	legend_label.add_theme_font_size_override("font_size", 14)
 	legend_label.add_theme_color_override("font_color", MUTED)
-	bottom_panel.add_child(legend_label)
+	wing_body.add_child(legend_label)
 
 	status_label = Label.new()
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -132,8 +151,15 @@ func _build_hud() -> void:
 	status_label.add_theme_color_override("font_color", CREAM)
 	status_label.position = Vector2(20, row_y + 2.0)
 	status_label.size = Vector2(1240, 52)
-	bottom_panel.add_child(status_label)
-	bottom_h = row_y + 270.0
+	wing_body.add_child(status_label)
+	var content_h := row_y + 270.0
+	wing_body.custom_minimum_size = Vector2(1240, content_h)
+	wing_body.size = wing_body.custom_minimum_size
+	var view_h := float(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	var view_w := float(ProjectSettings.get_setting("display/window/size/viewport_width"))
+	bottom_h = _fitted_bottom(view_h)
+	wing_scroll.size = Vector2(view_w, maxf(WING_ROW_H, bottom_h - WING_ROW_Y))
+	_reveal_current_wing(false)
 
 	turn_label = Label.new()
 	turn_label.add_theme_font_size_override("font_size", 16)
@@ -160,15 +186,43 @@ func _button_style(active: bool) -> StyleBoxFlat:
 	return box
 
 
+func _fitted_bottom(view_h: float) -> float:
+	return view_h - TOP_BAND - BOARD_GAP - BOARD_ROWS * BOARD_TILE
+
+
+func _reveal_current_wing(unpin: bool) -> void:
+	if not current_wing_pinned or wing_scroll == null or wing_body == null:
+		return
+	var view_h := wing_scroll.size.y
+	if view_h < 32.0:
+		return
+	var content_h := wing_body.custom_minimum_size.y
+	var bar := wing_scroll.get_v_scroll_bar()
+	bar.max_value = content_h
+	bar.page = view_h
+	wing_scroll.scroll_vertical = int(maxf(0.0, content_h - view_h))
+	if unpin:
+		current_wing_pinned = false
+
+
 func _layout() -> void:
 	var view := get_viewport_rect().size
-	var top_h := 124.0
+	var top_h := TOP_BAND
+	bottom_h = _fitted_bottom(view.y)
 	top_panel.position = Vector2.ZERO
 	top_panel.size = Vector2(view.x, top_h)
 	bottom_panel.position = Vector2(0, view.y - bottom_h)
 	bottom_panel.size = Vector2(view.x, bottom_h)
 	if controls_label:
-		controls_label.size = Vector2(maxf(200.0, view.x - 40.0), 120)
+		controls_label.size = Vector2(maxf(200.0, view.x - 20.0), 120)
+	if wing_scroll:
+		wing_scroll.size = Vector2(view.x, maxf(WING_ROW_H, bottom_h - WING_ROW_Y))
+	if wing_body:
+		var body_size := wing_body.custom_minimum_size
+		body_size.x = maxf(200.0, view.x - 20.0)
+		wing_body.custom_minimum_size = body_size
+	var fitted := TOP_BAND + BOARD_GAP + BOARD_ROWS * BOARD_TILE + WING_ROW_Y + 32.0
+	_reveal_current_wing(view.y >= fitted)
 	if legend_label:
 		legend_label.size = Vector2(maxf(200.0, view.x - 40.0), 260)
 	if status_label:
@@ -397,6 +451,134 @@ func _puzzle_index_for_key(event: InputEventKey) -> int:
 	var nainsook := _nainsook_index(event)
 	if nainsook >= 0:
 		return 230 + nainsook
+	# Meta+Alt+Shift+F19–F24 without Ctrl is the longcloth.
+	var longcloth := _longcloth_index(event)
+	if longcloth >= 0:
+		return 236 + longcloth
+	# Meta+Ctrl+Alt+Shift+F19–F24 is the organdy.
+	var organdy := _organdy_index(event)
+	if organdy >= 0:
+		return 242 + organdy
+	# Ctrl+Alt+Shift+F19–F24 without Meta is the tarlatan.
+	# Meta+Ctrl+Alt+Shift+F19–F24 stays the organdy.
+	# Ctrl+Alt+Shift+F1–F6 stays the mica.
+	var tarlatan := _tarlatan_index(event)
+	if tarlatan >= 0:
+		return 248 + tarlatan
+	# F19–F24 without Meta, Ctrl, Alt, and Shift is the percale.
+	# Ctrl+Alt+Shift+F19–F24 without Meta stays the tarlatan.
+	var percale := _percale_index(event)
+	if percale >= 0:
+		return 254 + percale
+	# Shift+F19–F24 without Meta, Ctrl, and Alt is the batiste.
+	# F19–F24 without Meta, Ctrl, Alt, and Shift stays the percale.
+	# Shift+F1–F6 stays the court.
+	var batiste := _batiste_index(event)
+	if batiste >= 0:
+		return 260 + batiste
+	# Alt+F19–F24 without Meta, Ctrl, and Shift is the broadcloth.
+	# Shift+F19–F24 without Meta, Ctrl, and Alt stays the batiste.
+	# Alt+F1–F6 stays the nave.
+	var broadcloth := _broadcloth_index(event)
+	if broadcloth >= 0:
+		return 266 + broadcloth
+	# Alt+Shift+F19–F24 without Meta and Ctrl is the chambray.
+	# Alt+F19–F24 without Meta, Ctrl, and Shift stays the broadcloth.
+	# Alt+Shift+F1–F6 stays the oriel.
+	var chambray := _chambray_index(event)
+	if chambray >= 0:
+		return 272 + chambray
+	# Ctrl+F19–F24 without Meta, Alt, and Shift is the seersucker.
+	# Alt+Shift+F19–F24 without Meta and Ctrl stays the chambray.
+	# Ctrl+F1–F6 stays the cloister.
+	var seersucker := _seersucker_index(event)
+	if seersucker >= 0:
+		return 278 + seersucker
+	# Ctrl+Shift+F19–F24 without Meta and Alt is the gingham.
+	# Ctrl+F19–F24 without Meta, Alt, and Shift stays the seersucker.
+	# Ctrl+Shift+F1–F6 stays the porch.
+	var gingham := _gingham_index(event)
+	if gingham >= 0:
+		return 284 + gingham
+	# Ctrl+Alt+F19–F24 without Meta and Shift is the shirting.
+	# Ctrl+Shift+F19–F24 without Meta and Alt stays the gingham.
+	# Ctrl+Alt+1–6 stays the shade.
+	var shirting := _shirting_index(event)
+	if shirting >= 0:
+		return 290 + shirting
+	# F25–F30 without Meta, Ctrl, Alt, and Shift is the zephyr.
+	# Ctrl+Alt+F19–F24 without Meta and Shift stays the shirting.
+	# F19–F24 without modifiers stays the percale.
+	var zephyr := _zephyr_index(event)
+	if zephyr >= 0:
+		return 296 + zephyr
+	# Shift+F25–F30 without Meta, Ctrl, and Alt is the poplin.
+	# F25–F30 without modifiers stays the zephyr.
+	# Shift+F19–F24 stays the batiste.
+	var poplin := _poplin_index(event)
+	if poplin >= 0:
+		return 302 + poplin
+	# Alt+F25–F30 without Meta, Ctrl, and Shift is the sateen.
+	# Shift+F25–F30 without Meta, Ctrl, and Alt stays the poplin.
+	# Alt+F19–F24 stays the broadcloth.
+	var sateen := _sateen_index(event)
+	if sateen >= 0:
+		return 308 + sateen
+	# Alt+Shift+F25–F30 without Meta and Ctrl is the faille.
+	# Alt+F25–F30 without Meta, Ctrl, and Shift stays the sateen.
+	# Alt+Shift+F19–F24 stays the chambray.
+	var faille := _faille_index(event)
+	if faille >= 0:
+		return 314 + faille
+	# Ctrl+F25–F30 without Meta, Alt, and Shift is the grosgrain.
+	# Alt+Shift+F25–F30 without Meta and Ctrl stays the faille.
+	# Ctrl+F19–F24 stays the seersucker.
+	var grosgrain := _grosgrain_index(event)
+	if grosgrain >= 0:
+		return 320 + grosgrain
+	# Ctrl+Shift+F25–F30 without Meta and Alt is the taffeta.
+	# Ctrl+F25–F30 without Meta, Alt, and Shift stays the grosgrain.
+	# Ctrl+Shift+F19–F24 stays the gingham.
+	var taffeta := _taffeta_index(event)
+	if taffeta >= 0:
+		return 326 + taffeta
+	# Ctrl+Alt+F25–F30 without Meta and Shift is the organza.
+	# Ctrl+Shift+F25–F30 without Meta and Alt stays the taffeta.
+	# Ctrl+Alt+F19–F24 stays the shirting.
+	var organza := _organza_index(event)
+	if organza >= 0:
+		return 332 + organza
+	# Ctrl+Alt+Shift+F25–F30 without Meta is the chiffon.
+	# Ctrl+Alt+F25–F30 without Meta and Shift stays the organza.
+	# Ctrl+Alt+Shift+F19–F24 stays the tarlatan.
+	var chiffon := _chiffon_index(event)
+	if chiffon >= 0:
+		return 338 + chiffon
+	# Ctrl+Alt+Shift+Meta+F25–F30 is the georgette.
+	# Ctrl+Alt+Shift+F25–F30 without Meta stays the chiffon.
+	# Meta+Ctrl+Alt+Shift+F19–F24 stays the organdy.
+	var georgette := _georgette_index(event)
+	if georgette >= 0:
+		return 344 + georgette
+	# Alt+Shift+Meta+F25–F30 without Ctrl is the ninon.
+	# Ctrl+Alt+Shift+Meta+F25–F30 stays the georgette.
+	# Meta+Alt+Shift+F19–F24 stays the longcloth.
+	var ninon := _ninon_index(event)
+	if ninon >= 0:
+		return 350 + ninon
+	# Shift+Meta+F25–F30 without Ctrl or Alt is the charmeuse.
+	# Alt+Shift+Meta+F25–F30 without Ctrl stays the ninon.
+	# Meta+Shift+F19–F24 stays the dimity.
+	var charmeuse := _charmeuse_index(event)
+	if charmeuse >= 0:
+		return 356 + charmeuse
+	# G–L without Meta, Ctrl, Alt, or Shift is the tulle.
+	# Shift+Meta+F25–F30 stays the charmeuse.
+	# Meta+F25–F30 stays off the tulle.
+	# Meta+F19–F24 stays the jean.
+	var tulle := _tulle_index(event)
+	if tulle >= 0:
+		return 362 + tulle
 	var cellar := _cellar_index(event)
 	if cellar >= 0:
 		return 32 + cellar
@@ -725,6 +907,246 @@ func _nainsook_index(event: InputEventKey) -> int:
 	if key < KEY_F19 or key > KEY_F24:
 		return -1
 	return int(key) - int(KEY_F19)
+
+func _longcloth_index(event: InputEventKey) -> int:
+	if not event.meta_pressed or event.ctrl_pressed or not event.alt_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
+
+func _organdy_index(event: InputEventKey) -> int:
+	if not event.meta_pressed or not event.ctrl_pressed or not event.alt_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
+
+func _tarlatan_index(event: InputEventKey) -> int:
+	if event.meta_pressed or not event.ctrl_pressed or not event.alt_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
+
+
+func _percale_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.ctrl_pressed or event.alt_pressed or event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
+
+
+func _batiste_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.ctrl_pressed or event.alt_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
+
+
+func _broadcloth_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.ctrl_pressed or event.shift_pressed or not event.alt_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
+
+
+func _chambray_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.ctrl_pressed or not event.alt_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
+
+
+func _seersucker_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.alt_pressed or event.shift_pressed or not event.ctrl_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
+
+
+func _tulle_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.ctrl_pressed or event.alt_pressed or event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_G or key > KEY_L:
+		key = event.keycode
+	if key < KEY_G or key > KEY_L:
+		return -1
+	return int(key) - int(KEY_G)
+
+
+func _charmeuse_index(event: InputEventKey) -> int:
+	if not event.meta_pressed or event.ctrl_pressed or event.alt_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F25 or key > KEY_F30:
+		key = event.keycode
+	if key < KEY_F25 or key > KEY_F30:
+		return -1
+	return int(key) - int(KEY_F25)
+
+
+func _ninon_index(event: InputEventKey) -> int:
+	if not event.meta_pressed or event.ctrl_pressed or not event.alt_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F25 or key > KEY_F30:
+		key = event.keycode
+	if key < KEY_F25 or key > KEY_F30:
+		return -1
+	return int(key) - int(KEY_F25)
+
+
+func _georgette_index(event: InputEventKey) -> int:
+	if not event.meta_pressed or not event.ctrl_pressed or not event.alt_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F25 or key > KEY_F30:
+		key = event.keycode
+	if key < KEY_F25 or key > KEY_F30:
+		return -1
+	return int(key) - int(KEY_F25)
+
+
+func _chiffon_index(event: InputEventKey) -> int:
+	if event.meta_pressed or not event.ctrl_pressed or not event.alt_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F25 or key > KEY_F30:
+		key = event.keycode
+	if key < KEY_F25 or key > KEY_F30:
+		return -1
+	return int(key) - int(KEY_F25)
+
+
+func _organza_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.shift_pressed or not event.ctrl_pressed or not event.alt_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F25 or key > KEY_F30:
+		key = event.keycode
+	if key < KEY_F25 or key > KEY_F30:
+		return -1
+	return int(key) - int(KEY_F25)
+
+
+func _taffeta_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.alt_pressed or not event.ctrl_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F25 or key > KEY_F30:
+		key = event.keycode
+	if key < KEY_F25 or key > KEY_F30:
+		return -1
+	return int(key) - int(KEY_F25)
+
+
+func _grosgrain_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.alt_pressed or event.shift_pressed or not event.ctrl_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F25 or key > KEY_F30:
+		key = event.keycode
+	if key < KEY_F25 or key > KEY_F30:
+		return -1
+	return int(key) - int(KEY_F25)
+
+
+func _faille_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.ctrl_pressed or not event.alt_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F25 or key > KEY_F30:
+		key = event.keycode
+	if key < KEY_F25 or key > KEY_F30:
+		return -1
+	return int(key) - int(KEY_F25)
+
+
+func _sateen_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.ctrl_pressed or event.shift_pressed or not event.alt_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F25 or key > KEY_F30:
+		key = event.keycode
+	if key < KEY_F25 or key > KEY_F30:
+		return -1
+	return int(key) - int(KEY_F25)
+
+
+func _poplin_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.ctrl_pressed or event.alt_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F25 or key > KEY_F30:
+		key = event.keycode
+	if key < KEY_F25 or key > KEY_F30:
+		return -1
+	return int(key) - int(KEY_F25)
+
+
+func _zephyr_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.ctrl_pressed or event.alt_pressed or event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F25 or key > KEY_F30:
+		key = event.keycode
+	if key < KEY_F25 or key > KEY_F30:
+		return -1
+	return int(key) - int(KEY_F25)
+
+
+func _shirting_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.shift_pressed or not event.ctrl_pressed or not event.alt_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
+
+
+func _gingham_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.alt_pressed or not event.ctrl_pressed or not event.shift_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_F19 or key > KEY_F24:
+		key = event.keycode
+	if key < KEY_F19 or key > KEY_F24:
+		return -1
+	return int(key) - int(KEY_F19)
+
 
 func _huck_index(event: InputEventKey) -> int:
 	if not event.meta_pressed or event.ctrl_pressed or not event.alt_pressed or event.shift_pressed:
@@ -1091,6 +1513,50 @@ func _draw_tile(state: Dictionary, x: int, y: int, lit: Dictionary, watched: Dic
 		_draw_osnaburg_cloth(inset, lit.has(cell))
 	if kind == Rules.Tile.NAINSOOK:
 		_draw_nainsook_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.LONGCLOTH:
+		_draw_longcloth_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.ORGANDY:
+		_draw_organdy_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.TARLATAN:
+		_draw_tarlatan_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.PERCALE:
+		_draw_percale_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.BATISTE:
+		_draw_batiste_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.BROADCLOTH:
+		_draw_broadcloth_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.CHAMBRAY:
+		_draw_chambray_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.SEERSUCKER:
+		_draw_seersucker_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.GINGHAM:
+		_draw_gingham_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.SHIRTING:
+		_draw_shirting_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.ZEPHYR:
+		_draw_zephyr_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.POPLIN:
+		_draw_poplin_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.SATEEN:
+		_draw_sateen_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.FAILLE:
+		_draw_faille_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.GROSGRAIN:
+		_draw_grosgrain_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.TAFFETA:
+		_draw_taffeta_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.ORGANZA:
+		_draw_organza_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.CHIFFON:
+		_draw_chiffon_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.GEORGETTE:
+		_draw_georgette_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.NINON:
+		_draw_ninon_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.CHARMEUSE:
+		_draw_charmeuse_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.TULLE:
+		_draw_tulle_cloth(inset, lit.has(cell))
 	if kind == Rules.Tile.SILL:
 		_draw_sill(inset)
 	if kind == Rules.Tile.CURTAIN:
@@ -1166,6 +1632,50 @@ func _draw_tile(state: Dictionary, x: int, y: int, lit: Dictionary, watched: Dic
 		_draw_osnaburg_fleck(inset, lit.has(cell))
 	if kind == Rules.Tile.NAINSOOK:
 		_draw_nainsook_dimple(inset, lit.has(cell))
+	if kind == Rules.Tile.LONGCLOTH:
+		_draw_longcloth_plain(inset, lit.has(cell))
+	if kind == Rules.Tile.ORGANDY:
+		_draw_organdy_sheer(inset, lit.has(cell))
+	if kind == Rules.Tile.TARLATAN:
+		_draw_tarlatan_net(inset, lit.has(cell))
+	if kind == Rules.Tile.PERCALE:
+		_draw_percale_sheen(inset, lit.has(cell))
+	if kind == Rules.Tile.BATISTE:
+		_draw_batiste_plain(inset, lit.has(cell))
+	if kind == Rules.Tile.BROADCLOTH:
+		_draw_broadcloth_band(inset, lit.has(cell))
+	if kind == Rules.Tile.CHAMBRAY:
+		_draw_chambray_cross(inset, lit.has(cell))
+	if kind == Rules.Tile.SEERSUCKER:
+		_draw_seersucker_puckers(inset, lit.has(cell))
+	if kind == Rules.Tile.GINGHAM:
+		_draw_gingham_check(inset, lit.has(cell))
+	if kind == Rules.Tile.SHIRTING:
+		_draw_shirting_weave(inset, lit.has(cell))
+	if kind == Rules.Tile.ZEPHYR:
+		_draw_zephyr_breeze(inset, lit.has(cell))
+	if kind == Rules.Tile.POPLIN:
+		_draw_poplin_rib(inset, lit.has(cell))
+	if kind == Rules.Tile.SATEEN:
+		_draw_sateen_sheen(inset, lit.has(cell))
+	if kind == Rules.Tile.FAILLE:
+		_draw_faille_rib(inset, lit.has(cell))
+	if kind == Rules.Tile.GROSGRAIN:
+		_draw_grosgrain_ribs(inset, lit.has(cell))
+	if kind == Rules.Tile.TAFFETA:
+		_draw_taffeta_sheen(inset, lit.has(cell))
+	if kind == Rules.Tile.ORGANZA:
+		_draw_organza_sheer(inset, lit.has(cell))
+	if kind == Rules.Tile.CHIFFON:
+		_draw_chiffon_fold(inset, lit.has(cell))
+	if kind == Rules.Tile.GEORGETTE:
+		_draw_georgette_crinkle(inset, lit.has(cell))
+	if kind == Rules.Tile.NINON:
+		_draw_ninon_mesh(inset, lit.has(cell))
+	if kind == Rules.Tile.CHARMEUSE:
+		_draw_charmeuse_sheen(inset, lit.has(cell))
+	if kind == Rules.Tile.TULLE:
+		_draw_tulle_net(inset, lit.has(cell))
 	if hover == cell:
 		draw_rect(inset, Color(1, 1, 1, 0.08), false, 2.0)
 
@@ -1236,6 +1746,377 @@ func _draw_nainsook_dimple(inset: Rect2, burning: bool) -> void:
 	for spot in spots:
 		var p := inset.position + Vector2(inset.size.x * spot.x, inset.size.y * spot.y)
 		draw_circle(p, radius, ink)
+
+func _draw_longcloth_cloth(inset: Rect2, burning: bool) -> void:
+	# Fine plain longcloth. The step fails and leaves it dark. The failed leave lights it.
+	draw_rect(inset, Color("f3efe4") if burning else Color("3a342c"))
+
+
+func _draw_longcloth_plain(inset: Rect2, burning: bool) -> void:
+	# One warp and one weft, not a nainsook dimple and not an osnaburg fleck.
+	var ink := Color("a89880") if burning else Color("1c1814")
+	var thick := maxf(1.6, tile * 0.04)
+	var mid := inset.position + inset.size * 0.5
+	draw_line(Vector2(inset.position.x + inset.size.x * 0.18, mid.y), Vector2(inset.position.x + inset.size.x * 0.82, mid.y), ink, thick)
+	draw_line(Vector2(mid.x, inset.position.y + inset.size.y * 0.18), Vector2(mid.x, inset.position.y + inset.size.y * 0.82), ink, thick)
+
+
+func _draw_organdy_cloth(inset: Rect2, burning: bool) -> void:
+	# Crisp sheer organdy. The step leaves it dark. The failed leave lights it.
+	draw_rect(inset, Color("eef6f8") if burning else Color("243036"))
+
+
+func _draw_organdy_sheer(inset: Rect2, burning: bool) -> void:
+	# A crisp sheer edge, not a longcloth cross and not a nainsook dimple.
+	var ink := Color("7f9aa3") if burning else Color("10181c")
+	var thick := maxf(1.6, tile * 0.04)
+	var edge := Rect2(inset.position + inset.size * 0.2, inset.size * 0.6)
+	draw_rect(edge, ink, false, thick)
+
+
+func _draw_tarlatan_cloth(inset: Rect2, burning: bool) -> void:
+	# Stiff tarlatan. The step lights it. The failed leave puts it dark.
+	draw_rect(inset, Color("f4efe2") if burning else Color("3c3428"))
+
+
+func _draw_tarlatan_net(inset: Rect2, burning: bool) -> void:
+	# A sized net, not an organdy edge and not a longcloth cross.
+	var ink := Color("8a7a58") if burning else Color("1a1610")
+	var thick := maxf(1.4, tile * 0.035)
+	var left := inset.position.x + inset.size.x * 0.22
+	var right := inset.position.x + inset.size.x * 0.78
+	var top := inset.position.y + inset.size.y * 0.22
+	var bottom := inset.position.y + inset.size.y * 0.78
+	draw_line(Vector2(left, inset.position.y + inset.size.y * 0.38), Vector2(right, inset.position.y + inset.size.y * 0.38), ink, thick)
+	draw_line(Vector2(left, inset.position.y + inset.size.y * 0.62), Vector2(right, inset.position.y + inset.size.y * 0.62), ink, thick)
+	draw_line(Vector2(inset.position.x + inset.size.x * 0.38, top), Vector2(inset.position.x + inset.size.x * 0.38, bottom), ink, thick)
+	draw_line(Vector2(inset.position.x + inset.size.x * 0.62, top), Vector2(inset.position.x + inset.size.x * 0.62, bottom), ink, thick)
+
+
+func _draw_percale_cloth(inset: Rect2, burning: bool) -> void:
+	# Smooth percale. The step fails and leaves it dark. The leave lights it.
+	draw_rect(inset, Color("f7f4ee") if burning else Color("343230"))
+
+
+func _draw_percale_sheen(inset: Rect2, burning: bool) -> void:
+	# One sheen, not a tarlatan net and not an organdy edge.
+	var ink := Color("c4b8a4") if burning else Color("141210")
+	var thick := maxf(1.6, tile * 0.04)
+	draw_line(inset.position + inset.size * 0.22, inset.position + inset.size * 0.78, ink, thick)
+
+
+func _draw_batiste_cloth(inset: Rect2, burning: bool) -> void:
+	# Soft batiste. The failed step lights it. The failed leave puts it dark.
+	draw_rect(inset, Color("f3efe6") if burning else Color("2a2824"))
+
+
+func _draw_batiste_plain(inset: Rect2, burning: bool) -> void:
+	# A fine plain, not a percale sheen and not a tarlatan net.
+	var ink := Color("b7ad9c") if burning else Color("12110e")
+	var thick := maxf(1.2, tile * 0.03)
+	var y := inset.position.y + inset.size.y * 0.5
+	draw_line(Vector2(inset.position.x + inset.size.x * 0.18, y), Vector2(inset.position.x + inset.size.x * 0.82, y), ink, thick)
+
+
+func _draw_broadcloth_cloth(inset: Rect2, burning: bool) -> void:
+	# Firm broadcloth. The failed step lights it. The failed leave lights it.
+	draw_rect(inset, Color("efeae0") if burning else Color("3a342c"))
+
+
+func _draw_broadcloth_band(inset: Rect2, burning: bool) -> void:
+	# A wide band, not a batiste line and not a percale sheen.
+	var ink := Color("b7a88e") if burning else Color("1a1612")
+	var band := Rect2(inset.position + Vector2(inset.size.x * 0.16, inset.size.y * 0.38), Vector2(inset.size.x * 0.68, inset.size.y * 0.24))
+	draw_rect(band, ink)
+
+
+func _draw_chambray_cloth(inset: Rect2, burning: bool) -> void:
+	# Crossed chambray. The failed step lights it. The leaving step puts it dark.
+	draw_rect(inset, Color("d5dee6") if burning else Color("243038"))
+
+
+func _draw_chambray_cross(inset: Rect2, burning: bool) -> void:
+	# A cross, not a broadcloth band and not a batiste line.
+	var ink := Color("8ea4b4") if burning else Color("101820")
+	var thick := maxf(1.0, inset.size.y * 0.06)
+	var mid_x := inset.position.x + inset.size.x * 0.5
+	var mid_y := inset.position.y + inset.size.y * 0.5
+	draw_line(Vector2(inset.position.x + inset.size.x * 0.22, mid_y), Vector2(inset.position.x + inset.size.x * 0.78, mid_y), ink, thick)
+	draw_line(Vector2(mid_x, inset.position.y + inset.size.y * 0.22), Vector2(mid_x, inset.position.y + inset.size.y * 0.78), ink, thick)
+
+
+func _draw_seersucker_cloth(inset: Rect2, burning: bool) -> void:
+	# Puckered seersucker. The failed step lights it. The leaving step lights it.
+	draw_rect(inset, Color("c9d7e4") if burning else Color("1a242e"))
+
+
+func _draw_seersucker_puckers(inset: Rect2, burning: bool) -> void:
+	# Two puckered stripes, not a chambray cross and not a broadcloth band.
+	var ink := Color("4d6d8c") if burning else Color("0e1620")
+	var thick := maxf(1.0, inset.size.y * 0.08)
+	var y0 := inset.position.y + inset.size.y * 0.35
+	var y1 := inset.position.y + inset.size.y * 0.65
+	var x0 := inset.position.x + inset.size.x * 0.16
+	var x1 := inset.position.x + inset.size.x * 0.84
+	draw_line(Vector2(x0, y0), Vector2(x1, y0), ink, thick)
+	draw_line(Vector2(x0, y1), Vector2(x1, y1), ink, thick)
+
+
+func _draw_tulle_cloth(inset: Rect2, burning: bool) -> void:
+	# Fine tulle. The step leaves it dark. A successful leave toggles the cloth.
+	draw_rect(inset, Color("f7e6ee") if burning else Color("22141c"))
+
+
+func _draw_tulle_net(inset: Rect2, burning: bool) -> void:
+	# A fine net, not a charmeuse sheen and not a ninon mesh.
+	var ink := Color("d090a8") if burning else Color("140810")
+	var thin := maxf(1.0, inset.size.y * 0.03)
+	var x0 := inset.position.x
+	var y0 := inset.position.y
+	var w := inset.size.x
+	var h := inset.size.y
+	draw_line(Vector2(x0 + w * 0.22, y0 + h * 0.22), Vector2(x0 + w * 0.78, y0 + h * 0.78), ink, thin)
+	draw_line(Vector2(x0 + w * 0.78, y0 + h * 0.22), Vector2(x0 + w * 0.22, y0 + h * 0.78), ink, thin)
+	draw_line(Vector2(x0 + w * 0.18, y0 + h * 0.50), Vector2(x0 + w * 0.82, y0 + h * 0.50), ink, thin)
+	draw_line(Vector2(x0 + w * 0.50, y0 + h * 0.18), Vector2(x0 + w * 0.50, y0 + h * 0.82), ink, thin)
+
+
+func _draw_charmeuse_cloth(inset: Rect2, burning: bool) -> void:
+	# Liquid satin. The step lights it. A successful leave puts the cloth dark.
+	draw_rect(inset, Color("f6e2b0") if burning else Color("2a1c0c"))
+
+
+func _draw_charmeuse_sheen(inset: Rect2, burning: bool) -> void:
+	# A satin face, not a ninon mesh and not a georgette crinkle.
+	var ink := Color("b8883a") if burning else Color("120e06")
+	var thin := maxf(1.0, inset.size.y * 0.04)
+	var x0 := inset.position.x
+	var y0 := inset.position.y
+	var w := inset.size.x
+	var h := inset.size.y
+	draw_line(Vector2(x0 + w * 0.18, y0 + h * 0.72), Vector2(x0 + w * 0.46, y0 + h * 0.28), ink, thin)
+	draw_line(Vector2(x0 + w * 0.40, y0 + h * 0.78), Vector2(x0 + w * 0.72, y0 + h * 0.24), ink, thin)
+	draw_line(Vector2(x0 + w * 0.62, y0 + h * 0.76), Vector2(x0 + w * 0.88, y0 + h * 0.32), ink, thin)
+
+
+func _draw_ninon_cloth(inset: Rect2, burning: bool) -> void:
+	# Open ninon. The step leaves it dark. A successful leave toggles the cloth.
+	draw_rect(inset, Color("e6f4ff") if burning else Color("101820"))
+
+
+func _draw_ninon_mesh(inset: Rect2, burning: bool) -> void:
+	# A small open mesh, not a georgette crinkle and not an organza cross.
+	var ink := Color("6aa0c8") if burning else Color("081018")
+	var thin := maxf(1.0, inset.size.y * 0.035)
+	var x0 := inset.position.x
+	var y0 := inset.position.y
+	var w := inset.size.x
+	var h := inset.size.y
+	draw_line(Vector2(x0 + w * 0.22, y0 + h * 0.28), Vector2(x0 + w * 0.22, y0 + h * 0.72), ink, thin)
+	draw_line(Vector2(x0 + w * 0.50, y0 + h * 0.22), Vector2(x0 + w * 0.50, y0 + h * 0.78), ink, thin)
+	draw_line(Vector2(x0 + w * 0.78, y0 + h * 0.28), Vector2(x0 + w * 0.78, y0 + h * 0.72), ink, thin)
+	draw_line(Vector2(x0 + w * 0.22, y0 + h * 0.38), Vector2(x0 + w * 0.78, y0 + h * 0.38), ink, thin)
+	draw_line(Vector2(x0 + w * 0.18, y0 + h * 0.62), Vector2(x0 + w * 0.82, y0 + h * 0.62), ink, thin)
+
+
+func _draw_georgette_cloth(inset: Rect2, burning: bool) -> void:
+	# Crinkled georgette. The step lights it. A successful leave puts the cloth dark.
+	draw_rect(inset, Color("d4f0e0") if burning else Color("122018"))
+
+
+func _draw_georgette_crinkle(inset: Rect2, burning: bool) -> void:
+	# Three short crinkles, not a chiffon fold and not an organza cross.
+	var ink := Color("3d8f68") if burning else Color("0c1610")
+	var thin := maxf(1.0, inset.size.y * 0.035)
+	var x0 := inset.position.x
+	var y0 := inset.position.y
+	var w := inset.size.x
+	var h := inset.size.y
+	draw_line(Vector2(x0 + w * 0.16, y0 + h * 0.34), Vector2(x0 + w * 0.50, y0 + h * 0.28), ink, thin)
+	draw_line(Vector2(x0 + w * 0.50, y0 + h * 0.28), Vector2(x0 + w * 0.84, y0 + h * 0.36), ink, thin)
+	draw_line(Vector2(x0 + w * 0.16, y0 + h * 0.52), Vector2(x0 + w * 0.50, y0 + h * 0.46), ink, thin)
+	draw_line(Vector2(x0 + w * 0.50, y0 + h * 0.46), Vector2(x0 + w * 0.84, y0 + h * 0.54), ink, thin)
+	draw_line(Vector2(x0 + w * 0.16, y0 + h * 0.70), Vector2(x0 + w * 0.50, y0 + h * 0.64), ink, thin)
+	draw_line(Vector2(x0 + w * 0.50, y0 + h * 0.64), Vector2(x0 + w * 0.84, y0 + h * 0.72), ink, thin)
+
+
+func _draw_chiffon_cloth(inset: Rect2, burning: bool) -> void:
+	# Soft chiffon. The step leaves it dark. A successful leave toggles the cloth.
+	draw_rect(inset, Color("f8e4ec") if burning else Color("24141c"))
+
+
+func _draw_chiffon_fold(inset: Rect2, burning: bool) -> void:
+	# One soft fold, not an organza cross and not a taffeta sheen.
+	var ink := Color("c46a88") if burning else Color("160810")
+	var thin := maxf(1.0, inset.size.y * 0.04)
+	var x0 := inset.position.x
+	var y0 := inset.position.y
+	var w := inset.size.x
+	var h := inset.size.y
+	draw_line(Vector2(x0 + w * 0.16, y0 + h * 0.62), Vector2(x0 + w * 0.50, y0 + h * 0.36), ink, thin)
+	draw_line(Vector2(x0 + w * 0.50, y0 + h * 0.36), Vector2(x0 + w * 0.84, y0 + h * 0.66), ink, thin)
+
+
+func _draw_organza_cloth(inset: Rect2, burning: bool) -> void:
+	# Sheer organza. The step lights it. A successful leave puts the cloth dark.
+	draw_rect(inset, Color("e4f1f4") if burning else Color("101820"))
+
+
+func _draw_organza_sheer(inset: Rect2, burning: bool) -> void:
+	# One open cross, not a taffeta's diagonal sheen.
+	var ink := Color("3d8b9a") if burning else Color("081418")
+	var thin := maxf(1.0, inset.size.y * 0.035)
+	var x0 := inset.position.x
+	var y0 := inset.position.y
+	var w := inset.size.x
+	var h := inset.size.y
+	draw_line(Vector2(x0 + w * 0.50, y0 + h * 0.18), Vector2(x0 + w * 0.50, y0 + h * 0.82), ink, thin)
+	draw_line(Vector2(x0 + w * 0.18, y0 + h * 0.50), Vector2(x0 + w * 0.82, y0 + h * 0.50), ink, thin)
+
+
+func _draw_taffeta_cloth(inset: Rect2, burning: bool) -> void:
+	# Smooth taffeta. The step lights it. A successful leave toggles the cloth.
+	draw_rect(inset, Color("f3e6c4") if burning else Color("2a2414"))
+
+
+func _draw_taffeta_sheen(inset: Rect2, burning: bool) -> void:
+	# One diagonal sheen, not a grosgrain's two cords and not a sateen diamond.
+	var ink := Color("b8923a") if burning else Color("141008")
+	var thick := maxf(2.0, inset.size.y * 0.08)
+	var thin := maxf(1.0, inset.size.y * 0.04)
+	var x0 := inset.position.x
+	var y0 := inset.position.y
+	var w := inset.size.x
+	var h := inset.size.y
+	draw_line(Vector2(x0 + w * 0.22, y0 + h * 0.74), Vector2(x0 + w * 0.78, y0 + h * 0.26), ink, thick)
+	draw_line(Vector2(x0 + w * 0.30, y0 + h * 0.86), Vector2(x0 + w * 0.86, y0 + h * 0.38), ink, thin)
+
+
+func _draw_grosgrain_cloth(inset: Rect2, burning: bool) -> void:
+	# Corded grosgrain. The step lights it. A failed leave lights a dark cloth.
+	draw_rect(inset, Color("e6d8f2") if burning else Color("221828"))
+
+
+func _draw_grosgrain_ribs(inset: Rect2, burning: bool) -> void:
+	# Two heavy cords, not a faille's single cord and not a poplin's three ribs.
+	var ink := Color("7a4e96") if burning else Color("120c18")
+	var thick := maxf(2.0, inset.size.y * 0.14)
+	var left := inset.position.x + inset.size.x * 0.16
+	var right := inset.position.x + inset.size.x * 0.84
+	var upper := inset.position.y + inset.size.y * 0.38
+	var lower := inset.position.y + inset.size.y * 0.62
+	draw_line(Vector2(left, upper), Vector2(right, upper), ink, thick)
+	draw_line(Vector2(left, lower), Vector2(right, lower), ink, thick)
+
+
+func _draw_faille_cloth(inset: Rect2, burning: bool) -> void:
+	# Crosswise faille. The step lights it. A failed leave puts a lit cloth dark.
+	draw_rect(inset, Color("f4e6d4") if burning else Color("241c14"))
+
+
+func _draw_faille_rib(inset: Rect2, burning: bool) -> void:
+	# One heavy crosswise cord, not a poplin's three ribs and not a sateen diamond.
+	var ink := Color("a86830") if burning else Color("120e08")
+	var thick := maxf(2.0, inset.size.y * 0.16)
+	var thin := maxf(1.0, inset.size.y * 0.05)
+	var left := inset.position.x + inset.size.x * 0.18
+	var right := inset.position.x + inset.size.x * 0.82
+	var cord := inset.position.y + inset.size.y * 0.56
+	var hair := inset.position.y + inset.size.y * 0.34
+	draw_line(Vector2(left, cord), Vector2(right, cord), ink, thick)
+	draw_line(Vector2(left, hair), Vector2(right, hair), ink, thin)
+
+
+func _draw_sateen_cloth(inset: Rect2, burning: bool) -> void:
+	# Lustrous sateen. The step lights it. A failed leave leaves the cloth as it is.
+	draw_rect(inset, Color("e8eef6") if burning else Color("1a2030"))
+
+
+func _draw_sateen_sheen(inset: Rect2, burning: bool) -> void:
+	# A diamond of sheen, not a poplin rib and not a zephyr stroke.
+	var ink := Color("c5d4ea") if burning else Color("0c1018")
+	var thick := maxf(1.0, inset.size.y * 0.07)
+	var x0 := inset.position.x + inset.size.x * 0.28
+	var x1 := inset.position.x + inset.size.x * 0.72
+	var y0 := inset.position.y + inset.size.y * 0.28
+	var y1 := inset.position.y + inset.size.y * 0.72
+	var mid_x := inset.position.x + inset.size.x * 0.50
+	var mid_y := inset.position.y + inset.size.y * 0.50
+	draw_line(Vector2(mid_x, y0), Vector2(x1, mid_y), ink, thick)
+	draw_line(Vector2(x1, mid_y), Vector2(mid_x, y1), ink, thick)
+	draw_line(Vector2(mid_x, y1), Vector2(x0, mid_y), ink, thick)
+	draw_line(Vector2(x0, mid_y), Vector2(mid_x, y0), ink, thick)
+
+
+func _draw_poplin_cloth(inset: Rect2, burning: bool) -> void:
+	# Ribbed poplin. The step lights it. A dark leave lights it. A lit leave darkens it.
+	draw_rect(inset, Color("f3e4e0") if burning else Color("2c181c"))
+
+
+func _draw_poplin_rib(inset: Rect2, burning: bool) -> void:
+	# Three horizontal ribs, not a zephyr stroke and not a shirting thread.
+	var ink := Color("8a4a55") if burning else Color("16080c")
+	var thick := maxf(1.0, inset.size.y * 0.06)
+	var left := inset.position.x + inset.size.x * 0.22
+	var right := inset.position.x + inset.size.x * 0.78
+	var y0 := inset.position.y + inset.size.y * 0.30
+	var y1 := inset.position.y + inset.size.y * 0.50
+	var y2 := inset.position.y + inset.size.y * 0.70
+	draw_line(Vector2(left, y0), Vector2(right, y0), ink, thick)
+	draw_line(Vector2(left, y1), Vector2(right, y1), ink, thick)
+	draw_line(Vector2(left, y2), Vector2(right, y2), ink, thick)
+
+
+func _draw_zephyr_cloth(inset: Rect2, burning: bool) -> void:
+	# Airy zephyr. The step lights it. The failed leave lights it.
+	draw_rect(inset, Color("e7f6f2") if burning else Color("142824"))
+
+
+func _draw_zephyr_breeze(inset: Rect2, burning: bool) -> void:
+	# Two short rising strokes, not a shirting thread and not a gingham check.
+	var ink := Color("3d8f86") if burning else Color("0c1816")
+	var thick := maxf(1.0, inset.size.x * 0.06)
+	var y0 := inset.position.y + inset.size.y * 0.62
+	var y1 := inset.position.y + inset.size.y * 0.34
+	var x0 := inset.position.x + inset.size.x * 0.28
+	var x1 := inset.position.x + inset.size.x * 0.46
+	var x2 := inset.position.x + inset.size.x * 0.54
+	var x3 := inset.position.x + inset.size.x * 0.72
+	draw_line(Vector2(x0, y0), Vector2(x1, y1), ink, thick)
+	draw_line(Vector2(x2, y0), Vector2(x3, y1), ink, thick)
+
+
+func _draw_shirting_cloth(inset: Rect2, burning: bool) -> void:
+	# Even shirting. The step lights it. The leaving step lights it.
+	draw_rect(inset, Color("f4efe6") if burning else Color("2a241c"))
+
+
+func _draw_shirting_weave(inset: Rect2, burning: bool) -> void:
+	# Three fine threads, not a gingham check and not a seersucker pucker.
+	var ink := Color("7d6844") if burning else Color("16120c")
+	var thick := maxf(1.0, inset.size.x * 0.05)
+	var top := inset.position.y + inset.size.y * 0.22
+	var bottom := inset.position.y + inset.size.y * 0.78
+	var x0 := inset.position.x + inset.size.x * 0.30
+	var x1 := inset.position.x + inset.size.x * 0.50
+	var x2 := inset.position.x + inset.size.x * 0.70
+	draw_line(Vector2(x0, top), Vector2(x0, bottom), ink, thick)
+	draw_line(Vector2(x1, top), Vector2(x1, bottom), ink, thick)
+	draw_line(Vector2(x2, top), Vector2(x2, bottom), ink, thick)
+
+
+func _draw_gingham_cloth(inset: Rect2, burning: bool) -> void:
+	# Checked gingham. The step leaves it dark. The leaving step lights it.
+	draw_rect(inset, Color("d6e4f2") if burning else Color("15202c"))
+
+
+func _draw_gingham_check(inset: Rect2, burning: bool) -> void:
+	# Two opposite checks, not a seersucker pucker and not a chambray cross.
+	var ink := Color("2f5f8a") if burning else Color("0a1420")
+	var half := Vector2(inset.size.x * 0.5, inset.size.y * 0.5)
+	draw_rect(Rect2(inset.position, half), ink)
+	draw_rect(Rect2(inset.position + half, half), ink)
+
 
 func _draw_huck_cloth(inset: Rect2, burning: bool) -> void:
 	# Honeycomb huck. The early step fails, and the player stays on the dark cloth.
