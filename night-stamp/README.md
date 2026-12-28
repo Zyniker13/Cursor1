@@ -23,6 +23,7 @@ A run is seeded. The seed field decides the shuffle and the draft offers. Restar
 ## Controls
 
 - Click a stamp, then click a cell. Arrows or WASD move the form cursor.
+- The night row scrolls sideways. The latest bell starts in view. Use the row's bar, or the wheel over the row, to reach the others.
 - Keys 1–5 select a stamp. Enter or Space stamps the cursor. E ends the turn.
 - On a draft or relic choice, click a card or press 1, 2, or 3.
 - A victory list taller than the window scrolls. The bar, or the wheel over the list, reaches the choices below.
