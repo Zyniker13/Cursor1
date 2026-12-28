@@ -14,7 +14,11 @@ func reset(rows: PackedStringArray, lamps: Array, guards: Array) -> void:
 
 func act(action: Dictionary, allow_toggle: bool = true) -> Dictionary:
 	var out: Dictionary = Rules.apply(state, action, allow_toggle)
-	if out["result"] == Rules.Result.ILLEGAL:
+	# A refused step can still change the room. Stepping toward a batiste, or
+	# leaving an organdy, returns ILLEGAL and a new state. Dropping that state
+	# leaves the cloth unchanged, so the rule the room is teaching never happens.
+	# A refusal that returns the same state, such as a wall, records nothing.
+	if out["result"] == Rules.Result.ILLEGAL and out["state"] == state:
 		return out
 	undo_stack.append(Rules.clone(state))
 	state = out["state"]
