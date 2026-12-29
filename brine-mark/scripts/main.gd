@@ -7,8 +7,8 @@ const Sim = preload("res://scripts/sim.gd")
 
 const CELL := 42.0
 const MAP_ORIGIN := Vector2(20, 58)
-const PANEL_POS := Vector2(4360, 12)
-const PANEL_SIZE := Vector2(4192, 2993)
+const PANEL_POS := Vector2(4435, 12)
+const PANEL_SIZE := Vector2(4267, 3035)
 
 const SAND := Color("f3e4c4")
 const SHORE := Color("e7d3a4")
@@ -110,7 +110,7 @@ func _draw() -> void:
 	if sim != null and beat == Sim.DRY and not sim.is_over():
 		opening = ticks_left > Sim.DRY_TICK - Sim.TICK_HZ * 3
 	# The cart beat is clear weather. Rain shows for the season changes and the end.
-	if sim != null and beat != Sim.CART and beat != Sim.SHIPPING and beat != Sim.MARKET and beat != Sim.YARDING and beat != Sim.BUNKING and beat != Sim.LOFTING and beat != Sim.GATING and beat != Sim.WAGING and beat != Sim.RELIEVING and beat != Sim.WATCHING and beat != Sim.LAMPING and beat != Sim.BELLING and beat != Sim.HORNING and beat != Sim.FLAGGING and beat != Sim.BANNERING and beat != Sim.PENNANTING and beat != Sim.STANDARDING and beat != Sim.JACKING and beat != Sim.ENSIGNING and beat != Sim.BURGEEING and beat != Sim.CORNETING and beat != Sim.GUIDONING and beat != Sim.FANIONING and beat != Sim.PENNONING and beat != Sim.GONFALONING and beat != Sim.CHARITYING and beat != Sim.CHAPLETING and beat != Sim.CHAUSSEING and beat != Sim.CHAPÉING and beat != Sim.CHAMPAGNEING and beat != Sim.ENDORSING and beat != Sim.HUMETTYING and beat != Sim.COTTISEING and beat != Sim.MASCLEING and beat != Sim.FUSILING and beat != Sim.GUSSETING and beat != Sim.GOREING and beat != Sim.FLANCHING and beat != Sim.BORDUREING and beat != Sim.FLAUNCHING and beat != Sim.TRESSUREING and beat != Sim.ORLEING and beat != Sim.SALTIREING and beat != Sim.CHIEFING and beat != Sim.FESSING and beat != Sim.PILEING and beat != Sim.GYRONING and beat != Sim.PENNONCELING and beat != Sim.SWALLOWTAILING and beat != Sim.BANDEROLEING and beat != Sim.PAVILIONING and beat != Sim.BANNERETING and beat != Sim.COLOURING and beat != Sim.GONFANONING and beat != Sim.ANCIENTING and beat != Sim.WHEFTING and beat != Sim.PENDANTING and beat != Sim.BANNEROLING and beat != Sim.STREAMERING and beat != Sim.SIGNUMING and beat != Sim.LABARUMING and beat != Sim.VEXILLUMING and beat != Sim.ORIFLAMMING and (sim.is_over() or ticks_left < Sim.TICK_HZ * 3 or opening):
+	if sim != null and beat != Sim.CART and beat != Sim.SHIPPING and beat != Sim.MARKET and beat != Sim.YARDING and beat != Sim.BUNKING and beat != Sim.LOFTING and beat != Sim.GATING and beat != Sim.WAGING and beat != Sim.RELIEVING and beat != Sim.WATCHING and beat != Sim.LAMPING and beat != Sim.BELLING and beat != Sim.HORNING and beat != Sim.FLAGGING and beat != Sim.BANNERING and beat != Sim.PENNANTING and beat != Sim.STANDARDING and beat != Sim.JACKING and beat != Sim.ENSIGNING and beat != Sim.BURGEEING and beat != Sim.CORNETING and beat != Sim.GUIDONING and beat != Sim.FANIONING and beat != Sim.PENNONING and beat != Sim.GONFALONING and beat != Sim.CHASTELING and beat != Sim.CHARITYING and beat != Sim.CHAPLETING and beat != Sim.CHAUSSEING and beat != Sim.CHAPÉING and beat != Sim.CHAMPAGNEING and beat != Sim.ENDORSING and beat != Sim.HUMETTYING and beat != Sim.COTTISEING and beat != Sim.MASCLEING and beat != Sim.FUSILING and beat != Sim.GUSSETING and beat != Sim.GOREING and beat != Sim.FLANCHING and beat != Sim.BORDUREING and beat != Sim.FLAUNCHING and beat != Sim.TRESSUREING and beat != Sim.ORLEING and beat != Sim.SALTIREING and beat != Sim.CHIEFING and beat != Sim.FESSING and beat != Sim.PILEING and beat != Sim.GYRONING and beat != Sim.PENNONCELING and beat != Sim.SWALLOWTAILING and beat != Sim.BANDEROLEING and beat != Sim.PAVILIONING and beat != Sim.BANNERETING and beat != Sim.COLOURING and beat != Sim.GONFANONING and beat != Sim.ANCIENTING and beat != Sim.WHEFTING and beat != Sim.PENDANTING and beat != Sim.BANNEROLING and beat != Sim.STREAMERING and beat != Sim.SIGNUMING and beat != Sim.LABARUMING and beat != Sim.VEXILLUMING and beat != Sim.ORIFLAMMING and (sim.is_over() or ticks_left < Sim.TICK_HZ * 3 or opening):
 		_draw_rain(sim.is_over() or opening)
 
 
@@ -121,7 +121,10 @@ func _draw_bars() -> void:
 	var beat := int(sim.get_beat())
 	var span := Sim.RAIN_TICK
 	var rain_color := Color("2f7590")
-	if beat == Sim.CHARITYING:
+	if beat == Sim.CHASTELING:
+		span = Sim.CHASTEL_TICK
+		rain_color = Color("3a4a6a")
+	elif beat == Sim.CHARITYING:
 		span = Sim.CHARITY_TICK
 		rain_color = Color("6a2a4a")
 	elif beat == Sim.CHAPLETING:
@@ -315,7 +318,10 @@ func _draw_bars() -> void:
 		rain_color = Color("c47a3a")
 	var rain_frac := clampf(float(sim.get_ticks_until_rain()) / float(maxi(span, 1)), 0.0, 1.0)
 	var quota_frac := clampf(float(sim.get_stored_salt()) / float(Sim.QUOTA), 0.0, 1.0)
-	if beat == Sim.CHARITYING:
+	if beat == Sim.CHASTELING:
+		var room := mini(int(sim.get_charity_bevillied()), int(Sim.CHASTEL_CAP))
+		quota_frac = 0.0 if room <= 0 else clampf(float(sim.get_chastel_angled()) / float(room), 0.0, 1.0)
+	elif beat == Sim.CHARITYING:
 		var room := mini(int(sim.get_chaplet_rayonnyed()), int(Sim.CHARITY_CAP))
 		quota_frac = 0.0 if room <= 0 else clampf(float(sim.get_charity_bevillied()) / float(room), 0.0, 1.0)
 	elif beat == Sim.CHAPLETING:
@@ -583,6 +589,8 @@ func _draw_cell(x: int, y: int) -> void:
 			_draw_pennon(rect, sim.get_beat() >= Sim.PENNONING)
 		Sim.GONFALON:
 			_draw_gonfalon(rect, sim.get_beat() >= Sim.GONFALONING)
+		Sim.CHASTEL:
+			_draw_chastel(rect, sim.get_beat() >= Sim.CHASTELING)
 		Sim.CHARITY:
 			_draw_charity(rect, sim.get_beat() >= Sim.CHARITYING)
 		Sim.CHAPLET:
@@ -1085,6 +1093,22 @@ func _draw_jack(rect: Rect2, open: bool) -> void:
 	draw_polyline(PackedVector2Array([
 		upper[0], upper[1], upper[2], lower[1], lower[0], upper[0],
 	]), edge, 1.5)
+
+
+func _draw_chastel(rect: Rect2, open: bool) -> void:
+	var wood := Color("1a1612") if open else Color("8a8178")
+	var cloth := Color("3a4a6a") if open else Color("b7a48a")
+	var edge := Color("c8d4f0") if open else Color("8a8178")
+	var wash := Color(0.23, 0.29, 0.42, 0.22) if open else Color(0.35, 0.32, 0.28, 0.12)
+	draw_rect(rect, wash)
+	var left := rect.position.x
+	var top := rect.position.y
+	# A small castle tower. Not the charity's standing figure.
+	var cx := left + rect.size.x * 0.5
+	draw_rect(Rect2(Vector2(cx - 8.0, top + 16.0), Vector2(16.0, 18.0)), cloth)
+	draw_rect(Rect2(Vector2(cx - 10.0, top + 10.0), Vector2(5.0, 8.0)), edge)
+	draw_rect(Rect2(Vector2(cx + 5.0, top + 10.0), Vector2(5.0, 8.0)), edge)
+	draw_rect(Rect2(Vector2(cx - 2.0, top + 22.0), Vector2(4.0, 12.0)), wood)
 
 
 func _draw_charity(rect: Rect2, open: bool) -> void:
@@ -2351,7 +2375,7 @@ func _build_hud() -> void:
 	hud.add_child(rain_label)
 
 	var hint_a := _make_label("Drag to paint. Right-click erases. Arrows or WASD move the cursor.", 14, INK)
-	hint_a.position = Vector2(20, 2958)
+	hint_a.position = Vector2(20, 3000)
 	hint_a.size = Vector2(748, 22)
 	hud.add_child(hint_a)
 	# Font size and autowrap are set before the text. Otherwise the label caches
@@ -2359,18 +2383,18 @@ func _build_hud() -> void:
 	# this box, which pushes the last line under the side panel.
 	var hint_b := Label.new()
 	hint_b.name = "HintLine"
-	hint_b.position = Vector2(20, 3024)
+	hint_b.position = Vector2(20, 3066)
 	hint_b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint_b.add_theme_font_size_override("font_size", 14)
 	hint_b.add_theme_color_override("font_color", INK)
 	hint_b.clip_text = true
 	hint_b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint_b.custom_minimum_size = Vector2(4162, 88)
-	hint_b.text = "1 rake, 2 stack, 3 cover, 4 trail, 5 pan, 6 crib, 7 ship,\n8 stall, 9 yard, 0 bunk, B loft, C gate, E wage, F relief,\nG watch, H lamp, I bell, J horn, K flag, L banner,\nM pennant, N standard, O jack, P ensign, Q burgee, T cornet, U guidon, V fanion, X pennon, Y gonfalon, Z oriflamme, ; vexillum, ' labarum, , signum, . streamer, / bannerol, \\ pendant, [ wheft, ] ancient, { gonfanon, } colour, ` banneret, | pavilion, ~ banderole, ¥ swallowtail, § pennoncel, Esc gyron, Tab pile, Backtab fess, Backspace chief, Insert saltire, Delete orle, Pause tressure, Print flaunch, SysReq bordure, Clear flanch, Home gore, End gusset, PageUp fusil, PageDown mascle, CapsLock cottise, NumLock humetty, ScrollLock endors, F1 champagne, F2 chapé, F3 chausse, F4 chaplet, F5 charity. Space paints. R restarts."
-	hint_b.size = Vector2(4162, 100)
+	hint_b.custom_minimum_size = Vector2(4237, 88)
+	hint_b.text = "1 rake, 2 stack, 3 cover, 4 trail, 5 pan, 6 crib, 7 ship,\n8 stall, 9 yard, 0 bunk, B loft, C gate, E wage, F relief,\nG watch, H lamp, I bell, J horn, K flag, L banner,\nM pennant, N standard, O jack, P ensign, Q burgee, T cornet, U guidon, V fanion, X pennon, Y gonfalon, Z oriflamme, ; vexillum, ' labarum, , signum, . streamer, / bannerol, \\ pendant, [ wheft, ] ancient, { gonfanon, } colour, ` banneret, | pavilion, ~ banderole, ¥ swallowtail, § pennoncel, Esc gyron, Tab pile, Backtab fess, Backspace chief, Insert saltire, Delete orle, Pause tressure, Print flaunch, SysReq bordure, Clear flanch, Home gore, End gusset, PageUp fusil, PageDown mascle, CapsLock cottise, NumLock humetty, ScrollLock endors, F1 champagne, F2 chapé, F3 chausse, F4 chaplet, F5 charity, F6 chastel. Space paints. R restarts."
+	hint_b.size = Vector2(4237, 100)
 	hint_b.clip_contents = true
 	hud.add_child(hint_b)
-	hint_b.size = Vector2(4162, 100)
+	hint_b.size = Vector2(4237, 100)
 
 	var panel := PanelContainer.new()
 	panel.name = "Panel"
@@ -2395,7 +2419,7 @@ func _build_hud() -> void:
 
 	box.add_child(_make_label("BRINE MARK", 26, PAPER))
 	box.add_child(_make_label("Salt Coast", 16, GOLD))
-	var rules := _make_label("Paint the flats. Workers follow the mark under their feet and are not selectable.\nWet season: rake the shore, stack the loose salt, cover the stacks. The first rain banks covered salt and pulls the brine back. Dry season: shore rakes go idle. Paint pans and workers crystallize salt until the second rain. Then paint a crib. Workers move the banked salt into it. Then paint a ship. Workers load that crib onto it. Then paint a stall. Workers sell that cargo, one coin a unit. Then paint a yard. Workers bank those coins, one at a time. Then paint a bunk. Workers hire from those coins, one hundred a hire. Then paint a loft. Workers move those hires into it, one at a time. Then paint a gate. Workers let ten of those hires through, one at a time. Then paint a wage. Workers pay those hires from the yard, four coins a hire. Then paint a relief. Workers post six of the hires who were already paid, one at a time. Then paint a watch. Workers stand four of the hires who were already posted, one at a time. Then paint a lamp. Workers light three of the hires who were already stood, one at a time. Then paint a bell. Workers ring two of the hires who were already lit, one at a time. Then paint a horn. Workers sound one of the hires who were already rung, one at a time. Then paint a flag. Workers raise one of the hires who were already sounded, one at a time. Then paint a banner. Workers hoist one of the hires who were already raised, one at a time. Then paint a pennant. Workers fly one of the hires who were already hoisted, one at a time. Then paint a standard. Workers carry one of the hires who were already flown, one at a time. Then paint a jack. Workers show one of the hires who were already carried, one at a time. Then paint an ensign. Workers break one of the hires who were already shown, one at a time. Then paint a burgee. Workers strike one of the hires who were already broken, one at a time. Then paint a cornet. Workers dip one of the hires who were already struck, one at a time. Then paint a guidon. Workers salute one of the hires who were already dipped, one at a time. Then paint a fanion. Workers present one of the hires who were already saluted, one at a time. Then paint a pennon. Workers furl one of the hires who were already presented, one at a time. Then paint a gonfalon. Workers dip one of the hires who were already furled, one at a time. Then paint an oriflamme. Workers lower one of the hires who were already dipped, one at a time. Then paint a vexillum. Workers house one of the hires who were already lowered, one at a time. Then paint a labarum. Workers case one of the hires who were already housed, one at a time. Then paint a signum. Workers sleeve one of the hires who were already cased, one at a time. Then paint a streamer. Workers roll one of the hires who were already sleeved, one at a time. Then paint a bannerol. Workers bend one of the hires who were already rolled, one at a time. Then paint a pendant. Workers stop one of the hires who were already bent, one at a time. Then paint a wheft. Workers lace one of the hires who were already stopped, one at a time. Then paint an ancient. Workers tail one of the hires who were already laced, one at a time. Then paint a gonfanon. Workers hem one of the hires who were already tailed, one at a time. Then paint a colour. Workers fringe one of the hires who were already hemmed, one at a time. Then paint a banneret. Workers tassel one of the hires who were already fringed, one at a time. Then paint a pavilion. Workers tuft one of the hires who were already tasseled, one at a time. Then paint a banderole. Workers cord one of the hires who were already tufted, one at a time. Then paint a swallowtail. Workers braid one of the hires who were already corded, one at a time. Then paint a pennoncel. Workers crest one of the hires who were already braided, one at a time. Then paint a gyron. Workers plume one of the hires who were already crested, one at a time. Then paint a pile. Workers crown one of the hires who were already plumed, one at a time. Then paint a fess. Workers tip one of the hires who were already crowned, one at a time. Then paint a chief. Workers band one of the hires who were already tipped, one at a time. Then paint a saltire. Workers edge one of the hires who were already banded, one at a time. Then paint an orle. Workers wreathe one of the hires who were already edged, one at a time. Then paint a tressure. Workers fimbriate one of the hires who were already wreathed, one at a time. Then paint a flaunch. Workers charge one of the hires who were already fimbriated, one at a time. Then paint a bordure. Workers mantle one of the hires who were already charged, one at a time. Then paint a flanch. Workers cotise one of the hires who were already mantled, one at a time. Then paint a gore. Workers gemel one of the hires who were already cotised, one at a time. Then paint a gusset. Workers embattle one of the hires who were already gemeled, one at a time. Then paint a fusil. Workers dancetty one of the hires who were already embattled, one at a time. Then paint a mascle. Workers wavy one of the hires who were already dancettyed, one at a time. Then paint a cottise. Workers nebuly one of the hires who were already wavyed, one at a time. Then paint a humetty. Workers invected one of the hires who were already nebulyed, one at a time. Then paint an endors. Workers raguly one of the hires who were already invecteded, one at a time. Then paint a champagne. Workers potenty one of the hires who were already ragulyed, one at a time. Then paint a chapé. Workers flory one of the hires who were already potentyed, one at a time. Then paint a chausse. Workers nowy one of the hires who were already floryed, one at a time. Then paint a chaplet. Workers rayonny one of the hires who were already nowyed, one at a time. Then paint a charity. Workers bevilly one of the hires who were already rayonnyed, one at a time. Trail is how they cross.", 13, PAPER)
+	var rules := _make_label("Paint the flats. Workers follow the mark under their feet and are not selectable.\nWet season: rake the shore, stack the loose salt, cover the stacks. The first rain banks covered salt and pulls the brine back. Dry season: shore rakes go idle. Paint pans and workers crystallize salt until the second rain. Then paint a crib. Workers move the banked salt into it. Then paint a ship. Workers load that crib onto it. Then paint a stall. Workers sell that cargo, one coin a unit. Then paint a yard. Workers bank those coins, one at a time. Then paint a bunk. Workers hire from those coins, one hundred a hire. Then paint a loft. Workers move those hires into it, one at a time. Then paint a gate. Workers let ten of those hires through, one at a time. Then paint a wage. Workers pay those hires from the yard, four coins a hire. Then paint a relief. Workers post six of the hires who were already paid, one at a time. Then paint a watch. Workers stand four of the hires who were already posted, one at a time. Then paint a lamp. Workers light three of the hires who were already stood, one at a time. Then paint a bell. Workers ring two of the hires who were already lit, one at a time. Then paint a horn. Workers sound one of the hires who were already rung, one at a time. Then paint a flag. Workers raise one of the hires who were already sounded, one at a time. Then paint a banner. Workers hoist one of the hires who were already raised, one at a time. Then paint a pennant. Workers fly one of the hires who were already hoisted, one at a time. Then paint a standard. Workers carry one of the hires who were already flown, one at a time. Then paint a jack. Workers show one of the hires who were already carried, one at a time. Then paint an ensign. Workers break one of the hires who were already shown, one at a time. Then paint a burgee. Workers strike one of the hires who were already broken, one at a time. Then paint a cornet. Workers dip one of the hires who were already struck, one at a time. Then paint a guidon. Workers salute one of the hires who were already dipped, one at a time. Then paint a fanion. Workers present one of the hires who were already saluted, one at a time. Then paint a pennon. Workers furl one of the hires who were already presented, one at a time. Then paint a gonfalon. Workers dip one of the hires who were already furled, one at a time. Then paint an oriflamme. Workers lower one of the hires who were already dipped, one at a time. Then paint a vexillum. Workers house one of the hires who were already lowered, one at a time. Then paint a labarum. Workers case one of the hires who were already housed, one at a time. Then paint a signum. Workers sleeve one of the hires who were already cased, one at a time. Then paint a streamer. Workers roll one of the hires who were already sleeved, one at a time. Then paint a bannerol. Workers bend one of the hires who were already rolled, one at a time. Then paint a pendant. Workers stop one of the hires who were already bent, one at a time. Then paint a wheft. Workers lace one of the hires who were already stopped, one at a time. Then paint an ancient. Workers tail one of the hires who were already laced, one at a time. Then paint a gonfanon. Workers hem one of the hires who were already tailed, one at a time. Then paint a colour. Workers fringe one of the hires who were already hemmed, one at a time. Then paint a banneret. Workers tassel one of the hires who were already fringed, one at a time. Then paint a pavilion. Workers tuft one of the hires who were already tasseled, one at a time. Then paint a banderole. Workers cord one of the hires who were already tufted, one at a time. Then paint a swallowtail. Workers braid one of the hires who were already corded, one at a time. Then paint a pennoncel. Workers crest one of the hires who were already braided, one at a time. Then paint a gyron. Workers plume one of the hires who were already crested, one at a time. Then paint a pile. Workers crown one of the hires who were already plumed, one at a time. Then paint a fess. Workers tip one of the hires who were already crowned, one at a time. Then paint a chief. Workers band one of the hires who were already tipped, one at a time. Then paint a saltire. Workers edge one of the hires who were already banded, one at a time. Then paint an orle. Workers wreathe one of the hires who were already edged, one at a time. Then paint a tressure. Workers fimbriate one of the hires who were already wreathed, one at a time. Then paint a flaunch. Workers charge one of the hires who were already fimbriated, one at a time. Then paint a bordure. Workers mantle one of the hires who were already charged, one at a time. Then paint a flanch. Workers cotise one of the hires who were already mantled, one at a time. Then paint a gore. Workers gemel one of the hires who were already cotised, one at a time. Then paint a gusset. Workers embattle one of the hires who were already gemeled, one at a time. Then paint a fusil. Workers dancetty one of the hires who were already embattled, one at a time. Then paint a mascle. Workers wavy one of the hires who were already dancettyed, one at a time. Then paint a cottise. Workers nebuly one of the hires who were already wavyed, one at a time. Then paint a humetty. Workers invected one of the hires who were already nebulyed, one at a time. Then paint an endors. Workers raguly one of the hires who were already invecteded, one at a time. Then paint a champagne. Workers potenty one of the hires who were already ragulyed, one at a time. Then paint a chapé. Workers flory one of the hires who were already potentyed, one at a time. Then paint a chausse. Workers nowy one of the hires who were already floryed, one at a time. Then paint a chaplet. Workers rayonny one of the hires who were already nowyed, one at a time. Then paint a charity. Workers bevilly one of the hires who were already rayonnyed, one at a time. Then paint a chastel. Workers angle one of the hires who were already bevillied, one at a time. Trail is how they cross.", 13, PAPER)
 	rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rules.custom_minimum_size = Vector2(430, 560)
 	rules.name = "RulesNote"
@@ -2495,6 +2519,7 @@ func _build_hud() -> void:
 		["F3  Chausse", Sim.CHAUSSE, Color("c9c4e8")],
 		["F4  Chaplet", Sim.CHAPLET, Color("e8c8b0")],
 		["F5  Charity", Sim.CHARITY, Color("e8b0c8")],
+		["F6  Chastel", Sim.CHASTEL, Color("b0c0e8")],
 	]))
 
 	cursor_label = _make_label("", 14, PAPER)
@@ -2774,7 +2799,10 @@ func _refresh() -> void:
 		if seconds < 0.0:
 			seconds = 0.0
 		var urgent := seconds < 10.0
-		if sim.get_beat() == Sim.CHARITYING:
+		if sim.get_beat() == Sim.CHASTELING:
+			rain_label.text = "Angle the chastel. %.1fs" % seconds
+			rain_label.add_theme_color_override("font_color", Color("a33b2b") if urgent else Color("3a4a6a"))
+		elif sim.get_beat() == Sim.CHARITYING:
 			rain_label.text = "Bevilly the charity. %.1fs" % seconds
 			rain_label.add_theme_color_override("font_color", Color("a33b2b") if urgent else Color("6a2a4a"))
 		elif sim.get_beat() == Sim.CHAPLETING:
@@ -2972,6 +3000,8 @@ func _refresh() -> void:
 	var season_name := "wet"
 	if sim.is_over():
 		season_name = "settled"
+	elif sim.get_beat() == Sim.CHASTELING:
+		season_name = "chastel"
 	elif sim.get_beat() == Sim.CHARITYING:
 		season_name = "charity"
 	elif sim.get_beat() == Sim.CHAPLETING:
@@ -3104,7 +3134,11 @@ func _refresh() -> void:
 		season_name, sim.get_stored_salt(), Sim.QUOTA, sim.get_population(), Sim.POP_CAP,
 	]
 	covered_label.text = "Covered salt  %d / %d" % [sim.get_stored_salt(), Sim.QUOTA]
-	if sim.get_beat() == Sim.CHARITYING or (sim.is_over() and int(sim.get_charity_bevillied()) > 0):
+	if sim.get_beat() == Sim.CHASTELING or (sim.is_over() and int(sim.get_chastel_angled()) > 0):
+		salt_label.text = "Loose %d    stacked %d    charity %d    angled %d" % [
+			sim.get_loose_salt(), sim.get_stacked_salt(), sim.get_charity_left(), sim.get_chastel_angled(),
+		]
+	elif sim.get_beat() == Sim.CHARITYING or (sim.is_over() and int(sim.get_charity_bevillied()) > 0):
 		salt_label.text = "Loose %d    stacked %d    chaplet %d    bevillied %d" % [
 			sim.get_loose_salt(), sim.get_stacked_salt(), sim.get_chaplet_left(), sim.get_charity_bevillied(),
 		]
@@ -3362,7 +3396,15 @@ func _refresh() -> void:
 		]
 	ants_label.text = "Ants %d / %d" % [sim.get_population(), Sim.POP_CAP]
 	mode_label.text = "Mark: %s" % _mode_name(current_mode)
-	if sim.get_beat() == Sim.CHARITYING and not sim.is_over():
+	if sim.get_beat() == Sim.CHASTELING and not sim.is_over():
+		season_label.text = "Charity %d. Angled %d. Paint a chastel and workers angle the hires." % [
+			sim.get_charity_left(), sim.get_chastel_angled(),
+		]
+	elif sim.is_over() and int(sim.get_chastel_angled()) > 0:
+		season_label.text = "Angled %d on the chastel. Left %d on the charity." % [
+			sim.get_chastel_angled(), sim.get_charity_left(),
+		]
+	elif sim.get_beat() == Sim.CHARITYING and not sim.is_over():
 		season_label.text = "Chaplet %d. Bevillied %d. Paint a charity and workers bevilly the hires." % [
 			sim.get_chaplet_left(), sim.get_charity_bevillied(),
 		]
@@ -3761,6 +3803,9 @@ func _refresh() -> void:
 		var won: bool = sim.get_stored_salt() >= Sim.QUOTA
 		summary_label.add_theme_color_override("font_color", Color("b7e2c2") if won else Color("ffb4a8"))
 		status_label.text = "Restart scenario to mark the flats again."
+	elif sim.get_beat() == Sim.CHASTELING:
+		summary_label.text = "The charity beat has ended. Paint a chastel. Workers angle the hires who were already bevillied."
+		summary_label.add_theme_color_override("font_color", Color("f0d7b0"))
 	elif sim.get_beat() == Sim.CHARITYING:
 		summary_label.text = "The chaplet beat has ended. Paint a charity. Workers bevilly the hires who were already rayonnyed."
 		summary_label.add_theme_color_override("font_color", Color("f0d7b0"))
@@ -4137,6 +4182,8 @@ func _on_key(keycode: Key) -> void:
 			_set_mode(Sim.CHAPLET)
 		KEY_F5:
 			_set_mode(Sim.CHARITY)
+		KEY_F6:
+			_set_mode(Sim.CHASTEL)
 		KEY_SPACE, KEY_ENTER, KEY_KP_ENTER:
 			_paint_cell(cursor.x, cursor.y, current_mode)
 		KEY_R:
@@ -4219,6 +4266,8 @@ func _mode_color(mode: int) -> Color:
 			return Color("8d7350")
 		Sim.GONFALON:
 			return Color("7a6848")
+		Sim.CHASTEL:
+			return Color("3a4a6a")
 		Sim.CHARITY:
 			return Color("6a2a4a")
 		Sim.CHAPLET:
@@ -4361,6 +4410,8 @@ func _mode_name(mode: int) -> String:
 			return "Pennon"
 		Sim.GONFALON:
 			return "Gonfalon"
+		Sim.CHASTEL:
+			return "Chastel"
 		Sim.CHARITY:
 			return "Charity"
 		Sim.CHAPLET:
