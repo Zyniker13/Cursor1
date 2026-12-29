@@ -2828,6 +2828,24 @@ func get_anthill() -> Vector2i:
 	return ANTHILL
 
 
+# Cells that currently hold salt or a ceremony count. Empty cells are omitted
+# so the map can draw badges without scanning the whole grid.
+func get_cargo_cells() -> Array:
+	var found: Dictionary = {}
+	for store in [
+		_loose, _stacked, _covered, _crib, _ship, _stall, _yard, _bunk, _loft,
+		_gate, _wage, _relief, _watch, _lamp, _bell, _horn, _flag, _banner,
+		_pennant, _standard, _jack, _ensign, _burgee, _cornet, _guidon, _fanion,
+		_pennon, _gonfalon, _oriflamme, _vexillum, _labarum, _signum, _streamer,
+		_bannerol, _pendant, _wheft, _ancient, _gonfanon, _colour, _banneret,
+		_pavilion, _banderole, _swallowtail, _pennoncel, _gyron, _pile, _fess,
+		_chief, _saltire, _orle,
+	]:
+		for cell in store:
+			found[cell] = true
+	return found.keys()
+
+
 func get_cell_salt(x: int, y: int) -> Dictionary:
 	var cell := Vector2i(x, y)
 	return {

@@ -55,6 +55,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if sim == null:
 		return
+	var stepped := false
 	if not sim.is_over():
 		accum += delta
 		var step := 1.0 / float(Sim.TICK_HZ)
@@ -62,13 +63,16 @@ func _process(delta: float) -> void:
 		while accum >= step and not sim.is_over() and guard < 30:
 			accum -= step
 			sim.tick()
+			stepped = true
 			guard += 1
 		if accum > step * 5.0:
 			accum = 0.0
 	else:
 		accum = 0.0
 	_refresh()
-	queue_redraw()
+	# Ants, salt, and the bars move on a tick. The countdown label does not need a grid redraw.
+	if stepped:
+		queue_redraw()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -117,6 +121,9 @@ func _draw() -> void:
 			break
 		for x in Sim.GRID_W:
 			_draw_cell(x, y)
+	for cell in sim.get_cargo_cells():
+		if _row_visible(int(cell.y)):
+			_draw_cell_cargo(int(cell.x), int(cell.y))
 	_draw_coast_label()
 	_draw_ants()
 	_draw_hill_tag()
@@ -551,6 +558,10 @@ func _draw_cell(x: int, y: int) -> void:
 			_draw_oriflamme(rect, sim.get_beat() >= Sim.ORIFLAMMING)
 	if Vector2i(x, y) == Sim.ANTHILL:
 		_draw_anthill(rect)
+
+
+func _draw_cell_cargo(x: int, y: int) -> void:
+	var rect := _cell_rect(x, y)
 	var salt: Dictionary = sim.get_cell_salt(x, y)
 	_draw_salt(rect, int(salt["loose"]), int(salt["stacked"]), int(salt["covered"]), int(salt["crib"]), int(salt["ship"]), int(salt["stall"]), int(salt["yard"]), int(salt["bunk"]), int(salt["loft"]), int(salt["gate"]), int(salt["wage"]), int(salt["relief"]), int(salt["watch"]), int(salt["lamp"]), int(salt["bell"]), int(salt["horn"]), int(salt["flag"]), int(salt["banner"]), int(salt["pennant"]), int(salt["standard"]), int(salt["jack"]), int(salt["ensign"]), int(salt["burgee"]), int(salt["cornet"]), int(salt["guidon"]), int(salt["fanion"]), int(salt["pennon"]), int(salt["gonfalon"]), int(salt["oriflamme"]), int(salt["vexillum"]), int(salt["labarum"]), int(salt["signum"]), int(salt["streamer"]), int(salt["bannerol"]), int(salt["pendant"]), int(salt["wheft"]), int(salt["ancient"]), int(salt["gonfanon"]), int(salt["colour"]), int(salt["banneret"]), int(salt["pavilion"]), int(salt["banderole"]), int(salt["swallowtail"]), int(salt["pennoncel"]), int(salt["gyron"]), int(salt["pile"]), int(salt["fess"]), int(salt["chief"]), int(salt["saltire"]), int(salt["orle"]))
 
@@ -3177,6 +3188,7 @@ func _set_mode(mode: int) -> void:
 	_style_mode_buttons()
 	_show_mode_button()
 	_refresh()
+	queue_redraw()
 
 
 func _on_key(keycode: Key) -> void:
