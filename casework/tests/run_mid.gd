@@ -566159,6 +566159,7 @@ func continue_menu_from_effigies(host, root) -> void:
 	var EFFIGIES_TIMELINE = host.EFFIGIES_TIMELINE
 	var Effigies = host.Effigies
 	var RunEarly = host.RunEarly
+	var RunEarlyB = host.RunEarlyB
 	_press(root, "Menu")
 	_press(root, "Open The effigies")
 	var effigies_open := _visible_label_blob(root)
@@ -566850,7 +566851,7 @@ func continue_menu_from_effigies(host, root) -> void:
 	var effigies_cleared := _verdict_text(root)
 	_expect(effigies_cleared.find("who cut the effigies") >= 0, "cleared effigies board: %s" % effigies_cleared)
 	_expect(effigies_cleared.find("fits every exhibit") == -1, "cleared chamfer board stayed accepted: %s" % effigies_cleared)
-	RunEarly.new().continue_menu_after_effigies(host, root)
+	RunEarlyB.new().continue_menu_after_effigies(host, root)
 	_press(root, "Menu")
 	_press(root, "Open The regula")
 	var regula_from_signum := _visible_label_blob(root)

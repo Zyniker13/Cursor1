@@ -1,6 +1,7 @@
 extends SceneTree
 
 const RunEarly = preload("res://tests/run_early.gd")
+const RunEarlyB = preload("res://tests/run_early_b.gd")
 const RunMid = preload("res://tests/run_mid.gd")
 
 const CaseData = preload("res://scripts/case_data.gd")
@@ -223339,7 +223340,7 @@ func _test_menu_opens_either_case() -> void:
 	RunMid.new().continue_menu_from_agalma(self, root)
 	RunMid.new().continue_menu_through_colossus(self, root)
 	_press(root, "Menu")
-	RunEarly.new().continue_menu_from_colossus(self, root)
+	RunEarlyB.new().continue_menu_from_colossus(self, root)
 	RunEarly.new().continue_menu(self, root, "", "")
 	_menu_root = root
 
