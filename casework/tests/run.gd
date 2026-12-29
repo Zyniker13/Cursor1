@@ -171,6 +171,7 @@ const Menhir = preload("res://scripts/menhir.gd")
 const Dolmen = preload("res://scripts/dolmen.gd")
 const Cromlech = preload("res://scripts/cromlech.gd")
 const Tumulus = preload("res://scripts/tumulus.gd")
+const Barrow = preload("res://scripts/barrow.gd")
 const Catalog = preload("res://scripts/catalog.gd")
 const Solver = preload("res://scripts/solver.gd")
 const Verdict = preload("res://scripts/verdict.gd")
@@ -508,6 +509,8 @@ const CROMLECH_TIMELINE := "Saewulf (cromlech hand) cut the cromlech in the colu
 const CROMLECH_TRUE := {"who": "Saewulf", "place": "columbarium", "hour": "773"}
 const TUMULUS_TIMELINE := "Osred (tumulus hand) cut the tumulus in the hypogeum at 778, seen from the glacis, so the whitewood would take the tumulus.\nOswulf (whitewood hand) marked the whitewood on the bo at 777.\nEgbin (glacis clerk) turned the glacis in the hypogeum.\nThe blackbean was hung on the bo.\nThe glacis was phytuberined at 776.\nThe bo was solavetivoneed at 779.\nThe hypogeum was hung at 780."
 const TUMULUS_TRUE := {"who": "Osred", "place": "hypogeum", "hour": "778"}
+const BARROW_TIMELINE := "Egbryht (barrow hand) cut the barrow in the catacomb at 783, seen from the berm, so the lignumvitae would take the barrow.\nEgelbert (lignumvitae hand) marked the lignumvitae on the jo at 782.\nEgelwin (berm clerk) turned the berm in the catacomb.\nThe amboyna was hung on the jo.\nThe berm was parthenolideed at 781.\nThe jo was costunolideed at 784.\nThe catacomb was hung at 785."
+const BARROW_TRUE := {"who": "Egbryht", "place": "catacomb", "hour": "783"}
 
 var _failures: Array[String] = []
 var _checks := 0
@@ -1517,6 +1520,12 @@ func _initialize() -> void:
 	_test_tumulus_only_true_theory()
 	_test_tumulus_near_misses()
 	_test_tumulus_incomplete()
+	_test_barrow_file_shape()
+	_test_barrow_unique_model()
+	_test_barrow_each_exhibit_necessary()
+	_test_barrow_only_true_theory()
+	_test_barrow_near_misses()
+	_test_barrow_incomplete()
 	_test_solutions_differ()
 	_test_menu_opens_either_case()
 	print("menu interaction done")
@@ -85252,6 +85261,897 @@ func _test_tumulus_incomplete() -> void:
 		for phrase in other_slots:
 			_expect(message.find(phrase) == -1, "tumulus incomplete used another file's slot (%s) in: %s" % [phrase, message])
 	print("tumulus incomplete submissions refused with the missing slot")
+func _test_barrow_file_shape() -> void:
+	_expect(Barrow.EXHIBITS.size() == 9, "barrow exhibit count is %d" % Barrow.EXHIBITS.size())
+	_expect(Barrow.PEOPLE.size() == 3, "barrow cast should be three people")
+	_expect(Barrow.PLACES.size() == 3, "barrow room count is %d" % Barrow.PLACES.size())
+	_expect(Barrow.HOURS.size() == 5, "barrow hour list length is %d" % Barrow.HOURS.size())
+	_expect(Barrow.PEOPLE == ["Egbryht", "Egelbert", "Egelwin"], "barrow cast is %s" % str(Barrow.PEOPLE))
+	_expect(Barrow.PLACES == ["catacomb", "berm", "jo"], "barrow rooms are %s" % str(Barrow.PLACES))
+	_expect(Barrow.HOURS == ["781", "782", "783", "784", "785"], "barrow hours are %s" % str(Barrow.HOURS))
+	_expect(Barrow.AIMS == ["take_lignumvitae", "spare_lignumvitae", "set_lignumvitae"], "barrow aims are %s" % str(Barrow.AIMS))
+	_expect(Barrow.aim_phrase("take_lignumvitae") == "so the lignumvitae would take the barrow", "barrow aim phrase")
+	_expect(Barrow.aim_phrase("spare_lignumvitae") == "to spare the lignumvitae still waiting on the barrow", "barrow spare aim")
+	_expect(Barrow.aim_phrase("set_lignumvitae") == "to set the lignumvitae before the catacomb was hung", "barrow set aim")
+	_expect(Barrow.TITLE == "The barrow", "barrow title")
+	_expect(Barrow.BLURB == "The barrow left its peg at the joiner's rounding. Name who cut the barrow, the room they cut it in, and the hour.", "barrow blurb")
+	_expect(Barrow.FILE_CODE == "CW-168", "barrow file code")
+	_expect(Barrow.fields() == ["taker", "place", "hour", "lignumvitae", "lignumvitae_room", "lignumvitae_hour", "seen_from", "berm", "aim", "berm_room", "amboyna_room", "parthenolide_hour", "costunolide_hour", "hang_hour"], "barrow fields are %s" % str(Barrow.fields()))
+	_expect(Barrow.PLAYER_FIELDS == ["taker", "place", "hour"], "barrow player fields")
+	_expect(Barrow.HOURS[Barrow.HOURS.size() / 2] == BARROW_TRUE["hour"], "barrow cutting should be the middle hour")
+	_expect(Barrow.HOURS[0] != BARROW_TRUE["hour"], "barrow cutting should not be the earliest hour")
+	_expect(Barrow.HOURS[Barrow.HOURS.size() - 1] != BARROW_TRUE["hour"], "barrow cutting should not be the latest hour")
+	var counts := _player_pin_counts(Barrow)
+	_expect(int(counts["taker"]) == 3 and int(counts["place"]) == 3 and int(counts["hour"]) == 3, "barrow pin counts are %s" % str(counts))
+	var loose_pin: Array = [
+		[CaseData, "spare key"],
+		[Rehearsal, "rehearsal score"],
+		[Gilt, "gilt stamp"],
+		[Ferry, "ferry bell"],
+		[Weather, "weather slate"],
+		[Loom, "loom shuttle"],
+		[Hive, "hive smoker"],
+		[Glass, "glass pontil"],
+		[Press, "press proof"],
+		[Assay, "assay cup"],
+	]
+	var rhythm: Array = [
+		[Kiln, "kiln chalk"],
+		[Tide, "tide ledger"],
+		[Night, "night bell"],
+		[Salt, "salt mark"],
+		[Wick, "wick trim"],
+		[Anneal, "glass anneal"],
+		[Graft, "orchard graft"],
+		[Dye, "dye vat"],
+		[Tar, "tar kettle"],
+		[Cork, "cork press"],
+		[Net, "net loft"],
+		[Cask, "cask hoop"],
+		[Linen, "linen fold"],
+		[Dovetail, "dovetail"],
+		[Mortise, "mortise"],
+		[Rebate, "rebate"],
+		[Housing, "housing"],
+		[Tenon, "tenon"],
+		[Bridle, "bridle"],
+		[Dado, "dado"],
+		[Spline, "spline"],
+		[Mitre, "mitre"],
+		[Lap, "lap"],
+		[Scarf, "scarf"],
+		[Finger, "finger"],
+		[Haunch, "haunch"],
+		[Dowel, "dowel"],
+		[Tongue, "tongue"],
+		[Quirk, "quirk"],
+		[Chamfer, "chamfer"],
+		[Scotia, "scotia"],
+		[Cyma, "cyma"],
+		[Cavetto, "cavetto"],
+		[Reed, "reed"],
+		[Annulet, "annulet"],
+		[Hood, "hood"],
+		[Listel, "listel"],
+		[Abacus, "abacus"],
+		[Girdle, "girdle"],
+		[Reglet, "reglet"],
+		[Gutta, "gutta"],
+		[Mutule, "mutule"],
+		[Modillion, "modillion"],
+		[Taenia, "taenia"],
+		[Apophyge, "apophyge"],
+		[Trochilus, "trochilus"],
+		[Talon, "talon"],
+		[Bellcast, "bellcast"],
+		[Metope, "metope"],
+		[Triglyph, "triglyph"],
+		[Regula, "regula"],
+		[Bowtell, "bowtell"],
+		[Cable, "cable"],
+		[Chevron, "chevron"],
+		[Volute, "volute"],
+		[Helix, "helix"],
+		[Guilloche, "guilloche"],
+		[Fret, "fret"],
+		[Meander, "meander"],
+		[Interlace, "interlace"],
+		[Diaper, "diaper"],
+		[Knotwork, "knotwork"],
+		[Strapwork, "strapwork"],
+		[Basketwork, "basketwork"],
+		[Pelta, "pelta"],
+		[Rinceau, "rinceau"],
+		[Palmette, "palmette"],
+		[Patera, "patera"],
+		[Rosette, "rosette"],
+		[Roundel, "roundel"],
+		[Boss, "boss"],
+		[Medallion, "medallion"],
+		[Cartouche, "cartouche"],
+		[Quatrefoil, "quatrefoil"],
+		[Cinquefoil, "cinquefoil"],
+		[Sexfoil, "sexfoil"],
+		[Heptfoil, "heptfoil"],
+		[Octofoil, "octofoil"],
+		[Multifoil, "multifoil"],
+		[Polyfoil, "polyfoil"],
+		[Nonfoil, "nonfoil"],
+		[Unifoil, "unifoil"],
+		[Foilwork, "foilwork"],
+		[Foilage, "foilage"],
+		[Mouchette, "mouchette"],
+		[Soufflet, "soufflet"],
+		[Dagger, "dagger"],
+		[Vesica, "vesica"],
+		[Ogive, "ogive"],
+		[Mandorla, "mandorla"],
+		[Oculus, "oculus"],
+		[Lancet, "lancet"],
+		[Rosewindow, "rosewindow"],
+		[Ballflower, "ballflower"],
+		[Nailhead, "nailhead"],
+		[Pellet, "pellet"],
+		[Zigzag, "zigzag"],
+		[Star, "star"],
+		[Saltire, "saltire"],
+		[Fleuron, "fleuron"],
+		[Crocket, "crocket"],
+		[Finial, "finial"],
+		[Gargoyle, "gargoyle"],
+		[Grotesque, "grotesque"],
+		[Telamon, "telamon"],
+		[Bucranium, "bucranium"],
+		[Aegicrane, "aegicrane"],
+		[Putto, "putto"],
+		[Atlantes, "atlantes"],
+		[Caryatid, "caryatid"],
+		[Herm, "herm"],
+		[Atlas, "atlas"],
+		[Canephora, "canephora"],
+		[Atlantid, "atlantid"],
+		[Stylite, "stylite"],
+		[Acroterium, "acroterium"],
+		[Xoanon, "xoanon"],
+		[Colossus, "colossus"],
+		[Stele, "stele"],
+		[Cippus, "cippus"],
+		[Sphinx, "sphinx"],
+		[Agalma, "agalma"],
+		[Eidolon, "eidolon"],
+		[Simulacrum, "simulacrum"],
+		[Naiskos, "naiskos"],
+		[Bretas, "bretas"],
+		[Acrolith, "acrolith"],
+		[Sphyrelaton, "sphyrelaton"],
+		[Kolossos, "kolossos"],
+		[Sanis, "sanis"],
+		[Hedos, "hedos"],
+		[Eikon, "eikon"],
+		[Cultus, "cultus"],
+		[Fetish, "fetish"],
+		[Totem, "totem"],
+		[Signum, "signum"],
+		[Imago, "imago"],
+		[Effigies, "effigies"],
+		[Statua, "statua"],
+		[Figura, "figura"],
+		[Idolum, "idolum"],
+		[Numen, "numen"],
+		[Hieron, "hieron"],
+		[Bomos, "bomos"],
+		[Naos, "naos"],
+		[Larva, "larva"],
+		[Simulacra, "simulacra"],
+		[Typus, "typus"],
+		[Species, "species"],
+		[Xoana, "xoana"],
+		[Korai, "korai"],
+		[Baetylus, "baetylus"],
+		[Massebah, "massebah"],
+		[Menhir, "menhir"],
+		[Dolmen, "dolmen"],
+		[Cromlech, "cromlech"],
+		[Tumulus, "tumulus"],
+	]
+	for row in loose_pin:
+		_expect(counts != _player_pin_counts(row[0]), "barrow copied the %s pin pattern" % row[1])
+	for row in rhythm:
+		_expect(counts == _player_pin_counts(row[0]), "barrow should keep the %s pin rhythm" % row[1])
+	var earlier: Array = []
+	earlier.append_array(loose_pin)
+	earlier.append_array(rhythm)
+	for row in earlier:
+		var book = row[0]
+		var name := str(row[1])
+		_expect(Barrow.TITLE != book.TITLE, "barrow shares a title with the %s" % name)
+		_expect(Barrow.FILE_CODE != book.FILE_CODE, "barrow shares a file code with the %s" % name)
+		_expect(_field_key(Barrow) != _field_key(book), "barrow copied the %s timeline fields" % name)
+	var seen := {}
+	var stated := {}
+	var paired_hidden := 0
+	var earlier_texts := {}
+	var earlier_sentences := {}
+	var earlier_titles := {}
+	for row in earlier:
+		for old_exhibit in row[0].EXHIBITS:
+			var old_text := str(old_exhibit["text"])
+			earlier_texts[old_text] = true
+			earlier_titles[str(old_exhibit["title"])] = true
+			for old_sentence in old_text.split(". "):
+				earlier_sentences[old_sentence.trim_suffix(".").strip_edges()] = true
+	var exhibit_titles: Array[String] = []
+	var exhibit_sources: Array[String] = []
+	for exhibit in Barrow.EXHIBITS:
+		var exhibit_id := str(exhibit["id"])
+		exhibit_titles.append(str(exhibit["title"]))
+		exhibit_sources.append(str(exhibit["source"]))
+		_expect(not seen.has(exhibit_id), "duplicate barrow id %s" % exhibit_id)
+		seen[exhibit_id] = true
+		_expect(str(exhibit["title"]) != "", "%s missing title" % exhibit_id)
+		_expect(not earlier_titles.has(str(exhibit["title"])), "%s reuses an earlier title %s" % [exhibit_id, exhibit["title"]])
+		_expect(str(exhibit["text"]).count(". ") == 1, "%s should be two short sentences" % exhibit_id)
+		_expect(not earlier_texts.has(str(exhibit["text"])), "barrow copied an earlier exhibit")
+		for sentence in str(exhibit["text"]).split(". "):
+			var cleaned := sentence.trim_suffix(".").strip_edges()
+			_expect(not earlier_sentences.has(cleaned), "barrow copied an earlier sentence: %s" % cleaned)
+		for banned in ["tarred", "rope", "kettle", "winch", "pitch", "loft", "strand", "hook", "walk", "dipped", "skein", "indigo", "pressed", "press", "cork", "bottle", "seal", "mallet", "screw", "cellar", "bench", "neck", "foxing", "dye", "vat", "mesh", "shed", "rail", "crank", "needle", "mended", "twine", "house", "cooperage", "cask", "hoop", "croze", "stave", "driver", "yard", "shop", "linen", "fold", "shears", "roller", "hem", "sheet", "crease", "drawer", "dovetail", "vise", "stile", "apron", "saw", "clamp", "peg", "mortise", "chisel", "tenon", "awl", "wedge", "bored", "ragged", "racked", "rebate", "plane", "gauge", "shoulder", "shim", "tansy", "solt", "quern", "housing", "square", "bead", "trench", "fillet", "stock", "chalk", "ewan", "maren", "hollin", "gouge", "rasp", "bevel", "guide", "harl", "neve", "luth", "nick", "bridle", "router", "scraper", "adze", "spline", "templet", "strop", "notch", "wend", "sile", "jute", "dado", "cleat", "spur", "kern", "phel", "tarn", "shavings", "mouth", "iron", "senn", "voss", "cade", "slot", "feather", "whet", "orrin", "venn", "haim", "mitre", "arris", "offcut", "saddle", "dressed", "brushed", "nye", "yew", "pry", "lap", "grain", "brad", "plough", "float", "gimlet", "cradle", "crest", "horn", "scarf", "hob", "nairn", "cole", "shaving", "blade", "spokeshave", "firmer", "paring", "drawknife", "edge", "skimmed", "film", "sole", "tang", "mare", "finger", "clem", "gale", "boyd", "pad", "badger", "jack", "socket", "catch", "chip", "burr", "flake", "buffed", "sheen", "pony", "rubbed", "face", "haunch", "cheek", "smoother", "jointer", "fore", "sliver", "pin", "rhys", "mab", "lisle", "colt", "wiped", "mote", "toe", "mist", "bed", "dowel", "bore", "auger", "bit", "brace", "curl", "chuck", "flute", "faye", "kerr", "brynn", "foal", "waxed", "honed", "speck", "gloss", "wax", "point", "shay", "dell", "glen", "tongue", "groove", "kerf", "punch", "peel", "scribe", "knife", "fence", "tallow", "tallowed", "ground", "fleck", "filly", "coat", "cutting", "grind", "ross", "pia", "jude", "quirk", "scratch", "scratched", "scratching", "snib", "ovolo", "veiner", "astragal", "gelding", "grit", "bloom", "stoned", "oiled", "score", "bolt", "grease", "merrick", "enid", "petra", "chamfer", "chamfering", "block", "file", "cove", "travisher", "cant", "stallion", "soap", "soaped", "fettle", "fettled", "wisp", "rime", "haze", "tooth", "willa", "nils", "cora", "scotia", "scotiaing", "hollow", "riffler", "scorp", "torus", "fascia", "pumiced", "peened", "whiting", "crocus", "soot", "cusp", "yearling", "pumice", "ruth", "amos", "lena", "cyma", "cymaing", "bolection", "inshave", "froe", "echinus", "corona", "rouged", "chased", "emery", "tripoli", "garnet", "beak", "jennet", "rouge", "chase", "seth", "ida", "vera", "cavetto", "cavettoing", "dentil", "bullnose", "twibil", "thumbnail", "staff", "scraped", "knurled", "sand", "birch", "cedar", "drip", "palfrey", "scrape", "knurl", "greta", "nolan", "celia", "reed", "reeding", "ogee", "nosing", "rounder", "walnut", "maple", "blued", "tempered", "oak", "elm", "larch", "deal", "weanling", "blue", "temper", "clive", "edith", "maude", "annulet", "annuleting", "beech", "burnisher", "drawshave", "spruce", "poplar", "stippled", "forged", "rowan", "withy", "osier", "billet", "hinny", "stipple", "forge", "hugo", "nina", "walter", "hood", "hooding", "sycamore", "compass", "trying", "holly", "chestnut", "glazed", "bronzed", "lime", "lamb", "boxwood", "ivory", "mule", "glaze", "bronze", "giles", "nora", "ellis", "listel", "listeling", "plinth", "trammel", "template", "alder", "quince", "plated", "doped", "umber", "sienna", "ochre", "flax", "jenny", "plate", "dope", "una", "hart", "pearl", "abacus", "abacusing", "socle", "holdfast", "hatchet", "medlar", "juniper", "glued", "graphited", "madder", "woad", "weld", "saffron", "nag", "glue", "graphite", "agnes", "simon", "felix", "girdle", "girdleing", "bole", "trestle", "fillister", "cherry", "plum", "hack", "kermes", "fustic", "archil", "brazil", "iris", "otto", "leif", "reglet", "regleting", "nave", "settle", "bodkin", "pear", "damson", "jade", "logwood", "annatto", "cochineal", "sumac", "sized", "clayed", "size", "clay", "ingrid", "tove", "remy", "gutta", "guttaing", "apse", "perch", "fid", "linden", "aspen", "stud", "henna", "cutch", "murex", "alkanet", "rosined", "stained", "rosin", "stain", "mutule", "mutuleing", "barb", "reamer", "transept", "porch", "elder", "mulberry", "marta", "freya", "signe", "turmeric", "gamboge", "orchil", "gilded", "scorched", "modillion", "modillioning", "sprig", "broach", "narthex", "aisle", "cornel", "dogwood", "hilda", "astrid", "einar", "resined", "tawed", "bram", "taenia", "taeniaing", "aglet", "slick", "cloister", "vestry", "acacia", "sorb", "elsie", "stig", "maud", "smeared", "apophyge", "apophygeing", "ferrule", "robinia", "chapel", "quire", "graver", "linnea", "rune", "sigrid", "purpurin", "emodin", "bixin", "juglone", "service", "lacquered", "inked", "anointed", "trochilus", "trochilusing", "grommet", "applewood", "laburnum", "ambulatory", "oratory", "burin", "colin", "lars", "ines", "cudbear", "litmus", "morin", "luteolin", "ambered", "copaled", "amber", "copal", "talon", "taloning", "gudgeon", "persimmon", "catalpa", "undercroft", "scriptorium", "onglette", "selwyn", "osbert", "mildred", "kaempferol", "apigenin", "chrysin", "galangin", "asphalted", "benzoined", "asphalt", "benzoin", "bellcast", "bellcasting", "cuthbert", "wulfstan", "frideswide", "hickory", "paulownia", "thimble", "triforium", "calefactory", "elliptic", "orpiment", "orpimented", "cinnabar", "cinnabared", "orcinol", "fisetin", "santalin", "haematoxylin", "metope", "metopeing", "aelfric", "leofwine", "eadgyth", "pecan", "butternut", "thole", "clerestory", "presbytery", "tinttool", "toast", "toasted", "solder", "soldered", "gyrophoric", "myricetin", "orsellinic", "zeaxanthin", "triglyph", "triglyphing", "osric", "wulfrun", "aethelthryth", "teak", "iroko", "rivet", "retrochoir", "refectory", "lozenge", "smalt", "smalted", "storax", "storaxed", "rutin", "quercetin", "genistein", "astaxanthin", "regula", "regulaing", "hereward", "godiva", "leofric", "wenge", "sapele", "spike", "dorter", "galilee", "dozuki", "myrrh", "myrrhed", "mastic", "masticed", "lawsone", "betanin", "crocin", "lycopene", "bowtell", "bowtelling", "siward", "gytha", "ealdred", "myrtle", "osage", "sling", "chevet", "locutory", "ryoba", "ylang", "ylanged", "vetiver", "vetivered", "isatin", "azurite", "malachite", "carmine", "cable", "cabling", "aelfwig", "cynesige", "wulfthryth", "magnolia", "bubinga", "becket", "pulpitum", "sedilia", "kataba", "olibanum", "olibanumed", "labdanum", "labdanumed", "realgar", "stibnite", "minium", "hypericin", "chevron", "chevroning", "aethelflaed", "byrhtnoth", "oswiu", "jatoba", "cocobolo", "staple", "reredos", "credence", "nokogiri", "coumarin", "coumarined", "vanillin", "vanillined", "berberine", "naringenin", "vitexin", "curcumin", "volute", "voluting", "aethelred", "beorhtric", "raedwald", "okoume", "meranti", "hasp", "slype", "aumbrey", "azebiki", "patchouli", "patchoulied", "japan", "japaned", "alkannin", "rhein", "physcion", "chrysophanol", "helix", "helixing", "godwin", "emma", "edward", "limba", "merbau", "clasp", "crypt", "chantry", "maebiki", "frankincense", "frankincensed", "shellac", "shellacked", "palmatine", "coptisine", "mangiferin", "baicalein", "guilloche", "guilloching", "alfred", "matilda", "stephen", "obeche", "ramin", "cotter", "garret", "oriel", "anahiki", "elemi", "elemed", "galbanum", "galbanumed", "wogonin", "nobiletin", "hesperetin", "taxifolin", "fret", "fretting", "henry", "eleanor", "richard", "ayous", "jelutong", "treenail", "attic", "loggia", "kugihiki", "guaiac", "guaiaced", "balsam", "balsamed", "oroxylin", "daidzein", "formononetin", "biochanin", "meander", "meandering", "william", "adelaide", "louis", "wawa", "nyatoh", "toggle", "solar", "tribune", "hikitori", "opopanax", "opopanaxed", "camphor", "camphored", "glycitein", "calycosin", "pratensein", "afrormosin", "interlace", "interlacing", "robert", "isabel", "geoffrey", "abachi", "purpleheart", "linch", "closet", "lectern", "mawashi", "dragonblood", "dragonblooded", "styrax", "styraxed", "corylin", "ononin", "sissotrin", "puerarin", "diaper", "diapering", "margaret", "philip", "thomas", "danta", "zebrawood", "gib", "scullery", "rood", "uba", "tacamahac", "tacamahaced", "manna", "mannaed", "cladrin", "orobol", "tectorigenin", "retusin", "knotwork", "knotworking", "john", "joan", "cecilia", "agba", "ebony", "trenail", "larder", "chancel", "anakagi", "chian", "chianed", "ladanum", "ladanumed", "odoratin", "luteone", "wighteone", "afromosin", "strapwork", "strapworking", "edmund", "alice", "cecily", "afara", "bocote", "spile", "buttery", "parvis", "yokobiki", "sagapenum", "sagapenumed", "guggul", "gugguled", "vestitol", "genistin", "trifolirhizin", "maackiain", "basketwork", "basketworking", "beatrice", "roger", "gilbert", "idigbo", "kingwood", "stopper", "dairy", "sacrarium", "kuginuki", "copaiba", "copaibaed", "tolu", "tolued", "medicagol", "sativan", "phaseollin", "coumestrol", "pelta", "peltaing", "ralph", "helen", "martin", "ofun", "pernambuco", "bung", "stillroom", "sacristy", "nomi", "ammoniac", "ammoniaced", "opoponax", "opoponaxed", "variabilin", "neobavaisoflavone", "baptigenin", "formonetin", "rinceau", "rinceauing", "nicholas", "constance", "peter", "makore", "tulipwood", "spigot", "parlour", "chapter", "kanna", "anime", "animeed", "karaya", "karayaed", "cajanin", "daidzin", "iridin", "irilone", "palmette", "palmetting", "humphrey", "margery", "osmund", "avodire", "rosewood", "plug", "chandlery", "feretory", "genno", "kino", "kinoed", "montan", "montaned", "irigenin", "iriflogenin", "tectoridin", "texasin", "patera", "pateraing", "baldwin", "hawise", "ranulf", "movingui", "satinwood", "shive", "wardrobe", "garth", "yariganna", "neroli", "nerolied", "poonac", "poonaced", "glycitin", "psoralidin", "derrone", "osajin", "rosette", "rosetting", "gervase", "rohese", "miles", "mansonia", "goncalo", "stopple", "garderobe", "parclose", "sokomaru", "propolis", "propolised", "safrole", "safroleed", "mirificin", "kwakhurin", "sophoricoside", "kievitone", "roundel", "roundeling", "piers", "lettice", "millicent", "utile", "lacewood", "tompion", "ewery", "reliquary", "mentori", "turpentine", "turpentineed", "kajeput", "kajeputed", "dalbergioidin", "secundiflorol", "corylifol", "bavachin", "boss", "bossing", "sybil", "sibyl", "idonea", "kempas", "snakewood", "faucet", "spicery", "sanctuary", "kushihiki", "cajuput", "cajuputed", "citronella", "citronellaed", "bakuchiol", "isobavachalcone", "psoralen", "angelicin", "medallion", "medallioning", "melisende", "christiana", "petronilla", "keruing", "letterwood", "dossil", "saucery", "shrine", "kamanza", "eugenol", "eugenoled", "linalool", "linalooled", "bergapten", "xanthotoxin", "imperatorin", "sphondin", "cartouche", "cartouching", "benedicta", "hildegard", "avelina", "greenheart", "ziricote", "keystone", "napery", "stoup", "sakuri", "geraniol", "geranioled", "limonene", "limoneneed", "auraptene", "trifoliol", "sativol", "phaseollidin", "quatrefoil", "quatrefoiling", "emelina", "richenda", "juliana", "okan", "pauferro", "wad", "laundry", "tympanum", "shakuri", "myrcene", "myrceneed", "ocimene", "ocimeneed", "glyceollin", "oxypeucedanin", "heraclenin", "nodakenin", "cinquefoil", "cinquefoiling", "gillian", "katherine", "clarice", "dahoma", "sucupira", "tampon", "granary", "piscina", "kogatana", "sabinene", "sabineneed", "thujone", "thujoneed", "decursin", "columbianetin", "peucedanol", "prangenin", "sexfoil", "sexfoiling", "elizabeth", "isolde", "helewise", "afzelia", "cumaru", "stoppel", "linhay", "baldachin", "mukomachi", "carvacrol", "carvacroled", "thymol", "thymoed", "marmesin", "ammidin", "ammoidin", "umbelliferone", "heptfoil", "heptfoiling", "basilia", "dionisia", "johanna", "guarea", "andiroba", "bouchon", "armoury", "carrel", "tataki", "estragole", "estragoleed", "fenchone", "fenchoneed", "scopoletin", "fraxetin", "esculetin", "daphnetin", "octofoil", "octofoiling", "felicia", "griselda", "hodierna", "peroba", "freijo", "dottle", "mews", "misericord", "sori", "geranial", "geranialed", "borneol", "borneoled", "citropten", "bergaptol", "xanthotoxol", "byakangelicol", "multifoil", "multifoiling", "muriel", "scholastica", "susanna", "angelim", "wallaba", "fauget", "byre", "lavabo", "kiri", "bisabolol", "bisabololed", "santalol", "santaloled", "peucenin", "oreoselone", "seselin", "braylin", "polyfoil", "polyfoiling", "theobald", "jocelin", "reginald", "garapa", "katalox", "quoin", "stable", "retable", "sumitsubo", "patchoulol", "patchouloled", "cedrol", "cedroled", "marmelosin", "herniarin", "nodakenetin", "columbianadin", "nonfoil", "nonfoiling", "waltheof", "gospatric", "dunstan", "afromosia", "granadillo", "howel", "privy", "pyx", "sashigane", "pulegone", "pulegoneed", "carvone", "carvoneed", "graveolone", "selinidin", "jatamansin", "toddalolactone", "unifoil", "unifoiling", "wilfrid", "oswald", "edwin", "ekki", "muiracatiara", "chime", "necessarium", "tester", "kozuchi", "cineole", "cineoleed", "fenchol", "fencholed", "micromelin", "samidin", "visnadin", "rutaretin", "foilwork", "foilworking", "edgar", "harold", "morcar", "azobe", "paurosa", "bilge", "frater", "spire", "keshi", "guaiol", "guaioled", "elemol", "elemoled", "osthol", "heraclenol", "meranzin", "notopterol", "foilage", "foilageing", "uhtred", "bertram", "maurice", "bilinga", "chechen", "deadeye", "almonry", "belfry", "uchigane", "viridiflorol", "viridifloroled", "ledol", "ledoled", "cnidilin", "deltoin", "bergamottin", "fraxidin", "mouchette", "mouchetteing", "alfric", "osbern", "turstin", "dibetou", "tauari", "sheave", "infirmary", "westwork", "masakari", "globulol", "globuloled", "spathulenol", "spathulenoled", "scoparone", "osthenol", "auraptenol", "epoxyaurapten", "soufflet", "souffleting", "wulfric", "godric", "aethelstan", "kosipo", "garapeira", "kevel", "caldarium", "anchorage", "atari", "eudesmol", "eudesmoled", "cadinol", "cadinoled", "clausarin", "poncitrin", "nordentatin", "xanthyletin", "dagger", "daggering", "thurstan", "lefric", "bernard", "tiama", "cedrinho", "belay", "atrium", "ciborium", "kigoroshi", "muurolol", "muurololed", "cubenol", "cubenoled", "luvangetin", "xanthoxyletin", "cnidicin", "ammijin", "vesica", "vesicaing", "gerard", "hubert", "oswin", "ilomba", "louro", "cringle", "warming", "confessio", "tsuki", "citronellol", "citronelloled", "carveol", "carveoled", "marmelide", "chalepensin", "geiparvarin", "felopterin", "ogive", "ogiveing", "sigeric", "wulfwig", "aelfsige", "ovangkol", "cancharana", "parrel", "dormitory", "aumbry", "nakashi", "myrtenol", "myrtenoled", "verbenol", "verbenoled", "saxalin", "pabulenol", "suberenol", "fraxinol", "mandorla", "mandorlaing", "herfast", "thorold", "wigod", "zebrano", "amburana", "clench", "parlor", "fleche", "shiage", "sabinol", "sabinoled", "thujol", "thujoled", "umbelliprenin", "prangolarin", "cedrelopsin", "trichoclin", "oculus", "oculusing", "ansketil", "drogo", "fulk", "abura", "cerejeira", "washer", "muniment", "cupola", "chona", "isopulegol", "isopulegoled", "piperitol", "piperitoled", "angenomalin", "pterysin", "sesibiricin", "disenecionyl", "lancet", "lanceting", "hamelin", "samson", "picot", "doussie", "guatambu", "eyelet", "farmery", "turret", "kiguchi", "thujanol", "thujanoled", "cedrenol", "cedrenoled", "coumurrayin", "murrayanol", "xanthoarnol", "aegelinol", "rosewindow", "rosewindowing", "hamo", "ailred", "ceolwulf", "aiele", "machiche", "seizing", "checker", "bartizan", "tanto", "widdrol", "widdroled", "khusimol", "khusimoled", "agasyllin", "grandivittin", "felamedin", "oroselol", "ballflower", "ballflowering", "ordgar", "osferth", "toki", "antiaris", "chakte", "lizard", "hostry", "belvedere", "wakizashi", "valerianol", "valerianoled", "palustrol", "palustroled", "ammein", "ammirin", "cnidimol", "toddaculin", "nailhead", "nailheading", "arnulf", "berenger", "conan", "niangon", "marupa", "fairlead", "fratry", "campanile", "tachi", "lanceol", "lanceoled", "germacrol", "germacroled", "siderin", "athamantin", "bergamotin", "diosmetin", "pellet", "pelleting", "erneis", "girold", "juhel", "kotibe", "cedrorana", "sister", "guesten", "minaret", "nodachi", "humulol", "humuloled", "myrcenol", "myrcenoled", "rhamnetin", "tamarixetin", "gossypetin", "herbacetin", "zigzag", "zigzagging", "maino", "toli", "tovi", "aninga", "jequitiba", "futtock", "vestiary", "dossal", "nata", "torreyol", "torreyoled", "nootkatol", "nootkatoled", "datiscetin", "robinetin", "limocitrin", "jaceidin", "star", "staring", "ansculf", "herluin", "turold", "longhi", "angico", "hanks", "portico", "canopy", "bisento", "curcumenol", "curcumenoled", "occidentalol", "occidentaloled", "centaureidin", "eupatilin", "cirsimaritin", "salvigenin", "saltire", "saltireing", "vitalis", "aiulf", "hacon", "mukali", "imburia", "lashing", "reclusory", "lucarne", "kanabo", "cedranol", "cedranoled", "clovenol", "clovenoled", "nevadensin", "xanthomicrol", "gardenin", "sinensetin", "fleuron", "fleuroning", "nigel", "warner", "fulbert", "frake", "vinhatico", "pendant", "daystair", "gablet", "uchigatana", "khusinol", "khusinoled", "curcumol", "curcumoled", "auranetin", "artemetin", "penduletin", "chrysoeriol", "crocket", "crocketing", "durand", "eustace", "herbert", "sapelli", "izombe", "buntline", "nightstair", "dormer", "katana", "oplodiol", "oplodioled", "shiromodiol", "shiromodioled", "diosmin", "eriodictyol", "fustin", "aromadendrin", "finial", "finialing", "swein", "bondi", "alberic", "tola", "moabi", "clewline", "collatio", "steeple", "sai", "oplopanone", "oplopanoneed", "junenol", "junenoled", "sakuranetin", "acacetin", "genkwanin", "pilloin", "gargoyle", "gargoyleing", "amaury", "ernald", "rainald", "dabema", "douka", "bowline", "auditory", "louvre", "tonfa", "rosifoliol", "rosifolioled", "pogostol", "pogostoled", "cirsilineol", "eupatorin", "casticin", "jaceosidin", "grotesque", "grotesqueing", "waleran", "brian", "drew", "etimoe", "niove", "downhaul", "dayroom", "lantern", "jutte", "shyobunol", "shyobunoled", "hedycaryol", "hedycaryoled", "cirsiliol", "sideritoflavone", "nepetin", "hispidulin", "telamon", "telamoning", "silvester", "warin", "aubrey", "bomanga", "olong", "outhaul", "calefactorium", "tholos", "kuwa", "lavandulol", "lavanduloled", "ocimenol", "ocimenoled", "scutellarein", "chrysosplenol", "eupatin", "oxyayanin", "bucranium", "bucraniuming", "joscelin", "pagan", "saer", "awoura", "imbuia", "euphroe", "novices", "aedicule", "hanbo", "ipsdienol", "ipsdienoled", "umbellulol", "umbelluloled", "quercetagetin", "patuletin", "axillarin", "cernuoside", "aegicrane", "aegicraneing", "wymond", "anschetil", "engelram", "cabreuva", "gedu", "racking", "dortoir", "tabernacle", "tanbo", "xanthorrhizol", "xanthorrhizoled", "myristicin", "myristicined", "tricin", "syringetin", "laricitrin", "rhamnocitrin", "putto", "puttoing", "jocelyn", "lucas", "payn", "opepe", "afrormosia", "serving", "consistory", "tourelle", "nunchaku", "apiol", "apioled", "asarone", "asaroneed", "ombuin", "pachypodol", "kumatakenin", "velutin", "atlantes", "atlantesing", "serlo", "wace", "yves", "antiaria", "ceiba", "worming", "pentice", "bellcote", "tekko", "croweacin", "croweacined", "carpacin", "carpacined", "caviunin", "tlatlancuayin", "munetone", "aurantinidin", "caryatid", "caryatiding", "amauri", "ernis", "rainer", "eyong", "lotofa", "rattling", "praefurnium", "aedicula", "tetsubo", "allyltetramethoxybenzene", "allyltetramethoxybenzeneed", "germacrene", "germacreneed", "cyanidin", "delphinidin", "pelargonidin", "peonidin", "herm", "herming", "hasculf", "hervey", "lancelin", "pachyloba", "ofram", "marline", "apodyterium", "tempietto", "shillelagh", "caryophyllene", "caryophylleneed", "curcumene", "curcumeneed", "petunidin", "malvidin", "pulchellidin", "hirsutidin", "atlas", "atlasing", "manasser", "milo", "rotrou", "emeri", "gmelina", "robands", "sudatorium", "monopteros", "falx", "atlantone", "atlantoneed", "nootkatone", "nootkatoneed", "capensinidin", "chrysosplenetin", "brickellin", "santin", "canephora", "canephoraing", "walchelin", "harduin", "humfrey", "ozigo", "akossika", "gaskets", "laconicum", "rotunda", "glaive", "valencene", "valenceneed", "amorphene", "amorpheneed", "mikanin", "sudachitin", "ladanein", "zapotin", "atlantid", "atlantiding", "waldin", "anketil", "ascelin", "aniere", "mukulungu", "knittle", "unctorium", "exedra", "vouge", "copaene", "copaeneed", "longifolene", "longifoleneed", "eupafolin", "cirsimarin", "dinatin", "pedalitin", "stylite", "styliteing", "fawkes", "gamel", "harding", "lingue", "kambala", "selvagee", "olearium", "mirador", "fauchard", "thujopsene", "thujopseneed", "cedrene", "cedreneed", "nodifloretin", "agehoustin", "sexangularetin", "azaleatin", "acroterium", "acroteriuming", "helgot", "odard", "radulf", "odum", "samba", "tyer", "palaestra", "gazebo", "guisarme", "cuparene", "cupareneed", "chamigrene", "chamigreneed", "noricaritin", "thymonin", "rhamnazin", "sideroxylin", "xoanon", "xoanoning", "thorkell", "ulric", "wimarc", "faveira", "imbuya", "earing", "dovecote", "lookout", "halberd", "widdrene", "widdreneed", "santalene", "santaleneed", "jatrorrhizine", "columbamine", "sanguinarine", "chelerythrine", "colossus", "colossusing", "wimund", "ailward", "ailwin", "imbiria", "canjerana", "earring", "bower", "dome", "partisan", "farnesene", "farneseneed", "elemene", "elemeneed", "nitidine", "fagaronine", "harmine", "harmalol", "stele", "steleing", "reinald", "rabel", "ralf", "virola", "roxinho", "robend", "latrine", "baldacchino", "spontoon", "cadinene", "cadineneed", "muurolene", "muuroleneed", "alizarin", "munjistin", "rubiadin", "lucidin", "cippus", "cippusing", "ranulph", "roland", "rolf", "curupixa", "timborana", "reeftackle", "hospitium", "rhenish", "trident", "camphene", "campheneed", "carene", "careneed", "crocetin", "capsanthin", "capsorubin", "violaxanthin", "sphinx", "sphinxing", "roul", "wido", "wiger", "piquia", "sapucaia", "snubber", "spital", "crowstep", "ranseur", "thujene", "thujeneed", "bourbonene", "bourboneneed", "hibiscetin", "tricetin", "hyperoside", "avicularin", "agalma", "agalmaing", "wihomarc", "wybert", "yvon", "pequi", "tanibuca", "splicing", "xystus", "aetoma", "corseque", "eremophilene", "eremophileneed", "cyperene", "cypereneed", "quercitrin", "myricitrin", "kaempferitrin", "populnin", "eidolon", "eidoloning", "guibert", "gunter", "jordan", "muirapiranga", "amescla", "bending", "peristylium", "acroterion", "partizan", "rotundene", "rotundeneed", "sativene", "sativeneed", "tiliroside", "narcissin", "lutein", "antheraxanthin", "simulacrum", "simulacruming", "ponce", "walo", "eudo", "canela", "abiurana", "mouse", "impluvium", "antefix", "jeddart", "seychellene", "seychelleneed", "patchoulene", "patchouleneed", "neoxanthin", "echinenone", "flavoxanthin", "auroxanthin", "naiskos", "naiskosing", "oddo", "guanel", "helto", "mandioqueira", "castanheira", "laniard", "oecus", "akroterion", "lochaber", "zizaene", "zizaeneed", "khusimene", "khusimeneed", "carthamin", "fucoxanthin", "diatoxanthin", "diadinoxanthin", "bretas", "bretasing", "erinald", "adam", "arnold", "aroeira", "balau", "nettles", "andron", "epistyle", "jedburgh", "silphinene", "silphineneed", "modhephene", "modhepheneed", "alloxanthin", "myxoxanthophyll", "oscillaxanthin", "siphonein", "acrolith", "acrolithing", "david", "francis", "godfrey", "kapur", "tzalam", "foxes", "gynaeceum", "pediment", "gisarme", "isocomene", "isocomeneed", "guaiazulene", "guaiazuleneed", "siphonaxanthin", "loroxanthin", "prasinoxanthin", "vaucheriaxanthin", "sphyrelaton", "sphyrelatoning", "ingram", "laurence", "oliver", "parota", "jarrah", "whip", "diaeta", "matroneum", "goedendag", "aromadendrene", "aromadendreneed", "gurjunene", "gurjuneneed", "heteroxanthin", "monadoxanthin", "crocoxanthin", "peridinin", "kolossos", "kolossosing", "quentin", "reynold", "vincent", "kauri", "totara", "splice", "cenatio", "sanctusbell", "plancon", "calamenene", "calameneneed", "calacorene", "calacoreneed", "pyrrhoxanthin", "gyroxanthin", "microxanthin", "ostroxanthin", "sanis", "sanising", "ansgot", "baldric", "frawin", "matai", "rewarewa", "shroudknot", "cenaculum", "sacring", "bardiche", "nootkatene", "nootkateneed", "ledene", "ledeneed", "mutatoxanthin", "trollixanthin", "taraxanthin", "rhodoxanthin", "hedos", "hedosing", "gerold", "giffard", "goisfrid", "puriri", "kohekohe", "crownknot", "coenaculum", "ridge", "sparth", "viridiflorene", "viridifloreneed", "guaiene", "guaieneed", "torularhodin", "neurosporene", "phytofluene", "betanidin", "eikon", "eikoning", "gundulf", "ingulf", "lanfranc", "karri", "blackbutt", "matthew", "maenianum", "barge", "korseke", "bulnesene", "bulneseneed", "cubebene", "cubebeneed", "vulgaxanthin", "indicaxanthin", "gomphrenin", "amaranthin", "cultus", "cultusing", "rainard", "sigar", "theodoric", "rimu", "tawa", "turk", "diaconicon", "verge", "ahlspiess", "eudesmene", "eudesmeneed", "vetivene", "vetiveneed", "celosianin", "miraxanthin", "portulacaxanthin", "bougainvillein", "fetish", "fetishing", "winemar", "ansfrid", "ansger", "mangeao", "pauroxo", "spanish", "prothesis", "eaves", "couse", "citral", "citraled", "neral", "neraled", "muscaflavin", "muscaaurin", "dopaxanthin", "humulone", "totem", "toteming", "baudri", "frodo", "gerald", "narra", "molave", "diamond", "pastophoria", "squint", "scythe", "fenchene", "fencheneed", "tricyclene", "tricycleneed", "lupulone", "xanthohumol", "xanthoangelol", "licochalcone", "signum", "signuming", "gerbert", "girald", "gunfrid", "yakal", "pulai", "grafting", "synthronon", "hagioscope", "pilum", "santene", "santeneed", "bornene", "borneneed", "shikonin", "indirubin", "mangostin", "pterostilbene", "imago", "imagoing", "iudhael", "judicael", "malger", "chengal", "bangkirai", "coxcombing", "templon", "fenestella", "hasta", "sylvestrene", "sylvestreneed", "dipentene", "dipenteneed", "piceid", "viniferin", "aucubin", "catalpol", "effigies", "effigiesing", "stanhard", "tihel", "turchetill", "intsia", "mengkulang", "sheepshank", "trapeza", "embrasure", "sarissa", "menthene", "mentheneed", "menthone", "menthoneed", "loganin", "piperine", "chavicine", "chavicol", "statua", "statuaing", "unspac", "aelfgar", "aelfnoth", "rengas", "keranji", "carrick", "katholikon", "merlon", "kontos", "piperitone", "piperitoneed", "eucalyptol", "eucalyptoled", "cascaroside", "aloesin", "aloenin", "chrysarobin", "figura", "figuraing", "aelfstan", "aelfweard", "aelfwine", "sepetir", "pyinkado", "stevedore", "parecclesion", "crenel", "roncone", "ascaridole", "ascaridoleed", "chrysanthenone", "chrysanthenoneed", "skyrin", "rugulosin", "citrorosein", "questin", "idolum", "idoluming", "aethelnoth", "aethelric", "fulcher", "kokko", "jobillo", "monkeyfist", "skeuophylakion", "reveal", "spetum", "menthofuran", "menthofuraned", "roseoxide", "roseoxideed", "parietin", "teloschistin", "erythroglaucin", "xanthorin", "numen", "numening", "aethelweard", "aethelwine", "aethelwulf", "tornillo", "satine", "spunyarn", "baptistery", "splay", "rawcon", "chamazulene", "chamazuleneed", "africanene", "africaneneed", "dermocybin", "dermorubin", "catenarin", "cynodontin", "hieron", "hieroning", "aelfgifu", "aelfhun", "aelfheah", "bulletwood", "mora", "baggywrinkle", "camera", "intrados", "kusarigama", "bazzanene", "bazzaneneed", "trichodiene", "trichodieneed", "averythrin", "asperthecin", "auroglaucin", "flavoglaucin", "bomos", "bomosing", "godgifu", "cnut", "sweyn", "bloodwood", "mesquite", "woolding", "compluvium", "extrados", "framea", "cuprenene", "cupreneneed", "longicyclene", "longicycleneed", "soranjidiol", "purpuroxanthin", "hystazarin", "chrysazin", "naos", "naosing", "egbert", "offa", "peada", "sassafras", "basswood", "gammoning", "vestibulum", "stringcourse", "verutum", "clovene", "cloveneed", "pentalenene", "pentaleneneed", "aurantioobtusin", "chrysoobtusin", "galiosin", "mollugin", "larva", "larvaing", "wulfhere", "aethelbald", "aethelberht", "tupelo", "willow", "batten", "lararium", "machicolation", "daneaxe", "hirsutene", "hirsuteneed", "quadrone", "quadroneed", "copareolatin", "knipholone", "aloechrysone", "aloesaponarin", "simulacra", "simulacraing", "coenwulf", "cynewulf", "ecgberht", "sequoia", "redwood", "traveler", "opisthodomos", "balistraria", "pollaxe", "sterpurene", "sterpureneed", "protoilludene", "protoilludeneed", "chrysalodin", "laccaic", "carminic", "oxysporone", "typus", "typusing", "wiglaf", "beornwulf", "burgred", "blackwood", "mogno", "nipper", "adyton", "loophole", "poleaxe", "illudol", "illudoled", "illudin", "illudined", "averufin", "aversin", "nidurufin", "dothistromin", "species", "speciesing", "eadsige", "leofgifu", "wulfgifu", "marri", "tuart", "catspaw", "megaron", "alure", "corsesque", "fomannosin", "fomannosined", "clavukerin", "clavukerined", "austdiol", "tajixanthone", "shamixanthone", "sterigmatin", "xoana", "xoanaing", "aethelgifu", "aelfthryth", "aelfled", "spottedgum", "brushbox", "prusik", "pastas", "rampart", "jumonji", "sinularene", "sinulareneed", "suberosane", "suberosaneed", "austocystin", "bostrycin", "altersolanol", "macrosporin", "korai", "koraiing", "wulfled", "sigeferth", "ealdgyth", "messmate", "stringybark", "grummet", "prostas", "battlement", "chigiriki", "africanol", "africanoled", "dactylol", "dactyloled", "torosachrysone", "citreorosein", "rubrocristin", "viocristin", "baetylus", "baetylusing", "sigered", "wigheard", "wigmund", "coachwood", "hinoki", "mousing", "martyrium", "arrowloop", "kusarifundo", "oppositol", "oppositoled", "warburganal", "warburganaled", "phomarin", "pachybasin", "asperflavin", "flavomannin", "massebah", "massebahing", "wulfred", "beorhtwulf", "beorhtsige", "sugi", "keyaki", "dogging", "cathedra", "lychnoscope", "manriki", "polygodial", "polygodialed", "albicanol", "albicanoled", "atrochrysone", "dermoxanthone", "phoenicin", "oosporein", "menhir", "menhiring", "ceolnoth", "aethelheard", "aethelhard", "belian", "alerce", "swaying", "ossuary", "lowside", "surujin", "avarone", "avaroneed", "longifolol", "longifololed", "fumigatin", "rubroglaucin", "phaeomelanin", "bostrycoidin", "dolmen", "dolmening", "sigeberht", "saebert", "saeward", "monkeypod", "beefwood", "plaiting", "charnel", "hoarding", "kyoketsu", "capsidiol", "capsidioled", "rishitin", "rishitined", "nectriafurone", "norjavanicin", "solaniol", "fusarubin", "cromlech", "cromleching", "saewulf", "ealdwulf", "ealdfrith", "columbarium", "talus", "shuriken", "lancewood", "yellowwood", "lubimin", "lubimined", "debneyol", "debneyoled", "bikaverin", "aurofusarin", "rubrofusarin", "purpurfusarin", "tumulus", "tumulusing", "osred", "oswulf", "egbin", "hypogeum", "glacis", "whitewood", "blackbean", "phytuberin", "phytuberined", "solavetivone", "solavetivoneed", "herqueinone", "atrovenetin", "duclauxin", "purpurogenone", "reeving"]:
+			_expect(str(exhibit["text"]).find(banned) == -1, "%s copies %s" % [exhibit_id, banned])
+		var states_player_pin := false
+		var states_unique := false
+		var player_literals := 0
+		var hidden_literals := 0
+		for literal in exhibit["literals"]:
+			stated[str(literal["value"])] = true
+			var phrase := str(literal["phrase"])
+			_expect(phrase != "" and str(exhibit["text"]).find(phrase) >= 0, "%s phrase missing from text: %s" % [exhibit_id, phrase])
+			var field := str(literal["field"])
+			if field in Barrow.PLAYER_FIELDS:
+				states_player_pin = true
+				player_literals += 1
+				var expected := Barrow.player_statement(field, str(literal["value"]))
+				_expect(phrase == expected, "%s player phrase drifted for %s" % [exhibit_id, field])
+				var repeats := 0
+				for other in Barrow.EXHIBITS:
+					for other_literal in other["literals"]:
+						if str(other_literal["field"]) == field and str(other_literal["value"]) == str(literal["value"]):
+							repeats += 1
+				_expect(repeats >= 2, "%s states %s once" % [exhibit_id, field])
+			else:
+				hidden_literals += 1
+				var owners := 0
+				for other in Barrow.EXHIBITS:
+					for other_literal in other["literals"]:
+						if str(other_literal["field"]) == field:
+							owners += 1
+				if owners == 1:
+					states_unique = true
+		if hidden_literals == 2:
+			paired_hidden += 1
+		else:
+			_expect(hidden_literals == 1, "%s states %d hidden facts" % [exhibit_id, hidden_literals])
+		_expect(states_player_pin, "%s states no player pin" % exhibit_id)
+		_expect(player_literals == 1, "%s states %d player pins" % [exhibit_id, player_literals])
+		_expect(states_unique, "%s states no fact of its own" % exhibit_id)
+	_expect(paired_hidden == 2, "barrow should have two slips with two hidden facts, found %d" % paired_hidden)
+	_expect(exhibit_titles == ["Lignumvitae chit", "Citrinin sight", "Amboyna bill", "Ankaflavin slate", "Berm card", "Parthenolideed slip", "Barrow leaf", "Rounding note", "Costunolideed order"], "barrow exhibit titles are %s" % str(exhibit_titles))
+	_expect(exhibit_sources == ["Egelbert, lignumvitae hand", "Berm citrinin", "Jo nose", "Catacomb ankaflavin", "Egelwin, berm clerk", "Berm tote", "Lignumvitae book", "Joiner's rounding", "Jo card"], "barrow sources are %s" % str(exhibit_sources))
+	for hour in Barrow.HOURS:
+		_expect(stated.has(hour), "barrow hour %s is absent from the exhibits" % hour)
+
+
+func _test_barrow_unique_model() -> void:
+	var models := Solver.enumerate(Barrow.EXHIBITS, Barrow)
+	print("barrow models: %d" % models.size())
+	_expect(models.size() == 1, "expected exactly one barrow model, found %d" % models.size())
+	if models.is_empty():
+		return
+	var model: Dictionary = models[0]
+	_expect(str(model["taker"]) == "Egbryht", "barrow taker")
+	_expect(str(model["place"]) == "catacomb", "barrow place")
+	_expect(str(model["hour"]) == "783", "barrow hour")
+	_expect(str(model["lignumvitae"]) == "Egelbert", "barrow lignumvitae hand")
+	_expect(str(model["lignumvitae_room"]) == "jo", "barrow lignumvitae room")
+	_expect(str(model["lignumvitae_hour"]) == "782", "barrow lignumvitae hour")
+	_expect(str(model["seen_from"]) == "berm", "barrow seen from")
+	_expect(str(model["berm"]) == "Egelwin", "barrow berm")
+	_expect(str(model["aim"]) == "take_lignumvitae", "barrow aim")
+	_expect(str(model["berm_room"]) == "catacomb", "barrow berm room")
+	_expect(str(model["amboyna_room"]) == "jo", "barrow amboyna room")
+	_expect(str(model["parthenolide_hour"]) == "781", "barrow parthenolide hour")
+	_expect(str(model["costunolide_hour"]) == "784", "barrow costunolide hour")
+	_expect(str(model["hang_hour"]) == "785", "barrow hang hour")
+	for hour in Barrow.HOURS:
+		var used := false
+		for field in Barrow.fields():
+			if str(model[field]) == hour:
+				used = true
+		_expect(used, "barrow hour %s is blank in the true timeline" % hour)
+	for place in Barrow.PLACES:
+		var place_used := false
+		for field in Barrow.fields():
+			if str(model[field]) == place:
+				place_used = true
+		_expect(place_used, "barrow room %s is blank in the true timeline" % place)
+	for person in Barrow.PEOPLE:
+		var person_used := false
+		for field in Barrow.fields():
+			if str(model[field]) == person:
+				person_used = true
+		_expect(person_used, "barrow person %s is blank in the true timeline" % person)
+	_expect(Barrow.timeline(model) == BARROW_TIMELINE, "barrow timeline drifted:\n%s" % Barrow.timeline(model))
+	for exhibit in Barrow.EXHIBITS:
+		_expect(Barrow.holds(exhibit, model), "%s rejects the barrow timeline" % exhibit["id"])
+
+
+func _test_barrow_each_exhibit_necessary() -> void:
+	var full := Solver.enumerate(Barrow.EXHIBITS, Barrow)
+	for exhibit in Barrow.EXHIBITS:
+		var exhibit_id := str(exhibit["id"])
+		var reduced := Solver.enumerate(Barrow.without(exhibit_id), Barrow)
+		print("barrow without %s: %d models" % [exhibit_id, reduced.size()])
+		_expect(reduced.size() > full.size(), "barrow %s is not necessary (%d models)" % [exhibit_id, reduced.size()])
+		var opened := false
+		for model in reduced:
+			if not Barrow.holds(exhibit, model):
+				opened = true
+				break
+		_expect(opened, "barrow %s removal did not admit a timeline it forbids" % exhibit_id)
+
+
+func _test_barrow_only_true_theory() -> void:
+	var accepted := 0
+	var rejected := 0
+	var berm_miss := {"who": "Egelbert", "place": "berm", "hour": "781"}
+	_expect(Barrow.conflicting_ids(berm_miss).size() == 9, "Egelbert / berm / 781 contradicts %d exhibits" % Barrow.conflicting_ids(berm_miss).size())
+	for who in Barrow.PEOPLE:
+		for place in Barrow.PLACES:
+			for hour in Barrow.HOURS:
+				var theory := {"who": who, "place": place, "hour": hour}
+				if who == BARROW_TRUE["who"] and place == BARROW_TRUE["place"] and hour == BARROW_TRUE["hour"]:
+					var result: Dictionary = Verdict.submit(theory, Barrow)
+					print("barrow true theory: %s" % result["status"])
+					_expect(result["status"] == "accepted", "true barrow theory status %s" % result["status"])
+					_expect(str(result["message"]).find("fits every exhibit") >= 0, "barrow acceptance should say it fits every exhibit")
+					_expect(str(result["message"]).find(BARROW_TIMELINE) >= 0, "barrow acceptance should give the timeline")
+					_expect(str(result["message"]).find("Egbryht") >= 0, "barrow acceptance omits Egbryht")
+					_expect(str(result["message"]).find("catacomb") >= 0, "barrow acceptance omits the catacomb")
+					_expect(str(result["message"]).find("783") >= 0, "barrow acceptance omits 783")
+					_expect(str(result["message"]).find("so the lignumvitae would take the barrow") >= 0, "barrow acceptance omits the lignumvitae")
+					_expect(str(result["message"]).find("Egbryht (barrow hand) cut the barrow in the catacomb at 783") >= 0, "barrow acceptance omits the barrowing")
+					_expect(Barrow.conflicting_ids(theory).is_empty(), "true barrow theory conflicts with an exhibit")
+					accepted += 1
+				else:
+					_expect_rejected(theory, Barrow)
+					_expect(Barrow.conflicting_ids(theory).size() >= 2, "%s / %s / %s contradicts fewer than two exhibits" % [who, place, hour])
+					rejected += 1
+	for outsider in ["Saewulf", "Ealdwulf", "Ealdfrith", "Sigeberht", "Saebert", "Saeward", "Ceolnoth", "Aethelheard", "Aethelhard", "Wulfred", "Beorhtwulf", "Beorhtsige", "Sigered", "Wigheard", "Wigmund", "Wulfled", "Sigeferth", "Ealdgyth", "Aethelgifu", "Aelfthryth", "Aelfled", "Eadsige", "Leofgifu", "Wulfgifu", "Wiglaf", "Beornwulf", "Burgred", "Coenwulf", "Cynewulf", "Ecgberht", "Wulfhere", "Aethelbald", "Aethelberht", "Egbert", "Offa", "Peada", "Godgifu", "Cnut", "Sweyn", "Aelfgifu", "Aelfhun", "Aelfheah", "Aethelweard", "Aethelwine", "Aethelwulf", "Aethelnoth", "Aethelric", "Fulcher", "Aelfstan", "Aelfweard", "Aelfwine", "Unspac", "Aelfgar", "Aelfnoth", "Stanhard", "Tihel", "Turchetill", "Iudhael", "Judicael", "Malger", "Gerbert", "Girald", "Gunfrid", "Baudri", "Frodo", "Gerald", "Winemar", "Ansfrid", "Ansger", "Rainard", "Sigar", "Theodoric", "Gundulf", "Ingulf", "Lanfranc", "Gerold", "Giffard", "Goisfrid", "Ansgot", "Baldric", "Frawin", "Quentin", "Reynold", "Vincent", "Ingram", "Laurence", "Oliver", "David", "Francis", "Godfrey", "Erinald", "Adam", "Arnold", "Oddo", "Guanel", "Helto", "Ponce", "Walo", "Eudo", "Guibert", "Gunter", "Jordan", "Wihomarc", "Wybert", "Yvon", "Roul", "Wido", "Wiger", "Ranulph", "Roland", "Rolf", "Reinald", "Rabel", "Ralf", "Wimund", "Ailward", "Ailwin", "Thorkell", "Ulric", "Wimarc", "Helgot", "Odard", "Radulf", "Fawkes", "Gamel", "Harding", "Waldin", "Anketil", "Ascelin", "Walchelin", "Harduin", "Humfrey", "Manasser", "Milo", "Rotrou", "Hasculf", "Hervey", "Lancelin", "Amauri", "Ernis", "Rainer", "Serlo", "Wace", "Yves", "Jocelyn", "Lucas", "Payn", "Wymond", "Anschetil", "Engelram", "Joscelin", "Pagan", "Saer", "Silvester", "Warin", "Aubrey", "Waleran", "Brian", "Drew", "Amaury", "Ernald", "Rainald", "Swein", "Bondi", "Alberic", "Durand", "Eustace", "Herbert", "Nigel", "Warner", "Fulbert", "Vitalis", "Aiulf", "Hacon", "Ansculf", "Herluin", "Turold", "Maino", "Toli", "Tovi", "Erneis", "Girold", "Juhel", "Arnulf", "Berenger", "Conan", "Ordgar", "Osferth", "Toki", "Hamo", "Ailred", "Ceolwulf", "Hamelin", "Samson", "Picot", "Ansketil", "Drogo", "Fulk", "Herfast", "Thorold", "Wigod", "Sigeric", "Wulfwig", "Aelfsige", "Gerard", "Hubert", "Oswin", "Thurstan", "Lefric", "Bernard", "Wulfric", "Godric", "Aethelstan", "Alfric", "Osbern", "Turstin", "Uhtred", "Bertram", "Maurice", "Edgar", "Harold", "Morcar", "Wilfrid", "Oswald", "Edwin", "Waltheof", "Gospatric", "Dunstan", "Theobald", "Jocelin", "Reginald", "Muriel", "Scholastica", "Susanna", "Felicia", "Griselda", "Hodierna", "Basilia", "Dionisia", "Johanna", "Elizabeth", "Isolde", "Helewise", "Gillian", "Katherine", "Clarice", "Emelina", "Richenda", "Juliana", "Benedicta", "Hildegard", "Avelina", "Melisende", "Christiana", "Petronilla", "Sybil", "Sibyl", "Idonea", "Piers", "Lettice", "Millicent", "Gervase", "Rohese", "Miles", "Baldwin", "Hawise", "Ranulf", "Humphrey", "Margery", "Osmund", "Nicholas", "Constance", "Peter", "Ralph", "Helen", "Martin", "Beatrice", "Roger", "Gilbert", "Edmund", "Alice", "Cecily", "John", "Joan", "Cecilia", "Margaret", "Philip", "Thomas", "Robert", "Isabel", "Geoffrey", "William", "Adelaide", "Louis", "Henry", "Eleanor", "Richard", "Alfred", "Matilda", "Stephen", "Godwin", "Emma", "Edward", "Aethelred", "Beorhtric", "Raedwald", "Aethelflaed", "Byrhtnoth", "Oswiu", "Aelfwig", "Cynesige", "Wulfthryth", "Siward", "Gytha", "Ealdred", "Hereward", "Godiva", "Leofric", "Osric", "Wulfrun", "Aethelthryth", "Aelfric", "Leofwine", "Eadgyth", "Cuthbert", "Wulfstan", "Frideswide", "Selwyn", "Osbert", "Mildred", "Colin", "Lars", "Ines", "Linnea", "Rune", "Sigrid", "Elsie", "Stig", "Maud", "Hilda", "Astrid", "Einar", "Marta", "Freya", "Signe", "Ingrid", "Tove", "Remy", "Iris", "Otto", "Leif", "Agnes", "Simon", "Felix", "Una", "Hart", "Pearl", "Giles", "Nora", "Ellis", "Hugo", "Nina", "Walter", "Clive", "Edith", "Maude", "Greta", "Nolan", "Celia", "Seth", "Ida", "Vera", "Ruth", "Amos", "Lena", "Willa", "Nils", "Cora", "Merrick", "Enid", "Petra", "Ross", "Pia", "Jude", "Shay", "Dell", "Glen", "Faye", "Kerr", "Brynn", "Rhys", "Mab", "Lisle", "Clem", "Gale", "Boyd", "Hob", "Nairn", "Cole", "Nye", "Yew", "Pry", "Orrin", "Venn", "Haim", "Senn", "Voss", "Cade", "Kern", "Phel", "Tarn", "Quill", "Wend", "Sile", "Jute", "Harl", "Neve", "Luth", "Ewan", "Maren", "Hollin", "Tansy", "Solt", "Quern", "Arlo", "Keel", "Weske", "Doss", "Yarrow", "Peck", "Vetch", "Odell", "Brigg", "Maeve", "Jory", "Perrin", "Hester", "Gwyn", "Idris", "Brea", "Ansel", "Colm", "Rho", "Lumen", "Kit", "Sera", "Pim", "Joss", "Clinden", "Ness", "Edda", "Tess", "Ivo", "Wynn", "Quin", "Mara", "Sable", "Holt", "Lin", "Opal", "Nell"]:
+		_expect_rejected({"who": outsider, "place": "catacomb", "hour": "783"}, Barrow)
+	print("barrow theories accepted: %d rejected: %d" % [accepted, rejected])
+	_expect(accepted == 1, "accepted %d barrow theories" % accepted)
+	_expect(rejected >= 2, "rejected %d barrow theories" % rejected)
+
+
+func _test_barrow_near_misses() -> void:
+	var misses := [
+		{"who": "Egbryht", "place": "catacomb", "hour": "784", "titles": ["Barrow leaf", "Rounding note", "Costunolideed order"]},
+		{"who": "Egbryht", "place": "catacomb", "hour": "782", "titles": ["Barrow leaf", "Rounding note", "Costunolideed order"]},
+		{"who": "Egbryht", "place": "berm", "hour": "783", "titles": ["Ankaflavin slate", "Berm card", "Parthenolideed slip"]},
+		{"who": "Egelbert", "place": "catacomb", "hour": "783", "titles": ["Lignumvitae chit", "Citrinin sight", "Amboyna bill"]},
+	]
+	var wrong_hour_in_bit := 0
+	var wrong_place_at_hour := 0
+	var wrong_person_in_bit := 0
+	for theory in misses:
+		_expect_rejected(theory, Barrow)
+		var result: Dictionary = Verdict.submit(theory, Barrow)
+		var message := str(result["message"])
+		_expect(Barrow.conflicting_ids(theory).size() >= 2, "near-miss should contradict at least two exhibits: %s" % message)
+		_expect(Barrow.conflicting_ids(theory).size() == 3, "near-miss should name three exhibits: %s" % message)
+		var named_at := -1
+		for title in theory["titles"]:
+			var at := message.find(str(title))
+			_expect(at >= 0, "near-miss omits %s: %s" % [title, message])
+			_expect(at > named_at, "near-miss names %s out of paper order: %s" % [title, message])
+			named_at = at
+		if str(theory["who"]) == "Egbryht" and str(theory["place"]) == "catacomb" and str(theory["hour"]) != "783":
+			wrong_hour_in_bit += 1
+		if str(theory["who"]) == "Egbryht" and str(theory["place"]) != "catacomb" and str(theory["hour"]) == "783":
+			wrong_place_at_hour += 1
+		if str(theory["who"]) != "Egbryht" and str(theory["place"]) == "catacomb" and str(theory["hour"]) == "783":
+			wrong_person_in_bit += 1
+	print("barrow near-misses rejected: %d" % misses.size())
+	_expect(misses.size() == 4, "need four barrow near-misses, found %d" % misses.size())
+	_expect(wrong_hour_in_bit == 2, "two near-misses should keep Egbryht in the catacomb at another hour")
+	_expect(wrong_place_at_hour >= 1, "a near-miss should keep Egbryht at 783 in another room")
+	_expect(wrong_person_in_bit >= 1, "a near-miss should keep the catacomb at 783 for another person")
+
+func _test_barrow_incomplete() -> void:
+	var other_slots := [
+		"who took the spare key",
+		"where they took the key",
+		"at which hour they took the key",
+		"who took the rehearsal score",
+		"where they took the score",
+		"at which hour they took the score",
+		"who took the gilt stamp",
+		"where they took the stamp",
+		"at which hour they took the stamp",
+		"who took the ferry bell",
+		"where they took the bell",
+		"at which hour they took the bell",
+		"who took the weather slate",
+		"where they took the slate",
+		"at which hour they took the slate",
+		"who took the loom shuttle",
+		"where they took the shuttle",
+		"at which hour they took the shuttle",
+		"who took the hive smoker",
+		"where they took the smoker",
+		"at which hour they took the smoker",
+		"who took the glass pontil",
+		"where they took the pontil",
+		"at which hour they took the pontil",
+		"who took the press proof",
+		"where they took the proof",
+		"at which hour they took the proof",
+		"who set the assay cup",
+		"where they set the cup",
+		"at which hour they set the cup",
+		"who chalked the kiln mark",
+		"where they chalked the mark",
+		"at which hour they chalked the mark",
+		"who entered the tide ledger",
+		"where they entered the ledger",
+		"at which hour they entered the ledger",
+		"who stopped the night bell",
+		"where they stopped the bell",
+		"at which hour they stopped the bell",
+		"who scored the salt mark",
+		"where they scored the mark",
+		"at which hour they scored the mark",
+		"who trimmed the wick",
+		"where they trimmed the wick",
+		"at which hour they trimmed the wick",
+		"who annealed the gather",
+		"where they annealed the gather",
+		"at which hour they annealed the gather",
+		"who grafted the scion",
+		"where they grafted the scion",
+		"at which hour they grafted the scion",
+		"who dipped the skein",
+		"where they dipped the skein",
+		"at which hour they dipped the skein",
+		"who tarred the rope",
+		"where they tarred the rope",
+		"at which hour they tarred the rope",
+		"who pressed the cork",
+		"where they pressed the cork",
+		"at which hour they pressed the cork",
+		"who mended the net",
+		"where they mended the net",
+		"at which hour they mended the net",
+		"who drove the hoop",
+		"where they drove the hoop",
+		"at which hour they drove the hoop",
+		"who folded the linen",
+		"where they folded the linen",
+		"at which hour they folded the linen",
+		"who cut the dovetail",
+		"where they cut the dovetail",
+		"at which hour they cut the dovetail",
+		"who cut the mortise",
+		"where they cut the mortise",
+		"at which hour they cut the mortise",
+		"who cut the rebate",
+		"where they cut the rebate",
+		"at which hour they cut the rebate",
+		"who cut the housing",
+		"where they cut the housing",
+		"at which hour they cut the housing",
+		"who cut the tenon",
+		"where they cut the tenon",
+		"at which hour they cut the tenon",
+		"who cut the bridle",
+		"where they cut the bridle",
+		"at which hour they cut the bridle",
+		"who cut the dado",
+		"where they cut the dado",
+		"at which hour they cut the dado",
+		"who cut the spline",
+		"where they cut the spline",
+		"at which hour they cut the spline",
+		"who cut the mitre",
+		"where they cut the mitre",
+		"at which hour they cut the mitre",
+		"who cut the lap",
+		"where they cut the lap",
+		"at which hour they cut the lap",
+		"who cut the scarf",
+		"where they cut the scarf",
+		"at which hour they cut the scarf",
+		"who cut the finger",
+		"where they cut the finger",
+		"at which hour they cut the finger",
+		"who cut the haunch",
+		"where they cut the haunch",
+		"at which hour they cut the haunch",
+		"who cut the dowel",
+		"where they cut the dowel",
+		"at which hour they cut the dowel",
+		"who cut the tongue",
+		"where they cut the tongue",
+		"at which hour they cut the tongue",
+		"who scratched the quirk",
+		"where they scratched the quirk",
+		"at which hour they scratched the quirk",
+		"who cut the chamfer",
+		"where they cut the chamfer",
+		"at which hour they cut the chamfer",
+		"who cut the scotia",
+		"where they cut the scotia",
+		"at which hour they cut the scotia",
+		"who cut the trochilus",
+		"where they cut the trochilus",
+		"at which hour they cut the trochilus",
+		"who cut the talon",
+		"where they cut the talon",
+		"at which hour they cut the talon",
+		"who cut the bellcast",
+		"where they cut the bellcast",
+		"at which hour they cut the bellcast",
+		"who cut the metope",
+		"where they cut the metope",
+		"at which hour they cut the metope",
+		"who cut the triglyph",
+		"where they cut the triglyph",
+		"at which hour they cut the triglyph",
+		"who cut the regula",
+		"where they cut the regula",
+		"at which hour they cut the regula",
+		"who cut the bowtell",
+		"where they cut the bowtell",
+		"at which hour they cut the bowtell",
+		"who cut the cable",
+		"where they cut the cable",
+		"at which hour they cut the cable",
+		"who cut the chevron",
+		"where they cut the chevron",
+		"at which hour they cut the chevron",
+		"who cut the volute",
+		"where they cut the volute",
+		"at which hour they cut the volute",
+		"who cut the helix",
+		"where they cut the helix",
+		"at which hour they cut the helix",
+		"who cut the guilloche",
+		"where they cut the guilloche",
+		"at which hour they cut the guilloche",
+		"who cut the fret",
+		"where they cut the fret",
+		"at which hour they cut the fret",
+		"who cut the meander",
+		"where they cut the meander",
+		"at which hour they cut the meander",
+		"who cut the interlace",
+		"where they cut the interlace",
+		"at which hour they cut the interlace",
+		"who cut the diaper",
+		"where they cut the diaper",
+		"at which hour they cut the diaper",
+		"who cut the knotwork",
+		"where they cut the knotwork",
+		"at which hour they cut the knotwork",
+		"who cut the strapwork",
+		"where they cut the strapwork",
+		"at which hour they cut the strapwork",
+		"who cut the basketwork",
+		"where they cut the basketwork",
+		"at which hour they cut the basketwork",
+		"who cut the pelta",
+		"where they cut the pelta",
+		"at which hour they cut the pelta",
+		"who cut the rinceau",
+		"where they cut the rinceau",
+		"at which hour they cut the rinceau",
+		"who cut the palmette",
+		"where they cut the palmette",
+		"at which hour they cut the palmette",
+		"who cut the patera",
+		"where they cut the patera",
+		"at which hour they cut the patera",
+		"who cut the rosette",
+		"where they cut the rosette",
+		"at which hour they cut the rosette",
+		"who cut the roundel",
+		"where they cut the roundel",
+		"at which hour they cut the roundel",
+		"who cut the boss",
+		"where they cut the boss",
+		"at which hour they cut the boss",
+		"who cut the medallion",
+		"where they cut the medallion",
+		"at which hour they cut the medallion",
+		"who cut the cartouche",
+		"where they cut the cartouche",
+		"at which hour they cut the cartouche",
+		"who cut the quatrefoil",
+		"where they cut the quatrefoil",
+		"at which hour they cut the quatrefoil",
+		"who cut the cinquefoil",
+		"where they cut the cinquefoil",
+		"at which hour they cut the cinquefoil",
+		"who cut the sexfoil",
+		"where they cut the sexfoil",
+		"at which hour they cut the sexfoil",
+		"who cut the heptfoil",
+		"where they cut the heptfoil",
+		"at which hour they cut the heptfoil",
+		"who cut the octofoil",
+		"where they cut the octofoil",
+		"at which hour they cut the octofoil",
+		"who cut the multifoil",
+		"where they cut the multifoil",
+		"at which hour they cut the multifoil",
+		"who cut the polyfoil",
+		"where they cut the polyfoil",
+		"at which hour they cut the polyfoil",
+		"who cut the nonfoil",
+		"where they cut the nonfoil",
+		"at which hour they cut the nonfoil",
+		"who cut the unifoil",
+		"where they cut the unifoil",
+		"at which hour they cut the unifoil",
+		"who cut the foilwork",
+		"where they cut the foilwork",
+		"at which hour they cut the foilwork",
+		"who cut the foilage",
+		"where they cut the foilage",
+		"at which hour they cut the foilage",
+		"who cut the mouchette",
+		"where they cut the mouchette",
+		"at which hour they cut the mouchette",
+		"who cut the soufflet",
+		"where they cut the soufflet",
+		"at which hour they cut the soufflet",
+		"who cut the dagger",
+		"where they cut the dagger",
+		"at which hour they cut the dagger",
+		"who cut the vesica",
+		"where they cut the vesica",
+		"at which hour they cut the vesica",
+		"who cut the ogive",
+		"where they cut the ogive",
+		"at which hour they cut the ogive",
+		"who cut the mandorla",
+		"where they cut the mandorla",
+		"at which hour they cut the mandorla",
+		"who cut the oculus",
+		"where they cut the oculus",
+		"at which hour they cut the oculus",
+		"who cut the lancet",
+		"where they cut the lancet",
+		"at which hour they cut the lancet",
+		"who cut the rosewindow",
+		"where they cut the rosewindow",
+		"at which hour they cut the rosewindow",
+		"who cut the ballflower",
+		"where they cut the ballflower",
+		"at which hour they cut the ballflower",
+		"who cut the nailhead",
+		"where they cut the nailhead",
+		"at which hour they cut the nailhead",
+		"who cut the pellet",
+		"where they cut the pellet",
+		"at which hour they cut the pellet",
+		"who cut the zigzag",
+		"where they cut the zigzag",
+		"at which hour they cut the zigzag",
+		"who cut the star",
+		"where they cut the star",
+		"at which hour they cut the star",
+		"who cut the saltire",
+		"where they cut the saltire",
+		"at which hour they cut the saltire",
+		"who cut the fleuron",
+		"where they cut the fleuron",
+		"at which hour they cut the fleuron",
+		"who cut the crocket",
+		"where they cut the crocket",
+		"at which hour they cut the crocket",
+		"who cut the finial",
+		"where they cut the finial",
+		"at which hour they cut the finial",
+		"who cut the gargoyle",
+		"where they cut the gargoyle",
+		"at which hour they cut the gargoyle",
+		"who cut the grotesque",
+		"where they cut the grotesque",
+		"at which hour they cut the grotesque",
+		"who cut the telamon",
+		"where they cut the telamon",
+		"at which hour they cut the telamon",
+		"who cut the bucranium",
+		"where they cut the bucranium",
+		"at which hour they cut the bucranium",
+		"who cut the aegicrane",
+		"where they cut the aegicrane",
+		"at which hour they cut the aegicrane",
+		"who cut the putto",
+		"where they cut the putto",
+		"at which hour they cut the putto",
+		"who cut the atlantes",
+		"where they cut the atlantes",
+		"at which hour they cut the atlantes",
+		"who cut the caryatid",
+		"where they cut the caryatid",
+		"at which hour they cut the caryatid",
+		"who cut the herm",
+		"where they cut the herm",
+		"at which hour they cut the herm",
+		"who cut the atlas",
+		"where they cut the atlas",
+		"at which hour they cut the atlas",
+		"who cut the canephora",
+		"where they cut the canephora",
+		"at which hour they cut the canephora",
+		"who cut the atlantid",
+		"where they cut the atlantid",
+		"at which hour they cut the atlantid",
+		"who cut the stylite",
+		"where they cut the stylite",
+		"at which hour they cut the stylite",
+		"who cut the acroterium",
+		"where they cut the acroterium",
+		"at which hour they cut the acroterium",
+		"who cut the xoanon",
+		"where they cut the xoanon",
+		"at which hour they cut the xoanon",
+		"who cut the colossus",
+		"where they cut the colossus",
+		"at which hour they cut the colossus",
+		"who cut the stele",
+		"where they cut the stele",
+		"at which hour they cut the stele",
+		"who cut the cippus",
+		"where they cut the cippus",
+		"at which hour they cut the cippus",
+		"who cut the sphinx",
+		"where they cut the sphinx",
+		"at which hour they cut the sphinx",
+		"who cut the agalma",
+		"where they cut the agalma",
+		"at which hour they cut the agalma",
+		"who cut the eidolon",
+		"where they cut the eidolon",
+		"at which hour they cut the eidolon",
+		"who cut the simulacrum",
+		"where they cut the simulacrum",
+		"at which hour they cut the simulacrum",
+		"who cut the naiskos",
+		"where they cut the naiskos",
+		"at which hour they cut the naiskos",
+		"who cut the bretas",
+		"where they cut the bretas",
+		"at which hour they cut the bretas",
+		"who cut the acrolith",
+		"where they cut the acrolith",
+		"at which hour they cut the acrolith",
+		"who cut the sphyrelaton",
+		"where they cut the sphyrelaton",
+		"at which hour they cut the sphyrelaton",
+		"who cut the kolossos",
+		"where they cut the kolossos",
+		"at which hour they cut the kolossos",
+		"who cut the sanis",
+		"where they cut the sanis",
+		"at which hour they cut the sanis",
+		"who cut the hedos",
+		"where they cut the hedos",
+		"at which hour they cut the hedos",
+		"who cut the eikon",
+		"where they cut the eikon",
+		"at which hour they cut the eikon",
+		"who cut the cultus",
+		"where they cut the cultus",
+		"at which hour they cut the cultus",
+		"who cut the fetish",
+		"where they cut the fetish",
+		"at which hour they cut the fetish",
+		"who cut the totem",
+		"where they cut the totem",
+		"at which hour they cut the totem",
+		"who cut the signum",
+		"where they cut the signum",
+		"at which hour they cut the signum",
+		"who cut the imago",
+		"where they cut the imago",
+		"at which hour they cut the imago",
+		"who cut the effigies",
+		"where they cut the effigies",
+		"at which hour they cut the effigies",
+		"who cut the statua",
+		"where they cut the statua",
+		"at which hour they cut the statua",
+		"who cut the figura",
+		"where they cut the figura",
+		"at which hour they cut the figura",
+		"who cut the idolum",
+		"where they cut the idolum",
+		"at which hour they cut the idolum",
+		"who cut the numen",
+		"where they cut the numen",
+		"at which hour they cut the numen",
+		"who cut the hieron",
+		"where they cut the hieron",
+		"at which hour they cut the hieron",
+		"who cut the bomos",
+		"where they cut the bomos",
+		"at which hour they cut the bomos",
+		"who cut the naos",
+		"where they cut the naos",
+		"at which hour they cut the naos",
+		"who cut the larva",
+		"where they cut the larva",
+		"at which hour they cut the larva",
+		"who cut the simulacra",
+		"where they cut the simulacra",
+		"at which hour they cut the simulacra",
+		"who cut the typus",
+		"where they cut the typus",
+		"at which hour they cut the typus",
+		"who cut the species",
+		"where they cut the species",
+		"at which hour they cut the species",
+		"who cut the xoana",
+		"where they cut the xoana",
+		"at which hour they cut the xoana",
+		"who cut the korai",
+		"where they cut the korai",
+		"at which hour they cut the korai",
+		"who cut the baetylus",
+		"where they cut the baetylus",
+		"at which hour they cut the baetylus",
+		"who cut the massebah",
+		"where they cut the massebah",
+		"at which hour they cut the massebah",
+		"who cut the menhir",
+		"where they cut the menhir",
+		"at which hour they cut the menhir",
+		"who cut the dolmen",
+		"where they cut the dolmen",
+		"at which hour they cut the dolmen",
+		"who cut the cromlech",
+		"where they cut the cromlech",
+		"at which hour they cut the cromlech",
+		"who cut the tumulus",
+		"where they cut the tumulus",
+		"at which hour they cut the tumulus",
+	]
+
+	var cases := [
+		{"theory": {"who": "", "place": "catacomb", "hour": "783"}, "present": ["who cut the barrow"], "absent": ["where they cut the barrow", "at which hour they cut the barrow"]},
+		{"theory": {"who": "Egbryht", "place": "", "hour": "783"}, "present": ["where they cut the barrow"], "absent": ["who cut the barrow", "at which hour they cut the barrow"]},
+		{"theory": {"who": "Egbryht", "place": "catacomb", "hour": ""}, "present": ["at which hour they cut the barrow"], "absent": ["who cut the barrow", "where they cut the barrow"]},
+		{"theory": {"who": "", "place": "", "hour": ""}, "present": ["who cut the barrow", "where they cut the barrow", "at which hour they cut the barrow"], "absent": []},
+		{"theory": {}, "present": ["who cut the barrow", "where they cut the barrow", "at which hour they cut the barrow"], "absent": []},
+		{"theory": {"who": "Egelwin", "place": "", "hour": "785"}, "present": ["where they cut the barrow"], "absent": ["who cut the barrow", "at which hour they cut the barrow"]},
+	]
+	for case_row in cases:
+		var result: Dictionary = Verdict.submit(case_row["theory"], Barrow)
+		var message := str(result["message"])
+		_expect(result["status"] == "incomplete", "barrow incomplete status was %s (%s)" % [result["status"], message])
+		_expect(result["status"] != "rejected", "barrow incomplete was called rejected")
+		_expect(message.to_lower().find("wrong") == -1, "barrow incomplete message says wrong: %s" % message)
+		_expect(message.to_lower().find("conflict") == -1, "barrow incomplete message talks about a conflict: %s" % message)
+		_expect(_cited_ids(message).is_empty(), "barrow incomplete message cites exhibits: %s" % message)
+		for phrase in case_row["present"]:
+			_expect(message.find(phrase) >= 0, "barrow missing slot not named (%s) in: %s" % [phrase, message])
+		for phrase in case_row["absent"]:
+			_expect(message.find(phrase) == -1, "barrow named a filled slot (%s) in: %s" % [phrase, message])
+		for phrase in other_slots:
+			_expect(message.find(phrase) == -1, "barrow incomplete used another file's slot (%s) in: %s" % [phrase, message])
+	print("barrow incomplete submissions refused with the missing slot")
 func _test_basketwork_file_shape() -> void:
 	_expect(Basketwork.EXHIBITS.size() == 9, "basketwork exhibit count is %d" % Basketwork.EXHIBITS.size())
 	_expect(Basketwork.PEOPLE.size() == 3, "basketwork cast should be three people")
@@ -222961,7 +223861,1852 @@ func _test_solutions_differ() -> void:
 	_expect(not Tumulus.HOURS.has("774"), "tumulus hours must not take 774")
 	_expect(not Tumulus.HOURS.has("775"), "tumulus hours must not take 775")
 	_expect(not Tumulus.HOURS.has("205"), "tumulus hours must not take 205")
-	_expect(titles == ["The spare key", "The rehearsal score", "The gilt stamp", "The ferry bell", "The weather slate", "The loom shuttle", "The hive smoker", "The glass pontil", "The press proof", "The assay cup", "The kiln chalk", "The tide ledger", "The night bell", "The salt mark", "The wick trim", "The glass anneal", "The orchard graft", "The dye vat", "The tar kettle", "The cork press", "The net loft", "The cask hoop", "The linen fold", "The dovetail", "The mortise", "The rebate", "The housing", "The tenon", "The bridle", "The dado", "The spline", "The mitre", "The lap", "The scarf", "The finger", "The haunch", "The dowel", "The tongue", "The quirk", "The chamfer", "The scotia", "The cyma", "The cavetto", "The reed", "The annulet", "The hood", "The listel", "The abacus", "The girdle", "The reglet", "The gutta", "The mutule", "The modillion", "The taenia", "The apophyge", "The trochilus", "The talon", "The bellcast", "The metope", "The triglyph", "The regula", "The bowtell", "The cable", "The chevron", "The volute", "The helix", "The guilloche", "The fret", "The meander", "The interlace", "The diaper", "The knotwork", "The strapwork", "The basketwork", "The pelta", "The rinceau", "The palmette", "The patera", "The rosette", "The roundel", "The boss", "The medallion", "The cartouche", "The quatrefoil", "The cinquefoil", "The sexfoil", "The heptfoil", "The octofoil", "The multifoil", "The polyfoil", "The nonfoil", "The unifoil", "The foilwork", "The foilage", "The mouchette", "The soufflet", "The dagger", "The vesica", "The ogive", "The mandorla", "The oculus", "The lancet", "The rosewindow", "The ballflower", "The nailhead", "The pellet", "The zigzag", "The star", "The saltire", "The fleuron", "The crocket", "The finial", "The gargoyle", "The grotesque", "The telamon", "The bucranium", "The aegicrane", "The putto", "The atlantes", "The caryatid", "The herm", "The atlas", "The canephora", "The atlantid", "The stylite", "The acroterium", "The xoanon", "The colossus", "The stele", "The cippus", "The sphinx", "The agalma", "The eidolon", "The simulacrum", "The naiskos", "The bretas", "The acrolith", "The sphyrelaton", "The kolossos", "The sanis", "The hedos", "The eikon", "The cultus", "The fetish", "The totem", "The signum", "The imago", "The effigies", "The statua", "The figura", "The idolum", "The numen", "The hieron", "The bomos", "The naos", "The larva", "The simulacra", "The typus", "The species", "The xoana", "The korai", "The baetylus", "The massebah", "The menhir", "The dolmen", "The cromlech", "The tumulus"], "case list is %s" % str(titles))
+	_expect(BARROW_TRUE["who"] == "Egbryht", "barrow taker")
+	_expect(BARROW_TRUE["place"] == "catacomb", "barrow room")
+	_expect(BARROW_TRUE["hour"] == "783", "barrow hour")
+	for forbidden in ["Osred", "Oswulf", "Egbin", "Saewulf", "Ealdwulf", "Ealdfrith", "Sigeberht", "Saebert", "Saeward", "Ceolnoth", "Aethelheard", "Aethelhard", "Wulfred", "Beorhtwulf", "Beorhtsige", "Sigered", "Wigheard", "Wigmund", "Wulfled", "Sigeferth", "Ealdgyth", "Aethelgifu", "Aelfthryth", "Aelfled", "Eadsige", "Leofgifu", "Wulfgifu", "Wiglaf", "Beornwulf", "Burgred", "Coenwulf", "Cynewulf", "Ecgberht", "Wulfhere", "Aethelbald", "Aethelberht", "Egbert", "Offa", "Peada", "Godgifu", "Cnut", "Sweyn", "Aelfgifu", "Aelfhun", "Aelfheah", "Aethelweard", "Aethelwine", "Aethelwulf", "Aethelnoth", "Aethelric", "Fulcher", "Aelfstan", "Aelfweard", "Aelfwine", "Unspac", "Aelfgar", "Aelfnoth", "Stanhard", "Tihel", "Turchetill", "Iudhael", "Judicael", "Malger", "Gerbert", "Girald", "Gunfrid", "Baudri", "Frodo", "Gerald", "Winemar", "Ansfrid", "Ansger", "Rainard", "Sigar", "Theodoric", "Gundulf", "Ingulf", "Lanfranc", "Gerold", "Giffard", "Goisfrid", "Ansgot", "Baldric", "Frawin", "Quentin", "Reynold", "Vincent", "Ingram", "Laurence", "Oliver", "David", "Francis", "Godfrey", "Erinald", "Adam", "Arnold", "Oddo", "Guanel", "Helto", "Ponce", "Walo", "Eudo", "Guibert", "Gunter", "Jordan", "Wihomarc", "Wybert", "Yvon", "Roul", "Wido", "Wiger", "Ranulph", "Roland", "Rolf", "Reinald", "Rabel", "Ralf", "Wimund", "Ailward", "Ailwin", "Thorkell", "Ulric", "Wimarc", "Helgot", "Odard", "Radulf", "Fawkes", "Gamel", "Harding", "Waldin", "Anketil", "Ascelin", "Walchelin", "Harduin", "Humfrey", "Manasser", "Milo", "Rotrou", "Hasculf", "Hervey", "Lancelin", "Amauri", "Ernis", "Rainer", "Serlo", "Wace", "Yves", "Jocelyn", "Lucas", "Payn", "Wymond", "Anschetil", "Engelram", "Joscelin", "Pagan", "Saer", "Silvester", "Warin", "Aubrey", "Waleran", "Brian", "Drew", "Amaury", "Ernald", "Rainald", "Swein", "Bondi", "Alberic", "Durand", "Eustace", "Herbert", "Nigel", "Warner", "Fulbert", "Vitalis", "Aiulf", "Hacon", "Ansculf", "Herluin", "Turold", "Maino", "Toli", "Tovi", "Erneis", "Girold", "Juhel", "Arnulf", "Berenger", "Conan", "Ordgar", "Osferth", "Toki", "Hamo", "Ailred", "Ceolwulf", "Hamelin", "Samson", "Picot", "Ansketil", "Drogo", "Fulk", "Herfast", "Thorold", "Wigod", "Sigeric", "Wulfwig", "Aelfsige", "Gerard", "Hubert", "Oswin", "Thurstan", "Lefric", "Bernard", "Wulfric", "Godric", "Aethelstan", "Alfric", "Osbern", "Turstin", "Uhtred", "Bertram", "Maurice", "Edgar", "Harold", "Morcar", "Wilfrid", "Oswald", "Edwin", "Waltheof", "Gospatric", "Dunstan", "Theobald", "Jocelin", "Reginald", "Muriel", "Scholastica", "Susanna", "Felicia", "Griselda", "Hodierna", "Basilia", "Dionisia", "Johanna", "Elizabeth", "Isolde", "Helewise", "Gillian", "Katherine", "Clarice", "Emelina", "Richenda", "Juliana", "Benedicta", "Hildegard", "Avelina", "Melisende", "Christiana", "Petronilla", "Sybil", "Sibyl", "Idonea", "Piers", "Lettice", "Millicent", "Gervase", "Rohese", "Miles", "Baldwin", "Hawise", "Ranulf", "Humphrey", "Margery", "Osmund", "Nicholas", "Constance", "Peter", "Ralph", "Helen", "Martin", "Beatrice", "Roger", "Gilbert", "Edmund", "Alice", "Cecily", "John", "Joan", "Cecilia", "Margaret", "Philip", "Thomas", "Robert", "Isabel", "Geoffrey", "William", "Adelaide", "Louis", "Henry", "Eleanor", "Richard", "Alfred", "Matilda", "Stephen", "Godwin", "Emma", "Edward", "Aethelred", "Beorhtric", "Raedwald", "Aethelflaed", "Byrhtnoth", "Oswiu", "Aelfwig", "Cynesige", "Wulfthryth", "Siward", "Gytha", "Ealdred", "Hereward", "Godiva", "Leofric", "Osric", "Wulfrun", "Aethelthryth", "Aelfric", "Leofwine", "Eadgyth", "Cuthbert", "Wulfstan", "Frideswide", "Selwyn", "Osbert", "Mildred", "Colin", "Lars", "Ines", "Linnea", "Rune", "Sigrid", "Elsie", "Stig", "Maud", "Hilda", "Astrid", "Einar", "Marta", "Freya", "Signe", "Ingrid", "Tove", "Remy", "Iris", "Otto", "Leif", "Agnes", "Simon", "Felix", "Una", "Hart", "Pearl", "Giles", "Nora", "Ellis", "Hugo", "Nina", "Walter", "Clive", "Edith", "Maude", "Greta", "Nolan", "Celia", "Seth", "Ida", "Vera", "Ruth", "Amos", "Lena", "Willa", "Nils", "Cora", "Merrick", "Enid", "Petra", "Ross", "Pia", "Jude", "Shay", "Dell", "Glen", "Faye", "Kerr", "Brynn", "Lisle", "Mab", "Rhys", "Clem", "Gale", "Boyd", "Hob", "Nairn", "Cole", "Nye", "Yew", "Pry", "Orrin", "Venn", "Haim", "Senn", "Voss", "Cade", "Kern", "Phel", "Tarn", "Quill", "Wend", "Sile", "Jute", "Harl", "Neve", "Luth", "Ewan", "Maren", "Hollin", "Tansy", "Solt", "Quern", "Arlo", "Keel", "Weske", "Doss", "Yarrow", "Peck", "Vetch", "Odell", "Brigg", "Maeve", "Jory", "Perrin", "Hester", "Gwyn", "Idris", "Brea", "Ansel", "Colm", "Rho", "Lumen", "Kit", "Sera", "Pim", "Joss", "Clinden", "Ness", "Edda", "Tess", "Ivo", "Wynn", "Quin", "Mara", "Sable", "Holt", "Lin", "Opal"]:
+		_expect(BARROW_TRUE["who"] != forbidden, "barrow accepted %s" % forbidden)
+	for forbidden_place in ["hypogeum", "glacis", "bo", "columbarium", "talus", "shuriken", "charnel", "hoarding", "kyoketsu", "ossuary", "lowside", "surujin", "cathedra", "lychnoscope", "manriki", "martyrium", "arrowloop", "kusarifundo", "prostas", "battlement", "chigiriki", "pastas", "rampart", "jumonji", "megaron", "alure", "corsesque", "adyton", "loophole", "poleaxe", "opisthodomos", "balistraria", "pollaxe", "lararium", "machicolation", "daneaxe", "vestibulum", "stringcourse", "verutum", "compluvium", "extrados", "framea", "camera", "intrados", "kusarigama", "baptistery", "splay", "rawcon", "skeuophylakion", "reveal", "spetum", "parecclesion", "crenel", "roncone", "katholikon", "merlon", "kontos", "trapeza", "embrasure", "sarissa", "templon", "fenestella", "hasta", "synthronon", "hagioscope", "pilum", "pastophoria", "squint", "scythe", "prothesis", "eaves", "couse", "diaconicon", "verge", "ahlspiess", "maenianum", "barge", "korseke", "coenaculum", "ridge", "sparth", "cenaculum", "sacring", "bardiche", "cenatio", "sanctusbell", "plancon", "diaeta", "matroneum", "goedendag", "gynaeceum", "pediment", "gisarme", "andron", "epistyle", "jedburgh", "oecus", "akroterion", "lochaber", "impluvium", "antefix", "jeddart", "peristylium", "acroterion", "partizan", "xystus", "aetoma", "corseque", "spital", "crowstep", "ranseur", "hospitium", "rhenish", "trident", "latrine", "baldacchino", "spontoon", "bower", "dome", "partisan", "dovecote", "lookout", "halberd", "palaestra", "gazebo", "guisarme", "olearium", "mirador", "fauchard", "unctorium", "exedra", "vouge", "laconicum", "rotunda", "glaive", "sudatorium", "monopteros", "falx", "apodyterium", "tempietto", "shillelagh", "praefurnium", "aedicula", "tetsubo", "pentice", "bellcote", "tekko", "consistory", "tourelle", "nunchaku", "dortoir", "tabernacle", "tanbo", "novices", "aedicule", "hanbo", "calefactorium", "tholos", "kuwa", "dayroom", "lantern", "jutte", "auditory", "louvre", "tonfa", "collatio", "steeple", "sai", "nightstair", "dormer", "katana", "daystair", "gablet", "uchigatana", "reclusory", "lucarne", "kanabo", "portico", "canopy", "bisento", "vestiary", "dossal", "nata", "guesten", "minaret", "nodachi", "fratry", "campanile", "tachi", "hostry", "belvedere", "wakizashi", "checker", "bartizan", "tanto", "farmery", "turret", "kiguchi", "muniment", "cupola", "chona", "parlor", "fleche", "shiage", "dormitory", "aumbry", "nakashi", "warming", "confessio", "tsuki", "atrium", "ciborium", "kigoroshi", "caldarium", "anchorage", "atari", "infirmary", "westwork", "masakari", "almonry", "belfry", "uchigane", "frater", "spire", "keshi", "necessarium", "tester", "kozuchi", "privy", "pyx", "sashigane", "stable", "retable", "sumitsubo", "byre", "lavabo", "kiri", "mews", "misericord", "sori", "armoury", "carrel", "tataki", "linhay", "baldachin", "mukomachi", "granary", "piscina", "kogatana", "laundry", "tympanum", "shakuri", "napery", "stoup", "sakuri", "saucery", "shrine", "kamanza", "spicery", "sanctuary", "kushihiki", "ewery", "reliquary", "mentori", "garderobe", "parclose", "sokomaru", "wardrobe", "garth", "yariganna", "chandlery", "feretory", "genno", "parlour", "chapter", "kanna", "stillroom", "sacristy", "nomi", "dairy", "sacrarium", "kuginuki", "buttery", "parvis", "yokobiki", "larder", "chancel", "anakagi", "scullery", "rood", "uba", "closet", "lectern", "mawashi", "solar", "tribune", "hikitori", "attic", "loggia", "kugihiki", "garret", "oriel", "anahiki", "crypt", "chantry", "maebiki", "slype", "aumbrey", "azebiki", "reredos", "credence", "nokogiri", "pulpitum", "sedilia", "kataba", "chevet", "locutory", "ryoba", "dorter", "galilee", "dozuki", "retrochoir", "refectory", "lozenge", "clerestory", "presbytery", "tinttool", "triforium", "calefactory", "elliptic", "undercroft", "scriptorium", "onglette", "ambulatory", "oratory", "burin", "chapel", "quire", "graver", "cloister", "vestry", "slick", "narthex", "aisle", "broach", "transept", "porch", "reamer", "apse", "perch", "fid", "nave", "settle", "bodkin", "bole", "trestle", "fillister", "socle", "holdfast", "hatchet", "plinth", "trammel", "template", "sycamore", "compass", "trying", "beech", "burnisher", "drawshave", "ogee", "nosing", "rounder", "dentil", "bullnose", "twibil", "bolection", "inshave", "froe", "hollow", "riffler", "scorp", "block", "file", "travisher", "scratch", "snib", "veiner", "knife", "punch", "scribe", "bit", "auger", "brace", "jointer", "smoother", "fore", "pad", "badger", "jack", "drawknife", "spokeshave", "firmer", "plough", "float", "gimlet", "router", "scraper", "adze", "gouge", "rasp", "bevel", "saw", "square", "bead", "plane", "gauge", "mallet", "chisel", "last", "awl", "vise", "stile", "apron", "press", "loft", "bench", "shop", "yard", "cellar", "shed", "rail", "kettle", "walk", "vat", "line", "nursery", "row", "gate", "lehr", "marver", "pot", "gallery", "stair", "pan", "cistern", "rake_bay"]:
+		_expect(BARROW_TRUE["place"] != forbidden_place, "barrow accepted the %s" % forbidden_place)
+	_expect(BARROW_TRUE["place"] != "punch", "barrow accepted the punch")
+	_expect(BARROW_TRUE["place"] != "scribe", "barrow accepted the scribe")
+	_expect(BARROW_TRUE["place"] != "snib", "barrow accepted the snib")
+	_expect(BARROW_TRUE["place"] != "veiner", "barrow accepted the veiner")
+	_expect(BARROW_TRUE["place"] != "file", "barrow accepted the file")
+	_expect(BARROW_TRUE["place"] != "travisher", "barrow accepted the travisher")
+	_expect(BARROW_TRUE["place"] != "block", "barrow accepted the block")
+	_expect(BARROW_TRUE["place"] != "riffler", "barrow accepted the riffler")
+	_expect(BARROW_TRUE["place"] != "scorp", "barrow accepted the scorp")
+	_expect(BARROW_TRUE["place"] != "hollow", "barrow accepted the hollow")
+	_expect(BARROW_TRUE["place"] != "triforium", "barrow accepted the bellcast room")
+	_expect(BARROW_TRUE["place"] != "calefactory", "barrow accepted the bellcast viewpoint")
+	_expect(BARROW_TRUE["place"] != "elliptic", "barrow accepted the bellcast tool")
+	_expect(BARROW_TRUE["place"] != "clerestory", "barrow accepted the metope room")
+	_expect(BARROW_TRUE["place"] != "presbytery", "barrow accepted the metope viewpoint")
+	_expect(BARROW_TRUE["place"] != "tinttool", "barrow accepted the metope tool")
+	_expect(BARROW_TRUE["place"] != "retrochoir", "barrow accepted the triglyph room")
+	_expect(BARROW_TRUE["place"] != "refectory", "barrow accepted the triglyph viewpoint")
+	_expect(BARROW_TRUE["place"] != "lozenge", "barrow accepted the triglyph tool")
+	_expect(BARROW_TRUE["place"] != "dorter", "barrow accepted the regula room")
+	_expect(BARROW_TRUE["place"] != "galilee", "barrow accepted the regula viewpoint")
+	_expect(BARROW_TRUE["place"] != "dozuki", "barrow accepted the regula tool")
+	_expect(BARROW_TRUE["place"] != "chevet", "barrow accepted the bowtell room")
+	_expect(BARROW_TRUE["place"] != "locutory", "barrow accepted the bowtell viewpoint")
+	_expect(BARROW_TRUE["place"] != "ryoba", "barrow accepted the bowtell tool")
+	_expect(BARROW_TRUE["place"] != "pulpitum", "barrow accepted the cable room")
+	_expect(BARROW_TRUE["place"] != "sedilia", "barrow accepted the cable viewpoint")
+	_expect(BARROW_TRUE["place"] != "kataba", "barrow accepted the cable tool")
+	_expect(BARROW_TRUE["place"] != "reredos", "barrow accepted the chevron room")
+	_expect(BARROW_TRUE["place"] != "credence", "barrow accepted the chevron viewpoint")
+	_expect(BARROW_TRUE["place"] != "nokogiri", "barrow accepted the chevron tool")
+	_expect(BARROW_TRUE["place"] != "slype", "barrow accepted the volute room")
+	_expect(BARROW_TRUE["place"] != "aumbrey", "barrow accepted the volute viewpoint")
+	_expect(BARROW_TRUE["place"] != "azebiki", "barrow accepted the volute tool")
+	_expect(BARROW_TRUE["place"] != "crypt", "barrow accepted the helix room")
+	_expect(BARROW_TRUE["place"] != "chantry", "barrow accepted the helix viewpoint")
+	_expect(BARROW_TRUE["place"] != "maebiki", "barrow accepted the helix tool")
+	_expect(BARROW_TRUE["place"] != "garret", "barrow accepted the guilloche room")
+	_expect(BARROW_TRUE["place"] != "oriel", "barrow accepted the guilloche viewpoint")
+	_expect(BARROW_TRUE["place"] != "anahiki", "barrow accepted the guilloche tool")
+	_expect(BARROW_TRUE["place"] != "attic", "barrow accepted the fret room")
+	_expect(BARROW_TRUE["place"] != "loggia", "barrow accepted the fret viewpoint")
+	_expect(BARROW_TRUE["place"] != "kugihiki", "barrow accepted the fret tool")
+	_expect(BARROW_TRUE["place"] != "solar", "barrow accepted the meander room")
+	_expect(BARROW_TRUE["place"] != "tribune", "barrow accepted the meander viewpoint")
+	_expect(BARROW_TRUE["place"] != "hikitori", "barrow accepted the meander tool")
+	_expect(BARROW_TRUE["place"] != "closet", "barrow accepted the interlace room")
+	_expect(BARROW_TRUE["place"] != "lectern", "barrow accepted the interlace viewpoint")
+	_expect(BARROW_TRUE["place"] != "mawashi", "barrow accepted the interlace tool")
+	_expect(BARROW_TRUE["place"] != "scullery", "barrow accepted the diaper room")
+	_expect(BARROW_TRUE["place"] != "rood", "barrow accepted the diaper viewpoint")
+	_expect(BARROW_TRUE["place"] != "uba", "barrow accepted the diaper tool")
+	_expect(BARROW_TRUE["place"] != "larder", "barrow accepted the knotwork room")
+	_expect(BARROW_TRUE["place"] != "chancel", "barrow accepted the knotwork viewpoint")
+	_expect(BARROW_TRUE["place"] != "anakagi", "barrow accepted the knotwork tool")
+	_expect(BARROW_TRUE["place"] != "buttery", "barrow accepted the strapwork room")
+	_expect(BARROW_TRUE["place"] != "parvis", "barrow accepted the strapwork viewpoint")
+	_expect(BARROW_TRUE["place"] != "yokobiki", "barrow accepted the strapwork tool")
+	_expect(BARROW_TRUE["place"] != "dairy", "barrow accepted the basketwork room")
+	_expect(BARROW_TRUE["place"] != "sacrarium", "barrow accepted the basketwork viewpoint")
+	_expect(BARROW_TRUE["place"] != "kuginuki", "barrow accepted the basketwork tool")
+	_expect(BARROW_TRUE["place"] != "stillroom", "barrow accepted the pelta room")
+	_expect(BARROW_TRUE["place"] != "sacristy", "barrow accepted the pelta viewpoint")
+	_expect(BARROW_TRUE["place"] != "nomi", "barrow accepted the pelta tool")
+	_expect(BARROW_TRUE["place"] != "parlour", "barrow accepted the rinceau room")
+	_expect(BARROW_TRUE["place"] != "chapter", "barrow accepted the rinceau viewpoint")
+	_expect(BARROW_TRUE["place"] != "kanna", "barrow accepted the rinceau tool")
+	_expect(BARROW_TRUE["place"] != "chandlery", "barrow accepted the palmette room")
+	_expect(BARROW_TRUE["place"] != "feretory", "barrow accepted the palmette viewpoint")
+	_expect(BARROW_TRUE["place"] != "genno", "barrow accepted the palmette tool")
+	_expect(BARROW_TRUE["place"] != "wardrobe", "barrow accepted the patera room")
+	_expect(BARROW_TRUE["place"] != "garth", "barrow accepted the patera viewpoint")
+	_expect(BARROW_TRUE["place"] != "yariganna", "barrow accepted the patera tool")
+	_expect(BARROW_TRUE["place"] != "garderobe", "barrow accepted the rosette room")
+	_expect(BARROW_TRUE["place"] != "parclose", "barrow accepted the rosette viewpoint")
+	_expect(BARROW_TRUE["place"] != "sokomaru", "barrow accepted the rosette tool")
+	_expect(BARROW_TRUE["place"] != "ewery", "barrow accepted the roundel room")
+	_expect(BARROW_TRUE["place"] != "reliquary", "barrow accepted the roundel viewpoint")
+	_expect(BARROW_TRUE["place"] != "mentori", "barrow accepted the roundel tool")
+	_expect(BARROW_TRUE["place"] != "spicery", "barrow accepted the boss room")
+	_expect(BARROW_TRUE["place"] != "sanctuary", "barrow accepted the boss viewpoint")
+	_expect(BARROW_TRUE["place"] != "kushihiki", "barrow accepted the boss tool")
+	_expect(BARROW_TRUE["place"] != "saucery", "barrow accepted the medallion room")
+	_expect(BARROW_TRUE["place"] != "shrine", "barrow accepted the medallion viewpoint")
+	_expect(BARROW_TRUE["place"] != "kamanza", "barrow accepted the medallion tool")
+	_expect(BARROW_TRUE["place"] != "napery", "barrow accepted the cartouche room")
+	_expect(BARROW_TRUE["place"] != "stoup", "barrow accepted the cartouche viewpoint")
+	_expect(BARROW_TRUE["place"] != "sakuri", "barrow accepted the cartouche tool")
+	_expect(BARROW_TRUE["place"] != "laundry", "barrow accepted the quatrefoil room")
+	_expect(BARROW_TRUE["place"] != "tympanum", "barrow accepted the quatrefoil viewpoint")
+	_expect(BARROW_TRUE["place"] != "shakuri", "barrow accepted the quatrefoil tool")
+	_expect(BARROW_TRUE["place"] != "granary", "barrow accepted the cinquefoil room")
+	_expect(BARROW_TRUE["place"] != "piscina", "barrow accepted the cinquefoil viewpoint")
+	_expect(BARROW_TRUE["place"] != "kogatana", "barrow accepted the cinquefoil tool")
+	_expect(BARROW_TRUE["place"] != "linhay", "barrow accepted the sexfoil room")
+	_expect(BARROW_TRUE["place"] != "baldachin", "barrow accepted the sexfoil viewpoint")
+	_expect(BARROW_TRUE["place"] != "mukomachi", "barrow accepted the sexfoil tool")
+	_expect(BARROW_TRUE["place"] != "armoury", "barrow accepted the heptfoil room")
+	_expect(BARROW_TRUE["place"] != "carrel", "barrow accepted the heptfoil viewpoint")
+	_expect(BARROW_TRUE["place"] != "tataki", "barrow accepted the heptfoil tool")
+	_expect(BARROW_TRUE["place"] != "mews", "barrow accepted the octofoil room")
+	_expect(BARROW_TRUE["place"] != "misericord", "barrow accepted the octofoil viewpoint")
+	_expect(BARROW_TRUE["place"] != "sori", "barrow accepted the octofoil tool")
+	_expect(BARROW_TRUE["place"] != "byre", "barrow accepted the multifoil room")
+	_expect(BARROW_TRUE["place"] != "lavabo", "barrow accepted the multifoil viewpoint")
+	_expect(BARROW_TRUE["place"] != "kiri", "barrow accepted the multifoil tool")
+	_expect(BARROW_TRUE["place"] != "stable", "barrow accepted the polyfoil room")
+	_expect(BARROW_TRUE["place"] != "retable", "barrow accepted the polyfoil viewpoint")
+	_expect(BARROW_TRUE["place"] != "sumitsubo", "barrow accepted the polyfoil tool")
+	_expect(BARROW_TRUE["place"] != "privy", "barrow accepted the nonfoil room")
+	_expect(BARROW_TRUE["place"] != "pyx", "barrow accepted the nonfoil viewpoint")
+	_expect(BARROW_TRUE["place"] != "sashigane", "barrow accepted the nonfoil tool")
+	_expect(BARROW_TRUE["place"] != "necessarium", "barrow accepted the unifoil room")
+	_expect(BARROW_TRUE["place"] != "tester", "barrow accepted the unifoil viewpoint")
+	_expect(BARROW_TRUE["place"] != "kozuchi", "barrow accepted the unifoil tool")
+	_expect(BARROW_TRUE["place"] != "frater", "barrow accepted the foilwork room")
+	_expect(BARROW_TRUE["place"] != "spire", "barrow accepted the foilwork viewpoint")
+	_expect(BARROW_TRUE["place"] != "keshi", "barrow accepted the foilwork tool")
+	_expect(BARROW_TRUE["place"] != "almonry", "barrow accepted the foilage room")
+	_expect(BARROW_TRUE["place"] != "belfry", "barrow accepted the foilage viewpoint")
+	_expect(BARROW_TRUE["place"] != "uchigane", "barrow accepted the foilage tool")
+	_expect(BARROW_TRUE["place"] != "infirmary", "barrow accepted the mouchette room")
+	_expect(BARROW_TRUE["place"] != "westwork", "barrow accepted the mouchette viewpoint")
+	_expect(BARROW_TRUE["place"] != "masakari", "barrow accepted the mouchette tool")
+	_expect(BARROW_TRUE["place"] != "caldarium", "barrow accepted the soufflet room")
+	_expect(BARROW_TRUE["place"] != "anchorage", "barrow accepted the soufflet viewpoint")
+	_expect(BARROW_TRUE["place"] != "atari", "barrow accepted the soufflet tool")
+	_expect(BARROW_TRUE["place"] != "atrium", "barrow accepted the dagger room")
+	_expect(BARROW_TRUE["place"] != "ciborium", "barrow accepted the dagger viewpoint")
+	_expect(BARROW_TRUE["place"] != "kigoroshi", "barrow accepted the dagger tool")
+	_expect(BARROW_TRUE["place"] != "warming", "barrow accepted the vesica room")
+	_expect(BARROW_TRUE["place"] != "confessio", "barrow accepted the vesica viewpoint")
+	_expect(BARROW_TRUE["place"] != "tsuki", "barrow accepted the vesica tool")
+	_expect(BARROW_TRUE["place"] != "dormitory", "barrow accepted the ogive room")
+	_expect(BARROW_TRUE["place"] != "aumbry", "barrow accepted the ogive viewpoint")
+	_expect(BARROW_TRUE["place"] != "nakashi", "barrow accepted the ogive tool")
+	_expect(BARROW_TRUE["place"] != "parlor", "barrow accepted the mandorla room")
+	_expect(BARROW_TRUE["place"] != "fleche", "barrow accepted the mandorla viewpoint")
+	_expect(BARROW_TRUE["place"] != "shiage", "barrow accepted the mandorla tool")
+	_expect(BARROW_TRUE["place"] != "muniment", "barrow accepted the oculus room")
+	_expect(BARROW_TRUE["place"] != "cupola", "barrow accepted the oculus viewpoint")
+	_expect(BARROW_TRUE["place"] != "chona", "barrow accepted the oculus tool")
+	_expect(BARROW_TRUE["place"] != "farmery", "barrow accepted the lancet room")
+	_expect(BARROW_TRUE["place"] != "turret", "barrow accepted the lancet viewpoint")
+	_expect(BARROW_TRUE["place"] != "kiguchi", "barrow accepted the lancet tool")
+	_expect(BARROW_TRUE["place"] != "checker", "barrow accepted the rosewindow room")
+	_expect(BARROW_TRUE["place"] != "bartizan", "barrow accepted the rosewindow viewpoint")
+	_expect(BARROW_TRUE["place"] != "tanto", "barrow accepted the rosewindow tool")
+	_expect(BARROW_TRUE["place"] != "hostry", "barrow accepted the ballflower room")
+	_expect(BARROW_TRUE["place"] != "belvedere", "barrow accepted the ballflower viewpoint")
+	_expect(BARROW_TRUE["place"] != "wakizashi", "barrow accepted the ballflower tool")
+	_expect(BARROW_TRUE["place"] != "fratry", "barrow accepted the nailhead room")
+	_expect(BARROW_TRUE["place"] != "campanile", "barrow accepted the nailhead viewpoint")
+	_expect(BARROW_TRUE["place"] != "tachi", "barrow accepted the nailhead tool")
+	_expect(BARROW_TRUE["place"] != "guesten", "barrow accepted the pellet room")
+	_expect(BARROW_TRUE["place"] != "minaret", "barrow accepted the pellet viewpoint")
+	_expect(BARROW_TRUE["place"] != "nodachi", "barrow accepted the pellet tool")
+	_expect(BARROW_TRUE["place"] != "vestiary", "barrow accepted the zigzag room")
+	_expect(BARROW_TRUE["place"] != "dossal", "barrow accepted the zigzag viewpoint")
+	_expect(BARROW_TRUE["place"] != "nata", "barrow accepted the zigzag tool")
+	_expect(BARROW_TRUE["place"] != "portico", "barrow accepted the star room")
+	_expect(BARROW_TRUE["place"] != "canopy", "barrow accepted the star viewpoint")
+	_expect(BARROW_TRUE["place"] != "bisento", "barrow accepted the star tool")
+	_expect(BARROW_TRUE["place"] != "reclusory", "barrow accepted the saltire room")
+	_expect(BARROW_TRUE["place"] != "lucarne", "barrow accepted the saltire viewpoint")
+	_expect(BARROW_TRUE["place"] != "kanabo", "barrow accepted the saltire tool")
+	_expect(BARROW_TRUE["place"] != "daystair", "barrow accepted the fleuron room")
+	_expect(BARROW_TRUE["place"] != "gablet", "barrow accepted the fleuron viewpoint")
+	_expect(BARROW_TRUE["place"] != "uchigatana", "barrow accepted the fleuron tool")
+	_expect(BARROW_TRUE["place"] != "nightstair", "barrow accepted the crocket room")
+	_expect(BARROW_TRUE["place"] != "dormer", "barrow accepted the crocket viewpoint")
+	_expect(BARROW_TRUE["place"] != "katana", "barrow accepted the crocket tool")
+	_expect(BARROW_TRUE["place"] != "collatio", "barrow accepted the finial room")
+	_expect(BARROW_TRUE["place"] != "steeple", "barrow accepted the finial viewpoint")
+	_expect(BARROW_TRUE["place"] != "sai", "barrow accepted the finial tool")
+	_expect(BARROW_TRUE["place"] != "auditory", "barrow accepted the gargoyle room")
+	_expect(BARROW_TRUE["place"] != "louvre", "barrow accepted the gargoyle viewpoint")
+	_expect(BARROW_TRUE["place"] != "tonfa", "barrow accepted the gargoyle tool")
+	_expect(BARROW_TRUE["place"] != "dayroom", "barrow accepted the grotesque room")
+	_expect(BARROW_TRUE["place"] != "lantern", "barrow accepted the grotesque viewpoint")
+	_expect(BARROW_TRUE["place"] != "jutte", "barrow accepted the grotesque tool")
+	_expect(BARROW_TRUE["place"] != "calefactorium", "barrow accepted the telamon room")
+	_expect(BARROW_TRUE["place"] != "tholos", "barrow accepted the telamon viewpoint")
+	_expect(BARROW_TRUE["place"] != "kuwa", "barrow accepted the telamon tool")
+	_expect(BARROW_TRUE["place"] != "novices", "barrow accepted the bucranium room")
+	_expect(BARROW_TRUE["place"] != "aedicule", "barrow accepted the bucranium viewpoint")
+	_expect(BARROW_TRUE["place"] != "hanbo", "barrow accepted the bucranium tool")
+	_expect(BARROW_TRUE["place"] != "dortoir", "barrow accepted the aegicrane room")
+	_expect(BARROW_TRUE["place"] != "tabernacle", "barrow accepted the aegicrane viewpoint")
+	_expect(BARROW_TRUE["place"] != "tanbo", "barrow accepted the aegicrane tool")
+	_expect(BARROW_TRUE["place"] != "consistory", "barrow accepted the putto room")
+	_expect(BARROW_TRUE["place"] != "tourelle", "barrow accepted the putto viewpoint")
+	_expect(BARROW_TRUE["place"] != "nunchaku", "barrow accepted the putto tool")
+	_expect(BARROW_TRUE["place"] != "pentice", "barrow accepted the atlantes room")
+	_expect(BARROW_TRUE["place"] != "bellcote", "barrow accepted the atlantes viewpoint")
+	_expect(BARROW_TRUE["place"] != "tekko", "barrow accepted the atlantes tool")
+	_expect(BARROW_TRUE["place"] != "praefurnium", "barrow accepted the caryatid room")
+	_expect(BARROW_TRUE["place"] != "aedicula", "barrow accepted the caryatid viewpoint")
+	_expect(BARROW_TRUE["place"] != "tetsubo", "barrow accepted the caryatid tool")
+	_expect(BARROW_TRUE["place"] != "apodyterium", "barrow accepted the herm room")
+	_expect(BARROW_TRUE["place"] != "tempietto", "barrow accepted the herm viewpoint")
+	_expect(BARROW_TRUE["place"] != "shillelagh", "barrow accepted the herm tool")
+	_expect(BARROW_TRUE["place"] != "sudatorium", "barrow accepted the atlas room")
+	_expect(BARROW_TRUE["place"] != "monopteros", "barrow accepted the atlas viewpoint")
+	_expect(BARROW_TRUE["place"] != "falx", "barrow accepted the atlas tool")
+	_expect(BARROW_TRUE["place"] != "laconicum", "barrow accepted the canephora room")
+	_expect(BARROW_TRUE["place"] != "rotunda", "barrow accepted the canephora viewpoint")
+	_expect(BARROW_TRUE["place"] != "glaive", "barrow accepted the canephora tool")
+	_expect(BARROW_TRUE["place"] != "unctorium", "barrow accepted the atlantid room")
+	_expect(BARROW_TRUE["place"] != "exedra", "barrow accepted the atlantid viewpoint")
+	_expect(BARROW_TRUE["place"] != "vouge", "barrow accepted the atlantid tool")
+	_expect(BARROW_TRUE["place"] != "olearium", "barrow accepted the stylite room")
+	_expect(BARROW_TRUE["place"] != "mirador", "barrow accepted the stylite viewpoint")
+	_expect(BARROW_TRUE["place"] != "fauchard", "barrow accepted the stylite tool")
+	_expect(BARROW_TRUE["place"] != "palaestra", "barrow accepted the acroterium room")
+	_expect(BARROW_TRUE["place"] != "gazebo", "barrow accepted the acroterium viewpoint")
+	_expect(BARROW_TRUE["place"] != "guisarme", "barrow accepted the acroterium tool")
+	_expect(BARROW_TRUE["place"] != "dovecote", "barrow accepted the xoanon room")
+	_expect(BARROW_TRUE["place"] != "lookout", "barrow accepted the xoanon viewpoint")
+	_expect(BARROW_TRUE["place"] != "halberd", "barrow accepted the xoanon tool")
+	_expect(BARROW_TRUE["place"] != "bower", "barrow accepted the colossus room")
+	_expect(BARROW_TRUE["place"] != "dome", "barrow accepted the colossus viewpoint")
+	_expect(BARROW_TRUE["place"] != "partisan", "barrow accepted the colossus tool")
+	_expect(BARROW_TRUE["place"] != "latrine", "barrow accepted the stele room")
+	_expect(BARROW_TRUE["place"] != "baldacchino", "barrow accepted the stele viewpoint")
+	_expect(BARROW_TRUE["place"] != "spontoon", "barrow accepted the stele tool")
+	_expect(BARROW_TRUE["place"] != "hospitium", "barrow accepted the cippus room")
+	_expect(BARROW_TRUE["place"] != "rhenish", "barrow accepted the cippus viewpoint")
+	_expect(BARROW_TRUE["place"] != "trident", "barrow accepted the cippus tool")
+	_expect(BARROW_TRUE["place"] != "spital", "barrow accepted the sphinx room")
+	_expect(BARROW_TRUE["place"] != "crowstep", "barrow accepted the sphinx viewpoint")
+	_expect(BARROW_TRUE["place"] != "ranseur", "barrow accepted the sphinx tool")
+	_expect(BARROW_TRUE["place"] != "xystus", "barrow accepted the agalma room")
+	_expect(BARROW_TRUE["place"] != "aetoma", "barrow accepted the agalma viewpoint")
+	_expect(BARROW_TRUE["place"] != "corseque", "barrow accepted the agalma tool")
+	_expect(BARROW_TRUE["place"] != "peristylium", "barrow accepted the eidolon room")
+	_expect(BARROW_TRUE["place"] != "acroterion", "barrow accepted the eidolon viewpoint")
+	_expect(BARROW_TRUE["place"] != "partizan", "barrow accepted the eidolon tool")
+	_expect(BARROW_TRUE["place"] != "impluvium", "barrow accepted the simulacrum room")
+	_expect(BARROW_TRUE["place"] != "antefix", "barrow accepted the simulacrum viewpoint")
+	_expect(BARROW_TRUE["place"] != "jeddart", "barrow accepted the simulacrum tool")
+	_expect(BARROW_TRUE["place"] != "oecus", "barrow accepted the naiskos room")
+	_expect(BARROW_TRUE["place"] != "akroterion", "barrow accepted the naiskos viewpoint")
+	_expect(BARROW_TRUE["place"] != "lochaber", "barrow accepted the naiskos tool")
+	_expect(BARROW_TRUE["place"] != "andron", "barrow accepted the bretas room")
+	_expect(BARROW_TRUE["place"] != "epistyle", "barrow accepted the bretas viewpoint")
+	_expect(BARROW_TRUE["place"] != "jedburgh", "barrow accepted the bretas tool")
+	_expect(BARROW_TRUE["place"] != "gynaeceum", "barrow accepted the acrolith room")
+	_expect(BARROW_TRUE["place"] != "pediment", "barrow accepted the acrolith viewpoint")
+	_expect(BARROW_TRUE["place"] != "gisarme", "barrow accepted the acrolith tool")
+	_expect(BARROW_TRUE["place"] != "diaeta", "barrow accepted the sphyrelaton room")
+	_expect(BARROW_TRUE["place"] != "matroneum", "barrow accepted the sphyrelaton viewpoint")
+	_expect(BARROW_TRUE["place"] != "goedendag", "barrow accepted the sphyrelaton tool")
+	_expect(BARROW_TRUE["place"] != "cenatio", "barrow accepted the kolossos room")
+	_expect(BARROW_TRUE["place"] != "sanctusbell", "barrow accepted the kolossos viewpoint")
+	_expect(BARROW_TRUE["place"] != "plancon", "barrow accepted the kolossos tool")
+	_expect(BARROW_TRUE["place"] != "cenaculum", "barrow accepted the sanis room")
+	_expect(BARROW_TRUE["place"] != "sacring", "barrow accepted the sanis viewpoint")
+	_expect(BARROW_TRUE["place"] != "bardiche", "barrow accepted the sanis tool")
+	_expect(BARROW_TRUE["place"] != "coenaculum", "barrow accepted the hedos room")
+	_expect(BARROW_TRUE["place"] != "ridge", "barrow accepted the hedos viewpoint")
+	_expect(BARROW_TRUE["place"] != "sparth", "barrow accepted the hedos tool")
+	_expect(BARROW_TRUE["place"] != "maenianum", "barrow accepted the eikon room")
+	_expect(BARROW_TRUE["place"] != "barge", "barrow accepted the eikon viewpoint")
+	_expect(BARROW_TRUE["place"] != "korseke", "barrow accepted the eikon tool")
+	_expect(BARROW_TRUE["place"] != "diaconicon", "barrow accepted the cultus room")
+	_expect(BARROW_TRUE["place"] != "verge", "barrow accepted the cultus viewpoint")
+	_expect(BARROW_TRUE["place"] != "ahlspiess", "barrow accepted the cultus tool")
+	_expect(BARROW_TRUE["place"] != "prothesis", "barrow accepted the fetish room")
+	_expect(BARROW_TRUE["place"] != "eaves", "barrow accepted the fetish viewpoint")
+	_expect(BARROW_TRUE["place"] != "couse", "barrow accepted the fetish tool")
+	_expect(BARROW_TRUE["place"] != "pastophoria", "barrow accepted the totem room")
+	_expect(BARROW_TRUE["place"] != "squint", "barrow accepted the totem viewpoint")
+	_expect(BARROW_TRUE["place"] != "scythe", "barrow accepted the totem tool")
+	_expect(BARROW_TRUE["place"] != "synthronon", "barrow accepted the signum room")
+	_expect(BARROW_TRUE["place"] != "hagioscope", "barrow accepted the signum viewpoint")
+	_expect(BARROW_TRUE["place"] != "pilum", "barrow accepted the signum tool")
+	_expect(BARROW_TRUE["place"] != "templon", "barrow accepted the imago room")
+	_expect(BARROW_TRUE["place"] != "fenestella", "barrow accepted the imago viewpoint")
+	_expect(BARROW_TRUE["place"] != "hasta", "barrow accepted the imago tool")
+	_expect(BARROW_TRUE["place"] != "trapeza", "barrow accepted the effigies room")
+	_expect(BARROW_TRUE["place"] != "embrasure", "barrow accepted the effigies viewpoint")
+	_expect(BARROW_TRUE["place"] != "sarissa", "barrow accepted the effigies tool")
+	_expect(BARROW_TRUE["place"] != "katholikon", "barrow accepted the statua room")
+	_expect(BARROW_TRUE["place"] != "merlon", "barrow accepted the statua viewpoint")
+	_expect(BARROW_TRUE["place"] != "kontos", "barrow accepted the statua tool")
+	_expect(BARROW_TRUE["place"] != "parecclesion", "barrow accepted the figura room")
+	_expect(BARROW_TRUE["place"] != "crenel", "barrow accepted the figura viewpoint")
+	_expect(BARROW_TRUE["place"] != "roncone", "barrow accepted the figura tool")
+	_expect(BARROW_TRUE["place"] != "skeuophylakion", "barrow accepted the idolum room")
+	_expect(BARROW_TRUE["place"] != "reveal", "barrow accepted the idolum viewpoint")
+	_expect(BARROW_TRUE["place"] != "spetum", "barrow accepted the idolum tool")
+	_expect(BARROW_TRUE["place"] != "baptistery", "barrow accepted the numen room")
+	_expect(BARROW_TRUE["place"] != "splay", "barrow accepted the numen viewpoint")
+	_expect(BARROW_TRUE["place"] != "rawcon", "barrow accepted the numen tool")
+	_expect(BARROW_TRUE["place"] != "camera", "barrow accepted the hieron room")
+	_expect(BARROW_TRUE["place"] != "intrados", "barrow accepted the hieron viewpoint")
+	_expect(BARROW_TRUE["place"] != "kusarigama", "barrow accepted the hieron tool")
+	_expect(BARROW_TRUE["place"] != "compluvium", "barrow accepted the bomos room")
+	_expect(BARROW_TRUE["place"] != "extrados", "barrow accepted the bomos viewpoint")
+	_expect(BARROW_TRUE["place"] != "framea", "barrow accepted the bomos tool")
+	_expect(BARROW_TRUE["place"] != "vestibulum", "barrow accepted the naos room")
+	_expect(BARROW_TRUE["place"] != "stringcourse", "barrow accepted the naos viewpoint")
+	_expect(BARROW_TRUE["place"] != "verutum", "barrow accepted the naos tool")
+	_expect(BARROW_TRUE["place"] != "lararium", "barrow accepted the larva room")
+	_expect(BARROW_TRUE["place"] != "machicolation", "barrow accepted the larva viewpoint")
+	_expect(BARROW_TRUE["place"] != "daneaxe", "barrow accepted the larva tool")
+	_expect(BARROW_TRUE["place"] != "opisthodomos", "barrow accepted the simulacra room")
+	_expect(BARROW_TRUE["place"] != "balistraria", "barrow accepted the simulacra viewpoint")
+	_expect(BARROW_TRUE["place"] != "pollaxe", "barrow accepted the simulacra tool")
+	_expect(BARROW_TRUE["place"] != "adyton", "barrow accepted the typus room")
+	_expect(BARROW_TRUE["place"] != "loophole", "barrow accepted the typus viewpoint")
+	_expect(BARROW_TRUE["place"] != "poleaxe", "barrow accepted the typus tool")
+	_expect(BARROW_TRUE["place"] != "megaron", "barrow accepted the species room")
+	_expect(BARROW_TRUE["place"] != "alure", "barrow accepted the species viewpoint")
+	_expect(BARROW_TRUE["place"] != "corsesque", "barrow accepted the species tool")
+	_expect(BARROW_TRUE["place"] != "pastas", "barrow accepted the xoana room")
+	_expect(BARROW_TRUE["place"] != "rampart", "barrow accepted the xoana viewpoint")
+	_expect(BARROW_TRUE["place"] != "jumonji", "barrow accepted the xoana tool")
+	_expect(BARROW_TRUE["place"] != "prostas", "barrow accepted the korai room")
+	_expect(BARROW_TRUE["place"] != "battlement", "barrow accepted the korai viewpoint")
+	_expect(BARROW_TRUE["place"] != "chigiriki", "barrow accepted the korai tool")
+	_expect(BARROW_TRUE["place"] != "martyrium", "barrow accepted the baetylus room")
+	_expect(BARROW_TRUE["place"] != "arrowloop", "barrow accepted the baetylus viewpoint")
+	_expect(BARROW_TRUE["place"] != "kusarifundo", "barrow accepted the baetylus tool")
+	_expect(BARROW_TRUE["place"] != "cathedra", "barrow accepted the massebah room")
+	_expect(BARROW_TRUE["place"] != "lychnoscope", "barrow accepted the massebah viewpoint")
+	_expect(BARROW_TRUE["place"] != "manriki", "barrow accepted the massebah tool")
+	_expect(BARROW_TRUE["place"] != "ossuary", "barrow accepted the menhir room")
+	_expect(BARROW_TRUE["place"] != "lowside", "barrow accepted the menhir viewpoint")
+	_expect(BARROW_TRUE["place"] != "surujin", "barrow accepted the menhir tool")
+	_expect(BARROW_TRUE["place"] != "charnel", "barrow accepted the dolmen room")
+	_expect(BARROW_TRUE["place"] != "hoarding", "barrow accepted the dolmen viewpoint")
+	_expect(BARROW_TRUE["place"] != "kyoketsu", "barrow accepted the dolmen tool")
+	_expect(BARROW_TRUE["place"] != "berm", "barrow accepted the berm")
+	_expect(BARROW_TRUE["place"] != "jo", "barrow accepted the jo")
+	_expect(BARROW_TRUE["place"] != "undercroft", "barrow accepted the talon room")
+	_expect(BARROW_TRUE["place"] != "scriptorium", "barrow accepted the talon viewpoint")
+	_expect(BARROW_TRUE["place"] != "onglette", "barrow accepted the talon tool")
+	_expect(BARROW_TRUE["place"] != "ambulatory", "barrow accepted the trochilus room")
+	_expect(BARROW_TRUE["place"] != "oratory", "barrow accepted the trochilus viewpoint")
+	_expect(BARROW_TRUE["place"] != "burin", "barrow accepted the trochilus tool")
+	_expect(BARROW_TRUE["place"] != "chapel", "barrow accepted the apophyge room")
+	_expect(BARROW_TRUE["place"] != "quire", "barrow accepted the apophyge viewpoint")
+	_expect(BARROW_TRUE["place"] != "graver", "barrow accepted the apophyge tool")
+	_expect(BARROW_TRUE["place"] != "cloister", "barrow accepted the cloister")
+	_expect(BARROW_TRUE["place"] != "vestry", "barrow accepted the vestry")
+	_expect(BARROW_TRUE["place"] != "slick", "barrow accepted the slick")
+	_expect(BARROW_TRUE["place"] != "narthex", "barrow accepted the narthex")
+	_expect(BARROW_TRUE["place"] != "aisle", "barrow accepted the aisle")
+	_expect(BARROW_TRUE["place"] != "broach", "barrow accepted the broach")
+	_expect(BARROW_TRUE["place"] != "transept", "barrow accepted the transept")
+	_expect(BARROW_TRUE["place"] != "porch", "barrow accepted the porch")
+	_expect(BARROW_TRUE["place"] != "reamer", "barrow accepted the reamer")
+	_expect(BARROW_TRUE["place"] != "apse", "barrow accepted the apse")
+	_expect(BARROW_TRUE["place"] != "perch", "barrow accepted the perch")
+	_expect(BARROW_TRUE["place"] != "fid", "barrow accepted the fid")
+	_expect(BARROW_TRUE["place"] != "nave", "barrow accepted the nave")
+	_expect(BARROW_TRUE["place"] != "settle", "barrow accepted the settle")
+	_expect(BARROW_TRUE["place"] != "bodkin", "barrow accepted the bodkin")
+	_expect(BARROW_TRUE["place"] != "bole", "barrow accepted the bole")
+	_expect(BARROW_TRUE["place"] != "trestle", "barrow accepted the trestle")
+	_expect(BARROW_TRUE["place"] != "fillister", "barrow accepted the fillister")
+	_expect(BARROW_TRUE["place"] != "socle", "barrow accepted the socle")
+	_expect(BARROW_TRUE["place"] != "holdfast", "barrow accepted the holdfast")
+	_expect(BARROW_TRUE["place"] != "hatchet", "barrow accepted the hatchet")
+	_expect(BARROW_TRUE["place"] != "plinth", "barrow accepted the plinth")
+	_expect(BARROW_TRUE["place"] != "trammel", "barrow accepted the trammel")
+	_expect(BARROW_TRUE["place"] != "template", "barrow accepted the template")
+	_expect(BARROW_TRUE["place"] != "sycamore", "barrow accepted the sycamore")
+	_expect(BARROW_TRUE["place"] != "compass", "barrow accepted the compass")
+	_expect(BARROW_TRUE["place"] != "trying", "barrow accepted the trying")
+	_expect(BARROW_TRUE["place"] != "beech", "barrow accepted the beech")
+	_expect(BARROW_TRUE["place"] != "burnisher", "barrow accepted the burnisher")
+	_expect(BARROW_TRUE["place"] != "drawshave", "barrow accepted the drawshave")
+	_expect(BARROW_TRUE["place"] != "ogee", "barrow accepted the ogee")
+	_expect(BARROW_TRUE["place"] != "nosing", "barrow accepted the nosing")
+	_expect(BARROW_TRUE["place"] != "rounder", "barrow accepted the rounder")
+	_expect(BARROW_TRUE["place"] != "dentil", "barrow accepted the dentil")
+	_expect(BARROW_TRUE["place"] != "bullnose", "barrow accepted the bullnose")
+	_expect(BARROW_TRUE["place"] != "twibil", "barrow accepted the twibil")
+	_expect(BARROW_TRUE["place"] != "bolection", "barrow accepted the bolection")
+	_expect(BARROW_TRUE["place"] != "inshave", "barrow accepted the inshave")
+	_expect(BARROW_TRUE["place"] != "froe", "barrow accepted the froe")
+	_expect(BARROW_TRUE["hour"] != "111", "barrow accepted 111")
+	_expect(BARROW_TRUE["hour"] != "112", "barrow accepted 112")
+	_expect(BARROW_TRUE["hour"] != "114", "barrow accepted 114")
+	_expect(BARROW_TRUE["hour"] != "115", "barrow accepted 115")
+	_expect(BARROW_TRUE["hour"] != "106", "barrow accepted 106")
+	_expect(BARROW_TRUE["hour"] != "107", "barrow accepted 107")
+	_expect(BARROW_TRUE["hour"] != "108", "barrow accepted 108")
+	_expect(BARROW_TRUE["hour"] != "109", "barrow accepted 109")
+	_expect(BARROW_TRUE["hour"] != "110", "barrow accepted 110")
+	_expect(BARROW_TRUE["hour"] != "101", "barrow accepted 101")
+	_expect(BARROW_TRUE["hour"] != "102", "barrow accepted 102")
+	_expect(BARROW_TRUE["hour"] != "103", "barrow accepted 103")
+	_expect(BARROW_TRUE["hour"] != "104", "barrow accepted 104")
+	_expect(BARROW_TRUE["hour"] != "105", "barrow accepted 105")
+	_expect(BARROW_TRUE["hour"] != "96", "barrow accepted 96")
+	_expect(BARROW_TRUE["hour"] != "97", "barrow accepted 97")
+	_expect(BARROW_TRUE["hour"] != "98", "barrow accepted 98")
+	_expect(BARROW_TRUE["hour"] != "99", "barrow accepted 99")
+	_expect(BARROW_TRUE["hour"] != "100", "barrow accepted 100")
+	_expect(BARROW_TRUE["hour"] != "91", "barrow accepted 91")
+	_expect(BARROW_TRUE["hour"] != "92", "barrow accepted 92")
+	_expect(BARROW_TRUE["hour"] != "93", "barrow accepted 93")
+	_expect(BARROW_TRUE["hour"] != "94", "barrow accepted 94")
+	_expect(BARROW_TRUE["hour"] != "95", "barrow accepted 95")
+	_expect(BARROW_TRUE["hour"] != "88", "barrow accepted 88")
+	_expect(BARROW_TRUE["hour"] != "83", "barrow accepted 83")
+	_expect(BARROW_TRUE["hour"] != "78", "barrow accepted 78")
+	_expect(BARROW_TRUE["hour"] != "73", "barrow accepted 73")
+	_expect(BARROW_TRUE["hour"] != "68", "barrow accepted 68")
+	_expect(BARROW_TRUE["hour"] != "63", "barrow accepted 63")
+	_expect(BARROW_TRUE["hour"] != "8", "barrow accepted 8")
+	_expect(BARROW_TRUE["hour"] != "6", "barrow accepted 6")
+	_expect(BARROW_TRUE["hour"] != "3", "barrow accepted 3")
+	_expect(BARROW_TRUE["hour"] != "16", "barrow accepted 16")
+	_expect(BARROW_TRUE["hour"] != "19", "barrow accepted 19")
+	_expect(BARROW_TRUE["hour"] != "113", "barrow accepted 113")
+	_expect(BARROW_TRUE["hour"] != "121", "barrow accepted 121")
+	_expect(BARROW_TRUE["hour"] != "122", "barrow accepted 122")
+	_expect(BARROW_TRUE["hour"] != "124", "barrow accepted 124")
+	_expect(BARROW_TRUE["hour"] != "125", "barrow accepted 125")
+	_expect(BARROW_TRUE["hour"] != "116", "barrow accepted 116")
+	_expect(BARROW_TRUE["hour"] != "117", "barrow accepted 117")
+	_expect(BARROW_TRUE["hour"] != "118", "barrow accepted 118")
+	_expect(BARROW_TRUE["hour"] != "119", "barrow accepted 119")
+	_expect(BARROW_TRUE["hour"] != "120", "barrow accepted 120")
+	_expect(BARROW_TRUE["hour"] != "123", "barrow accepted 123")
+	_expect(BARROW_TRUE["hour"] != "126", "barrow accepted 126")
+	_expect(BARROW_TRUE["hour"] != "127", "barrow accepted 127")
+	_expect(BARROW_TRUE["hour"] != "129", "barrow accepted 129")
+	_expect(BARROW_TRUE["hour"] != "130", "barrow accepted 130")
+	_expect(BARROW_TRUE["hour"] != "128", "barrow accepted 128")
+	_expect(BARROW_TRUE["hour"] != "131", "barrow accepted 131")
+	_expect(BARROW_TRUE["hour"] != "132", "barrow accepted 132")
+	_expect(BARROW_TRUE["hour"] != "134", "barrow accepted 134")
+	_expect(BARROW_TRUE["hour"] != "135", "barrow accepted 135")
+	_expect(BARROW_TRUE["hour"] != "133", "barrow accepted 133")
+	_expect(BARROW_TRUE["hour"] != "136", "barrow accepted 136")
+	_expect(BARROW_TRUE["hour"] != "137", "barrow accepted 137")
+	_expect(BARROW_TRUE["hour"] != "139", "barrow accepted 139")
+	_expect(BARROW_TRUE["hour"] != "140", "barrow accepted 140")
+	_expect(BARROW_TRUE["hour"] != "138", "barrow accepted 138")
+	_expect(BARROW_TRUE["hour"] != "141", "barrow accepted 141")
+	_expect(BARROW_TRUE["hour"] != "142", "barrow accepted 142")
+	_expect(BARROW_TRUE["hour"] != "144", "barrow accepted 144")
+	_expect(BARROW_TRUE["hour"] != "145", "barrow accepted 145")
+	_expect(BARROW_TRUE["hour"] != "143", "barrow accepted 143")
+	_expect(BARROW_TRUE["hour"] != "146", "barrow accepted 146")
+	_expect(BARROW_TRUE["hour"] != "147", "barrow accepted 147")
+	_expect(BARROW_TRUE["hour"] != "149", "barrow accepted 149")
+	_expect(BARROW_TRUE["hour"] != "150", "barrow accepted 150")
+	_expect(BARROW_TRUE["hour"] != "148", "barrow accepted 148")
+	_expect(BARROW_TRUE["hour"] != "781", "barrow accepted 781")
+	_expect(BARROW_TRUE["hour"] != "782", "barrow accepted 782")
+	_expect(BARROW_TRUE["hour"] != "784", "barrow accepted 784")
+	_expect(BARROW_TRUE["hour"] != "785", "barrow accepted 785")
+	_expect(BARROW_TRUE["hour"] != "776", "barrow accepted 776")
+	_expect(BARROW_TRUE["hour"] != "777", "barrow accepted 777")
+	_expect(BARROW_TRUE["hour"] != "778", "barrow accepted 778")
+	_expect(BARROW_TRUE["hour"] != "779", "barrow accepted 779")
+	_expect(BARROW_TRUE["hour"] != "780", "barrow accepted 780")
+	_expect(BARROW_TRUE["hour"] != "606", "barrow accepted 606")
+	_expect(BARROW_TRUE["hour"] != "607", "barrow accepted 607")
+	_expect(BARROW_TRUE["hour"] != "608", "barrow accepted the eidolon hour")
+	_expect(BARROW_TRUE["hour"] != "609", "barrow accepted 609")
+	_expect(BARROW_TRUE["hour"] != "610", "barrow accepted 610")
+	_expect(BARROW_TRUE["hour"] != "611", "barrow accepted 611")
+	_expect(BARROW_TRUE["hour"] != "612", "barrow accepted 612")
+	_expect(BARROW_TRUE["hour"] != "613", "barrow accepted the simulacrum hour")
+	_expect(BARROW_TRUE["hour"] != "614", "barrow accepted 614")
+	_expect(BARROW_TRUE["hour"] != "615", "barrow accepted 615")
+	_expect(BARROW_TRUE["hour"] != "616", "barrow accepted 616")
+	_expect(BARROW_TRUE["hour"] != "617", "barrow accepted 617")
+	_expect(BARROW_TRUE["hour"] != "618", "barrow accepted the naiskos hour")
+	_expect(BARROW_TRUE["hour"] != "619", "barrow accepted 619")
+	_expect(BARROW_TRUE["hour"] != "620", "barrow accepted 620")
+	_expect(BARROW_TRUE["hour"] != "621", "barrow accepted 621")
+	_expect(BARROW_TRUE["hour"] != "622", "barrow accepted 622")
+	_expect(BARROW_TRUE["hour"] != "623", "barrow accepted the bretas hour")
+	_expect(BARROW_TRUE["hour"] != "624", "barrow accepted 624")
+	_expect(BARROW_TRUE["hour"] != "625", "barrow accepted 625")
+	_expect(BARROW_TRUE["hour"] != "626", "barrow accepted 626")
+	_expect(BARROW_TRUE["hour"] != "627", "barrow accepted 627")
+	_expect(BARROW_TRUE["hour"] != "628", "barrow accepted the acrolith hour")
+	_expect(BARROW_TRUE["hour"] != "629", "barrow accepted 629")
+	_expect(BARROW_TRUE["hour"] != "630", "barrow accepted 630")
+	_expect(BARROW_TRUE["hour"] != "631", "barrow accepted 631")
+	_expect(BARROW_TRUE["hour"] != "632", "barrow accepted 632")
+	_expect(BARROW_TRUE["hour"] != "633", "barrow accepted the sphyrelaton hour")
+	_expect(BARROW_TRUE["hour"] != "634", "barrow accepted 634")
+	_expect(BARROW_TRUE["hour"] != "635", "barrow accepted 635")
+	_expect(BARROW_TRUE["hour"] != "636", "barrow accepted 636")
+	_expect(BARROW_TRUE["hour"] != "637", "barrow accepted 637")
+	_expect(BARROW_TRUE["hour"] != "638", "barrow accepted the kolossos hour")
+	_expect(BARROW_TRUE["hour"] != "639", "barrow accepted 639")
+	_expect(BARROW_TRUE["hour"] != "640", "barrow accepted 640")
+	_expect(BARROW_TRUE["hour"] != "641", "barrow accepted 641")
+	_expect(BARROW_TRUE["hour"] != "642", "barrow accepted 642")
+	_expect(BARROW_TRUE["hour"] != "643", "barrow accepted the sanis hour")
+	_expect(BARROW_TRUE["hour"] != "644", "barrow accepted 644")
+	_expect(BARROW_TRUE["hour"] != "645", "barrow accepted 645")
+	_expect(BARROW_TRUE["hour"] != "646", "barrow accepted 646")
+	_expect(BARROW_TRUE["hour"] != "647", "barrow accepted 647")
+	_expect(BARROW_TRUE["hour"] != "648", "barrow accepted the hedos hour")
+	_expect(BARROW_TRUE["hour"] != "649", "barrow accepted 649")
+	_expect(BARROW_TRUE["hour"] != "650", "barrow accepted 650")
+	_expect(BARROW_TRUE["hour"] != "651", "barrow accepted 651")
+	_expect(BARROW_TRUE["hour"] != "652", "barrow accepted 652")
+	_expect(BARROW_TRUE["hour"] != "653", "barrow accepted the eikon hour")
+	_expect(BARROW_TRUE["hour"] != "654", "barrow accepted 654")
+	_expect(BARROW_TRUE["hour"] != "655", "barrow accepted 655")
+	_expect(BARROW_TRUE["hour"] != "656", "barrow accepted 656")
+	_expect(BARROW_TRUE["hour"] != "657", "barrow accepted 657")
+	_expect(BARROW_TRUE["hour"] != "658", "barrow accepted the cultus hour")
+	_expect(BARROW_TRUE["hour"] != "659", "barrow accepted 659")
+	_expect(BARROW_TRUE["hour"] != "660", "barrow accepted 660")
+	_expect(BARROW_TRUE["hour"] != "661", "barrow accepted 661")
+	_expect(BARROW_TRUE["hour"] != "662", "barrow accepted 662")
+	_expect(BARROW_TRUE["hour"] != "663", "barrow accepted the fetish hour")
+	_expect(BARROW_TRUE["hour"] != "664", "barrow accepted 664")
+	_expect(BARROW_TRUE["hour"] != "665", "barrow accepted 665")
+	_expect(BARROW_TRUE["hour"] != "666", "barrow accepted 666")
+	_expect(BARROW_TRUE["hour"] != "667", "barrow accepted 667")
+	_expect(BARROW_TRUE["hour"] != "668", "barrow accepted the totem hour")
+	_expect(BARROW_TRUE["hour"] != "669", "barrow accepted 669")
+	_expect(BARROW_TRUE["hour"] != "670", "barrow accepted 670")
+	_expect(BARROW_TRUE["hour"] != "671", "barrow accepted 671")
+	_expect(BARROW_TRUE["hour"] != "672", "barrow accepted 672")
+	_expect(BARROW_TRUE["hour"] != "673", "barrow accepted the signum hour")
+	_expect(BARROW_TRUE["hour"] != "674", "barrow accepted 674")
+	_expect(BARROW_TRUE["hour"] != "675", "barrow accepted 675")
+	_expect(BARROW_TRUE["hour"] != "676", "barrow accepted 676")
+	_expect(BARROW_TRUE["hour"] != "677", "barrow accepted 677")
+	_expect(BARROW_TRUE["hour"] != "678", "barrow accepted the imago hour")
+	_expect(BARROW_TRUE["hour"] != "679", "barrow accepted 679")
+	_expect(BARROW_TRUE["hour"] != "680", "barrow accepted 680")
+	_expect(BARROW_TRUE["hour"] != "681", "barrow accepted 681")
+	_expect(BARROW_TRUE["hour"] != "682", "barrow accepted 682")
+	_expect(BARROW_TRUE["hour"] != "683", "barrow accepted the effigies hour")
+	_expect(BARROW_TRUE["hour"] != "684", "barrow accepted 684")
+	_expect(BARROW_TRUE["hour"] != "685", "barrow accepted 685")
+	_expect(BARROW_TRUE["hour"] != "686", "barrow accepted 686")
+	_expect(BARROW_TRUE["hour"] != "687", "barrow accepted 687")
+	_expect(BARROW_TRUE["hour"] != "688", "barrow accepted the statua hour")
+	_expect(BARROW_TRUE["hour"] != "689", "barrow accepted 689")
+	_expect(BARROW_TRUE["hour"] != "690", "barrow accepted 690")
+	_expect(BARROW_TRUE["hour"] != "691", "barrow accepted 691")
+	_expect(BARROW_TRUE["hour"] != "692", "barrow accepted 692")
+	_expect(BARROW_TRUE["hour"] != "693", "barrow accepted the figura hour")
+	_expect(BARROW_TRUE["hour"] != "694", "barrow accepted 694")
+	_expect(BARROW_TRUE["hour"] != "695", "barrow accepted 695")
+	_expect(BARROW_TRUE["hour"] != "696", "barrow accepted 696")
+	_expect(BARROW_TRUE["hour"] != "697", "barrow accepted 697")
+	_expect(BARROW_TRUE["hour"] != "698", "barrow accepted the idolum hour")
+	_expect(BARROW_TRUE["hour"] != "699", "barrow accepted 699")
+	_expect(BARROW_TRUE["hour"] != "700", "barrow accepted 700")
+	_expect(BARROW_TRUE["hour"] != "701", "barrow accepted 701")
+	_expect(BARROW_TRUE["hour"] != "702", "barrow accepted 702")
+	_expect(BARROW_TRUE["hour"] != "703", "barrow accepted the numen hour")
+	_expect(BARROW_TRUE["hour"] != "704", "barrow accepted 704")
+	_expect(BARROW_TRUE["hour"] != "705", "barrow accepted 705")
+	_expect(BARROW_TRUE["hour"] != "706", "barrow accepted 706")
+	_expect(BARROW_TRUE["hour"] != "707", "barrow accepted 707")
+	_expect(BARROW_TRUE["hour"] != "708", "barrow accepted the hieron hour")
+	_expect(BARROW_TRUE["hour"] != "709", "barrow accepted 709")
+	_expect(BARROW_TRUE["hour"] != "710", "barrow accepted 710")
+	_expect(BARROW_TRUE["hour"] != "711", "barrow accepted 711")
+	_expect(BARROW_TRUE["hour"] != "712", "barrow accepted 712")
+	_expect(BARROW_TRUE["hour"] != "713", "barrow accepted the bomos hour")
+	_expect(BARROW_TRUE["hour"] != "714", "barrow accepted 714")
+	_expect(BARROW_TRUE["hour"] != "715", "barrow accepted 715")
+	_expect(BARROW_TRUE["hour"] != "716", "barrow accepted 716")
+	_expect(BARROW_TRUE["hour"] != "717", "barrow accepted 717")
+	_expect(BARROW_TRUE["hour"] != "718", "barrow accepted the naos hour")
+	_expect(BARROW_TRUE["hour"] != "719", "barrow accepted 719")
+	_expect(BARROW_TRUE["hour"] != "720", "barrow accepted 720")
+	_expect(BARROW_TRUE["hour"] != "721", "barrow accepted 721")
+	_expect(BARROW_TRUE["hour"] != "722", "barrow accepted 722")
+	_expect(BARROW_TRUE["hour"] != "723", "barrow accepted the larva hour")
+	_expect(BARROW_TRUE["hour"] != "724", "barrow accepted 724")
+	_expect(BARROW_TRUE["hour"] != "725", "barrow accepted 725")
+	_expect(BARROW_TRUE["hour"] != "726", "barrow accepted 726")
+	_expect(BARROW_TRUE["hour"] != "727", "barrow accepted 727")
+	_expect(BARROW_TRUE["hour"] != "728", "barrow accepted the simulacra hour")
+	_expect(BARROW_TRUE["hour"] != "729", "barrow accepted 729")
+	_expect(BARROW_TRUE["hour"] != "730", "barrow accepted 730")
+	_expect(BARROW_TRUE["hour"] != "731", "barrow accepted 731")
+	_expect(BARROW_TRUE["hour"] != "732", "barrow accepted 732")
+	_expect(BARROW_TRUE["hour"] != "733", "barrow accepted the typus hour")
+	_expect(BARROW_TRUE["hour"] != "734", "barrow accepted 734")
+	_expect(BARROW_TRUE["hour"] != "735", "barrow accepted 735")
+	_expect(BARROW_TRUE["hour"] != "736", "barrow accepted 736")
+	_expect(BARROW_TRUE["hour"] != "737", "barrow accepted 737")
+	_expect(BARROW_TRUE["hour"] != "738", "barrow accepted the species hour")
+	_expect(BARROW_TRUE["hour"] != "739", "barrow accepted 739")
+	_expect(BARROW_TRUE["hour"] != "740", "barrow accepted 740")
+	_expect(BARROW_TRUE["hour"] != "741", "barrow accepted 741")
+	_expect(BARROW_TRUE["hour"] != "742", "barrow accepted 742")
+	_expect(BARROW_TRUE["hour"] != "743", "barrow accepted the xoana hour")
+	_expect(BARROW_TRUE["hour"] != "744", "barrow accepted 744")
+	_expect(BARROW_TRUE["hour"] != "745", "barrow accepted 745")
+	_expect(BARROW_TRUE["hour"] != "746", "barrow accepted 746")
+	_expect(BARROW_TRUE["hour"] != "747", "barrow accepted 747")
+	_expect(BARROW_TRUE["hour"] != "748", "barrow accepted the korai hour")
+	_expect(BARROW_TRUE["hour"] != "749", "barrow accepted 749")
+	_expect(BARROW_TRUE["hour"] != "750", "barrow accepted 750")
+	_expect(BARROW_TRUE["hour"] != "751", "barrow accepted 751")
+	_expect(BARROW_TRUE["hour"] != "752", "barrow accepted 752")
+	_expect(BARROW_TRUE["hour"] != "753", "barrow accepted the baetylus hour")
+	_expect(BARROW_TRUE["hour"] != "754", "barrow accepted 754")
+	_expect(BARROW_TRUE["hour"] != "755", "barrow accepted 755")
+	_expect(BARROW_TRUE["hour"] != "756", "barrow accepted 756")
+	_expect(BARROW_TRUE["hour"] != "757", "barrow accepted 757")
+	_expect(BARROW_TRUE["hour"] != "758", "barrow accepted the massebah hour")
+	_expect(BARROW_TRUE["hour"] != "759", "barrow accepted 759")
+	_expect(BARROW_TRUE["hour"] != "760", "barrow accepted 760")
+	_expect(BARROW_TRUE["hour"] != "761", "barrow accepted 761")
+	_expect(BARROW_TRUE["hour"] != "762", "barrow accepted 762")
+	_expect(BARROW_TRUE["hour"] != "763", "barrow accepted the menhir hour")
+	_expect(BARROW_TRUE["hour"] != "764", "barrow accepted 764")
+	_expect(BARROW_TRUE["hour"] != "765", "barrow accepted 765")
+	_expect(BARROW_TRUE["hour"] != "766", "barrow accepted 766")
+	_expect(BARROW_TRUE["hour"] != "767", "barrow accepted 767")
+	_expect(BARROW_TRUE["hour"] != "768", "barrow accepted the dolmen hour")
+	_expect(BARROW_TRUE["hour"] != "769", "barrow accepted 769")
+	_expect(BARROW_TRUE["hour"] != "770", "barrow accepted 770")
+	_expect(BARROW_TRUE["hour"] != "601", "barrow accepted 601")
+	_expect(BARROW_TRUE["hour"] != "602", "barrow accepted 602")
+	_expect(BARROW_TRUE["hour"] != "603", "barrow accepted the agalma hour")
+	_expect(BARROW_TRUE["hour"] != "604", "barrow accepted 604")
+	_expect(BARROW_TRUE["hour"] != "605", "barrow accepted 605")
+	_expect(BARROW_TRUE["hour"] != "596", "barrow accepted 596")
+	_expect(BARROW_TRUE["hour"] != "597", "barrow accepted 597")
+	_expect(BARROW_TRUE["hour"] != "598", "barrow accepted the sphinx hour")
+	_expect(BARROW_TRUE["hour"] != "599", "barrow accepted 599")
+	_expect(BARROW_TRUE["hour"] != "600", "barrow accepted 600")
+	_expect(BARROW_TRUE["hour"] != "591", "barrow accepted 591")
+	_expect(BARROW_TRUE["hour"] != "592", "barrow accepted 592")
+	_expect(BARROW_TRUE["hour"] != "593", "barrow accepted the cippus hour")
+	_expect(BARROW_TRUE["hour"] != "594", "barrow accepted 594")
+	_expect(BARROW_TRUE["hour"] != "595", "barrow accepted 595")
+	_expect(BARROW_TRUE["hour"] != "586", "barrow accepted 586")
+	_expect(BARROW_TRUE["hour"] != "587", "barrow accepted 587")
+	_expect(BARROW_TRUE["hour"] != "588", "barrow accepted the stele hour")
+	_expect(BARROW_TRUE["hour"] != "589", "barrow accepted 589")
+	_expect(BARROW_TRUE["hour"] != "590", "barrow accepted 590")
+	_expect(BARROW_TRUE["hour"] != "581", "barrow accepted 581")
+	_expect(BARROW_TRUE["hour"] != "582", "barrow accepted 582")
+	_expect(BARROW_TRUE["hour"] != "583", "barrow accepted the colossus hour")
+	_expect(BARROW_TRUE["hour"] != "584", "barrow accepted 584")
+	_expect(BARROW_TRUE["hour"] != "585", "barrow accepted 585")
+	_expect(BARROW_TRUE["hour"] != "576", "barrow accepted 576")
+	_expect(BARROW_TRUE["hour"] != "577", "barrow accepted 577")
+	_expect(BARROW_TRUE["hour"] != "578", "barrow accepted the xoanon hour")
+	_expect(BARROW_TRUE["hour"] != "579", "barrow accepted 579")
+	_expect(BARROW_TRUE["hour"] != "580", "barrow accepted 580")
+	_expect(BARROW_TRUE["hour"] != "571", "barrow accepted 571")
+	_expect(BARROW_TRUE["hour"] != "572", "barrow accepted 572")
+	_expect(BARROW_TRUE["hour"] != "573", "barrow accepted the acroterium hour")
+	_expect(BARROW_TRUE["hour"] != "574", "barrow accepted 574")
+	_expect(BARROW_TRUE["hour"] != "575", "barrow accepted 575")
+	_expect(BARROW_TRUE["hour"] != "566", "barrow accepted 566")
+	_expect(BARROW_TRUE["hour"] != "567", "barrow accepted 567")
+	_expect(BARROW_TRUE["hour"] != "568", "barrow accepted the stylite hour")
+	_expect(BARROW_TRUE["hour"] != "569", "barrow accepted 569")
+	_expect(BARROW_TRUE["hour"] != "570", "barrow accepted 570")
+	_expect(BARROW_TRUE["hour"] != "561", "barrow accepted 561")
+	_expect(BARROW_TRUE["hour"] != "562", "barrow accepted 562")
+	_expect(BARROW_TRUE["hour"] != "563", "barrow accepted the atlantid hour")
+	_expect(BARROW_TRUE["hour"] != "564", "barrow accepted 564")
+	_expect(BARROW_TRUE["hour"] != "565", "barrow accepted 565")
+	_expect(BARROW_TRUE["hour"] != "556", "barrow accepted 556")
+	_expect(BARROW_TRUE["hour"] != "557", "barrow accepted 557")
+	_expect(BARROW_TRUE["hour"] != "558", "barrow accepted the canephora hour")
+	_expect(BARROW_TRUE["hour"] != "559", "barrow accepted 559")
+	_expect(BARROW_TRUE["hour"] != "560", "barrow accepted 560")
+	_expect(BARROW_TRUE["hour"] != "551", "barrow accepted 551")
+	_expect(BARROW_TRUE["hour"] != "552", "barrow accepted 552")
+	_expect(BARROW_TRUE["hour"] != "553", "barrow accepted the atlas hour")
+	_expect(BARROW_TRUE["hour"] != "554", "barrow accepted 554")
+	_expect(BARROW_TRUE["hour"] != "555", "barrow accepted 555")
+	_expect(BARROW_TRUE["hour"] != "546", "barrow accepted 546")
+	_expect(BARROW_TRUE["hour"] != "547", "barrow accepted 547")
+	_expect(BARROW_TRUE["hour"] != "548", "barrow accepted the herm hour")
+	_expect(BARROW_TRUE["hour"] != "549", "barrow accepted 549")
+	_expect(BARROW_TRUE["hour"] != "550", "barrow accepted 550")
+	_expect(BARROW_TRUE["hour"] != "541", "barrow accepted 541")
+	_expect(BARROW_TRUE["hour"] != "542", "barrow accepted 542")
+	_expect(BARROW_TRUE["hour"] != "543", "barrow accepted the caryatid hour")
+	_expect(BARROW_TRUE["hour"] != "544", "barrow accepted 544")
+	_expect(BARROW_TRUE["hour"] != "545", "barrow accepted 545")
+	_expect(BARROW_TRUE["hour"] != "536", "barrow accepted 536")
+	_expect(BARROW_TRUE["hour"] != "537", "barrow accepted 537")
+	_expect(BARROW_TRUE["hour"] != "538", "barrow accepted the atlantes hour")
+	_expect(BARROW_TRUE["hour"] != "539", "barrow accepted 539")
+	_expect(BARROW_TRUE["hour"] != "540", "barrow accepted 540")
+	_expect(BARROW_TRUE["hour"] != "531", "barrow accepted 531")
+	_expect(BARROW_TRUE["hour"] != "532", "barrow accepted 532")
+	_expect(BARROW_TRUE["hour"] != "533", "barrow accepted the putto hour")
+	_expect(BARROW_TRUE["hour"] != "534", "barrow accepted 534")
+	_expect(BARROW_TRUE["hour"] != "535", "barrow accepted 535")
+	_expect(BARROW_TRUE["hour"] != "526", "barrow accepted 526")
+	_expect(BARROW_TRUE["hour"] != "527", "barrow accepted 527")
+	_expect(BARROW_TRUE["hour"] != "528", "barrow accepted the aegicrane hour")
+	_expect(BARROW_TRUE["hour"] != "529", "barrow accepted 529")
+	_expect(BARROW_TRUE["hour"] != "530", "barrow accepted 530")
+	_expect(BARROW_TRUE["hour"] != "521", "barrow accepted 521")
+	_expect(BARROW_TRUE["hour"] != "522", "barrow accepted 522")
+	_expect(BARROW_TRUE["hour"] != "523", "barrow accepted the bucranium hour")
+	_expect(BARROW_TRUE["hour"] != "524", "barrow accepted 524")
+	_expect(BARROW_TRUE["hour"] != "525", "barrow accepted 525")
+	_expect(BARROW_TRUE["hour"] != "516", "barrow accepted 516")
+	_expect(BARROW_TRUE["hour"] != "517", "barrow accepted 517")
+	_expect(BARROW_TRUE["hour"] != "518", "barrow accepted the telamon hour")
+	_expect(BARROW_TRUE["hour"] != "519", "barrow accepted 519")
+	_expect(BARROW_TRUE["hour"] != "520", "barrow accepted 520")
+	_expect(BARROW_TRUE["hour"] != "511", "barrow accepted 511")
+	_expect(BARROW_TRUE["hour"] != "512", "barrow accepted 512")
+	_expect(BARROW_TRUE["hour"] != "513", "barrow accepted the grotesque hour")
+	_expect(BARROW_TRUE["hour"] != "514", "barrow accepted 514")
+	_expect(BARROW_TRUE["hour"] != "515", "barrow accepted 515")
+	_expect(BARROW_TRUE["hour"] != "506", "barrow accepted 506")
+	_expect(BARROW_TRUE["hour"] != "507", "barrow accepted 507")
+	_expect(BARROW_TRUE["hour"] != "508", "barrow accepted the gargoyle hour")
+	_expect(BARROW_TRUE["hour"] != "509", "barrow accepted 509")
+	_expect(BARROW_TRUE["hour"] != "510", "barrow accepted 510")
+	_expect(BARROW_TRUE["hour"] != "501", "barrow accepted 501")
+	_expect(BARROW_TRUE["hour"] != "502", "barrow accepted 502")
+	_expect(BARROW_TRUE["hour"] != "503", "barrow accepted the finial hour")
+	_expect(BARROW_TRUE["hour"] != "504", "barrow accepted 504")
+	_expect(BARROW_TRUE["hour"] != "505", "barrow accepted 505")
+	_expect(BARROW_TRUE["hour"] != "496", "barrow accepted 496")
+	_expect(BARROW_TRUE["hour"] != "497", "barrow accepted 497")
+	_expect(BARROW_TRUE["hour"] != "498", "barrow accepted the crocket hour")
+	_expect(BARROW_TRUE["hour"] != "499", "barrow accepted 499")
+	_expect(BARROW_TRUE["hour"] != "500", "barrow accepted 500")
+	_expect(BARROW_TRUE["hour"] != "491", "barrow accepted 491")
+	_expect(BARROW_TRUE["hour"] != "492", "barrow accepted 492")
+	_expect(BARROW_TRUE["hour"] != "493", "barrow accepted the fleuron hour")
+	_expect(BARROW_TRUE["hour"] != "494", "barrow accepted 494")
+	_expect(BARROW_TRUE["hour"] != "495", "barrow accepted 495")
+	_expect(BARROW_TRUE["hour"] != "486", "barrow accepted 486")
+	_expect(BARROW_TRUE["hour"] != "487", "barrow accepted 487")
+	_expect(BARROW_TRUE["hour"] != "488", "barrow accepted the saltire hour")
+	_expect(BARROW_TRUE["hour"] != "489", "barrow accepted 489")
+	_expect(BARROW_TRUE["hour"] != "490", "barrow accepted 490")
+	_expect(BARROW_TRUE["hour"] != "481", "barrow accepted 481")
+	_expect(BARROW_TRUE["hour"] != "482", "barrow accepted 482")
+	_expect(BARROW_TRUE["hour"] != "483", "barrow accepted the star hour")
+	_expect(BARROW_TRUE["hour"] != "484", "barrow accepted 484")
+	_expect(BARROW_TRUE["hour"] != "485", "barrow accepted 485")
+	_expect(BARROW_TRUE["hour"] != "476", "barrow accepted 476")
+	_expect(BARROW_TRUE["hour"] != "477", "barrow accepted 477")
+	_expect(BARROW_TRUE["hour"] != "478", "barrow accepted the zigzag hour")
+	_expect(BARROW_TRUE["hour"] != "479", "barrow accepted 479")
+	_expect(BARROW_TRUE["hour"] != "480", "barrow accepted 480")
+	_expect(BARROW_TRUE["hour"] != "471", "barrow accepted 471")
+	_expect(BARROW_TRUE["hour"] != "472", "barrow accepted 472")
+	_expect(BARROW_TRUE["hour"] != "473", "barrow accepted the pellet hour")
+	_expect(BARROW_TRUE["hour"] != "474", "barrow accepted 474")
+	_expect(BARROW_TRUE["hour"] != "475", "barrow accepted 475")
+	_expect(BARROW_TRUE["hour"] != "466", "barrow accepted 466")
+	_expect(BARROW_TRUE["hour"] != "467", "barrow accepted 467")
+	_expect(BARROW_TRUE["hour"] != "468", "barrow accepted the nailhead hour")
+	_expect(BARROW_TRUE["hour"] != "469", "barrow accepted 469")
+	_expect(BARROW_TRUE["hour"] != "470", "barrow accepted 470")
+	_expect(BARROW_TRUE["hour"] != "461", "barrow accepted 461")
+	_expect(BARROW_TRUE["hour"] != "462", "barrow accepted 462")
+	_expect(BARROW_TRUE["hour"] != "463", "barrow accepted the ballflower hour")
+	_expect(BARROW_TRUE["hour"] != "464", "barrow accepted 464")
+	_expect(BARROW_TRUE["hour"] != "465", "barrow accepted 465")
+	_expect(BARROW_TRUE["hour"] != "456", "barrow accepted 456")
+	_expect(BARROW_TRUE["hour"] != "457", "barrow accepted 457")
+	_expect(BARROW_TRUE["hour"] != "458", "barrow accepted the rosewindow hour")
+	_expect(BARROW_TRUE["hour"] != "459", "barrow accepted 459")
+	_expect(BARROW_TRUE["hour"] != "460", "barrow accepted 460")
+	_expect(BARROW_TRUE["hour"] != "451", "barrow accepted 451")
+	_expect(BARROW_TRUE["hour"] != "452", "barrow accepted 452")
+	_expect(BARROW_TRUE["hour"] != "453", "barrow accepted the lancet hour")
+	_expect(BARROW_TRUE["hour"] != "454", "barrow accepted 454")
+	_expect(BARROW_TRUE["hour"] != "455", "barrow accepted 455")
+	_expect(BARROW_TRUE["hour"] != "446", "barrow accepted 446")
+	_expect(BARROW_TRUE["hour"] != "447", "barrow accepted 447")
+	_expect(BARROW_TRUE["hour"] != "448", "barrow accepted the oculus hour")
+	_expect(BARROW_TRUE["hour"] != "449", "barrow accepted 449")
+	_expect(BARROW_TRUE["hour"] != "450", "barrow accepted 450")
+	_expect(BARROW_TRUE["hour"] != "441", "barrow accepted 441")
+	_expect(BARROW_TRUE["hour"] != "442", "barrow accepted 442")
+	_expect(BARROW_TRUE["hour"] != "443", "barrow accepted the mandorla hour")
+	_expect(BARROW_TRUE["hour"] != "444", "barrow accepted 444")
+	_expect(BARROW_TRUE["hour"] != "445", "barrow accepted 445")
+	_expect(BARROW_TRUE["hour"] != "436", "barrow accepted 436")
+	_expect(BARROW_TRUE["hour"] != "437", "barrow accepted 437")
+	_expect(BARROW_TRUE["hour"] != "438", "barrow accepted the ogive hour")
+	_expect(BARROW_TRUE["hour"] != "439", "barrow accepted 439")
+	_expect(BARROW_TRUE["hour"] != "440", "barrow accepted 440")
+	_expect(BARROW_TRUE["hour"] != "431", "barrow accepted 431")
+	_expect(BARROW_TRUE["hour"] != "432", "barrow accepted 432")
+	_expect(BARROW_TRUE["hour"] != "433", "barrow accepted the vesica hour")
+	_expect(BARROW_TRUE["hour"] != "434", "barrow accepted 434")
+	_expect(BARROW_TRUE["hour"] != "435", "barrow accepted 435")
+	_expect(BARROW_TRUE["hour"] != "426", "barrow accepted 426")
+	_expect(BARROW_TRUE["hour"] != "427", "barrow accepted 427")
+	_expect(BARROW_TRUE["hour"] != "428", "barrow accepted the dagger hour")
+	_expect(BARROW_TRUE["hour"] != "429", "barrow accepted 429")
+	_expect(BARROW_TRUE["hour"] != "430", "barrow accepted 430")
+	_expect(BARROW_TRUE["hour"] != "421", "barrow accepted 421")
+	_expect(BARROW_TRUE["hour"] != "422", "barrow accepted 422")
+	_expect(BARROW_TRUE["hour"] != "423", "barrow accepted the soufflet hour")
+	_expect(BARROW_TRUE["hour"] != "424", "barrow accepted 424")
+	_expect(BARROW_TRUE["hour"] != "425", "barrow accepted 425")
+	_expect(BARROW_TRUE["hour"] != "416", "barrow accepted 416")
+	_expect(BARROW_TRUE["hour"] != "417", "barrow accepted 417")
+	_expect(BARROW_TRUE["hour"] != "418", "barrow accepted the mouchette hour")
+	_expect(BARROW_TRUE["hour"] != "419", "barrow accepted 419")
+	_expect(BARROW_TRUE["hour"] != "420", "barrow accepted 420")
+	_expect(BARROW_TRUE["hour"] != "411", "barrow accepted 411")
+	_expect(BARROW_TRUE["hour"] != "412", "barrow accepted 412")
+	_expect(BARROW_TRUE["hour"] != "413", "barrow accepted the foilage hour")
+	_expect(BARROW_TRUE["hour"] != "414", "barrow accepted 414")
+	_expect(BARROW_TRUE["hour"] != "415", "barrow accepted 415")
+	_expect(BARROW_TRUE["hour"] != "406", "barrow accepted 406")
+	_expect(BARROW_TRUE["hour"] != "407", "barrow accepted 407")
+	_expect(BARROW_TRUE["hour"] != "408", "barrow accepted the foilwork hour")
+	_expect(BARROW_TRUE["hour"] != "409", "barrow accepted 409")
+	_expect(BARROW_TRUE["hour"] != "410", "barrow accepted 410")
+	_expect(BARROW_TRUE["hour"] != "401", "barrow accepted 401")
+	_expect(BARROW_TRUE["hour"] != "402", "barrow accepted 402")
+	_expect(BARROW_TRUE["hour"] != "403", "barrow accepted the unifoil hour")
+	_expect(BARROW_TRUE["hour"] != "404", "barrow accepted 404")
+	_expect(BARROW_TRUE["hour"] != "405", "barrow accepted 405")
+	_expect(BARROW_TRUE["hour"] != "396", "barrow accepted 396")
+	_expect(BARROW_TRUE["hour"] != "397", "barrow accepted 397")
+	_expect(BARROW_TRUE["hour"] != "398", "barrow accepted the nonfoil hour")
+	_expect(BARROW_TRUE["hour"] != "399", "barrow accepted 399")
+	_expect(BARROW_TRUE["hour"] != "400", "barrow accepted 400")
+	_expect(BARROW_TRUE["hour"] != "391", "barrow accepted 391")
+	_expect(BARROW_TRUE["hour"] != "392", "barrow accepted 392")
+	_expect(BARROW_TRUE["hour"] != "393", "barrow accepted the polyfoil hour")
+	_expect(BARROW_TRUE["hour"] != "394", "barrow accepted 394")
+	_expect(BARROW_TRUE["hour"] != "395", "barrow accepted 395")
+	_expect(BARROW_TRUE["hour"] != "386", "barrow accepted 386")
+	_expect(BARROW_TRUE["hour"] != "387", "barrow accepted 387")
+	_expect(BARROW_TRUE["hour"] != "388", "barrow accepted the multifoil hour")
+	_expect(BARROW_TRUE["hour"] != "389", "barrow accepted 389")
+	_expect(BARROW_TRUE["hour"] != "390", "barrow accepted 390")
+	_expect(BARROW_TRUE["hour"] != "381", "barrow accepted 381")
+	_expect(BARROW_TRUE["hour"] != "382", "barrow accepted 382")
+	_expect(BARROW_TRUE["hour"] != "383", "barrow accepted the octofoil hour")
+	_expect(BARROW_TRUE["hour"] != "384", "barrow accepted 384")
+	_expect(BARROW_TRUE["hour"] != "385", "barrow accepted 385")
+	_expect(BARROW_TRUE["hour"] != "376", "barrow accepted 376")
+	_expect(BARROW_TRUE["hour"] != "377", "barrow accepted 377")
+	_expect(BARROW_TRUE["hour"] != "378", "barrow accepted the heptfoil hour")
+	_expect(BARROW_TRUE["hour"] != "379", "barrow accepted 379")
+	_expect(BARROW_TRUE["hour"] != "380", "barrow accepted 380")
+	_expect(BARROW_TRUE["hour"] != "371", "barrow accepted 371")
+	_expect(BARROW_TRUE["hour"] != "372", "barrow accepted 372")
+	_expect(BARROW_TRUE["hour"] != "373", "barrow accepted the sexfoil hour")
+	_expect(BARROW_TRUE["hour"] != "374", "barrow accepted 374")
+	_expect(BARROW_TRUE["hour"] != "375", "barrow accepted 375")
+	_expect(BARROW_TRUE["hour"] != "366", "barrow accepted 366")
+	_expect(BARROW_TRUE["hour"] != "367", "barrow accepted 367")
+	_expect(BARROW_TRUE["hour"] != "368", "barrow accepted the cinquefoil hour")
+	_expect(BARROW_TRUE["hour"] != "369", "barrow accepted 369")
+	_expect(BARROW_TRUE["hour"] != "370", "barrow accepted 370")
+	_expect(BARROW_TRUE["hour"] != "361", "barrow accepted 361")
+	_expect(BARROW_TRUE["hour"] != "362", "barrow accepted 362")
+	_expect(BARROW_TRUE["hour"] != "363", "barrow accepted the quatrefoil hour")
+	_expect(BARROW_TRUE["hour"] != "364", "barrow accepted 364")
+	_expect(BARROW_TRUE["hour"] != "365", "barrow accepted 365")
+	_expect(BARROW_TRUE["hour"] != "356", "barrow accepted 356")
+	_expect(BARROW_TRUE["hour"] != "357", "barrow accepted 357")
+	_expect(BARROW_TRUE["hour"] != "358", "barrow accepted the cartouche hour")
+	_expect(BARROW_TRUE["hour"] != "359", "barrow accepted 359")
+	_expect(BARROW_TRUE["hour"] != "360", "barrow accepted 360")
+	_expect(BARROW_TRUE["hour"] != "351", "barrow accepted 351")
+	_expect(BARROW_TRUE["hour"] != "352", "barrow accepted 352")
+	_expect(BARROW_TRUE["hour"] != "353", "barrow accepted the medallion hour")
+	_expect(BARROW_TRUE["hour"] != "354", "barrow accepted 354")
+	_expect(BARROW_TRUE["hour"] != "355", "barrow accepted 355")
+	_expect(BARROW_TRUE["hour"] != "346", "barrow accepted 346")
+	_expect(BARROW_TRUE["hour"] != "347", "barrow accepted 347")
+	_expect(BARROW_TRUE["hour"] != "348", "barrow accepted the boss hour")
+	_expect(BARROW_TRUE["hour"] != "349", "barrow accepted 349")
+	_expect(BARROW_TRUE["hour"] != "350", "barrow accepted 350")
+	_expect(BARROW_TRUE["hour"] != "341", "barrow accepted 341")
+	_expect(BARROW_TRUE["hour"] != "342", "barrow accepted 342")
+	_expect(BARROW_TRUE["hour"] != "343", "barrow accepted the roundel hour")
+	_expect(BARROW_TRUE["hour"] != "344", "barrow accepted 344")
+	_expect(BARROW_TRUE["hour"] != "345", "barrow accepted 345")
+	_expect(BARROW_TRUE["hour"] != "336", "barrow accepted 336")
+	_expect(BARROW_TRUE["hour"] != "337", "barrow accepted 337")
+	_expect(BARROW_TRUE["hour"] != "338", "barrow accepted the rosette hour")
+	_expect(BARROW_TRUE["hour"] != "339", "barrow accepted 339")
+	_expect(BARROW_TRUE["hour"] != "340", "barrow accepted 340")
+	_expect(BARROW_TRUE["hour"] != "331", "barrow accepted 331")
+	_expect(BARROW_TRUE["hour"] != "332", "barrow accepted 332")
+	_expect(BARROW_TRUE["hour"] != "333", "barrow accepted the patera hour")
+	_expect(BARROW_TRUE["hour"] != "334", "barrow accepted 334")
+	_expect(BARROW_TRUE["hour"] != "335", "barrow accepted 335")
+	_expect(BARROW_TRUE["hour"] != "326", "barrow accepted 326")
+	_expect(BARROW_TRUE["hour"] != "327", "barrow accepted 327")
+	_expect(BARROW_TRUE["hour"] != "328", "barrow accepted the palmette hour")
+	_expect(BARROW_TRUE["hour"] != "329", "barrow accepted 329")
+	_expect(BARROW_TRUE["hour"] != "330", "barrow accepted 330")
+	_expect(BARROW_TRUE["hour"] != "321", "barrow accepted 321")
+	_expect(BARROW_TRUE["hour"] != "322", "barrow accepted 322")
+	_expect(BARROW_TRUE["hour"] != "323", "barrow accepted the rinceau hour")
+	_expect(BARROW_TRUE["hour"] != "324", "barrow accepted 324")
+	_expect(BARROW_TRUE["hour"] != "325", "barrow accepted 325")
+	_expect(BARROW_TRUE["hour"] != "316", "barrow accepted 316")
+	_expect(BARROW_TRUE["hour"] != "317", "barrow accepted 317")
+	_expect(BARROW_TRUE["hour"] != "318", "barrow accepted the pelta hour")
+	_expect(BARROW_TRUE["hour"] != "319", "barrow accepted 319")
+	_expect(BARROW_TRUE["hour"] != "320", "barrow accepted 320")
+	_expect(BARROW_TRUE["hour"] != "283", "barrow accepted the fret hour")
+	_expect(BARROW_TRUE["hour"] != "313", "barrow accepted the basketwork hour")
+	_expect(BARROW_TRUE["hour"] != "308", "barrow accepted the strapwork hour")
+	_expect(BARROW_TRUE["hour"] != "303", "barrow accepted the knotwork hour")
+	_expect(BARROW_TRUE["hour"] != "298", "barrow accepted the diaper hour")
+	_expect(BARROW_TRUE["hour"] != "293", "barrow accepted the interlace hour")
+	_expect(BARROW_TRUE["hour"] != "288", "barrow accepted the meander hour")
+	_expect(BARROW_TRUE["hour"] != "278", "barrow accepted the guilloche hour")
+	_expect(BARROW_TRUE["hour"] != "273", "barrow accepted the helix hour")
+	_expect(BARROW_TRUE["hour"] != "268", "barrow accepted the volute hour")
+	_expect(BARROW_TRUE["hour"] != "263", "barrow accepted the chevron hour")
+	_expect(BARROW_TRUE["hour"] != "258", "barrow accepted the cable hour")
+	_expect(BARROW_TRUE["hour"] != "253", "barrow accepted the bowtell hour")
+	_expect(BARROW_TRUE["hour"] != "248", "barrow accepted the regula hour")
+	_expect(BARROW_TRUE["hour"] != "243", "barrow accepted the triglyph hour")
+	_expect(BARROW_TRUE["hour"] != "238", "barrow accepted the metope hour")
+	_expect(BARROW_TRUE["hour"] != "233", "barrow accepted the bellcast hour")
+	_expect(BARROW_TRUE["hour"] != "228", "barrow accepted the talon hour")
+	_expect(BARROW_TRUE["hour"] != "223", "barrow accepted the trochilus hour")
+	_expect(BARROW_TRUE["hour"] != "218", "barrow accepted the apophyge hour")
+	_expect(BARROW_TRUE["hour"] != "213", "barrow accepted 213")
+	_expect(BARROW_TRUE["hour"] != "208", "barrow accepted 208")
+	_expect(BARROW_TRUE["hour"] != "203", "barrow accepted 203")
+	_expect(BARROW_TRUE["hour"] != "198", "barrow accepted 198")
+	_expect(BARROW_TRUE["hour"] != "193", "barrow accepted 193")
+	_expect(BARROW_TRUE["hour"] != "188", "barrow accepted 188")
+	_expect(BARROW_TRUE["hour"] != "183", "barrow accepted 183")
+	_expect(BARROW_TRUE["hour"] != "178", "barrow accepted 178")
+	_expect(BARROW_TRUE["hour"] != "173", "barrow accepted 173")
+	_expect(BARROW_TRUE["hour"] != "168", "barrow accepted 168")
+	_expect(BARROW_TRUE["hour"] != "163", "barrow accepted 163")
+	_expect(BARROW_TRUE["hour"] != "158", "barrow accepted 158")
+	_expect(BARROW_TRUE["hour"] != "153", "barrow accepted 153")
+	var before_barrow: Array = before_tumulus.duplicate()
+	before_barrow.append([Tumulus, TUMULUS_TRUE, "tumulus"])
+	for row in before_barrow:
+		var book = row[0]
+		var truth: Dictionary = row[1]
+		var name := str(row[2])
+		_expect(BARROW_TRUE["who"] != truth["who"], "barrow copied the %s taker" % name)
+		_expect(BARROW_TRUE["place"] != truth["place"], "barrow copied the %s room" % name)
+		_expect(BARROW_TRUE["hour"] != str(truth["hour"]), "barrow copied the %s hour" % name)
+		_expect_rejected(BARROW_TRUE, book)
+		_expect_rejected(truth, Barrow)
+	_expect(TUMULUS_TRUE["who"] == "Osred" and TUMULUS_TRUE["place"] == "hypogeum" and TUMULUS_TRUE["hour"] == "778", "the tumulus should still accept Osred in the hypogeum at 778")
+	_expect(CROMLECH_TRUE["who"] == "Saewulf" and CROMLECH_TRUE["place"] == "columbarium" and CROMLECH_TRUE["hour"] == "773", "the cromlech should still accept Saewulf in the columbarium at 773")
+	_expect(DOLMEN_TRUE["who"] == "Sigeberht" and DOLMEN_TRUE["place"] == "charnel" and DOLMEN_TRUE["hour"] == "768", "the dolmen should still accept Sigeberht in the charnel at 768")
+	_expect(MENHIR_TRUE["who"] == "Ceolnoth" and MENHIR_TRUE["place"] == "ossuary" and MENHIR_TRUE["hour"] == "763", "the menhir should still accept Ceolnoth in the ossuary at 763")
+	_expect(MASSEBAH_TRUE["who"] == "Wulfred" and MASSEBAH_TRUE["place"] == "cathedra" and MASSEBAH_TRUE["hour"] == "758", "the massebah should still accept Wulfred in the cathedra at 758")
+	_expect(BAETYLUS_TRUE["who"] == "Sigered" and BAETYLUS_TRUE["place"] == "martyrium" and BAETYLUS_TRUE["hour"] == "753", "the baetylus should still accept Sigered in the martyrium at 753")
+	_expect(KORAI_TRUE["who"] == "Wulfled" and KORAI_TRUE["place"] == "prostas" and KORAI_TRUE["hour"] == "748", "the korai should still accept Wulfled in the prostas at 748")
+	_expect(XOANA_TRUE["who"] == "Aethelgifu" and XOANA_TRUE["place"] == "pastas" and XOANA_TRUE["hour"] == "743", "the xoana should still accept Aethelgifu in the pastas at 743")
+	_expect(SPECIES_TRUE["who"] == "Eadsige" and SPECIES_TRUE["place"] == "megaron" and SPECIES_TRUE["hour"] == "738", "the species should still accept Eadsige in the megaron at 738")
+	_expect(TYPUS_TRUE["who"] == "Wiglaf" and TYPUS_TRUE["place"] == "adyton" and TYPUS_TRUE["hour"] == "733", "the typus should still accept Wiglaf in the adyton at 733")
+	_expect(SIMULACRA_TRUE["who"] == "Coenwulf" and SIMULACRA_TRUE["place"] == "opisthodomos" and SIMULACRA_TRUE["hour"] == "728", "the simulacra should still accept Coenwulf in the opisthodomos at 728")
+	_expect(LARVA_TRUE["who"] == "Wulfhere" and LARVA_TRUE["place"] == "lararium" and LARVA_TRUE["hour"] == "723", "the larva should still accept Wulfhere in the lararium at 723")
+	_expect(NAOS_TRUE["who"] == "Egbert" and NAOS_TRUE["place"] == "vestibulum" and NAOS_TRUE["hour"] == "718", "the naos should still accept Egbert in the vestibulum at 718")
+	_expect(BOMOS_TRUE["who"] == "Godgifu" and BOMOS_TRUE["place"] == "compluvium" and BOMOS_TRUE["hour"] == "713", "the bomos should still accept Godgifu in the compluvium at 713")
+	_expect(HIERON_TRUE["who"] == "Aelfgifu" and HIERON_TRUE["place"] == "camera" and HIERON_TRUE["hour"] == "708", "the hieron should still accept Aelfgifu in the camera at 708")
+	_expect(NUMEN_TRUE["who"] == "Aethelweard" and NUMEN_TRUE["place"] == "baptistery" and NUMEN_TRUE["hour"] == "703", "the numen should still accept Aethelweard in the baptistery at 703")
+	_expect(IDOLUM_TRUE["who"] == "Aethelnoth" and IDOLUM_TRUE["place"] == "skeuophylakion" and IDOLUM_TRUE["hour"] == "698", "the idolum should still accept Aethelnoth in the skeuophylakion at 698")
+	_expect(FIGURA_TRUE["who"] == "Aelfstan" and FIGURA_TRUE["place"] == "parecclesion" and FIGURA_TRUE["hour"] == "693", "the figura should still accept Aelfstan in the parecclesion at 693")
+	_expect(STATUA_TRUE["who"] == "Unspac" and STATUA_TRUE["place"] == "katholikon" and STATUA_TRUE["hour"] == "688", "the statua should still accept Unspac in the katholikon at 688")
+	_expect(EFFIGIES_TRUE["who"] == "Stanhard" and EFFIGIES_TRUE["place"] == "trapeza" and EFFIGIES_TRUE["hour"] == "683", "the effigies should still accept Stanhard in the trapeza at 683")
+	_expect(IMAGO_TRUE["who"] == "Iudhael" and IMAGO_TRUE["place"] == "templon" and IMAGO_TRUE["hour"] == "678", "the imago should still accept Iudhael in the templon at 678")
+	_expect(SIGNUM_TRUE["who"] == "Gerbert" and SIGNUM_TRUE["place"] == "synthronon" and SIGNUM_TRUE["hour"] == "673", "the signum should still accept Gerbert in the synthronon at 673")
+	_expect(TOTEM_TRUE["who"] == "Baudri" and TOTEM_TRUE["place"] == "pastophoria" and TOTEM_TRUE["hour"] == "668", "the totem should still accept Baudri in the pastophoria at 668")
+	_expect(FETISH_TRUE["who"] == "Winemar" and FETISH_TRUE["place"] == "prothesis" and FETISH_TRUE["hour"] == "663", "the fetish should still accept Winemar in the prothesis at 663")
+	_expect(CULTUS_TRUE["who"] == "Rainard" and CULTUS_TRUE["place"] == "diaconicon" and CULTUS_TRUE["hour"] == "658", "the cultus should still accept Rainard in the diaconicon at 658")
+	_expect(EIKON_TRUE["who"] == "Gundulf" and EIKON_TRUE["place"] == "maenianum" and EIKON_TRUE["hour"] == "653", "the eikon should still accept Gundulf in the maenianum at 653")
+	_expect(HEDOS_TRUE["who"] == "Gerold" and HEDOS_TRUE["place"] == "coenaculum" and HEDOS_TRUE["hour"] == "648", "the hedos should still accept Gerold in the coenaculum at 648")
+	_expect(SANIS_TRUE["who"] == "Ansgot" and SANIS_TRUE["place"] == "cenaculum" and SANIS_TRUE["hour"] == "643", "the sanis should still accept Ansgot in the cenaculum at 643")
+	_expect(KOLOSSOS_TRUE["who"] == "Quentin" and KOLOSSOS_TRUE["place"] == "cenatio" and KOLOSSOS_TRUE["hour"] == "638", "the kolossos should still accept Quentin in the cenatio at 638")
+	_expect(SPHYRELATON_TRUE["who"] == "Ingram" and SPHYRELATON_TRUE["place"] == "diaeta" and SPHYRELATON_TRUE["hour"] == "633", "the sphyrelaton should still accept Ingram in the diaeta at 633")
+	_expect(ACROLITH_TRUE["who"] == "David" and ACROLITH_TRUE["place"] == "gynaeceum" and ACROLITH_TRUE["hour"] == "628", "the acrolith should still accept David in the gynaeceum at 628")
+	_expect(BRETAS_TRUE["who"] == "Erinald" and BRETAS_TRUE["place"] == "andron" and BRETAS_TRUE["hour"] == "623", "the bretas should still accept Erinald in the andron at 623")
+	_expect(NAISKOS_TRUE["who"] == "Oddo" and NAISKOS_TRUE["place"] == "oecus" and NAISKOS_TRUE["hour"] == "618", "the naiskos should still accept Oddo in the oecus at 618")
+	_expect(SIMULACRUM_TRUE["who"] == "Ponce" and SIMULACRUM_TRUE["place"] == "impluvium" and SIMULACRUM_TRUE["hour"] == "613", "the simulacrum should still accept Ponce in the impluvium at 613")
+	_expect(EIDOLON_TRUE["who"] == "Guibert" and EIDOLON_TRUE["place"] == "peristylium" and EIDOLON_TRUE["hour"] == "608", "the eidolon should still accept Guibert in the peristylium at 608")
+	_expect(AGALMA_TRUE["who"] == "Wihomarc" and AGALMA_TRUE["place"] == "xystus" and AGALMA_TRUE["hour"] == "603", "the agalma should still accept Wihomarc in the xystus at 603")
+	_expect(SPHINX_TRUE["who"] == "Roul" and SPHINX_TRUE["place"] == "spital" and SPHINX_TRUE["hour"] == "598", "the sphinx should still accept Roul in the spital at 598")
+	_expect(CIPPUS_TRUE["who"] == "Ranulph" and CIPPUS_TRUE["place"] == "hospitium" and CIPPUS_TRUE["hour"] == "593", "the cippus should still accept Ranulph in the hospitium at 593")
+	_expect(STELE_TRUE["who"] == "Reinald" and STELE_TRUE["place"] == "latrine" and STELE_TRUE["hour"] == "588", "the stele should still accept Reinald in the latrine at 588")
+	_expect(COLOSSUS_TRUE["who"] == "Wimund" and COLOSSUS_TRUE["place"] == "bower" and COLOSSUS_TRUE["hour"] == "583", "the colossus should still accept Wimund in the bower at 583")
+	_expect(XOANON_TRUE["who"] == "Thorkell" and XOANON_TRUE["place"] == "dovecote" and XOANON_TRUE["hour"] == "578", "the xoanon should still accept Thorkell in the dovecote at 578")
+	_expect(ACROTERIUM_TRUE["who"] == "Helgot" and ACROTERIUM_TRUE["place"] == "palaestra" and ACROTERIUM_TRUE["hour"] == "573", "the acroterium should still accept Helgot in the palaestra at 573")
+	_expect(STYLITE_TRUE["who"] == "Fawkes" and STYLITE_TRUE["place"] == "olearium" and STYLITE_TRUE["hour"] == "568", "the stylite should still accept Fawkes in the olearium at 568")
+	_expect(ATLANTID_TRUE["who"] == "Waldin" and ATLANTID_TRUE["place"] == "unctorium" and ATLANTID_TRUE["hour"] == "563", "the atlantid should still accept Waldin in the unctorium at 563")
+	_expect(CANEPHORA_TRUE["who"] == "Walchelin" and CANEPHORA_TRUE["place"] == "laconicum" and CANEPHORA_TRUE["hour"] == "558", "the canephora should still accept Walchelin in the laconicum at 558")
+	_expect(ATLAS_TRUE["who"] == "Manasser" and ATLAS_TRUE["place"] == "sudatorium" and ATLAS_TRUE["hour"] == "553", "the atlas should still accept Manasser in the sudatorium at 553")
+	_expect(HERM_TRUE["who"] == "Hasculf" and HERM_TRUE["place"] == "apodyterium" and HERM_TRUE["hour"] == "548", "the herm should still accept Hasculf in the apodyterium at 548")
+	_expect(CARYATID_TRUE["who"] == "Amauri" and CARYATID_TRUE["place"] == "praefurnium" and CARYATID_TRUE["hour"] == "543", "the caryatid should still accept Amauri in the praefurnium at 543")
+	_expect(ATLANTES_TRUE["who"] == "Serlo" and ATLANTES_TRUE["place"] == "pentice" and ATLANTES_TRUE["hour"] == "538", "the atlantes should still accept Serlo in the pentice at 538")
+	_expect(PUTTO_TRUE["who"] == "Jocelyn" and PUTTO_TRUE["place"] == "consistory" and PUTTO_TRUE["hour"] == "533", "the putto should still accept Jocelyn in the consistory at 533")
+	_expect(AEGICRANE_TRUE["who"] == "Wymond" and AEGICRANE_TRUE["place"] == "dortoir" and AEGICRANE_TRUE["hour"] == "528", "the aegicrane should still accept Wymond in the dortoir at 528")
+	_expect(BUCRANIUM_TRUE["who"] == "Joscelin" and BUCRANIUM_TRUE["place"] == "novices" and BUCRANIUM_TRUE["hour"] == "523", "the bucranium should still accept Joscelin in the novices at 523")
+	_expect(TELAMON_TRUE["who"] == "Silvester" and TELAMON_TRUE["place"] == "calefactorium" and TELAMON_TRUE["hour"] == "518", "the telamon should still accept Silvester in the calefactorium at 518")
+	_expect(GROTESQUE_TRUE["who"] == "Waleran" and GROTESQUE_TRUE["place"] == "dayroom" and GROTESQUE_TRUE["hour"] == "513", "the grotesque should still accept Waleran in the dayroom at 513")
+	_expect(GARGOYLE_TRUE["who"] == "Amaury" and GARGOYLE_TRUE["place"] == "auditory" and GARGOYLE_TRUE["hour"] == "508", "the gargoyle should still accept Amaury in the auditory at 508")
+	_expect(FINIAL_TRUE["who"] == "Swein" and FINIAL_TRUE["place"] == "collatio" and FINIAL_TRUE["hour"] == "503", "the finial should still accept Swein in the collatio at 503")
+	_expect(CROCKET_TRUE["who"] == "Durand" and CROCKET_TRUE["place"] == "nightstair" and CROCKET_TRUE["hour"] == "498", "the crocket should still accept Durand in the nightstair at 498")
+	_expect(FLEURON_TRUE["who"] == "Nigel" and FLEURON_TRUE["place"] == "daystair" and FLEURON_TRUE["hour"] == "493", "the fleuron should still accept Nigel in the daystair at 493")
+	_expect(SALTIRE_TRUE["who"] == "Vitalis" and SALTIRE_TRUE["place"] == "reclusory" and SALTIRE_TRUE["hour"] == "488", "the saltire should still accept Vitalis in the reclusory at 488")
+	_expect(STAR_TRUE["who"] == "Ansculf" and STAR_TRUE["place"] == "portico" and STAR_TRUE["hour"] == "483", "the star should still accept Ansculf in the portico at 483")
+	_expect(ZIGZAG_TRUE["who"] == "Maino" and ZIGZAG_TRUE["place"] == "vestiary" and ZIGZAG_TRUE["hour"] == "478", "the zigzag should still accept Maino in the vestiary at 478")
+	_expect(PELLET_TRUE["who"] == "Erneis" and PELLET_TRUE["place"] == "guesten" and PELLET_TRUE["hour"] == "473", "the pellet should still accept Erneis in the guesten at 473")
+	_expect(NAILHEAD_TRUE["who"] == "Arnulf" and NAILHEAD_TRUE["place"] == "fratry" and NAILHEAD_TRUE["hour"] == "468", "the nailhead should still accept Arnulf in the fratry at 468")
+	_expect(BALLFLOWER_TRUE["who"] == "Ordgar" and BALLFLOWER_TRUE["place"] == "hostry" and BALLFLOWER_TRUE["hour"] == "463", "the ballflower should still accept Ordgar in the hostry at 463")
+	_expect(ROSEWINDOW_TRUE["who"] == "Hamo" and ROSEWINDOW_TRUE["place"] == "checker" and ROSEWINDOW_TRUE["hour"] == "458", "the rosewindow should still accept Hamo in the checker at 458")
+	_expect(LANCET_TRUE["who"] == "Hamelin" and LANCET_TRUE["place"] == "farmery" and LANCET_TRUE["hour"] == "453", "the lancet should still accept Hamelin in the farmery at 453")
+	_expect(OCULUS_TRUE["who"] == "Ansketil" and OCULUS_TRUE["place"] == "muniment" and OCULUS_TRUE["hour"] == "448", "the oculus should still accept Ansketil in the muniment at 448")
+	_expect(MANDORLA_TRUE["who"] == "Herfast" and MANDORLA_TRUE["place"] == "parlor" and MANDORLA_TRUE["hour"] == "443", "the mandorla should still accept Herfast in the parlor at 443")
+	_expect(OGIVE_TRUE["who"] == "Sigeric" and OGIVE_TRUE["place"] == "dormitory" and OGIVE_TRUE["hour"] == "438", "the ogive should still accept Sigeric in the dormitory at 438")
+	_expect(VESICA_TRUE["who"] == "Gerard" and VESICA_TRUE["place"] == "warming" and VESICA_TRUE["hour"] == "433", "the vesica should still accept Gerard in the warming at 433")
+	_expect(DAGGER_TRUE["who"] == "Thurstan" and DAGGER_TRUE["place"] == "atrium" and DAGGER_TRUE["hour"] == "428", "the dagger should still accept Thurstan in the atrium at 428")
+	_expect(SOUFFLET_TRUE["who"] == "Wulfric" and SOUFFLET_TRUE["place"] == "caldarium" and SOUFFLET_TRUE["hour"] == "423", "the soufflet should still accept Wulfric in the caldarium at 423")
+	_expect(MOUCHETTE_TRUE["who"] == "Alfric" and MOUCHETTE_TRUE["place"] == "infirmary" and MOUCHETTE_TRUE["hour"] == "418", "the mouchette should still accept Alfric in the infirmary at 418")
+	_expect(FOILAGE_TRUE["who"] == "Uhtred" and FOILAGE_TRUE["place"] == "almonry" and FOILAGE_TRUE["hour"] == "413", "the foilage should still accept Uhtred in the almonry at 413")
+	_expect(FOILWORK_TRUE["who"] == "Edgar" and FOILWORK_TRUE["place"] == "frater" and FOILWORK_TRUE["hour"] == "408", "the foilwork should still accept Edgar in the frater at 408")
+	_expect(UNIFOIL_TRUE["who"] == "Wilfrid" and UNIFOIL_TRUE["place"] == "necessarium" and UNIFOIL_TRUE["hour"] == "403", "the unifoil should still accept Wilfrid in the necessarium at 403")
+	_expect(NONFOIL_TRUE["who"] == "Waltheof" and NONFOIL_TRUE["place"] == "privy" and NONFOIL_TRUE["hour"] == "398", "the nonfoil should still accept Waltheof in the privy at 398")
+	_expect(POLYFOIL_TRUE["who"] == "Theobald" and POLYFOIL_TRUE["place"] == "stable" and POLYFOIL_TRUE["hour"] == "393", "the polyfoil should still accept Theobald in the stable at 393")
+	_expect(MULTIFOIL_TRUE["who"] == "Muriel" and MULTIFOIL_TRUE["place"] == "byre" and MULTIFOIL_TRUE["hour"] == "388", "the multifoil should still accept Muriel in the byre at 388")
+	_expect(OCTOFOIL_TRUE["who"] == "Felicia" and OCTOFOIL_TRUE["place"] == "mews" and OCTOFOIL_TRUE["hour"] == "383", "the octofoil should still accept Felicia in the mews at 383")
+	_expect(HEPTFOIL_TRUE["who"] == "Basilia" and HEPTFOIL_TRUE["place"] == "armoury" and HEPTFOIL_TRUE["hour"] == "378", "the heptfoil should still accept Basilia in the armoury at 378")
+	_expect(SEXFOIL_TRUE["who"] == "Elizabeth" and SEXFOIL_TRUE["place"] == "linhay" and SEXFOIL_TRUE["hour"] == "373", "the sexfoil should still accept Elizabeth in the linhay at 373")
+	_expect(CINQUEFOIL_TRUE["who"] == "Gillian" and CINQUEFOIL_TRUE["place"] == "granary" and CINQUEFOIL_TRUE["hour"] == "368", "the cinquefoil should still accept Gillian in the granary at 368")
+	_expect(QUATREFOIL_TRUE["who"] == "Emelina" and QUATREFOIL_TRUE["place"] == "laundry" and QUATREFOIL_TRUE["hour"] == "363", "the quatrefoil should still accept Emelina in the laundry at 363")
+	_expect(CARTOUCHE_TRUE["who"] == "Benedicta" and CARTOUCHE_TRUE["place"] == "napery" and CARTOUCHE_TRUE["hour"] == "358", "the cartouche should still accept Benedicta in the napery at 358")
+	_expect(MEDALLION_TRUE["who"] == "Melisende" and MEDALLION_TRUE["place"] == "saucery" and MEDALLION_TRUE["hour"] == "353", "the medallion should still accept Melisende in the saucery at 353")
+	_expect(BOSS_TRUE["who"] == "Sybil" and BOSS_TRUE["place"] == "spicery" and BOSS_TRUE["hour"] == "348", "the boss should still accept Sybil in the spicery at 348")
+	_expect(ROUNDEL_TRUE["who"] == "Piers" and ROUNDEL_TRUE["place"] == "ewery" and ROUNDEL_TRUE["hour"] == "343", "the roundel should still accept Piers in the ewery at 343")
+	_expect(ROSETTE_TRUE["who"] == "Gervase" and ROSETTE_TRUE["place"] == "garderobe" and ROSETTE_TRUE["hour"] == "338", "the rosette should still accept Gervase in the garderobe at 338")
+	_expect(PATERA_TRUE["who"] == "Baldwin" and PATERA_TRUE["place"] == "wardrobe" and PATERA_TRUE["hour"] == "333", "the patera should still accept Baldwin in the wardrobe at 333")
+	_expect(PALMETTE_TRUE["who"] == "Humphrey" and PALMETTE_TRUE["place"] == "chandlery" and PALMETTE_TRUE["hour"] == "328", "the palmette should still accept Humphrey in the chandlery at 328")
+	_expect(RINCEAU_TRUE["who"] == "Nicholas" and RINCEAU_TRUE["place"] == "parlour" and RINCEAU_TRUE["hour"] == "323", "the rinceau should still accept Nicholas in the parlour at 323")
+	_expect(PELTA_TRUE["who"] == "Ralph" and PELTA_TRUE["place"] == "stillroom" and PELTA_TRUE["hour"] == "318", "the pelta should still accept Ralph in the stillroom at 318")
+	_expect(BASKETWORK_TRUE["who"] == "Beatrice" and BASKETWORK_TRUE["place"] == "dairy" and BASKETWORK_TRUE["hour"] == "313", "the basketwork should still accept Beatrice in the dairy at 313")
+	_expect(STRAPWORK_TRUE["who"] == "Edmund" and STRAPWORK_TRUE["place"] == "buttery" and STRAPWORK_TRUE["hour"] == "308", "the strapwork should still accept Edmund in the buttery at 308")
+	_expect(KNOTWORK_TRUE["who"] == "John" and KNOTWORK_TRUE["place"] == "larder" and KNOTWORK_TRUE["hour"] == "303", "the knotwork should still accept John in the larder at 303")
+	_expect(DIAPER_TRUE["who"] == "Margaret" and DIAPER_TRUE["place"] == "scullery" and DIAPER_TRUE["hour"] == "298", "the diaper should still accept Margaret in the scullery at 298")
+	_expect(INTERLACE_TRUE["who"] == "Robert" and INTERLACE_TRUE["place"] == "closet" and INTERLACE_TRUE["hour"] == "293", "the interlace should still accept Robert in the closet at 293")
+	_expect(MEANDER_TRUE["who"] == "William" and MEANDER_TRUE["place"] == "solar" and MEANDER_TRUE["hour"] == "288", "the meander should still accept William in the solar at 288")
+	_expect(FRET_TRUE["who"] == "Henry" and FRET_TRUE["place"] == "attic" and FRET_TRUE["hour"] == "283", "the fret should still accept Henry in the attic at 283")
+	_expect(GUILLOCHE_TRUE["who"] == "Alfred" and GUILLOCHE_TRUE["place"] == "garret" and GUILLOCHE_TRUE["hour"] == "278", "the guilloche should still accept Alfred in the garret at 278")
+	_expect(HELIX_TRUE["who"] == "Godwin" and HELIX_TRUE["place"] == "crypt" and HELIX_TRUE["hour"] == "273", "the helix should still accept Godwin in the crypt at 273")
+	_expect(VOLUTE_TRUE["who"] == "Aethelred" and VOLUTE_TRUE["place"] == "slype" and VOLUTE_TRUE["hour"] == "268", "the volute should still accept Aethelred in the slype at 268")
+	_expect(CHEVRON_TRUE["who"] == "Aethelflaed" and CHEVRON_TRUE["place"] == "reredos" and CHEVRON_TRUE["hour"] == "263", "the chevron should still accept Aethelflaed in the reredos at 263")
+	_expect(CABLE_TRUE["who"] == "Aelfwig" and CABLE_TRUE["place"] == "pulpitum" and CABLE_TRUE["hour"] == "258", "the cable should still accept Aelfwig in the pulpitum at 258")
+	_expect(BOWTELL_TRUE["who"] == "Siward" and BOWTELL_TRUE["place"] == "chevet" and BOWTELL_TRUE["hour"] == "253", "the bowtell should still accept Siward in the chevet at 253")
+	_expect(REGULA_TRUE["who"] == "Hereward" and REGULA_TRUE["place"] == "dorter" and REGULA_TRUE["hour"] == "248", "the regula should still accept Hereward in the dorter at 248")
+	_expect(TRIGLYPH_TRUE["who"] == "Osric" and TRIGLYPH_TRUE["place"] == "retrochoir" and TRIGLYPH_TRUE["hour"] == "243", "the triglyph should still accept Osric in the retrochoir at 243")
+	_expect(METOPE_TRUE["who"] == "Aelfric" and METOPE_TRUE["place"] == "clerestory" and METOPE_TRUE["hour"] == "238", "the metope should still accept Aelfric in the clerestory at 238")
+	_expect(BELLCAST_TRUE["who"] == "Cuthbert" and BELLCAST_TRUE["place"] == "triforium" and BELLCAST_TRUE["hour"] == "233", "the bellcast should still accept Cuthbert in the triforium at 233")
+	_expect(TALON_TRUE["who"] == "Selwyn" and TALON_TRUE["place"] == "undercroft" and TALON_TRUE["hour"] == "228", "the talon should still accept Selwyn in the undercroft at 228")
+	_expect(APOPHYGE_TRUE["who"] == "Linnea" and APOPHYGE_TRUE["place"] == "chapel" and APOPHYGE_TRUE["hour"] == "218", "the apophyge should still accept Linnea in the chapel at 218")
+	_expect(TROCHILUS_TRUE["who"] == "Colin" and TROCHILUS_TRUE["place"] == "ambulatory" and TROCHILUS_TRUE["hour"] == "223", "the trochilus should still accept Colin in the ambulatory at 223")
+	_expect(TAENIA_TRUE["who"] == "Elsie" and TAENIA_TRUE["place"] == "cloister" and TAENIA_TRUE["hour"] == "213", "the taenia should still accept Elsie in the cloister at 213")
+	_expect(MODILLION_TRUE["who"] == "Hilda" and MODILLION_TRUE["place"] == "narthex" and MODILLION_TRUE["hour"] == "208", "the modillion should still accept Hilda in the narthex at 208")
+	_expect(MUTULE_TRUE["who"] == "Marta" and MUTULE_TRUE["place"] == "transept" and MUTULE_TRUE["hour"] == "203", "the mutule should still accept Marta in the transept at 203")
+	_expect(GUTTA_TRUE["who"] == "Ingrid" and GUTTA_TRUE["place"] == "apse" and GUTTA_TRUE["hour"] == "198", "the gutta should still accept Ingrid in the apse at 198")
+	_expect(REGLET_TRUE["who"] == "Iris" and REGLET_TRUE["place"] == "nave" and REGLET_TRUE["hour"] == "193", "the reglet should still accept Iris in the nave at 193")
+	_expect(GIRDLE_TRUE["who"] == "Agnes" and GIRDLE_TRUE["place"] == "bole" and GIRDLE_TRUE["hour"] == "188", "the girdle should still accept Agnes in the bole at 188")
+	_expect(ABACUS_TRUE["who"] == "Una" and ABACUS_TRUE["place"] == "socle" and ABACUS_TRUE["hour"] == "183", "the abacus should still accept Una in the socle at 183")
+	_expect(LISTEL_TRUE["who"] == "Giles" and LISTEL_TRUE["place"] == "plinth" and LISTEL_TRUE["hour"] == "178", "the listel should still accept Giles in the plinth at 178")
+	_expect(HOOD_TRUE["who"] == "Hugo" and HOOD_TRUE["place"] == "sycamore" and HOOD_TRUE["hour"] == "173", "the hood should still accept Hugo in the sycamore at 173")
+	_expect(ANNULET_TRUE["who"] == "Clive" and ANNULET_TRUE["place"] == "beech" and ANNULET_TRUE["hour"] == "168", "the annulet should still accept Clive in the beech at 168")
+	_expect(REED_TRUE["who"] == "Greta" and REED_TRUE["place"] == "ogee" and REED_TRUE["hour"] == "163", "the reed should still accept Greta in the ogee at 163")
+	_expect(CAVETTO_TRUE["who"] == "Seth" and CAVETTO_TRUE["place"] == "dentil" and CAVETTO_TRUE["hour"] == "158", "the cavetto should still accept Seth in the dentil at 158")
+	_expect(CYMA_TRUE["who"] == "Ruth" and CYMA_TRUE["place"] == "bolection" and CYMA_TRUE["hour"] == "153", "the cyma should still accept Ruth in the bolection at 153")
+	_expect(SCOTIA_TRUE["who"] == "Willa" and SCOTIA_TRUE["place"] == "hollow" and SCOTIA_TRUE["hour"] == "148", "the scotia should still accept Willa in the hollow at 148")
+	_expect(CHAMFER_TRUE["who"] == "Merrick" and CHAMFER_TRUE["place"] == "block" and CHAMFER_TRUE["hour"] == "143", "the chamfer should still accept Merrick in the block at 143")
+	_expect(QUIRK_TRUE["who"] == "Ross" and QUIRK_TRUE["place"] == "scratch" and QUIRK_TRUE["hour"] == "138", "the quirk should still accept Ross in the scratch at 138")
+	_expect(DOWEL_TRUE["who"] == "Faye" and DOWEL_TRUE["place"] == "bit" and DOWEL_TRUE["hour"] == "128", "the dowel should still accept Faye in the bit at 128")
+	_expect(TONGUE_TRUE["who"] == "Shay" and TONGUE_TRUE["place"] == "knife" and TONGUE_TRUE["hour"] == "133", "the tongue should still accept Shay in the knife at 133")
+	_expect(HAUNCH_TRUE["who"] == "Rhys" and HAUNCH_TRUE["place"] == "fore" and HAUNCH_TRUE["hour"] == "123", "the haunch should still accept Rhys in the fore at 123")
+	_expect(FINGER_TRUE["who"] == "Clem" and FINGER_TRUE["place"] == "pad" and FINGER_TRUE["hour"] == "118", "the finger should still accept Clem in the pad at 118")
+	for row in before_barrow:
+		var book = row[0]
+		var name := str(row[2])
+		for person in Barrow.PEOPLE:
+			_expect(not book.PEOPLE.has(person), "barrow cast repeats %s from the %s" % [person, name])
+		for place in Barrow.PLACES:
+			_expect(not book.PLACES.has(place), "barrow rooms repeat %s from the %s" % [place, name])
+		for hour in Barrow.HOURS:
+			_expect(not book.HOURS.has(hour), "barrow hours repeat %s from the %s" % [hour, name])
+	for forbidden_person in ["Osred", "Oswulf", "Egbin", "Saewulf", "Ealdwulf", "Ealdfrith", "Sigeberht", "Saebert", "Saeward", "Ceolnoth", "Aethelheard", "Aethelhard", "Wulfred", "Beorhtwulf", "Beorhtsige", "Sigered", "Wigheard", "Wigmund", "Wulfled", "Sigeferth", "Ealdgyth", "Aethelgifu", "Aelfthryth", "Aelfled", "Eadsige", "Leofgifu", "Wulfgifu", "Wiglaf", "Beornwulf", "Burgred", "Coenwulf", "Cynewulf", "Ecgberht", "Wulfhere", "Aethelbald", "Aethelberht", "Egbert", "Offa", "Peada", "Godgifu", "Cnut", "Sweyn", "Aelfgifu", "Aelfhun", "Aelfheah", "Aethelweard", "Aethelwine", "Aethelwulf", "Aethelnoth", "Aethelric", "Fulcher", "Aelfstan", "Aelfweard", "Aelfwine", "Unspac", "Aelfgar", "Aelfnoth", "Stanhard", "Tihel", "Turchetill", "Iudhael", "Judicael", "Malger", "Gerbert", "Girald", "Gunfrid", "Baudri", "Frodo", "Gerald", "Winemar", "Ansfrid", "Ansger", "Rainard", "Sigar", "Theodoric", "Gundulf", "Ingulf", "Lanfranc", "Gerold", "Giffard", "Goisfrid", "Ansgot", "Baldric", "Frawin", "Quentin", "Reynold", "Vincent", "Ingram", "Laurence", "Oliver", "David", "Francis", "Godfrey", "Erinald", "Adam", "Arnold", "Oddo", "Guanel", "Helto", "Ponce", "Walo", "Eudo", "Guibert", "Gunter", "Jordan", "Wihomarc", "Wybert", "Yvon", "Roul", "Wido", "Wiger", "Ranulph", "Roland", "Rolf", "Reinald", "Rabel", "Ralf", "Wimund", "Ailward", "Ailwin", "Thorkell", "Ulric", "Wimarc", "Helgot", "Odard", "Radulf", "Fawkes", "Gamel", "Harding", "Waldin", "Anketil", "Ascelin", "Walchelin", "Harduin", "Humfrey", "Manasser", "Milo", "Rotrou", "Hasculf", "Hervey", "Lancelin", "Amauri", "Ernis", "Rainer", "Serlo", "Wace", "Yves", "Jocelyn", "Lucas", "Payn", "Wymond", "Anschetil", "Engelram", "Joscelin", "Pagan", "Saer", "Silvester", "Warin", "Aubrey", "Waleran", "Brian", "Drew", "Amaury", "Ernald", "Rainald", "Swein", "Bondi", "Alberic", "Durand", "Eustace", "Herbert", "Nigel", "Warner", "Fulbert", "Vitalis", "Aiulf", "Hacon", "Ansculf", "Herluin", "Turold", "Maino", "Toli", "Tovi", "Erneis", "Girold", "Juhel", "Arnulf", "Berenger", "Conan", "Ordgar", "Osferth", "Toki", "Hamo", "Ailred", "Ceolwulf", "Hamelin", "Samson", "Picot", "Ansketil", "Drogo", "Fulk", "Herfast", "Thorold", "Wigod", "Sigeric", "Wulfwig", "Aelfsige", "Gerard", "Hubert", "Oswin", "Thurstan", "Lefric", "Bernard", "Wulfric", "Godric", "Aethelstan", "Alfric", "Osbern", "Turstin", "Uhtred", "Bertram", "Maurice", "Edgar", "Harold", "Morcar", "Wilfrid", "Oswald", "Edwin", "Waltheof", "Gospatric", "Dunstan", "Theobald", "Jocelin", "Reginald", "Muriel", "Scholastica", "Susanna", "Felicia", "Griselda", "Hodierna", "Basilia", "Dionisia", "Johanna", "Elizabeth", "Isolde", "Helewise", "Gillian", "Katherine", "Clarice", "Emelina", "Richenda", "Juliana", "Benedicta", "Hildegard", "Avelina", "Melisende", "Christiana", "Petronilla", "Sybil", "Sibyl", "Idonea", "Piers", "Lettice", "Millicent", "Gervase", "Rohese", "Miles", "Baldwin", "Hawise", "Ranulf", "Humphrey", "Margery", "Osmund", "Nicholas", "Constance", "Peter", "Ralph", "Helen", "Martin", "Beatrice", "Roger", "Gilbert", "Edmund", "Alice", "Cecily", "John", "Joan", "Cecilia", "Margaret", "Philip", "Thomas", "Robert", "Isabel", "Geoffrey", "William", "Adelaide", "Louis", "Henry", "Eleanor", "Richard", "Alfred", "Matilda", "Stephen", "Godwin", "Emma", "Edward", "Aethelred", "Beorhtric", "Raedwald", "Aethelflaed", "Byrhtnoth", "Oswiu", "Aelfwig", "Cynesige", "Wulfthryth", "Siward", "Gytha", "Ealdred", "Hereward", "Godiva", "Leofric", "Osric", "Wulfrun", "Aethelthryth", "Aelfric", "Leofwine", "Eadgyth", "Cuthbert", "Wulfstan", "Frideswide", "Selwyn", "Osbert", "Mildred", "Colin", "Lars", "Ines", "Linnea", "Rune", "Sigrid", "Elsie", "Stig", "Maud", "Hilda", "Astrid", "Einar", "Marta", "Freya", "Signe", "Ingrid", "Tove", "Remy", "Iris", "Otto", "Leif", "Agnes", "Simon", "Felix", "Una", "Hart", "Pearl", "Giles", "Nora", "Ellis", "Hugo", "Nina", "Walter", "Clive", "Edith", "Maude", "Greta", "Nolan", "Celia", "Seth", "Ida", "Vera", "Ruth", "Amos", "Lena", "Willa", "Nils", "Cora", "Merrick", "Enid", "Petra", "Ross", "Pia", "Jude", "Shay", "Dell", "Glen", "Faye", "Kerr", "Brynn", "Lisle", "Mab", "Rhys", "Clem", "Gale", "Boyd", "Hob", "Nairn", "Cole", "Nye", "Yew", "Pry", "Orrin", "Venn", "Haim", "Senn", "Voss", "Cade", "Kern", "Phel", "Tarn", "Quill", "Wend", "Sile", "Jute", "Harl", "Neve", "Luth", "Ewan", "Maren", "Hollin", "Tansy", "Solt", "Quern", "Arlo", "Keel", "Weske", "Doss", "Yarrow", "Peck", "Vetch", "Odell", "Brigg", "Maeve", "Jory", "Perrin", "Hester", "Gwyn", "Idris", "Brea", "Ansel", "Colm", "Rho", "Lumen", "Kit", "Sera", "Pim", "Joss", "Clinden", "Ness", "Edda", "Tess", "Ivo", "Wynn", "Quin", "Mara", "Sable", "Holt", "Lin", "Opal"]:
+		_expect(not Barrow.PEOPLE.has(forbidden_person), "barrow cast must not take %s" % forbidden_person)
+	_expect(Barrow.role_phrase("Egbryht") == "the barrow hand", "the barrow should call Egbryht the barrow hand")
+	_expect(Barrow.role_phrase("Egelbert") == "the lignumvitae hand", "the barrow should call Egelbert the lignumvitae hand")
+	_expect(Barrow.role_phrase("Egelwin") == "the berm clerk", "the barrow should call Egelwin the berm clerk")
+	for forbidden_place in ["hypogeum", "glacis", "bo", "charnel", "hoarding", "kyoketsu", "ossuary", "lowside", "surujin", "cathedra", "lychnoscope", "manriki", "martyrium", "arrowloop", "kusarifundo", "prostas", "battlement", "chigiriki", "pastas", "rampart", "jumonji", "megaron", "alure", "corsesque", "adyton", "loophole", "poleaxe", "opisthodomos", "balistraria", "pollaxe", "lararium", "machicolation", "daneaxe", "vestibulum", "stringcourse", "verutum", "compluvium", "extrados", "framea", "camera", "intrados", "kusarigama", "baptistery", "splay", "rawcon", "skeuophylakion", "reveal", "spetum", "parecclesion", "crenel", "roncone", "katholikon", "merlon", "kontos", "trapeza", "embrasure", "sarissa", "templon", "fenestella", "hasta", "synthronon", "hagioscope", "pilum", "pastophoria", "squint", "scythe", "prothesis", "eaves", "couse", "diaconicon", "verge", "ahlspiess", "maenianum", "barge", "korseke", "coenaculum", "ridge", "sparth", "cenaculum", "sacring", "bardiche", "cenatio", "sanctusbell", "plancon", "diaeta", "matroneum", "goedendag", "gynaeceum", "pediment", "gisarme", "andron", "epistyle", "jedburgh", "oecus", "akroterion", "lochaber", "impluvium", "antefix", "jeddart", "peristylium", "acroterion", "partizan", "xystus", "aetoma", "corseque", "spital", "crowstep", "ranseur", "hospitium", "rhenish", "trident", "latrine", "baldacchino", "spontoon", "bower", "dome", "partisan", "dovecote", "lookout", "halberd", "palaestra", "gazebo", "guisarme", "olearium", "mirador", "fauchard", "unctorium", "exedra", "vouge", "laconicum", "rotunda", "glaive", "sudatorium", "monopteros", "falx", "apodyterium", "tempietto", "shillelagh", "praefurnium", "aedicula", "tetsubo", "pentice", "bellcote", "tekko", "consistory", "tourelle", "nunchaku", "dortoir", "tabernacle", "tanbo", "novices", "aedicule", "hanbo", "calefactorium", "tholos", "kuwa", "dayroom", "lantern", "jutte", "auditory", "louvre", "tonfa", "collatio", "steeple", "sai", "nightstair", "dormer", "katana", "daystair", "gablet", "uchigatana", "reclusory", "lucarne", "kanabo", "portico", "canopy", "bisento", "vestiary", "dossal", "nata", "guesten", "minaret", "nodachi", "fratry", "campanile", "tachi", "hostry", "belvedere", "wakizashi", "checker", "bartizan", "tanto", "farmery", "turret", "kiguchi", "muniment", "cupola", "chona", "parlor", "fleche", "shiage", "dormitory", "aumbry", "nakashi", "warming", "confessio", "tsuki", "atrium", "ciborium", "kigoroshi", "caldarium", "anchorage", "atari", "infirmary", "westwork", "masakari", "almonry", "belfry", "uchigane", "frater", "spire", "keshi", "necessarium", "tester", "kozuchi", "privy", "pyx", "sashigane", "stable", "retable", "sumitsubo", "byre", "lavabo", "kiri", "mews", "misericord", "sori", "armoury", "carrel", "tataki", "linhay", "baldachin", "mukomachi", "granary", "piscina", "kogatana", "laundry", "tympanum", "shakuri", "napery", "stoup", "sakuri", "saucery", "shrine", "kamanza", "spicery", "sanctuary", "kushihiki", "ewery", "reliquary", "mentori", "garderobe", "parclose", "sokomaru", "wardrobe", "garth", "yariganna", "chandlery", "feretory", "genno", "parlour", "chapter", "kanna", "stillroom", "sacristy", "nomi", "dairy", "sacrarium", "kuginuki", "buttery", "parvis", "yokobiki", "larder", "chancel", "anakagi", "scullery", "rood", "uba", "closet", "lectern", "mawashi", "solar", "tribune", "hikitori", "attic", "loggia", "kugihiki", "garret", "oriel", "anahiki", "crypt", "chantry", "maebiki", "slype", "aumbrey", "azebiki", "reredos", "credence", "nokogiri", "pulpitum", "sedilia", "kataba", "chevet", "locutory", "ryoba", "dorter", "galilee", "dozuki", "retrochoir", "refectory", "lozenge", "clerestory", "presbytery", "tinttool", "triforium", "calefactory", "elliptic", "undercroft", "scriptorium", "onglette", "ambulatory", "oratory", "burin", "chapel", "quire", "graver", "cloister", "vestry", "slick", "narthex", "aisle", "broach", "transept", "porch", "reamer", "apse", "perch", "fid", "nave", "settle", "bodkin", "bole", "trestle", "fillister", "socle", "holdfast", "hatchet", "plinth", "trammel", "template", "sycamore", "compass", "trying", "beech", "burnisher", "drawshave", "ogee", "nosing", "rounder", "dentil", "bullnose", "twibil", "bolection", "inshave", "froe", "hollow", "riffler", "scorp", "block", "file", "travisher", "scratch", "snib", "veiner", "knife", "punch", "scribe", "bit", "auger", "brace", "jointer", "smoother", "fore", "drawknife", "spokeshave", "firmer", "plough", "float", "gimlet", "router", "scraper", "adze", "gouge", "rasp", "bevel", "saw", "square", "bead", "plane", "gauge", "mallet", "chisel", "last", "awl", "vise", "stile", "apron", "press", "loft", "bench", "shop", "yard", "cellar", "shed", "rail", "kettle", "walk", "vat", "line", "nursery", "row", "gate", "lehr", "marver", "pot", "gallery", "stair", "pan", "cistern", "rake_bay"]:
+		_expect(not Barrow.PLACES.has(forbidden_place), "barrow rooms must not take the %s" % forbidden_place)
+	_expect(not Barrow.HOURS.has("6"), "barrow hours must not take 6")
+	_expect(not Barrow.HOURS.has("7"), "barrow hours must not take 7")
+	_expect(not Barrow.HOURS.has("8"), "barrow hours must not take 8")
+	_expect(not Barrow.HOURS.has("9"), "barrow hours must not take 9")
+	_expect(not Barrow.HOURS.has("10"), "barrow hours must not take 10")
+	_expect(not Barrow.HOURS.has("60"), "barrow hours must not take 60")
+	_expect(not Barrow.HOURS.has("61"), "barrow hours must not take 61")
+	_expect(not Barrow.HOURS.has("62"), "barrow hours must not take 62")
+	_expect(not Barrow.HOURS.has("63"), "barrow hours must not take 63")
+	_expect(not Barrow.HOURS.has("64"), "barrow hours must not take 64")
+	_expect(not Barrow.HOURS.has("65"), "barrow hours must not take 65")
+	_expect(not Barrow.HOURS.has("66"), "barrow hours must not take 66")
+	_expect(not Barrow.HOURS.has("67"), "barrow hours must not take 67")
+	_expect(not Barrow.HOURS.has("68"), "barrow hours must not take 68")
+	_expect(not Barrow.HOURS.has("69"), "barrow hours must not take 69")
+	_expect(not Barrow.HOURS.has("70"), "barrow hours must not take 70")
+	_expect(not Barrow.HOURS.has("71"), "barrow hours must not take 71")
+	_expect(not Barrow.HOURS.has("72"), "barrow hours must not take 72")
+	_expect(not Barrow.HOURS.has("73"), "barrow hours must not take 73")
+	_expect(not Barrow.HOURS.has("74"), "barrow hours must not take 74")
+	_expect(not Barrow.HOURS.has("75"), "barrow hours must not take 75")
+	_expect(not Barrow.HOURS.has("76"), "barrow hours must not take 76")
+	_expect(not Barrow.HOURS.has("77"), "barrow hours must not take 77")
+	_expect(not Barrow.HOURS.has("78"), "barrow hours must not take 78")
+	_expect(not Barrow.HOURS.has("79"), "barrow hours must not take 79")
+	_expect(not Barrow.HOURS.has("80"), "barrow hours must not take 80")
+	_expect(not Barrow.HOURS.has("81"), "barrow hours must not take 81")
+	_expect(not Barrow.HOURS.has("82"), "barrow hours must not take 82")
+	_expect(not Barrow.HOURS.has("83"), "barrow hours must not take 83")
+	_expect(not Barrow.HOURS.has("84"), "barrow hours must not take 84")
+	_expect(not Barrow.HOURS.has("85"), "barrow hours must not take 85")
+	_expect(not Barrow.HOURS.has("86"), "barrow hours must not take 86")
+	_expect(not Barrow.HOURS.has("87"), "barrow hours must not take 87")
+	_expect(not Barrow.HOURS.has("88"), "barrow hours must not take 88")
+	_expect(not Barrow.HOURS.has("89"), "barrow hours must not take 89")
+	_expect(not Barrow.HOURS.has("90"), "barrow hours must not take 90")
+	_expect(not Barrow.HOURS.has("91"), "barrow hours must not take 91")
+	_expect(not Barrow.HOURS.has("92"), "barrow hours must not take 92")
+	_expect(not Barrow.HOURS.has("93"), "barrow hours must not take 93")
+	_expect(not Barrow.HOURS.has("94"), "barrow hours must not take 94")
+	_expect(not Barrow.HOURS.has("95"), "barrow hours must not take 95")
+	_expect(not Barrow.HOURS.has("96"), "barrow hours must not take 96")
+	_expect(not Barrow.HOURS.has("97"), "barrow hours must not take 97")
+	_expect(not Barrow.HOURS.has("98"), "barrow hours must not take 98")
+	_expect(not Barrow.HOURS.has("99"), "barrow hours must not take 99")
+	_expect(not Barrow.HOURS.has("100"), "barrow hours must not take 100")
+	_expect(not Barrow.HOURS.has("101"), "barrow hours must not take 101")
+	_expect(not Barrow.HOURS.has("102"), "barrow hours must not take 102")
+	_expect(not Barrow.HOURS.has("103"), "barrow hours must not take 103")
+	_expect(not Barrow.HOURS.has("104"), "barrow hours must not take 104")
+	_expect(not Barrow.HOURS.has("105"), "barrow hours must not take 105")
+	_expect(not Barrow.HOURS.has("106"), "barrow hours must not take 106")
+	_expect(not Barrow.HOURS.has("107"), "barrow hours must not take 107")
+	_expect(not Barrow.HOURS.has("108"), "barrow hours must not take 108")
+	_expect(not Barrow.HOURS.has("109"), "barrow hours must not take 109")
+	_expect(not Barrow.HOURS.has("110"), "barrow hours must not take 110")
+	_expect(not Barrow.HOURS.has("111"), "barrow hours must not take 111")
+	_expect(not Barrow.HOURS.has("112"), "barrow hours must not take 112")
+	_expect(not Barrow.HOURS.has("113"), "barrow hours must not take 113")
+	_expect(not Barrow.HOURS.has("114"), "barrow hours must not take 114")
+	_expect(not Barrow.HOURS.has("115"), "barrow hours must not take 115")
+	_expect(not Barrow.HOURS.has("116"), "barrow hours must not take 116")
+	_expect(not Barrow.HOURS.has("117"), "barrow hours must not take 117")
+	_expect(not Barrow.HOURS.has("118"), "barrow hours must not take 118")
+	_expect(not Barrow.HOURS.has("119"), "barrow hours must not take 119")
+	_expect(not Barrow.HOURS.has("120"), "barrow hours must not take 120")
+	_expect(not Barrow.HOURS.has("121"), "barrow hours must not take 121")
+	_expect(not Barrow.HOURS.has("122"), "barrow hours must not take 122")
+	_expect(not Barrow.HOURS.has("123"), "barrow hours must not take 123")
+	_expect(not Barrow.HOURS.has("124"), "barrow hours must not take 124")
+	_expect(not Barrow.HOURS.has("125"), "barrow hours must not take 125")
+	_expect(not Barrow.HOURS.has("126"), "barrow hours must not take 126")
+	_expect(not Barrow.HOURS.has("127"), "barrow hours must not take 127")
+	_expect(not Barrow.HOURS.has("128"), "barrow hours must not take 128")
+	_expect(not Barrow.HOURS.has("129"), "barrow hours must not take 129")
+	_expect(not Barrow.HOURS.has("130"), "barrow hours must not take 130")
+	_expect(not Barrow.HOURS.has("131"), "barrow hours must not take 131")
+	_expect(not Barrow.HOURS.has("132"), "barrow hours must not take 132")
+	_expect(not Barrow.HOURS.has("133"), "barrow hours must not take 133")
+	_expect(not Barrow.HOURS.has("134"), "barrow hours must not take 134")
+	_expect(not Barrow.HOURS.has("135"), "barrow hours must not take 135")
+	_expect(not Barrow.HOURS.has("136"), "barrow hours must not take 136")
+	_expect(not Barrow.HOURS.has("137"), "barrow hours must not take 137")
+	_expect(not Barrow.HOURS.has("138"), "barrow hours must not take 138")
+	_expect(not Barrow.HOURS.has("139"), "barrow hours must not take 139")
+	_expect(not Barrow.HOURS.has("140"), "barrow hours must not take 140")
+	_expect(not Barrow.HOURS.has("141"), "barrow hours must not take 141")
+	_expect(not Barrow.HOURS.has("142"), "barrow hours must not take 142")
+	_expect(not Barrow.HOURS.has("143"), "barrow hours must not take 143")
+	_expect(not Barrow.HOURS.has("144"), "barrow hours must not take 144")
+	_expect(not Barrow.HOURS.has("145"), "barrow hours must not take 145")
+	_expect(not Barrow.HOURS.has("146"), "barrow hours must not take 146")
+	_expect(not Barrow.HOURS.has("147"), "barrow hours must not take 147")
+	_expect(not Barrow.HOURS.has("148"), "barrow hours must not take 148")
+	_expect(not Barrow.HOURS.has("149"), "barrow hours must not take 149")
+	_expect(not Barrow.HOURS.has("150"), "barrow hours must not take 150")
+	_expect(not Barrow.HOURS.has("151"), "barrow hours must not take 151")
+	_expect(not Barrow.HOURS.has("152"), "barrow hours must not take 152")
+	_expect(not Barrow.HOURS.has("153"), "barrow hours must not take 153")
+	_expect(not Barrow.HOURS.has("154"), "barrow hours must not take 154")
+	_expect(not Barrow.HOURS.has("155"), "barrow hours must not take 155")
+	_expect(not Barrow.HOURS.has("156"), "barrow hours must not take 156")
+	_expect(not Barrow.HOURS.has("157"), "barrow hours must not take 157")
+	_expect(not Barrow.HOURS.has("158"), "barrow hours must not take 158")
+	_expect(not Barrow.HOURS.has("159"), "barrow hours must not take 159")
+	_expect(not Barrow.HOURS.has("160"), "barrow hours must not take 160")
+	_expect(not Barrow.HOURS.has("161"), "barrow hours must not take 161")
+	_expect(not Barrow.HOURS.has("162"), "barrow hours must not take 162")
+	_expect(not Barrow.HOURS.has("163"), "barrow hours must not take 163")
+	_expect(not Barrow.HOURS.has("164"), "barrow hours must not take 164")
+	_expect(not Barrow.HOURS.has("165"), "barrow hours must not take 165")
+	_expect(not Barrow.HOURS.has("166"), "barrow hours must not take 166")
+	_expect(not Barrow.HOURS.has("167"), "barrow hours must not take 167")
+	_expect(not Barrow.HOURS.has("168"), "barrow hours must not take 168")
+	_expect(not Barrow.HOURS.has("169"), "barrow hours must not take 169")
+	_expect(not Barrow.HOURS.has("170"), "barrow hours must not take 170")
+	_expect(not Barrow.HOURS.has("171"), "barrow hours must not take 171")
+	_expect(not Barrow.HOURS.has("172"), "barrow hours must not take 172")
+	_expect(not Barrow.HOURS.has("173"), "barrow hours must not take 173")
+	_expect(not Barrow.HOURS.has("174"), "barrow hours must not take 174")
+	_expect(not Barrow.HOURS.has("175"), "barrow hours must not take 175")
+	_expect(not Barrow.HOURS.has("176"), "barrow hours must not take 176")
+	_expect(not Barrow.HOURS.has("177"), "barrow hours must not take 177")
+	_expect(not Barrow.HOURS.has("178"), "barrow hours must not take 178")
+	_expect(not Barrow.HOURS.has("179"), "barrow hours must not take 179")
+	_expect(not Barrow.HOURS.has("180"), "barrow hours must not take 180")
+	_expect(not Barrow.HOURS.has("181"), "barrow hours must not take 181")
+	_expect(not Barrow.HOURS.has("182"), "barrow hours must not take 182")
+	_expect(not Barrow.HOURS.has("183"), "barrow hours must not take 183")
+	_expect(not Barrow.HOURS.has("184"), "barrow hours must not take 184")
+	_expect(not Barrow.HOURS.has("185"), "barrow hours must not take 185")
+	_expect(not Barrow.HOURS.has("186"), "barrow hours must not take 186")
+	_expect(not Barrow.HOURS.has("187"), "barrow hours must not take 187")
+	_expect(not Barrow.HOURS.has("188"), "barrow hours must not take 188")
+	_expect(not Barrow.HOURS.has("189"), "barrow hours must not take 189")
+	_expect(not Barrow.HOURS.has("190"), "barrow hours must not take 190")
+	_expect(not Barrow.HOURS.has("191"), "barrow hours must not take 191")
+	_expect(not Barrow.HOURS.has("192"), "barrow hours must not take 192")
+	_expect(not Barrow.HOURS.has("193"), "barrow hours must not take 193")
+	_expect(not Barrow.HOURS.has("194"), "barrow hours must not take 194")
+	_expect(not Barrow.HOURS.has("195"), "barrow hours must not take 195")
+	_expect(not Barrow.HOURS.has("196"), "barrow hours must not take 196")
+	_expect(not Barrow.HOURS.has("197"), "barrow hours must not take 197")
+	_expect(not Barrow.HOURS.has("198"), "barrow hours must not take 198")
+	_expect(not Barrow.HOURS.has("199"), "barrow hours must not take 199")
+	_expect(not Barrow.HOURS.has("200"), "barrow hours must not take 200")
+	_expect(not Barrow.HOURS.has("211"), "barrow hours must not take 211")
+	_expect(not Barrow.HOURS.has("212"), "barrow hours must not take 212")
+	_expect(not Barrow.HOURS.has("213"), "barrow hours must not take 213")
+	_expect(not Barrow.HOURS.has("214"), "barrow hours must not take 214")
+	_expect(not Barrow.HOURS.has("215"), "barrow hours must not take 215")
+	_expect(not Barrow.HOURS.has("216"), "barrow hours must not take 216")
+	_expect(not Barrow.HOURS.has("217"), "barrow hours must not take 217")
+	_expect(not Barrow.HOURS.has("218"), "barrow hours must not take 218")
+	_expect(not Barrow.HOURS.has("219"), "barrow hours must not take 219")
+	_expect(not Barrow.HOURS.has("220"), "barrow hours must not take 220")
+	_expect(not Barrow.HOURS.has("221"), "barrow hours must not take 221")
+	_expect(not Barrow.HOURS.has("222"), "barrow hours must not take 222")
+	_expect(not Barrow.HOURS.has("223"), "barrow hours must not take 223")
+	_expect(not Barrow.HOURS.has("224"), "barrow hours must not take 224")
+	_expect(not Barrow.HOURS.has("225"), "barrow hours must not take 225")
+	_expect(not Barrow.HOURS.has("226"), "barrow hours must not take 226")
+	_expect(not Barrow.HOURS.has("227"), "barrow hours must not take 227")
+	_expect(not Barrow.HOURS.has("228"), "barrow hours must not take 228")
+	_expect(not Barrow.HOURS.has("229"), "barrow hours must not take 229")
+	_expect(not Barrow.HOURS.has("230"), "barrow hours must not take 230")
+	_expect(not Barrow.HOURS.has("231"), "barrow hours must not take 231")
+	_expect(not Barrow.HOURS.has("232"), "barrow hours must not take 232")
+	_expect(not Barrow.HOURS.has("233"), "barrow hours must not take 233")
+	_expect(not Barrow.HOURS.has("234"), "barrow hours must not take 234")
+	_expect(not Barrow.HOURS.has("235"), "barrow hours must not take 235")
+	_expect(not Barrow.HOURS.has("236"), "barrow hours must not take 236")
+	_expect(not Barrow.HOURS.has("237"), "barrow hours must not take 237")
+	_expect(not Barrow.HOURS.has("238"), "barrow hours must not take 238")
+	_expect(not Barrow.HOURS.has("239"), "barrow hours must not take 239")
+	_expect(not Barrow.HOURS.has("240"), "barrow hours must not take 240")
+	_expect(not Barrow.HOURS.has("241"), "barrow hours must not take 241")
+	_expect(not Barrow.HOURS.has("242"), "barrow hours must not take 242")
+	_expect(not Barrow.HOURS.has("243"), "barrow hours must not take 243")
+	_expect(not Barrow.HOURS.has("244"), "barrow hours must not take 244")
+	_expect(not Barrow.HOURS.has("245"), "barrow hours must not take 245")
+	_expect(not Barrow.HOURS.has("246"), "barrow hours must not take 246")
+	_expect(not Barrow.HOURS.has("247"), "barrow hours must not take 247")
+	_expect(not Barrow.HOURS.has("248"), "barrow hours must not take 248")
+	_expect(not Barrow.HOURS.has("249"), "barrow hours must not take 249")
+	_expect(not Barrow.HOURS.has("250"), "barrow hours must not take 250")
+	_expect(not Barrow.HOURS.has("251"), "barrow hours must not take 251")
+	_expect(not Barrow.HOURS.has("252"), "barrow hours must not take 252")
+	_expect(not Barrow.HOURS.has("253"), "barrow hours must not take 253")
+	_expect(not Barrow.HOURS.has("254"), "barrow hours must not take 254")
+	_expect(not Barrow.HOURS.has("255"), "barrow hours must not take 255")
+	_expect(not Barrow.HOURS.has("256"), "barrow hours must not take 256")
+	_expect(not Barrow.HOURS.has("257"), "barrow hours must not take 257")
+	_expect(not Barrow.HOURS.has("258"), "barrow hours must not take 258")
+	_expect(not Barrow.HOURS.has("259"), "barrow hours must not take 259")
+	_expect(not Barrow.HOURS.has("260"), "barrow hours must not take 260")
+	_expect(not Barrow.HOURS.has("261"), "barrow hours must not take 261")
+	_expect(not Barrow.HOURS.has("262"), "barrow hours must not take 262")
+	_expect(not Barrow.HOURS.has("263"), "barrow hours must not take 263")
+	_expect(not Barrow.HOURS.has("264"), "barrow hours must not take 264")
+	_expect(not Barrow.HOURS.has("265"), "barrow hours must not take 265")
+	_expect(not Barrow.HOURS.has("266"), "barrow hours must not take 266")
+	_expect(not Barrow.HOURS.has("267"), "barrow hours must not take 267")
+	_expect(not Barrow.HOURS.has("268"), "barrow hours must not take 268")
+	_expect(not Barrow.HOURS.has("269"), "barrow hours must not take 269")
+	_expect(not Barrow.HOURS.has("270"), "barrow hours must not take 270")
+	_expect(not Barrow.HOURS.has("271"), "barrow hours must not take 271")
+	_expect(not Barrow.HOURS.has("272"), "barrow hours must not take 272")
+	_expect(not Barrow.HOURS.has("273"), "barrow hours must not take 273")
+	_expect(not Barrow.HOURS.has("274"), "barrow hours must not take 274")
+	_expect(not Barrow.HOURS.has("275"), "barrow hours must not take 275")
+	_expect(not Barrow.HOURS.has("276"), "barrow hours must not take 276")
+	_expect(not Barrow.HOURS.has("277"), "barrow hours must not take 277")
+	_expect(not Barrow.HOURS.has("278"), "barrow hours must not take 278")
+	_expect(not Barrow.HOURS.has("279"), "barrow hours must not take 279")
+	_expect(not Barrow.HOURS.has("280"), "barrow hours must not take 280")
+	_expect(not Barrow.HOURS.has("281"), "barrow hours must not take 281")
+	_expect(not Barrow.HOURS.has("282"), "barrow hours must not take 282")
+	_expect(not Barrow.HOURS.has("283"), "barrow hours must not take 283")
+	_expect(not Barrow.HOURS.has("284"), "barrow hours must not take 284")
+	_expect(not Barrow.HOURS.has("285"), "barrow hours must not take 285")
+	_expect(not Barrow.HOURS.has("286"), "barrow hours must not take 286")
+	_expect(not Barrow.HOURS.has("287"), "barrow hours must not take 287")
+	_expect(not Barrow.HOURS.has("288"), "barrow hours must not take 288")
+	_expect(not Barrow.HOURS.has("289"), "barrow hours must not take 289")
+	_expect(not Barrow.HOURS.has("290"), "barrow hours must not take 290")
+	_expect(not Barrow.HOURS.has("291"), "barrow hours must not take 291")
+	_expect(not Barrow.HOURS.has("292"), "barrow hours must not take 292")
+	_expect(not Barrow.HOURS.has("293"), "barrow hours must not take 293")
+	_expect(not Barrow.HOURS.has("294"), "barrow hours must not take 294")
+	_expect(not Barrow.HOURS.has("295"), "barrow hours must not take 295")
+	_expect(not Barrow.HOURS.has("296"), "barrow hours must not take 296")
+	_expect(not Barrow.HOURS.has("297"), "barrow hours must not take 297")
+	_expect(not Barrow.HOURS.has("298"), "barrow hours must not take 298")
+	_expect(not Barrow.HOURS.has("299"), "barrow hours must not take 299")
+	_expect(not Barrow.HOURS.has("300"), "barrow hours must not take 300")
+	_expect(not Barrow.HOURS.has("301"), "barrow hours must not take 301")
+	_expect(not Barrow.HOURS.has("302"), "barrow hours must not take 302")
+	_expect(not Barrow.HOURS.has("303"), "barrow hours must not take 303")
+	_expect(not Barrow.HOURS.has("304"), "barrow hours must not take 304")
+	_expect(not Barrow.HOURS.has("305"), "barrow hours must not take 305")
+	_expect(not Barrow.HOURS.has("306"), "barrow hours must not take 306")
+	_expect(not Barrow.HOURS.has("307"), "barrow hours must not take 307")
+	_expect(not Barrow.HOURS.has("308"), "barrow hours must not take 308")
+	_expect(not Barrow.HOURS.has("309"), "barrow hours must not take 309")
+	_expect(not Barrow.HOURS.has("310"), "barrow hours must not take 310")
+	_expect(not Barrow.HOURS.has("311"), "barrow hours must not take 311")
+	_expect(not Barrow.HOURS.has("312"), "barrow hours must not take 312")
+	_expect(not Barrow.HOURS.has("313"), "barrow hours must not take 313")
+	_expect(not Barrow.HOURS.has("314"), "barrow hours must not take 314")
+	_expect(not Barrow.HOURS.has("315"), "barrow hours must not take 315")
+	_expect(not Barrow.HOURS.has("316"), "barrow hours must not take 316")
+	_expect(not Barrow.HOURS.has("317"), "barrow hours must not take 317")
+	_expect(not Barrow.HOURS.has("318"), "barrow hours must not take 318")
+	_expect(not Barrow.HOURS.has("319"), "barrow hours must not take 319")
+	_expect(not Barrow.HOURS.has("320"), "barrow hours must not take 320")
+	_expect(not Barrow.HOURS.has("321"), "barrow hours must not take 321")
+	_expect(not Barrow.HOURS.has("322"), "barrow hours must not take 322")
+	_expect(not Barrow.HOURS.has("323"), "barrow hours must not take 323")
+	_expect(not Barrow.HOURS.has("324"), "barrow hours must not take 324")
+	_expect(not Barrow.HOURS.has("325"), "barrow hours must not take 325")
+	_expect(not Barrow.HOURS.has("326"), "barrow hours must not take 326")
+	_expect(not Barrow.HOURS.has("327"), "barrow hours must not take 327")
+	_expect(not Barrow.HOURS.has("328"), "barrow hours must not take 328")
+	_expect(not Barrow.HOURS.has("329"), "barrow hours must not take 329")
+	_expect(not Barrow.HOURS.has("330"), "barrow hours must not take 330")
+	_expect(not Barrow.HOURS.has("331"), "barrow hours must not take 331")
+	_expect(not Barrow.HOURS.has("332"), "barrow hours must not take 332")
+	_expect(not Barrow.HOURS.has("333"), "barrow hours must not take 333")
+	_expect(not Barrow.HOURS.has("334"), "barrow hours must not take 334")
+	_expect(not Barrow.HOURS.has("335"), "barrow hours must not take 335")
+	_expect(not Barrow.HOURS.has("336"), "barrow hours must not take 336")
+	_expect(not Barrow.HOURS.has("337"), "barrow hours must not take 337")
+	_expect(not Barrow.HOURS.has("338"), "barrow hours must not take 338")
+	_expect(not Barrow.HOURS.has("339"), "barrow hours must not take 339")
+	_expect(not Barrow.HOURS.has("340"), "barrow hours must not take 340")
+	_expect(not Barrow.HOURS.has("341"), "barrow hours must not take 341")
+	_expect(not Barrow.HOURS.has("342"), "barrow hours must not take 342")
+	_expect(not Barrow.HOURS.has("343"), "barrow hours must not take 343")
+	_expect(not Barrow.HOURS.has("344"), "barrow hours must not take 344")
+	_expect(not Barrow.HOURS.has("345"), "barrow hours must not take 345")
+	_expect(not Barrow.HOURS.has("346"), "barrow hours must not take 346")
+	_expect(not Barrow.HOURS.has("347"), "barrow hours must not take 347")
+	_expect(not Barrow.HOURS.has("348"), "barrow hours must not take 348")
+	_expect(not Barrow.HOURS.has("349"), "barrow hours must not take 349")
+	_expect(not Barrow.HOURS.has("350"), "barrow hours must not take 350")
+	_expect(not Barrow.HOURS.has("351"), "barrow hours must not take 351")
+	_expect(not Barrow.HOURS.has("352"), "barrow hours must not take 352")
+	_expect(not Barrow.HOURS.has("353"), "barrow hours must not take 353")
+	_expect(not Barrow.HOURS.has("354"), "barrow hours must not take 354")
+	_expect(not Barrow.HOURS.has("355"), "barrow hours must not take 355")
+	_expect(not Barrow.HOURS.has("356"), "barrow hours must not take 356")
+	_expect(not Barrow.HOURS.has("357"), "barrow hours must not take 357")
+	_expect(not Barrow.HOURS.has("358"), "barrow hours must not take 358")
+	_expect(not Barrow.HOURS.has("359"), "barrow hours must not take 359")
+	_expect(not Barrow.HOURS.has("360"), "barrow hours must not take 360")
+	_expect(not Barrow.HOURS.has("361"), "barrow hours must not take 361")
+	_expect(not Barrow.HOURS.has("362"), "barrow hours must not take 362")
+	_expect(not Barrow.HOURS.has("363"), "barrow hours must not take 363")
+	_expect(not Barrow.HOURS.has("364"), "barrow hours must not take 364")
+	_expect(not Barrow.HOURS.has("365"), "barrow hours must not take 365")
+	_expect(not Barrow.HOURS.has("366"), "barrow hours must not take 366")
+	_expect(not Barrow.HOURS.has("367"), "barrow hours must not take 367")
+	_expect(not Barrow.HOURS.has("368"), "barrow hours must not take 368")
+	_expect(not Barrow.HOURS.has("369"), "barrow hours must not take 369")
+	_expect(not Barrow.HOURS.has("370"), "barrow hours must not take 370")
+	_expect(not Barrow.HOURS.has("371"), "barrow hours must not take 371")
+	_expect(not Barrow.HOURS.has("372"), "barrow hours must not take 372")
+	_expect(not Barrow.HOURS.has("373"), "barrow hours must not take 373")
+	_expect(not Barrow.HOURS.has("374"), "barrow hours must not take 374")
+	_expect(not Barrow.HOURS.has("375"), "barrow hours must not take 375")
+	_expect(not Barrow.HOURS.has("376"), "barrow hours must not take 376")
+	_expect(not Barrow.HOURS.has("377"), "barrow hours must not take 377")
+	_expect(not Barrow.HOURS.has("378"), "barrow hours must not take 378")
+	_expect(not Barrow.HOURS.has("379"), "barrow hours must not take 379")
+	_expect(not Barrow.HOURS.has("380"), "barrow hours must not take 380")
+	_expect(not Barrow.HOURS.has("381"), "barrow hours must not take 381")
+	_expect(not Barrow.HOURS.has("382"), "barrow hours must not take 382")
+	_expect(not Barrow.HOURS.has("383"), "barrow hours must not take 383")
+	_expect(not Barrow.HOURS.has("384"), "barrow hours must not take 384")
+	_expect(not Barrow.HOURS.has("385"), "barrow hours must not take 385")
+	_expect(not Barrow.HOURS.has("386"), "barrow hours must not take 386")
+	_expect(not Barrow.HOURS.has("387"), "barrow hours must not take 387")
+	_expect(not Barrow.HOURS.has("388"), "barrow hours must not take 388")
+	_expect(not Barrow.HOURS.has("389"), "barrow hours must not take 389")
+	_expect(not Barrow.HOURS.has("390"), "barrow hours must not take 390")
+	_expect(not Barrow.HOURS.has("391"), "barrow hours must not take 391")
+	_expect(not Barrow.HOURS.has("392"), "barrow hours must not take 392")
+	_expect(not Barrow.HOURS.has("393"), "barrow hours must not take 393")
+	_expect(not Barrow.HOURS.has("394"), "barrow hours must not take 394")
+	_expect(not Barrow.HOURS.has("395"), "barrow hours must not take 395")
+	_expect(not Barrow.HOURS.has("396"), "barrow hours must not take 396")
+	_expect(not Barrow.HOURS.has("397"), "barrow hours must not take 397")
+	_expect(not Barrow.HOURS.has("398"), "barrow hours must not take 398")
+	_expect(not Barrow.HOURS.has("399"), "barrow hours must not take 399")
+	_expect(not Barrow.HOURS.has("400"), "barrow hours must not take 400")
+	_expect(not Barrow.HOURS.has("401"), "barrow hours must not take 401")
+	_expect(not Barrow.HOURS.has("402"), "barrow hours must not take 402")
+	_expect(not Barrow.HOURS.has("403"), "barrow hours must not take 403")
+	_expect(not Barrow.HOURS.has("404"), "barrow hours must not take 404")
+	_expect(not Barrow.HOURS.has("405"), "barrow hours must not take 405")
+	_expect(not Barrow.HOURS.has("406"), "barrow hours must not take 406")
+	_expect(not Barrow.HOURS.has("407"), "barrow hours must not take 407")
+	_expect(not Barrow.HOURS.has("408"), "barrow hours must not take 408")
+	_expect(not Barrow.HOURS.has("409"), "barrow hours must not take 409")
+	_expect(not Barrow.HOURS.has("410"), "barrow hours must not take 410")
+	_expect(not Barrow.HOURS.has("411"), "barrow hours must not take 411")
+	_expect(not Barrow.HOURS.has("412"), "barrow hours must not take 412")
+	_expect(not Barrow.HOURS.has("413"), "barrow hours must not take 413")
+	_expect(not Barrow.HOURS.has("414"), "barrow hours must not take 414")
+	_expect(not Barrow.HOURS.has("415"), "barrow hours must not take 415")
+	_expect(not Barrow.HOURS.has("416"), "barrow hours must not take 416")
+	_expect(not Barrow.HOURS.has("417"), "barrow hours must not take 417")
+	_expect(not Barrow.HOURS.has("418"), "barrow hours must not take 418")
+	_expect(not Barrow.HOURS.has("419"), "barrow hours must not take 419")
+	_expect(not Barrow.HOURS.has("420"), "barrow hours must not take 420")
+	_expect(not Barrow.HOURS.has("421"), "barrow hours must not take 421")
+	_expect(not Barrow.HOURS.has("422"), "barrow hours must not take 422")
+	_expect(not Barrow.HOURS.has("423"), "barrow hours must not take 423")
+	_expect(not Barrow.HOURS.has("424"), "barrow hours must not take 424")
+	_expect(not Barrow.HOURS.has("425"), "barrow hours must not take 425")
+	_expect(not Barrow.HOURS.has("426"), "barrow hours must not take 426")
+	_expect(not Barrow.HOURS.has("427"), "barrow hours must not take 427")
+	_expect(not Barrow.HOURS.has("428"), "barrow hours must not take 428")
+	_expect(not Barrow.HOURS.has("429"), "barrow hours must not take 429")
+	_expect(not Barrow.HOURS.has("430"), "barrow hours must not take 430")
+	_expect(not Barrow.HOURS.has("431"), "barrow hours must not take 431")
+	_expect(not Barrow.HOURS.has("432"), "barrow hours must not take 432")
+	_expect(not Barrow.HOURS.has("433"), "barrow hours must not take 433")
+	_expect(not Barrow.HOURS.has("434"), "barrow hours must not take 434")
+	_expect(not Barrow.HOURS.has("435"), "barrow hours must not take 435")
+	_expect(not Barrow.HOURS.has("436"), "barrow hours must not take 436")
+	_expect(not Barrow.HOURS.has("437"), "barrow hours must not take 437")
+	_expect(not Barrow.HOURS.has("438"), "barrow hours must not take 438")
+	_expect(not Barrow.HOURS.has("439"), "barrow hours must not take 439")
+	_expect(not Barrow.HOURS.has("440"), "barrow hours must not take 440")
+	_expect(not Barrow.HOURS.has("441"), "barrow hours must not take 441")
+	_expect(not Barrow.HOURS.has("442"), "barrow hours must not take 442")
+	_expect(not Barrow.HOURS.has("443"), "barrow hours must not take 443")
+	_expect(not Barrow.HOURS.has("444"), "barrow hours must not take 444")
+	_expect(not Barrow.HOURS.has("445"), "barrow hours must not take 445")
+	_expect(not Barrow.HOURS.has("446"), "barrow hours must not take 446")
+	_expect(not Barrow.HOURS.has("447"), "barrow hours must not take 447")
+	_expect(not Barrow.HOURS.has("448"), "barrow hours must not take 448")
+	_expect(not Barrow.HOURS.has("449"), "barrow hours must not take 449")
+	_expect(not Barrow.HOURS.has("450"), "barrow hours must not take 450")
+	_expect(not Barrow.HOURS.has("451"), "barrow hours must not take 451")
+	_expect(not Barrow.HOURS.has("452"), "barrow hours must not take 452")
+	_expect(not Barrow.HOURS.has("453"), "barrow hours must not take 453")
+	_expect(not Barrow.HOURS.has("454"), "barrow hours must not take 454")
+	_expect(not Barrow.HOURS.has("455"), "barrow hours must not take 455")
+	_expect(not Barrow.HOURS.has("456"), "barrow hours must not take 456")
+	_expect(not Barrow.HOURS.has("457"), "barrow hours must not take 457")
+	_expect(not Barrow.HOURS.has("458"), "barrow hours must not take 458")
+	_expect(not Barrow.HOURS.has("459"), "barrow hours must not take 459")
+	_expect(not Barrow.HOURS.has("460"), "barrow hours must not take 460")
+	_expect(not Barrow.HOURS.has("461"), "barrow hours must not take 461")
+	_expect(not Barrow.HOURS.has("462"), "barrow hours must not take 462")
+	_expect(not Barrow.HOURS.has("463"), "barrow hours must not take 463")
+	_expect(not Barrow.HOURS.has("464"), "barrow hours must not take 464")
+	_expect(not Barrow.HOURS.has("465"), "barrow hours must not take 465")
+	_expect(not Barrow.HOURS.has("466"), "barrow hours must not take 466")
+	_expect(not Barrow.HOURS.has("467"), "barrow hours must not take 467")
+	_expect(not Barrow.HOURS.has("468"), "barrow hours must not take 468")
+	_expect(not Barrow.HOURS.has("469"), "barrow hours must not take 469")
+	_expect(not Barrow.HOURS.has("470"), "barrow hours must not take 470")
+	_expect(not Barrow.HOURS.has("471"), "barrow hours must not take 471")
+	_expect(not Barrow.HOURS.has("472"), "barrow hours must not take 472")
+	_expect(not Barrow.HOURS.has("473"), "barrow hours must not take 473")
+	_expect(not Barrow.HOURS.has("474"), "barrow hours must not take 474")
+	_expect(not Barrow.HOURS.has("475"), "barrow hours must not take 475")
+	_expect(not Barrow.HOURS.has("476"), "barrow hours must not take 476")
+	_expect(not Barrow.HOURS.has("477"), "barrow hours must not take 477")
+	_expect(not Barrow.HOURS.has("478"), "barrow hours must not take 478")
+	_expect(not Barrow.HOURS.has("479"), "barrow hours must not take 479")
+	_expect(not Barrow.HOURS.has("480"), "barrow hours must not take 480")
+	_expect(not Barrow.HOURS.has("481"), "barrow hours must not take 481")
+	_expect(not Barrow.HOURS.has("482"), "barrow hours must not take 482")
+	_expect(not Barrow.HOURS.has("483"), "barrow hours must not take 483")
+	_expect(not Barrow.HOURS.has("484"), "barrow hours must not take 484")
+	_expect(not Barrow.HOURS.has("485"), "barrow hours must not take 485")
+	_expect(not Barrow.HOURS.has("486"), "barrow hours must not take 486")
+	_expect(not Barrow.HOURS.has("487"), "barrow hours must not take 487")
+	_expect(not Barrow.HOURS.has("488"), "barrow hours must not take 488")
+	_expect(not Barrow.HOURS.has("489"), "barrow hours must not take 489")
+	_expect(not Barrow.HOURS.has("490"), "barrow hours must not take 490")
+	_expect(not Barrow.HOURS.has("491"), "barrow hours must not take 491")
+	_expect(not Barrow.HOURS.has("492"), "barrow hours must not take 492")
+	_expect(not Barrow.HOURS.has("493"), "barrow hours must not take 493")
+	_expect(not Barrow.HOURS.has("494"), "barrow hours must not take 494")
+	_expect(not Barrow.HOURS.has("495"), "barrow hours must not take 495")
+	_expect(not Barrow.HOURS.has("496"), "barrow hours must not take 496")
+	_expect(not Barrow.HOURS.has("497"), "barrow hours must not take 497")
+	_expect(not Barrow.HOURS.has("498"), "barrow hours must not take 498")
+	_expect(not Barrow.HOURS.has("499"), "barrow hours must not take 499")
+	_expect(not Barrow.HOURS.has("500"), "barrow hours must not take 500")
+	_expect(not Barrow.HOURS.has("501"), "barrow hours must not take 501")
+	_expect(not Barrow.HOURS.has("502"), "barrow hours must not take 502")
+	_expect(not Barrow.HOURS.has("503"), "barrow hours must not take 503")
+	_expect(not Barrow.HOURS.has("504"), "barrow hours must not take 504")
+	_expect(not Barrow.HOURS.has("505"), "barrow hours must not take 505")
+	_expect(not Barrow.HOURS.has("506"), "barrow hours must not take 506")
+	_expect(not Barrow.HOURS.has("507"), "barrow hours must not take 507")
+	_expect(not Barrow.HOURS.has("508"), "barrow hours must not take 508")
+	_expect(not Barrow.HOURS.has("509"), "barrow hours must not take 509")
+	_expect(not Barrow.HOURS.has("510"), "barrow hours must not take 510")
+	_expect(not Barrow.HOURS.has("511"), "barrow hours must not take 511")
+	_expect(not Barrow.HOURS.has("512"), "barrow hours must not take 512")
+	_expect(not Barrow.HOURS.has("513"), "barrow hours must not take 513")
+	_expect(not Barrow.HOURS.has("514"), "barrow hours must not take 514")
+	_expect(not Barrow.HOURS.has("515"), "barrow hours must not take 515")
+	_expect(not Barrow.HOURS.has("516"), "barrow hours must not take 516")
+	_expect(not Barrow.HOURS.has("517"), "barrow hours must not take 517")
+	_expect(not Barrow.HOURS.has("518"), "barrow hours must not take 518")
+	_expect(not Barrow.HOURS.has("519"), "barrow hours must not take 519")
+	_expect(not Barrow.HOURS.has("520"), "barrow hours must not take 520")
+	_expect(not Barrow.HOURS.has("521"), "barrow hours must not take 521")
+	_expect(not Barrow.HOURS.has("522"), "barrow hours must not take 522")
+	_expect(not Barrow.HOURS.has("523"), "barrow hours must not take 523")
+	_expect(not Barrow.HOURS.has("524"), "barrow hours must not take 524")
+	_expect(not Barrow.HOURS.has("525"), "barrow hours must not take 525")
+	_expect(not Barrow.HOURS.has("526"), "barrow hours must not take 526")
+	_expect(not Barrow.HOURS.has("527"), "barrow hours must not take 527")
+	_expect(not Barrow.HOURS.has("528"), "barrow hours must not take 528")
+	_expect(not Barrow.HOURS.has("529"), "barrow hours must not take 529")
+	_expect(not Barrow.HOURS.has("530"), "barrow hours must not take 530")
+	_expect(not Barrow.HOURS.has("531"), "barrow hours must not take 531")
+	_expect(not Barrow.HOURS.has("532"), "barrow hours must not take 532")
+	_expect(not Barrow.HOURS.has("533"), "barrow hours must not take 533")
+	_expect(not Barrow.HOURS.has("534"), "barrow hours must not take 534")
+	_expect(not Barrow.HOURS.has("535"), "barrow hours must not take 535")
+	_expect(not Barrow.HOURS.has("536"), "barrow hours must not take 536")
+	_expect(not Barrow.HOURS.has("537"), "barrow hours must not take 537")
+	_expect(not Barrow.HOURS.has("538"), "barrow hours must not take 538")
+	_expect(not Barrow.HOURS.has("539"), "barrow hours must not take 539")
+	_expect(not Barrow.HOURS.has("540"), "barrow hours must not take 540")
+	_expect(not Barrow.HOURS.has("541"), "barrow hours must not take 541")
+	_expect(not Barrow.HOURS.has("542"), "barrow hours must not take 542")
+	_expect(not Barrow.HOURS.has("543"), "barrow hours must not take 543")
+	_expect(not Barrow.HOURS.has("544"), "barrow hours must not take 544")
+	_expect(not Barrow.HOURS.has("545"), "barrow hours must not take 545")
+	_expect(not Barrow.HOURS.has("546"), "barrow hours must not take 546")
+	_expect(not Barrow.HOURS.has("547"), "barrow hours must not take 547")
+	_expect(not Barrow.HOURS.has("548"), "barrow hours must not take 548")
+	_expect(not Barrow.HOURS.has("549"), "barrow hours must not take 549")
+	_expect(not Barrow.HOURS.has("550"), "barrow hours must not take 550")
+	_expect(not Barrow.HOURS.has("551"), "barrow hours must not take 551")
+	_expect(not Barrow.HOURS.has("552"), "barrow hours must not take 552")
+	_expect(not Barrow.HOURS.has("553"), "barrow hours must not take 553")
+	_expect(not Barrow.HOURS.has("554"), "barrow hours must not take 554")
+	_expect(not Barrow.HOURS.has("555"), "barrow hours must not take 555")
+	_expect(not Barrow.HOURS.has("556"), "barrow hours must not take 556")
+	_expect(not Barrow.HOURS.has("557"), "barrow hours must not take 557")
+	_expect(not Barrow.HOURS.has("558"), "barrow hours must not take 558")
+	_expect(not Barrow.HOURS.has("559"), "barrow hours must not take 559")
+	_expect(not Barrow.HOURS.has("560"), "barrow hours must not take 560")
+	_expect(not Barrow.HOURS.has("561"), "barrow hours must not take 561")
+	_expect(not Barrow.HOURS.has("562"), "barrow hours must not take 562")
+	_expect(not Barrow.HOURS.has("563"), "barrow hours must not take 563")
+	_expect(not Barrow.HOURS.has("564"), "barrow hours must not take 564")
+	_expect(not Barrow.HOURS.has("565"), "barrow hours must not take 565")
+	_expect(not Barrow.HOURS.has("566"), "barrow hours must not take 566")
+	_expect(not Barrow.HOURS.has("567"), "barrow hours must not take 567")
+	_expect(not Barrow.HOURS.has("568"), "barrow hours must not take 568")
+	_expect(not Barrow.HOURS.has("569"), "barrow hours must not take 569")
+	_expect(not Barrow.HOURS.has("570"), "barrow hours must not take 570")
+	_expect(not Barrow.HOURS.has("571"), "barrow hours must not take 571")
+	_expect(not Barrow.HOURS.has("572"), "barrow hours must not take 572")
+	_expect(not Barrow.HOURS.has("573"), "barrow hours must not take 573")
+	_expect(not Barrow.HOURS.has("574"), "barrow hours must not take 574")
+	_expect(not Barrow.HOURS.has("575"), "barrow hours must not take 575")
+	_expect(not Barrow.HOURS.has("576"), "barrow hours must not take 576")
+	_expect(not Barrow.HOURS.has("577"), "barrow hours must not take 577")
+	_expect(not Barrow.HOURS.has("578"), "barrow hours must not take 578")
+	_expect(not Barrow.HOURS.has("579"), "barrow hours must not take 579")
+	_expect(not Barrow.HOURS.has("580"), "barrow hours must not take 580")
+	_expect(not Barrow.HOURS.has("581"), "barrow hours must not take 581")
+	_expect(not Barrow.HOURS.has("582"), "barrow hours must not take 582")
+	_expect(not Barrow.HOURS.has("583"), "barrow hours must not take 583")
+	_expect(not Barrow.HOURS.has("584"), "barrow hours must not take 584")
+	_expect(not Barrow.HOURS.has("585"), "barrow hours must not take 585")
+	_expect(not Barrow.HOURS.has("586"), "barrow hours must not take 586")
+	_expect(not Barrow.HOURS.has("587"), "barrow hours must not take 587")
+	_expect(not Barrow.HOURS.has("588"), "barrow hours must not take 588")
+	_expect(not Barrow.HOURS.has("589"), "barrow hours must not take 589")
+	_expect(not Barrow.HOURS.has("590"), "barrow hours must not take 590")
+	_expect(not Barrow.HOURS.has("591"), "barrow hours must not take 591")
+	_expect(not Barrow.HOURS.has("592"), "barrow hours must not take 592")
+	_expect(not Barrow.HOURS.has("593"), "barrow hours must not take 593")
+	_expect(not Barrow.HOURS.has("594"), "barrow hours must not take 594")
+	_expect(not Barrow.HOURS.has("595"), "barrow hours must not take 595")
+	_expect(not Barrow.HOURS.has("596"), "barrow hours must not take 596")
+	_expect(not Barrow.HOURS.has("597"), "barrow hours must not take 597")
+	_expect(not Barrow.HOURS.has("598"), "barrow hours must not take 598")
+	_expect(not Barrow.HOURS.has("599"), "barrow hours must not take 599")
+	_expect(not Barrow.HOURS.has("600"), "barrow hours must not take 600")
+	_expect(not Barrow.HOURS.has("601"), "barrow hours must not take 601")
+	_expect(not Barrow.HOURS.has("602"), "barrow hours must not take 602")
+	_expect(not Barrow.HOURS.has("603"), "barrow hours must not take 603")
+	_expect(not Barrow.HOURS.has("604"), "barrow hours must not take 604")
+	_expect(not Barrow.HOURS.has("605"), "barrow hours must not take 605")
+	_expect(not Barrow.HOURS.has("606"), "barrow hours must not take 606")
+	_expect(not Barrow.HOURS.has("607"), "barrow hours must not take 607")
+	_expect(not Barrow.HOURS.has("608"), "barrow hours must not take 608")
+	_expect(not Barrow.HOURS.has("609"), "barrow hours must not take 609")
+	_expect(not Barrow.HOURS.has("610"), "barrow hours must not take 610")
+	_expect(not Barrow.HOURS.has("611"), "barrow hours must not take 611")
+	_expect(not Barrow.HOURS.has("612"), "barrow hours must not take 612")
+	_expect(not Barrow.HOURS.has("613"), "barrow hours must not take 613")
+	_expect(not Barrow.HOURS.has("614"), "barrow hours must not take 614")
+	_expect(not Barrow.HOURS.has("615"), "barrow hours must not take 615")
+	_expect(not Barrow.HOURS.has("616"), "barrow hours must not take 616")
+	_expect(not Barrow.HOURS.has("617"), "barrow hours must not take 617")
+	_expect(not Barrow.HOURS.has("618"), "barrow hours must not take 618")
+	_expect(not Barrow.HOURS.has("619"), "barrow hours must not take 619")
+	_expect(not Barrow.HOURS.has("620"), "barrow hours must not take 620")
+	_expect(not Barrow.HOURS.has("621"), "barrow hours must not take 621")
+	_expect(not Barrow.HOURS.has("622"), "barrow hours must not take 622")
+	_expect(not Barrow.HOURS.has("623"), "barrow hours must not take 623")
+	_expect(not Barrow.HOURS.has("624"), "barrow hours must not take 624")
+	_expect(not Barrow.HOURS.has("625"), "barrow hours must not take 625")
+	_expect(not Barrow.HOURS.has("626"), "barrow hours must not take 626")
+	_expect(not Barrow.HOURS.has("627"), "barrow hours must not take 627")
+	_expect(not Barrow.HOURS.has("628"), "barrow hours must not take 628")
+	_expect(not Barrow.HOURS.has("629"), "barrow hours must not take 629")
+	_expect(not Barrow.HOURS.has("630"), "barrow hours must not take 630")
+	_expect(not Barrow.HOURS.has("631"), "barrow hours must not take 631")
+	_expect(not Barrow.HOURS.has("632"), "barrow hours must not take 632")
+	_expect(not Barrow.HOURS.has("633"), "barrow hours must not take 633")
+	_expect(not Barrow.HOURS.has("634"), "barrow hours must not take 634")
+	_expect(not Barrow.HOURS.has("635"), "barrow hours must not take 635")
+	_expect(not Barrow.HOURS.has("636"), "barrow hours must not take 636")
+	_expect(not Barrow.HOURS.has("637"), "barrow hours must not take 637")
+	_expect(not Barrow.HOURS.has("638"), "barrow hours must not take 638")
+	_expect(not Barrow.HOURS.has("639"), "barrow hours must not take 639")
+	_expect(not Barrow.HOURS.has("640"), "barrow hours must not take 640")
+	_expect(not Barrow.HOURS.has("641"), "barrow hours must not take 641")
+	_expect(not Barrow.HOURS.has("642"), "barrow hours must not take 642")
+	_expect(not Barrow.HOURS.has("643"), "barrow hours must not take 643")
+	_expect(not Barrow.HOURS.has("644"), "barrow hours must not take 644")
+	_expect(not Barrow.HOURS.has("645"), "barrow hours must not take 645")
+	_expect(not Barrow.HOURS.has("646"), "barrow hours must not take 646")
+	_expect(not Barrow.HOURS.has("647"), "barrow hours must not take 647")
+	_expect(not Barrow.HOURS.has("648"), "barrow hours must not take 648")
+	_expect(not Barrow.HOURS.has("649"), "barrow hours must not take 649")
+	_expect(not Barrow.HOURS.has("650"), "barrow hours must not take 650")
+	_expect(not Barrow.HOURS.has("651"), "barrow hours must not take 651")
+	_expect(not Barrow.HOURS.has("652"), "barrow hours must not take 652")
+	_expect(not Barrow.HOURS.has("653"), "barrow hours must not take 653")
+	_expect(not Barrow.HOURS.has("654"), "barrow hours must not take 654")
+	_expect(not Barrow.HOURS.has("655"), "barrow hours must not take 655")
+	_expect(not Barrow.HOURS.has("656"), "barrow hours must not take 656")
+	_expect(not Barrow.HOURS.has("657"), "barrow hours must not take 657")
+	_expect(not Barrow.HOURS.has("658"), "barrow hours must not take 658")
+	_expect(not Barrow.HOURS.has("659"), "barrow hours must not take 659")
+	_expect(not Barrow.HOURS.has("660"), "barrow hours must not take 660")
+	_expect(not Barrow.HOURS.has("661"), "barrow hours must not take 661")
+	_expect(not Barrow.HOURS.has("662"), "barrow hours must not take 662")
+	_expect(not Barrow.HOURS.has("663"), "barrow hours must not take 663")
+	_expect(not Barrow.HOURS.has("664"), "barrow hours must not take 664")
+	_expect(not Barrow.HOURS.has("665"), "barrow hours must not take 665")
+	_expect(not Barrow.HOURS.has("666"), "barrow hours must not take 666")
+	_expect(not Barrow.HOURS.has("667"), "barrow hours must not take 667")
+	_expect(not Barrow.HOURS.has("668"), "barrow hours must not take 668")
+	_expect(not Barrow.HOURS.has("669"), "barrow hours must not take 669")
+	_expect(not Barrow.HOURS.has("670"), "barrow hours must not take 670")
+	_expect(not Barrow.HOURS.has("671"), "barrow hours must not take 671")
+	_expect(not Barrow.HOURS.has("672"), "barrow hours must not take 672")
+	_expect(not Barrow.HOURS.has("673"), "barrow hours must not take 673")
+	_expect(not Barrow.HOURS.has("674"), "barrow hours must not take 674")
+	_expect(not Barrow.HOURS.has("675"), "barrow hours must not take 675")
+	_expect(not Barrow.HOURS.has("676"), "barrow hours must not take 676")
+	_expect(not Barrow.HOURS.has("677"), "barrow hours must not take 677")
+	_expect(not Barrow.HOURS.has("678"), "barrow hours must not take 678")
+	_expect(not Barrow.HOURS.has("679"), "barrow hours must not take 679")
+	_expect(not Barrow.HOURS.has("680"), "barrow hours must not take 680")
+	_expect(not Barrow.HOURS.has("681"), "barrow hours must not take 681")
+	_expect(not Barrow.HOURS.has("682"), "barrow hours must not take 682")
+	_expect(not Barrow.HOURS.has("683"), "barrow hours must not take 683")
+	_expect(not Barrow.HOURS.has("684"), "barrow hours must not take 684")
+	_expect(not Barrow.HOURS.has("685"), "barrow hours must not take 685")
+	_expect(not Barrow.HOURS.has("686"), "barrow hours must not take 686")
+	_expect(not Barrow.HOURS.has("687"), "barrow hours must not take 687")
+	_expect(not Barrow.HOURS.has("688"), "barrow hours must not take 688")
+	_expect(not Barrow.HOURS.has("689"), "barrow hours must not take 689")
+	_expect(not Barrow.HOURS.has("690"), "barrow hours must not take 690")
+	_expect(not Barrow.HOURS.has("691"), "barrow hours must not take 691")
+	_expect(not Barrow.HOURS.has("692"), "barrow hours must not take 692")
+	_expect(not Barrow.HOURS.has("693"), "barrow hours must not take 693")
+	_expect(not Barrow.HOURS.has("694"), "barrow hours must not take 694")
+	_expect(not Barrow.HOURS.has("695"), "barrow hours must not take 695")
+	_expect(not Barrow.HOURS.has("696"), "barrow hours must not take 696")
+	_expect(not Barrow.HOURS.has("697"), "barrow hours must not take 697")
+	_expect(not Barrow.HOURS.has("698"), "barrow hours must not take 698")
+	_expect(not Barrow.HOURS.has("699"), "barrow hours must not take 699")
+	_expect(not Barrow.HOURS.has("700"), "barrow hours must not take 700")
+	_expect(not Barrow.HOURS.has("701"), "barrow hours must not take 701")
+	_expect(not Barrow.HOURS.has("702"), "barrow hours must not take 702")
+	_expect(not Barrow.HOURS.has("703"), "barrow hours must not take 703")
+	_expect(not Barrow.HOURS.has("704"), "barrow hours must not take 704")
+	_expect(not Barrow.HOURS.has("705"), "barrow hours must not take 705")
+	_expect(not Barrow.HOURS.has("706"), "barrow hours must not take 706")
+	_expect(not Barrow.HOURS.has("707"), "barrow hours must not take 707")
+	_expect(not Barrow.HOURS.has("708"), "barrow hours must not take 708")
+	_expect(not Barrow.HOURS.has("709"), "barrow hours must not take 709")
+	_expect(not Barrow.HOURS.has("710"), "barrow hours must not take 710")
+	_expect(not Barrow.HOURS.has("711"), "barrow hours must not take 711")
+	_expect(not Barrow.HOURS.has("712"), "barrow hours must not take 712")
+	_expect(not Barrow.HOURS.has("713"), "barrow hours must not take 713")
+	_expect(not Barrow.HOURS.has("714"), "barrow hours must not take 714")
+	_expect(not Barrow.HOURS.has("715"), "barrow hours must not take 715")
+	_expect(not Barrow.HOURS.has("716"), "barrow hours must not take 716")
+	_expect(not Barrow.HOURS.has("717"), "barrow hours must not take 717")
+	_expect(not Barrow.HOURS.has("718"), "barrow hours must not take 718")
+	_expect(not Barrow.HOURS.has("719"), "barrow hours must not take 719")
+	_expect(not Barrow.HOURS.has("720"), "barrow hours must not take 720")
+	_expect(not Barrow.HOURS.has("721"), "barrow hours must not take 721")
+	_expect(not Barrow.HOURS.has("722"), "barrow hours must not take 722")
+	_expect(not Barrow.HOURS.has("723"), "barrow hours must not take 723")
+	_expect(not Barrow.HOURS.has("724"), "barrow hours must not take 724")
+	_expect(not Barrow.HOURS.has("725"), "barrow hours must not take 725")
+	_expect(not Barrow.HOURS.has("726"), "barrow hours must not take 726")
+	_expect(not Barrow.HOURS.has("727"), "barrow hours must not take 727")
+	_expect(not Barrow.HOURS.has("728"), "barrow hours must not take 728")
+	_expect(not Barrow.HOURS.has("729"), "barrow hours must not take 729")
+	_expect(not Barrow.HOURS.has("730"), "barrow hours must not take 730")
+	_expect(not Barrow.HOURS.has("731"), "barrow hours must not take 731")
+	_expect(not Barrow.HOURS.has("732"), "barrow hours must not take 732")
+	_expect(not Barrow.HOURS.has("733"), "barrow hours must not take 733")
+	_expect(not Barrow.HOURS.has("734"), "barrow hours must not take 734")
+	_expect(not Barrow.HOURS.has("735"), "barrow hours must not take 735")
+	_expect(not Barrow.HOURS.has("736"), "barrow hours must not take 736")
+	_expect(not Barrow.HOURS.has("737"), "barrow hours must not take 737")
+	_expect(not Barrow.HOURS.has("738"), "barrow hours must not take 738")
+	_expect(not Barrow.HOURS.has("739"), "barrow hours must not take 739")
+	_expect(not Barrow.HOURS.has("740"), "barrow hours must not take 740")
+	_expect(not Barrow.HOURS.has("741"), "barrow hours must not take 741")
+	_expect(not Barrow.HOURS.has("742"), "barrow hours must not take 742")
+	_expect(not Barrow.HOURS.has("743"), "barrow hours must not take 743")
+	_expect(not Barrow.HOURS.has("744"), "barrow hours must not take 744")
+	_expect(not Barrow.HOURS.has("745"), "barrow hours must not take 745")
+	_expect(not Barrow.HOURS.has("746"), "barrow hours must not take 746")
+	_expect(not Barrow.HOURS.has("747"), "barrow hours must not take 747")
+	_expect(not Barrow.HOURS.has("748"), "barrow hours must not take 748")
+	_expect(not Barrow.HOURS.has("749"), "barrow hours must not take 749")
+	_expect(not Barrow.HOURS.has("750"), "barrow hours must not take 750")
+	_expect(not Barrow.HOURS.has("751"), "barrow hours must not take 751")
+	_expect(not Barrow.HOURS.has("752"), "barrow hours must not take 752")
+	_expect(not Barrow.HOURS.has("753"), "barrow hours must not take 753")
+	_expect(not Barrow.HOURS.has("754"), "barrow hours must not take 754")
+	_expect(not Barrow.HOURS.has("755"), "barrow hours must not take 755")
+	_expect(not Barrow.HOURS.has("756"), "barrow hours must not take 756")
+	_expect(not Barrow.HOURS.has("757"), "barrow hours must not take 757")
+	_expect(not Barrow.HOURS.has("758"), "barrow hours must not take 758")
+	_expect(not Barrow.HOURS.has("759"), "barrow hours must not take 759")
+	_expect(not Barrow.HOURS.has("760"), "barrow hours must not take 760")
+	_expect(not Barrow.HOURS.has("761"), "barrow hours must not take 761")
+	_expect(not Barrow.HOURS.has("762"), "barrow hours must not take 762")
+	_expect(not Barrow.HOURS.has("763"), "barrow hours must not take 763")
+	_expect(not Barrow.HOURS.has("764"), "barrow hours must not take 764")
+	_expect(not Barrow.HOURS.has("765"), "barrow hours must not take 765")
+	_expect(not Barrow.HOURS.has("766"), "barrow hours must not take 766")
+	_expect(not Barrow.HOURS.has("767"), "barrow hours must not take 767")
+	_expect(not Barrow.HOURS.has("768"), "barrow hours must not take 768")
+	_expect(not Barrow.HOURS.has("769"), "barrow hours must not take 769")
+	_expect(not Barrow.HOURS.has("770"), "barrow hours must not take 770")
+	_expect(not Barrow.HOURS.has("206"), "barrow hours must not take 206")
+	_expect(not Barrow.HOURS.has("207"), "barrow hours must not take 207")
+	_expect(not Barrow.HOURS.has("208"), "barrow hours must not take 208")
+	_expect(not Barrow.HOURS.has("209"), "barrow hours must not take 209")
+	_expect(not Barrow.HOURS.has("210"), "barrow hours must not take 210")
+	_expect(not Barrow.HOURS.has("201"), "barrow hours must not take 201")
+	_expect(not Barrow.HOURS.has("202"), "barrow hours must not take 202")
+	_expect(not Barrow.HOURS.has("203"), "barrow hours must not take 203")
+	_expect(not Barrow.HOURS.has("204"), "barrow hours must not take 204")
+	_expect(not Barrow.HOURS.has("771"), "barrow hours must not take 771")
+	_expect(not Barrow.HOURS.has("772"), "barrow hours must not take 772")
+	_expect(not Barrow.HOURS.has("773"), "barrow hours must not take 773")
+	_expect(not Barrow.HOURS.has("774"), "barrow hours must not take 774")
+	_expect(not Barrow.HOURS.has("775"), "barrow hours must not take 775")
+	_expect(not Barrow.HOURS.has("776"), "barrow hours must not take 776")
+	_expect(not Barrow.HOURS.has("777"), "barrow hours must not take 777")
+	_expect(not Barrow.HOURS.has("778"), "barrow hours must not take 778")
+	_expect(not Barrow.HOURS.has("779"), "barrow hours must not take 779")
+	_expect(not Barrow.HOURS.has("780"), "barrow hours must not take 780")
+	_expect(not Barrow.HOURS.has("205"), "barrow hours must not take 205")
+	_expect(titles == ["The spare key", "The rehearsal score", "The gilt stamp", "The ferry bell", "The weather slate", "The loom shuttle", "The hive smoker", "The glass pontil", "The press proof", "The assay cup", "The kiln chalk", "The tide ledger", "The night bell", "The salt mark", "The wick trim", "The glass anneal", "The orchard graft", "The dye vat", "The tar kettle", "The cork press", "The net loft", "The cask hoop", "The linen fold", "The dovetail", "The mortise", "The rebate", "The housing", "The tenon", "The bridle", "The dado", "The spline", "The mitre", "The lap", "The scarf", "The finger", "The haunch", "The dowel", "The tongue", "The quirk", "The chamfer", "The scotia", "The cyma", "The cavetto", "The reed", "The annulet", "The hood", "The listel", "The abacus", "The girdle", "The reglet", "The gutta", "The mutule", "The modillion", "The taenia", "The apophyge", "The trochilus", "The talon", "The bellcast", "The metope", "The triglyph", "The regula", "The bowtell", "The cable", "The chevron", "The volute", "The helix", "The guilloche", "The fret", "The meander", "The interlace", "The diaper", "The knotwork", "The strapwork", "The basketwork", "The pelta", "The rinceau", "The palmette", "The patera", "The rosette", "The roundel", "The boss", "The medallion", "The cartouche", "The quatrefoil", "The cinquefoil", "The sexfoil", "The heptfoil", "The octofoil", "The multifoil", "The polyfoil", "The nonfoil", "The unifoil", "The foilwork", "The foilage", "The mouchette", "The soufflet", "The dagger", "The vesica", "The ogive", "The mandorla", "The oculus", "The lancet", "The rosewindow", "The ballflower", "The nailhead", "The pellet", "The zigzag", "The star", "The saltire", "The fleuron", "The crocket", "The finial", "The gargoyle", "The grotesque", "The telamon", "The bucranium", "The aegicrane", "The putto", "The atlantes", "The caryatid", "The herm", "The atlas", "The canephora", "The atlantid", "The stylite", "The acroterium", "The xoanon", "The colossus", "The stele", "The cippus", "The sphinx", "The agalma", "The eidolon", "The simulacrum", "The naiskos", "The bretas", "The acrolith", "The sphyrelaton", "The kolossos", "The sanis", "The hedos", "The eikon", "The cultus", "The fetish", "The totem", "The signum", "The imago", "The effigies", "The statua", "The figura", "The idolum", "The numen", "The hieron", "The bomos", "The naos", "The larva", "The simulacra", "The typus", "The species", "The xoana", "The korai", "The baetylus", "The massebah", "The menhir", "The dolmen", "The cromlech", "The tumulus", "The barrow"], "case list is %s" % str(titles))
 
 
 
@@ -222975,7 +225720,7 @@ func _test_menu_opens_either_case() -> void:
 		root._ready()
 	var menu_blob := _visible_label_blob(root)
 	_expect(get_root().size == Vector2i(1280, 800), "case window is %s" % str(get_root().size))
-	_expect(menu_blob.find("One hundred sixty-seven files") >= 0, "menu does not offer one hundred sixty-six files: %s" % menu_blob)
+	_expect(menu_blob.find("One hundred sixty-eight files") >= 0, "menu does not offer one hundred sixty-six files: %s" % menu_blob)
 	_expect(menu_blob.find("CW-07") >= 0, "menu omits CW-07")
 	_expect(menu_blob.find("The hive smoker") >= 0, "menu omits The hive smoker")
 	_expect(menu_blob.find("CW-08") >= 0, "menu omits CW-08")
@@ -223190,6 +225935,7 @@ func _test_menu_opens_either_case() -> void:
 	_expect(menu_blob.find("The dolmen left its peg at the joiner's plaiting.") >= 0, "menu omits the dolmen blurb: %s" % menu_blob)
 	_expect(menu_blob.find("The cromlech left its peg at the joiner's foxing.") >= 0, "menu omits the cromlech blurb: %s" % menu_blob)
 	_expect(menu_blob.find("The tumulus left its peg at the joiner's reeving.") >= 0, "menu omits the tumulus blurb: %s" % menu_blob)
+	_expect(menu_blob.find("The barrow left its peg at the joiner's rounding.") >= 0, "menu omits the barrow blurb: %s" % menu_blob)
 	_expect(root.get_child_count() > 0, "main scene built %d children" % root.get_child_count())
 	_press(root, "How to play")
 	var howto := _visible_label_blob(root)
@@ -223306,6 +226052,7 @@ func _test_menu_opens_either_case() -> void:
 	_expect(_find_visible_button(root, "Open The taenia") != null, "menu is missing The taenia")
 	_expect(_find_visible_button(root, "Open The apophyge") != null, "menu is missing The apophyge")
 	RunEarly.new().continue_menu_rehearsal(self, root)
+	RunMid.new().continue_menu_from_barrow(self, root)
 	RunMid.new().continue_menu_from_tumulus(self, root)
 	RunMid.new().continue_menu_from_cromlech(self, root)
 	continue_menu_from_dolmen(root)
@@ -239568,7 +242315,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																								var baetylus_top := baetylus_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																								var baetylus_bottom := baetylus_top + baetylus_rect.size.y
 																																																																																																																																																																																																																								print("scrolled bottom Open The baetylus %s..%s" % [baetylus_top, baetylus_bottom])
-																																																																																																																																																																																																																								_expect(baetylus_top < 0, "Open The baetylus is still inside the window once The tumulus is on the list (%s)" % baetylus_top)
+																																																																																																																																																																																																																								_expect(baetylus_top < 0, "Open The baetylus is still inside the window once The barrow is on the list (%s)" % baetylus_top)
 																																																																																																																																																																																																																								_expect(baetylus_rect.position.x >= 0.0 and baetylus_rect.position.x + baetylus_rect.size.x <= 1280.0, "Open The baetylus is outside the window horizontally %s" % baetylus_rect)
 																																																																																																																																																																																																																								var baetylus_code := _find_visible_label(root, "CW-162   The baetylus")
 																																																																																																																																																																																																																								_expect(baetylus_code != null, "file list omits the CW-162 label")
@@ -239577,7 +242324,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																									var baetylus_code_top := baetylus_code_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																									var baetylus_code_bottom := baetylus_code_top + baetylus_code_rect.size.y
 																																																																																																																																																																																																																									print("scrolled CW-162 %s..%s" % [baetylus_code_top, baetylus_code_bottom])
-																																																																																																																																																																																																																									_expect(baetylus_code_top < 0, "CW-162 is still inside the window once The tumulus is on the list (%s)" % baetylus_code_top)
+																																																																																																																																																																																																																									_expect(baetylus_code_top < 0, "CW-162 is still inside the window once The barrow is on the list (%s)" % baetylus_code_top)
 																																																																																																																																																																																																																									var massebah_button := _find_visible_button(root, "Open The massebah")
 																																																																																																																																																																																																																									_expect(massebah_button != null, "file list is missing Open The massebah")
 																																																																																																																																																																																																																									if massebah_button != null:
@@ -239815,7 +242562,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																										var massebah_top := massebah_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																										var massebah_bottom := massebah_top + massebah_rect.size.y
 																																																																																																																																																																																																																										print("scrolled bottom Open The massebah %s..%s" % [massebah_top, massebah_bottom])
-																																																																																																																																																																																																																										_expect(massebah_top >= -0.5 and massebah_bottom <= apophyge_page + 0.5, "Open The massebah is outside the window when the file list is scrolled to the bottom (%s)" % massebah_top)
+																																																																																																																																																																																																																										_expect(massebah_top < 0, "Open The massebah is still inside the window once The barrow is on the list (%s)" % massebah_top)
 																																																																																																																																																																																																																										_expect(massebah_rect.position.x >= 0.0 and massebah_rect.position.x + massebah_rect.size.x <= 1280.0, "Open The massebah is outside the window horizontally %s" % massebah_rect)
 																																																																																																																																																																																																																										var massebah_code := _find_visible_label(root, "CW-163   The massebah")
 																																																																																																																																																																																																																										_expect(massebah_code != null, "file list omits the CW-163 label")
@@ -239824,7 +242571,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																											var massebah_code_top := massebah_code_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																											var massebah_code_bottom := massebah_code_top + massebah_code_rect.size.y
 																																																																																																																																																																																																																											print("scrolled CW-163 %s..%s" % [massebah_code_top, massebah_code_bottom])
-																																																																																																																																																																																																																											_expect(massebah_code_top >= -0.5 and massebah_code_bottom <= apophyge_page + 0.5, "CW-163 is outside the window when the file list is scrolled to the bottom (%s)" % massebah_code_top)
+																																																																																																																																																																																																																											_expect(massebah_code_top < 0, "CW-163 is still inside the window once The barrow is on the list (%s)" % massebah_code_top)
 																																																																																																																																																																																																																											var menhir_button := _find_visible_button(root, "Open The menhir")
 																																																																																																																																																																																																																											_expect(menhir_button != null, "file list is missing Open The menhir")
 																																																																																																																																																																																																																											if menhir_button != null:
@@ -240600,6 +243347,28 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																																		var tumulus_code_bottom := tumulus_code_top + tumulus_code_rect.size.y
 																																																																																																																																																																																																																																		print("scrolled CW-167 %s..%s" % [tumulus_code_top, tumulus_code_bottom])
 																																																																																																																																																																																																																																		_expect(tumulus_code_top >= -0.5 and tumulus_code_bottom <= apophyge_page + 0.5, "CW-167 is outside the window when the file list is scrolled to the bottom (%s)" % tumulus_code_top)
+																																																																																																																																																																																																																																		var barrow_button := _find_visible_button(root, "Open The barrow")
+																																																																																																																																																																																																																																		_expect(barrow_button != null, "file list is missing Open The barrow")
+																																																																																																																																																																																																																																		if barrow_button != null:
+																																																																																																																																																																																																																																			var barrow_rect := _content_rect(barrow_button)
+																																																																																																																																																																																																																																			print("barrow content top ", barrow_rect.position.y)
+																																																																																																																																																																																																																																			_expect(barrow_rect.position.y == tumulus_rect.position.y + card_stride, "barrow content top is not one card below the tumulus")
+																																																																																																																																																																																																																																			_expect(tumulus_rect.position.y == 24714.0, "tumulus content top moved to %s" % tumulus_rect.position.y)
+																																																																																																																																																																																																																																			if card_stride == 147.0:
+																																																																																																																																																																																																																																				_expect(barrow_rect.position.y == 24861.0, "barrow content top is %s" % barrow_rect.position.y)
+																																																																																																																																																																																																																																			var barrow_top := barrow_rect.position.y - apophyge_max_scroll
+																																																																																																																																																																																																																																			var barrow_bottom := barrow_top + barrow_rect.size.y
+																																																																																																																																																																																																																																			print("scrolled bottom Open The barrow %s..%s" % [barrow_top, barrow_bottom])
+																																																																																																																																																																																																																																			_expect(barrow_top >= -0.5 and barrow_bottom <= apophyge_page + 0.5, "Open The barrow is outside the window when the file list is scrolled to the bottom (%s)" % barrow_top)
+																																																																																																																																																																																																																																			_expect(barrow_rect.position.x >= 0.0 and barrow_rect.position.x + barrow_rect.size.x <= 1280.0, "Open The barrow is outside the window horizontally %s" % barrow_rect)
+																																																																																																																																																																																																																																			var barrow_code := _find_visible_label(root, "CW-168   The barrow")
+																																																																																																																																																																																																																																			_expect(barrow_code != null, "file list omits the CW-168 label")
+																																																																																																																																																																																																																																			if barrow_code != null:
+																																																																																																																																																																																																																																				var barrow_code_rect := _content_rect(barrow_code)
+																																																																																																																																																																																																																																				var barrow_code_top := barrow_code_rect.position.y - apophyge_max_scroll
+																																																																																																																																																																																																																																				var barrow_code_bottom := barrow_code_top + barrow_code_rect.size.y
+																																																																																																																																																																																																																																				print("scrolled CW-168 %s..%s" % [barrow_code_top, barrow_code_bottom])
+																																																																																																																																																																																																																																				_expect(barrow_code_top >= -0.5 and barrow_code_bottom <= apophyge_page + 0.5, "CW-168 is outside the window when the file list is scrolled to the bottom (%s)" % barrow_code_top)
 
 func _content_rect(control: Control) -> Rect2:
 	var rect := control.get_global_rect()
