@@ -987,8 +987,43 @@ func _can_take(machine: Machine, mat: int, arrival: int) -> bool:
 		or machine.kind == Rules.Kind.SETHAMMER
 		or machine.kind == Rules.Kind.BALLPEEN
 		or machine.kind == Rules.Kind.STRAIGHTPEEN
+		or machine.kind == Rules.Kind.RAISING
+		or machine.kind == Rules.Kind.PLANISHING
+		or machine.kind == Rules.Kind.EMBOSSING
+		or machine.kind == Rules.Kind.FLUTING
+		or machine.kind == Rules.Kind.CHASING
+		or machine.kind == Rules.Kind.SINKING
+		or machine.kind == Rules.Kind.UPSETTING
+		or machine.kind == Rules.Kind.DRAWING
+		or machine.kind == Rules.Kind.SCARFING
+		or machine.kind == Rules.Kind.SHOULDERING
+		or machine.kind == Rules.Kind.RIVETING
+		or machine.kind == Rules.Kind.WELDING
+		or machine.kind == Rules.Kind.BRAZING
+		or machine.kind == Rules.Kind.SOLDERING
+		or machine.kind == Rules.Kind.TEMPERING
+		or machine.kind == Rules.Kind.ANNEALING
+		or machine.kind == Rules.Kind.NORMALIZING
+		or machine.kind == Rules.Kind.QUENCHING
+		or machine.kind == Rules.Kind.CARBURIZING
+		or machine.kind == Rules.Kind.NITRIDING
+		or machine.kind == Rules.Kind.SPHEROIDIZING
+		or machine.kind == Rules.Kind.AUSTEMPERING
+		or machine.kind == Rules.Kind.MARTEMPERING
+		or machine.kind == Rules.Kind.CYANIDING
+		or machine.kind == Rules.Kind.CARBONITRIDING
+		or machine.kind == Rules.Kind.BORIDING
+		or machine.kind == Rules.Kind.SHERARDIZING
+		or machine.kind == Rules.Kind.CALORIZING
+		or machine.kind == Rules.Kind.CHROMIZING
+		or machine.kind == Rules.Kind.ALUMINIZING
+		or machine.kind == Rules.Kind.SILICONIZING
+		or machine.kind == Rules.Kind.VANADIZING
+		or machine.kind == Rules.Kind.TITANIZING
+		or machine.kind == Rules.Kind.NIOBIZING
+		or machine.kind == Rules.Kind.STANNIZING
 	):
-		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, or a straightpeen may already be holding.
+		# Pairing is handled in _accept. A twin, a pass, a slip, a shed, a rake, a hoe, a harrow, a fork, a prong, a share, a coulter, a moldboard, a landside, a slade, a heel, a stilt, a clevis, a beam, a hake, a sole, a frog, a shin, a point, a throat, a wrest, a jointer, a bridle, a trashboard, a gauge, a breast, a hardie, a fuller, a swage, a flatter, a drift, a punch, a sett, a bolster, a snap, an anvil, a sledge, a bick, a pritchel, a mandrel, a stake, a creaser, a rounder, a header, a crosspeen, a sethammer, a ballpeen, a straightpeen, a raising, a planishing, an embossing, a fluting, a chasing, a sinking, an upsetting, a drawing, a scarfing, a shouldering, a riveting, a welding, a brazing, a soldering, a tempering, an annealing, a normalizing, or a quenching, or a carburizing, or a nitriding, or a spheroidizing, or an austempering, or a martempering, or a cyaniding, or a carbonitriding, or a boriding, or a sherardizing, or a calorizing, or a chromizing, or an aluminizing, or a siliconizing, or a vanadizing, or a titanizing, or a niobizing, or a stannizing may already be holding.
 		return false
 	if machine.kind == Rules.Kind.BRIDGE:
 		if arrival == machine.dir:
@@ -1136,6 +1171,76 @@ func _accept(dest: Vector2i, mat: int, arrival: int) -> bool:
 		return _accept_ballpeen(dest, machine, mat, arrival)
 	if machine.kind == Rules.Kind.STRAIGHTPEEN:
 		return _accept_straightpeen(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.RAISING:
+		return _accept_raising(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.PLANISHING:
+		return _accept_planishing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.EMBOSSING:
+		return _accept_embossing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.FLUTING:
+		return _accept_fluting(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.CHASING:
+		return _accept_chasing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.SINKING:
+		return _accept_sinking(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.UPSETTING:
+		return _accept_upsetting(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.DRAWING:
+		return _accept_drawing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.SCARFING:
+		return _accept_scarfing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.SHOULDERING:
+		return _accept_shouldering(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.RIVETING:
+		return _accept_riveting(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.WELDING:
+		return _accept_welding(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.BRAZING:
+		return _accept_brazing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.SOLDERING:
+		return _accept_soldering(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.TEMPERING:
+		return _accept_tempering(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.ANNEALING:
+		return _accept_annealing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.NORMALIZING:
+		return _accept_normalizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.QUENCHING:
+		return _accept_quenching(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.CARBURIZING:
+		return _accept_carburizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.NITRIDING:
+		return _accept_nitriding(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.SPHEROIDIZING:
+		return _accept_spheroidizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.AUSTEMPERING:
+		return _accept_austempering(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.MARTEMPERING:
+		return _accept_martempering(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.CYANIDING:
+		return _accept_cyaniding(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.CARBONITRIDING:
+		return _accept_carbonitriding(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.BORIDING:
+		return _accept_boriding(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.SHERARDIZING:
+		return _accept_sherardizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.CALORIZING:
+		return _accept_calorizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.CHROMIZING:
+		return _accept_chromizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.ALUMINIZING:
+		return _accept_aluminizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.SILICONIZING:
+		return _accept_siliconizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.VANADIZING:
+		return _accept_vanadizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.TITANIZING:
+		return _accept_titanizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.NIOBIZING:
+		return _accept_niobizing(dest, machine, mat, arrival)
+	if machine.kind == Rules.Kind.STANNIZING:
+		return _accept_stannizing(dest, machine, mat, arrival)
 	if not _can_take(machine, mat, arrival):
 		return false
 	if _holder(machine.kind):
@@ -3503,6 +3608,2422 @@ func _accept_straightpeen(pos: Vector2i, machine: Machine, mat: int, arrival: in
 	machine.moved = false
 	return true
 
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## left and the arrival moves one cell behind, if both cells can take
+## them. Left is one turn counter-clockwise. Behind is opposite the facing.
+## The raising is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly left is
+## only a source, the waiter moves through that cell into the next cell
+## left. When the cell directly behind is only a source, the arrival moves
+## through that cell into the next cell behind. A lone item never leaves,
+## including on the next tick and the tick after that. The raising does not
+## accept from the left, from the right, or from behind. It does not spill,
+## rotate, alternate, or keep either item. A bolster steps the waiter
+## through a left source and sends the arrival behind without stepping
+## through a source. A breast steps the waiter through a behind source and
+## the arrival through a forward source.
+func _accept_raising(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var left_dir := Rules.left(machine.dir)
+	var behind_dir := Rules.opposite(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var left_pos := pos + Rules.vec(left_dir)
+	var left_sent: bool = _accept(left_pos, machine.hold, left_dir)
+	if not left_sent and _source_only(left_pos):
+		left_sent = _accept(left_pos + Rules.vec(left_dir), machine.hold, left_dir)
+	var behind_sent := false
+	if left_sent:
+		var behind_pos := pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_pos, mat, behind_dir)
+		if not behind_sent and _source_only(behind_pos):
+			behind_sent = _accept(behind_pos + Rules.vec(behind_dir), mat, behind_dir)
+	if not left_sent or not behind_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## right and the arrival moves one cell behind, if both cells can take
+## them. Right is one turn clockwise. Behind is opposite the facing. The
+## planishing is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly right is
+## only a source, the waiter moves through that cell into the next cell
+## right. When the cell directly behind is only a source, the arrival moves
+## through that cell into the next cell behind. A lone item never leaves,
+## including on the next tick and the tick after that. The planishing does
+## not accept from the left, from the right, or from behind. It does not
+## spill, rotate, alternate, or keep either item. A snap steps the waiter
+## through a right source and sends the arrival behind without stepping
+## through a source. A breast steps the waiter through a behind source and
+## the arrival through a forward source.
+func _accept_planishing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var right_dir := Rules.right(machine.dir)
+	var behind_dir := Rules.opposite(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var right_pos := pos + Rules.vec(right_dir)
+	var right_sent: bool = _accept(right_pos, machine.hold, right_dir)
+	if not right_sent and _source_only(right_pos):
+		right_sent = _accept(right_pos + Rules.vec(right_dir), machine.hold, right_dir)
+	var behind_sent := false
+	if right_sent:
+		var behind_pos := pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_pos, mat, behind_dir)
+		if not behind_sent and _source_only(behind_pos):
+			behind_sent = _accept(behind_pos + Rules.vec(behind_dir), mat, behind_dir)
+	if not right_sent or not behind_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell left, if both cells can take
+## them. Forward is the facing. Left is one turn counter-clockwise. The
+## embossing is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly forward
+## is only a source, the waiter moves through that cell into the next cell
+## forward. When the cell directly left is only a source, the arrival moves
+## through that cell into the next cell left. A lone item never leaves,
+## including on the next tick and the tick after that. The embossing does
+## not accept from the left, from the right, or from behind. It does not
+## spill, rotate, alternate, or keep either item. A hardie steps the waiter
+## through a forward source and sends the arrival left without stepping
+## through a source. A rounder steps the waiter through a left source and
+## the arrival through a forward source.
+func _accept_embossing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var left_dir := Rules.left(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		forward_sent = _accept(forward_pos + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var left_sent := false
+	if forward_sent:
+		var left_pos := pos + Rules.vec(left_dir)
+		left_sent = _accept(left_pos, mat, left_dir)
+		if not left_sent and _source_only(left_pos):
+			left_sent = _accept(left_pos + Rules.vec(left_dir), mat, left_dir)
+	if not forward_sent or not left_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## right and the arrival moves one cell forward, if both cells can take
+## them. Right is one turn clockwise. Forward is the facing. The fluting
+## is empty afterwards. If either exit refuses, neither item leaves and
+## the arrival is not accepted. When the cell directly right is only a
+## source, the waiter moves through that cell. When the next cell right is
+## also only a source, the waiter moves through that cell into the cell
+## beyond it. When the cell directly forward is only a source, the arrival
+## moves through that cell. When the next cell forward is also only a
+## source, the arrival moves through that cell into the cell beyond it. A
+## lone item never leaves, including on the next tick and the tick after
+## that. The fluting does not accept from the left, from the right, or
+## from behind. It does not spill, rotate, alternate, or keep either item.
+## A ballpeen steps the waiter through a behind source and the arrival
+## through a right source. A stake steps the waiter through one right
+## source and the arrival through one forward source, and does not take
+## the second source on either path. A punch steps the waiter through a
+## right source and does not step the arrival. A rounder steps the waiter
+## through a left source and the arrival through a forward source.
+func _accept_fluting(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var right_dir := Rules.right(machine.dir)
+	var forward_dir := machine.dir
+	var mark := _checkpoint()
+	machine.pairing = true
+	var right_pos := pos + Rules.vec(right_dir)
+	var right_sent: bool = _accept(right_pos, machine.hold, right_dir)
+	if not right_sent and _source_only(right_pos):
+		var right_next := right_pos + Rules.vec(right_dir)
+		right_sent = _accept(right_next, machine.hold, right_dir)
+		if not right_sent and _source_only(right_next):
+			right_sent = _accept(right_next + Rules.vec(right_dir), machine.hold, right_dir)
+	var forward_sent := false
+	if right_sent:
+		var forward_pos := pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_pos, mat, forward_dir)
+		if not forward_sent and _source_only(forward_pos):
+			var forward_next := forward_pos + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_next, mat, forward_dir)
+			if not forward_sent and _source_only(forward_next):
+				forward_sent = _accept(forward_next + Rules.vec(forward_dir), mat, forward_dir)
+	if not right_sent or not forward_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## behind and the arrival moves one cell right, if both cells can take
+## them. Behind is opposite the facing. Right is one turn clockwise. The
+## chasing is empty afterwards. If either exit refuses, neither item leaves
+## and the arrival is not accepted. When the cell directly behind is only a
+## source, the waiter steps through it, and when the next cell behind is
+## also only a source the waiter steps through that into the cell beyond.
+## When the cell directly right is only a source, the arrival steps through
+## it, and when the next cell right is also only a source the arrival steps
+## through that into the cell beyond. A ballpeen steps one behind source and
+## one right source and does not take the second source on either path. A
+## sledge steps the waiter through one behind source and does not step the
+## arrival. A fluting steps the waiter through two right sources and the
+## arrival through two forward sources. A rounder steps the waiter through
+## one left source and the arrival through one forward source. The ore
+## enters only through the behind sources. A lone item never leaves.
+func _accept_chasing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var behind_dir := Rules.opposite(machine.dir)
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var behind_pos := pos + Rules.vec(behind_dir)
+	var behind_sent: bool = _accept(behind_pos, machine.hold, behind_dir)
+	if not behind_sent and _source_only(behind_pos):
+		var behind_next := behind_pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_next, machine.hold, behind_dir)
+		if not behind_sent and _source_only(behind_next):
+			behind_sent = _accept(behind_next + Rules.vec(behind_dir), machine.hold, behind_dir)
+	var right_sent := false
+	if behind_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				right_sent = _accept(right_next + Rules.vec(right_dir), mat, right_dir)
+	if not behind_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## left and the arrival moves one cell forward, if both cells can take
+## them. Left is one turn counter-clockwise. Forward is the facing. The
+## sinking is empty afterwards. If either exit refuses, neither item leaves
+## and the arrival is not accepted. When the cell directly left is only a
+## source, the waiter steps through it, and when the next cell left is also
+## only a source the waiter steps through that into the cell beyond. When
+## the cell directly forward is only a source, the arrival steps through it,
+## and when the next cell forward is also only a source the arrival steps
+## through that into the cell beyond. A rounder steps one left source and
+## one forward source and does not take the second source on either path. A
+## fuller steps the arrival through one forward source and does not step the
+## waiter. A chasing steps the waiter through two behind sources and the
+## arrival through two right sources. A fluting steps the waiter through two
+## right sources and the arrival through two forward sources. The ore enters
+## only through the left sources. A lone item never leaves.
+func _accept_sinking(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var left_dir := Rules.left(machine.dir)
+	var forward_dir := machine.dir
+	var mark := _checkpoint()
+	machine.pairing = true
+	var left_pos := pos + Rules.vec(left_dir)
+	var left_sent: bool = _accept(left_pos, machine.hold, left_dir)
+	if not left_sent and _source_only(left_pos):
+		var left_next := left_pos + Rules.vec(left_dir)
+		left_sent = _accept(left_next, machine.hold, left_dir)
+		if not left_sent and _source_only(left_next):
+			left_sent = _accept(left_next + Rules.vec(left_dir), machine.hold, left_dir)
+	var forward_sent := false
+	if left_sent:
+		var forward_pos := pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_pos, mat, forward_dir)
+		if not forward_sent and _source_only(forward_pos):
+			var forward_next := forward_pos + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_next, mat, forward_dir)
+			if not forward_sent and _source_only(forward_next):
+				forward_sent = _accept(forward_next + Rules.vec(forward_dir), mat, forward_dir)
+	if not left_sent or not forward_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell left, if both cells can take
+## them. Forward is the facing. Left is one turn counter-clockwise. The
+## upsetting is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly forward
+## is only a source, the waiter steps through it, and when the next cell
+## forward is also only a source the waiter steps through that into the
+## cell beyond. When the cell directly left is only a source, the arrival
+## steps through it, and when the next cell left is also only a source the
+## arrival steps through that into the cell beyond. An embossing steps one
+## forward source and one left source and does not take the second source
+## on either path. A hardie steps the waiter through one forward source and
+## does not step the arrival. A sinking steps the waiter through two left
+## sources and the arrival through two forward sources. A fluting steps the
+## waiter through two right sources and the arrival through two forward
+## sources. The ore enters only through the forward sources. A lone item
+## never leaves.
+func _accept_upsetting(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var left_dir := Rules.left(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			forward_sent = _accept(forward_next + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var left_sent := false
+	if forward_sent:
+		var left_pos := pos + Rules.vec(left_dir)
+		left_sent = _accept(left_pos, mat, left_dir)
+		if not left_sent and _source_only(left_pos):
+			var left_next := left_pos + Rules.vec(left_dir)
+			left_sent = _accept(left_next, mat, left_dir)
+			if not left_sent and _source_only(left_next):
+				left_sent = _accept(left_next + Rules.vec(left_dir), mat, left_dir)
+	if not forward_sent or not left_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## left and the arrival moves one cell behind, if both cells can take
+## them. Left is one turn counter-clockwise. Behind is opposite the facing.
+## The drawing is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly left is
+## only a source, the waiter steps through it, and when the next cell left
+## is also only a source the waiter steps through that into the cell beyond.
+## When the cell directly behind is only a source, the arrival steps through
+## it, and when the next cell behind is also only a source the arrival steps
+## through that into the cell beyond. A raising steps one left source and
+## one behind source and does not take the second source on either path. A
+## bolster steps the waiter through one left source and does not step the
+## arrival. An upsetting steps the waiter through two forward sources and
+## the arrival through two left sources. A sinking steps the waiter through
+## two left sources and the arrival through two forward sources. The ore
+## enters only through the left sources. A lone item never leaves.
+func _accept_drawing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var left_dir := Rules.left(machine.dir)
+	var behind_dir := Rules.opposite(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var left_pos := pos + Rules.vec(left_dir)
+	var left_sent: bool = _accept(left_pos, machine.hold, left_dir)
+	if not left_sent and _source_only(left_pos):
+		var left_next := left_pos + Rules.vec(left_dir)
+		left_sent = _accept(left_next, machine.hold, left_dir)
+		if not left_sent and _source_only(left_next):
+			left_sent = _accept(left_next + Rules.vec(left_dir), machine.hold, left_dir)
+	var behind_sent := false
+	if left_sent:
+		var behind_pos := pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_pos, mat, behind_dir)
+		if not behind_sent and _source_only(behind_pos):
+			var behind_next := behind_pos + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_next, mat, behind_dir)
+			if not behind_sent and _source_only(behind_next):
+				behind_sent = _accept(behind_next + Rules.vec(behind_dir), mat, behind_dir)
+	if not left_sent or not behind_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell right, if both cells can take
+## them. Forward is the facing. Right is one turn clockwise. The scarfing
+## is empty afterwards. If either exit refuses, neither item leaves and
+## the arrival is not accepted. When the cell directly forward is only a
+## source, the waiter steps through it, and when the next cell forward is
+## also only a source the waiter steps through that into the cell beyond.
+## When the cell directly right is only a source, the arrival steps through
+## it, and when the next cell right is also only a source the arrival steps
+## through that into the cell beyond. A creaser steps one forward source
+## and one right source and does not take the second source on either path.
+## An anvil steps the waiter through one forward source and does not step
+## the arrival. A drawing steps the waiter through two left sources and the
+## arrival through two behind sources. An upsetting steps the waiter through
+## two forward sources and the arrival through two left sources. The ore
+## enters only through the forward sources. A lone item never leaves.
+func _accept_scarfing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			forward_sent = _accept(forward_next + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var right_sent := false
+	if forward_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				right_sent = _accept(right_next + Rules.vec(right_dir), mat, right_dir)
+	if not forward_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## right and the arrival moves one cell behind, if both cells can take
+## them. Right is one turn clockwise. Behind is opposite the facing. The
+## shouldering is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly right is
+## only a source, the waiter steps through it, and when the next cell right
+## is also only a source the waiter steps through that into the cell beyond.
+## When the cell directly behind is only a source, the arrival steps through
+## it, and when the next cell behind is also only a source the arrival steps
+## through that into the cell beyond. A planishing steps one right source
+## and one behind source and does not take the second source on either path.
+## A snap steps the waiter through one right source and does not step the
+## arrival. A scarfing steps the waiter through two forward sources and the
+## arrival through two right sources. The ore enters only through the right
+## sources. A lone item never leaves.
+func _accept_shouldering(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var right_dir := Rules.right(machine.dir)
+	var behind_dir := Rules.opposite(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var right_pos := pos + Rules.vec(right_dir)
+	var right_sent: bool = _accept(right_pos, machine.hold, right_dir)
+	if not right_sent and _source_only(right_pos):
+		var right_next := right_pos + Rules.vec(right_dir)
+		right_sent = _accept(right_next, machine.hold, right_dir)
+		if not right_sent and _source_only(right_next):
+			right_sent = _accept(right_next + Rules.vec(right_dir), machine.hold, right_dir)
+	var behind_sent := false
+	if right_sent:
+		var behind_pos := pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_pos, mat, behind_dir)
+		if not behind_sent and _source_only(behind_pos):
+			var behind_next := behind_pos + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_next, mat, behind_dir)
+			if not behind_sent and _source_only(behind_next):
+				behind_sent = _accept(behind_next + Rules.vec(behind_dir), mat, behind_dir)
+	if not right_sent or not behind_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## behind and the arrival moves one cell left, if both cells can take
+## them. Behind is opposite the facing. Left is one turn counter-clockwise.
+## The riveting is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly behind is
+## only a source, the waiter steps through it, and when the next cell behind
+## is also only a source the waiter steps through that into the cell beyond.
+## When the cell directly left is only a source, the arrival steps through
+## it, and when the next cell left is also only a source the arrival steps
+## through that into the cell beyond. A sethammer steps one behind source
+## and one left source and does not take the second source on either path.
+## A bick steps the waiter through one behind source and does not step the
+## arrival. A shouldering steps the waiter through two right sources and the
+## arrival through two behind sources. The ore enters only through the behind
+## sources. A lone item never leaves.
+func _accept_riveting(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var behind_dir := Rules.opposite(machine.dir)
+	var left_dir := Rules.left(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var behind_pos := pos + Rules.vec(behind_dir)
+	var behind_sent: bool = _accept(behind_pos, machine.hold, behind_dir)
+	if not behind_sent and _source_only(behind_pos):
+		var behind_next := behind_pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_next, machine.hold, behind_dir)
+		if not behind_sent and _source_only(behind_next):
+			behind_sent = _accept(behind_next + Rules.vec(behind_dir), machine.hold, behind_dir)
+	var left_sent := false
+	if behind_sent:
+		var left_pos := pos + Rules.vec(left_dir)
+		left_sent = _accept(left_pos, mat, left_dir)
+		if not left_sent and _source_only(left_pos):
+			var left_next := left_pos + Rules.vec(left_dir)
+			left_sent = _accept(left_next, mat, left_dir)
+			if not left_sent and _source_only(left_next):
+				left_sent = _accept(left_next + Rules.vec(left_dir), mat, left_dir)
+	if not behind_sent or not left_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## left and the arrival moves one cell right, if both cells can take them.
+## Left is one turn counter-clockwise. Right is one turn clockwise. The
+## welding is empty afterwards. If either exit refuses, neither item leaves
+## and the arrival is not accepted. When the cell directly left is only a
+## source, the waiter steps through it, and when the next cell left is also
+## only a source the waiter steps through that into the cell beyond. When
+## the cell directly right is only a source, the arrival steps through it,
+## and when the next cell right is also only a source the arrival steps
+## through that into the cell beyond. A header steps one left source and
+## one right source and does not take the second source on either path. A
+## mandrel steps the waiter through one left source and does not step the
+## arrival. A riveting steps the waiter through two behind sources and the
+## arrival through two left sources. The ore enters only through the left
+## sources. A lone item never leaves.
+func _accept_welding(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var left_dir := Rules.left(machine.dir)
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var left_pos := pos + Rules.vec(left_dir)
+	var left_sent: bool = _accept(left_pos, machine.hold, left_dir)
+	if not left_sent and _source_only(left_pos):
+		var left_next := left_pos + Rules.vec(left_dir)
+		left_sent = _accept(left_next, machine.hold, left_dir)
+		if not left_sent and _source_only(left_next):
+			left_sent = _accept(left_next + Rules.vec(left_dir), machine.hold, left_dir)
+	var right_sent := false
+	if left_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				right_sent = _accept(right_next + Rules.vec(right_dir), mat, right_dir)
+	if not left_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## right and the arrival moves one cell left, if both cells can take them.
+## Right is one turn clockwise. Left is one turn counter-clockwise. The
+## brazing is empty afterwards. If either exit refuses, neither item leaves
+## and the arrival is not accepted. When the cell directly right is only a
+## source, the waiter steps through it, and when the next cell right is also
+## only a source the waiter steps through that into the cell beyond. When
+## the cell directly left is only a source, the arrival steps through it,
+## and when the next cell left is also only a source the arrival steps
+## through that into the cell beyond. A crosspeen steps one right source and
+## one left source and does not take the second source on either path. A
+## pritchel steps the waiter through one right source and does not step the
+## arrival. A welding steps the waiter through two left sources and the
+## arrival through two right sources. The ore enters only through the right
+## sources. A lone item never leaves.
+func _accept_brazing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var right_dir := Rules.right(machine.dir)
+	var left_dir := Rules.left(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var right_pos := pos + Rules.vec(right_dir)
+	var right_sent: bool = _accept(right_pos, machine.hold, right_dir)
+	if not right_sent and _source_only(right_pos):
+		var right_next := right_pos + Rules.vec(right_dir)
+		right_sent = _accept(right_next, machine.hold, right_dir)
+		if not right_sent and _source_only(right_next):
+			right_sent = _accept(right_next + Rules.vec(right_dir), machine.hold, right_dir)
+	var left_sent := false
+	if right_sent:
+		var left_pos := pos + Rules.vec(left_dir)
+		left_sent = _accept(left_pos, mat, left_dir)
+		if not left_sent and _source_only(left_pos):
+			var left_next := left_pos + Rules.vec(left_dir)
+			left_sent = _accept(left_next, mat, left_dir)
+			if not left_sent and _source_only(left_next):
+				left_sent = _accept(left_next + Rules.vec(left_dir), mat, left_dir)
+	if not right_sent or not left_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell behind, if both cells can take
+## them. Forward is the facing. Behind is opposite the facing. The
+## soldering is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly forward
+## is only a source, the waiter steps through it, and when the next cell
+## forward is also only a source the waiter steps through that into the
+## cell beyond. When the cell directly behind is only a source, the
+## arrival steps through it, and when the next cell behind is also only a
+## source the arrival steps through that into the cell beyond. A
+## straightpeen steps one forward source and one behind source and does
+## not take the second source on either path. A gauge steps the waiter
+## through one forward source and does not step the arrival. A brazing
+## steps the waiter through two right sources and the arrival through two
+## left sources. A welding steps the waiter through two left sources and
+## the arrival through two right sources. The ore enters only through the
+## forward sources. A lone item never leaves.
+func _accept_soldering(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var behind_dir := Rules.opposite(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			forward_sent = _accept(forward_next + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var behind_sent := false
+	if forward_sent:
+		var behind_pos := pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_pos, mat, behind_dir)
+		if not behind_sent and _source_only(behind_pos):
+			var behind_next := behind_pos + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_next, mat, behind_dir)
+			if not behind_sent and _source_only(behind_next):
+				behind_sent = _accept(behind_next + Rules.vec(behind_dir), mat, behind_dir)
+	if not forward_sent or not behind_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## behind and the arrival moves one cell forward, if both cells can take
+## them. Behind is opposite the facing. Forward is the facing. The
+## tempering is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly behind
+## is only a source, the waiter steps through it, and when the next cell
+## behind is also only a source the waiter steps through that into the
+## cell beyond. When the cell directly forward is only a source, the
+## arrival steps through it, and when the next cell forward is also only a
+## source the arrival steps through that into the cell beyond. A breast
+## steps one behind source and one forward source and does not take the
+## second source on either path. A sett steps the waiter through one
+## behind source and does not step the arrival. A soldering steps the
+## waiter through two forward sources and the arrival through two behind
+## sources. A brazing steps the waiter through two right sources and the
+## arrival through two left sources. A welding steps the waiter through
+## two left sources and the arrival through two right sources. The ore
+## enters only through the behind sources. A lone item never leaves.
+func _accept_tempering(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var behind_dir := Rules.opposite(machine.dir)
+	var forward_dir := machine.dir
+	var mark := _checkpoint()
+	machine.pairing = true
+	var behind_pos := pos + Rules.vec(behind_dir)
+	var behind_sent: bool = _accept(behind_pos, machine.hold, behind_dir)
+	if not behind_sent and _source_only(behind_pos):
+		var behind_next := behind_pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_next, machine.hold, behind_dir)
+		if not behind_sent and _source_only(behind_next):
+			behind_sent = _accept(behind_next + Rules.vec(behind_dir), machine.hold, behind_dir)
+	var forward_sent := false
+	if behind_sent:
+		var forward_pos := pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_pos, mat, forward_dir)
+		if not forward_sent and _source_only(forward_pos):
+			var forward_next := forward_pos + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_next, mat, forward_dir)
+			if not forward_sent and _source_only(forward_next):
+				forward_sent = _accept(forward_next + Rules.vec(forward_dir), mat, forward_dir)
+	if not behind_sent or not forward_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## right and the arrival moves one cell forward, if both cells can take
+## them. Right is one turn clockwise. Forward is the facing. The annealing
+## is empty afterwards. If either exit refuses, neither item leaves and the
+## arrival is not accepted. When the cell directly right is only a source,
+## the waiter steps through it, and when the next cell right is also only a
+## source the waiter steps through that, and when the next cell right is
+## also only a source the waiter steps through that into the cell beyond.
+## When the cell directly forward is only a source, the arrival steps
+## through it, and when the next cell forward is also only a source the
+## arrival steps through that, and when the next cell forward is also only
+## a source the arrival steps through that into the cell beyond. A fluting
+## steps two right sources and two forward sources and does not take the
+## third source on either path. A stake steps one right source and one
+## forward source and does not take the second source. A punch steps the
+## waiter through one right source and does not step the arrival. A
+## tempering steps the waiter through two behind sources and the arrival
+## through two forward sources. A soldering steps the waiter through two
+## forward sources and the arrival through two behind sources. A brazing
+## steps the waiter through two right sources and the arrival through two
+## left sources. A welding steps the waiter through two left sources and
+## the arrival through two right sources. The ore enters only through the
+## right sources. A lone item never leaves.
+func _accept_annealing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var right_dir := Rules.right(machine.dir)
+	var forward_dir := machine.dir
+	var mark := _checkpoint()
+	machine.pairing = true
+	var right_pos := pos + Rules.vec(right_dir)
+	var right_sent: bool = _accept(right_pos, machine.hold, right_dir)
+	if not right_sent and _source_only(right_pos):
+		var right_next := right_pos + Rules.vec(right_dir)
+		right_sent = _accept(right_next, machine.hold, right_dir)
+		if not right_sent and _source_only(right_next):
+			var right_third := right_next + Rules.vec(right_dir)
+			right_sent = _accept(right_third, machine.hold, right_dir)
+			if not right_sent and _source_only(right_third):
+				right_sent = _accept(right_third + Rules.vec(right_dir), machine.hold, right_dir)
+	var forward_sent := false
+	if right_sent:
+		var forward_pos := pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_pos, mat, forward_dir)
+		if not forward_sent and _source_only(forward_pos):
+			var forward_next := forward_pos + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_next, mat, forward_dir)
+			if not forward_sent and _source_only(forward_next):
+				var forward_third := forward_next + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_third, mat, forward_dir)
+				if not forward_sent and _source_only(forward_third):
+					forward_sent = _accept(forward_third + Rules.vec(forward_dir), mat, forward_dir)
+	if not right_sent or not forward_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## behind and the arrival moves one cell right, if both cells can take
+## them. Behind is opposite the facing. Right is one turn clockwise. The
+## normalizing is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly behind is
+## only a source, the waiter steps through it, and when the next two cells
+## behind are also only sources the waiter steps through those too. When the
+## cell directly right is only a source, the arrival steps through it, and
+## when the next two cells right are also only sources the arrival steps
+## through those too. A chasing steps the waiter through two behind sources
+## and the arrival through two right sources, and does not take the third
+## source on either path. A ballpeen steps the waiter through one behind
+## source and the arrival through one right source, and does not take the
+## second source. A sledge steps the waiter through one behind source and
+## does not step the arrival. An annealing steps the waiter through three
+## right sources and the arrival through three forward sources. A tempering
+## steps the waiter through two behind sources and the arrival through two
+## forward sources. A soldering steps the waiter through two forward sources
+## and the arrival through two behind sources. A brazing steps the waiter
+## through two right sources and the arrival through two left sources. A
+## welding steps the waiter through two left sources and the arrival through
+## two right sources. The ore enters only through the behind sources. A lone
+## item never leaves.
+func _accept_normalizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var behind_dir := Rules.opposite(machine.dir)
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var behind_pos := pos + Rules.vec(behind_dir)
+	var behind_sent: bool = _accept(behind_pos, machine.hold, behind_dir)
+	if not behind_sent and _source_only(behind_pos):
+		var behind_next := behind_pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_next, machine.hold, behind_dir)
+		if not behind_sent and _source_only(behind_next):
+			var behind_third := behind_next + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_third, machine.hold, behind_dir)
+			if not behind_sent and _source_only(behind_third):
+				behind_sent = _accept(behind_third + Rules.vec(behind_dir), machine.hold, behind_dir)
+	var right_sent := false
+	if behind_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				var right_third := right_next + Rules.vec(right_dir)
+				right_sent = _accept(right_third, mat, right_dir)
+				if not right_sent and _source_only(right_third):
+					right_sent = _accept(right_third + Rules.vec(right_dir), mat, right_dir)
+	if not behind_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## left and the arrival moves one cell behind, if both cells can take them.
+## Left is one turn counter-clockwise. Behind is opposite the facing. The
+## quenching is empty afterwards. If either exit refuses, neither item leaves
+## and the arrival is not accepted. When the cell directly left is only a
+## source, the waiter steps through it, and when the next two cells left are
+## also only sources the waiter steps through those too. When the cell
+## directly behind is only a source, the arrival steps through it, and when
+## the next two cells behind are also only sources the arrival steps through
+## those too. A drawing steps the waiter through two left sources and the
+## arrival through two behind sources, and does not take the third source on
+## either path. A raising steps one left source and one behind source and
+## does not take the second source. A bolster steps the waiter through one
+## left source and does not step the arrival. A normalizing steps the waiter
+## through three behind sources and the arrival through three right sources.
+## The ore enters only through the left sources. A lone item never leaves.
+func _accept_quenching(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var left_dir := Rules.left(machine.dir)
+	var behind_dir := Rules.opposite(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var left_pos := pos + Rules.vec(left_dir)
+	var left_sent: bool = _accept(left_pos, machine.hold, left_dir)
+	if not left_sent and _source_only(left_pos):
+		var left_next := left_pos + Rules.vec(left_dir)
+		left_sent = _accept(left_next, machine.hold, left_dir)
+		if not left_sent and _source_only(left_next):
+			var left_third := left_next + Rules.vec(left_dir)
+			left_sent = _accept(left_third, machine.hold, left_dir)
+			if not left_sent and _source_only(left_third):
+				left_sent = _accept(left_third + Rules.vec(left_dir), machine.hold, left_dir)
+	var behind_sent := false
+	if left_sent:
+		var behind_pos := pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_pos, mat, behind_dir)
+		if not behind_sent and _source_only(behind_pos):
+			var behind_next := behind_pos + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_next, mat, behind_dir)
+			if not behind_sent and _source_only(behind_next):
+				var behind_third := behind_next + Rules.vec(behind_dir)
+				behind_sent = _accept(behind_third, mat, behind_dir)
+				if not behind_sent and _source_only(behind_third):
+					behind_sent = _accept(behind_third + Rules.vec(behind_dir), mat, behind_dir)
+	if not left_sent or not behind_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell left, if both cells can take
+## them. Forward is the facing. Left is one turn counter-clockwise. The
+## carburizing is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly forward
+## is only a source, the waiter steps through it, and when the next two
+## cells forward are also only sources the waiter steps through those too.
+## When the cell directly left is only a source, the arrival steps through
+## it, and when the next two cells left are also only sources the arrival
+## steps through those too. An upsetting steps two forward sources and two
+## left sources and does not take the third source on either path. An
+## embossing steps one forward source and one left source and does not take
+## the second source. A hardie steps the waiter through one forward source
+## and does not step the arrival. A quenching steps the waiter through three
+## left sources and the arrival through three behind sources. A normalizing
+## steps the waiter through three behind sources and the arrival through
+## three right sources. An annealing steps the waiter through three right
+## sources and the arrival through three forward sources. A tempering steps
+## the waiter through two behind sources and the arrival through two forward
+## sources. A soldering steps the waiter through two forward sources and the
+## arrival through two behind sources. A brazing steps the waiter through
+## two right sources and the arrival through two left sources. A welding
+## steps the waiter through two left sources and the arrival through two
+## right sources. The ore enters only through the forward sources. A lone
+## item never leaves.
+func _accept_carburizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var left_dir := Rules.left(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			var forward_third := forward_next + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_third, machine.hold, forward_dir)
+			if not forward_sent and _source_only(forward_third):
+				forward_sent = _accept(forward_third + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var left_sent := false
+	if forward_sent:
+		var left_pos := pos + Rules.vec(left_dir)
+		left_sent = _accept(left_pos, mat, left_dir)
+		if not left_sent and _source_only(left_pos):
+			var left_next := left_pos + Rules.vec(left_dir)
+			left_sent = _accept(left_next, mat, left_dir)
+			if not left_sent and _source_only(left_next):
+				var left_third := left_next + Rules.vec(left_dir)
+				left_sent = _accept(left_third, mat, left_dir)
+				if not left_sent and _source_only(left_third):
+					left_sent = _accept(left_third + Rules.vec(left_dir), mat, left_dir)
+	if not forward_sent or not left_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## right and the arrival moves one cell forward, if both cells can take
+## them. Right is one turn clockwise. Forward is the facing. The nitriding
+## is empty afterwards. If either exit refuses, neither item leaves and the
+## arrival is not accepted. When the cell directly right is only a source,
+## the waiter steps through it, and when the next three cells right are also
+## only sources the waiter steps through those too. When the cell directly
+## forward is only a source, the arrival steps through it, and when the next
+## three cells forward are also only sources the arrival steps through those
+## too. An annealing steps three right sources and three forward sources and
+## does not take the fourth source on either path. A fluting steps two right
+## sources and two forward sources and does not take the third source. A
+## punch steps the waiter through one right source and does not step the
+## arrival. A stake steps one right source and one forward source and does
+## not take the second source. A carburizing steps the waiter through three
+## forward sources and the arrival through three left sources. A quenching
+## steps the waiter through three left sources and the arrival through three
+## behind sources. A normalizing steps the waiter through three behind
+## sources and the arrival through three right sources. A tempering steps
+## the waiter through two behind sources and the arrival through two forward
+## sources. A soldering steps the waiter through two forward sources and the
+## arrival through two behind sources. A brazing steps the waiter through
+## two right sources and the arrival through two left sources. A welding
+## steps the waiter through two left sources and the arrival through two
+## right sources. The ore enters only through the right sources. A lone
+## item never leaves.
+func _accept_nitriding(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var right_dir := Rules.right(machine.dir)
+	var forward_dir := machine.dir
+	var mark := _checkpoint()
+	machine.pairing = true
+	var right_pos := pos + Rules.vec(right_dir)
+	var right_sent: bool = _accept(right_pos, machine.hold, right_dir)
+	if not right_sent and _source_only(right_pos):
+		var right_next := right_pos + Rules.vec(right_dir)
+		right_sent = _accept(right_next, machine.hold, right_dir)
+		if not right_sent and _source_only(right_next):
+			var right_third := right_next + Rules.vec(right_dir)
+			right_sent = _accept(right_third, machine.hold, right_dir)
+			if not right_sent and _source_only(right_third):
+				var right_fourth := right_third + Rules.vec(right_dir)
+				right_sent = _accept(right_fourth, machine.hold, right_dir)
+				if not right_sent and _source_only(right_fourth):
+					right_sent = _accept(right_fourth + Rules.vec(right_dir), machine.hold, right_dir)
+	var forward_sent := false
+	if right_sent:
+		var forward_pos := pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_pos, mat, forward_dir)
+		if not forward_sent and _source_only(forward_pos):
+			var forward_next := forward_pos + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_next, mat, forward_dir)
+			if not forward_sent and _source_only(forward_next):
+				var forward_third := forward_next + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_third, mat, forward_dir)
+				if not forward_sent and _source_only(forward_third):
+					var forward_fourth := forward_third + Rules.vec(forward_dir)
+					forward_sent = _accept(forward_fourth, mat, forward_dir)
+					if not forward_sent and _source_only(forward_fourth):
+						forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), mat, forward_dir)
+	if not right_sent or not forward_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## behind and the arrival moves one cell right, if both cells can take
+## them. Behind is opposite the facing. Right is one turn clockwise. The
+## spheroidizing is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly behind is
+## only a source, the waiter steps through it, and when the next three cells
+## behind are also only sources the waiter steps through those too. When the
+## cell directly right is only a source, the arrival steps through it, and
+## when the next three cells right are also only sources the arrival steps
+## through those too. A normalizing steps three behind sources and three
+## right sources and does not take the fourth source on either path. A
+## chasing steps two behind sources and two right sources and does not take
+## the third source. A sledge steps the waiter through one behind source and
+## does not step the arrival. A ballpeen steps one behind source and one
+## right source and does not take the second source. A hake sends the waiter
+## behind and the arrival right without stepping the waiter through a source.
+## A nitriding steps the waiter through four right sources and the arrival
+## through four forward sources. An annealing steps three right sources and
+## three forward sources. A carburizing steps the waiter through three
+## forward sources and the arrival through three left sources. A quenching
+## steps the waiter through three left sources and the arrival through three
+## behind sources. A tempering steps the waiter through two behind sources
+## and the arrival through two forward sources. A soldering steps the waiter
+## through two forward sources and the arrival through two behind sources. A
+## brazing steps the waiter through two right sources and the arrival through
+## two left sources. A welding steps the waiter through two left sources and
+## the arrival through two right sources. The ore enters only through the
+## behind sources. A lone item never leaves.
+func _accept_spheroidizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var behind_dir := Rules.opposite(machine.dir)
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var behind_pos := pos + Rules.vec(behind_dir)
+	var behind_sent: bool = _accept(behind_pos, machine.hold, behind_dir)
+	if not behind_sent and _source_only(behind_pos):
+		var behind_next := behind_pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_next, machine.hold, behind_dir)
+		if not behind_sent and _source_only(behind_next):
+			var behind_third := behind_next + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_third, machine.hold, behind_dir)
+			if not behind_sent and _source_only(behind_third):
+				var behind_fourth := behind_third + Rules.vec(behind_dir)
+				behind_sent = _accept(behind_fourth, machine.hold, behind_dir)
+				if not behind_sent and _source_only(behind_fourth):
+					behind_sent = _accept(behind_fourth + Rules.vec(behind_dir), machine.hold, behind_dir)
+	var right_sent := false
+	if behind_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				var right_third := right_next + Rules.vec(right_dir)
+				right_sent = _accept(right_third, mat, right_dir)
+				if not right_sent and _source_only(right_third):
+					var right_fourth := right_third + Rules.vec(right_dir)
+					right_sent = _accept(right_fourth, mat, right_dir)
+					if not right_sent and _source_only(right_fourth):
+						right_sent = _accept(right_fourth + Rules.vec(right_dir), mat, right_dir)
+	if not behind_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## left and the arrival moves one cell behind, if both cells can take
+## them. Left is one turn counter-clockwise. Behind is opposite the facing.
+## The austempering is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly left is
+## only a source, the waiter steps through it, and when the next three cells
+## left are also only sources the waiter steps through those too. When the
+## cell directly behind is only a source, the arrival steps through it, and
+## when the next three cells behind are also only sources the arrival steps
+## through those too. A quenching steps three left sources and three behind
+## sources and does not take the fourth source on either path. A drawing
+## steps two left sources and two behind sources and does not take the third
+## source. A bolster steps the waiter through one left source and does not
+## step the arrival. A raising steps one left source and one behind source
+## and does not take the second source. A bridle sends the waiter left and
+## the arrival behind without stepping the waiter through a source. A
+## spheroidizing steps the waiter through four behind sources and the arrival
+## through four right sources. A nitriding steps the waiter through four
+## right sources and the arrival through four forward sources. An annealing
+## steps three right sources and three forward sources. A normalizing steps
+## three behind sources and three right sources. A carburizing steps the
+## waiter through three forward sources and the arrival through three left
+## sources. A tempering steps the waiter through two behind sources and the
+## arrival through two forward sources. A soldering steps the waiter through
+## two forward sources and the arrival through two behind sources. A brazing
+## steps the waiter through two right sources and the arrival through two
+## left sources. A welding steps the waiter through two left sources and the
+## arrival through two right sources. The ore enters only through the left
+## sources. A lone item never leaves.
+func _accept_austempering(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var left_dir := Rules.left(machine.dir)
+	var behind_dir := Rules.opposite(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var left_pos := pos + Rules.vec(left_dir)
+	var left_sent: bool = _accept(left_pos, machine.hold, left_dir)
+	if not left_sent and _source_only(left_pos):
+		var left_next := left_pos + Rules.vec(left_dir)
+		left_sent = _accept(left_next, machine.hold, left_dir)
+		if not left_sent and _source_only(left_next):
+			var left_third := left_next + Rules.vec(left_dir)
+			left_sent = _accept(left_third, machine.hold, left_dir)
+			if not left_sent and _source_only(left_third):
+				var left_fourth := left_third + Rules.vec(left_dir)
+				left_sent = _accept(left_fourth, machine.hold, left_dir)
+				if not left_sent and _source_only(left_fourth):
+					left_sent = _accept(left_fourth + Rules.vec(left_dir), machine.hold, left_dir)
+	var behind_sent := false
+	if left_sent:
+		var behind_pos := pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_pos, mat, behind_dir)
+		if not behind_sent and _source_only(behind_pos):
+			var behind_next := behind_pos + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_next, mat, behind_dir)
+			if not behind_sent and _source_only(behind_next):
+				var behind_third := behind_next + Rules.vec(behind_dir)
+				behind_sent = _accept(behind_third, mat, behind_dir)
+				if not behind_sent and _source_only(behind_third):
+					var behind_fourth := behind_third + Rules.vec(behind_dir)
+					behind_sent = _accept(behind_fourth, mat, behind_dir)
+					if not behind_sent and _source_only(behind_fourth):
+						behind_sent = _accept(behind_fourth + Rules.vec(behind_dir), mat, behind_dir)
+	if not left_sent or not behind_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell left, if both cells can take
+## them. Forward is the facing. Left is one turn counter-clockwise. The
+## martempering is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly forward
+## is only a source, the waiter steps through it, and when the next three
+## cells forward are also only sources the waiter steps through those too.
+## When the cell directly left is only a source, the arrival steps through
+## it, and when the next three cells left are also only sources the arrival
+## steps through those too. A carburizing steps three forward sources and
+## three left sources and does not take the fourth source on either path.
+## An upsetting steps two forward sources and two left sources and does not
+## take the third source. A hardie steps the waiter through one forward
+## source and does not step the arrival. An embossing steps one forward
+## source and one left source and does not take the second source. A frog
+## sends the waiter forward and the arrival left without stepping the waiter
+## through a source. An austempering steps the waiter through four left
+## sources and the arrival through four behind sources. A quenching steps
+## the waiter through three left sources and the arrival through three
+## behind sources. A spheroidizing steps the waiter through four behind
+## sources and the arrival through four right sources. A nitriding steps the
+## waiter through four right sources and the arrival through four forward
+## sources. An annealing steps three right sources and three forward sources.
+## A normalizing steps three behind sources and three right sources. A
+## tempering steps the waiter through two behind sources and the arrival
+## through two forward sources. A soldering steps the waiter through two
+## forward sources and the arrival through two behind sources. A brazing
+## steps the waiter through two right sources and the arrival through two
+## left sources. A welding steps the waiter through two left sources and the
+## arrival through two right sources. The ore enters only through the forward
+## sources. A lone item never leaves.
+func _accept_martempering(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var left_dir := Rules.left(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			var forward_third := forward_next + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_third, machine.hold, forward_dir)
+			if not forward_sent and _source_only(forward_third):
+				var forward_fourth := forward_third + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_fourth, machine.hold, forward_dir)
+				if not forward_sent and _source_only(forward_fourth):
+					forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var left_sent := false
+	if forward_sent:
+		var left_pos := pos + Rules.vec(left_dir)
+		left_sent = _accept(left_pos, mat, left_dir)
+		if not left_sent and _source_only(left_pos):
+			var left_next := left_pos + Rules.vec(left_dir)
+			left_sent = _accept(left_next, mat, left_dir)
+			if not left_sent and _source_only(left_next):
+				var left_third := left_next + Rules.vec(left_dir)
+				left_sent = _accept(left_third, mat, left_dir)
+				if not left_sent and _source_only(left_third):
+					var left_fourth := left_third + Rules.vec(left_dir)
+					left_sent = _accept(left_fourth, mat, left_dir)
+					if not left_sent and _source_only(left_fourth):
+						left_sent = _accept(left_fourth + Rules.vec(left_dir), mat, left_dir)
+	if not forward_sent or not left_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## right and the arrival moves one cell forward, if both cells can take
+## them. Right is one turn clockwise. Forward is the facing. The cyaniding
+## is empty afterwards. If either exit refuses, neither item leaves and the
+## arrival is not accepted. When the cell directly right is only a source,
+## the waiter steps through it, and when the next three cells right are also
+## only sources the waiter steps through those too. When the cell directly
+## forward is only a source, the arrival steps through it, and when the next
+## three cells forward are also only sources the arrival steps through those
+## too. A nitriding steps four right sources and four forward sources and
+## takes the fourth source on both paths. An annealing steps three right
+## sources and three forward sources and does not take the fourth. A fluting
+## steps two right sources and two forward sources and does not take the
+## third source. A punch steps the waiter through one right source and does
+## not step the arrival. A stake steps one right source and one forward
+## source and does not take the second source. A swage sends the waiter right
+## and the arrival forward without stepping the waiter through a source. A
+## martempering steps the waiter through four forward sources and the arrival
+## through four left sources. An austempering steps the waiter through four
+## left sources and the arrival through four behind sources. A spheroidizing
+## steps the waiter through four behind sources and the arrival through four
+## right sources. A carburizing steps three forward sources and three left
+## sources. A quenching steps three left sources and three behind sources. A
+## normalizing steps three behind sources and three right sources. A tempering
+## steps two behind sources and two forward sources. A soldering steps two
+## forward sources and two behind sources. A brazing steps two right sources
+## and two left sources. A welding steps two left sources and two right
+## sources. The ore enters only through the right sources. A lone item never
+## leaves.
+func _accept_cyaniding(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var right_dir := Rules.right(machine.dir)
+	var forward_dir := machine.dir
+	var mark := _checkpoint()
+	machine.pairing = true
+	var right_pos := pos + Rules.vec(right_dir)
+	var right_sent: bool = _accept(right_pos, machine.hold, right_dir)
+	if not right_sent and _source_only(right_pos):
+		var right_next := right_pos + Rules.vec(right_dir)
+		right_sent = _accept(right_next, machine.hold, right_dir)
+		if not right_sent and _source_only(right_next):
+			var right_third := right_next + Rules.vec(right_dir)
+			right_sent = _accept(right_third, machine.hold, right_dir)
+			if not right_sent and _source_only(right_third):
+				var right_fourth := right_third + Rules.vec(right_dir)
+				right_sent = _accept(right_fourth, machine.hold, right_dir)
+				if not right_sent and _source_only(right_fourth):
+					right_sent = _accept(right_fourth + Rules.vec(right_dir), machine.hold, right_dir)
+	var forward_sent := false
+	if right_sent:
+		var forward_pos := pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_pos, mat, forward_dir)
+		if not forward_sent and _source_only(forward_pos):
+			var forward_next := forward_pos + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_next, mat, forward_dir)
+			if not forward_sent and _source_only(forward_next):
+				var forward_third := forward_next + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_third, mat, forward_dir)
+				if not forward_sent and _source_only(forward_third):
+					var forward_fourth := forward_third + Rules.vec(forward_dir)
+					forward_sent = _accept(forward_fourth, mat, forward_dir)
+					if not forward_sent and _source_only(forward_fourth):
+						forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), mat, forward_dir)
+	if not right_sent or not forward_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## behind and the arrival moves one cell right, if both cells can take
+## them. Behind is opposite the facing. Right is one turn clockwise. The
+## carbonitriding is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly behind is
+## only a source, the waiter steps through it, and when the next three cells
+## behind are also only sources the waiter steps through those too. When the
+## cell directly right is only a source, the arrival steps through it, and
+## when the next three cells right are also only sources the arrival steps
+## through those too. A spheroidizing steps four behind sources and four
+## right sources and takes the fourth source on both paths. A normalizing
+## steps three behind sources and three right sources and does not take the
+## fourth. A chasing steps two behind sources and two right sources and does
+## not take the third source. A sledge steps the waiter through one behind
+## source and does not step the arrival. A ballpeen steps one behind source
+## and one right source and does not take the second source. A hake sends
+## the waiter behind and the arrival right without stepping the waiter
+## through a source. A cyaniding steps the waiter through four right sources
+## and the arrival through four forward sources. A nitriding steps four
+## right sources and four forward sources. An annealing steps three right
+## sources and three forward sources. A martempering steps four forward
+## sources and four left sources. An austempering steps four left sources
+## and four behind sources. A carburizing steps three forward sources and
+## three left sources. A quenching steps three left sources and three behind
+## sources. The ore enters only through the behind sources. A lone item
+## never leaves.
+func _accept_carbonitriding(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var behind_dir := Rules.opposite(machine.dir)
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var behind_pos := pos + Rules.vec(behind_dir)
+	var behind_sent: bool = _accept(behind_pos, machine.hold, behind_dir)
+	if not behind_sent and _source_only(behind_pos):
+		var behind_next := behind_pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_next, machine.hold, behind_dir)
+		if not behind_sent and _source_only(behind_next):
+			var behind_third := behind_next + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_third, machine.hold, behind_dir)
+			if not behind_sent and _source_only(behind_third):
+				var behind_fourth := behind_third + Rules.vec(behind_dir)
+				behind_sent = _accept(behind_fourth, machine.hold, behind_dir)
+				if not behind_sent and _source_only(behind_fourth):
+					behind_sent = _accept(behind_fourth + Rules.vec(behind_dir), machine.hold, behind_dir)
+	var right_sent := false
+	if behind_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				var right_third := right_next + Rules.vec(right_dir)
+				right_sent = _accept(right_third, mat, right_dir)
+				if not right_sent and _source_only(right_third):
+					var right_fourth := right_third + Rules.vec(right_dir)
+					right_sent = _accept(right_fourth, mat, right_dir)
+					if not right_sent and _source_only(right_fourth):
+						right_sent = _accept(right_fourth + Rules.vec(right_dir), mat, right_dir)
+	if not behind_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell right, if both cells can take
+## them. Forward is the facing. Right is one turn clockwise. The boriding
+## is empty afterwards. If either exit refuses, neither item leaves and the
+## arrival is not accepted. When the cell directly forward is only a source,
+## the waiter steps through it, and when the next three cells forward are
+## also only sources the waiter steps through those too. When the cell
+## directly right is only a source, the arrival steps through it, and when
+## the next three cells right are also only sources the arrival steps through
+## those too. A scarfing steps two forward sources and two right sources and
+## does not take the third. A creaser steps one forward source and one right
+## source and does not take the second. An anvil steps the waiter through one
+## forward source and does not step the arrival. A sole sends the waiter
+## forward and the arrival right without stepping the waiter through a source.
+## A martempering steps four forward sources and four left sources. A
+## carbonitriding steps four behind sources and four right sources. A
+## cyaniding steps four right sources and four forward sources. The ore
+## enters only through the forward sources. A lone item never leaves.
+func _accept_boriding(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			var forward_third := forward_next + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_third, machine.hold, forward_dir)
+			if not forward_sent and _source_only(forward_third):
+				var forward_fourth := forward_third + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_fourth, machine.hold, forward_dir)
+				if not forward_sent and _source_only(forward_fourth):
+					forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var right_sent := false
+	if forward_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				var right_third := right_next + Rules.vec(right_dir)
+				right_sent = _accept(right_third, mat, right_dir)
+				if not right_sent and _source_only(right_third):
+					var right_fourth := right_third + Rules.vec(right_dir)
+					right_sent = _accept(right_fourth, mat, right_dir)
+					if not right_sent and _source_only(right_fourth):
+						right_sent = _accept(right_fourth + Rules.vec(right_dir), mat, right_dir)
+	if not forward_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell right, if both cells can take
+## them. Forward is the facing. Right is one turn clockwise. The sherardizing
+## faces west, so forward is west and right is north. It
+## is empty afterwards. If either exit refuses, neither item leaves and the
+## arrival is not accepted. When the cell directly forward is only a source,
+## the waiter steps through it, and when the next three cells forward are
+## also only sources the waiter steps through those too. When the cell
+## directly right is only a source, the arrival steps through it, and when
+## the next three cells right are also only sources the arrival steps through
+## those too. A scarfing steps two forward sources and two right sources and
+## does not take the third. A creaser steps one forward source and one right
+## source and does not take the second. An anvil steps the waiter through one
+## forward source and does not step the arrival. A sole sends the waiter
+## forward and the arrival right without stepping the waiter through a source.
+## A martempering steps four forward sources and four left sources. A
+## carbonitriding steps four behind sources and four right sources. A
+## cyaniding steps four right sources and four forward sources. The ore
+## enters only through the forward sources. A lone item never leaves.
+func _accept_sherardizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			var forward_third := forward_next + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_third, machine.hold, forward_dir)
+			if not forward_sent and _source_only(forward_third):
+				var forward_fourth := forward_third + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_fourth, machine.hold, forward_dir)
+				if not forward_sent and _source_only(forward_fourth):
+					forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var right_sent := false
+	if forward_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				var right_third := right_next + Rules.vec(right_dir)
+				right_sent = _accept(right_third, mat, right_dir)
+				if not right_sent and _source_only(right_third):
+					var right_fourth := right_third + Rules.vec(right_dir)
+					right_sent = _accept(right_fourth, mat, right_dir)
+					if not right_sent and _source_only(right_fourth):
+						right_sent = _accept(right_fourth + Rules.vec(right_dir), mat, right_dir)
+	if not forward_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell right, if both cells can take
+## them. Forward is the facing. Right is one turn clockwise. The calorizing
+## faces north, so forward is north and right is east. It
+## is empty afterwards. If either exit refuses, neither item leaves and the
+## arrival is not accepted. When the cell directly forward is only a source,
+## the waiter steps through it, and when the next three cells forward are
+## also only sources the waiter steps through those too. When the cell
+## directly right is only a source, the arrival steps through it, and when
+## the next three cells right are also only sources the arrival steps through
+## those too. A scarfing steps two forward sources and two right sources and
+## does not take the third. A creaser steps one forward source and one right
+## source and does not take the second. An anvil steps the waiter through one
+## forward source and does not step the arrival. A sole sends the waiter
+## forward and the arrival right without stepping the waiter through a source.
+## A martempering steps four forward sources and four left sources. A
+## carbonitriding steps four behind sources and four right sources. A
+## cyaniding steps four right sources and four forward sources. The ore
+## enters only through the forward sources. A lone item never leaves.
+func _accept_calorizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			var forward_third := forward_next + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_third, machine.hold, forward_dir)
+			if not forward_sent and _source_only(forward_third):
+				var forward_fourth := forward_third + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_fourth, machine.hold, forward_dir)
+				if not forward_sent and _source_only(forward_fourth):
+					forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var right_sent := false
+	if forward_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				var right_third := right_next + Rules.vec(right_dir)
+				right_sent = _accept(right_third, mat, right_dir)
+				if not right_sent and _source_only(right_third):
+					var right_fourth := right_third + Rules.vec(right_dir)
+					right_sent = _accept(right_fourth, mat, right_dir)
+					if not right_sent and _source_only(right_fourth):
+						right_sent = _accept(right_fourth + Rules.vec(right_dir), mat, right_dir)
+	if not forward_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell right, if both cells can take
+## them. Forward is the facing. Right is one turn clockwise. The chromizing
+## faces east, so forward is east and right is south. It
+## is empty afterwards. If either exit refuses, neither item leaves and the
+## arrival is not accepted. When the cell directly forward is only a source,
+## the waiter steps through it, and when the next three cells forward are
+## also only sources the waiter steps through those too. When the cell
+## directly right is only a source, the arrival steps through it, and when
+## the next three cells right are also only sources the arrival steps through
+## those too. A scarfing steps two forward sources and two right sources and
+## does not take the third. A creaser steps one forward source and one right
+## source and does not take the second. An anvil steps the waiter through one
+## forward source and does not step the arrival. A sole sends the waiter
+## forward and the arrival right without stepping the waiter through a source.
+## A martempering steps four forward sources and four left sources. A
+## carbonitriding steps four behind sources and four right sources. A
+## cyaniding steps four right sources and four forward sources. The ore
+## enters only through the forward sources. A lone item never leaves.
+func _accept_chromizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			var forward_third := forward_next + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_third, machine.hold, forward_dir)
+			if not forward_sent and _source_only(forward_third):
+				var forward_fourth := forward_third + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_fourth, machine.hold, forward_dir)
+				if not forward_sent and _source_only(forward_fourth):
+					forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var right_sent := false
+	if forward_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				var right_third := right_next + Rules.vec(right_dir)
+				right_sent = _accept(right_third, mat, right_dir)
+				if not right_sent and _source_only(right_third):
+					var right_fourth := right_third + Rules.vec(right_dir)
+					right_sent = _accept(right_fourth, mat, right_dir)
+					if not right_sent and _source_only(right_fourth):
+						right_sent = _accept(right_fourth + Rules.vec(right_dir), mat, right_dir)
+	if not forward_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## left and the arrival moves one cell behind, if both cells can take
+## them. Left is one turn counter-clockwise. Behind is opposite the facing.
+## The aluminizing faces south, so left is east and behind is north. It
+## is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly left is
+## only a source, the waiter steps through it, and when the next three cells
+## left are also only sources the waiter steps through those too. When the
+## cell directly behind is only a source, the arrival steps through it, and
+## when the next three cells behind are also only sources the arrival steps
+## through those too. A quenching steps three left sources and three behind
+## sources and does not take the fourth source on either path. A drawing
+## steps two left sources and two behind sources and does not take the third
+## source. A bolster steps the waiter through one left source and does not
+## step the arrival. A raising steps one left source and one behind source
+## and does not take the second source. A bridle sends the waiter left and
+## the arrival behind without stepping the waiter through a source. A
+## spheroidizing steps the waiter through four behind sources and the arrival
+## through four right sources. A nitriding steps the waiter through four
+## right sources and the arrival through four forward sources. An annealing
+## steps three right sources and three forward sources. A normalizing steps
+## three behind sources and three right sources. A carburizing steps the
+## waiter through three forward sources and the arrival through three left
+## sources. A tempering steps the waiter through two behind sources and the
+## arrival through two forward sources. A soldering steps the waiter through
+## two forward sources and the arrival through two behind sources. A brazing
+## steps the waiter through two right sources and the arrival through two
+## left sources. A welding steps the waiter through two left sources and the
+## arrival through two right sources. The ore enters only through the left
+## sources. A lone item never leaves.
+func _accept_aluminizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var left_dir := Rules.left(machine.dir)
+	var behind_dir := Rules.opposite(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var left_pos := pos + Rules.vec(left_dir)
+	var left_sent: bool = _accept(left_pos, machine.hold, left_dir)
+	if not left_sent and _source_only(left_pos):
+		var left_next := left_pos + Rules.vec(left_dir)
+		left_sent = _accept(left_next, machine.hold, left_dir)
+		if not left_sent and _source_only(left_next):
+			var left_third := left_next + Rules.vec(left_dir)
+			left_sent = _accept(left_third, machine.hold, left_dir)
+			if not left_sent and _source_only(left_third):
+				var left_fourth := left_third + Rules.vec(left_dir)
+				left_sent = _accept(left_fourth, machine.hold, left_dir)
+				if not left_sent and _source_only(left_fourth):
+					left_sent = _accept(left_fourth + Rules.vec(left_dir), machine.hold, left_dir)
+	var behind_sent := false
+	if left_sent:
+		var behind_pos := pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_pos, mat, behind_dir)
+		if not behind_sent and _source_only(behind_pos):
+			var behind_next := behind_pos + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_next, mat, behind_dir)
+			if not behind_sent and _source_only(behind_next):
+				var behind_third := behind_next + Rules.vec(behind_dir)
+				behind_sent = _accept(behind_third, mat, behind_dir)
+				if not behind_sent and _source_only(behind_third):
+					var behind_fourth := behind_third + Rules.vec(behind_dir)
+					behind_sent = _accept(behind_fourth, mat, behind_dir)
+					if not behind_sent and _source_only(behind_fourth):
+						behind_sent = _accept(behind_fourth + Rules.vec(behind_dir), mat, behind_dir)
+	if not left_sent or not behind_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell left, if both cells can take
+## them. Forward is the facing. Left is one turn counter-clockwise. The siliconizing faces west, so forward is west and left is
+## south. It is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly forward
+## is only a source, the waiter steps through it, and when the next three
+## cells forward are also only sources the waiter steps through those too.
+## When the cell directly left is only a source, the arrival steps through
+## it, and when the next three cells left are also only sources the arrival
+## steps through those too. A carburizing steps three forward sources and
+## three left sources and does not take the fourth source on either path.
+## An upsetting steps two forward sources and two left sources and does not
+## take the third source. A hardie steps the waiter through one forward
+## source and does not step the arrival. An embossing steps one forward
+## source and one left source and does not take the second source. A frog
+## sends the waiter forward and the arrival left without stepping the waiter
+## through a source. An austempering steps the waiter through four left
+## sources and the arrival through four behind sources. A quenching steps
+## the waiter through three left sources and the arrival through three
+## behind sources. A spheroidizing steps the waiter through four behind
+## sources and the arrival through four right sources. A nitriding steps the
+## waiter through four right sources and the arrival through four forward
+## sources. An annealing steps three right sources and three forward sources.
+## A normalizing steps three behind sources and three right sources. A
+## tempering steps the waiter through two behind sources and the arrival
+## through two forward sources. A soldering steps the waiter through two
+## forward sources and the arrival through two behind sources. A brazing
+## steps the waiter through two right sources and the arrival through two
+## left sources. A welding steps the waiter through two left sources and the
+## arrival through two right sources. The ore enters only through the forward
+## sources. A lone item never leaves.
+func _accept_siliconizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var left_dir := Rules.left(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			var forward_third := forward_next + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_third, machine.hold, forward_dir)
+			if not forward_sent and _source_only(forward_third):
+				var forward_fourth := forward_third + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_fourth, machine.hold, forward_dir)
+				if not forward_sent and _source_only(forward_fourth):
+					forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var left_sent := false
+	if forward_sent:
+		var left_pos := pos + Rules.vec(left_dir)
+		left_sent = _accept(left_pos, mat, left_dir)
+		if not left_sent and _source_only(left_pos):
+			var left_next := left_pos + Rules.vec(left_dir)
+			left_sent = _accept(left_next, mat, left_dir)
+			if not left_sent and _source_only(left_next):
+				var left_third := left_next + Rules.vec(left_dir)
+				left_sent = _accept(left_third, mat, left_dir)
+				if not left_sent and _source_only(left_third):
+					var left_fourth := left_third + Rules.vec(left_dir)
+					left_sent = _accept(left_fourth, mat, left_dir)
+					if not left_sent and _source_only(left_fourth):
+						left_sent = _accept(left_fourth + Rules.vec(left_dir), mat, left_dir)
+	if not forward_sent or not left_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## right and the arrival moves one cell forward, if both cells can take
+## them. Right is one turn clockwise. Forward is the facing. The vanadizing faces north, so right is east and forward is
+## north. It is empty afterwards. If either exit refuses, neither item leaves and the
+## arrival is not accepted. When the cell directly right is only a source,
+## the waiter steps through it, and when the next three cells right are also
+## only sources the waiter steps through those too. When the cell directly
+## forward is only a source, the arrival steps through it, and when the next
+## three cells forward are also only sources the arrival steps through those
+## too. A nitriding steps four right sources and four forward sources and
+## takes the fourth source on both paths. An annealing steps three right
+## sources and three forward sources and does not take the fourth. A fluting
+## steps two right sources and two forward sources and does not take the
+## third source. A punch steps the waiter through one right source and does
+## not step the arrival. A stake steps one right source and one forward
+## source and does not take the second source. A swage sends the waiter right
+## and the arrival forward without stepping the waiter through a source. A
+## martempering steps the waiter through four forward sources and the arrival
+## through four left sources. An austempering steps the waiter through four
+## left sources and the arrival through four behind sources. A spheroidizing
+## steps the waiter through four behind sources and the arrival through four
+## right sources. A carburizing steps three forward sources and three left
+## sources. A quenching steps three left sources and three behind sources. A
+## normalizing steps three behind sources and three right sources. A tempering
+## steps two behind sources and two forward sources. A soldering steps two
+## forward sources and two behind sources. A brazing steps two right sources
+## and two left sources. A welding steps two left sources and two right
+## sources. The ore enters only through the right sources. A lone item never
+## leaves.
+func _accept_vanadizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var right_dir := Rules.right(machine.dir)
+	var forward_dir := machine.dir
+	var mark := _checkpoint()
+	machine.pairing = true
+	var right_pos := pos + Rules.vec(right_dir)
+	var right_sent: bool = _accept(right_pos, machine.hold, right_dir)
+	if not right_sent and _source_only(right_pos):
+		var right_next := right_pos + Rules.vec(right_dir)
+		right_sent = _accept(right_next, machine.hold, right_dir)
+		if not right_sent and _source_only(right_next):
+			var right_third := right_next + Rules.vec(right_dir)
+			right_sent = _accept(right_third, machine.hold, right_dir)
+			if not right_sent and _source_only(right_third):
+				var right_fourth := right_third + Rules.vec(right_dir)
+				right_sent = _accept(right_fourth, machine.hold, right_dir)
+				if not right_sent and _source_only(right_fourth):
+					right_sent = _accept(right_fourth + Rules.vec(right_dir), machine.hold, right_dir)
+	var forward_sent := false
+	if right_sent:
+		var forward_pos := pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_pos, mat, forward_dir)
+		if not forward_sent and _source_only(forward_pos):
+			var forward_next := forward_pos + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_next, mat, forward_dir)
+			if not forward_sent and _source_only(forward_next):
+				var forward_third := forward_next + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_third, mat, forward_dir)
+				if not forward_sent and _source_only(forward_third):
+					var forward_fourth := forward_third + Rules.vec(forward_dir)
+					forward_sent = _accept(forward_fourth, mat, forward_dir)
+					if not forward_sent and _source_only(forward_fourth):
+						forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), mat, forward_dir)
+	if not right_sent or not forward_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## behind and the arrival moves one cell right, if both cells can take
+## them. Behind is opposite the facing. Right is one turn clockwise. The titanizing faces east, so behind is west and right is
+## south. It is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly behind is
+## only a source, the waiter steps through it, and when the next three cells
+## behind are also only sources the waiter steps through those too. When the
+## cell directly right is only a source, the arrival steps through it, and
+## when the next three cells right are also only sources the arrival steps
+## through those too. A normalizing steps three behind sources and three
+## right sources and does not take the fourth source on either path. A
+## chasing steps two behind sources and two right sources and does not take
+## the third source. A sledge steps the waiter through one behind source and
+## does not step the arrival. A ballpeen steps one behind source and one
+## right source and does not take the second source. A hake sends the waiter
+## behind and the arrival right without stepping the waiter through a source.
+## A nitriding steps the waiter through four right sources and the arrival
+## through four forward sources. An annealing steps three right sources and
+## three forward sources. A carburizing steps the waiter through three
+## forward sources and the arrival through three left sources. A quenching
+## steps the waiter through three left sources and the arrival through three
+## behind sources. A tempering steps the waiter through two behind sources
+## and the arrival through two forward sources. A soldering steps the waiter
+## through two forward sources and the arrival through two behind sources. A
+## brazing steps the waiter through two right sources and the arrival through
+## two left sources. A welding steps the waiter through two left sources and
+## the arrival through two right sources. The ore enters only through the
+## behind sources. A lone item never leaves.
+func _accept_titanizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var behind_dir := Rules.opposite(machine.dir)
+	var right_dir := Rules.right(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var behind_pos := pos + Rules.vec(behind_dir)
+	var behind_sent: bool = _accept(behind_pos, machine.hold, behind_dir)
+	if not behind_sent and _source_only(behind_pos):
+		var behind_next := behind_pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_next, machine.hold, behind_dir)
+		if not behind_sent and _source_only(behind_next):
+			var behind_third := behind_next + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_third, machine.hold, behind_dir)
+			if not behind_sent and _source_only(behind_third):
+				var behind_fourth := behind_third + Rules.vec(behind_dir)
+				behind_sent = _accept(behind_fourth, machine.hold, behind_dir)
+				if not behind_sent and _source_only(behind_fourth):
+					behind_sent = _accept(behind_fourth + Rules.vec(behind_dir), machine.hold, behind_dir)
+	var right_sent := false
+	if behind_sent:
+		var right_pos := pos + Rules.vec(right_dir)
+		right_sent = _accept(right_pos, mat, right_dir)
+		if not right_sent and _source_only(right_pos):
+			var right_next := right_pos + Rules.vec(right_dir)
+			right_sent = _accept(right_next, mat, right_dir)
+			if not right_sent and _source_only(right_next):
+				var right_third := right_next + Rules.vec(right_dir)
+				right_sent = _accept(right_third, mat, right_dir)
+				if not right_sent and _source_only(right_third):
+					var right_fourth := right_third + Rules.vec(right_dir)
+					right_sent = _accept(right_fourth, mat, right_dir)
+					if not right_sent and _source_only(right_fourth):
+						right_sent = _accept(right_fourth + Rules.vec(right_dir), mat, right_dir)
+	if not behind_sent or not right_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## left and the arrival moves one cell behind, if both cells can take
+## them. Left is one turn counter-clockwise. Behind is opposite the facing.
+## The niobizing faces south, so left is east and behind is north. It is empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly left is
+## only a source, the waiter steps through it, and when the next three cells
+## left are also only sources the waiter steps through those too. When the
+## cell directly behind is only a source, the arrival steps through it, and
+## when the next three cells behind are also only sources the arrival steps
+## through those too. A quenching steps three left sources and three behind
+## sources and does not take the fourth source on either path. A drawing
+## steps two left sources and two behind sources and does not take the third
+## source. A bolster steps the waiter through one left source and does not
+## step the arrival. A raising steps one left source and one behind source
+## and does not take the second source. A bridle sends the waiter left and
+## the arrival behind without stepping the waiter through a source. A
+## spheroidizing steps the waiter through four behind sources and the arrival
+## through four right sources. A nitriding steps the waiter through four
+## right sources and the arrival through four forward sources. An annealing
+## steps three right sources and three forward sources. A normalizing steps
+## three behind sources and three right sources. A carburizing steps the
+## waiter through three forward sources and the arrival through three left
+## sources. A tempering steps the waiter through two behind sources and the
+## arrival through two forward sources. A soldering steps the waiter through
+## two forward sources and the arrival through two behind sources. A brazing
+## steps the waiter through two right sources and the arrival through two
+## left sources. A welding steps the waiter through two left sources and the
+## arrival through two right sources. The ore enters only through the left
+## sources. A lone item never leaves.
+func _accept_niobizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var left_dir := Rules.left(machine.dir)
+	var behind_dir := Rules.opposite(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var left_pos := pos + Rules.vec(left_dir)
+	var left_sent: bool = _accept(left_pos, machine.hold, left_dir)
+	if not left_sent and _source_only(left_pos):
+		var left_next := left_pos + Rules.vec(left_dir)
+		left_sent = _accept(left_next, machine.hold, left_dir)
+		if not left_sent and _source_only(left_next):
+			var left_third := left_next + Rules.vec(left_dir)
+			left_sent = _accept(left_third, machine.hold, left_dir)
+			if not left_sent and _source_only(left_third):
+				var left_fourth := left_third + Rules.vec(left_dir)
+				left_sent = _accept(left_fourth, machine.hold, left_dir)
+				if not left_sent and _source_only(left_fourth):
+					left_sent = _accept(left_fourth + Rules.vec(left_dir), machine.hold, left_dir)
+	var behind_sent := false
+	if left_sent:
+		var behind_pos := pos + Rules.vec(behind_dir)
+		behind_sent = _accept(behind_pos, mat, behind_dir)
+		if not behind_sent and _source_only(behind_pos):
+			var behind_next := behind_pos + Rules.vec(behind_dir)
+			behind_sent = _accept(behind_next, mat, behind_dir)
+			if not behind_sent and _source_only(behind_next):
+				var behind_third := behind_next + Rules.vec(behind_dir)
+				behind_sent = _accept(behind_third, mat, behind_dir)
+				if not behind_sent and _source_only(behind_third):
+					var behind_fourth := behind_third + Rules.vec(behind_dir)
+					behind_sent = _accept(behind_fourth, mat, behind_dir)
+					if not behind_sent and _source_only(behind_fourth):
+						behind_sent = _accept(behind_fourth + Rules.vec(behind_dir), mat, behind_dir)
+	if not left_sent or not behind_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
+
+## From ahead only. The first item waits and never leaves on its own. The
+## same material does not release the waiter. A later item of a different
+## material from ahead may leave on that tick: the waiter moves one cell
+## forward and the arrival moves one cell left, if both cells can take
+## them. Forward is the facing. Left is one turn counter-clockwise. The stannizing faces west, so forward is west and left is south. It is
+## empty afterwards. If either exit refuses, neither item
+## leaves and the arrival is not accepted. When the cell directly forward
+## is only a source, the waiter steps through it, and when the next three
+## cells forward are also only sources the waiter steps through those too.
+## When the cell directly left is only a source, the arrival steps through
+## it, and when the next three cells left are also only sources the arrival
+## steps through those too. A carburizing steps three forward sources and
+## three left sources and does not take the fourth source on either path.
+## An upsetting steps two forward sources and two left sources and does not
+## take the third source. A hardie steps the waiter through one forward
+## source and does not step the arrival. An embossing steps one forward
+## source and one left source and does not take the second source. A frog
+## sends the waiter forward and the arrival left without stepping the waiter
+## through a source. An austempering steps the waiter through four left
+## sources and the arrival through four behind sources. A quenching steps
+## the waiter through three left sources and the arrival through three
+## behind sources. A spheroidizing steps the waiter through four behind
+## sources and the arrival through four right sources. A nitriding steps the
+## waiter through four right sources and the arrival through four forward
+## sources. An annealing steps three right sources and three forward sources.
+## A normalizing steps three behind sources and three right sources. A
+## tempering steps the waiter through two behind sources and the arrival
+## through two forward sources. A soldering steps the waiter through two
+## forward sources and the arrival through two behind sources. A brazing
+## steps the waiter through two right sources and the arrival through two
+## left sources. A welding steps the waiter through two left sources and the
+## arrival through two right sources. The ore enters only through the forward
+## sources. A lone item never leaves.
+func _accept_stannizing(pos: Vector2i, machine: Machine, mat: int, arrival: int) -> bool:
+	if arrival != Rules.opposite(machine.dir):
+		return false
+	if machine.hold < 0:
+		machine.hold = mat
+		machine.moved = true
+		return true
+	if machine.moved or machine.pairing:
+		return false
+	if mat == machine.hold:
+		return false
+	var forward_dir := machine.dir
+	var left_dir := Rules.left(machine.dir)
+	var mark := _checkpoint()
+	machine.pairing = true
+	var forward_pos := pos + Rules.vec(forward_dir)
+	var forward_sent: bool = _accept(forward_pos, machine.hold, forward_dir)
+	if not forward_sent and _source_only(forward_pos):
+		var forward_next := forward_pos + Rules.vec(forward_dir)
+		forward_sent = _accept(forward_next, machine.hold, forward_dir)
+		if not forward_sent and _source_only(forward_next):
+			var forward_third := forward_next + Rules.vec(forward_dir)
+			forward_sent = _accept(forward_third, machine.hold, forward_dir)
+			if not forward_sent and _source_only(forward_third):
+				var forward_fourth := forward_third + Rules.vec(forward_dir)
+				forward_sent = _accept(forward_fourth, machine.hold, forward_dir)
+				if not forward_sent and _source_only(forward_fourth):
+					forward_sent = _accept(forward_fourth + Rules.vec(forward_dir), machine.hold, forward_dir)
+	var left_sent := false
+	if forward_sent:
+		var left_pos := pos + Rules.vec(left_dir)
+		left_sent = _accept(left_pos, mat, left_dir)
+		if not left_sent and _source_only(left_pos):
+			var left_next := left_pos + Rules.vec(left_dir)
+			left_sent = _accept(left_next, mat, left_dir)
+			if not left_sent and _source_only(left_next):
+				var left_third := left_next + Rules.vec(left_dir)
+				left_sent = _accept(left_third, mat, left_dir)
+				if not left_sent and _source_only(left_third):
+					var left_fourth := left_third + Rules.vec(left_dir)
+					left_sent = _accept(left_fourth, mat, left_dir)
+					if not left_sent and _source_only(left_fourth):
+						left_sent = _accept(left_fourth + Rules.vec(left_dir), mat, left_dir)
+	if not forward_sent or not left_sent:
+		_restore(mark)
+		return false
+	machine.pairing = false
+	machine.hold = -1
+	machine.moved = false
+	return true
 
 func _checkpoint() -> Dictionary:
 	var machines_copy := {}
