@@ -215,6 +215,7 @@ var hexadecafoil_grid: GridContainer
 var icosafoil_grid: GridContainer
 var icositetrafoil_grid: GridContainer
 var icosiheptafoil_grid: GridContainer
+var triacontafoil_grid: GridContainer
 var quay_book_button: Button
 var reach_book_button: Button
 var basin_book_button: Button
@@ -382,8 +383,9 @@ var hexadecafoil_book_button: Button
 var icosafoil_book_button: Button
 var icositetrafoil_book_button: Button
 var icosiheptafoil_book_button: Button
+var triacontafoil_book_button: Button
 var harbor_label: Label
-var _book_place: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+var _book_place: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 var tide_clock: TideClock
 var _side: Panel
 
@@ -1084,6 +1086,11 @@ func _build_ui() -> void:
 	icosiheptafoil_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	icosiheptafoil_book_button.pressed.connect(_on_book_pressed.bind(166))
 	book_row_an.add_child(icosiheptafoil_book_button)
+	triacontafoil_book_button = _button("Triacontafoil")
+	triacontafoil_book_button.tooltip_text = Charts.TRIACONTAFOIL
+	triacontafoil_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	triacontafoil_book_button.pressed.connect(_on_book_pressed.bind(167))
+	book_row_v.add_child(triacontafoil_book_button)
 	billet_book_button = _button("Billet")
 	billet_book_button.tooltip_text = Charts.BILLET
 	billet_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1399,7 +1406,7 @@ func _build_ui() -> void:
 	trochilus_book_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	trochilus_book_button.pressed.connect(_on_book_pressed.bind(73))
 	book_row_ak.add_child(trochilus_book_button)
-	for book_button in [quay_book_button, reach_book_button, basin_book_button, paint_book_button, west_book_button, meet_book_button, tide_book_button, shutter_book_button, stain_book_button, vane_book_button, well_book_button, siphon_book_button, sluice_book_button, weir_book_button, lintel_book_button, mullion_book_button, transom_book_button, casement_book_button, jamb_book_button, astragal_book_button, scotia_book_button, torus_book_button, ogee_book_button, ovolo_book_button, cavetto_book_button, fillet_book_button, corona_book_button, bead_book_button, quirk_book_button, cyma_book_button, fascia_book_button, soffit_book_button, drip_book_button, beak_book_button, hood_book_button, throat_book_button, larmier_book_button, cill_book_button, threshold_book_button, impost_book_button, architrave_book_button, archivolt_book_button, abacus_book_button, rebate_book_button, echinus_book_button, annulet_book_button, listel_book_button, necking_book_button, taenia_book_button, baguette_book_button, reglet_book_button, billet_book_button, reed_book_button, staff_book_button, thumb_book_button, roll_book_button, gutta_book_button, dentil_book_button, cymatium_book_button, regula_book_button, apophyge_book_button, plinth_book_button, mutule_book_button, modillion_book_button, triglyph_book_button, acroterion_book_button, antefix_book_button, metope_book_button, antepagment_book_button, diazoma_book_button, sima_book_button, chamfer_book_button, girdle_book_button, trochilus_book_button, talon_book_button, bellcast_book_button, bolection_book_button, nosing_book_button, embrasure_book_button, splay_book_button, reveal_book_button, arris_book_button, ingo_book_button, scontion_book_button, scoinson_book_button, lining_book_button, backband_book_button, nogging_book_button, chambranle_book_button, dwang_book_button, cripple_book_button, ashlar_book_button, quoin_book_button, perpend_book_button, closer_book_button, voussoir_book_button, kneeler_book_button, skewback_book_button, springer_book_button, intrados_book_button, extrados_book_button, keystone_book_button, dosseret_book_button, spandrel_book_button, tympanum_book_button, respond_book_button, cordon_book_button, corbel_book_button, cartouche_book_button, console_book_button, crossette_book_button, crocket_book_button, dart_book_button, egg_book_button, fleuron_book_button, fret_book_button, frieze_book_button, fusarole_book_button, gadroon_book_button, gargoyle_book_button, geison_book_button, godroon_book_button, gola_book_button, gorge_book_button, goutte_book_button, grecque_book_button, grille_book_button, groin_book_button, guilloche_book_button, helix_book_button, interlace_book_button, diaper_book_button, knotwork_book_button, strapwork_book_button, basketwork_book_button, pelta_book_button, rinceau_book_button, palmette_book_button, patera_book_button, rosette_book_button, roundel_book_button, boss_book_button, medallion_book_button, quatrefoil_book_button, cinquefoil_book_button, sexfoil_book_button, heptfoil_book_button, octofoil_book_button, multifoil_book_button, polyfoil_book_button, nonfoil_book_button, unifoil_book_button, foilwork_book_button, foilage_book_button, trefoil_book_button, bifoil_book_button, hexafoil_book_button, septfoil_book_button, octafoil_book_button, nonafoil_book_button, decafoil_book_button, hendecafoil_book_button, tridecafoil_book_button, hexadecafoil_book_button, icosafoil_book_button, icositetrafoil_book_button, icosiheptafoil_book_button]:
+	for book_button in [quay_book_button, reach_book_button, basin_book_button, paint_book_button, west_book_button, meet_book_button, tide_book_button, shutter_book_button, stain_book_button, vane_book_button, well_book_button, siphon_book_button, sluice_book_button, weir_book_button, lintel_book_button, mullion_book_button, transom_book_button, casement_book_button, jamb_book_button, astragal_book_button, scotia_book_button, torus_book_button, ogee_book_button, ovolo_book_button, cavetto_book_button, fillet_book_button, corona_book_button, bead_book_button, quirk_book_button, cyma_book_button, fascia_book_button, soffit_book_button, drip_book_button, beak_book_button, hood_book_button, throat_book_button, larmier_book_button, cill_book_button, threshold_book_button, impost_book_button, architrave_book_button, archivolt_book_button, abacus_book_button, rebate_book_button, echinus_book_button, annulet_book_button, listel_book_button, necking_book_button, taenia_book_button, baguette_book_button, reglet_book_button, billet_book_button, reed_book_button, staff_book_button, thumb_book_button, roll_book_button, gutta_book_button, dentil_book_button, cymatium_book_button, regula_book_button, apophyge_book_button, plinth_book_button, mutule_book_button, modillion_book_button, triglyph_book_button, acroterion_book_button, antefix_book_button, metope_book_button, antepagment_book_button, diazoma_book_button, sima_book_button, chamfer_book_button, girdle_book_button, trochilus_book_button, talon_book_button, bellcast_book_button, bolection_book_button, nosing_book_button, embrasure_book_button, splay_book_button, reveal_book_button, arris_book_button, ingo_book_button, scontion_book_button, scoinson_book_button, lining_book_button, backband_book_button, nogging_book_button, chambranle_book_button, dwang_book_button, cripple_book_button, ashlar_book_button, quoin_book_button, perpend_book_button, closer_book_button, voussoir_book_button, kneeler_book_button, skewback_book_button, springer_book_button, intrados_book_button, extrados_book_button, keystone_book_button, dosseret_book_button, spandrel_book_button, tympanum_book_button, respond_book_button, cordon_book_button, corbel_book_button, cartouche_book_button, console_book_button, crossette_book_button, crocket_book_button, dart_book_button, egg_book_button, fleuron_book_button, fret_book_button, frieze_book_button, fusarole_book_button, gadroon_book_button, gargoyle_book_button, geison_book_button, godroon_book_button, gola_book_button, gorge_book_button, goutte_book_button, grecque_book_button, grille_book_button, groin_book_button, guilloche_book_button, helix_book_button, interlace_book_button, diaper_book_button, knotwork_book_button, strapwork_book_button, basketwork_book_button, pelta_book_button, rinceau_book_button, palmette_book_button, patera_book_button, rosette_book_button, roundel_book_button, boss_book_button, medallion_book_button, quatrefoil_book_button, cinquefoil_book_button, sexfoil_book_button, heptfoil_book_button, octofoil_book_button, multifoil_book_button, polyfoil_book_button, nonfoil_book_button, unifoil_book_button, foilwork_book_button, foilage_book_button, trefoil_book_button, bifoil_book_button, hexafoil_book_button, septfoil_book_button, octafoil_book_button, nonafoil_book_button, decafoil_book_button, hendecafoil_book_button, tridecafoil_book_button, hexadecafoil_book_button, icosafoil_book_button, icositetrafoil_book_button, icosiheptafoil_book_button, triacontafoil_book_button]:
 		book_button.add_theme_font_size_override("font_size", 13)
 
 	quay_grid = _chart_grid()
@@ -1902,6 +1909,9 @@ func _build_ui() -> void:
 	icosiheptafoil_grid = _chart_grid()
 	icosiheptafoil_grid.visible = false
 	box.add_child(icosiheptafoil_grid)
+	triacontafoil_grid = _chart_grid()
+	triacontafoil_grid.visible = false
+	box.add_child(triacontafoil_grid)
 	var bounds: Array = _book_bounds()
 	for i in charts.size():
 		var button := _button("Chart %d" % (i + 1))
@@ -2240,8 +2250,10 @@ func _build_ui() -> void:
 			icosafoil_grid.add_child(button)
 		elif i < int(bounds[166]):
 			icositetrafoil_grid.add_child(button)
-		else:
+		elif i < int(bounds[167]):
 			icosiheptafoil_grid.add_child(button)
+		else:
+			triacontafoil_grid.add_child(button)
 		chart_buttons.append(button)
 
 	title_label = _label("", 20, Palette.TEXT)
@@ -3155,6 +3167,13 @@ func rotate_selected() -> void:
 		_clear_hint_if_resolved()
 		_refresh()
 		return
+	if str(piece["kind"]) == "triacontafoil":
+		var triacontafoil_rot := int(state["pieces"][selected_id]["rot"])
+		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("triacontafoil", triacontafoil_rot)
+		status_label.text = "The triacontafoil turns. It faces east at the first stop. While it is dry, the facing and both neighbors pass. While it is flooded, the facing and the opposite heading pass."
+		_clear_hint_if_resolved()
+		_refresh()
+		return
 	if str(piece["kind"]) == "heptfoil":
 		var heptfoil_rot := int(state["pieces"][selected_id]["rot"])
 		state["pieces"][selected_id]["rot"] = Tracer.turn_rot("heptfoil", heptfoil_rot)
@@ -3864,6 +3883,8 @@ func _refresh_chrome() -> void:
 		water += " A dry icositetrafoil passes its facing and both neighbors. A flooded icositetrafoil passes its facing and the opposite heading. The first stop faces west."
 	if _has_icosiheptafoil():
 		water += " A dry icosiheptafoil passes its facing and both neighbors. A flooded icosiheptafoil passes its facing and the opposite heading. The first stop faces south."
+	if _has_triacontafoil():
+		water += " A dry triacontafoil passes its facing and both neighbors. A flooded triacontafoil passes its facing and the opposite heading. The first stop faces east."
 	if _has_heptfoil():
 		water += " A dry heptfoil passes its facing and both neighbors. A flooded heptfoil passes its facing and the opposite heading. The first stop faces south."
 	if _has_sexfoil():
@@ -4168,6 +4189,7 @@ func _refresh_chrome() -> void:
 	icosafoil_grid.visible = book == 164
 	icositetrafoil_grid.visible = book == 165
 	icosiheptafoil_grid.visible = book == 166
+	triacontafoil_grid.visible = book == 167
 	reach_book_button.disabled = not unlocked[int(bounds[1])]
 	basin_book_button.disabled = not unlocked[int(bounds[2])]
 	paint_book_button.disabled = not unlocked[int(bounds[3])]
@@ -4334,6 +4356,7 @@ func _refresh_chrome() -> void:
 	icosafoil_book_button.disabled = not unlocked[int(bounds[164])]
 	icositetrafoil_book_button.disabled = not unlocked[int(bounds[165])]
 	icosiheptafoil_book_button.disabled = not unlocked[int(bounds[166])]
+	triacontafoil_book_button.disabled = not unlocked[int(bounds[167])]
 	_paint_button(quay_book_button, book == 0)
 	_paint_button(reach_book_button, book == 1)
 	_paint_button(basin_book_button, book == 2)
@@ -4501,6 +4524,7 @@ func _refresh_chrome() -> void:
 	_paint_button(icosafoil_book_button, book == 164)
 	_paint_button(icositetrafoil_book_button, book == 165)
 	_paint_button(icosiheptafoil_book_button, book == 166)
+	_paint_button(triacontafoil_book_button, book == 167)
 
 func _show_win() -> void:
 	win_body.text = str(chart["win"])
@@ -4698,11 +4722,14 @@ func _book_bounds() -> Array:
 	var hexadecafoil := tridecafoil + Charts.hexadecafoil().size()
 	var icosafoil := hexadecafoil + Charts.icosafoil().size()
 	var icositetrafoil := icosafoil + Charts.icositetrafoil().size()
-	return [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, regula, apophyge, plinth, mutule, modillion, triglyph, acroterion, antefix, metope, antepagment, diazoma, sima, chamfer, girdle, trochilus, talon, bellcast, bolection, nosing, embrasure, splay, reveal, arris, ingo, scontion, scoinson, lining, backband, nogging, chambranle, dwang, cripple, ashlar, quoin, perpend, closer, voussoir, kneeler, skewback, springer, intrados, extrados, keystone, dosseret, spandrel, tympanum, respond, cordon, corbel, cartouche, console, crossette, crocket, dart, egg, fleuron, fret, frieze, fusarole, gadroon, gargoyle, geison, godroon, gola, gorge, goutte, grecque, grille, groin, guilloche, helix, interlace, diaper, knotwork, strapwork, basketwork, pelta, rinceau, palmette, patera, rosette, roundel, boss, medallion, quatrefoil, cinquefoil, sexfoil, heptfoil, octofoil, multifoil, polyfoil, nonfoil, unifoil, foilwork, foilage, trefoil, bifoil, hexafoil, septfoil, octafoil, nonafoil, decafoil, hendecafoil, tridecafoil, hexadecafoil, icosafoil, icositetrafoil, charts.size()]
+	var icosiheptafoil := icositetrafoil + Charts.icosiheptafoil().size()
+	return [0, q, r, b, p, w, m, t, s, n, v, well, siphon, sluice, weir, lintel, mullion, transom, casement, jamb, astragal, scotia, torus, ogee, ovolo, cavetto, fillet, corona, bead, quirk, cyma, fascia, soffit, drip, beak, hood, throat, larmier, cill, threshold, impost, architrave, archivolt, abacus, rebate, echinus, annulet, listel, necking, taenia, baguette, reglet, billet, reed, staff, thumb, roll, gutta, dentil, cymatium, regula, apophyge, plinth, mutule, modillion, triglyph, acroterion, antefix, metope, antepagment, diazoma, sima, chamfer, girdle, trochilus, talon, bellcast, bolection, nosing, embrasure, splay, reveal, arris, ingo, scontion, scoinson, lining, backband, nogging, chambranle, dwang, cripple, ashlar, quoin, perpend, closer, voussoir, kneeler, skewback, springer, intrados, extrados, keystone, dosseret, spandrel, tympanum, respond, cordon, corbel, cartouche, console, crossette, crocket, dart, egg, fleuron, fret, frieze, fusarole, gadroon, gargoyle, geison, godroon, gola, gorge, goutte, grecque, grille, groin, guilloche, helix, interlace, diaper, knotwork, strapwork, basketwork, pelta, rinceau, palmette, patera, rosette, roundel, boss, medallion, quatrefoil, cinquefoil, sexfoil, heptfoil, octofoil, multifoil, polyfoil, nonfoil, unifoil, foilwork, foilage, trefoil, bifoil, hexafoil, septfoil, octafoil, nonafoil, decafoil, hendecafoil, tridecafoil, hexadecafoil, icosafoil, icositetrafoil, icosiheptafoil, charts.size()]
 
 
 func _book_of(index: int) -> int:
 	var bounds: Array = _book_bounds()
+	if index >= int(bounds[167]):
+		return 167
 	if index >= int(bounds[166]):
 		return 166
 	if index >= int(bounds[165]):
@@ -5375,8 +5402,10 @@ func _on_book_pressed(book: int) -> void:
 			status_label.text = "The icosafoil is still locked."
 		elif book == 165:
 			status_label.text = "The icositetrafoil is still locked."
-		else:
+		elif book == 166:
 			status_label.text = "The icosiheptafoil is still locked."
+		else:
+			status_label.text = "The triacontafoil is still locked."
 		return
 	_book_place[here] = chart_index
 	var last := int(bounds[book + 1])
@@ -5943,6 +5972,17 @@ func _has_icosiheptafoil() -> bool:
 	for raw in chart["fixtures"]:
 		var fix: Dictionary = raw
 		if str(fix["kind"]) == "icosiheptafoil":
+			return true
+	return false
+
+func _has_triacontafoil() -> bool:
+	for raw in chart["pieces"]:
+		var piece: Dictionary = raw
+		if str(piece["kind"]) == "triacontafoil":
+			return true
+	for raw in chart["fixtures"]:
+		var fix: Dictionary = raw
+		if str(fix["kind"]) == "triacontafoil":
 			return true
 	return false
 
