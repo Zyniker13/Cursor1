@@ -8,7 +8,7 @@ Playable slices, Godot 4. Steam packaging comes later.
 - [Night Stamp](night-stamp/) — a border-desk deckbuilder through the sepultus bell
 - [Orchard Surge](orchard-surge/) — a dark-orchard wave game through nights 88–89 through the almuce
 - [Lantern Census](lantern-census/) — a ninety-six-floor map survey through the Talayot
-- [Lowball](lowball/) — a sixty-six-week thirty-three-club circle through Siltfen Sandpipers
+- [Lowball](lowball/) — a ninety-week forty-five-club circle through Barkfen Skimmers
 - [Casework](casework/) — a one-hundred-thirty-five-case deduction board through the naiskos
 - [Lampblack](lampblack/) — turn-based museum stealth through the tulle
 - [Kiln Route](kiln-route/) — rooms 761–768 through the stannizing

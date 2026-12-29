@@ -3,7 +3,7 @@ extends RefCounted
 # Lowball — sport model
 #
 # Lowball is an invented three-inning bat-and-ball sport. It is not baseball,
-# cricket, or any real league. This slice has thirty-three fictional clubs in the
+# cricket, or any real league. This slice has forty-five fictional clubs in the
 # town of Lumen Quay: Lumen Reedmice, Southspur Glass, Pellwick Cinders,
 # Marrowgate Herons, Saltmere Kites, Ashfen Moths, Reedfen Larks, Cinderwharf
 # Pikes, Saltwharf Gulls, Marrowfen Owls, Ashwharf Swifts, Pellfen Terns,
@@ -12,7 +12,10 @@ extends RefCounted
 # Whimbrels, Brinewharf Avocets, Saltwharf Curlews, Mudwharf Knots, Reefwharf
 # Dunlins, Barwharf Sanderlings, Spitwharf Stints, Shoalwharf Turnstones,
 # Skerrywharf Plovers, Creekwharf Willets, Holmfen Dowitchers, Peatfen
-# Phalaropes, and Siltfen Sandpipers.
+# Phalaropes, Siltfen Sandpipers, Marshfen Redshanks, Mossfen Greenshanks,
+# Bogfen Yellowlegs, Heathfen Tattlers, Slackfen Oystercatchers, Mirefen Lapwings,
+# Sedgefen Dotterels, Dykefen Pratincoles, Wetfen Surfbirds, Carrfen Seedsnipes,
+# Shallowfen Jacanas, and Barkfen Skimmers.
 # Players are generated.
 # Nothing here is a real club, crest, or athlete.
 #
@@ -44,7 +47,7 @@ extends RefCounted
 #   * After the week, every player on the roster gains TRAINING_GAIN (+1) in
 #     that stat. The result is clamped to STAT_CAP. Stats never fall below
 #     STAT_FLOOR. A bye week in an odd season still drills. The office season
-#     is sixty-six weeks with a bye, so sixty-six drills. The same focus each week
+#     is ninety weeks and has a bye, so ninety drills. The same focus each week
 #     takes a generated stat to the cap of 20, and a stat already at 20 stays
 #     at 20.
 #   * Each final game, when Lumen Reedmice reach the final, is one more drill.
@@ -52,11 +55,145 @@ extends RefCounted
 #     final. A missed final adds no further drill. Training still stops at 20.
 #
 # Series
-#   * The office season is thirty-three clubs: Siltfen Sandpipers joined the
-#     circle. Thirty-three is odd, so the bye returns. SERIES_WEEKS is
-#     2 × 33 = 66. MATCHES_PER_WEEK is 16, BYES_EACH is 2, and
-#     GAMES_EACH is 64. 66 × 16 = 1056 = 33 × 32. Every pair is played once at
-#     home and once away. Every club has two byes.
+#   * The office season is forty-five clubs: Barkfen Skimmers joined the
+#     circle. Forty-five is odd, so one club sits out each week. SERIES_WEEKS
+#     is 2 × 45 = 90. MATCHES_PER_WEEK is 22, BYES_EACH is 2, and GAMES_EACH
+#     is 88. 90 × 22 = 1980 = 45 × 44. Every pair is played once at home and
+#     once away. Week 1 is the Lumen Reedmice bye. Southspur Glass host
+#     Pellfen Terns, Quaywharf Godwits host Barkfen Skimmers, Tidewharf
+#     Whimbrels host Shallowfen Jacanas, Brinewharf Avocets host Carrfen
+#     Seedsnipes, and Barwharf Sanderlings host Mirefen Lapwings. Shallowfen
+#     Jacanas stays in this circle and plays every week that is not its own
+#     bye. Heathfen Tattlers stays in this circle. Seed 26879 finishes 1st
+#     and beats Pellfen Terns 3-2 and 10-7. The series is 2-0. Lumen Reedmice
+#     are home for game 1. Pellfen Terns are home for game 2. A fixed Lash
+#     drill finishes 45th.
+#     use_season(44) restores the forty-four-club game: eighty-six weeks,
+#     twenty-two matches and no bye, nobody sits out, Lumen Reedmice at home
+#     to Pellfen Terns, Lockfen Snipes at home to Shallowfen Jacanas,
+#     Quaywharf Godwits at home to Carrfen Seedsnipes, Tidewharf Whimbrels at
+#     home to Wetfen Surfbirds, Brinewharf Avocets at home to Dykefen
+#     Pratincoles, Barwharf Sanderlings at home to Heathfen Tattlers, and
+#     seed 26641 still finishes 1st and beats Lockfen Snipes 3-5, 5-2, and
+#     7-6. The series is 2-1. Lumen Reedmice are home for games 1 and 3.
+#     Lockfen Snipes are home for game 2. A fixed Lash drill finishes 44th.
+#     Barkfen Skimmers is not in that circle. The twenty-second match still
+#     ends at 992, and that season has no bye line. The office window is
+#     1280 by 1015 so the forty-five-club bye line fits. That is why
+#     Shallowfen Jacanas is not the office season.
+#     use_season(43) restores the forty-three-club game: eighty-six weeks,
+#     twenty-one matches and one bye, the Lumen Reedmice week-1 bye, Southspur
+#     Glass at home to Pellfen Terns, Quaywharf Godwits at home to Carrfen
+#     Seedsnipes, Tidewharf Whimbrels at home to Wetfen Surfbirds, Brinewharf
+#     Avocets at home to Dykefen Pratincoles, Barwharf Sanderlings at home to
+#     Heathfen Tattlers, and seed 26503 still finishes 1st and beats Millfen
+#     Ruffs 6-5, 3-7, 5-5, and 6-4. The tie is not a win. The series is 2-1.
+#     Lumen Reedmice are home for games 1 and 3. Millfen Ruffs are home for
+#     games 2 and 4. A fixed Lash drill finishes 43rd. Shallowfen Jacanas is
+#     not in that circle. The forty-three-club bye line still fits in the
+#     1280 by 1015 window. That is why Carrfen
+#     Seedsnipes is not the office season.
+#     use_season(42) restores the forty-two-club game: eighty-two weeks,
+#     twenty-one matches and no bye, nobody sits out, Lumen Reedmice at home
+#     to Pellfen Terns, Lockfen Snipes at home to Wetfen Surfbirds, Quaywharf
+#     Godwits at home to Dykefen Pratincoles, Tidewharf Whimbrels at home to
+#     Sedgefen Dotterels, Brinewharf Avocets at home to Mirefen Lapwings,
+#     Mudwharf Knots at home to Heathfen Tattlers, and seed 26009 still
+#     finishes 1st and beats Saltwharf Gulls 5-5, 8-7, 4-5, and 9-6. The tie
+#     is not a win. The series is 2-1. Lumen Reedmice are home for games 1
+#     and 3. Saltwharf Gulls are home for games 2 and 4. A fixed Lash drill
+#     finishes 42nd. Carrfen Seedsnipes is not in that circle. That is why
+#     Wetfen Surfbirds is not the office season.
+#     use_season(41) restores the forty-one-club game: eighty-two weeks,
+#     twenty matches and one bye, the Lumen Reedmice week-1 bye, Southspur
+#     Glass at home to Pellfen Terns, Quaywharf Godwits at home to Dykefen
+#     Pratincoles, Tidewharf Whimbrels at home to Sedgefen Dotterels,
+#     Brinewharf Avocets at home to Mirefen Lapwings, Mudwharf Knots at home
+#     to Heathfen Tattlers, and seed 24788 still finishes 1st and beats
+#     Tidewharf Whimbrels 3-6, 7-6, and 9-3. The series is 2-1. Lumen Reedmice
+#     are home for games 1 and 3. Tidewharf Whimbrels are home for game 2. A
+#     fixed Lash drill finishes 41st. The forty-one-club season stays at 82
+#     weeks because forty-one is odd: one bye a week, twenty matches,
+#     2 × 41 = 82. Wetfen Surfbirds is not in that circle. That is why
+#     Dykefen Pratincoles is not the office season.
+#     use_season(40) restores the forty-club game: seventy-eight weeks, twenty
+#     matches and no bye, Lumen Reedmice at home to Pellfen Terns, Lockfen
+#     Snipes at home to Sedgefen Dotterels, Quaywharf Godwits at home to
+#     Mirefen Lapwings, Tidewharf Whimbrels at home to Slackfen Oystercatchers,
+#     Brinewharf Avocets at home to Heathfen Tattlers, and seed 23756 still
+#     finishes 1st and beats Heathfen Tattlers 7-6 and 8-4. The series is 2-0.
+#     Lumen Reedmice are home for game 1. Heathfen Tattlers are home for game
+#     2. A fixed Lash drill finishes 40th. The forty-club season stays at 78
+#     weeks because forty is even: no bye, twenty matches a week,
+#     2 × 39 = 78. Dykefen Pratincoles is not in that circle. That is why
+#     Sedgefen Dotterels is not the office season.
+#     use_season(39) restores the thirty-nine-club game: seventy-eight weeks,
+#     nineteen matches and one bye, the Lumen Reedmice week-1 bye, Brinewharf
+#     Avocets at home to Heathfen Tattlers, Tidewharf Whimbrels at home to
+#     Slackfen Oystercatchers, Quaywharf Godwits at home to Mirefen Lapwings,
+#     and seed 23200 still finishes 1st and beats Brinewharf Avocets 7-6 and
+#     6-3. The series is 2-0. Lumen Reedmice are home for game 1. Brinewharf
+#     Avocets are home for game 2. A fixed Lash drill finishes 39th. The
+#     thirty-nine-club season stays at 78 weeks because thirty-nine is odd:
+#     one bye a week, nineteen matches, 2 × 39 = 78. Sedgefen Dotterels is not
+#     in that circle. That is why Mirefen Lapwings is not the office season.
+#     use_season(38) restores the thirty-eight-club game: seventy-four weeks,
+#     nineteen matches and no bye, Lumen Reedmice at home to Pellfen Terns,
+#     Lockfen Snipes at home to Slackfen Oystercatchers, Quaywharf Godwits at
+#     home to Heathfen Tattlers, and seed 23161 still finishes 1st and beats
+#     Reedfen Larks 3-5, 7-5, and 7-5. The series is 2-1. Lumen Reedmice are
+#     home for games 1 and 3. Reedfen Larks are home for game 2. A fixed Lash
+#     drill finishes 38th. The thirty-eight-club season stays at 74 weeks
+#     because thirty-eight is even: no bye, nineteen matches a week,
+#     2 × 37 = 74. Mirefen Lapwings is not in that circle. That is why Slackfen
+#     Oystercatchers is not the office season.
+#     use_season(37) restores the thirty-seven-club game: seventy-four weeks,
+#     eighteen matches and one bye, the Lumen Reedmice week-1 bye, Tidewharf
+#     Whimbrels at home to Bogfen Yellowlegs, Quaywharf Godwits at home to
+#     Heathfen Tattlers, and seed 22953 still finishes 1st and beats Marrowfen
+#     Owls 1-3, 8-5, and 6-5. The series is 2-1. Lumen Reedmice are home for
+#     games 1 and 3. Marrowfen Owls are home for game 2. A fixed Lash drill
+#     finishes 37th. The thirty-seven-club season stays at 74 weeks because
+#     thirty-seven is odd: one bye a week, eighteen matches, 2 × 37 = 74.
+#     Slackfen Oystercatchers is not in that circle. That is why Heathfen
+#     Tattlers is not the office season.
+#     use_season(36) restores the thirty-six-club game: seventy weeks,
+#     eighteen matches and no bye, Lumen Reedmice at home to Pellfen Terns,
+#     Lockfen Snipes at home to Bogfen Yellowlegs, Quaywharf Godwits at home
+#     to Mossfen Greenshanks, and seed 22590 still finishes 1st and beats
+#     Ashwharf Swifts 5-4, 7-7, and 7-6. The tie is not a win. The series is
+#     2-0. Lumen Reedmice are home for games 1 and 3. Ashwharf Swifts are
+#     home for game 2. A fixed Lash drill finishes 36th. The thirty-six-club
+#     season stays at 70 weeks because thirty-six is even: no bye, eighteen
+#     matches a week, 2 × 35 = 70. Heathfen Tattlers is not in that circle.
+#     That is why Bogfen Yellowlegs is not the office season.
+#     use_season(35) restores the thirty-five-club game: seventy weeks,
+#     seventeen matches and one bye a week, the Lumen Reedmice week-1 bye,
+#     Quaywharf Godwits at home to Mossfen Greenshanks, Tidewharf Whimbrels
+#     at home to Marshfen Redshanks, and seed 22478 still finishes 1st and
+#     beats Quayfen Knots 6-5 and 6-5. The series is 2-0. Lumen Reedmice are
+#     home for game 1. Quayfen Knots are home for game 2. A fixed Lash drill
+#     finishes 35th. The thirty-five-club season stays at 70 weeks because
+#     thirty-five is odd: one bye a week, seventeen matches, 2 × 35 = 70.
+#     Bogfen Yellowlegs is not in that circle. That is why Mossfen
+#     Greenshanks is not the office season.
+#     use_season(34) restores the thirty-four-club game: sixty-six weeks,
+#     seventeen matches and no bye, Lumen Reedmice at home to Pellfen Terns,
+#     Lockfen Snipes at home to Marshfen Redshanks, and seed 22213 still
+#     finishes 1st and beats Siltfen Sandpipers 2-5, 6-5, and 8-6. The series
+#     is 2-1. Lumen Reedmice are home for games 1 and 3. Siltfen Sandpipers
+#     are home for game 2. A fixed Lash drill finishes 34th. The
+#     thirty-four-club season stays at 66 weeks because thirty-four is even:
+#     no bye, seventeen matches a week, 2 × 33 = 66. That is why Marshfen
+#     Redshanks is not the office season.
+#     use_season(33) restores the thirty-three-club game: sixty-six weeks,
+#     sixteen matches and one bye a week, the Lumen Reedmice week-1 bye,
+#     Southspur Glass at home to Pellfen Terns, Quaywharf Godwits at home to
+#     Siltfen Sandpipers, and seed 21807 still finishes 1st and beats Tidewharf
+#     Whimbrels 4-3 and 6-1. The series is 2-0. Lumen Reedmice are home for
+#     game 1. Tidewharf Whimbrels are home for game 2. A fixed Lash drill
+#     finishes 33rd. The thirty-three-club season stays at 66 weeks because
+#     thirty-three is odd.
 #     use_season(32) restores the thirty-two-club game: sixty-two weeks,
 #     sixteen matches and no bye, Lumen Reedmice at home to Pellfen Terns,
 #     Lockfen Snipes at home to Peatfen Phalaropes, and seed 21505 still
@@ -302,6 +439,228 @@ extends RefCounted
 #   * Appending Siltfen Sandpipers to the thirty-two-club ring, which has no
 #     bye, and pairing that list from the outside in is not week 1. Rotating
 #     all thirty-four seats, including the bye, is not the season.
+#   * The thirty-four-club ring extends the even pattern. The bye seat is gone.
+#     Index 33, Marshfen Redshanks, sits immediately after Siltfen Sandpipers
+#     and immediately before Wickfen Dunlins, the same seat the thirty-three-club
+#     ring gave Siltfen Sandpipers after Peatfen Phalaropes. The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 17, 15, 13, 6, 7, 8, 9, 10, 11].
+#     The last seat stays put. The other thirty-three seats, including the
+#     first, rotate one place left. Lumen Reedmice stay in the first seat.
+#     Pair from the outside in. That pairing puts Lumen Reedmice at home to
+#     Pellfen Terns and Lockfen Snipes at home to Marshfen Redshanks in week 1.
+#     There is no bye. Weeks 1-33 are one circle. Weeks 34-66 repeat those
+#     pairings with home and away reversed. Each week has seventeen matches and
+#     zero byes. Every club plays 66 games and has zero byes.
+#   * Appending Marshfen Redshanks to the thirty-three-club ring, which still
+#     ends in the bye, and pairing that list from the outside in is not week 1.
+#     Rotating all thirty-four seats, including the last, is not the season.
+#   * The thirty-five-club ring follows the odd bye pattern. Index 34,
+#     Mossfen Greenshanks, sits immediately after Marshfen Redshanks and
+#     immediately before Wickfen Dunlins, the same seat the thirty-four-club
+#     ring gave Marshfen Redshanks after Siltfen Sandpipers. The bye is the
+#     new last seat. The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 17, 15, 13, 6, 7, 8, 9, 10, 11, bye].
+#     The bye stays put. The other thirty-five seats, including the first,
+#     rotate one place left. Lumen Reedmice stay in the first seat, so week 1
+#     is their bye. Pair from the outside in. That pairing puts Southspur
+#     Glass at home to Pellfen Terns and Quaywharf Godwits at home to Mossfen
+#     Greenshanks in week 1. Weeks 1-35 are one circle. Weeks 36-70 repeat
+#     those pairings with home and away reversed. Each week has seventeen
+#     matches and one bye. Every club plays 68 games and has two byes.
+#     Marshfen Redshanks stays in the ring, between Siltfen Sandpipers and
+#     Mossfen Greenshanks. Dropping them would not be this season.
+#   * Appending Mossfen Greenshanks to the thirty-four-club ring, which has no
+#     bye, and pairing that list from the outside in is not week 1. Rotating
+#     all thirty-six seats, including the bye, is not the season.
+#   * The thirty-six-club ring extends the even pattern. The bye seat is gone.
+#     Index 35, Bogfen Yellowlegs, sits immediately after Mossfen Greenshanks
+#     and immediately before Wickfen Dunlins, the same seat the thirty-five-club
+#     ring gave Mossfen Greenshanks after Marshfen Redshanks. The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 17, 15, 13, 6, 7, 8, 9, 10, 11].
+#     The last seat stays put. The other thirty-five seats, including the
+#     first, rotate one place left. Lumen Reedmice stay in the first seat.
+#     Pair from the outside in. That pairing puts Lumen Reedmice at home to
+#     Pellfen Terns and Quaywharf Godwits at home to Mossfen Greenshanks in
+#     week 1. There is no bye. Nobody sits out. Weeks 1-35 are one circle.
+#     Weeks 36-70 repeat those pairings with home and away reversed. Each week
+#     has eighteen matches and zero byes. Every club plays 70 games and has
+#     zero byes. Mossfen Greenshanks stays in the ring, between Marshfen
+#     Redshanks and Bogfen Yellowlegs. Dropping them would not be this season.
+#   * Appending Bogfen Yellowlegs to the thirty-five-club ring, which still
+#     ends in the bye, and pairing that list from the outside in is not week 1.
+#     Rotating all thirty-six seats, including the last, is not the season.
+#   * The thirty-seven-club ring follows the odd bye pattern. Index 36,
+#     Heathfen Tattlers, sits immediately after Bogfen Yellowlegs and
+#     immediately before Wickfen Dunlins, the same seat the thirty-six-club
+#     ring gave Bogfen Yellowlegs after Mossfen Greenshanks. The bye is the
+#     new last seat. The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 17, 15, 13, 6, 7, 8, 9, 10, 11, bye].
+#     The bye stays put. The other thirty-seven seats, including the first,
+#     rotate one place left. Lumen Reedmice stay in the first seat, so week 1
+#     is their bye. Pair from the outside in. That pairing puts Southspur
+#     Glass at home to Pellfen Terns and Tidewharf Whimbrels at home to
+#     Bogfen Yellowlegs in week 1. Weeks 1-37 are one circle. Weeks 38-74
+#     repeat those pairings with home and away reversed. Each week has
+#     eighteen matches and one bye. Every club plays 72 games and has two
+#     byes. Bogfen Yellowlegs stays in the ring, between Mossfen Greenshanks
+#     and Heathfen Tattlers. Dropping them would not be this season.
+#   * Appending Heathfen Tattlers to the thirty-six-club ring, which has no
+#     bye, and pairing that list from the outside in is not week 1. Rotating
+#     all thirty-eight seats, including the bye, is not the season.
+#   * The thirty-eight-club ring extends the even pattern. The bye seat is
+#     gone. Index 37, Slackfen Oystercatchers, sits immediately after Heathfen
+#     Tattlers and immediately before Wickfen Dunlins, the same seat the
+#     thirty-seven-club ring gave Heathfen Tattlers after Bogfen Yellowlegs.
+#     The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 17, 15, 13, 6, 7, 8, 9, 10, 11].
+#     The last seat stays put. The other thirty-seven seats, including the
+#     first, rotate one place left. Lumen Reedmice stay in the first seat.
+#     Pair from the outside in. That pairing puts Lumen Reedmice at home to
+#     Pellfen Terns and Quaywharf Godwits at home to Heathfen Tattlers in
+#     week 1. There is no bye. Nobody sits out. Weeks 1-37 are one circle.
+#     Weeks 38-74 repeat those pairings with home and away reversed. Each week
+#     has nineteen matches and zero byes. Every club plays 74 games and has
+#     zero byes. Heathfen Tattlers stays in the ring, between Bogfen Yellowlegs
+#     and Slackfen Oystercatchers. Dropping them would not be this season.
+#   * Appending Slackfen Oystercatchers to the thirty-seven-club ring, which
+#     still ends in the bye, and pairing that list from the outside in is not
+#     week 1. Rotating all thirty-eight seats, including the last, is not the
+#     season.
+#   * The forty-five-club ring follows the odd bye pattern. Index 44,
+#     Barkfen Skimmers, sits immediately after Shallowfen Jacanas and
+#     immediately before Wickfen Dunlins, the same seat the forty-four-club
+#     ring gave Shallowfen Jacanas after Carrfen Seedsnipes. The bye is the
+#     new last seat. The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 17, 15, 13, 6, 7, 8, 9, 10, 11, bye].
+#     The bye stays put. The other forty-four seats, including the first,
+#     rotate one place left. Lumen Reedmice stay in the first seat, so week 1
+#     is their bye. Pair from the outside in. That pairing puts Southspur
+#     Glass at home to Pellfen Terns and Quaywharf Godwits at home to Barkfen
+#     Skimmers in week 1. Weeks 1-45 are one circle. Weeks 46-90 repeat those
+#     pairings with home and away reversed. Each week has twenty-two matches
+#     and one bye. Every club plays 88 games and has two byes. Shallowfen
+#     Jacanas stays in the ring, between Carrfen Seedsnipes and Barkfen
+#     Skimmers. Heathfen Tattlers stays between Bogfen Yellowlegs and Slackfen
+#     Oystercatchers. Dropping them would not be this season.
+#   * Appending Barkfen Skimmers to the forty-four-club ring, which has no
+#     bye, and pairing that list from the outside in is not week 1. Rotating
+#     all forty-six seats, including the bye, is not the season.
+#   * The forty-four-club ring extends the even pattern. The bye seat is gone.
+#     Index 43, Shallowfen Jacanas, sits immediately after Carrfen Seedsnipes
+#     and immediately before Wickfen Dunlins, the same seat the forty-three-club
+#     ring gave Carrfen Seedsnipes after Wetfen Surfbirds. The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 17, 15, 13, 6, 7, 8, 9, 10, 11].
+#     The last seat stays put. The other forty-three seats, including the
+#     first, rotate one place left. Lumen Reedmice stay in the first seat.
+#     Pair from the outside in. That pairing puts Lumen Reedmice at home to
+#     Pellfen Terns and Lockfen Snipes at home to Shallowfen Jacanas in
+#     week 1. There is no bye. Nobody sits out. Weeks 1-43 are one circle.
+#     Weeks 44-86 repeat those pairings with home and away reversed. Each week
+#     has twenty-two matches and zero byes. Every club plays 86 games and has
+#     zero byes. Carrfen Seedsnipes stays in the ring, between Wetfen
+#     Surfbirds and Shallowfen Jacanas. Heathfen Tattlers stays between Bogfen
+#     Yellowlegs and Slackfen Oystercatchers. Dropping them would not be this
+#     season.
+#   * Appending Shallowfen Jacanas to the forty-three-club ring, which still
+#     ends in the bye, and pairing that list from the outside in is not
+#     week 1. Rotating all forty-four seats, including the last, is not the
+#     season.
+#   * The forty-three-club ring follows the odd bye pattern. Index 42,
+#     Carrfen Seedsnipes, sits immediately after Wetfen Surfbirds and
+#     immediately before Wickfen Dunlins, the same seat the forty-two-club
+#     ring gave Wetfen Surfbirds after Dykefen Pratincoles. The bye is the
+#     new last seat. The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 17, 15, 13, 6, 7, 8, 9, 10, 11, bye].
+#     The bye stays put. The other forty-three seats, including the first,
+#     rotate one place left. Lumen Reedmice stay in the first seat, so week 1
+#     is their bye. Pair from the outside in. That pairing puts Southspur
+#     Glass at home to Pellfen Terns and Barwharf Sanderlings at home to
+#     Heathfen Tattlers in week 1. Weeks 1-43 are one circle. Weeks 44-86
+#     repeat those pairings with home and away reversed. Each week has
+#     twenty-one matches and one bye. Every club plays 84 games and has two
+#     byes. Wetfen Surfbirds stays in the ring, between Dykefen Pratincoles
+#     and Carrfen Seedsnipes. Heathfen Tattlers stays between Bogfen Yellowlegs
+#     and Slackfen Oystercatchers. Dropping them would not be this season.
+#   * Appending Carrfen Seedsnipes to the forty-two-club ring, which has no
+#     bye, and pairing that list from the outside in is not week 1. Rotating
+#     all forty-four seats, including the bye, is not the season.
+#   * The forty-two-club ring extends the even pattern. The bye seat is gone.
+#     Index 41, Wetfen Surfbirds, sits immediately after Dykefen Pratincoles
+#     and immediately before Wickfen Dunlins, the same seat the forty-one-club
+#     ring gave Dykefen Pratincoles after Sedgefen Dotterels. The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 17, 15, 13, 6, 7, 8, 9, 10, 11].
+#     The last seat stays put. The other forty-one seats, including the
+#     first, rotate one place left. Lumen Reedmice stay in the first seat.
+#     Pair from the outside in. That pairing puts Lumen Reedmice at home to
+#     Pellfen Terns and Quaywharf Godwits at home to Dykefen Pratincoles in
+#     week 1. There is no bye. Nobody sits out. Weeks 1-41 are one circle.
+#     Weeks 42-82 repeat those pairings with home and away reversed. Each week
+#     has twenty-one matches and zero byes. Every club plays 82 games and has
+#     zero byes. Dykefen Pratincoles stays in the ring, between Sedgefen
+#     Dotterels and Wetfen Surfbirds. Heathfen Tattlers stays between Bogfen
+#     Yellowlegs and Slackfen Oystercatchers. Dropping them would not be this
+#     season.
+#   * Appending Wetfen Surfbirds to the forty-one-club ring, which still ends
+#     in the bye, and pairing that list from the outside in is not week 1.
+#     Rotating all forty-two seats, including the last, is not the season.
+#   * The forty-one-club ring follows the odd bye pattern. Index 40,
+#     Dykefen Pratincoles, sits immediately after Sedgefen Dotterels and
+#     immediately before Wickfen Dunlins, the same seat the forty-club
+#     ring gave Sedgefen Dotterels after Mirefen Lapwings. The bye is the
+#     new last seat. The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 17, 15, 13, 6, 7, 8, 9, 10, 11, bye].
+#     The bye stays put. The other forty-one seats, including the first,
+#     rotate one place left. Lumen Reedmice stay in the first seat, so week 1
+#     is their bye. Pair from the outside in. That pairing puts Southspur
+#     Glass at home to Pellfen Terns and Mudwharf Knots at home to Heathfen
+#     Tattlers in week 1. Weeks 1-41 are one circle. Weeks 42-82 repeat those
+#     pairings with home and away reversed. Each week has twenty matches and
+#     one bye. Every club plays 80 games and has two byes. Sedgefen Dotterels
+#     stays in the ring, between Mirefen Lapwings and Dykefen Pratincoles.
+#     Heathfen Tattlers stays between Bogfen Yellowlegs and Slackfen
+#     Oystercatchers. Dropping them would not be this season.
+#   * Appending Dykefen Pratincoles to the forty-club ring, which has no bye,
+#     and pairing that list from the outside in is not week 1. Rotating all
+#     forty-two seats, including the bye, is not the season.
+#   * The forty-club ring extends the even pattern. The bye seat is gone.
+#     Index 39, Sedgefen Dotterels, sits immediately after Mirefen Lapwings
+#     and immediately before Wickfen Dunlins, the same seat the thirty-nine-club
+#     ring gave Mirefen Lapwings after Slackfen Oystercatchers. The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 17, 15, 13, 6, 7, 8, 9, 10, 11].
+#     The last seat stays put. The other thirty-nine seats, including the
+#     first, rotate one place left. Lumen Reedmice stay in the first seat.
+#     Pair from the outside in. That pairing puts Lumen Reedmice at home to
+#     Pellfen Terns and Quaywharf Godwits at home to Mirefen Lapwings in
+#     week 1. There is no bye. Nobody sits out. Weeks 1-39 are one circle.
+#     Weeks 40-78 repeat those pairings with home and away reversed. Each week
+#     has twenty matches and zero byes. Every club plays 78 games and has
+#     zero byes. Mirefen Lapwings stays in the ring, between Slackfen
+#     Oystercatchers and Sedgefen Dotterels. Heathfen Tattlers stays between
+#     Bogfen Yellowlegs and Slackfen Oystercatchers. Dropping them would not
+#     be this season.
+#   * Appending Sedgefen Dotterels to the thirty-nine-club ring, which still
+#     ends in the bye, and pairing that list from the outside in is not week 1.
+#     Rotating all forty seats, including the last, is not the season.
+#   * The thirty-nine-club ring follows the odd bye pattern. Index 38,
+#     Mirefen Lapwings, sits immediately after Slackfen Oystercatchers and
+#     immediately before Wickfen Dunlins, the same seat the thirty-eight-club
+#     ring gave Slackfen Oystercatchers after Heathfen Tattlers. The bye is the
+#     new last seat. The seats are
+#     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 17, 15, 13, 6, 7, 8, 9, 10, 11, bye].
+#     The bye stays put. The other thirty-nine seats, including the first,
+#     rotate one place left. Lumen Reedmice stay in the first seat, so week 1
+#     is their bye. Pair from the outside in. That pairing puts Southspur
+#     Glass at home to Pellfen Terns and Brinewharf Avocets at home to
+#     Heathfen Tattlers in week 1. Weeks 1-39 are one circle. Weeks 40-78
+#     repeat those pairings with home and away reversed. Each week has
+#     nineteen matches and one bye. Every club plays 76 games and has two
+#     byes. Slackfen Oystercatchers stays in the ring, between Heathfen
+#     Tattlers and Mirefen Lapwings. Heathfen Tattlers stays between Bogfen
+#     Yellowlegs and Slackfen Oystercatchers. Dropping them would not be this
+#     season.
+#   * Appending Mirefen Lapwings to the thirty-eight-club ring, which has no
+#     bye, and pairing that list from the outside in is not week 1. Rotating
+#     all forty seats, including the bye, is not the season.
 #   * The twenty-club ring, kept for use_season(20), is
 #     [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 17, 15, 13, 6, 7, 8, 9, 10, 11].
 #     Its last seat stays. The other nineteen, including the first, rotate one
@@ -316,14 +675,27 @@ extends RefCounted
 #     Brinefen Curlews vs Tidefen Grebes, Millfen Ruffs vs Quayfen Knots,
 #     Lockfen Snipes vs Wickfen Dunlins, and Quaywharf Godwits vs Tidewharf
 #     Whimbrels. Lumen Reedmice have the bye and play week 2.
-#   * The office season has a bye week. Training still adds 1, capped at 20.
-#     Sixty-six weeks means sixty-six drills. On a bye week there is no match
-#     to watch. The other matches are recorded, and training still drills.
+#   * The office season has a bye. Training still adds 1, capped at 20.
+#     Ninety weeks means ninety drills. On a bye week in an odd season
+#     there is no match to watch. The other matches are recorded, and training
+#     still drills.
 #   * A win is WIN_POINTS (2) and a tie is TIE_POINTS (1).
 #   * Table order is points per game, then run difference, then the series
 #     seed. Rates are compared as fractions. An equal rate is not ahead.
 #     Divide the series seed by the club count. Remainder 0 starts with Lumen
-#     Reedmice. In the thirty-three-club season, remainder 32 starts with
+#     Reedmice. In the forty-five-club season, remainder 44 starts with
+#     Barkfen Skimmers. In the forty-four-club season, remainder 43 starts with
+#     Shallowfen Jacanas. In the forty-three-club season, remainder 42 starts with
+#     Carrfen Seedsnipes. In the forty-two-club season, remainder 41 starts with
+#     Wetfen Surfbirds. In the forty-one-club season, remainder 40 starts with
+#     Dykefen Pratincoles. In the forty-club season, remainder 39 starts with
+#     Sedgefen Dotterels. In the thirty-nine-club season, remainder 38 starts with
+#     Mirefen Lapwings. In the thirty-eight-club season, remainder 37 starts with
+#     Slackfen Oystercatchers. In the thirty-seven-club season, remainder 36 starts with
+#     Heathfen Tattlers. In the thirty-six-club season, remainder 35 starts with
+#     Bogfen Yellowlegs. In the thirty-five-club season, remainder 34 starts with
+#     Mossfen Greenshanks. In the thirty-four-club season, remainder 33 starts with
+#     Marshfen Redshanks. In the thirty-three-club season, remainder 32 starts with
 #     Siltfen Sandpipers. In the thirty-two-club season, remainder 31 starts with
 #     Peatfen Phalaropes. In the thirty-one-club season, remainder 30 starts with
 #     Holmfen Dowitchers. In the thirty-club season, remainder 29 starts with
@@ -428,6 +800,18 @@ const THIRTIETH_CLUB := "Creekwharf Willets"
 const THIRTY_FIRST_CLUB := "Holmfen Dowitchers"
 const THIRTY_SECOND_CLUB := "Peatfen Phalaropes"
 const THIRTY_THIRD_CLUB := "Siltfen Sandpipers"
+const THIRTY_FOURTH_CLUB := "Marshfen Redshanks"
+const THIRTY_FIFTH_CLUB := "Mossfen Greenshanks"
+const THIRTY_SIXTH_CLUB := "Bogfen Yellowlegs"
+const THIRTY_SEVENTH_CLUB := "Heathfen Tattlers"
+const THIRTY_EIGHTH_CLUB := "Slackfen Oystercatchers"
+const THIRTY_NINTH_CLUB := "Mirefen Lapwings"
+const FORTIETH_CLUB := "Sedgefen Dotterels"
+const FORTY_FIRST_CLUB := "Dykefen Pratincoles"
+const FORTY_SECOND_CLUB := "Wetfen Surfbirds"
+const FORTY_THIRD_CLUB := "Carrfen Seedsnipes"
+const FORTY_FOURTH_CLUB := "Shallowfen Jacanas"
+const FORTY_FIFTH_CLUB := "Barkfen Skimmers"
 const PLAYER_INDEX := 0
 const BYE := -1
 
@@ -442,11 +826,11 @@ const LINEUP_SIZE := 4
 const INNINGS := 3
 const FINAL_WINS_NEEDED := 2
 
-static var CLUB_COUNT: int = 33
-static var SERIES_WEEKS: int = 66
-static var MATCHES_PER_WEEK: int = 16
+static var CLUB_COUNT: int = 45
+static var SERIES_WEEKS: int = 90
+static var MATCHES_PER_WEEK: int = 22
 static var BYES_EACH: int = 2
-static var GAMES_EACH: int = 64
+static var GAMES_EACH: int = 88
 static var RING: Array = []
 static var APPENDED_RING: Array = []
 static var CLUB_NAMES: Array = []
@@ -475,6 +859,18 @@ const _NAMES_THIRTY: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cin
 const _NAMES_THIRTY_ONE: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers"]
 const _NAMES_THIRTY_TWO: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes"]
 const _NAMES_THIRTY_THREE: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers"]
+const _NAMES_THIRTY_FOUR: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks"]
+const _NAMES_THIRTY_FIVE: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks", "Mossfen Greenshanks"]
+const _NAMES_THIRTY_SIX: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks", "Mossfen Greenshanks", "Bogfen Yellowlegs"]
+const _NAMES_THIRTY_SEVEN: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks", "Mossfen Greenshanks", "Bogfen Yellowlegs", "Heathfen Tattlers"]
+const _NAMES_THIRTY_EIGHT: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks", "Mossfen Greenshanks", "Bogfen Yellowlegs", "Heathfen Tattlers", "Slackfen Oystercatchers"]
+const _NAMES_THIRTY_NINE: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks", "Mossfen Greenshanks", "Bogfen Yellowlegs", "Heathfen Tattlers", "Slackfen Oystercatchers", "Mirefen Lapwings"]
+const _NAMES_FORTY: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks", "Mossfen Greenshanks", "Bogfen Yellowlegs", "Heathfen Tattlers", "Slackfen Oystercatchers", "Mirefen Lapwings", "Sedgefen Dotterels"]
+const _NAMES_FORTY_ONE: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks", "Mossfen Greenshanks", "Bogfen Yellowlegs", "Heathfen Tattlers", "Slackfen Oystercatchers", "Mirefen Lapwings", "Sedgefen Dotterels", "Dykefen Pratincoles"]
+const _NAMES_FORTY_TWO: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks", "Mossfen Greenshanks", "Bogfen Yellowlegs", "Heathfen Tattlers", "Slackfen Oystercatchers", "Mirefen Lapwings", "Sedgefen Dotterels", "Dykefen Pratincoles", "Wetfen Surfbirds"]
+const _NAMES_FORTY_THREE: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks", "Mossfen Greenshanks", "Bogfen Yellowlegs", "Heathfen Tattlers", "Slackfen Oystercatchers", "Mirefen Lapwings", "Sedgefen Dotterels", "Dykefen Pratincoles", "Wetfen Surfbirds", "Carrfen Seedsnipes"]
+const _NAMES_FORTY_FOUR: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks", "Mossfen Greenshanks", "Bogfen Yellowlegs", "Heathfen Tattlers", "Slackfen Oystercatchers", "Mirefen Lapwings", "Sedgefen Dotterels", "Dykefen Pratincoles", "Wetfen Surfbirds", "Carrfen Seedsnipes", "Shallowfen Jacanas"]
+const _NAMES_FORTY_FIVE: Array = ["Lumen Reedmice", "Southspur Glass", "Pellwick Cinders", "Marrowgate Herons", "Saltmere Kites", "Ashfen Moths", "Reedfen Larks", "Cinderwharf Pikes", "Saltwharf Gulls", "Marrowfen Owls", "Ashwharf Swifts", "Pellfen Terns", "Southfen Coots", "Tidefen Grebes", "Brinefen Curlews", "Quayfen Knots", "Millfen Ruffs", "Wickfen Dunlins", "Lockfen Snipes", "Quaywharf Godwits", "Tidewharf Whimbrels", "Brinewharf Avocets", "Saltwharf Curlews", "Mudwharf Knots", "Reefwharf Dunlins", "Barwharf Sanderlings", "Spitwharf Stints", "Shoalwharf Turnstones", "Skerrywharf Plovers", "Creekwharf Willets", "Holmfen Dowitchers", "Peatfen Phalaropes", "Siltfen Sandpipers", "Marshfen Redshanks", "Mossfen Greenshanks", "Bogfen Yellowlegs", "Heathfen Tattlers", "Slackfen Oystercatchers", "Mirefen Lapwings", "Sedgefen Dotterels", "Dykefen Pratincoles", "Wetfen Surfbirds", "Carrfen Seedsnipes", "Shallowfen Jacanas", "Barkfen Skimmers"]
 
 const SEASONS := {
 	20: {
@@ -631,11 +1027,143 @@ const SEASONS := {
 		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 33 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, and remainder 32 with Siltfen Sandpipers. The order then walks that club list and wraps, and the earlier club is ahead.",
 		"final_text": "After week 66 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 33rd, the season ends with no final. The final does not change the table.",
 	},
+	34: {
+		"weeks": 66,
+		"matches": 17,
+		"byes_each": 0,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 17, 15, 13, 6, 7, 8, 9, 10, 11],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE, 33],
+		"names": _NAMES_THIRTY_FOUR,
+		"schedule": "Sixty-six weeks. Each week has seventeen matches and no bye. A double round-robin: every club plays every other club once at home and once away, and every club has zero byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 34 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, and remainder 33 with Marshfen Redshanks. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 66 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 34th, the season ends with no final. The final does not change the table.",
+	},
+	35: {
+		"weeks": 70,
+		"matches": 17,
+		"byes_each": 2,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 17, 15, 13, 6, 7, 8, 9, 10, 11, 34],
+		"names": _NAMES_THIRTY_FIVE,
+		"schedule": "Seventy weeks. Each week has seventeen matches and one bye. A double round-robin: every club plays every other club once at home and once away, and every club has two byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 35 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, remainder 33 with Marshfen Redshanks, and remainder 34 with Mossfen Greenshanks. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 70 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 35th, the season ends with no final. The final does not change the table.",
+	},
+	36: {
+		"weeks": 70,
+		"matches": 18,
+		"byes_each": 0,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 17, 15, 13, 6, 7, 8, 9, 10, 11],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE, 35],
+		"names": _NAMES_THIRTY_SIX,
+		"schedule": "Seventy weeks. Each week has eighteen matches and no bye. A double round-robin: every club plays every other club once at home and once away, and every club has zero byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 36 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, remainder 33 with Marshfen Redshanks, remainder 34 with Mossfen Greenshanks, and remainder 35 with Bogfen Yellowlegs. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 70 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 36th, the season ends with no final. The final does not change the table.",
+	},
+	37: {
+		"weeks": 74,
+		"matches": 18,
+		"byes_each": 2,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 17, 15, 13, 6, 7, 8, 9, 10, 11, 36],
+		"names": _NAMES_THIRTY_SEVEN,
+		"schedule": "Seventy-four weeks. Each week has eighteen matches and one bye. A double round-robin: every club plays every other club once at home and once away, and every club has two byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 37 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, remainder 33 with Marshfen Redshanks, remainder 34 with Mossfen Greenshanks, remainder 35 with Bogfen Yellowlegs, and remainder 36 with Heathfen Tattlers. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 74 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 37th, the season ends with no final. The final does not change the table.",
+	},
+	38: {
+		"weeks": 74,
+		"matches": 19,
+		"byes_each": 0,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 17, 15, 13, 6, 7, 8, 9, 10, 11],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE, 37],
+		"names": _NAMES_THIRTY_EIGHT,
+		"schedule": "Seventy-four weeks. Each week has nineteen matches and no bye. A double round-robin: every club plays every other club once at home and once away, and every club has zero byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 38 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, remainder 33 with Marshfen Redshanks, remainder 34 with Mossfen Greenshanks, remainder 35 with Bogfen Yellowlegs, remainder 36 with Heathfen Tattlers, and remainder 37 with Slackfen Oystercatchers. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 74 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 38th, the season ends with no final. The final does not change the table.",
+	},
+	39: {
+		"weeks": 78,
+		"matches": 19,
+		"byes_each": 2,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 17, 15, 13, 6, 7, 8, 9, 10, 11, 38],
+		"names": _NAMES_THIRTY_NINE,
+		"schedule": "Seventy-eight weeks. Each week has nineteen matches and one bye. A double round-robin: every club plays every other club once at home and once away, and every club has two byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 39 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, remainder 33 with Marshfen Redshanks, remainder 34 with Mossfen Greenshanks, remainder 35 with Bogfen Yellowlegs, remainder 36 with Heathfen Tattlers, remainder 37 with Slackfen Oystercatchers, and remainder 38 with Mirefen Lapwings. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 78 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 39th, the season ends with no final. The final does not change the table.",
+	},
+	40: {
+		"weeks": 78,
+		"matches": 20,
+		"byes_each": 0,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 17, 15, 13, 6, 7, 8, 9, 10, 11],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE, 39],
+		"names": _NAMES_FORTY,
+		"schedule": "Seventy-eight weeks. Each week has twenty matches and no bye. A double round-robin: every club plays every other club once at home and once away, and every club has zero byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 40 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, remainder 33 with Marshfen Redshanks, remainder 34 with Mossfen Greenshanks, remainder 35 with Bogfen Yellowlegs, remainder 36 with Heathfen Tattlers, remainder 37 with Slackfen Oystercatchers, remainder 38 with Mirefen Lapwings, and remainder 39 with Sedgefen Dotterels. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 78 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 40th, the season ends with no final. The final does not change the table.",
+	},
+	41: {
+		"weeks": 82,
+		"matches": 20,
+		"byes_each": 2,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 17, 15, 13, 6, 7, 8, 9, 10, 11, 40],
+		"names": _NAMES_FORTY_ONE,
+		"schedule": "Eighty-two weeks. Each week has twenty matches and one bye. A double round-robin: every club plays every other club once at home and once away, and every club has two byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 41 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, remainder 33 with Marshfen Redshanks, remainder 34 with Mossfen Greenshanks, remainder 35 with Bogfen Yellowlegs, remainder 36 with Heathfen Tattlers, remainder 37 with Slackfen Oystercatchers, remainder 38 with Mirefen Lapwings, remainder 39 with Sedgefen Dotterels, and remainder 40 with Dykefen Pratincoles. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 82 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 41st, the season ends with no final. The final does not change the table.",
+	},
+	42: {
+		"weeks": 82,
+		"matches": 21,
+		"byes_each": 0,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 17, 15, 13, 6, 7, 8, 9, 10, 11],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE, 41],
+		"names": _NAMES_FORTY_TWO,
+		"schedule": "Eighty-two weeks. Each week has twenty-one matches and no bye. A double round-robin: every club plays every other club once at home and once away, and every club has zero byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 42 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, remainder 33 with Marshfen Redshanks, remainder 34 with Mossfen Greenshanks, remainder 35 with Bogfen Yellowlegs, remainder 36 with Heathfen Tattlers, remainder 37 with Slackfen Oystercatchers, remainder 38 with Mirefen Lapwings, remainder 39 with Sedgefen Dotterels, remainder 40 with Dykefen Pratincoles, and remainder 41 with Wetfen Surfbirds. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 82 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 42nd, the season ends with no final. The final does not change the table.",
+	},
+	43: {
+		"weeks": 86,
+		"matches": 21,
+		"byes_each": 2,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 17, 15, 13, 6, 7, 8, 9, 10, 11, 42],
+		"names": _NAMES_FORTY_THREE,
+		"schedule": "Eighty-six weeks. Each week has twenty-one matches and one bye. A double round-robin: every club plays every other club once at home and once away, and every club has two byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 43 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, remainder 33 with Marshfen Redshanks, remainder 34 with Mossfen Greenshanks, remainder 35 with Bogfen Yellowlegs, remainder 36 with Heathfen Tattlers, remainder 37 with Slackfen Oystercatchers, remainder 38 with Mirefen Lapwings, remainder 39 with Sedgefen Dotterels, remainder 40 with Dykefen Pratincoles, remainder 41 with Wetfen Surfbirds, and remainder 42 with Carrfen Seedsnipes. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 86 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 43rd, the season ends with no final. The final does not change the table.",
+	},
+	44: {
+		"weeks": 86,
+		"matches": 22,
+		"byes_each": 0,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 17, 15, 13, 6, 7, 8, 9, 10, 11],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE, 43],
+		"names": _NAMES_FORTY_FOUR,
+		"schedule": "Eighty-six weeks. Each week has twenty-two matches and no bye. A double round-robin: every club plays every other club once at home and once away, and every club has zero byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 44 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, remainder 33 with Marshfen Redshanks, remainder 34 with Mossfen Greenshanks, remainder 35 with Bogfen Yellowlegs, remainder 36 with Heathfen Tattlers, remainder 37 with Slackfen Oystercatchers, remainder 38 with Mirefen Lapwings, remainder 39 with Sedgefen Dotterels, remainder 40 with Dykefen Pratincoles, remainder 41 with Wetfen Surfbirds, remainder 42 with Carrfen Seedsnipes, and remainder 43 with Shallowfen Jacanas. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 86 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 44th, the season ends with no final. The final does not change the table.",
+	},
+	45: {
+		"weeks": 90,
+		"matches": 22,
+		"byes_each": 2,
+		"ring": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 17, 15, 13, 6, 7, 8, 9, 10, 11, BYE],
+		"appended": [0, 1, 2, 3, 4, 5, 12, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 17, 15, 13, 6, 7, 8, 9, 10, 11, 44],
+		"names": _NAMES_FORTY_FIVE,
+		"schedule": "Ninety weeks. Each week has twenty-two matches and one bye. A double round-robin: every club plays every other club once at home and once away, and every club has two byes. Home is listed first and bats second.",
+		"seed_rule": "Run difference is runs scored minus runs allowed. Divide the series seed by 45 and keep the remainder. Remainder 0 starts with Lumen Reedmice, remainder 1 with Southspur Glass, remainder 2 with Pellwick Cinders, remainder 3 with Marrowgate Herons, remainder 4 with Saltmere Kites, remainder 5 with Ashfen Moths, remainder 6 with Reedfen Larks, remainder 7 with Cinderwharf Pikes, remainder 8 with Saltwharf Gulls, remainder 9 with Marrowfen Owls, remainder 10 with Ashwharf Swifts, remainder 11 with Pellfen Terns, remainder 12 with Southfen Coots, remainder 13 with Tidefen Grebes, remainder 14 with Brinefen Curlews, remainder 15 with Quayfen Knots, remainder 16 with Millfen Ruffs, remainder 17 with Wickfen Dunlins, remainder 18 with Lockfen Snipes, remainder 19 with Quaywharf Godwits, remainder 20 with Tidewharf Whimbrels, remainder 21 with Brinewharf Avocets, remainder 22 with Saltwharf Curlews, remainder 23 with Mudwharf Knots, remainder 24 with Reefwharf Dunlins, remainder 25 with Barwharf Sanderlings, remainder 26 with Spitwharf Stints, remainder 27 with Shoalwharf Turnstones, remainder 28 with Skerrywharf Plovers, remainder 29 with Creekwharf Willets, remainder 30 with Holmfen Dowitchers, remainder 31 with Peatfen Phalaropes, remainder 32 with Siltfen Sandpipers, remainder 33 with Marshfen Redshanks, remainder 34 with Mossfen Greenshanks, remainder 35 with Bogfen Yellowlegs, remainder 36 with Heathfen Tattlers, remainder 37 with Slackfen Oystercatchers, remainder 38 with Mirefen Lapwings, remainder 39 with Sedgefen Dotterels, remainder 40 with Dykefen Pratincoles, remainder 41 with Wetfen Surfbirds, remainder 42 with Carrfen Seedsnipes, remainder 43 with Shallowfen Jacanas, and remainder 44 with Barkfen Skimmers. The order then walks that club list and wraps, and the earlier club is ahead.",
+		"final_text": "After week 90 the top two clubs play a best-of-three final. The first club to two wins takes the series. The club that led after the league is home for game 1 and, if needed, game 3. Home alternates. A win is 2 points and a tie is 1. An equal rate is not ahead. If Lumen Reedmice finish 3rd through 45th, the season ends with no final. The final does not change the table.",
+	},
 }
 
 
 static func _static_init() -> void:
-	use_season(33)
+	use_season(45)
 
 
 static func use_season(clubs: int) -> void:
@@ -801,7 +1329,19 @@ static func create_clubs(series_seed: int) -> Dictionary:
 	# Creekwharf Willets are one more shuffle after Skerrywharf Plovers.
 	# Holmfen Dowitchers are one more shuffle after Creekwharf Willets.
 	# Peatfen Phalaropes are one more shuffle after Holmfen Dowitchers.
-	# Siltfen Sandpipers are one more shuffle after Peatfen Phalaropes. A
+	# Siltfen Sandpipers are one more shuffle after Peatfen Phalaropes.
+	# Marshfen Redshanks are one more shuffle after Siltfen Sandpipers.
+	# Mossfen Greenshanks are one more shuffle after Marshfen Redshanks.
+	# Bogfen Yellowlegs are one more shuffle after Mossfen Greenshanks.
+	# Heathfen Tattlers are one more shuffle after Bogfen Yellowlegs.
+	# Slackfen Oystercatchers are one more shuffle after Heathfen Tattlers.
+	# Mirefen Lapwings are one more shuffle after Slackfen Oystercatchers.
+	# Sedgefen Dotterels are one more shuffle after Mirefen Lapwings.
+	# Dykefen Pratincoles are one more shuffle after Sedgefen Dotterels.
+	# Wetfen Surfbirds are one more shuffle after Dykefen Pratincoles.
+	# Carrfen Seedsnipes are one more shuffle after Wetfen Surfbirds.
+	# Shallowfen Jacanas are one more shuffle after Carrfen Seedsnipes.
+	# Barkfen Skimmers are one more shuffle after Shallowfen Jacanas. A
 	# smaller season stops before the extra shuffle, so the earlier sheets stay
 	# put.
 	var sheets: Array = [lines]
@@ -858,6 +1398,18 @@ static func create_clubs(series_seed: int) -> Dictionary:
 		"thirty_first_club": THIRTY_FIRST_CLUB if CLUB_COUNT > 30 else "",
 		"thirty_second_club": THIRTY_SECOND_CLUB if CLUB_COUNT > 31 else "",
 		"thirty_third_club": THIRTY_THIRD_CLUB if CLUB_COUNT > 32 else "",
+		"thirty_fourth_club": THIRTY_FOURTH_CLUB if CLUB_COUNT > 33 else "",
+		"thirty_fifth_club": THIRTY_FIFTH_CLUB if CLUB_COUNT > 34 else "",
+		"thirty_sixth_club": THIRTY_SIXTH_CLUB if CLUB_COUNT > 35 else "",
+		"thirty_seventh_club": THIRTY_SEVENTH_CLUB if CLUB_COUNT > 36 else "",
+		"thirty_eighth_club": THIRTY_EIGHTH_CLUB if CLUB_COUNT > 37 else "",
+		"thirty_ninth_club": THIRTY_NINTH_CLUB if CLUB_COUNT > 38 else "",
+		"fortieth_club": FORTIETH_CLUB if CLUB_COUNT > 39 else "",
+		"forty_first_club": FORTY_FIRST_CLUB if CLUB_COUNT > 40 else "",
+		"forty_second_club": FORTY_SECOND_CLUB if CLUB_COUNT > 41 else "",
+		"forty_third_club": FORTY_THIRD_CLUB if CLUB_COUNT > 42 else "",
+		"forty_fourth_club": FORTY_FOURTH_CLUB if CLUB_COUNT > 43 else "",
+		"forty_fifth_club": FORTY_FIFTH_CLUB if CLUB_COUNT > 44 else "",
 		"player_roster": rosters[0],
 		"opponent_roster": rosters[1],
 		"third_roster": rosters[2],
@@ -891,6 +1443,11 @@ static func create_clubs(series_seed: int) -> Dictionary:
 		"thirty_first_roster": rosters[30] if rosters.size() > 30 else [],
 		"thirty_second_roster": rosters[31] if rosters.size() > 31 else [],
 		"thirty_third_roster": rosters[32] if rosters.size() > 32 else [],
+		"thirty_fourth_roster": rosters[33] if rosters.size() > 33 else [],
+		"thirty_fifth_roster": rosters[34] if rosters.size() > 34 else [],
+		"thirty_sixth_roster": rosters[35] if rosters.size() > 35 else [],
+		"thirty_seventh_roster": rosters[36] if rosters.size() > 36 else [],
+		"thirty_eighth_roster": rosters[37] if rosters.size() > 37 else [],
 	}
 
 
@@ -1007,10 +1564,10 @@ static func opponent_plan(roster: Array, week: int, club_index: int = 0) -> Dict
 # Hold the last seat. Left-rotate the other seats, including the first.
 # The last seat is a club in an even circle and the bye in the twenty-one-club,
 # twenty-three-club, twenty-five-club, twenty-seven-club, twenty-nine-club,
-# thirty-one-club, and thirty-three-club circles. The twenty-two-club,
-# twenty-four-club, twenty-six-club, twenty-eight-club, thirty-club, and
-# thirty-two-club circles are even, so the last seat is Pellfen Terns and
-# there is no bye.
+# thirty-one-club, thirty-three-club, thirty-five-club, thirty-seven-club, thirty-nine-club, forty-one-club, forty-three-club, and forty-five-club circles. The twenty-two-club,
+# twenty-four-club, twenty-six-club, twenty-eight-club, thirty-club,
+# thirty-two-club, thirty-four-club, thirty-six-club, thirty-eight-club, forty-club, forty-two-club, and forty-four-club circles are even, so the last seat is
+# Pellfen Terns and there is no bye.
 # Rotating every seat, including the last, is not the season.
 static func rotate_ring(ring: Array) -> void:
 	var last = ring[ring.size() - 1]
