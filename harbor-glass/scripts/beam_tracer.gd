@@ -447,7 +447,170 @@ static func norm_rot(kind: String, rot: int) -> int:
 	# A regula uses the same four facings. Dry, the opposite and the next
 	# clockwise heading pass. Flooded, the facing and the next counterclockwise
 	# heading pass. Opposite facings do not share either set.
-	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula":
+	# An apophyge uses the same four facings. Dry, the opposite and the next
+	# clockwise heading pass. Flooded, the opposite and the next counterclockwise
+	# heading pass. Opposite facings do not share either set.
+	# A plinth uses the same four facings. Dry, the opposite and the next
+	# clockwise heading pass. Flooded, the facing and the opposite pass.
+	# Opposite dry facings do not share that set. Opposite flooded facings do.
+	# A mutule uses the same four facings. Dry, the opposite and the next
+	# clockwise heading pass. Flooded, every heading except the facing passes.
+	# Opposite facings do not share either set.
+	# A triglyph uses the same four facings. Dry, the facing and the opposite
+	# pass. Opposite facings share that pair. Flooded, every heading passes.
+	# An acroterion uses the same four facings. Dry, every heading passes, so
+	# every facing shares that set. Flooded, the facing and the next clockwise
+	# heading pass. Opposite flooded facings do not share that pair.
+	# An antefix uses the same four facings. Dry, the two perpendicular headings
+	# pass, so opposite facings share that pair. Flooded, only the
+	# counterclockwise heading passes. Opposite flooded facings do not share it.
+	# A metope uses the same four facings. Dry, only the facing passes. Flooded,
+	# only the opposite passes. Opposite facings do not share either heading.
+	# An antepagment uses the same four facings. Dry, the facing and the next
+	# clockwise heading pass. Flooded, the facing and the next counterclockwise
+	# heading pass. Opposite facings do not share either pair.
+	# A diazoma uses the same four facings. Dry, the facing and the next
+	# clockwise heading pass. Flooded, every heading except the next
+	# counterclockwise one passes. Opposite facings do not share either set.
+	# A sima uses the same four facings. Dry, the facing and the next clockwise
+	# heading pass. Flooded, every heading except the next clockwise one
+	# passes. Opposite facings do not share either set.
+	# A chamfer uses the same four facings. Dry, the facing and the next
+	# clockwise heading pass. Flooded, every heading passes. Opposite dry
+	# facings do not share that pair. Every flooded facing shares that set.
+	# A girdle uses the same four facings. Dry, the facing and the next
+	# clockwise heading pass. Flooded, the opposite and the next clockwise
+	# heading pass. Opposite facings do not share either pair.
+	# A trochilus uses the same four facings. Dry, the facing and the next
+	# clockwise heading pass. Flooded, the opposite and the next
+	# counterclockwise heading pass. Opposite facings do not share either pair.
+	# A talon uses the same four facings. Dry, the facing and the next
+	# counterclockwise heading pass. Flooded, only the next counterclockwise
+	# heading passes. Opposite facings do not share either set.
+	# A bellcast uses the same four facings. Dry, the facing and the next
+	# counterclockwise heading pass. Flooded, only the next clockwise heading
+	# passes. Opposite facings do not share either set.
+	# A bolection uses the same four facings. Dry, the facing and the next
+	# counterclockwise heading pass. Flooded, only the facing passes.
+	# Opposite facings do not share either set.
+	# A nosing uses the same four facings. Dry, the facing and the next
+	# counterclockwise heading pass. Flooded, only the opposite heading
+	# passes. Opposite facings do not share either set.
+	# An embrasure uses the same four facings. Dry, the facing and the next
+	# counterclockwise heading pass. Flooded, the facing and the opposite
+	# heading pass. Opposite dry facings do not share that pair. Opposite
+	# flooded facings share that axis.
+	# A splay uses the same four facings. Dry, the facing and the next
+	# counterclockwise heading pass. Flooded, the next clockwise heading and
+	# the next counterclockwise heading pass. Opposite dry facings do not
+	# share that pair. Opposite flooded facings share that axis.
+	# A reveal uses the same four facings. Dry, the facing and the next
+	# counterclockwise heading pass. Flooded, every heading except the
+	# opposite passes. Opposite facings do not share either set.
+	# An arris uses the same four facings. Dry, the facing and the next
+	# counterclockwise heading pass. Flooded, every heading except the
+	# facing passes. Opposite facings do not share either set.
+	# An ingo uses the same four facings. Dry, the facing and the next
+	# counterclockwise heading pass. Flooded, the facing and the next
+	# clockwise heading pass. Opposite facings do not share either set.
+	# A scontion uses the same four facings. Dry, the facing and the next
+	# counterclockwise heading pass. Flooded, the facing and the next
+	# counterclockwise heading pass. Opposite facings do not share either set.
+	# A scoinson uses the same four facings. Dry, the facing and the next
+	# counterclockwise heading pass. Flooded, every heading except the next
+	# counterclockwise heading passes. Opposite facings do not share either set.
+	# A lining uses the same four facings, turned so rot zero faces west. Dry,
+	# the facing and the next counterclockwise heading pass. Flooded, every
+	# heading except the next counterclockwise heading passes. Opposite facings
+	# do not share either set.
+	# A backband uses the same four facings, turned so rot zero faces south.
+	# Dry, the facing and the next counterclockwise heading pass. Flooded,
+	# every heading except the next counterclockwise heading passes. Opposite
+	# facings do not share either set.
+	# A nogging uses the same four facings, turned so rot zero faces east.
+	# Dry, the facing and the next counterclockwise heading pass. Flooded,
+	# every heading except the next counterclockwise heading passes. Opposite
+	# facings do not share either set.
+	# A chambranle uses four facings. Rot zero faces north. Dry, the facing
+	# and the next clockwise heading pass. Flooded, every heading except the
+	# next clockwise heading passes. Opposite facings do not share either set.
+	# A north-facing sima owns both masks.
+	# A dwang uses the same four facings, turned so rot zero faces west. Dry,
+	# the facing and the next clockwise heading pass. Flooded, every heading
+	# except the next clockwise heading passes. Opposite facings do not share
+	# either set. A west-facing chambranle owns both masks.
+	# A cripple uses the same four facings, turned so rot zero faces south. Dry,
+	# the facing and the next clockwise heading pass. Flooded, every heading
+	# except the next clockwise heading passes. Opposite facings do not share
+	# either set. A south-facing dwang owns both masks.
+	# An ashlar uses the same four facings, turned so rot zero faces east. Dry,
+	# the facing and the next clockwise heading pass. Flooded, every heading
+	# except the next clockwise heading passes. Opposite facings do not share
+	# either set. An east-facing cripple owns both masks.
+	# A quoin uses four facings. Rot zero faces north. Dry, the facing and the
+	# opposite heading pass. Flooded, every heading except the opposite heading
+	# passes. Opposite facings share the dry set. Nobody owns both masks.
+	# A perpend uses the same four facings, turned so rot zero faces west. Dry,
+	# the facing and the opposite heading pass. Flooded, every heading except
+	# the opposite heading passes. Opposite facings share the dry set. A
+	# west-facing quoin owns both masks.
+	# A closer uses the same four facings, turned so rot zero faces south. Dry,
+	# the facing and the opposite heading pass. Flooded, every heading except
+	# the opposite heading passes. Opposite facings share the dry set. A
+	# south-facing quoin owns both masks.
+	# A voussoir uses the same four facings, turned so rot zero faces east. Dry,
+	# the facing and the opposite heading pass. Flooded, every heading except
+	# the opposite heading passes. Opposite facings share the dry set. An
+	# east-facing quoin owns both masks.
+	# A kneeler uses four facings, with rot zero facing north. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. A north-facing annulet shares only the dry mask. A north-facing
+	# larmier shares only the flooded mask.
+	# A skewback uses four facings, with rot zero facing west. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. A west-facing kneeler matches both. A north-facing fascia shares
+	# only the dry mask. A north-facing cill shares only the flooded mask.
+	# A springer uses four facings, with rot zero facing south. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. A south-facing skewback matches both. A north-facing ovolo shares
+	# only the dry mask. A north-facing dentil shares only the flooded mask.
+	# An intrados uses four facings, with rot zero facing east. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. An east-facing springer matches both. A north-facing drip shares
+	# only the dry mask. A north-facing archivolt shares only the flooded mask.
+	# An extrados uses four facings, with rot zero facing north. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. A north-facing kneeler matches both. A north-facing annulet shares
+	# only the dry mask. A north-facing dentil shares only the flooded mask.
+	# A keystone uses four facings, with rot zero facing west. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. A west-facing skewback matches both. A north-facing beak shares
+	# only the dry mask. A north-facing archivolt shares only the flooded mask.
+	# A dosseret uses four facings, with rot zero facing south. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. A south-facing springer matches both. A north-facing hood shares
+	# only the dry mask. A north-facing dentil shares only the flooded mask.
+	# A spandrel uses four facings, with rot zero facing east. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. An east-facing intrados matches both. A north-facing drip shares
+	# only the dry mask. A north-facing archivolt shares only the flooded mask.
+	# A tympanum uses four facings, with rot zero facing north. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. A north-facing kneeler matches both. A north-facing annulet shares
+	# only the dry mask. A north-facing dentil shares only the flooded mask.
+	# A respond uses four facings, with rot zero facing west. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. A west-facing skewback matches both. A north-facing beak shares
+	# only the dry mask. A north-facing archivolt shares only the flooded mask.
+	# A cordon uses four facings, with rot zero facing south. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. A south-facing springer matches both. A north-facing hood shares
+	# only the dry mask. A north-facing dentil shares only the flooded mask.
+	# A corbel uses four facings, with rot zero facing east. Dry, the facing
+	# and both neighbors pass. Flooded, the facing and the opposite heading
+	# pass. An east-facing intrados matches both. A north-facing drip shares
+	# only the dry mask. A west-facing respond shares only the flooded mask.
+	if kind == "prism" or kind == "vane" or kind == "sluice" or kind == "weir" or kind == "casement" or kind == "jamb" or kind == "astragal" or kind == "scotia" or kind == "torus" or kind == "ogee" or kind == "ovolo" or kind == "cavetto" or kind == "fillet" or kind == "corona" or kind == "bead" or kind == "quirk" or kind == "cyma" or kind == "fascia" or kind == "soffit" or kind == "drip" or kind == "beak" or kind == "hood" or kind == "throat" or kind == "larmier" or kind == "cill" or kind == "threshold" or kind == "impost" or kind == "architrave" or kind == "archivolt" or kind == "abacus" or kind == "rebate" or kind == "echinus" or kind == "annulet" or kind == "listel" or kind == "necking" or kind == "taenia" or kind == "baguette" or kind == "reglet" or kind == "billet" or kind == "reed" or kind == "staff" or kind == "thumb" or kind == "roll" or kind == "gutta" or kind == "dentil" or kind == "cymatium" or kind == "regula" or kind == "apophyge" or kind == "plinth" or kind == "mutule" or kind == "modillion" or kind == "triglyph" or kind == "acroterion" or kind == "antefix" or kind == "metope" or kind == "antepagment" or kind == "diazoma" or kind == "sima" or kind == "chamfer" or kind == "girdle" or kind == "trochilus" or kind == "talon" or kind == "bellcast" or kind == "bolection" or kind == "nosing" or kind == "embrasure" or kind == "splay" or kind == "reveal" or kind == "arris" or kind == "ingo" or kind == "scontion" or kind == "scoinson" or kind == "lining" or kind == "backband" or kind == "nogging" or kind == "chambranle" or kind == "dwang" or kind == "cripple" or kind == "ashlar" or kind == "quoin" or kind == "perpend" or kind == "closer" or kind == "voussoir" or kind == "kneeler" or kind == "skewback" or kind == "springer" or kind == "intrados" or kind == "extrados" or kind == "keystone" or kind == "dosseret" or kind == "spandrel" or kind == "tympanum" or kind == "respond" or kind == "cordon" or kind == "corbel":
 		return posmod(rot, 360)
 	# A shutter has no facing. Dry stops the beam; flooded water lets it pass.
 	# A well has no facing either. Dry stops the beam; flooded water sends it north.
@@ -1335,6 +1498,1118 @@ static func regula_flood_passes(rot: int, dir: String) -> bool:
 	var facing := regula_facing(rot)
 	return dir == facing or dir == rotate_dir(facing, -1)
 
+static func apophyge_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west. Dry, the opposite and the next
+	# clockwise heading pass. Flooded, the opposite and the next counterclockwise
+	# heading pass, so opposite flooded facings do not share that set.
+	return rotate_dir("N", posmod(int(norm_rot("apophyge", rot) / 90.0), 4))
+
+static func apophyge_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The opposite and the next clockwise heading pass. A dry north
+	# apophyge passes south and east, and stops north and west. One click faces
+	# east and only south and west pass. Opposite dry facings do not share that
+	# set. A dry torus, a dry cymatium, and a dry regula pass this same pair.
+	# No straight dry set is still unused. A dry north dentil passes south and west.
+	var facing := apophyge_facing(rot)
+	return dir == rotate_dir(facing, 2) or dir == rotate_dir(facing, 1)
+
+static func apophyge_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The opposite and the next counterclockwise heading pass. A
+	# flooded north apophyge passes south and west, and stops north and east.
+	# One click faces east and only west and north pass. A flooded south
+	# apophyge passes north and east. Opposite flooded facings do not share that
+	# set. This is not the dry set, and it is not a flooded regula, which passes
+	# north and west. A flooded north thumb passes this same pair and stays shut
+	# while dry. A dry ogee and a dry dentil pass south and west.
+	var facing := apophyge_facing(rot)
+	return dir == rotate_dir(facing, 2) or dir == rotate_dir(facing, -1)
+
+static func plinth_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west. Dry, the opposite and the next
+	# clockwise heading pass. Flooded, the facing and the opposite pass, so
+	# opposite flooded facings share that set.
+	return rotate_dir("N", posmod(int(norm_rot("plinth", rot) / 90.0), 4))
+
+static func plinth_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The opposite and the next clockwise heading pass. A dry north
+	# plinth passes south and east, and stops north and west. One click faces
+	# east and only south and west pass. Opposite dry facings do not share that
+	# set. A dry torus, a dry cymatium, a dry regula, and a dry apophyge pass
+	# this same pair. No straight dry set is still unused.
+	var facing := plinth_facing(rot)
+	return dir == rotate_dir(facing, 2) or dir == rotate_dir(facing, 1)
+
+static func plinth_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite pass. A flooded north plinth
+	# passes north and south, and stops east and west. One click faces east and
+	# only east and west pass. A flooded south plinth passes the same north and
+	# south. Opposite flooded facings share that set. This is not the dry set.
+	# A flooded north staff already passes south and east, so this piece does
+	# not take that water. A flooded north apophyge passes south and west. A
+	# flooded north regula passes north and west. A flooded north cymatium
+	# passes north and east. A flooded north taenia passes this same pair and
+	# stays shut while dry.
+	var facing := plinth_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func mutule_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west. Dry, the opposite and the next
+	# clockwise heading pass. Flooded, every heading except the facing passes,
+	# so opposite flooded facings do not share that set.
+	return rotate_dir("N", posmod(int(norm_rot("mutule", rot) / 90.0), 4))
+
+static func mutule_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The opposite and the next clockwise heading pass. A dry north
+	# mutule passes south and east, and stops north and west. One click faces
+	# east and only south and west pass. Opposite dry facings do not share that
+	# set. A dry torus, a dry cymatium, a dry regula, a dry apophyge, and a dry
+	# plinth pass this same pair. No straight dry set is still unused.
+	var facing := mutule_facing(rot)
+	return dir == rotate_dir(facing, 2) or dir == rotate_dir(facing, 1)
+
+static func mutule_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the facing passes. A flooded north
+	# mutule passes east, south, and west, and stops north. One click faces
+	# east and only north, south, and west pass. A flooded south mutule passes
+	# north, east, and west. Opposite flooded facings do not share that set.
+	# This is not the dry set. The two perpendiculars are already a molding: a
+	# flooded north gutta, a flooded north cill, and a flooded north archivolt
+	# pass east and west. No straight flooded set is still unused. A flooded
+	# north roll passes this same water and stays shut while dry. An impost
+	# passes it too. A flooded north plinth passes north and south. A flooded
+	# north staff passes south and east. A flooded north apophyge passes south
+	# and west. A flooded north regula passes north and west. A flooded north
+	# cymatium passes north and east.
+	var facing := mutule_facing(rot)
+	return dir != facing
+
+static func modillion_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west. Dry, every heading except the
+	# facing passes. Flooded, every heading except the opposite passes, so
+	# opposite flooded facings do not share that set.
+	return rotate_dir("N", posmod(int(norm_rot("modillion", rot) / 90.0), 4))
+
+static func modillion_passes(rot: int, dir: String) -> bool:
+	# Dry rule. Every heading except the facing passes. A dry north modillion
+	# passes east, south, and west, and stops north. One click faces east and
+	# only north, south, and west pass. Opposite dry facings do not share that
+	# set. Every three-heading dry set, every single heading, and all four are
+	# already passed by some molding on some facing. A dry ovolo and a dry hood
+	# pass this same east, south, and west. A dry mutule passes only south and
+	# east, so it misses. No straight pair is reused.
+	var facing := modillion_facing(rot)
+	return dir != facing
+
+static func modillion_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the opposite passes. A flooded north
+	# modillion passes north, east, and west, and stops south. One click faces
+	# east and only north, east, and south pass. A flooded south modillion
+	# passes east, south, and west. Opposite flooded facings do not share that
+	# set. This is not the mutule water: a flooded north mutule passes east,
+	# south, and west. Every flooded set that is not a straight pair is already
+	# taken. A flooded north threshold and a flooded north baguette pass north,
+	# east, and west. A dry roll stops every heading, and a dry impost passes
+	# only north, so both miss these charts. A flooded north roll and a flooded
+	# north impost pass east, south, and west. A flooded north plinth passes
+	# north and south. A flooded north apophyge passes south and west. A flooded
+	# north regula passes north and west. A flooded north cymatium passes north
+	# and east. A flooded north staff passes south and east. A flooded north
+	# gutta, a flooded north cill, and a flooded north archivolt pass east and
+	# west.
+	var facing := modillion_facing(rot)
+	return dir != rotate_dir(facing, 2)
+
+static func triglyph_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west. Dry, the facing and the opposite
+	# pass, so opposite facings share that pair. Flooded, every heading passes.
+	return rotate_dir("N", posmod(int(norm_rot("triglyph", rot) / 90.0), 4))
+
+static func triglyph_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the opposite pass. A dry north triglyph passes
+	# north and south, and stops east and west. One click faces east and only
+	# east and west pass. A dry south triglyph passes the same north and south.
+	# Every heading except the clockwise one is already taken: a dry fascia and
+	# a dry beak pass north, south, and west, and a dry modillion passes that
+	# same set while facing east. No unused dry set remains. Every three-heading
+	# set is passed by a modillion, an ovolo, or a hood. Every single heading is
+	# passed by a threshold. Every diagonal pair is passed by a mutule, a plinth,
+	# an apophyge, a regula, or a cymatium. All four would also clear the starting
+	# rotation. This straight pair is the set those moldings miss. A dry cill, a
+	# dry mullion, a dry jamb, a dry corona, a dry larmier, and a dry architrave
+	# already pass north and south.
+	var facing := triglyph_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func triglyph_flood_passes(_rot: int, _dir: String) -> bool:
+	# Flooded rule. Every heading passes. A flooded north triglyph passes north,
+	# east, south, and west. One click still passes every heading. Every heading
+	# except the counterclockwise one is already taken, and that set is not the
+	# modillion water: a flooded north modillion passes north, east, and west.
+	# No unused flooded set remains. A flooded reed already passes every heading
+	# and stays shut while dry. A flooded modillion, mutule, threshold, and
+	# baguette each stop one heading. A flooded plinth passes north and south.
+	# A flooded apophyge passes south and west. A flooded regula passes north and
+	# west. A flooded cymatium passes north and east. A flooded hood passes only
+	# north. A dry ovolo stays shut under water.
+	return true
+
+static func acroterion_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("acroterion", rot) / 90.0), 4))
+
+static func acroterion_passes(_rot: int, _dir: String) -> bool:
+	# Dry rule. Every heading passes. A dry north acroterion passes north,
+	# east, south, and west. Every other facing passes that same set. A dry
+	# lintel already passes every heading and stays shut under water. No
+	# molding owns this dry mask together with the flooded pair below.
+	return true
+
+static func acroterion_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the next clockwise heading pass. A flooded
+	# north acroterion passes north and east and stops south and west. One
+	# click faces it east and only east and south pass. A flooded listel and a
+	# flooded cymatium already pass north and east. A flooded reed passes
+	# every heading. This pair is not the triglyph pair and not the modillion
+	# pair. No single molding already owns both masks.
+	var facing := acroterion_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func antefix_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("antefix", rot) / 90.0), 4))
+
+static func antefix_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The two perpendicular headings pass. A dry north antefix passes
+	# east and west and stops north and south. One click faces it east and only
+	# north and south pass. A dry south antefix passes the same east and west.
+	# A dry transom, corona, larmier, and architrave already pass east and west
+	# while facing north. This is the next unowned pair after the acroterion
+	# pair. No molding owns east and west together with only west under water.
+	var facing := antefix_facing(rot)
+	return dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func antefix_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Only the counterclockwise heading passes. A flooded north
+	# antefix passes west and stops north, east, and south. One click faces it
+	# east and only north passes. A flooded drip already passes only west while
+	# facing north. A flooded listel passes north and east. This pair is not
+	# the acroterion pair, the triglyph pair, or the modillion pair.
+	var facing := antefix_facing(rot)
+	return dir == rotate_dir(facing, -1)
+
+static func metope_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("metope", rot) / 90.0), 4))
+
+static func metope_passes(rot: int, dir: String) -> bool:
+	# Dry rule. Only the facing passes. A dry north metope passes north and
+	# stops east, south, and west. One click faces it east and only east
+	# passes. A dry casement, cyma, impost, and gutta already pass only north.
+	# This is the next unowned pair after the antefix pair. No molding owns
+	# only north together with only south under water.
+	return dir == metope_facing(rot)
+
+static func metope_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Only the opposite passes. A flooded north metope passes
+	# south and stops north, east, and west. One click faces it east and only
+	# west passes. A flooded throat and a flooded rebate already pass only
+	# south. This pair is not the antefix pair, the acroterion pair, the
+	# triglyph pair, or the modillion pair.
+	var facing := metope_facing(rot)
+	return dir == rotate_dir(facing, 2)
+
+static func antepagment_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("antepagment", rot) / 90.0), 4))
+
+static func antepagment_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next clockwise heading pass. A dry north
+	# antepagment passes north and east and stops south and west. One click
+	# faces it east and only east and south pass. A dry astragal already passes
+	# north and east. This is the next unowned pair after the metope pair. No
+	# molding owns north and east together with north and west under water.
+	var facing := antepagment_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func antepagment_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the next counterclockwise heading pass. A
+	# flooded north antepagment passes north and west and stops east and south.
+	# One click faces it east and only east and north pass. A flooded necking
+	# and a flooded regula already pass north and west. This pair is not the
+	# metope pair, the antefix pair, the acroterion pair, the triglyph pair, or
+	# the modillion pair.
+	var facing := antepagment_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func diazoma_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("diazoma", rot) / 90.0), 4))
+
+static func diazoma_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next clockwise heading pass. A dry north
+	# diazoma passes north and east and stops south and west. One click faces
+	# it east and only east and south pass. A dry astragal already passes north
+	# and east. This is the next unowned pair after the antepagment pair. No
+	# molding owns north and east together with north, east, and south under water.
+	var facing := diazoma_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func diazoma_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the next counterclockwise one passes.
+	# A flooded north diazoma passes north, east, and south and stops west. One
+	# click faces it east and east, south, and west pass while north stops. A
+	# flooded reglet already passes north, east, and south. A dry soffit passes
+	# that same set and stays shut under water. This pair is not the
+	# antepagment pair, the metope pair, the antefix pair, the acroterion pair,
+	# the triglyph pair, or the modillion pair.
+	var facing := diazoma_facing(rot)
+	return dir != rotate_dir(facing, -1)
+
+static func sima_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("sima", rot) / 90.0), 4))
+
+static func sima_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next clockwise heading pass. A dry north
+	# sima passes north and east and stops south and west. One click faces it
+	# east and only east and south pass. A dry astragal, a dry antepagment, and
+	# a dry diazoma already pass north and east. This is the next unowned pair
+	# after the diazoma pair. No molding owns north and east together with
+	# north, south, and west under water.
+	var facing := sima_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func sima_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the next clockwise one passes. A
+	# flooded north sima passes north, south, and west and stops east. One
+	# click faces it east and north, east, and west pass while south stops. A
+	# flooded billet already passes north, south, and west. This pair is not
+	# the diazoma pair, the antepagment pair, the metope pair, the antefix
+	# pair, the acroterion pair, the triglyph pair, or the modillion pair.
+	var facing := sima_facing(rot)
+	return dir != rotate_dir(facing, 1)
+
+static func chamfer_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("chamfer", rot) / 90.0), 4))
+
+static func chamfer_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next clockwise heading pass. A dry north
+	# chamfer passes north and east and stops south and west. One click faces
+	# it east and only east and south pass. A dry astragal, a dry antepagment,
+	# a dry diazoma, and a dry sima already pass north and east. This is the
+	# next unowned pair after the sima pair. No molding owns north and east
+	# together with every heading under water.
+	var facing := chamfer_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func chamfer_flood_passes(_rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading passes. A flooded north chamfer passes
+	# north, east, south, and west. One click still passes every heading. A
+	# flooded reed already passes every heading and stays shut while dry.
+	# This pair is not the sima pair, the diazoma pair, the antepagment pair,
+	# the metope pair, the antefix pair, the acroterion pair, the triglyph
+	# pair, or the modillion pair.
+	return dir == "N" or dir == "E" or dir == "S" or dir == "W"
+
+static func girdle_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("girdle", rot) / 90.0), 4))
+
+static func girdle_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next clockwise heading pass. A dry north
+	# girdle passes north and east and stops south and west. One click faces
+	# it east and only east and south pass. A dry astragal, a dry antepagment,
+	# a dry diazoma, a dry sima, and a dry chamfer already pass north and east.
+	# This is the next unowned pair after the chamfer pair. No molding owns
+	# north and east together with east and south under water.
+	var facing := girdle_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func girdle_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The opposite and the next clockwise heading pass. A
+	# flooded north girdle passes east and south and stops north and west.
+	# One click faces it east and only south and west pass. A flooded staff
+	# already passes east and south. This pair is not the chamfer pair, the
+	# sima pair, the diazoma pair, the antepagment pair, the metope pair, the
+	# antefix pair, the acroterion pair, the triglyph pair, or the modillion
+	# pair.
+	var facing := girdle_facing(rot)
+	return dir == rotate_dir(facing, 2) or dir == rotate_dir(facing, 1)
+
+static func trochilus_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("trochilus", rot) / 90.0), 4))
+
+static func trochilus_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next clockwise heading pass. A dry north
+	# trochilus passes north and east and stops south and west. One click
+	# faces it east and only east and south pass. A dry astragal, a dry
+	# antepagment, a dry diazoma, a dry sima, a dry chamfer, and a dry girdle
+	# already pass north and east. This is the next unowned pair after the
+	# girdle pair. No molding owns north and east together with south and west
+	# under water.
+	var facing := trochilus_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func trochilus_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The opposite and the next counterclockwise heading pass.
+	# A flooded north trochilus passes south and west and stops north and east.
+	# One click faces it east and only north and west pass. A flooded thumb and
+	# a flooded apophyge already pass south and west. This pair is not the
+	# girdle pair, the chamfer pair, the sima pair, the diazoma pair, the
+	# antepagment pair, the metope pair, the antefix pair, the acroterion pair,
+	# the triglyph pair, or the modillion pair.
+	var facing := trochilus_facing(rot)
+	return dir == rotate_dir(facing, 2) or dir == rotate_dir(facing, -1)
+
+static func talon_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("talon", rot) / 90.0), 4))
+
+static func talon_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# north talon passes north and west and stops south and east. One click
+	# faces it east and only north and east pass. A dry scotia already passes
+	# north and west. This is the next unowned pair after the trochilus pair.
+	# No molding owns north and west together with only west under water.
+	var facing := talon_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func talon_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Only the next counterclockwise heading passes. A flooded
+	# north talon passes west and stops north, east, and south. One click
+	# faces it east and only north passes. A flooded drip, a flooded annulet,
+	# and a flooded antefix already pass only west. This pair is not the
+	# trochilus pair, the girdle pair, the chamfer pair, the sima pair, the
+	# diazoma pair, the antepagment pair, the metope pair, the antefix pair,
+	# the acroterion pair, the triglyph pair, or the modillion pair.
+	var facing := talon_facing(rot)
+	return dir == rotate_dir(facing, -1)
+
+static func bellcast_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("bellcast", rot) / 90.0), 4))
+
+static func bellcast_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# north bellcast passes north and west and stops south and east. One click
+	# faces it east and only north and east pass. A dry scotia already passes
+	# north and west. This is the next unowned pair after the talon pair. No
+	# molding owns north and west together with only east under water.
+	var facing := bellcast_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func bellcast_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Only the next clockwise heading passes. A flooded north
+	# bellcast passes east and stops north, south, and west. One click faces
+	# it east and only south passes. A flooded beak and a flooded echinus
+	# already pass only east. This pair is not the talon pair, the trochilus
+	# pair, the girdle pair, the chamfer pair, the sima pair, the diazoma pair,
+	# the antepagment pair, the metope pair, the antefix pair, the acroterion
+	# pair, the triglyph pair, or the modillion pair.
+	var facing := bellcast_facing(rot)
+	return dir == rotate_dir(facing, 1)
+
+static func bolection_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("bolection", rot) / 90.0), 4))
+
+static func bolection_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# north bolection passes north and west and stops south and east. One
+	# click faces it east and only north and east pass. A dry scotia, a dry
+	# talon, and a dry bellcast already pass north and west. This is the next
+	# unowned pair after the bellcast pair. No molding owns north and west
+	# together with only north under water.
+	var facing := bolection_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func bolection_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Only the facing passes. A flooded north bolection passes
+	# north and stops east, south, and west. One click faces it east and only
+	# east passes. A flooded hood, a flooded architrave, and a flooded abacus
+	# already pass only north. This pair is not the bellcast pair and not the
+	# talon pair.
+	var facing := bolection_facing(rot)
+	return dir == facing
+
+static func nosing_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("nosing", rot) / 90.0), 4))
+
+static func nosing_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# north nosing passes north and west and stops south and east. One click
+	# faces it east and only north and east pass. A dry scotia, a dry talon,
+	# a dry bellcast, and a dry bolection already pass north and west. This
+	# is the next unowned pair after the bolection pair. No molding owns
+	# north and west together with only south under water.
+	var facing := nosing_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func nosing_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Only the opposite heading passes. A flooded north nosing
+	# passes south and stops north, east, and west. One click faces it east
+	# and only west passes. A flooded throat, a flooded rebate, and a flooded
+	# metope already pass only south. This pair is not the bolection pair,
+	# the bellcast pair, or the talon pair.
+	var facing := nosing_facing(rot)
+	return dir == rotate_dir(facing, 2)
+
+static func embrasure_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("embrasure", rot) / 90.0), 4))
+
+static func embrasure_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# north embrasure passes north and west and stops south and east. One
+	# click faces it east and only north and east pass. A dry scotia, a dry
+	# talon, a dry bellcast, a dry bolection, and a dry nosing already pass
+	# north and west. This is the next unowned pair after the nosing pair.
+	# No molding owns north and west together with north and south under water.
+	var facing := embrasure_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func embrasure_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading pass. A flooded north
+	# embrasure passes north and south and stops east and west. One click
+	# faces it east and only east and west pass. A flooded larmier, a flooded
+	# taenia, a flooded dentil, and a flooded plinth already pass north and
+	# south. This pair is not the nosing pair, the bolection pair, the
+	# bellcast pair, or the talon pair.
+	var facing := embrasure_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func splay_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("splay", rot) / 90.0), 4))
+
+static func splay_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# north splay passes north and west and stops south and east. One click
+	# faces it east and only north and east pass. A dry scotia, a dry talon,
+	# a dry bellcast, a dry bolection, a dry nosing, and a dry embrasure
+	# already pass north and west. This is the next unowned pair after the
+	# embrasure pair. No molding owns north and west together with east and
+	# west under water.
+	var facing := splay_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func splay_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The next clockwise heading and the next counterclockwise
+	# heading pass. A flooded north splay passes east and west and stops
+	# north and south. One click faces it east and only north and south pass.
+	# A flooded cill, a flooded archivolt, and a flooded gutta already pass
+	# east and west. This pair is not the embrasure pair, the nosing pair,
+	# the bolection pair, the bellcast pair, or the talon pair.
+	var facing := splay_facing(rot)
+	return dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func reveal_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("reveal", rot) / 90.0), 4))
+
+static func reveal_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# north reveal passes north and west and stops south and east. One click
+	# faces it east and only north and east pass. A dry scotia, a dry talon,
+	# a dry bellcast, a dry bolection, a dry nosing, a dry embrasure, and a
+	# dry splay already pass north and west. This is the next unowned pair
+	# after the splay pair. No molding owns north and west together with
+	# north, east, and west under water.
+	var facing := reveal_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func reveal_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the opposite passes. A flooded north
+	# reveal passes north, east, and west and stops south. One click faces it
+	# east and passes north, east, and south and stops west. A flooded
+	# threshold, a flooded baguette, and a flooded modillion already pass
+	# north, east, and west. This pair is not the splay pair, the embrasure
+	# pair, the nosing pair, the bolection pair, the bellcast pair, or the
+	# talon pair.
+	var facing := reveal_facing(rot)
+	return dir != rotate_dir(facing, 2)
+
+static func arris_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("arris", rot) / 90.0), 4))
+
+static func arris_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# north arris passes north and west and stops south and east. One click
+	# faces it east and only north and east pass. A dry scotia, a dry talon,
+	# a dry bellcast, a dry bolection, a dry nosing, a dry embrasure, a dry
+	# splay, and a dry reveal already pass north and west. This is the next
+	# unowned pair after the reveal pair. No molding owns north and west
+	# together with east, south, and west under water.
+	var facing := arris_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func arris_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the facing passes. A flooded north
+	# arris passes east, south, and west and stops north. One click faces it
+	# east and passes north, south, and west and stops east. A flooded impost,
+	# a flooded roll, and a flooded mutule already pass east, south, and west.
+	# This pair is not the reveal pair, the splay pair, the embrasure pair,
+	# the nosing pair, the bolection pair, the bellcast pair, or the talon pair.
+	var facing := arris_facing(rot)
+	return dir != facing
+
+static func ingo_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("ingo", rot) / 90.0), 4))
+
+static func ingo_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# north ingo passes north and west and stops south and east. One click
+	# faces it east and only north and east pass. A dry scotia, a dry talon,
+	# a dry bellcast, a dry bolection, a dry nosing, a dry embrasure, a dry
+	# splay, a dry reveal, and a dry arris already pass north and west. This
+	# is the next unowned pair after the arris pair. No molding owns north
+	# and west together with north and east under water.
+	var facing := ingo_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func ingo_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the next clockwise heading pass. A flooded
+	# north ingo passes north and east and stops south and west. One click
+	# faces it east and only east and south pass. A flooded listel, a flooded
+	# cymatium, and a flooded acroterion already pass north and east. This
+	# pair is not the arris pair, the reveal pair, the splay pair, the
+	# embrasure pair, the nosing pair, the bolection pair, the bellcast pair,
+	# or the talon pair.
+	var facing := ingo_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func scontion_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("scontion", rot) / 90.0), 4))
+
+static func scontion_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# north scontion passes north and west and stops south and east. One click
+	# faces it east and only north and east pass. A dry scotia, a dry talon, a
+	# dry bellcast, a dry bolection, a dry nosing, a dry embrasure, a dry
+	# splay, a dry reveal, a dry arris, and a dry ingo already pass north and
+	# west. This is the next unowned pair after the ingo pair. No molding owns
+	# north and west together with north and west under water.
+	var facing := scontion_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func scontion_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the next counterclockwise heading pass. A
+	# flooded north scontion passes north and west and stops south and east.
+	# One click faces it east and only north and east pass. A flooded necking,
+	# a flooded regula, and a flooded antepagment already pass north and west.
+	# This pair is not the ingo pair, the arris pair, the reveal pair, the
+	# splay pair, the embrasure pair, the nosing pair, the bolection pair, the
+	# bellcast pair, or the talon pair.
+	var facing := scontion_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func scoinson_facing(rot: int) -> String:
+	# 0 north, 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("scoinson", rot) / 90.0), 4))
+
+static func scoinson_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# north scoinson passes north and west and stops south and east. One click
+	# faces it east and only north and east pass. A dry scotia, a dry talon, a
+	# dry bellcast, a dry bolection, a dry nosing, a dry embrasure, a dry
+	# splay, a dry reveal, a dry arris, a dry ingo, and a dry scontion already
+	# pass north and west. This is the next unowned pair after the scontion
+	# pair. No molding owns north and west together with north, east, and
+	# south under water.
+	var facing := scoinson_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func scoinson_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the next counterclockwise one passes.
+	# A flooded north scoinson passes north, east, and south and stops west.
+	# One click faces it east and east, south, and west pass while north
+	# stops. A flooded reglet and a flooded diazoma already pass north, east,
+	# and south. This pair is not the scontion pair, the ingo pair, the arris
+	# pair, the reveal pair, the splay pair, the embrasure pair, the nosing
+	# pair, the bolection pair, the bellcast pair, or the talon pair.
+	var facing := scoinson_facing(rot)
+	return dir != rotate_dir(facing, -1)
+
+static func lining_facing(rot: int) -> String:
+	# Rot zero faces west. 90 north, 180 east, 270 south.
+	return rotate_dir("W", posmod(int(norm_rot("lining", rot) / 90.0), 4))
+
+static func lining_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# west lining passes west and south and stops north and east. One click
+	# faces it north and only north and west pass. A dry ogee and a dry dentil
+	# already pass west and south. This is the scoinson rule with the facing
+	# turned from north to west.
+	var facing := lining_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func lining_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the next counterclockwise one passes.
+	# A flooded west lining passes west, north, and east and stops south. One
+	# click faces it north and north, east, and south pass while west stops.
+	# A flooded threshold, a flooded baguette, a flooded modillion, and a
+	# flooded reveal already pass west, north, and east. A flooded reglet
+	# facing west and a flooded diazoma facing west pass this same set.
+	var facing := lining_facing(rot)
+	return dir != rotate_dir(facing, -1)
+
+static func backband_facing(rot: int) -> String:
+	# Rot zero faces south. 90 west, 180 north, 270 east.
+	return rotate_dir("S", posmod(int(norm_rot("backband", rot) / 90.0), 4))
+
+static func backband_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# south backband passes south and east and stops north and west. One click
+	# faces it west and only west and south pass. A dry torus, a dry cymatium,
+	# a dry regula, a dry apophyge, a dry plinth, and a dry mutule already
+	# pass south and east. This is the lining rule with the facing turned
+	# from west to south.
+	var facing := backband_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func backband_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the next counterclockwise one passes.
+	# A flooded south backband passes north, south, and west and stops east.
+	# One click faces it west and west, north, and east pass while south stops.
+	# A flooded billet and a flooded sima already pass north, south, and west.
+	# A south-facing lining and a south-facing scoinson pass this same set.
+	var facing := backband_facing(rot)
+	return dir != rotate_dir(facing, -1)
+
+static func nogging_facing(rot: int) -> String:
+	# Rot zero faces east. 90 south, 180 west, 270 north.
+	return rotate_dir("E", posmod(int(norm_rot("nogging", rot) / 90.0), 4))
+
+static func nogging_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next counterclockwise heading pass. A dry
+	# east nogging passes east and north and stops south and west. One click
+	# faces it south and only south and east pass. A dry astragal, a dry
+	# antepagment, a dry diazoma, a dry sima, a dry chamfer, a dry girdle, and
+	# a dry trochilus already pass east and north. This is the backband rule
+	# with the facing turned from south to east.
+	var facing := nogging_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, -1)
+
+static func nogging_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the next counterclockwise one passes.
+	# A flooded east nogging passes east, south, and west and stops north. One
+	# click faces it south and north, south, and west pass while east stops.
+	# A flooded impost, a flooded roll, a flooded arris, and a flooded mutule
+	# already pass east, south, and west. An east-facing backband passes this
+	# same set.
+	var facing := nogging_facing(rot)
+	return dir != rotate_dir(facing, -1)
+
+static func chambranle_facing(rot: int) -> String:
+	# Rot zero faces north. 90 east, 180 south, 270 west.
+	return rotate_dir("N", posmod(int(norm_rot("chambranle", rot) / 90.0), 4))
+
+static func chambranle_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next clockwise heading pass. A dry north
+	# chambranle passes north and east and stops south and west. One click
+	# faces it east and only east and south pass. A dry nogging already passes
+	# north and east. A north-facing sima passes this same dry set.
+	var facing := chambranle_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func chambranle_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the next clockwise one passes. A
+	# flooded north chambranle passes north, south, and west and stops east.
+	# One click faces it east and north, east, and west pass while south stops.
+	# A flooded nogging stops north, so it misses this mask. A north-facing
+	# sima, a flooded billet, and a flooded backband pass this same set.
+	var facing := chambranle_facing(rot)
+	return dir != rotate_dir(facing, 1)
+
+static func dwang_facing(rot: int) -> String:
+	# Rot zero faces west. 90 north, 180 east, 270 south.
+	return rotate_dir("W", posmod(int(norm_rot("dwang", rot) / 90.0), 4))
+
+static func dwang_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next clockwise heading pass. A dry west
+	# dwang passes west and north and stops south and east. One click faces
+	# it north and only north and east pass. A dry scotia, a dry talon, a dry
+	# bellcast, a dry bolection, a dry nosing, a dry embrasure, a dry splay,
+	# a dry reveal, a dry ingo, a dry scontion, and a dry scoinson already
+	# pass west and north. This is the chambranle rule with the facing turned
+	# from north to west.
+	var facing := dwang_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func dwang_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the next clockwise one passes. A
+	# flooded west dwang passes west, east, and south and stops north. One
+	# click faces it north and north, south, and west pass while east stops.
+	# A flooded impost, a flooded roll, a flooded mutule, and a flooded
+	# nogging already pass west, east, and south. A west-facing chambranle
+	# passes this same set.
+	var facing := dwang_facing(rot)
+	return dir != rotate_dir(facing, 1)
+
+static func cripple_facing(rot: int) -> String:
+	# Rot zero faces south. 90 west, 180 north, 270 east.
+	return rotate_dir("S", posmod(int(norm_rot("cripple", rot) / 90.0), 4))
+
+static func cripple_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next clockwise heading pass. A dry south
+	# cripple passes south and west and stops north and east. One click faces
+	# it west and only west and north pass. A dry dentil, a dry ogee, and a
+	# west-facing lining already pass south and west. This is the dwang rule
+	# with the facing turned from west to south.
+	var facing := cripple_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func cripple_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the next clockwise one passes. A
+	# flooded south cripple passes south, east, and north and stops west. One
+	# click faces it west and west, east, and south pass while north stops.
+	# A north-facing diazoma, a north-facing reglet, and a north-facing
+	# scoinson already pass south, east, and north. A south-facing dwang
+	# passes this same set.
+	var facing := cripple_facing(rot)
+	return dir != rotate_dir(facing, 1)
+
+static func ashlar_facing(rot: int) -> String:
+	# Rot zero faces east. 90 south, 180 west, 270 north.
+	return rotate_dir("E", posmod(int(norm_rot("ashlar", rot) / 90.0), 4))
+
+static func ashlar_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the next clockwise heading pass. A dry east
+	# ashlar passes east and south and stops north and west. One click faces
+	# it south and only south and west pass. A dry torus, a dry apophyge, a
+	# dry cymatium, a dry mutule, a dry plinth, a dry regula, and a
+	# south-facing backband already pass east and south. This is the cripple
+	# rule with the facing turned from south to east.
+	var facing := ashlar_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1)
+
+static func ashlar_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the next clockwise one passes. A
+	# flooded east ashlar passes east, north, and west and stops south. One
+	# click faces it south and south, east, and north pass while west stops.
+	# A north-facing baguette, a north-facing modillion, a north-facing
+	# reveal, a north-facing threshold, and a west-facing lining already pass
+	# east, north, and west. An east-facing cripple passes this same set.
+	var facing := ashlar_facing(rot)
+	return dir != rotate_dir(facing, 1)
+
+
+static func quoin_facing(rot: int) -> String:
+	# Rot zero faces north. 90 east, 180 south, 270 west. Opposite facings
+	# share the dry set.
+	return rotate_dir("N", posmod(int(norm_rot("quoin", rot) / 90.0), 4))
+
+static func quoin_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the opposite heading. A dry north quoin passes
+	# north and south and stops east and west. One click faces it east and
+	# only east and west pass. A north cill, a north jamb, and a north
+	# triglyph already pass north and south.
+	var facing := quoin_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func quoin_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the opposite. A flooded north quoin
+	# passes north, east, and west and stops south. One click faces it east
+	# and north, east, and south pass while west stops. An east ashlar, a
+	# north baguette, a north threshold, a north modillion, a north reveal,
+	# and a west lining already pass north, east, and west.
+	var facing := quoin_facing(rot)
+	return dir != rotate_dir(facing, 2)
+
+
+static func perpend_facing(rot: int) -> String:
+	# Rot zero faces west. 90 north, 180 east, 270 south. Opposite facings
+	# share the dry set.
+	return rotate_dir("W", posmod(int(norm_rot("perpend", rot) / 90.0), 4))
+
+static func perpend_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the opposite heading. A dry west perpend passes
+	# west and east and stops north and south. One click faces it north and
+	# only north and south pass.
+	var facing := perpend_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func perpend_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the opposite. A flooded west perpend
+	# passes west, north, and south and stops east. One click faces it north
+	# and north, east, and west pass while south stops.
+	var facing := perpend_facing(rot)
+	return dir != rotate_dir(facing, 2)
+
+
+static func closer_facing(rot: int) -> String:
+	# Rot zero faces south. 90 west, 180 north, 270 east. Opposite facings
+	# share the dry set.
+	return rotate_dir("S", posmod(int(norm_rot("closer", rot) / 90.0), 4))
+
+static func closer_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the opposite heading. A dry south closer passes
+	# south and north and stops east and west. One click faces it west and
+	# only east and west pass.
+	var facing := closer_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func closer_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the opposite. A flooded south closer
+	# passes south, east, and west and stops north. One click faces it west
+	# and west, north, and south pass while east stops.
+	var facing := closer_facing(rot)
+	return dir != rotate_dir(facing, 2)
+
+
+static func voussoir_facing(rot: int) -> String:
+	# Rot zero faces east. 90 south, 180 west, 270 north. Opposite facings
+	# share the dry set.
+	return rotate_dir("E", posmod(int(norm_rot("voussoir", rot) / 90.0), 4))
+
+static func voussoir_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and the opposite heading. A dry east voussoir passes
+	# east and west and stops north and south. One click faces it south and
+	# only north and south pass.
+	var facing := voussoir_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func voussoir_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. Every heading except the opposite. A flooded east voussoir
+	# passes east, north, and south and stops west. One click faces it south
+	# and south, east, and west pass while north stops.
+	var facing := voussoir_facing(rot)
+	return dir != rotate_dir(facing, 2)
+
+static func kneeler_facing(rot: int) -> String:
+	# Rot zero faces north. 90 east, 180 south, 270 west. A half turn stops
+	# a different heading.
+	return rotate_dir("N", posmod(int(norm_rot("kneeler", rot) / 90.0), 4))
+
+static func kneeler_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry north kneeler passes
+	# north, east, and west and stops south. One click faces it east and
+	# north, east, and south pass.
+	var facing := kneeler_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func kneeler_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded north
+	# kneeler passes north and south and stops east and west. One click
+	# faces it east and east and west pass while north and south stop.
+	var facing := kneeler_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func skewback_facing(rot: int) -> String:
+	# Rot zero faces west. 90 north, 180 east, 270 south. A half turn stops
+	# a different heading.
+	return rotate_dir("W", posmod(int(norm_rot("skewback", rot) / 90.0), 4))
+
+static func skewback_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry west skewback passes
+	# west, north, and south and stops east. One click faces it north and
+	# north, east, and west pass.
+	var facing := skewback_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func skewback_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded west
+	# skewback passes west and east and stops north and south. One click
+	# faces it north and north and south pass while east and west stop.
+	var facing := skewback_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func springer_facing(rot: int) -> String:
+	# Rot zero faces south. 90 west, 180 north, 270 east. A half turn stops
+	# a different heading.
+	return rotate_dir("S", posmod(int(norm_rot("springer", rot) / 90.0), 4))
+
+static func springer_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry south springer passes
+	# south, east, and west and stops north. One click faces it west and
+	# north, south, and west pass.
+	var facing := springer_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func springer_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded south
+	# springer passes south and north and stops east and west. One click
+	# faces it west and west and east pass while north and south stop.
+	var facing := springer_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func intrados_facing(rot: int) -> String:
+	# Rot zero faces east. 90 south, 180 west, 270 north. A half turn stops
+	# a different heading.
+	return rotate_dir("E", posmod(int(norm_rot("intrados", rot) / 90.0), 4))
+
+static func intrados_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry east intrados passes
+	# east, north, and south and stops west. One click faces it south and
+	# east, south, and west pass.
+	var facing := intrados_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func intrados_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded east
+	# intrados passes east and west and stops north and south. One click
+	# faces it south and south and north pass while east and west stop.
+	var facing := intrados_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func extrados_facing(rot: int) -> String:
+	# Rot zero faces north. 90 east, 180 south, 270 west. A half turn stops
+	# a different heading.
+	return rotate_dir("N", posmod(int(norm_rot("extrados", rot) / 90.0), 4))
+
+static func extrados_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry north extrados passes
+	# north, east, and west and stops south. One click faces it east and
+	# north, east, and south pass.
+	var facing := extrados_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func extrados_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded north
+	# extrados passes north and south and stops east and west. One click
+	# faces it east and east and west pass while north and south stop.
+	var facing := extrados_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func corbel_facing(rot: int) -> String:
+	# Rot zero faces east. 90 south, 180 west, 270 north. A half turn stops
+	# a different heading.
+	return rotate_dir("E", posmod(int(norm_rot("corbel", rot) / 90.0), 4))
+
+static func corbel_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry east corbel passes
+	# east, north, and south and stops west. One click faces it south and
+	# east, south, and west pass.
+	var facing := corbel_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func corbel_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded east
+	# corbel passes east and west and stops north and south. One click
+	# faces it south and south and north pass while east and west stop.
+	var facing := corbel_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func cordon_facing(rot: int) -> String:
+	# Rot zero faces south. 90 west, 180 north, 270 east. A half turn stops
+	# a different heading.
+	return rotate_dir("S", posmod(int(norm_rot("cordon", rot) / 90.0), 4))
+
+static func cordon_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry south cordon passes
+	# south, east, and west and stops north. One click faces it west and
+	# west, north, and south pass.
+	var facing := cordon_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func cordon_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded south
+	# cordon passes south and north and stops east and west. One click
+	# faces it west and west and east pass while north and south stop.
+	var facing := cordon_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func respond_facing(rot: int) -> String:
+	# Rot zero faces west. 90 north, 180 east, 270 south. A half turn stops
+	# a different heading.
+	return rotate_dir("W", posmod(int(norm_rot("respond", rot) / 90.0), 4))
+
+static func respond_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry west respond passes
+	# west, north, and south and stops east. One click faces it north and
+	# north, east, and west pass.
+	var facing := respond_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func respond_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded west
+	# respond passes west and east and stops north and south. One click
+	# faces it north and north and south pass while east and west stop.
+	var facing := respond_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func tympanum_facing(rot: int) -> String:
+	# Rot zero faces north. 90 east, 180 south, 270 west. A half turn stops
+	# a different heading.
+	return rotate_dir("N", posmod(int(norm_rot("tympanum", rot) / 90.0), 4))
+
+static func tympanum_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry north tympanum passes
+	# north, east, and west and stops south. One click faces it east and
+	# east, north, and south pass.
+	var facing := tympanum_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func tympanum_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded north
+	# tympanum passes north and south and stops east and west. One click
+	# faces it east and east and west pass while north and south stop.
+	var facing := tympanum_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func spandrel_facing(rot: int) -> String:
+	# Rot zero faces east. 90 south, 180 west, 270 north. A half turn stops
+	# a different heading.
+	return rotate_dir("E", posmod(int(norm_rot("spandrel", rot) / 90.0), 4))
+
+static func spandrel_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry east spandrel passes
+	# east, north, and south and stops west. One click faces it south and
+	# south, east, and west pass.
+	var facing := spandrel_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func spandrel_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded east
+	# spandrel passes east and west and stops north and south. One click
+	# faces it south and south and north pass while east and west stop.
+	var facing := spandrel_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func dosseret_facing(rot: int) -> String:
+	# Rot zero faces south. 90 west, 180 north, 270 east. A half turn stops
+	# a different heading.
+	return rotate_dir("S", posmod(int(norm_rot("dosseret", rot) / 90.0), 4))
+
+static func dosseret_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry south dosseret passes
+	# south, east, and west and stops north. One click faces it west and
+	# west, north, and south pass.
+	var facing := dosseret_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func dosseret_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded south
+	# dosseret passes south and north and stops east and west. One click
+	# faces it west and west and east pass while north and south stop.
+	var facing := dosseret_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
+static func keystone_facing(rot: int) -> String:
+	# Rot zero faces west. 90 north, 180 east, 270 south. A half turn stops
+	# a different heading.
+	return rotate_dir("W", posmod(int(norm_rot("keystone", rot) / 90.0), 4))
+
+static func keystone_passes(rot: int, dir: String) -> bool:
+	# Dry rule. The facing and both neighbors. A dry west keystone passes
+	# west, north, and south and stops east. One click faces it north and
+	# north, east, and west pass.
+	var facing := keystone_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 1) or dir == rotate_dir(facing, -1)
+
+static func keystone_flood_passes(rot: int, dir: String) -> bool:
+	# Flooded rule. The facing and the opposite heading. A flooded west
+	# keystone passes west and east and stops north and south. One click
+	# faces it north and north and south pass while east and west stop.
+	var facing := keystone_facing(rot)
+	return dir == facing or dir == rotate_dir(facing, 2)
+
 static func sluice_facing(rot: int) -> String:
 	# 0 north, 90 east, 180 south, 270 west. The exit follows this facing.
 	return rotate_dir("N", posmod(int(rot / 90.0), 4))
@@ -1539,7 +2814,7 @@ static func _cast(
 		if flooded and not _flood_carries(occupants, cell):
 			# A flooded drip is not a full carrier. Only the dry-stopped
 			# direction enters. The other three stop at the waterline.
-			if not _flooded_drip_passes(occupants, cell, dir) and not _flooded_beak_passes(occupants, cell, dir) and not _flooded_hood_passes(occupants, cell, dir) and not _flooded_throat_passes(occupants, cell, dir) and not _flooded_larmier_passes(occupants, cell, dir) and not _flooded_cill_passes(occupants, cell, dir) and not _flooded_threshold_passes(occupants, cell, dir) and not _flooded_impost_passes(occupants, cell, dir) and not _flooded_architrave_passes(occupants, cell, dir) and not _flooded_archivolt_passes(occupants, cell, dir) and not _flooded_abacus_passes(occupants, cell, dir) and not _flooded_rebate_passes(occupants, cell, dir) and not _flooded_echinus_passes(occupants, cell, dir) and not _flooded_annulet_passes(occupants, cell, dir) and not _flooded_listel_passes(occupants, cell, dir) and not _flooded_necking_passes(occupants, cell, dir) and not _flooded_taenia_passes(occupants, cell, dir) and not _flooded_baguette_passes(occupants, cell, dir) and not _flooded_reglet_passes(occupants, cell, dir) and not _flooded_billet_passes(occupants, cell, dir) and not _flooded_reed_passes(occupants, cell, dir) and not _flooded_staff_passes(occupants, cell, dir) and not _flooded_thumb_passes(occupants, cell, dir) and not _flooded_roll_passes(occupants, cell, dir) and not _flooded_gutta_passes(occupants, cell, dir) and not _flooded_dentil_passes(occupants, cell, dir) and not _flooded_cymatium_passes(occupants, cell, dir) and not _flooded_regula_passes(occupants, cell, dir):
+			if not _flooded_drip_passes(occupants, cell, dir) and not _flooded_beak_passes(occupants, cell, dir) and not _flooded_hood_passes(occupants, cell, dir) and not _flooded_throat_passes(occupants, cell, dir) and not _flooded_larmier_passes(occupants, cell, dir) and not _flooded_cill_passes(occupants, cell, dir) and not _flooded_threshold_passes(occupants, cell, dir) and not _flooded_impost_passes(occupants, cell, dir) and not _flooded_architrave_passes(occupants, cell, dir) and not _flooded_archivolt_passes(occupants, cell, dir) and not _flooded_abacus_passes(occupants, cell, dir) and not _flooded_rebate_passes(occupants, cell, dir) and not _flooded_echinus_passes(occupants, cell, dir) and not _flooded_annulet_passes(occupants, cell, dir) and not _flooded_listel_passes(occupants, cell, dir) and not _flooded_necking_passes(occupants, cell, dir) and not _flooded_taenia_passes(occupants, cell, dir) and not _flooded_baguette_passes(occupants, cell, dir) and not _flooded_reglet_passes(occupants, cell, dir) and not _flooded_billet_passes(occupants, cell, dir) and not _flooded_reed_passes(occupants, cell, dir) and not _flooded_staff_passes(occupants, cell, dir) and not _flooded_thumb_passes(occupants, cell, dir) and not _flooded_roll_passes(occupants, cell, dir) and not _flooded_gutta_passes(occupants, cell, dir) and not _flooded_dentil_passes(occupants, cell, dir) and not _flooded_cymatium_passes(occupants, cell, dir) and not _flooded_regula_passes(occupants, cell, dir) and not _flooded_apophyge_passes(occupants, cell, dir) and not _flooded_plinth_passes(occupants, cell, dir) and not _flooded_mutule_passes(occupants, cell, dir) and not _flooded_modillion_passes(occupants, cell, dir) and not _flooded_triglyph_passes(occupants, cell, dir) and not _flooded_acroterion_passes(occupants, cell, dir) and not _flooded_antefix_passes(occupants, cell, dir) and not _flooded_metope_passes(occupants, cell, dir) and not _flooded_antepagment_passes(occupants, cell, dir) and not _flooded_diazoma_passes(occupants, cell, dir) and not _flooded_sima_passes(occupants, cell, dir) and not _flooded_chamfer_passes(occupants, cell, dir) and not _flooded_girdle_passes(occupants, cell, dir) and not _flooded_trochilus_passes(occupants, cell, dir) and not _flooded_talon_passes(occupants, cell, dir) and not _flooded_bellcast_passes(occupants, cell, dir) and not _flooded_bolection_passes(occupants, cell, dir) and not _flooded_nosing_passes(occupants, cell, dir) and not _flooded_embrasure_passes(occupants, cell, dir) and not _flooded_splay_passes(occupants, cell, dir) and not _flooded_reveal_passes(occupants, cell, dir) and not _flooded_arris_passes(occupants, cell, dir) and not _flooded_ingo_passes(occupants, cell, dir) and not _flooded_scontion_passes(occupants, cell, dir) and not _flooded_scoinson_passes(occupants, cell, dir) and not _flooded_lining_passes(occupants, cell, dir) and not _flooded_backband_passes(occupants, cell, dir) and not _flooded_nogging_passes(occupants, cell, dir) and not _flooded_chambranle_passes(occupants, cell, dir) and not _flooded_dwang_passes(occupants, cell, dir) and not _flooded_cripple_passes(occupants, cell, dir) and not _flooded_ashlar_passes(occupants, cell, dir) and not _flooded_quoin_passes(occupants, cell, dir) and not _flooded_perpend_passes(occupants, cell, dir) and not _flooded_closer_passes(occupants, cell, dir) and not _flooded_voussoir_passes(occupants, cell, dir) and not _flooded_kneeler_passes(occupants, cell, dir) and not _flooded_skewback_passes(occupants, cell, dir) and not _flooded_springer_passes(occupants, cell, dir) and not _flooded_intrados_passes(occupants, cell, dir) and not _flooded_extrados_passes(occupants, cell, dir) and not _flooded_keystone_passes(occupants, cell, dir) and not _flooded_dosseret_passes(occupants, cell, dir) and not _flooded_spandrel_passes(occupants, cell, dir) and not _flooded_tympanum_passes(occupants, cell, dir) and not _flooded_respond_passes(occupants, cell, dir) and not _flooded_cordon_passes(occupants, cell, dir) and not _flooded_corbel_passes(occupants, cell, dir):
 				segments.append(_boundary_seg(prev, cell, color))
 				return
 		# A dry mullion passes north and south. East and west stop on the edge
@@ -1804,6 +3079,290 @@ static func _cast(
 		# regula already passed the waterline gate, and the facing and the
 		# counterclockwise heading are here.
 		if not flooded and _dry_regula_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry apophyge stops the facing and the counterclockwise heading. A flooded
+		# apophyge already passed the waterline gate, and the opposite and the
+		# counterclockwise heading are here.
+		if not flooded and _dry_apophyge_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry plinth stops the facing and the counterclockwise heading. A flooded
+		# plinth already passed the waterline gate, and the facing and the
+		# opposite are here.
+		if not flooded and _dry_plinth_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry mutule stops the facing and the counterclockwise heading. A flooded
+		# mutule already passed the waterline gate, and every heading except the
+		# facing is here.
+		if not flooded and _dry_mutule_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry modillion stops the facing. A flooded modillion already passed
+		# the waterline gate, and every heading except the opposite is here.
+		if not flooded and _dry_modillion_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry triglyph stops the two perpendicular headings. A flooded
+		# triglyph already passed the waterline gate, and every heading is here.
+		if not flooded and _dry_triglyph_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry acroterion passes every heading, so this stop never fires.
+		# A flooded acroterion already passed the waterline gate when the
+		# facing or the next clockwise heading is open.
+		if not flooded and _dry_acroterion_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry antefix stops the facing and the opposite. A flooded antefix
+		# already passed the waterline gate when the counterclockwise heading
+		# is open.
+		if not flooded and _dry_antefix_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry metope stops every heading except its facing. A flooded metope
+		# already passed the waterline gate when the opposite is open.
+		if not flooded and _dry_metope_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry antepagment stops the opposite and the counterclockwise heading.
+		# A flooded antepagment already passed the waterline gate when the
+		# facing or the counterclockwise heading is open.
+		if not flooded and _dry_antepagment_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry diazoma stops the opposite and the counterclockwise heading.
+		# A flooded diazoma already passed the waterline gate unless the
+		# counterclockwise heading is the one being traced.
+		if not flooded and _dry_diazoma_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry sima stops the opposite and the counterclockwise heading.
+		# A flooded sima already passed the waterline gate unless the clockwise
+		# heading is the one being traced.
+		if not flooded and _dry_sima_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry chamfer stops the opposite and the counterclockwise heading.
+		# A flooded chamfer already passed the waterline gate on every heading.
+		if not flooded and _dry_chamfer_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry girdle stops the opposite and the counterclockwise heading.
+		# A flooded girdle already passed the waterline gate when the opposite
+		# or the clockwise heading is the one being traced.
+		if not flooded and _dry_girdle_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry trochilus stops the opposite and the counterclockwise heading.
+		# A flooded trochilus already passed the waterline gate when the
+		# opposite or the counterclockwise heading is the one being traced.
+		if not flooded and _dry_trochilus_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry talon stops the opposite and the clockwise heading. A flooded
+		# talon already passed the waterline gate when the counterclockwise
+		# heading is the one being traced.
+		if not flooded and _dry_talon_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry bellcast stops the opposite and the clockwise heading. A
+		# flooded bellcast already passed the waterline gate when the clockwise
+		# heading is the one being traced.
+		if not flooded and _dry_bellcast_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry bolection stops the opposite and the clockwise heading. A
+		# flooded bolection already passed the waterline gate when the facing
+		# is the one being traced.
+		if not flooded and _dry_bolection_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry nosing stops the opposite and the clockwise heading. A flooded
+		# nosing already passed the waterline gate when the opposite heading
+		# is the one being traced.
+		if not flooded and _dry_nosing_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry embrasure stops the opposite and the clockwise heading. A
+		# flooded embrasure already passed the waterline gate when the facing
+		# or the opposite heading is the one being traced.
+		if not flooded and _dry_embrasure_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry splay stops the opposite and the clockwise heading. A flooded
+		# splay already passed the waterline gate when a perpendicular heading
+		# is the one being traced.
+		if not flooded and _dry_splay_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry reveal stops the opposite and the clockwise heading. A flooded
+		# reveal already passed the waterline gate when any heading except the
+		# opposite is the one being traced.
+		if not flooded and _dry_reveal_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry arris stops the opposite and the clockwise heading. A flooded
+		# arris already passed the waterline gate when any heading except the
+		# facing is the one being traced.
+		if not flooded and _dry_arris_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry ingo stops the opposite and the clockwise heading. A flooded
+		# ingo already passed the waterline gate when the facing or the next
+		# clockwise heading is the one being traced.
+		if not flooded and _dry_ingo_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry scontion stops the opposite and the clockwise heading. A
+		# flooded scontion already passed the waterline gate when the facing
+		# or the next counterclockwise heading is the one being traced.
+		if not flooded and _dry_scontion_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry scoinson stops the opposite and the clockwise heading. A
+		# flooded scoinson already passed the waterline gate when any heading
+		# except the next counterclockwise one is the one being traced.
+		if not flooded and _dry_scoinson_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry lining stops the opposite and the clockwise heading. A flooded
+		# lining already passed the waterline gate when any heading except the
+		# next counterclockwise one is the one being traced.
+		if not flooded and _dry_lining_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry backband stops the opposite and the clockwise heading. A
+		# flooded backband already passed the waterline gate when any heading
+		# except the next counterclockwise one is the one being traced.
+		if not flooded and _dry_backband_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry nogging stops the opposite and the clockwise heading. A flooded
+		# nogging already passed the waterline gate when any heading except the
+		# next counterclockwise one is the one being traced.
+		if not flooded and _dry_nogging_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry chambranle stops the opposite and the counterclockwise heading.
+		# A flooded chambranle already passed the waterline gate when any
+		# heading except the next clockwise one is the one being traced.
+		if not flooded and _dry_chambranle_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry dwang stops the opposite and the counterclockwise heading. A
+		# flooded dwang already passed the waterline gate when any heading
+		# except the next clockwise one is the one being traced.
+		if not flooded and _dry_dwang_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry cripple stops the opposite and the counterclockwise heading. A
+		# flooded cripple already passed the waterline gate when any heading
+		# except the next clockwise one is the one being traced.
+		if not flooded and _dry_cripple_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry ashlar stops the opposite and the counterclockwise heading. A
+		# flooded ashlar already passed the waterline gate when any heading
+		# except the next clockwise one is the one being traced.
+		if not flooded and _dry_ashlar_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry quoin stops the two perpendicular headings. A flooded quoin
+		# already passed the waterline gate when any heading except the
+		# opposite is the one being traced.
+		if not flooded and _dry_quoin_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry perpend stops the two perpendicular headings. A flooded perpend
+		# already passed the waterline gate when any heading except the
+		# opposite is the one being traced.
+		if not flooded and _dry_perpend_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry closer stops the two perpendicular headings. A flooded closer
+		# already passed the waterline gate when any heading except the
+		# opposite is the one being traced.
+		if not flooded and _dry_closer_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry voussoir stops the two perpendicular headings. A flooded voussoir
+		# already passed the waterline gate when any heading except the
+		# opposite is the one being traced.
+		if not flooded and _dry_voussoir_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry kneeler stops the opposite heading. A flooded kneeler already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_kneeler_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry skewback stops the opposite heading. A flooded skewback already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_skewback_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry springer stops the opposite heading. A flooded springer already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_springer_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry intrados stops the opposite heading. A flooded intrados already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_intrados_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry extrados stops the opposite heading. A flooded extrados already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_extrados_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry keystone stops the opposite heading. A flooded keystone already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_keystone_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry dosseret stops the opposite heading. A flooded dosseret already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_dosseret_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry spandrel stops the opposite heading. A flooded spandrel already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_spandrel_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry corbel stops the opposite heading. A flooded corbel already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_corbel_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry cordon stops the opposite heading. A flooded cordon already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_cordon_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry respond stops the opposite heading. A flooded respond already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_respond_blocks(occupants, cell, dir):
+			segments.append(_boundary_seg(prev, cell, color))
+			return
+		# A dry tympanum stops the opposite heading. A flooded tympanum already
+		# passed the waterline gate when the facing or the opposite heading is
+		# the one being traced.
+		if not flooded and _dry_tympanum_blocks(occupants, cell, dir):
 			segments.append(_boundary_seg(prev, cell, color))
 			return
 		segments.append(_center_seg(prev, cell, color))
@@ -2258,6 +3817,379 @@ static func _cast(
 			prev = cell
 			cell = cell + VEC[dir]
 			continue
+		if kind == "apophyge":
+			# Dry, the opposite and the clockwise heading pass straight.
+			# Flooded, the opposite and the counterclockwise heading pass straight.
+			# Same direction, same color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "plinth":
+			# Dry, the opposite and the clockwise heading pass straight.
+			# Flooded, the facing and the opposite pass straight. Same direction,
+			# same color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "mutule":
+			# Dry, the opposite and the clockwise heading pass straight.
+			# Flooded, every heading except the facing passes straight. Same
+			# direction, same color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "modillion":
+			# Dry, every heading except the facing passes straight.
+			# Flooded, every heading except the opposite passes straight. Same
+			# direction, same color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "triglyph":
+			# Dry, the facing and the opposite pass straight.
+			# Flooded, every heading passes straight. Same direction, same
+			# color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "acroterion":
+			# Dry, every heading passes straight. Flooded, the facing and the
+			# next clockwise heading pass straight. Same direction, same color,
+			# no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "antefix":
+			# Dry, the two perpendicular headings pass straight. Flooded, only
+			# the counterclockwise heading passes straight. Same direction,
+			# same color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "metope":
+			# Dry, only the facing passes straight. Flooded, only the opposite
+			# passes straight. Same direction, same color, no bounce, no turn,
+			# no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "antepagment":
+			# Dry, the facing and the next clockwise heading pass straight.
+			# Flooded, the facing and the next counterclockwise heading pass
+			# straight. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "diazoma":
+			# Dry, the facing and the next clockwise heading pass straight.
+			# Flooded, every heading except the next counterclockwise one
+			# passes straight. Same direction, same color, no bounce, no turn,
+			# no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "sima":
+			# Dry, the facing and the next clockwise heading pass straight.
+			# Flooded, every heading except the next clockwise one passes
+			# straight. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "chamfer":
+			# Dry, the facing and the next clockwise heading pass straight.
+			# Flooded, every heading passes straight. Same direction, same
+			# color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "girdle":
+			# Dry, the facing and the next clockwise heading pass straight.
+			# Flooded, the opposite and the next clockwise heading pass
+			# straight. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "trochilus":
+			# Dry, the facing and the next clockwise heading pass straight.
+			# Flooded, the opposite and the next counterclockwise heading pass
+			# straight. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "talon":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, only the next counterclockwise heading passes
+			# straight. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "bellcast":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, only the next clockwise heading passes
+			# straight. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "bolection":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, only the facing passes straight. Same
+			# direction, same color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "nosing":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, only the opposite heading passes straight.
+			# Same direction, same color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "embrasure":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, the facing and the opposite heading pass
+			# straight. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "splay":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, the next clockwise heading and the next
+			# counterclockwise heading pass straight. Same direction, same
+			# color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "reveal":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, every heading except the opposite passes
+			# straight. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "arris":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, every heading except the facing passes
+			# straight. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "ingo":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, the facing and the next clockwise heading
+			# pass straight. Same direction, same color, no bounce, no turn,
+			# no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "scontion":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, the facing and the next counterclockwise
+			# heading pass straight. Same direction, same color, no bounce,
+			# no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "scoinson":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, every heading except the next counterclockwise
+			# heading passes straight. Same direction, same color, no bounce,
+			# no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "lining":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, every heading except the next counterclockwise
+			# heading passes straight. Rot zero faces west. Same direction,
+			# same color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "backband":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, every heading except the next counterclockwise
+			# heading passes straight. Rot zero faces south. Same direction,
+			# same color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "nogging":
+			# Dry, the facing and the next counterclockwise heading pass
+			# straight. Flooded, every heading except the next counterclockwise
+			# heading passes straight. Rot zero faces east. Same direction,
+			# same color, no bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "chambranle":
+			# Dry, the facing and the next clockwise heading pass straight.
+			# Flooded, every heading except the next clockwise heading passes
+			# straight. Rot zero faces north. Same direction, same color, no
+			# bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "dwang":
+			# Dry, the facing and the next clockwise heading pass straight.
+			# Flooded, every heading except the next clockwise heading passes
+			# straight. Rot zero faces west. Same direction, same color, no
+			# bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "cripple":
+			# Dry, the facing and the next clockwise heading pass straight.
+			# Flooded, every heading except the next clockwise heading passes
+			# straight. Rot zero faces south. Same direction, same color, no
+			# bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "ashlar":
+			# Dry, the facing and the next clockwise heading pass straight.
+			# Flooded, every heading except the next clockwise heading passes
+			# straight. Rot zero faces east. Same direction, same color, no
+			# bounce, no turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "quoin":
+			# Dry, the facing and the opposite heading pass straight. Flooded,
+			# every heading except the opposite heading passes straight. Rot
+			# zero faces north. Same direction, same color, no bounce, no
+			# turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "perpend":
+			# Dry, the facing and the opposite heading pass straight. Flooded,
+			# every heading except the opposite heading passes straight. Rot
+			# zero faces west. Same direction, same color, no bounce, no
+			# turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "closer":
+			# Dry, the facing and the opposite heading pass straight. Flooded,
+			# every heading except the opposite heading passes straight. Rot
+			# zero faces south. Same direction, same color, no bounce, no
+			# turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "voussoir":
+			# Dry, the facing and the opposite heading pass straight. Flooded,
+			# every heading except the opposite heading passes straight. Rot
+			# zero faces east. Same direction, same color, no bounce, no
+			# turn, no recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "kneeler":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# north. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "skewback":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# west. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "corbel":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# east. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "cordon":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# south. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "respond":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# west. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "tympanum":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# north. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "spandrel":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# east. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "dosseret":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# south. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "keystone":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# west. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "extrados":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# north. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "intrados":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# east. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
+		if kind == "springer":
+			# Dry, the facing and both neighbors pass straight. Flooded, the
+			# facing and the opposite heading pass straight. Rot zero faces
+			# south. Same direction, same color, no bounce, no turn, no
+			# recolor, no split.
+			prev = cell
+			cell = cell + VEC[dir]
+			continue
 		if kind == "pane":
 			if color != pane_color(int(occ["rot"])):
 				return
@@ -2378,6 +4310,15 @@ static func _flood_carries(occupants: Dictionary, cell: Vector2i) -> bool:
 	# A regula is not listed here either. Under water the facing and the
 	# next counterclockwise heading enter, and that exception is the same gate.
 	# While its row is dry, the opposite and the next clockwise heading pass.
+	# An apophyge is not listed here either. Under water the opposite and the
+	# next counterclockwise heading enter, and that exception is the same gate.
+	# While its row is dry, the opposite and the next clockwise heading pass.
+	# A plinth is not listed here either. Under water the facing and the
+	# opposite enter, and that exception is the same gate. While its row is
+	# dry, the opposite and the next clockwise heading pass.
+	# A mutule is not listed here either. Under water every heading except the
+	# facing enters, and that exception is the same gate. While its row is
+	# dry, the opposite and the next clockwise heading pass.
 	# Every other flooded cell stops.
 	if not occupants.has(cell):
 		return false
@@ -2895,6 +4836,682 @@ static func _flooded_regula_passes(occupants: Dictionary, cell: Vector2i, dir: S
 	if str(occupants[cell]["kind"]) != "regula":
 		return false
 	return regula_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_apophyge_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "apophyge":
+		return false
+	return not apophyge_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_apophyge_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "apophyge":
+		return false
+	return apophyge_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_plinth_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "plinth":
+		return false
+	return not plinth_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_plinth_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "plinth":
+		return false
+	return plinth_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_mutule_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "mutule":
+		return false
+	return not mutule_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_mutule_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "mutule":
+		return false
+	return mutule_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_modillion_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "modillion":
+		return false
+	return not modillion_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_modillion_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "modillion":
+		return false
+	return modillion_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_triglyph_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "triglyph":
+		return false
+	return not triglyph_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_acroterion_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "acroterion":
+		return false
+	return not acroterion_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_antefix_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "antefix":
+		return false
+	return not antefix_passes(int(occupants[cell]["rot"]), dir)
+
+
+
+
+
+static func _dry_corbel_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "corbel":
+		return false
+	return not corbel_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_corbel_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "corbel":
+		return false
+	return corbel_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_cordon_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "cordon":
+		return false
+	return not cordon_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_cordon_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "cordon":
+		return false
+	return cordon_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_respond_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "respond":
+		return false
+	return not respond_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_respond_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "respond":
+		return false
+	return respond_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_tympanum_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "tympanum":
+		return false
+	return not tympanum_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_tympanum_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "tympanum":
+		return false
+	return tympanum_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_spandrel_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "spandrel":
+		return false
+	return not spandrel_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_spandrel_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "spandrel":
+		return false
+	return spandrel_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_dosseret_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "dosseret":
+		return false
+	return not dosseret_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_dosseret_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "dosseret":
+		return false
+	return dosseret_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_keystone_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "keystone":
+		return false
+	return not keystone_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_keystone_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "keystone":
+		return false
+	return keystone_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_extrados_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "extrados":
+		return false
+	return not extrados_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_extrados_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "extrados":
+		return false
+	return extrados_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_intrados_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "intrados":
+		return false
+	return not intrados_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_intrados_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "intrados":
+		return false
+	return intrados_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_springer_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "springer":
+		return false
+	return not springer_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_springer_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "springer":
+		return false
+	return springer_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_skewback_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "skewback":
+		return false
+	return not skewback_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_skewback_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "skewback":
+		return false
+	return skewback_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_kneeler_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "kneeler":
+		return false
+	return not kneeler_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_kneeler_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "kneeler":
+		return false
+	return kneeler_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_voussoir_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "voussoir":
+		return false
+	return not voussoir_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_voussoir_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "voussoir":
+		return false
+	return voussoir_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_closer_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "closer":
+		return false
+	return not closer_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_closer_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "closer":
+		return false
+	return closer_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_perpend_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "perpend":
+		return false
+	return not perpend_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_perpend_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "perpend":
+		return false
+	return perpend_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_quoin_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "quoin":
+		return false
+	return not quoin_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_quoin_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "quoin":
+		return false
+	return quoin_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_ashlar_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "ashlar":
+		return false
+	return not ashlar_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_ashlar_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "ashlar":
+		return false
+	return ashlar_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_cripple_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "cripple":
+		return false
+	return not cripple_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_cripple_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "cripple":
+		return false
+	return cripple_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_dwang_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "dwang":
+		return false
+	return not dwang_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_dwang_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "dwang":
+		return false
+	return dwang_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_chambranle_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "chambranle":
+		return false
+	return not chambranle_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_chambranle_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "chambranle":
+		return false
+	return chambranle_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_nogging_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "nogging":
+		return false
+	return not nogging_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_nogging_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "nogging":
+		return false
+	return nogging_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_backband_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "backband":
+		return false
+	return not backband_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_backband_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "backband":
+		return false
+	return backband_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_lining_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "lining":
+		return false
+	return not lining_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_lining_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "lining":
+		return false
+	return lining_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_scoinson_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "scoinson":
+		return false
+	return not scoinson_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_scoinson_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "scoinson":
+		return false
+	return scoinson_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_scontion_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "scontion":
+		return false
+	return not scontion_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_scontion_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "scontion":
+		return false
+	return scontion_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_ingo_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "ingo":
+		return false
+	return not ingo_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_ingo_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "ingo":
+		return false
+	return ingo_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_arris_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "arris":
+		return false
+	return not arris_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_arris_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "arris":
+		return false
+	return arris_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_reveal_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "reveal":
+		return false
+	return not reveal_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_reveal_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "reveal":
+		return false
+	return reveal_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_splay_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "splay":
+		return false
+	return not splay_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_splay_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "splay":
+		return false
+	return splay_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_embrasure_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "embrasure":
+		return false
+	return not embrasure_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_embrasure_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "embrasure":
+		return false
+	return embrasure_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_nosing_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "nosing":
+		return false
+	return not nosing_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_nosing_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "nosing":
+		return false
+	return nosing_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_bolection_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "bolection":
+		return false
+	return not bolection_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_bolection_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "bolection":
+		return false
+	return bolection_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_bellcast_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "bellcast":
+		return false
+	return not bellcast_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_bellcast_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "bellcast":
+		return false
+	return bellcast_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_talon_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "talon":
+		return false
+	return not talon_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_talon_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "talon":
+		return false
+	return talon_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_trochilus_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "trochilus":
+		return false
+	return not trochilus_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_trochilus_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "trochilus":
+		return false
+	return trochilus_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_girdle_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "girdle":
+		return false
+	return not girdle_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_girdle_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "girdle":
+		return false
+	return girdle_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_chamfer_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "chamfer":
+		return false
+	return not chamfer_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_chamfer_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "chamfer":
+		return false
+	return chamfer_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_sima_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "sima":
+		return false
+	return not sima_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_sima_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "sima":
+		return false
+	return sima_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_diazoma_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "diazoma":
+		return false
+	return not diazoma_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_diazoma_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "diazoma":
+		return false
+	return diazoma_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_antepagment_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "antepagment":
+		return false
+	return not antepagment_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_antepagment_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "antepagment":
+		return false
+	return antepagment_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _dry_metope_blocks(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "metope":
+		return false
+	return not metope_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_metope_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "metope":
+		return false
+	return metope_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_antefix_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "antefix":
+		return false
+	return antefix_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_acroterion_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "acroterion":
+		return false
+	return acroterion_flood_passes(int(occupants[cell]["rot"]), dir)
+
+static func _flooded_triglyph_passes(occupants: Dictionary, cell: Vector2i, dir: String) -> bool:
+	if not occupants.has(cell):
+		return false
+	if str(occupants[cell]["kind"]) != "triglyph":
+		return false
+	return triglyph_flood_passes(int(occupants[cell]["rot"]), dir)
 
 static func _in_bounds(chart: Dictionary, cell: Vector2i) -> bool:
 	return cell.x >= 0 and cell.y >= 0 and cell.x < int(chart["cols"]) and cell.y < int(chart["rows"])
