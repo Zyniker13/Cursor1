@@ -182,6 +182,489 @@ extends RefCounted
 ## includes (24,3), already open east of (23,3).
 ## The ring is open between (24,3) and (11,11). (55,15) stays wall.
 ## The survey stays 139 oil because no legal close lowers it.
+## The mausoleum keeps that walk. (7,12) is already a wall.
+## The only one-neighbor dead ends are the start and the new crack at (55,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 141 oil. Closing (7,11) surveys at 139
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (12,11) stays the one-cell detour and stays off the ring.
+## (22,3), (23,3), and (24,3) stay open. (25,3) is a crack, so the paid ring
+## cannot step east. It includes (5,11), already open west of (6,11).
+## (6,11) is the branch. (56,15) stays wall.
+## The survey stays 141 oil because no legal close lowers it.
+## The tumulus keeps that walk. (56,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (56,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 143 oil. Closing (7,11) surveys at 141
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (12,11) stays the one-cell detour and stays off the ring.
+## (22,3), (23,3), and (24,3) stay open. (25,3) is a crack, so the paid ring
+## cannot step east. It includes (4,11), already open west of (5,11).
+## (5,11) stays on the spur. (6,11) stays the branch. (57,15) stays wall.
+## The survey stays 143 oil because no legal close lowers it.
+## The barrow keeps that walk. (57,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (57,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 145 oil. Closing (7,11) surveys at 143
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (12,11) stays the one-cell detour and stays off the ring.
+## (22,3), (23,3), and (24,3) stay open. (25,3) is a crack, so the paid ring
+## cannot step east. It includes (3,11), already open west of (4,11).
+## (4,11) stays on the spur. (6,11) stays the branch. (58,15) stays wall.
+## The survey stays 145 oil because no legal close lowers it.
+## The dolmen keeps that walk. (58,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (58,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 147 oil. Closing (7,11) surveys at 145
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (12,11) stays the one-cell detour and stays off the ring.
+## (22,3), (23,3), and (24,3) stay open. (25,3) is a crack, so the paid ring
+## cannot step east. It includes (2,11), already open west of (3,11).
+## (3,11) stays on the spur. (6,11) stays the branch. (1,11) stays a crack.
+## (59,15) stays wall.
+## The survey stays 147 oil because no legal close lowers it.
+## The cromlech keeps that walk. (59,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (59,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 149 oil. Closing (7,11) surveys at 147
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (12,11) was already open east of (11,11), so the paid ring includes it.
+## (13,11) stays open and stays off the ring. (25,3) is a crack, so the ring
+## cannot step east of (24,3). (6,11) stays the branch. (60,15) stays wall.
+## The survey stays 149 oil because no legal close lowers it.
+## The menhir keeps that walk. (60,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (60,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 151 oil. Closing (7,11) surveys at 149
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (13,11) was already open east of (12,11), so the paid ring includes it.
+## (14,11) stays open and stays off the ring. (25,3) is a crack, so the ring
+## cannot step east of (24,3). (6,11) stays the branch. (61,15) stays wall.
+## The survey stays 151 oil because no legal close lowers it.
+## The trilithon keeps that walk. (61,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (61,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 153 oil. Closing (7,11) surveys at 151
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (14,11) was already open east of (13,11), so the paid ring includes it.
+## (15,11) stays open and stays off the ring. (25,3) is a crack, so the ring
+## cannot step east of (24,3). (6,11) stays the branch. (62,15) stays wall.
+## The survey stays 153 oil because no legal close lowers it.
+## The monolith keeps that walk. (62,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (62,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 155 oil. Closing (7,11) surveys at 153
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (15,11) was already open east of (14,11), so the paid ring includes it.
+## (16,11) stays open and stays off the ring. (25,3) is a crack, so the ring
+## cannot step east of (24,3). (6,11) stays the branch. (63,15) stays wall.
+## The survey stays 155 oil because no legal close lowers it.
+## The orthostat keeps that walk. (63,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (63,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 157 oil. Closing (7,11) surveys at 155
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (16,11) was already open east of (15,11), so the paid ring includes it.
+## (17,11) stays open and stays off the ring. (25,3) is a crack, so the ring
+## cannot step east of (24,3). (6,11) stays the branch. (64,15) stays wall.
+## The survey stays 157 oil because no legal close lowers it.
+## The cist keeps that walk. (64,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (64,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 159 oil. Closing (7,11) surveys at 157
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (17,11) was already open east of (16,11), so the paid ring includes it.
+## (18,11) stays open and stays off the ring. (25,3) is a crack, so the ring
+## cannot step east of (24,3). (6,11) stays the branch. (65,15) stays wall.
+## The survey stays 159 oil because no legal close lowers it.
+## The kistvaen keeps that walk. (65,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (65,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 161 oil. Closing (7,11) surveys at 159
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (18,11) was already open east of (17,11), so the paid ring includes it.
+## (19,11) stays open and stays off the ring. (25,3) is a crack, so the ring
+## cannot step east of (24,3). (6,11) stays the branch. (66,15) stays wall.
+## The survey stays 161 oil because no legal close lowers it.
+## The peristalith keeps that walk. (66,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (66,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 163 oil. Closing (7,11) surveys at 161
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (19,11) was already open east of (18,11), so the paid ring includes it.
+## (20,11) stays wall and stays off the ring. (25,3) is a crack, so the ring
+## cannot step east of (24,3). (6,11) stays the branch. (67,15) stays wall.
+## The survey stays 163 oil because no legal close lowers it.
+## The gallerygrave keeps that walk. (67,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (67,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 165 oil. Closing (7,11) surveys at 163
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## No open corridor touches the peristalith ring that is not already on it.
+## (19,11) stays the row-11 end. (20,11) stays wall and stays off the ring.
+## (24,3) stays open and stays off the paid ring, so the top run ends at (23,3).
+## (25,3) is a crack. (22,3) and (23,3) stay on the ring. (6,11) stays the branch.
+## (68,15) stays wall.
+## The survey stays 165 oil because no legal close lowers it.
+## The passagegrave keeps that walk. (68,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (68,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 167 oil. Closing (7,11) surveys at 165
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## No open corridor touches the gallerygrave ring that is not already on it.
+## (19,11) stays the row-11 end. (20,11) stays wall and stays off the ring.
+## (23,3) stays open and stays off the paid ring, so the top run ends at (22,3).
+## (24,3) stays open and stays off the ring. (25,3) is a crack.
+## (22,3) stays on the ring. (6,11) stays the branch. (69,15) stays wall.
+## The survey stays 167 oil because no legal close lowers it.
+## The longbarrow keeps that walk. (69,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (69,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 169 oil. Closing (7,11) surveys at 167
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## No open corridor touches the passagegrave ring that is not already on it.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (22,3), (23,3), and (24,3) stay open and stay off the paid ring,
+## so the top run ends at (21,3). (25,3) is a crack. (21,3) stays on the ring.
+## (6,11) stays the branch. (70,15) stays wall.
+## The survey stays 169 oil because no legal close lowers it.
+## The courtcairn keeps that walk. (70,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (70,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 171 oil. Closing (7,11) surveys at 169
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (22,3) is open beside the longbarrow end and stays off the paid ring,
+## with (23,3) and (24,3). (21,3) stays open and stays off the paid ring,
+## so the top run ends at (20,3). (25,3) is a crack. (20,3) stays on the ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (71,15) stays wall.
+## The survey stays 171 oil because no legal close lowers it.
+## The wedgegrave keeps that walk. (71,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (71,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 173 oil. Closing (7,11) surveys at 171
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (21,3) is open beside the courtcairn end and stays off the paid ring,
+## with (22,3), (23,3), and (24,3). (20,3) stays open and stays off the paid ring,
+## so the top run ends at (19,3). (25,3) is a crack. (19,3) stays on the ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (72,15) stays wall.
+## The survey stays 173 oil because no legal close lowers it.
+## The portaltomb keeps that walk. (72,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (72,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 175 oil. Closing (7,11) surveys at 173
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (20,3) is open beside the wedgegrave end and stays off the paid ring,
+## with (21,3), (22,3), (23,3), and (24,3). (19,3) stays open and stays off the paid ring,
+## so the top run ends at (18,3). (25,3) is a crack. (18,3) stays on the ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (73,15) stays wall.
+## The survey stays 175 oil because no legal close lowers it.
+## The hunebed keeps that walk. (73,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (73,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 177 oil. Closing (7,11) surveys at 175
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (19,3) is open beside the portaltomb end and stays off the paid ring,
+## with (20,3), (21,3), (22,3), (23,3), and (24,3). (18,3) stays open and stays off the paid ring,
+## so the top run ends at (17,3). (25,3) is a crack. (17,3) stays on the ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (74,15) stays wall.
+## The survey stays 177 oil because no legal close lowers it.
+## The chamberedcairn keeps that walk. (74,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (74,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 179 oil. Closing (7,11) surveys at 177
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (18,3) is open beside the hunebed end and stays off the paid ring,
+## with (19,3), (20,3), (21,3), (22,3), (23,3), and (24,3). (17,3) stays open and stays off the paid ring,
+## so the top run ends at (16,3). (25,3) is a crack. (16,3) stays on the ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (75,15) stays wall.
+## The survey stays 179 oil because no legal close lowers it.
+## The stalledcairn keeps that walk. (75,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (75,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 181 oil. Closing (7,11) surveys at 179
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (17,3) is the open corridor east of the chamberedcairn end, so the paid ring takes it back.
+## The top run ends at (17,3). (18,3) through (24,3) stay open and stay off the ring.
+## (25,3) stays a crack and stays off the ring. The cell set is the hunebed ring again.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (76,15) stays wall.
+## The survey stays 181 oil because no legal close lowers it.
+## The heelcairn keeps that walk. (76,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (76,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 183 oil. Closing (7,11) surveys at 181
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (18,3) is the open corridor east of the stalledcairn end, so the paid ring takes it back.
+## The top run ends at (18,3). (19,3) through (24,3) stay open and stay off the ring.
+## (25,3) stays a crack and stays off the ring. The cell set is the portaltomb ring again.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (77,15) stays wall.
+## The survey stays 183 oil because no legal close lowers it.
+## The ringcairn keeps that walk. (77,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (77,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 185 oil. Closing (7,11) surveys at 183
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (19,3) is the open corridor east of the heelcairn end, so the paid ring takes it back.
+## The top run ends at (19,3). (20,3) through (24,3) stay open and stay off the ring.
+## (25,3) stays a crack and stays off the ring. The cell set is the wedgegrave ring again.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (78,15) stays wall.
+## The survey stays 185 oil because no legal close lowers it.
+## The boulderburial keeps that walk. (78,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (78,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 187 oil. Closing (7,11) surveys at 185
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (20,3) is the open corridor east of the ringcairn end, so the paid ring takes it back.
+## The top run ends at (20,3). (21,3) through (24,3) stay open and stay off the ring.
+## (25,3) stays a crack and stays off the ring. The cell set is the courtcairn ring again.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (79,15) stays wall.
+## The survey stays 187 oil because no legal close lowers it.
+## The entrancegrave keeps that walk. (79,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (79,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 189 oil. Closing (7,11) surveys at 187
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (21,3) is the open corridor east of the boulderburial end, so the paid ring takes it back.
+## The top run ends at (21,3). (22,3) through (24,3) stay open and stay off the ring.
+## (25,3) stays a crack and stays off the ring. The cell set is the longbarrow ring again.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (80,15) stays wall.
+## The survey stays 189 oil because no legal close lowers it.
+## The courtgrave keeps that walk. (80,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (80,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 191 oil. Closing (7,11) surveys at 189
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (22,3) is the open corridor east of the entrancegrave end. North and south are walls,
+## so the paid ring takes it back. The top run ends at (22,3).
+## (23,3) and (24,3) stay open and stay off the ring.
+## (25,3) stays a crack and stays off the ring. The cell set is the passagegrave ring again.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (81,15) stays wall.
+## The survey stays 191 oil because no legal close lowers it.
+## The quoit keeps that walk. (81,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (81,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 193 oil. Closing (7,11) surveys at 191
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (23,3) is the open corridor east of the courtgrave end. North and south are walls,
+## so the paid ring takes it back. The top run ends at (23,3).
+## (24,3) stays open and stays off the ring.
+## (25,3) stays a crack and stays off the ring. The cell set is the gallerygrave ring again.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (82,15) stays wall.
+## The survey stays 193 oil because no legal close lowers it.
+## The clava keeps that walk. (82,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (82,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 195 oil. Closing (7,11) surveys at 193
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (24,3) is the open corridor east of the quoit end. North and south are walls,
+## so the paid ring takes it back. The top run ends at (24,3).
+## (25,3) stays a crack and stays off the ring. The cell set is the peristalith ring again.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (83,15) stays wall.
+## The survey stays 195 oil because no legal close lowers it.
+## The souterrain keeps that walk. (83,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (83,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 197 oil. Closing (7,11) surveys at 195
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (25,3) is a crack east of the clava end. North is a wall and south is a crack,
+## so the top run cannot end there. It stays a crack and stays off the ring.
+## No open corridor touches the peristalith ring that is not already on it.
+## The paid ring stays the peristalith ring, 44 cells, ending at (24,3).
+## It is also the clava ring. (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (84,15) stays wall.
+## The survey stays 197 oil because no legal close lowers it.
+## The leacht keeps that walk. (84,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (84,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 199 oil. Closing (7,11) surveys at 197
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (25,3) stays a crack. North is a wall and south is a crack, so the top run cannot end there.
+## No open corridor touches the peristalith ring that is not already on it.
+## The paid ring stays the peristalith ring, 44 cells, ending at (24,3).
+## It is also the clava ring and the souterrain ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (85,15) stays wall.
+## The survey stays 199 oil because no legal close lowers it.
+## The fulacht keeps that walk. (85,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (85,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 201 oil. Closing (7,11) surveys at 199
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (25,3) stays a crack. North is a wall and south is a crack, so the top run cannot end there.
+## No open corridor touches the peristalith ring that is not already on it.
+## The paid ring stays the peristalith ring, 44 cells, ending at (24,3).
+## It is also the clava ring, the souterrain ring, and the leacht ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (86,15) stays wall.
+## The survey stays 201 oil because no legal close lowers it.
+## The carnedd keeps that walk. (86,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (86,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 203 oil. Closing (7,11) surveys at 201
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (25,3) stays a crack. North is a wall and south is a crack, so the top run cannot end there.
+## No open corridor touches the peristalith ring that is not already on it.
+## The paid ring stays the peristalith ring, 44 cells, ending at (24,3).
+## It is also the clava ring, the souterrain ring, the leacht ring, and the fulacht ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (87,15) stays wall.
+## The survey stays 203 oil because no legal close lowers it.
+## The henge keeps that walk. (87,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (87,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 205 oil. Closing (7,11) surveys at 203
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (25,3) stays a crack. North is a wall and south is a crack, so the top run cannot end there.
+## No open corridor touches the peristalith ring that is not already on it.
+## The paid ring stays the peristalith ring, 44 cells, ending at (24,3).
+## It is also the clava ring, the souterrain ring, the leacht ring, the fulacht ring, and the carnedd ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (88,15) stays wall.
+## The survey stays 205 oil because no legal close lowers it.
+## The dysse keeps that walk. (88,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (88,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 207 oil. Closing (7,11) surveys at 205
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (25,3) stays a crack. North is a wall and south is a crack, so the top run cannot end there.
+## No open corridor touches the peristalith ring that is not already on it.
+## The paid ring stays the peristalith ring, 44 cells, ending at (24,3).
+## It is also the clava ring, the souterrain ring, the leacht ring, the fulacht ring, the carnedd ring, and the henge ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (89,15) stays wall.
+## The survey stays 207 oil because no legal close lowers it.
+## The gallan keeps that walk. (89,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (89,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 209 oil. Closing (7,11) surveys at 207
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (25,3) stays a crack. North is a wall and south is a crack, so the top run cannot end there.
+## No open corridor touches the peristalith ring that is not already on it.
+## The paid ring stays the peristalith ring, 44 cells, ending at (24,3).
+## It is also the clava ring, the souterrain ring, the leacht ring, the fulacht ring, the carnedd ring, the henge ring, and the dysse ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (90,15) stays wall.
+## The survey stays 209 oil because no legal close lowers it.
+## The sarsen keeps that walk. (90,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (90,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 211 oil. Closing (7,11) surveys at 209
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (25,3) stays a crack. North is a wall and south is a crack, so the top run cannot end there.
+## No open corridor touches the peristalith ring that is not already on it.
+## The paid ring stays the peristalith ring, 44 cells, ending at (24,3).
+## It is also the clava ring, the souterrain ring, the leacht ring, the fulacht ring, the carnedd ring, the henge ring, the dysse ring, and the gallan ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (91,15) stays wall.
+## The survey stays 211 oil because no legal close lowers it.
+## The tolmen keeps that walk. (91,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (91,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 213 oil. Closing (7,11) surveys at 211
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (25,3) stays a crack. North is a wall and south is a crack, so the top run cannot end there.
+## No open corridor touches the peristalith ring that is not already on it.
+## The paid ring stays the peristalith ring, 44 cells, ending at (24,3).
+## It is also the clava ring, the souterrain ring, the leacht ring, the fulacht ring, the carnedd ring, the henge ring, the dysse ring, the gallan ring, and the sarsen ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (92,15) stays wall.
+## The survey stays 213 oil because no legal close lowers it.
+## The talayot keeps that walk. (92,15) was a wall.
+## The only one-neighbor dead ends are the start and the new crack at (92,15).
+## No other open cell can be closed while the path stays 19 steps and the survey falls.
+## Adding only that crack surveys at 215 oil. Closing (7,11) surveys at 213
+## and stretches the path to 67 steps, so (7,11) stays open.
+## No one-, two-, or three-cell opening returns a lower survey
+## while the path stays 19 steps. (1,11) stays a crack, so the spur stops at (2,11).
+## (25,3) stays a crack. North is a wall and south is a crack, so the top run cannot end there.
+## No open corridor touches the peristalith ring that is not already on it.
+## The paid ring stays the peristalith ring, 44 cells, ending at (24,3).
+## It is also the clava ring, the souterrain ring, the leacht ring, the fulacht ring, the carnedd ring, the henge ring, the dysse ring, the gallan ring, the sarsen ring, and the tolmen ring.
+## (19,11) stays on the ring. (20,11) stays wall and stays off the ring.
+## (6,11) stays the branch. (93,15) stays wall.
+## The survey stays 215 oil because no legal close lowers it.
 ## A census is accepted only when every corridor and hazard is marked truly
 ## and no tile is marked as something it is not.
 
@@ -195,7 +678,7 @@ const HAZARD_VALUE := 8
 const LOOP_VALUE := 15
 
 const TOWN_LINE := "Arrows turn and step, Q and E strafe, M marks the tile you face, and Space waits out the warden's swing."
-const RATE_CARD := "A true corridor pays 3. A true hazard pays 8. The cellar's east square, the cistern ring, the cloister walk, the crypt ring, the ossuary ring, the reliquary ring, the undercroft ring, the well ring, the scriptorium ring, the binding ring, the chart room ring, the bell loft ring, the clock room ring, the font ring, the apse ring, the choir ring, the rood ring, the crossing ring, the transept ring, the ambulatory ring, the chevet ring, the retrochoir ring, the lady chapel ring, the feretory ring, the chantry ring, the sacristy ring, the pyx ring, the aumbry ring, the piscina ring, the sedilia ring, the credence ring, the reredos ring, the predella ring, the dossal ring, the retable ring, the tester ring, the riddel ring, the frontal ring, the pall ring, the herse ring, the catafalque ring, the bier ring, the cerecloth ring, the hearse ring, the shroud ring, the pyre ring, the cenotaph ring, the winding ring, the charnel ring, the sepulchre ring, the vault ring, the cairn ring, the columbarium ring, the loculus ring, the arcosolium ring, the cubiculum ring, the hypogeum ring, and the catacomb ring each pay 15 only when every tile of that ring is marked corridor. A false mark pays nothing."
+const RATE_CARD := "A true corridor pays 3. A true hazard pays 8. The cellar's east square, the cistern ring, the cloister walk, the crypt ring, the ossuary ring, the reliquary ring, the undercroft ring, the well ring, the scriptorium ring, the binding ring, the chart room ring, the bell loft ring, the clock room ring, the font ring, the apse ring, the choir ring, the rood ring, the crossing ring, the transept ring, the ambulatory ring, the chevet ring, the retrochoir ring, the lady chapel ring, the feretory ring, the chantry ring, the sacristy ring, the pyx ring, the aumbry ring, the piscina ring, the sedilia ring, the credence ring, the reredos ring, the predella ring, the dossal ring, the retable ring, the tester ring, the riddel ring, the frontal ring, the pall ring, the herse ring, the catafalque ring, the bier ring, the cerecloth ring, the hearse ring, the shroud ring, the pyre ring, the cenotaph ring, the winding ring, the charnel ring, the sepulchre ring, the vault ring, the cairn ring, the columbarium ring, the loculus ring, the arcosolium ring, the cubiculum ring, the hypogeum ring, the catacomb ring, the mausoleum ring, the tumulus ring, the barrow ring, the dolmen ring, the cromlech ring, the menhir ring, the trilithon ring, the monolith ring, the orthostat ring, the cist ring, the kistvaen ring, the peristalith ring, the gallerygrave ring, the passagegrave ring, the longbarrow ring, the courtcairn ring, the wedgegrave ring, the portaltomb ring, the hunebed ring, the chamberedcairn ring, the stalledcairn ring, the heelcairn ring, the ringcairn ring, the boulderburial ring, the entrancegrave ring, the courtgrave ring, the quoit ring, the clava ring, the souterrain ring, the leacht ring, the fulacht ring, the carnedd ring, the henge ring, the dysse ring, the gallan ring, the sarsen ring, the tolmen ring, and the talayot ring each pay 15 only when every tile of that ring is marked corridor. A false mark pays nothing."
 
 const CELLAR_RECORD := "Record every corridor, both hazard cracks, and the east square."
 const CISTERN_RECORD := "Record every corridor, the three seep cracks, and the cistern ring around the pit."
@@ -255,6 +738,44 @@ const ARCOSOLIUM_RECORD := "Record every corridor, the fifty-five arcosolium cra
 const CUBICULUM_RECORD := "Record every corridor, the fifty-six cubiculum cracks, and the ring around the cubiculum."
 const HYPOGEUM_RECORD := "Record every corridor, the fifty-six hypogeum cracks, and the ring around the hypogeum."
 const CATACOMB_RECORD := "Record every corridor, the fifty-seven catacomb cracks, and the ring around the catacomb."
+const MAUSOLEUM_RECORD := "Record every corridor, the fifty-eight mausoleum cracks, and the ring around the mausoleum."
+const TUMULUS_RECORD := "Record every corridor, the fifty-nine tumulus cracks, and the ring around the tumulus."
+const BARROW_RECORD := "Record every corridor, the sixty barrow cracks, and the ring around the barrow."
+const DOLMEN_RECORD := "Record every corridor, the sixty-one dolmen cracks, and the ring around the dolmen."
+const TALAYOT_RECORD := "Record every corridor, the ninety-five talayot cracks, and the ring around the talayot."
+const TOLMEN_RECORD := "Record every corridor, the ninety-four tolmen cracks, and the ring around the tolmen."
+const SARSEN_RECORD := "Record every corridor, the ninety-three sarsen cracks, and the ring around the sarsen."
+const GALLAN_RECORD := "Record every corridor, the ninety-two gallan cracks, and the ring around the gallan."
+const DYSSE_RECORD := "Record every corridor, the ninety-one dysse cracks, and the ring around the dysse."
+const HENGE_RECORD := "Record every corridor, the ninety henge cracks, and the ring around the henge."
+const CARNEDD_RECORD := "Record every corridor, the eighty-nine carnedd cracks, and the ring around the carnedd."
+const FULACHT_RECORD := "Record every corridor, the eighty-eight fulacht cracks, and the ring around the fulacht."
+const LEACHT_RECORD := "Record every corridor, the eighty-seven leacht cracks, and the ring around the leacht."
+const SOUTERRAIN_RECORD := "Record every corridor, the eighty-six souterrain cracks, and the ring around the souterrain."
+const CLAVA_RECORD := "Record every corridor, the eighty-five clava cracks, and the ring around the clava."
+const QUOIT_RECORD := "Record every corridor, the eighty-four quoit cracks, and the ring around the quoit."
+const COURTGRAVE_RECORD := "Record every corridor, the eighty-three courtgrave cracks, and the ring around the courtgrave."
+const ENTRANCEGRAVE_RECORD := "Record every corridor, the eighty-two entrancegrave cracks, and the ring around the entrancegrave."
+const BOULDERBURIAL_RECORD := "Record every corridor, the eighty-one boulderburial cracks, and the ring around the boulderburial."
+const RINGCAIRN_RECORD := "Record every corridor, the eighty ringcairn cracks, and the ring around the ringcairn."
+const HEELCAIRN_RECORD := "Record every corridor, the seventy-nine heelcairn cracks, and the ring around the heelcairn."
+const STALLEDCAIRN_RECORD := "Record every corridor, the seventy-eight stalledcairn cracks, and the ring around the stalledcairn."
+const CHAMBEREDCAIRN_RECORD := "Record every corridor, the seventy-seven chamberedcairn cracks, and the ring around the chamberedcairn."
+const HUNEBED_RECORD := "Record every corridor, the seventy-six hunebed cracks, and the ring around the hunebed."
+const PORTALTOMB_RECORD := "Record every corridor, the seventy-five portaltomb cracks, and the ring around the portaltomb."
+const WEDGEGRAVE_RECORD := "Record every corridor, the seventy-four wedgegrave cracks, and the ring around the wedgegrave."
+const COURTCAIRN_RECORD := "Record every corridor, the seventy-three courtcairn cracks, and the ring around the courtcairn."
+const LONGBARROW_RECORD := "Record every corridor, the seventy-two longbarrow cracks, and the ring around the longbarrow."
+const PASSAGEGRAVE_RECORD := "Record every corridor, the seventy-one passagegrave cracks, and the ring around the passagegrave."
+const GALLERYGRAVE_RECORD := "Record every corridor, the seventy gallerygrave cracks, and the ring around the gallerygrave."
+const PERISTALITH_RECORD := "Record every corridor, the sixty-nine peristalith cracks, and the ring around the peristalith."
+const KISTVAEN_RECORD := "Record every corridor, the sixty-eight kistvaen cracks, and the ring around the kistvaen."
+const CIST_RECORD := "Record every corridor, the sixty-seven cist cracks, and the ring around the cist."
+const ORTHOSTAT_RECORD := "Record every corridor, the sixty-six orthostat cracks, and the ring around the orthostat."
+const MONOLITH_RECORD := "Record every corridor, the sixty-five monolith cracks, and the ring around the monolith."
+const TRILITHON_RECORD := "Record every corridor, the sixty-four trilithon cracks, and the ring around the trilithon."
+const MENHIR_RECORD := "Record every corridor, the sixty-three menhir cracks, and the ring around the menhir."
+const CROMLECH_RECORD := "Record every corridor, the sixty-two cromlech cracks, and the ring around the cromlech."
 
 const CELLAR_ROWS: PackedStringArray = [
 	"#############",
@@ -2163,6 +2684,895 @@ const CATACOMB_ROWS: PackedStringArray = [
 ]
 
 
+const MAUSOLEUM_ROWS: PackedStringArray = [
+	"##############################################################",
+	"#S############################################################",
+	"#.############################################################",
+	"#H####...................H####################################",
+	"#.####.dddddddddddddd####H####################################",
+	"#H####.dddddddddddddd####H####################################",
+	"#.####.dddddddddddddd####H####################################",
+	"#H####.dddddddddddddd####H####################################",
+	"#.####.dddddddddddddd####H####################################",
+	"#H####.dddddddddddddd####H####################################",
+	"#.####.##################H####################################",
+	"#H........L.........#####H####################################",
+	"#########E#########H.....H####################################",
+	"#########################H####################################",
+	"#########################H####################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH############################",
+	"##############################################################",
+	"##############################################################",
+	"##############################################################",
+	"##############################################################",
+]
+
+
+const TUMULUS_ROWS: PackedStringArray = [
+	"###############################################################",
+	"#S#############################################################",
+	"#.#############################################################",
+	"#H####...................H#####################################",
+	"#.####.eeeeeeeeeeeeee####H#####################################",
+	"#H####.eeeeeeeeeeeeee####H#####################################",
+	"#.####.eeeeeeeeeeeeee####H#####################################",
+	"#H####.eeeeeeeeeeeeee####H#####################################",
+	"#.####.eeeeeeeeeeeeee####H#####################################",
+	"#H####.eeeeeeeeeeeeee####H#####################################",
+	"#.####.##################H#####################################",
+	"#H........L.........#####H#####################################",
+	"#########E#########H.....H#####################################",
+	"#########################H#####################################",
+	"#########################H#####################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#############################",
+	"###############################################################",
+	"###############################################################",
+	"###############################################################",
+	"###############################################################",
+]
+
+
+const BARROW_ROWS: PackedStringArray = [
+	"################################################################",
+	"#S##############################################################",
+	"#.##############################################################",
+	"#H####...................H######################################",
+	"#.####.ffffffffffffff####H######################################",
+	"#H####.ffffffffffffff####H######################################",
+	"#.####.ffffffffffffff####H######################################",
+	"#H####.ffffffffffffff####H######################################",
+	"#.####.ffffffffffffff####H######################################",
+	"#H####.ffffffffffffff####H######################################",
+	"#.####.##################H######################################",
+	"#H........L.........#####H######################################",
+	"#########E#########H.....H######################################",
+	"#########################H######################################",
+	"#########################H######################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH##############################",
+	"################################################################",
+	"################################################################",
+	"################################################################",
+	"################################################################",
+]
+
+
+const DOLMEN_ROWS: PackedStringArray = [
+	"#################################################################",
+	"#S###############################################################",
+	"#.###############################################################",
+	"#H####...................H#######################################",
+	"#.####.gggggggggggggg####H#######################################",
+	"#H####.gggggggggggggg####H#######################################",
+	"#.####.gggggggggggggg####H#######################################",
+	"#H####.gggggggggggggg####H#######################################",
+	"#.####.gggggggggggggg####H#######################################",
+	"#H####.gggggggggggggg####H#######################################",
+	"#.####.##################H#######################################",
+	"#H........L.........#####H#######################################",
+	"#########E#########H.....H#######################################",
+	"#########################H#######################################",
+	"#########################H#######################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH###############################",
+	"#################################################################",
+	"#################################################################",
+	"#################################################################",
+	"#################################################################",
+]
+
+
+const TALAYOT_ROWS: PackedStringArray = [
+	"###################################################################################################",
+	"#S#################################################################################################",
+	"#.#################################################################################################",
+	"#H####...................H#########################################################################",
+	"#.####.¦¦¦¦¦¦¦¦¦¦¦¦¦¦####H#########################################################################",
+	"#H####.¦¦¦¦¦¦¦¦¦¦¦¦¦¦####H#########################################################################",
+	"#.####.¦¦¦¦¦¦¦¦¦¦¦¦¦¦####H#########################################################################",
+	"#H####.¦¦¦¦¦¦¦¦¦¦¦¦¦¦####H#########################################################################",
+	"#.####.¦¦¦¦¦¦¦¦¦¦¦¦¦¦####H#########################################################################",
+	"#H####.¦¦¦¦¦¦¦¦¦¦¦¦¦¦####H#########################################################################",
+	"#.####.##################H#########################################################################",
+	"#H........L.........#####H#########################################################################",
+	"#########E#########H.....H#########################################################################",
+	"#########################H#########################################################################",
+	"#########################H#########################################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#################################################################",
+	"###################################################################################################",
+	"###################################################################################################",
+	"###################################################################################################",
+	"###################################################################################################"
+]
+const TOLMEN_ROWS: PackedStringArray = [
+	"##################################################################################################",
+	"#S################################################################################################",
+	"#.################################################################################################",
+	"#H####...................H########################################################################",
+	"#.####.¥¥¥¥¥¥¥¥¥¥¥¥¥¥####H########################################################################",
+	"#H####.¥¥¥¥¥¥¥¥¥¥¥¥¥¥####H########################################################################",
+	"#.####.¥¥¥¥¥¥¥¥¥¥¥¥¥¥####H########################################################################",
+	"#H####.¥¥¥¥¥¥¥¥¥¥¥¥¥¥####H########################################################################",
+	"#.####.¥¥¥¥¥¥¥¥¥¥¥¥¥¥####H########################################################################",
+	"#H####.¥¥¥¥¥¥¥¥¥¥¥¥¥¥####H########################################################################",
+	"#.####.##################H########################################################################",
+	"#H........L.........#####H########################################################################",
+	"#########E#########H.....H########################################################################",
+	"#########################H########################################################################",
+	"#########################H########################################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH################################################################",
+	"##################################################################################################",
+	"##################################################################################################",
+	"##################################################################################################",
+	"##################################################################################################"
+]
+const SARSEN_ROWS: PackedStringArray = [
+	"#################################################################################################",
+	"#S###############################################################################################",
+	"#.###############################################################################################",
+	"#H####...................H#######################################################################",
+	"#.####.¤¤¤¤¤¤¤¤¤¤¤¤¤¤####H#######################################################################",
+	"#H####.¤¤¤¤¤¤¤¤¤¤¤¤¤¤####H#######################################################################",
+	"#.####.¤¤¤¤¤¤¤¤¤¤¤¤¤¤####H#######################################################################",
+	"#H####.¤¤¤¤¤¤¤¤¤¤¤¤¤¤####H#######################################################################",
+	"#.####.¤¤¤¤¤¤¤¤¤¤¤¤¤¤####H#######################################################################",
+	"#H####.¤¤¤¤¤¤¤¤¤¤¤¤¤¤####H#######################################################################",
+	"#.####.##################H#######################################################################",
+	"#H........L.........#####H#######################################################################",
+	"#########E#########H.....H#######################################################################",
+	"#########################H#######################################################################",
+	"#########################H#######################################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH###############################################################",
+	"#################################################################################################",
+	"#################################################################################################",
+	"#################################################################################################",
+	"#################################################################################################"
+]
+const GALLAN_ROWS: PackedStringArray = [
+	"################################################################################################",
+	"#S##############################################################################################",
+	"#.##############################################################################################",
+	"#H####...................H######################################################################",
+	"#.####.££££££££££££££####H######################################################################",
+	"#H####.££££££££££££££####H######################################################################",
+	"#.####.££££££££££££££####H######################################################################",
+	"#H####.££££££££££££££####H######################################################################",
+	"#.####.££££££££££££££####H######################################################################",
+	"#H####.££££££££££££££####H######################################################################",
+	"#.####.##################H######################################################################",
+	"#H........L.........#####H######################################################################",
+	"#########E#########H.....H######################################################################",
+	"#########################H######################################################################",
+	"#########################H######################################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH##############################################################",
+	"################################################################################################",
+	"################################################################################################",
+	"################################################################################################",
+	"################################################################################################"
+]
+const DYSSE_ROWS: PackedStringArray = [
+	"###############################################################################################",
+	"#S#############################################################################################",
+	"#.#############################################################################################",
+	"#H####...................H#####################################################################",
+	"#.####.¢¢¢¢¢¢¢¢¢¢¢¢¢¢####H#####################################################################",
+	"#H####.¢¢¢¢¢¢¢¢¢¢¢¢¢¢####H#####################################################################",
+	"#.####.¢¢¢¢¢¢¢¢¢¢¢¢¢¢####H#####################################################################",
+	"#H####.¢¢¢¢¢¢¢¢¢¢¢¢¢¢####H#####################################################################",
+	"#.####.¢¢¢¢¢¢¢¢¢¢¢¢¢¢####H#####################################################################",
+	"#H####.¢¢¢¢¢¢¢¢¢¢¢¢¢¢####H#####################################################################",
+	"#.####.##################H#####################################################################",
+	"#H........L.........#####H#####################################################################",
+	"#########E#########H.....H#####################################################################",
+	"#########################H#####################################################################",
+	"#########################H#####################################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#############################################################",
+	"###############################################################################################",
+	"###############################################################################################",
+	"###############################################################################################",
+	"###############################################################################################"
+]
+const HENGE_ROWS: PackedStringArray = [
+	"##############################################################################################",
+	"#S############################################################################################",
+	"#.############################################################################################",
+	"#H####...................H####################################################################",
+	"#.####.¡¡¡¡¡¡¡¡¡¡¡¡¡¡####H####################################################################",
+	"#H####.¡¡¡¡¡¡¡¡¡¡¡¡¡¡####H####################################################################",
+	"#.####.¡¡¡¡¡¡¡¡¡¡¡¡¡¡####H####################################################################",
+	"#H####.¡¡¡¡¡¡¡¡¡¡¡¡¡¡####H####################################################################",
+	"#.####.¡¡¡¡¡¡¡¡¡¡¡¡¡¡####H####################################################################",
+	"#H####.¡¡¡¡¡¡¡¡¡¡¡¡¡¡####H####################################################################",
+	"#.####.##################H####################################################################",
+	"#H........L.........#####H####################################################################",
+	"#########E#########H.....H####################################################################",
+	"#########################H####################################################################",
+	"#########################H####################################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH############################################################",
+	"##############################################################################################",
+	"##############################################################################################",
+	"##############################################################################################",
+	"##############################################################################################"
+]
+const CARNEDD_ROWS: PackedStringArray = [
+	"#############################################################################################",
+	"#S###########################################################################################",
+	"#.###########################################################################################",
+	"#H####...................H###################################################################",
+	"#.####.zzzzzzzzzzzzzz####H###################################################################",
+	"#H####.zzzzzzzzzzzzzz####H###################################################################",
+	"#.####.zzzzzzzzzzzzzz####H###################################################################",
+	"#H####.zzzzzzzzzzzzzz####H###################################################################",
+	"#.####.zzzzzzzzzzzzzz####H###################################################################",
+	"#H####.zzzzzzzzzzzzzz####H###################################################################",
+	"#.####.##################H###################################################################",
+	"#H........L.........#####H###################################################################",
+	"#########E#########H.....H###################################################################",
+	"#########################H###################################################################",
+	"#########################H###################################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH###########################################################",
+	"#############################################################################################",
+	"#############################################################################################",
+	"#############################################################################################",
+	"#############################################################################################"
+]
+const FULACHT_ROWS: PackedStringArray = [
+	"############################################################################################",
+	"#S##########################################################################################",
+	"#.##########################################################################################",
+	"#H####...................H##################################################################",
+	"#.####.99999999999999####H##################################################################",
+	"#H####.99999999999999####H##################################################################",
+	"#.####.99999999999999####H##################################################################",
+	"#H####.99999999999999####H##################################################################",
+	"#.####.99999999999999####H##################################################################",
+	"#H####.99999999999999####H##################################################################",
+	"#.####.##################H##################################################################",
+	"#H........L.........#####H##################################################################",
+	"#########E#########H.....H##################################################################",
+	"#########################H##################################################################",
+	"#########################H##################################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH##########################################################",
+	"############################################################################################",
+	"############################################################################################",
+	"############################################################################################",
+	"############################################################################################"
+]
+const LEACHT_ROWS: PackedStringArray = [
+	"###########################################################################################",
+	"#S#########################################################################################",
+	"#.#########################################################################################",
+	"#H####...................H#################################################################",
+	"#.####.88888888888888####H#################################################################",
+	"#H####.88888888888888####H#################################################################",
+	"#.####.88888888888888####H#################################################################",
+	"#H####.88888888888888####H#################################################################",
+	"#.####.88888888888888####H#################################################################",
+	"#H####.88888888888888####H#################################################################",
+	"#.####.##################H#################################################################",
+	"#H........L.........#####H#################################################################",
+	"#########E#########H.....H#################################################################",
+	"#########################H#################################################################",
+	"#########################H#################################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#########################################################",
+	"###########################################################################################",
+	"###########################################################################################",
+	"###########################################################################################",
+	"###########################################################################################"
+]
+const SOUTERRAIN_ROWS: PackedStringArray = [
+	"##########################################################################################",
+	"#S########################################################################################",
+	"#.########################################################################################",
+	"#H####...................H################################################################",
+	"#.####.77777777777777####H################################################################",
+	"#H####.77777777777777####H################################################################",
+	"#.####.77777777777777####H################################################################",
+	"#H####.77777777777777####H################################################################",
+	"#.####.77777777777777####H################################################################",
+	"#H####.77777777777777####H################################################################",
+	"#.####.##################H################################################################",
+	"#H........L.........#####H################################################################",
+	"#########E#########H.....H################################################################",
+	"#########################H################################################################",
+	"#########################H################################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH########################################################",
+	"##########################################################################################",
+	"##########################################################################################",
+	"##########################################################################################",
+	"##########################################################################################"
+]
+const CLAVA_ROWS: PackedStringArray = [
+	"#########################################################################################",
+	"#S#######################################################################################",
+	"#.#######################################################################################",
+	"#H####...................H###############################################################",
+	"#.####.66666666666666####H###############################################################",
+	"#H####.66666666666666####H###############################################################",
+	"#.####.66666666666666####H###############################################################",
+	"#H####.66666666666666####H###############################################################",
+	"#.####.66666666666666####H###############################################################",
+	"#H####.66666666666666####H###############################################################",
+	"#.####.##################H###############################################################",
+	"#H........L.........#####H###############################################################",
+	"#########E#########H.....H###############################################################",
+	"#########################H###############################################################",
+	"#########################H###############################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#######################################################",
+	"#########################################################################################",
+	"#########################################################################################",
+	"#########################################################################################",
+	"#########################################################################################"
+]
+const QUOIT_ROWS: PackedStringArray = [
+	"########################################################################################",
+	"#S######################################################################################",
+	"#.######################################################################################",
+	"#H####...................H##############################################################",
+	"#.####.55555555555555####H##############################################################",
+	"#H####.55555555555555####H##############################################################",
+	"#.####.55555555555555####H##############################################################",
+	"#H####.55555555555555####H##############################################################",
+	"#.####.55555555555555####H##############################################################",
+	"#H####.55555555555555####H##############################################################",
+	"#.####.##################H##############################################################",
+	"#H........L.........#####H##############################################################",
+	"#########E#########H.....H##############################################################",
+	"#########################H##############################################################",
+	"#########################H##############################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH######################################################",
+	"########################################################################################",
+	"########################################################################################",
+	"########################################################################################",
+	"########################################################################################"
+]
+const COURTGRAVE_ROWS: PackedStringArray = [
+	"#######################################################################################",
+	"#S#####################################################################################",
+	"#.#####################################################################################",
+	"#H####...................H#############################################################",
+	"#.####.44444444444444####H#############################################################",
+	"#H####.44444444444444####H#############################################################",
+	"#.####.44444444444444####H#############################################################",
+	"#H####.44444444444444####H#############################################################",
+	"#.####.44444444444444####H#############################################################",
+	"#H####.44444444444444####H#############################################################",
+	"#.####.##################H#############################################################",
+	"#H........L.........#####H#############################################################",
+	"#########E#########H.....H#############################################################",
+	"#########################H#############################################################",
+	"#########################H#############################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#####################################################",
+	"#######################################################################################",
+	"#######################################################################################",
+	"#######################################################################################",
+	"#######################################################################################"
+]
+const ENTRANCEGRAVE_ROWS: PackedStringArray = [
+	"######################################################################################",
+	"#S####################################################################################",
+	"#.####################################################################################",
+	"#H####...................H############################################################",
+	"#.####.33333333333333####H############################################################",
+	"#H####.33333333333333####H############################################################",
+	"#.####.33333333333333####H############################################################",
+	"#H####.33333333333333####H############################################################",
+	"#.####.33333333333333####H############################################################",
+	"#H####.33333333333333####H############################################################",
+	"#.####.##################H############################################################",
+	"#H........L.........#####H############################################################",
+	"#########E#########H.....H############################################################",
+	"#########################H############################################################",
+	"#########################H############################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH####################################################",
+	"######################################################################################",
+	"######################################################################################",
+	"######################################################################################",
+	"######################################################################################"
+]
+const BOULDERBURIAL_ROWS: PackedStringArray = [
+	"#####################################################################################",
+	"#S###################################################################################",
+	"#.###################################################################################",
+	"#H####...................H###########################################################",
+	"#.####.22222222222222####H###########################################################",
+	"#H####.22222222222222####H###########################################################",
+	"#.####.22222222222222####H###########################################################",
+	"#H####.22222222222222####H###########################################################",
+	"#.####.22222222222222####H###########################################################",
+	"#H####.22222222222222####H###########################################################",
+	"#.####.##################H###########################################################",
+	"#H........L.........#####H###########################################################",
+	"#########E#########H.....H###########################################################",
+	"#########################H###########################################################",
+	"#########################H###########################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH###################################################",
+	"#####################################################################################",
+	"#####################################################################################",
+	"#####################################################################################",
+	"#####################################################################################"
+]
+const RINGCAIRN_ROWS: PackedStringArray = [
+	"####################################################################################",
+	"#S##################################################################################",
+	"#.##################################################################################",
+	"#H####...................H##########################################################",
+	"#.####.11111111111111####H##########################################################",
+	"#H####.11111111111111####H##########################################################",
+	"#.####.11111111111111####H##########################################################",
+	"#H####.11111111111111####H##########################################################",
+	"#.####.11111111111111####H##########################################################",
+	"#H####.11111111111111####H##########################################################",
+	"#.####.##################H##########################################################",
+	"#H........L.........#####H##########################################################",
+	"#########E#########H.....H##########################################################",
+	"#########################H##########################################################",
+	"#########################H##########################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH##################################################",
+	"####################################################################################",
+	"####################################################################################",
+	"####################################################################################",
+	"####################################################################################"
+]
+const HEELCAIRN_ROWS: PackedStringArray = [
+	"###################################################################################",
+	"#S#################################################################################",
+	"#.#################################################################################",
+	"#H####...................H#########################################################",
+	"#.####.00000000000000####H#########################################################",
+	"#H####.00000000000000####H#########################################################",
+	"#.####.00000000000000####H#########################################################",
+	"#H####.00000000000000####H#########################################################",
+	"#.####.00000000000000####H#########################################################",
+	"#H####.00000000000000####H#########################################################",
+	"#.####.##################H#########################################################",
+	"#H........L.........#####H#########################################################",
+	"#########E#########H.....H#########################################################",
+	"#########################H#########################################################",
+	"#########################H#########################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#################################################",
+	"###################################################################################",
+	"###################################################################################",
+	"###################################################################################",
+	"###################################################################################"
+]
+const STALLEDCAIRN_ROWS: PackedStringArray = [
+	"##################################################################################",
+	"#S################################################################################",
+	"#.################################################################################",
+	"#H####...................H########################################################",
+	"#.####.yyyyyyyyyyyyyy####H########################################################",
+	"#H####.yyyyyyyyyyyyyy####H########################################################",
+	"#.####.yyyyyyyyyyyyyy####H########################################################",
+	"#H####.yyyyyyyyyyyyyy####H########################################################",
+	"#.####.yyyyyyyyyyyyyy####H########################################################",
+	"#H####.yyyyyyyyyyyyyy####H########################################################",
+	"#.####.##################H########################################################",
+	"#H........L.........#####H########################################################",
+	"#########E#########H.....H########################################################",
+	"#########################H########################################################",
+	"#########################H########################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH################################################",
+	"##################################################################################",
+	"##################################################################################",
+	"##################################################################################",
+	"##################################################################################"
+]
+const CHAMBEREDCAIRN_ROWS: PackedStringArray = [
+	"#################################################################################",
+	"#S###############################################################################",
+	"#.###############################################################################",
+	"#H####...................H#######################################################",
+	"#.####.wwwwwwwwwwwwww####H#######################################################",
+	"#H####.wwwwwwwwwwwwww####H#######################################################",
+	"#.####.wwwwwwwwwwwwww####H#######################################################",
+	"#H####.wwwwwwwwwwwwww####H#######################################################",
+	"#.####.wwwwwwwwwwwwww####H#######################################################",
+	"#H####.wwwwwwwwwwwwww####H#######################################################",
+	"#.####.##################H#######################################################",
+	"#H........L.........#####H#######################################################",
+	"#########E#########H.....H#######################################################",
+	"#########################H#######################################################",
+	"#########################H#######################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH###############################################",
+	"#################################################################################",
+	"#################################################################################",
+	"#################################################################################",
+	"#################################################################################"
+]
+const HUNEBED_ROWS: PackedStringArray = [
+	"################################################################################",
+	"#S##############################################################################",
+	"#.##############################################################################",
+	"#H####...................H######################################################",
+	"#.####.vvvvvvvvvvvvvv####H######################################################",
+	"#H####.vvvvvvvvvvvvvv####H######################################################",
+	"#.####.vvvvvvvvvvvvvv####H######################################################",
+	"#H####.vvvvvvvvvvvvvv####H######################################################",
+	"#.####.vvvvvvvvvvvvvv####H######################################################",
+	"#H####.vvvvvvvvvvvvvv####H######################################################",
+	"#.####.##################H######################################################",
+	"#H........L.........#####H######################################################",
+	"#########E#########H.....H######################################################",
+	"#########################H######################################################",
+	"#########################H######################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH##############################################",
+	"################################################################################",
+	"################################################################################",
+	"################################################################################",
+	"################################################################################"
+]
+const PORTALTOMB_ROWS: PackedStringArray = [
+	"###############################################################################",
+	"#S#############################################################################",
+	"#.#############################################################################",
+	"#H####...................H#####################################################",
+	"#.####.uuuuuuuuuuuuuu####H#####################################################",
+	"#H####.uuuuuuuuuuuuuu####H#####################################################",
+	"#.####.uuuuuuuuuuuuuu####H#####################################################",
+	"#H####.uuuuuuuuuuuuuu####H#####################################################",
+	"#.####.uuuuuuuuuuuuuu####H#####################################################",
+	"#H####.uuuuuuuuuuuuuu####H#####################################################",
+	"#.####.##################H#####################################################",
+	"#H........L.........#####H#####################################################",
+	"#########E#########H.....H#####################################################",
+	"#########################H#####################################################",
+	"#########################H#####################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#############################################",
+	"###############################################################################",
+	"###############################################################################",
+	"###############################################################################",
+	"###############################################################################"
+]
+const WEDGEGRAVE_ROWS: PackedStringArray = [
+	"##############################################################################",
+	"#S############################################################################",
+	"#.############################################################################",
+	"#H####...................H####################################################",
+	"#.####.tttttttttttttt####H####################################################",
+	"#H####.tttttttttttttt####H####################################################",
+	"#.####.tttttttttttttt####H####################################################",
+	"#H####.tttttttttttttt####H####################################################",
+	"#.####.tttttttttttttt####H####################################################",
+	"#H####.tttttttttttttt####H####################################################",
+	"#.####.##################H####################################################",
+	"#H........L.........#####H####################################################",
+	"#########E#########H.....H####################################################",
+	"#########################H####################################################",
+	"#########################H####################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH############################################",
+	"##############################################################################",
+	"##############################################################################",
+	"##############################################################################",
+	"##############################################################################"
+]
+const COURTCAIRN_ROWS: PackedStringArray = [
+	"#############################################################################",
+	"#S###########################################################################",
+	"#.###########################################################################",
+	"#H####...................H###################################################",
+	"#.####.ssssssssssssss####H###################################################",
+	"#H####.ssssssssssssss####H###################################################",
+	"#.####.ssssssssssssss####H###################################################",
+	"#H####.ssssssssssssss####H###################################################",
+	"#.####.ssssssssssssss####H###################################################",
+	"#H####.ssssssssssssss####H###################################################",
+	"#.####.##################H###################################################",
+	"#H........L.........#####H###################################################",
+	"#########E#########H.....H###################################################",
+	"#########################H###################################################",
+	"#########################H###################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH###########################################",
+	"#############################################################################",
+	"#############################################################################",
+	"#############################################################################",
+	"#############################################################################"
+]
+const LONGBARROW_ROWS: PackedStringArray = [
+	"############################################################################",
+	"#S##########################################################################",
+	"#.##########################################################################",
+	"#H####...................H##################################################",
+	"#.####.rrrrrrrrrrrrrr####H##################################################",
+	"#H####.rrrrrrrrrrrrrr####H##################################################",
+	"#.####.rrrrrrrrrrrrrr####H##################################################",
+	"#H####.rrrrrrrrrrrrrr####H##################################################",
+	"#.####.rrrrrrrrrrrrrr####H##################################################",
+	"#H####.rrrrrrrrrrrrrr####H##################################################",
+	"#.####.##################H##################################################",
+	"#H........L.........#####H##################################################",
+	"#########E#########H.....H##################################################",
+	"#########################H##################################################",
+	"#########################H##################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH##########################################",
+	"############################################################################",
+	"############################################################################",
+	"############################################################################",
+	"############################################################################"
+]
+const PASSAGEGRAVE_ROWS: PackedStringArray = [
+	"###########################################################################",
+	"#S#########################################################################",
+	"#.#########################################################################",
+	"#H####...................H#################################################",
+	"#.####.qqqqqqqqqqqqqq####H#################################################",
+	"#H####.qqqqqqqqqqqqqq####H#################################################",
+	"#.####.qqqqqqqqqqqqqq####H#################################################",
+	"#H####.qqqqqqqqqqqqqq####H#################################################",
+	"#.####.qqqqqqqqqqqqqq####H#################################################",
+	"#H####.qqqqqqqqqqqqqq####H#################################################",
+	"#.####.##################H#################################################",
+	"#H........L.........#####H#################################################",
+	"#########E#########H.....H#################################################",
+	"#########################H#################################################",
+	"#########################H#################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#########################################",
+	"###########################################################################",
+	"###########################################################################",
+	"###########################################################################",
+	"###########################################################################"
+]
+const GALLERYGRAVE_ROWS: PackedStringArray = [
+	"##########################################################################",
+	"#S########################################################################",
+	"#.########################################################################",
+	"#H####...................H################################################",
+	"#.####.pppppppppppppp####H################################################",
+	"#H####.pppppppppppppp####H################################################",
+	"#.####.pppppppppppppp####H################################################",
+	"#H####.pppppppppppppp####H################################################",
+	"#.####.pppppppppppppp####H################################################",
+	"#H####.pppppppppppppp####H################################################",
+	"#.####.##################H################################################",
+	"#H........L.........#####H################################################",
+	"#########E#########H.....H################################################",
+	"#########################H################################################",
+	"#########################H################################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH########################################",
+	"##########################################################################",
+	"##########################################################################",
+	"##########################################################################",
+	"##########################################################################"
+]
+const PERISTALITH_ROWS: PackedStringArray = [
+	"#########################################################################",
+	"#S#######################################################################",
+	"#.#######################################################################",
+	"#H####...................H###############################################",
+	"#.####.oooooooooooooo####H###############################################",
+	"#H####.oooooooooooooo####H###############################################",
+	"#.####.oooooooooooooo####H###############################################",
+	"#H####.oooooooooooooo####H###############################################",
+	"#.####.oooooooooooooo####H###############################################",
+	"#H####.oooooooooooooo####H###############################################",
+	"#.####.##################H###############################################",
+	"#H........L.........#####H###############################################",
+	"#########E#########H.....H###############################################",
+	"#########################H###############################################",
+	"#########################H###############################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#######################################",
+	"#########################################################################",
+	"#########################################################################",
+	"#########################################################################",
+	"#########################################################################"
+]
+const KISTVAEN_ROWS: PackedStringArray = [
+	"########################################################################",
+	"#S######################################################################",
+	"#.######################################################################",
+	"#H####...................H##############################################",
+	"#.####.nnnnnnnnnnnnnn####H##############################################",
+	"#H####.nnnnnnnnnnnnnn####H##############################################",
+	"#.####.nnnnnnnnnnnnnn####H##############################################",
+	"#H####.nnnnnnnnnnnnnn####H##############################################",
+	"#.####.nnnnnnnnnnnnnn####H##############################################",
+	"#H####.nnnnnnnnnnnnnn####H##############################################",
+	"#.####.##################H##############################################",
+	"#H........L.........#####H##############################################",
+	"#########E#########H.....H##############################################",
+	"#########################H##############################################",
+	"#########################H##############################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH######################################",
+	"########################################################################",
+	"########################################################################",
+	"########################################################################",
+	"########################################################################"
+]
+const CIST_ROWS: PackedStringArray = [
+	"#######################################################################",
+	"#S#####################################################################",
+	"#.#####################################################################",
+	"#H####...................H#############################################",
+	"#.####.mmmmmmmmmmmmmm####H#############################################",
+	"#H####.mmmmmmmmmmmmmm####H#############################################",
+	"#.####.mmmmmmmmmmmmmm####H#############################################",
+	"#H####.mmmmmmmmmmmmmm####H#############################################",
+	"#.####.mmmmmmmmmmmmmm####H#############################################",
+	"#H####.mmmmmmmmmmmmmm####H#############################################",
+	"#.####.##################H#############################################",
+	"#H........L.........#####H#############################################",
+	"#########E#########H.....H#############################################",
+	"#########################H#############################################",
+	"#########################H#############################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#####################################",
+	"#######################################################################",
+	"#######################################################################",
+	"#######################################################################",
+	"#######################################################################"
+]
+const ORTHOSTAT_ROWS: PackedStringArray = [
+	"######################################################################",
+	"#S####################################################################",
+	"#.####################################################################",
+	"#H####...................H############################################",
+	"#.####.llllllllllllll####H############################################",
+	"#H####.llllllllllllll####H############################################",
+	"#.####.llllllllllllll####H############################################",
+	"#H####.llllllllllllll####H############################################",
+	"#.####.llllllllllllll####H############################################",
+	"#H####.llllllllllllll####H############################################",
+	"#.####.##################H############################################",
+	"#H........L.........#####H############################################",
+	"#########E#########H.....H############################################",
+	"#########################H############################################",
+	"#########################H############################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH####################################",
+	"######################################################################",
+	"######################################################################",
+	"######################################################################",
+	"######################################################################"
+]
+const MONOLITH_ROWS: PackedStringArray = [
+	"#####################################################################",
+	"#S###################################################################",
+	"#.###################################################################",
+	"#H####...................H###########################################",
+	"#.####.kkkkkkkkkkkkkk####H###########################################",
+	"#H####.kkkkkkkkkkkkkk####H###########################################",
+	"#.####.kkkkkkkkkkkkkk####H###########################################",
+	"#H####.kkkkkkkkkkkkkk####H###########################################",
+	"#.####.kkkkkkkkkkkkkk####H###########################################",
+	"#H####.kkkkkkkkkkkkkk####H###########################################",
+	"#.####.##################H###########################################",
+	"#H........L.........#####H###########################################",
+	"#########E#########H.....H###########################################",
+	"#########################H###########################################",
+	"#########################H###########################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH###################################",
+	"#####################################################################",
+	"#####################################################################",
+	"#####################################################################",
+	"#####################################################################"
+]
+const TRILITHON_ROWS: PackedStringArray = [
+	"####################################################################",
+	"#S##################################################################",
+	"#.##################################################################",
+	"#H####...................H##########################################",
+	"#.####.jjjjjjjjjjjjjj####H##########################################",
+	"#H####.jjjjjjjjjjjjjj####H##########################################",
+	"#.####.jjjjjjjjjjjjjj####H##########################################",
+	"#H####.jjjjjjjjjjjjjj####H##########################################",
+	"#.####.jjjjjjjjjjjjjj####H##########################################",
+	"#H####.jjjjjjjjjjjjjj####H##########################################",
+	"#.####.##################H##########################################",
+	"#H........L.........#####H##########################################",
+	"#########E#########H.....H##########################################",
+	"#########################H##########################################",
+	"#########################H##########################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH##################################",
+	"####################################################################",
+	"####################################################################",
+	"####################################################################",
+	"####################################################################"
+]
+const MENHIR_ROWS: PackedStringArray = [
+	"###################################################################",
+	"#S#################################################################",
+	"#.#################################################################",
+	"#H####...................H#########################################",
+	"#.####.iiiiiiiiiiiiii####H#########################################",
+	"#H####.iiiiiiiiiiiiii####H#########################################",
+	"#.####.iiiiiiiiiiiiii####H#########################################",
+	"#H####.iiiiiiiiiiiiii####H#########################################",
+	"#.####.iiiiiiiiiiiiii####H#########################################",
+	"#H####.iiiiiiiiiiiiii####H#########################################",
+	"#.####.##################H#########################################",
+	"#H........L.........#####H#########################################",
+	"#########E#########H.....H#########################################",
+	"#########################H#########################################",
+	"#########################H#########################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH#################################",
+	"###################################################################",
+	"###################################################################",
+	"###################################################################",
+	"###################################################################"
+]
+const CROMLECH_ROWS: PackedStringArray = [
+	"##################################################################",
+	"#S################################################################",
+	"#.################################################################",
+	"#H####...................H########################################",
+	"#.####.hhhhhhhhhhhhhh####H########################################",
+	"#H####.hhhhhhhhhhhhhh####H########################################",
+	"#.####.hhhhhhhhhhhhhh####H########################################",
+	"#H####.hhhhhhhhhhhhhh####H########################################",
+	"#.####.hhhhhhhhhhhhhh####H########################################",
+	"#H####.hhhhhhhhhhhhhh####H########################################",
+	"#.####.##################H########################################",
+	"#H........L.........#####H########################################",
+	"#########E#########H.....H########################################",
+	"#########################H########################################",
+	"#########################H########################################",
+	"#########################HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH######",
+	"#########################HHHHHHHHH################################",
+	"##################################################################",
+	"##################################################################",
+	"##################################################################",
+	"##################################################################",
+]
+
+
+
+
+
+
+
 
 enum Tile { WALL, FLOOR, HAZARD, LIFT }
 enum Mark { NONE, CORRIDOR, WALL, HAZARD }
@@ -2204,7 +3614,7 @@ static var _floor_list: Array = []
 
 static func floors() -> Array:
 	if _floor_list.is_empty():
-		_floor_list = [_make_cellar(), _make_cistern(), _make_cloister(), _make_crypt(), _make_ossuary(), _make_reliquary(), _make_undercroft(), _make_wellhouse(), _make_scriptorium(), _make_binding(), _make_chartroom(), _make_bellloft(), _make_clockroom(), _make_font(), _make_apse(), _make_choir(), _make_rood(), _make_crossing(), _make_transept(), _make_ambulatory(), _make_chevet(), _make_retrochoir(), _make_ladychapel(), _make_feretory(), _make_chantry(), _make_sacristy(), _make_pyx(), _make_aumbry(), _make_piscina(), _make_sedilia(), _make_credence(), _make_reredos(), _make_predella(), _make_dossal(), _make_retable(), _make_tester(), _make_riddel(), _make_frontal(), _make_pall(), _make_herse(), _make_catafalque(), _make_bier(), _make_cerecloth(), _make_hearse(), _make_shroud(), _make_pyre(), _make_cenotaph(), _make_winding(), _make_charnel(), _make_sepulchre(), _make_vault(), _make_cairn(), _make_columbarium(), _make_loculus(), _make_arcosolium(), _make_cubiculum(), _make_hypogeum(), _make_catacomb()]
+		_floor_list = [_make_cellar(), _make_cistern(), _make_cloister(), _make_crypt(), _make_ossuary(), _make_reliquary(), _make_undercroft(), _make_wellhouse(), _make_scriptorium(), _make_binding(), _make_chartroom(), _make_bellloft(), _make_clockroom(), _make_font(), _make_apse(), _make_choir(), _make_rood(), _make_crossing(), _make_transept(), _make_ambulatory(), _make_chevet(), _make_retrochoir(), _make_ladychapel(), _make_feretory(), _make_chantry(), _make_sacristy(), _make_pyx(), _make_aumbry(), _make_piscina(), _make_sedilia(), _make_credence(), _make_reredos(), _make_predella(), _make_dossal(), _make_retable(), _make_tester(), _make_riddel(), _make_frontal(), _make_pall(), _make_herse(), _make_catafalque(), _make_bier(), _make_cerecloth(), _make_hearse(), _make_shroud(), _make_pyre(), _make_cenotaph(), _make_winding(), _make_charnel(), _make_sepulchre(), _make_vault(), _make_cairn(), _make_columbarium(), _make_loculus(), _make_arcosolium(), _make_cubiculum(), _make_hypogeum(), _make_catacomb(), _make_mausoleum(), _make_tumulus(), _make_barrow(), _make_dolmen(), _make_cromlech(), _make_menhir(), _make_trilithon(), _make_monolith(), _make_orthostat(), _make_cist(), _make_kistvaen(), _make_peristalith(), _make_gallerygrave(), _make_passagegrave(), _make_longbarrow(), _make_courtcairn(), _make_wedgegrave(), _make_portaltomb(), _make_hunebed(), _make_chamberedcairn(), _make_stalledcairn(), _make_heelcairn(), _make_ringcairn(), _make_boulderburial(), _make_entrancegrave(), _make_courtgrave(), _make_quoit(), _make_clava(), _make_souterrain(), _make_leacht(), _make_fulacht(), _make_carnedd(), _make_henge(), _make_dysse(), _make_gallan(), _make_sarsen(), _make_tolmen(), _make_talayot()]
 	return _floor_list
 
 
@@ -3520,6 +4930,1304 @@ static func _make_catacomb() -> Floor:
 	floor.record = CATACOMB_RECORD
 	return floor
 
+static func _make_mausoleum() -> Floor:
+	var floor := Floor.new()
+	floor.id = "mausoleum"
+	floor.title = "The Mausoleum"
+	floor.rows = MAUSOLEUM_ROWS
+	floor.loop_name = "Mausoleum ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	floor.loop = ring
+	floor.record = MAUSOLEUM_RECORD
+	return floor
+
+static func _make_tumulus() -> Floor:
+	var floor := Floor.new()
+	floor.id = "tumulus"
+	floor.title = "The Tumulus"
+	floor.rows = TUMULUS_ROWS
+	floor.loop_name = "Tumulus ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	floor.loop = ring
+	floor.record = TUMULUS_RECORD
+	return floor
+
+static func _make_barrow() -> Floor:
+	var floor := Floor.new()
+	floor.id = "barrow"
+	floor.title = "The Barrow"
+	floor.rows = BARROW_ROWS
+	floor.loop_name = "Barrow ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	floor.loop = ring
+	floor.record = BARROW_RECORD
+	return floor
+
+static func _make_dolmen() -> Floor:
+	var floor := Floor.new()
+	floor.id = "dolmen"
+	floor.title = "The Dolmen"
+	floor.rows = DOLMEN_ROWS
+	floor.loop_name = "Dolmen ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = DOLMEN_RECORD
+	return floor
+
+static func _make_talayot() -> Floor:
+	var floor := Floor.new()
+	floor.id = "talayot"
+	floor.title = "The Talayot"
+	floor.rows = TALAYOT_ROWS
+	floor.loop_name = "Talayot ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = TALAYOT_RECORD
+	return floor
+
+
+static func _make_tolmen() -> Floor:
+	var floor := Floor.new()
+	floor.id = "tolmen"
+	floor.title = "The Tolmen"
+	floor.rows = TOLMEN_ROWS
+	floor.loop_name = "Tolmen ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = TOLMEN_RECORD
+	return floor
+
+
+static func _make_sarsen() -> Floor:
+	var floor := Floor.new()
+	floor.id = "sarsen"
+	floor.title = "The Sarsen"
+	floor.rows = SARSEN_ROWS
+	floor.loop_name = "Sarsen ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = SARSEN_RECORD
+	return floor
+
+
+static func _make_gallan() -> Floor:
+	var floor := Floor.new()
+	floor.id = "gallan"
+	floor.title = "The Gallan"
+	floor.rows = GALLAN_ROWS
+	floor.loop_name = "Gallan ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = GALLAN_RECORD
+	return floor
+
+
+static func _make_dysse() -> Floor:
+	var floor := Floor.new()
+	floor.id = "dysse"
+	floor.title = "The Dysse"
+	floor.rows = DYSSE_ROWS
+	floor.loop_name = "Dysse ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = DYSSE_RECORD
+	return floor
+
+
+static func _make_henge() -> Floor:
+	var floor := Floor.new()
+	floor.id = "henge"
+	floor.title = "The Henge"
+	floor.rows = HENGE_ROWS
+	floor.loop_name = "Henge ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = HENGE_RECORD
+	return floor
+
+
+static func _make_carnedd() -> Floor:
+	var floor := Floor.new()
+	floor.id = "carnedd"
+	floor.title = "The Carnedd"
+	floor.rows = CARNEDD_ROWS
+	floor.loop_name = "Carnedd ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = CARNEDD_RECORD
+	return floor
+
+
+static func _make_fulacht() -> Floor:
+	var floor := Floor.new()
+	floor.id = "fulacht"
+	floor.title = "The Fulacht"
+	floor.rows = FULACHT_ROWS
+	floor.loop_name = "Fulacht ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = FULACHT_RECORD
+	return floor
+
+
+static func _make_leacht() -> Floor:
+	var floor := Floor.new()
+	floor.id = "leacht"
+	floor.title = "The Leacht"
+	floor.rows = LEACHT_ROWS
+	floor.loop_name = "Leacht ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = LEACHT_RECORD
+	return floor
+
+
+static func _make_souterrain() -> Floor:
+	var floor := Floor.new()
+	floor.id = "souterrain"
+	floor.title = "The Souterrain"
+	floor.rows = SOUTERRAIN_ROWS
+	floor.loop_name = "Souterrain ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = SOUTERRAIN_RECORD
+	return floor
+
+
+static func _make_clava() -> Floor:
+	var floor := Floor.new()
+	floor.id = "clava"
+	floor.title = "The Clava"
+	floor.rows = CLAVA_ROWS
+	floor.loop_name = "Clava ring"
+	var ring: Array = []
+	for x in range(6, 25):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = CLAVA_RECORD
+	return floor
+
+
+static func _make_quoit() -> Floor:
+	var floor := Floor.new()
+	floor.id = "quoit"
+	floor.title = "The Quoit"
+	floor.rows = QUOIT_ROWS
+	floor.loop_name = "Quoit ring"
+	var ring: Array = []
+	for x in range(6, 24):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = QUOIT_RECORD
+	return floor
+
+
+static func _make_courtgrave() -> Floor:
+	var floor := Floor.new()
+	floor.id = "courtgrave"
+	floor.title = "The Courtgrave"
+	floor.rows = COURTGRAVE_ROWS
+	floor.loop_name = "Courtgrave ring"
+	var ring: Array = []
+	for x in range(6, 23):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = COURTGRAVE_RECORD
+	return floor
+
+
+static func _make_entrancegrave() -> Floor:
+	var floor := Floor.new()
+	floor.id = "entrancegrave"
+	floor.title = "The Entrancegrave"
+	floor.rows = ENTRANCEGRAVE_ROWS
+	floor.loop_name = "Entrancegrave ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = ENTRANCEGRAVE_RECORD
+	return floor
+
+
+static func _make_boulderburial() -> Floor:
+	var floor := Floor.new()
+	floor.id = "boulderburial"
+	floor.title = "The Boulderburial"
+	floor.rows = BOULDERBURIAL_ROWS
+	floor.loop_name = "Boulderburial ring"
+	var ring: Array = []
+	for x in range(6, 21):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = BOULDERBURIAL_RECORD
+	return floor
+
+
+static func _make_ringcairn() -> Floor:
+	var floor := Floor.new()
+	floor.id = "ringcairn"
+	floor.title = "The Ringcairn"
+	floor.rows = RINGCAIRN_ROWS
+	floor.loop_name = "Ringcairn ring"
+	var ring: Array = []
+	for x in range(6, 20):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = RINGCAIRN_RECORD
+	return floor
+
+
+static func _make_heelcairn() -> Floor:
+	var floor := Floor.new()
+	floor.id = "heelcairn"
+	floor.title = "The Heelcairn"
+	floor.rows = HEELCAIRN_ROWS
+	floor.loop_name = "Heelcairn ring"
+	var ring: Array = []
+	for x in range(6, 19):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = HEELCAIRN_RECORD
+	return floor
+
+
+static func _make_stalledcairn() -> Floor:
+	var floor := Floor.new()
+	floor.id = "stalledcairn"
+	floor.title = "The Stalledcairn"
+	floor.rows = STALLEDCAIRN_ROWS
+	floor.loop_name = "Stalledcairn ring"
+	var ring: Array = []
+	for x in range(6, 18):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = STALLEDCAIRN_RECORD
+	return floor
+
+
+static func _make_chamberedcairn() -> Floor:
+	var floor := Floor.new()
+	floor.id = "chamberedcairn"
+	floor.title = "The Chamberedcairn"
+	floor.rows = CHAMBEREDCAIRN_ROWS
+	floor.loop_name = "Chamberedcairn ring"
+	var ring: Array = []
+	for x in range(6, 17):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = CHAMBEREDCAIRN_RECORD
+	return floor
+
+
+static func _make_hunebed() -> Floor:
+	var floor := Floor.new()
+	floor.id = "hunebed"
+	floor.title = "The Hunebed"
+	floor.rows = HUNEBED_ROWS
+	floor.loop_name = "Hunebed ring"
+	var ring: Array = []
+	for x in range(6, 18):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = HUNEBED_RECORD
+	return floor
+
+
+static func _make_portaltomb() -> Floor:
+	var floor := Floor.new()
+	floor.id = "portaltomb"
+	floor.title = "The Portaltomb"
+	floor.rows = PORTALTOMB_ROWS
+	floor.loop_name = "Portaltomb ring"
+	var ring: Array = []
+	for x in range(6, 19):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = PORTALTOMB_RECORD
+	return floor
+
+
+static func _make_wedgegrave() -> Floor:
+	var floor := Floor.new()
+	floor.id = "wedgegrave"
+	floor.title = "The Wedgegrave"
+	floor.rows = WEDGEGRAVE_ROWS
+	floor.loop_name = "Wedgegrave ring"
+	var ring: Array = []
+	for x in range(6, 20):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = WEDGEGRAVE_RECORD
+	return floor
+
+
+static func _make_courtcairn() -> Floor:
+	var floor := Floor.new()
+	floor.id = "courtcairn"
+	floor.title = "The Courtcairn"
+	floor.rows = COURTCAIRN_ROWS
+	floor.loop_name = "Courtcairn ring"
+	var ring: Array = []
+	for x in range(6, 21):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = COURTCAIRN_RECORD
+	return floor
+
+
+static func _make_longbarrow() -> Floor:
+	var floor := Floor.new()
+	floor.id = "longbarrow"
+	floor.title = "The Longbarrow"
+	floor.rows = LONGBARROW_ROWS
+	floor.loop_name = "Longbarrow ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = LONGBARROW_RECORD
+	return floor
+
+
+static func _make_passagegrave() -> Floor:
+	var floor := Floor.new()
+	floor.id = "passagegrave"
+	floor.title = "The Passagegrave"
+	floor.rows = PASSAGEGRAVE_ROWS
+	floor.loop_name = "Passagegrave ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = PASSAGEGRAVE_RECORD
+	return floor
+
+
+static func _make_gallerygrave() -> Floor:
+	var floor := Floor.new()
+	floor.id = "gallerygrave"
+	floor.title = "The Gallerygrave"
+	floor.rows = GALLERYGRAVE_ROWS
+	floor.loop_name = "Gallerygrave ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = GALLERYGRAVE_RECORD
+	return floor
+
+
+static func _make_peristalith() -> Floor:
+	var floor := Floor.new()
+	floor.id = "peristalith"
+	floor.title = "The Peristalith"
+	floor.rows = PERISTALITH_ROWS
+	floor.loop_name = "Peristalith ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(19, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = PERISTALITH_RECORD
+	return floor
+
+
+static func _make_kistvaen() -> Floor:
+	var floor := Floor.new()
+	floor.id = "kistvaen"
+	floor.title = "The Kistvaen"
+	floor.rows = KISTVAEN_ROWS
+	floor.loop_name = "Kistvaen ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(18, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = KISTVAEN_RECORD
+	return floor
+
+
+static func _make_cist() -> Floor:
+	var floor := Floor.new()
+	floor.id = "cist"
+	floor.title = "The Cist"
+	floor.rows = CIST_ROWS
+	floor.loop_name = "Cist ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(17, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = CIST_RECORD
+	return floor
+
+
+static func _make_orthostat() -> Floor:
+	var floor := Floor.new()
+	floor.id = "orthostat"
+	floor.title = "The Orthostat"
+	floor.rows = ORTHOSTAT_ROWS
+	floor.loop_name = "Orthostat ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(16, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = ORTHOSTAT_RECORD
+	return floor
+
+
+static func _make_monolith() -> Floor:
+	var floor := Floor.new()
+	floor.id = "monolith"
+	floor.title = "The Monolith"
+	floor.rows = MONOLITH_ROWS
+	floor.loop_name = "Monolith ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(15, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = MONOLITH_RECORD
+	return floor
+
+
+static func _make_trilithon() -> Floor:
+	var floor := Floor.new()
+	floor.id = "trilithon"
+	floor.title = "The Trilithon"
+	floor.rows = TRILITHON_ROWS
+	floor.loop_name = "Trilithon ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(14, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = TRILITHON_RECORD
+	return floor
+
+
+static func _make_menhir() -> Floor:
+	var floor := Floor.new()
+	floor.id = "menhir"
+	floor.title = "The Menhir"
+	floor.rows = MENHIR_ROWS
+	floor.loop_name = "Menhir ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(13, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = MENHIR_RECORD
+	return floor
+
+
+static func _make_cromlech() -> Floor:
+	var floor := Floor.new()
+	floor.id = "cromlech"
+	floor.title = "The Cromlech"
+	floor.rows = CROMLECH_ROWS
+	floor.loop_name = "Cromlech ring"
+	var ring: Array = []
+	for x in range(6, 22):
+		ring.append(Vector2i(x, 3))
+	ring.append(Vector2i(22, 3))
+	ring.append(Vector2i(23, 3))
+	ring.append(Vector2i(24, 3))
+	ring.append(Vector2i(11, 11))
+	ring.append(Vector2i(12, 11))
+	ring.append(Vector2i(10, 11))
+	ring.append(Vector2i(9, 11))
+	ring.append(Vector2i(8, 11))
+	ring.append(Vector2i(7, 11))
+	ring.append(Vector2i(6, 11))
+	ring.append(Vector2i(6, 10))
+	for y in range(9, 3, -1):
+		ring.append(Vector2i(6, y))
+	ring.append(Vector2i(5, 11))
+	ring.append(Vector2i(4, 11))
+	ring.append(Vector2i(3, 11))
+	ring.append(Vector2i(2, 11))
+	floor.loop = ring
+	floor.record = CROMLECH_RECORD
+	return floor
+
 
 static func width(floor: Floor = null) -> int:
 	return _use(floor).rows[0].length()
@@ -4008,6 +6716,82 @@ static func ahead_line(state: RunState) -> String:
 				return "Ahead: the hypogeum. It inks as a wall."
 			if glyph_at(n, plan) == "c":
 				return "Ahead: the catacomb. It inks as a wall."
+			if glyph_at(n, plan) == "d":
+				return "Ahead: the mausoleum. It inks as a wall."
+			if glyph_at(n, plan) == "e":
+				return "Ahead: the tumulus. It inks as a wall."
+			if glyph_at(n, plan) == "f":
+				return "Ahead: the barrow. It inks as a wall."
+			if glyph_at(n, plan) == "g":
+				return "Ahead: the dolmen. It inks as a wall."
+			if glyph_at(n, plan) == "h":
+				return "Ahead: the cromlech. It inks as a wall."
+			if glyph_at(n, plan) == "i":
+				return "Ahead: the menhir. It inks as a wall."
+			if glyph_at(n, plan) == "j":
+				return "Ahead: the trilithon. It inks as a wall."
+			if glyph_at(n, plan) == "k":
+				return "Ahead: the monolith. It inks as a wall."
+			if glyph_at(n, plan) == "l":
+				return "Ahead: the orthostat. It inks as a wall."
+			if glyph_at(n, plan) == "m":
+				return "Ahead: the cist. It inks as a wall."
+			if glyph_at(n, plan) == "n":
+				return "Ahead: the kistvaen. It inks as a wall."
+			if glyph_at(n, plan) == "o":
+				return "Ahead: the peristalith. It inks as a wall."
+			if glyph_at(n, plan) == "p":
+				return "Ahead: the gallerygrave. It inks as a wall."
+			if glyph_at(n, plan) == "q":
+				return "Ahead: the passagegrave. It inks as a wall."
+			if glyph_at(n, plan) == "r":
+				return "Ahead: the longbarrow. It inks as a wall."
+			if glyph_at(n, plan) == "s":
+				return "Ahead: the courtcairn. It inks as a wall."
+			if glyph_at(n, plan) == "t":
+				return "Ahead: the wedgegrave. It inks as a wall."
+			if glyph_at(n, plan) == "u":
+				return "Ahead: the portaltomb. It inks as a wall."
+			if glyph_at(n, plan) == "v":
+				return "Ahead: the hunebed. It inks as a wall."
+			if glyph_at(n, plan) == "w":
+				return "Ahead: the chamberedcairn. It inks as a wall."
+			if glyph_at(n, plan) == "y":
+				return "Ahead: the stalledcairn. It inks as a wall."
+			if glyph_at(n, plan) == "0":
+				return "Ahead: the heelcairn. It inks as a wall."
+			if glyph_at(n, plan) == "1":
+				return "Ahead: the ringcairn. It inks as a wall."
+			if glyph_at(n, plan) == "2":
+				return "Ahead: the boulderburial. It inks as a wall."
+			if glyph_at(n, plan) == "3":
+				return "Ahead: the entrancegrave. It inks as a wall."
+			if glyph_at(n, plan) == "4":
+				return "Ahead: the courtgrave. It inks as a wall."
+			if glyph_at(n, plan) == "5":
+				return "Ahead: the quoit. It inks as a wall."
+			if glyph_at(n, plan) == "6":
+				return "Ahead: the clava. It inks as a wall."
+			if glyph_at(n, plan) == "7":
+				return "Ahead: the souterrain. It inks as a wall."
+			if glyph_at(n, plan) == "8":
+				return "Ahead: the leacht. It inks as a wall."
+			if glyph_at(n, plan) == "9":
+				return "Ahead: the fulacht. It inks as a wall."
+			if glyph_at(n, plan) == "z":
+				return "Ahead: the carnedd. It inks as a wall."
+			if glyph_at(n, plan) == "¡":
+				return "Ahead: the henge. It inks as a wall."
+			if glyph_at(n, plan) == "¢":
+				return "Ahead: the dysse. It inks as a wall."
+			if glyph_at(n, plan) == "£":
+				return "Ahead: the gallan. It inks as a wall."
+			if glyph_at(n, plan) == "¤":
+				return "Ahead: the sarsen. It inks as a wall."
+			if glyph_at(n, plan) == "¥":
+				return "Ahead: the tolmen. It inks as a wall."
+			if glyph_at(n, plan) == "¦":
+				return "Ahead: the talayot. It inks as a wall."
 			return "Ahead: wall."
 		Tile.HAZARD:
 			if plan != null and plan.id == "cistern":
@@ -4124,6 +6908,82 @@ static func ahead_line(state: RunState) -> String:
 				return "Ahead: a hypogeum crack. Stepping inks it and costs no extra oil."
 			if plan != null and plan.id == "catacomb":
 				return "Ahead: a catacomb crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "mausoleum":
+				return "Ahead: a mausoleum crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "tumulus":
+				return "Ahead: a tumulus crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "barrow":
+				return "Ahead: a barrow crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "dolmen":
+				return "Ahead: a dolmen crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "cromlech":
+				return "Ahead: a cromlech crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "menhir":
+				return "Ahead: a menhir crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "trilithon":
+				return "Ahead: a trilithon crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "monolith":
+				return "Ahead: a monolith crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "orthostat":
+				return "Ahead: an orthostat crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "cist":
+				return "Ahead: a cist crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "kistvaen":
+				return "Ahead: a kistvaen crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "peristalith":
+				return "Ahead: a peristalith crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "gallerygrave":
+				return "Ahead: a gallerygrave crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "passagegrave":
+				return "Ahead: a passagegrave crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "longbarrow":
+				return "Ahead: a longbarrow crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "courtcairn":
+				return "Ahead: a courtcairn crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "wedgegrave":
+				return "Ahead: a wedgegrave crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "portaltomb":
+				return "Ahead: a portaltomb crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "hunebed":
+				return "Ahead: a hunebed crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "chamberedcairn":
+				return "Ahead: a chamberedcairn crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "stalledcairn":
+				return "Ahead: a stalledcairn crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "heelcairn":
+				return "Ahead: a heelcairn crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "ringcairn":
+				return "Ahead: a ringcairn crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "boulderburial":
+				return "Ahead: a boulderburial crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "entrancegrave":
+				return "Ahead: an entrancegrave crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "courtgrave":
+				return "Ahead: a courtgrave crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "quoit":
+				return "Ahead: a quoit crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "clava":
+				return "Ahead: a clava crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "souterrain":
+				return "Ahead: a souterrain crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "leacht":
+				return "Ahead: a leacht crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "fulacht":
+				return "Ahead: a fulacht crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "carnedd":
+				return "Ahead: a carnedd crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "henge":
+				return "Ahead: a henge crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "dysse":
+				return "Ahead: a dysse crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "gallan":
+				return "Ahead: a gallan crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "sarsen":
+				return "Ahead: a sarsen crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "tolmen":
+				return "Ahead: a tolmen crack. Stepping inks it and costs no extra oil."
+			if plan != null and plan.id == "talayot":
+				return "Ahead: a talayot crack. Stepping inks it and costs no extra oil."
 			return "Ahead: a hazard crack. Stepping inks it and costs no extra oil."
 		Tile.LIFT:
 			return "Ahead: the lift. Stepping on carries the sheet out."
@@ -4311,6 +7171,82 @@ static func step(state: RunState, dir: Vector2i) -> Dictionary:
 				return _pack(state, false, false, false, 0, true, "You tap the hypogeum and ink it if the square was blank.")
 			if glyph_at(target, plan) == "c":
 				return _pack(state, false, false, false, 0, true, "You tap the catacomb and ink it if the square was blank.")
+			if glyph_at(target, plan) == "d":
+				return _pack(state, false, false, false, 0, true, "You tap the mausoleum and ink it if the square was blank.")
+			if glyph_at(target, plan) == "e":
+				return _pack(state, false, false, false, 0, true, "You tap the tumulus and ink it if the square was blank.")
+			if glyph_at(target, plan) == "f":
+				return _pack(state, false, false, false, 0, true, "You tap the barrow and ink it if the square was blank.")
+			if glyph_at(target, plan) == "g":
+				return _pack(state, false, false, false, 0, true, "You tap the dolmen and ink it if the square was blank.")
+			if glyph_at(target, plan) == "h":
+				return _pack(state, false, false, false, 0, true, "You tap the cromlech and ink it if the square was blank.")
+			if glyph_at(target, plan) == "i":
+				return _pack(state, false, false, false, 0, true, "You tap the menhir and ink it if the square was blank.")
+			if glyph_at(target, plan) == "j":
+				return _pack(state, false, false, false, 0, true, "You tap the trilithon and ink it if the square was blank.")
+			if glyph_at(target, plan) == "k":
+				return _pack(state, false, false, false, 0, true, "You tap the monolith and ink it if the square was blank.")
+			if glyph_at(target, plan) == "l":
+				return _pack(state, false, false, false, 0, true, "You tap the orthostat and ink it if the square was blank.")
+			if glyph_at(target, plan) == "m":
+				return _pack(state, false, false, false, 0, true, "You tap the cist and ink it if the square was blank.")
+			if glyph_at(target, plan) == "n":
+				return _pack(state, false, false, false, 0, true, "You tap the kistvaen and ink it if the square was blank.")
+			if glyph_at(target, plan) == "o":
+				return _pack(state, false, false, false, 0, true, "You tap the peristalith and ink it if the square was blank.")
+			if glyph_at(target, plan) == "p":
+				return _pack(state, false, false, false, 0, true, "You tap the gallerygrave and ink it if the square was blank.")
+			if glyph_at(target, plan) == "q":
+				return _pack(state, false, false, false, 0, true, "You tap the passagegrave and ink it if the square was blank.")
+			if glyph_at(target, plan) == "r":
+				return _pack(state, false, false, false, 0, true, "You tap the longbarrow and ink it if the square was blank.")
+			if glyph_at(target, plan) == "s":
+				return _pack(state, false, false, false, 0, true, "You tap the courtcairn and ink it if the square was blank.")
+			if glyph_at(target, plan) == "t":
+				return _pack(state, false, false, false, 0, true, "You tap the wedgegrave and ink it if the square was blank.")
+			if glyph_at(target, plan) == "u":
+				return _pack(state, false, false, false, 0, true, "You tap the portaltomb and ink it if the square was blank.")
+			if glyph_at(target, plan) == "v":
+				return _pack(state, false, false, false, 0, true, "You tap the hunebed and ink it if the square was blank.")
+			if glyph_at(target, plan) == "w":
+				return _pack(state, false, false, false, 0, true, "You tap the chamberedcairn and ink it if the square was blank.")
+			if glyph_at(target, plan) == "y":
+				return _pack(state, false, false, false, 0, true, "You tap the stalledcairn and ink it if the square was blank.")
+			if glyph_at(target, plan) == "0":
+				return _pack(state, false, false, false, 0, true, "You tap the heelcairn and ink it if the square was blank.")
+			if glyph_at(target, plan) == "1":
+				return _pack(state, false, false, false, 0, true, "You tap the ringcairn and ink it if the square was blank.")
+			if glyph_at(target, plan) == "2":
+				return _pack(state, false, false, false, 0, true, "You tap the boulderburial and ink it if the square was blank.")
+			if glyph_at(target, plan) == "3":
+				return _pack(state, false, false, false, 0, true, "You tap the entrancegrave and ink it if the square was blank.")
+			if glyph_at(target, plan) == "4":
+				return _pack(state, false, false, false, 0, true, "You tap the courtgrave and ink it if the square was blank.")
+			if glyph_at(target, plan) == "5":
+				return _pack(state, false, false, false, 0, true, "You tap the quoit and ink it if the square was blank.")
+			if glyph_at(target, plan) == "6":
+				return _pack(state, false, false, false, 0, true, "You tap the clava and ink it if the square was blank.")
+			if glyph_at(target, plan) == "7":
+				return _pack(state, false, false, false, 0, true, "You tap the souterrain and ink it if the square was blank.")
+			if glyph_at(target, plan) == "8":
+				return _pack(state, false, false, false, 0, true, "You tap the leacht and ink it if the square was blank.")
+			if glyph_at(target, plan) == "9":
+				return _pack(state, false, false, false, 0, true, "You tap the fulacht and ink it if the square was blank.")
+			if glyph_at(target, plan) == "z":
+				return _pack(state, false, false, false, 0, true, "You tap the carnedd and ink it if the square was blank.")
+			if glyph_at(target, plan) == "¡":
+				return _pack(state, false, false, false, 0, true, "You tap the henge and ink it if the square was blank.")
+			if glyph_at(target, plan) == "¢":
+				return _pack(state, false, false, false, 0, true, "You tap the dysse and ink it if the square was blank.")
+			if glyph_at(target, plan) == "£":
+				return _pack(state, false, false, false, 0, true, "You tap the gallan and ink it if the square was blank.")
+			if glyph_at(target, plan) == "¤":
+				return _pack(state, false, false, false, 0, true, "You tap the sarsen and ink it if the square was blank.")
+			if glyph_at(target, plan) == "¥":
+				return _pack(state, false, false, false, 0, true, "You tap the tolmen and ink it if the square was blank.")
+			if glyph_at(target, plan) == "¦":
+				return _pack(state, false, false, false, 0, true, "You tap the talayot and ink it if the square was blank.")
 			return _pack(state, false, false, false, 0, true, "You tap a wall and ink it if the square was blank.")
 		if target == enemy_pos(plan):
 			return _pack(state, false, false, false, 0, true, "The warden occupies that tile.")
@@ -4446,6 +7382,82 @@ static func step(state: RunState, dir: Vector2i) -> Dictionary:
 			message = "You cross a hypogeum crack. It is inked if the square was blank."
 		elif plan != null and plan.id == "catacomb":
 			message = "You cross a catacomb crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "mausoleum":
+			message = "You cross a mausoleum crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "tumulus":
+			message = "You cross a tumulus crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "barrow":
+			message = "You cross a barrow crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "dolmen":
+			message = "You cross a dolmen crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "cromlech":
+			message = "You cross a cromlech crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "menhir":
+			message = "You cross a menhir crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "trilithon":
+			message = "You cross a trilithon crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "monolith":
+			message = "You cross a monolith crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "orthostat":
+			message = "You cross an orthostat crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "cist":
+			message = "You cross a cist crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "kistvaen":
+			message = "You cross a kistvaen crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "peristalith":
+			message = "You cross a peristalith crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "gallerygrave":
+			message = "You cross a gallerygrave crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "passagegrave":
+			message = "You cross a passagegrave crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "longbarrow":
+			message = "You cross a longbarrow crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "courtcairn":
+			message = "You cross a courtcairn crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "wedgegrave":
+			message = "You cross a wedgegrave crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "portaltomb":
+			message = "You cross a portaltomb crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "hunebed":
+			message = "You cross a hunebed crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "chamberedcairn":
+			message = "You cross a chamberedcairn crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "stalledcairn":
+			message = "You cross a stalledcairn crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "heelcairn":
+			message = "You cross a heelcairn crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "ringcairn":
+			message = "You cross a ringcairn crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "boulderburial":
+			message = "You cross a boulderburial crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "entrancegrave":
+			message = "You cross an entrancegrave crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "courtgrave":
+			message = "You cross a courtgrave crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "quoit":
+			message = "You cross a quoit crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "clava":
+			message = "You cross a clava crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "souterrain":
+			message = "You cross a souterrain crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "leacht":
+			message = "You cross a leacht crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "fulacht":
+			message = "You cross a fulacht crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "carnedd":
+			message = "You cross a carnedd crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "henge":
+			message = "You cross a henge crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "dysse":
+			message = "You cross a dysse crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "gallan":
+			message = "You cross a gallan crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "sarsen":
+			message = "You cross a sarsen crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "tolmen":
+			message = "You cross a tolmen crack. It is inked if the square was blank."
+		elif plan != null and plan.id == "talayot":
+			message = "You cross a talayot crack. It is inked if the square was blank."
 		else:
 			message = "You cross a hazard crack. It is inked if the square was blank."
 	return _pack(state, true, true, hit, MOVE_OIL + (HIT_OIL if hit else 0), false, message)
