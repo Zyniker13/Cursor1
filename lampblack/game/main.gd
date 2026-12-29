@@ -73,7 +73,7 @@ func _build_hud() -> void:
 	layer.add_child(bottom_panel)
 
 	controls_label = Label.new()
-	controls_label.text = "Arrows moveAlt+Shift+F1–F6 orielAlt+Shift+1–6 veilMeta+F19–F24 jeanMeta+Ctrl+F19–F24 linseyMeta+Alt+F19–F24 huckMeta+Shift+F19–F24 dimityMeta+Ctrl+Alt+F19–F24 osnaburgMeta+Ctrl+Shift+F19–F24 nainsookMeta+Alt+Shift+F19–F24 longclothMeta+Ctrl+Alt+Shift+F19–F24 organdyCtrl+Alt+Shift+F19–F24 tarlatanF19–F24percaleShift+F19–F24batisteAlt+1–6 southF1–F6 atticF7–F12 cellarKeypad 1–6 galleryShift+F1–F6 courtAlt+F1–F6 naveCtrl+F1–F6 cloisterCtrl+Shift+F1–F6 porchAlt+Shift+F19–F24chambrayCtrl+F19–F24seersuckerCtrl+Alt+1–6shadeCtrl+Shift+1–6screenCtrl+Alt+Shift+1–6glazeCtrl+Alt+Shift+F1–F6micaMeta+Ctrl+Alt+Shift+F1–F6baizeMeta+Ctrl+Alt+Shift+1–6scrimMeta+Ctrl+Alt+1–6gauzeMeta+Alt+1–6voileMeta+Alt+Shift+1–6lawnMeta+Shift+1–6muslinMeta+Alt+Shift+F1–F6hollandMeta+F13–18buckramMeta+Ctrl+F13–18tickingMeta+Alt+F13–18denimMeta+Shift+F13–18canvasMeta+Ctrl+Alt+F13–18drillMeta+Ctrl+Shift+F13–18twillMeta+Alt+Shift+F13–18duckMeta+Ctrl+Alt+Shift+F13–18nankeenAlt+F19–F24broadclothCtrl+Shift+F19–F24ginghamCtrl+Alt+F19–F24shirtingF25–F30zephyrShift+F25–F30poplinAlt+F25–F30sateenAlt+Shift+F25–F30failleCtrl+F25–F30grosgrainCtrl+Shift+F25–F30taffetaCtrl+Alt+F25–F30organzaCtrl+Alt+Shift+F25–F30chiffonCtrl+Alt+Shift+Meta+F25–F30georgetteAlt+Shift+Meta+F25–F30ninonShift+Meta+F25–F30charmeuseMeta+F25–F30tulleMeta+Alt+F25–F30creponMeta+Ctrl+F25–F30habotaiMeta+Ctrl+Shift+F25–F30surahMeta+Ctrl+Alt+F25–F30foulardF13–F18pongeeShift+F13–F18shantungAlt+F13–F18dupioniAlt+Shift+F13–F18bombazineCtrl+F13–F18tussahShift+Ctrl+F13–F18radzimirCtrl+Alt+F13–F18peauCtrl+Alt+Shift+F13–F18marocainCtrl+Alt+Shift+Meta+F31–F35delaineAlt+Shift+Meta+F31–F35alpacaShift+Meta+F31–F35cashmereMeta+F31–F35sergeF31–F35kerseyKp*–Kp+ meltonShift+Kp*–Kp+ merinoAlt+Kp*–Kp+ mockadoAlt+Shift+Kp*–Kp+ mogadoreCtrl+Kp*–Kp+ mohairCtrl+Shift+Kp*–Kp+ moire"
+	controls_label.text = "Arrows moveAlt+Shift+F1-F6orielAlt+Shift+1-6veilMeta+F19-F24jeanMeta+Ctrl+F19-F24linseyMeta+Alt+F19-F24huckMeta+Shift+F19-F24dimityMeta+Ctrl+Alt+F19-F24osnaburgMeta+Ctrl+Shift+F19-F24nainsookMeta+Alt+Shift+F19-F24longclothMeta+Ctrl+Alt+Shift+F19-F24organdyCtrl+Alt+Shift+F19-F24tarlatanF19-F24percaleShift+F19-F24batisteAlt+1-6southF1-F6atticF7-F12cellarKeypad1-6galleryShift+F1-F6courtAlt+F1-F6naveCtrl+F1-F6cloisterCtrl+Shift+F1-F6porchAlt+Shift+F19-F24chambrayCtrl+F19-F24seersuckerCtrl+Alt+1-6shadeCtrl+Shift+1-6screenCtrl+Alt+Shift+1-6glazeCtrl+Alt+Shift+F1-F6micaMeta+Ctrl+Alt+Shift+F1-F6baizeMeta+Ctrl+Alt+Shift+1-6scrimMeta+Ctrl+Alt+1-6gauzeMeta+Alt+1-6voileMeta+Alt+Shift+1-6lawnMeta+Shift+1-6muslinMeta+Alt+Shift+F1-F6hollandMeta+F13-18buckramMeta+Ctrl+F13-18tickingMeta+Alt+F13-18denimMeta+Shift+F13-18canvasMeta+Ctrl+Alt+F13-18drillMeta+Ctrl+Shift+F13-18twillMeta+Alt+Shift+F13-18duckMeta+Ctrl+Alt+Shift+F13-18nankeenAlt+F19-F24broadclothCtrl+Shift+F19-F24ginghamCtrl+Alt+F19-F24shirtingF25-F30zephyrShift+F25-F30poplinAlt+F25-F30sateenAlt+Shift+F25-F30failleCtrl+F25-F30grosgrainCtrl+Shift+F25-F30taffetaCtrl+Alt+F25-F30organzaCtrl+Alt+Shift+F25-F30chiffonCtrl+Alt+Shift+Meta+F25-F30georgetteAlt+Shift+Meta+F25-F30ninonShift+Meta+F25-F30charmeuseMeta+F25-F30tulleMeta+Alt+F25-F30creponMeta+Ctrl+F25-F30habotaiMeta+Ctrl+Shift+F25-F30surahMeta+Ctrl+Alt+F25-F30foulardF13-F18pongeeShift+F13-F18shantungAlt+F13-F18dupioniAlt+Shift+F13-F18bombazineCtrl+F13-F18tussahShift+Ctrl+F13-F18radzimirCtrl+Alt+F13-F18peauCtrl+Alt+Shift+F13-F18marocainCtrl+Alt+Shift+Meta+F31-F35delaineAlt+Shift+Meta+F31-F35alpacaShift+Meta+F31-F35cashmereMeta+F31-F35sergeF31-F35kerseyKp*-Kp+meltonShift+Kp*-Kp+merinoAlt+Kp*-Kp+mockadoAlt+Shift+Kp*-Kp+ mogadoreCtrl+Kp*-Kp+ mohairCtrl+Shift+Kp*-Kp+ moireCtrl+Alt+Kp*-Kp+moleskin"
 	controls_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	controls_label.add_theme_font_size_override("font_size", 8)
 	controls_label.add_theme_color_override("font_color", MUTED)
@@ -118,7 +118,7 @@ func _build_hud() -> void:
 		row_y += 36.0
 
 	legend_label = Label.new()
-	legend_label.text = "Gold diamond — lamplight. Red diamond — a guard is watching. Arrow — that guard's next step. Iron cup — a bell. Iron bars — a grate. Stone sill — a lamp lights it, light stops there. Pale sheet — a pane. Dark cloth — a curtain. Dark louver — a shade. Pale lattice — a screen. Ivory sheet, bright cross — a glaze. Pale gray sheet, dark ring — a mica. Deep green cloth, pale hem — a baize. Pale gold cloth, dark thread — a scrim. A lamp lights it, light stops, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale cloth, open stitches — a gauze. Pale sheer, broken slant — a voile. Green field, short blades — a lawn. Cream cloth, loose threads — a muslin. Pale cloth, a fine cross weave — a cambric. Warm linen, a fine rib — a holland. Stiff linen, a close rib — a buckram. Close stripes — a ticking. Blue twill — a denim. Unbleached cloth — a canvas. Khaki twill — a drill. Pale herringbone — a twill. Oatmeal cloth — a duck. Yellow cloth — a nankeen. Faded blue — a jean. Mixed wool — a linsey. Honeycomb — a huck. Raised cord — a dimity. Coarse fleck — an osnaburg. Soft dimple — a nainsook. Fine plain — a longcloth. Crisp sheer — an organdy. Stiff net — a tarlatan. Smooth sheen — a percale. Soft plain — a batiste. Firm plain — a broadcloth. Crossed weave — a chambray. Puckered stripe — a seersucker. Checked cloth — a gingham. Even weave — a shirting. Airy cloth — a zephyr. Ribbed face — a poplin. Lustrous face — a sateen. Crosswise rib — a faille. Corded ribbon — a grosgrain. Crisp rustle — a taffeta. Fine gossamer — an organza. Soft float — a chiffon. Crinkled sheer — a georgette. Open mesh — a ninon. Liquid satin — a charmeuse. Fine net — a tulle. Rippled crepe — a crepon. Plain silk — a habotai. Soft bias — a surah. Soft scarf — a foulard. Wild silk — a pongee. Honan silk — a shantung. Lustrous silk — a dupioni. Mourning cloth — a bombazine. Golden cocoon — a tussah. Evening silk — a radzimir. Fine soie — a peau. Pebbled crepe — a marocain. Light fleece — a delaine. Long suri — an alpaca. Soft pashmina — a cashmere. Steep cavalry — a serge. Heavy coating — a kersey. Felted nap — a melton. Soft wool — a merino. Inferior wool — a mockado. Ribbed silk — a mogadore. Angora hair — a mohair. Watered silk — a moire."
+	legend_label.text = "Gold diamond — lamplight. Red diamond — a guard is watching. Arrow — that guard's next step. Iron cup — a bell. Iron bars — a grate. Stone sill — a lamp lights it, light stops there. Pale sheet — a pane. Dark cloth — a curtain. Dark louver — a shade. Pale lattice — a screen. Ivory sheet, bright cross — a glaze. Pale gray sheet, dark ring — a mica. Deep green cloth, pale hem — a baize. Pale gold cloth, dark thread — a scrim. A lamp lights it, light stops, sight passes while it is lit, you may step on it only while it is dark, and a guard cannot. Pale cloth, open stitches — a gauze. Pale sheer, broken slant — a voile. Green field, short blades — a lawn. Cream cloth, loose threads — a muslin. Pale cloth, a fine cross weave — a cambric. Warm linen, a fine rib — a holland. Stiff linen, a close rib — a buckram. Close stripes — a ticking. Blue twill — a denim. Unbleached cloth — a canvas. Khaki twill — a drill. Pale herringbone — a twill. Oatmeal cloth — a duck. Yellow cloth — a nankeen. Faded blue — a jean. Mixed wool — a linsey. Honeycomb — a huck. Raised cord — a dimity. Coarse fleck — an osnaburg. Soft dimple — a nainsook. Fine plain — a longcloth. Crisp sheer — an organdy. Stiff net — a tarlatan. Smooth sheen — a percale. Soft plain — a batiste. Firm plain — a broadcloth. Crossed weave — a chambray. Puckered stripe — a seersucker. Checked cloth — a gingham. Even weave — a shirting. Airy cloth — a zephyr. Ribbed face — a poplin. Lustrous face — a sateen. Crosswise rib — a faille. Corded ribbon — a grosgrain. Crisp rustle — a taffeta. Fine gossamer — an organza. Soft float — a chiffon. Crinkled sheer — a georgette. Open mesh — a ninon. Liquid satin — a charmeuse. Fine net — a tulle. Rippled crepe — a crepon. Plain silk — a habotai. Soft bias — a surah. Soft scarf — a foulard. Wild silk — a pongee. Honan silk — a shantung. Lustrous silk — a dupioni. Mourning cloth — a bombazine. Golden cocoon — a tussah. Evening silk — a radzimir. Fine soie — a peau. Pebbled crepe — a marocain. Light fleece — a delaine. Long suri — an alpaca. Soft pashmina — a cashmere. Steep cavalry — a serge. Heavy coating — a kersey. Felted nap — a melton. Soft wool — a merino. Inferior wool — a mockado. Ribbed silk — a mogadore. Angora hair — a mohair. Watered silk — a moire. Heavy cotton — a moleskin."
 	legend_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	legend_label.position = Vector2(20, row_y + 2.0)
 	legend_label.size = Vector2(1240, 260)
@@ -697,6 +697,16 @@ func _puzzle_index_for_key(event: InputEventKey) -> int:
 	var moire := _moire_index(event)
 	if moire >= 0:
 		return 500 + moire
+	# Ctrl+Alt plus keypad multiply, divide, subtract, period, and add is the moleskin.
+	# Ctrl+Shift plus those keys stays the moire. Ctrl plus those keys stays the mohair.
+	# Alt+Shift plus those keys stays the mogadore. Alt plus those keys stays the mockado.
+	# Shift plus those keys stays the merino. Bare keypad multiply through add stays the
+	# melton. The bands that opened bare took Shift next, then Alt, then Alt+Shift, then
+	# Ctrl, then Ctrl+Shift, then Ctrl+Alt, on the same keys. Shift and Meta stay off
+	# this chord. Keypad 1 through 6 stay the gallery, including with Ctrl+Alt.
+	var moleskin := _moleskin_index(event)
+	if moleskin >= 0:
+		return 506 + moleskin
 	var cellar := _cellar_index(event)
 	if cellar >= 0:
 		return 32 + cellar
@@ -1110,6 +1120,17 @@ func _seersucker_index(event: InputEventKey) -> int:
 	if key < KEY_F19 or key > KEY_F24:
 		return -1
 	return int(key) - int(KEY_F19)
+
+
+func _moleskin_index(event: InputEventKey) -> int:
+	if event.meta_pressed or event.shift_pressed or not event.ctrl_pressed or not event.alt_pressed:
+		return -1
+	var key := event.physical_keycode
+	if key < KEY_KP_MULTIPLY or key > KEY_KP_ADD:
+		key = event.keycode
+	if key < KEY_KP_MULTIPLY or key > KEY_KP_ADD:
+		return -1
+	return int(key) - int(KEY_KP_MULTIPLY)
 
 
 func _moire_index(event: InputEventKey) -> int:
@@ -1974,6 +1995,8 @@ func _draw_tile(state: Dictionary, x: int, y: int, lit: Dictionary, watched: Dic
 		_draw_mohair_cloth(inset, lit.has(cell))
 	if kind == Rules.Tile.MOIRE:
 		_draw_moire_cloth(inset, lit.has(cell))
+	if kind == Rules.Tile.MOLESKIN:
+		_draw_moleskin_cloth(inset, lit.has(cell))
 	if kind == Rules.Tile.SILL:
 		_draw_sill(inset)
 	if kind == Rules.Tile.CURTAIN:
@@ -2139,6 +2162,8 @@ func _draw_tile(state: Dictionary, x: int, y: int, lit: Dictionary, watched: Dic
 		_draw_mohair_hair(inset, lit.has(cell))
 	if kind == Rules.Tile.MOIRE:
 		_draw_moire_water(inset, lit.has(cell))
+	if kind == Rules.Tile.MOLESKIN:
+		_draw_moleskin_nap(inset, lit.has(cell))
 	if hover == cell:
 		draw_rect(inset, Color(1, 1, 1, 0.08), false, 2.0)
 
@@ -2340,6 +2365,29 @@ func _draw_mohair_hair(inset: Rect2, burning: bool) -> void:
 	var h := inset.size.y
 	draw_line(Vector2(x0 + w * 0.24, y0 + h * 0.30), Vector2(x0 + w * 0.40, y0 + h * 0.70), ink, thin)
 	draw_line(Vector2(x0 + w * 0.60, y0 + h * 0.30), Vector2(x0 + w * 0.76, y0 + h * 0.70), ink, thin)
+
+
+func _draw_moleskin_cloth(inset: Rect2, burning: bool) -> void:
+	# Heavy cotton. The step leaves it dark. A successful leave lights a dark
+	# moleskin and puts a lit moleskin dark.
+	draw_rect(inset, Color("d8c7a4") if burning else Color("2a2418"))
+
+
+func _draw_moleskin_nap(inset: Rect2, burning: bool) -> void:
+	# Short nap ticks, not moire's watered waves and not mohair's goat-hair strokes.
+	var ink := Color("8a7048") if burning else Color("14110c")
+	var thin := maxf(1.0, inset.size.x * 0.03)
+	var x0 := inset.position.x
+	var y0 := inset.position.y
+	var w := inset.size.x
+	var h := inset.size.y
+	draw_line(Vector2(x0 + w * 0.22, y0 + h * 0.28), Vector2(x0 + w * 0.22, y0 + h * 0.46), ink, thin)
+	draw_line(Vector2(x0 + w * 0.40, y0 + h * 0.34), Vector2(x0 + w * 0.40, y0 + h * 0.52), ink, thin)
+	draw_line(Vector2(x0 + w * 0.58, y0 + h * 0.28), Vector2(x0 + w * 0.58, y0 + h * 0.46), ink, thin)
+	draw_line(Vector2(x0 + w * 0.76, y0 + h * 0.34), Vector2(x0 + w * 0.76, y0 + h * 0.52), ink, thin)
+	draw_line(Vector2(x0 + w * 0.30, y0 + h * 0.58), Vector2(x0 + w * 0.30, y0 + h * 0.76), ink, thin)
+	draw_line(Vector2(x0 + w * 0.50, y0 + h * 0.62), Vector2(x0 + w * 0.50, y0 + h * 0.80), ink, thin)
+	draw_line(Vector2(x0 + w * 0.70, y0 + h * 0.58), Vector2(x0 + w * 0.70, y0 + h * 0.76), ink, thin)
 
 
 func _draw_moire_cloth(inset: Rect2, burning: bool) -> void:

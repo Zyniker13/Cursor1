@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Eighty-four wings of the closed museum. Each solution is a list of actions the rules
+## Eighty-five wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -225,6 +225,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 494
 	elif wing == "Moire Wing":
 		wing_number = number - 500
+	elif wing == "Moleskin Wing":
+		wing_number = number - 506
 	return {
 		"number": number,
 		"wing": wing,
@@ -338,6 +340,7 @@ static func _all() -> Array:
 	puzzles.append_array(_mogadore_wing())
 	puzzles.append_array(_mohair_wing())
 	puzzles.append_array(_moire_wing())
+	puzzles.append_array(_moleskin_wing())
 	return puzzles
 
 
@@ -9772,3 +9775,117 @@ static func _moire_wing() -> Array:
 			"Moire Wing"
 		),
 	]
+
+static func _moleskin_wing() -> Array:
+	return [
+		_puzzle(
+			507,
+			"The Dark Moleskin",
+			"This room is about the rule that the moleskin starts dark.",
+			PackedStringArray([
+				"#########",
+				"#G1.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Moleskin Wing"
+		),
+		_puzzle(
+			508,
+			"The Hidden Moleskin",
+			"This room is about the rule that the guard does not see a lit tile through the dark moleskin.",
+			PackedStringArray([
+				"#########",
+				"#G1.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..1....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Moleskin Wing"
+		),
+		_puzzle(
+			509,
+			"The Passed Moleskin",
+			"This room is about the rule that a second lamp's light passes through the dark moleskin.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#G1.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Moleskin Wing"
+		),
+		_puzzle(
+			510,
+			"The Open Moleskin",
+			"This room is about the rule that a guard can enter the dark moleskin.",
+			PackedStringArray([
+				"##########",
+				"#G1.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Moleskin Wing"
+		),
+		_puzzle(
+			511,
+			"The Moleskin Step",
+			"This room is about the rule that the early step onto the dark moleskin succeeds and the moleskin stays dark.",
+			PackedStringArray([
+				"#########",
+				"#G1.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Moleskin Wing"
+		),
+		_puzzle(
+			512,
+			"The Last Moleskin",
+			"This room is about the rule that the leaving step succeeds, a dark moleskin lights, and a lit moleskin goes dark.",
+			PackedStringArray([
+				"#########",
+				"#G1.....#",
+				"#..#....#",
+				"#.1GS...#",
+				"#X......#",
+				"#.1.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Moleskin Wing"
+		),
+	]
+
