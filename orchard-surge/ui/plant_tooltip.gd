@@ -60,6 +60,24 @@ static func stat_lines(kind: int) -> PackedStringArray:
 		lines.append("Biretta: %dpx" % int(round(float(stats["light_radius"]))))
 	elif bool(stats["zucchettos_smut"]):
 		lines.append("Zucchetto: %dpx" % int(round(float(stats["light_radius"]))))
+	elif bool(stats["cinctures_bunt"]):
+		lines.append("Cincture: %dpx" % int(round(float(stats["light_radius"]))))
+	elif bool(stats["vimpas_ergot"]):
+		lines.append("Vimpa: %dpx" % int(round(float(stats["light_radius"]))))
+	elif bool(stats["almuces_anthracnose"]):
+		lines.append("Almuce: %dpx" % int(round(float(stats["light_radius"]))))
+	elif bool(stats["rationals_mold"]):
+		lines.append("Rational: %dpx" % int(round(float(stats["light_radius"]))))
+	elif bool(stats["apparels_yellows"]):
+		lines.append("Apparels: %dpx" % int(round(float(stats["light_radius"]))))
+	elif bool(stats["humerals_mosaic"]):
+		lines.append("Humeral: %dpx" % int(round(float(stats["light_radius"]))))
+	elif bool(stats["orales_curl"]):
+		lines.append("Orale: %dpx" % int(round(float(stats["light_radius"]))))
+	elif bool(stats["fanons_wilt"]):
+		lines.append("Fanon: %dpx" % int(round(float(stats["light_radius"]))))
+	elif bool(stats["sudariums_canker"]):
+		lines.append("Sudarium: %dpx" % int(round(float(stats["light_radius"]))))
 	elif bool(stats["casts_light"]):
 		lines.append("Light: %dpx" % int(round(float(stats["light_radius"]))))
 	else:
@@ -208,4 +226,40 @@ static func stat_lines(kind: int) -> PackedStringArray:
 		lines.append("Smut: zucchettos")
 	else:
 		lines.append("Smut: none")
+	if bool(stats["cinctures_bunt"]):
+		lines.append("Bunt: cinctures")
+	else:
+		lines.append("Bunt: none")
+	if bool(stats["vimpas_ergot"]):
+		lines.append("Ergot: vimpas")
+	else:
+		lines.append("Ergot: none")
+	if bool(stats["sudariums_canker"]):
+		lines.append("Canker: sudariums")
+	else:
+		lines.append("Canker: none")
+	if bool(stats["fanons_wilt"]):
+		lines.append("Wilt: fanons")
+	else:
+		lines.append("Wilt: none")
+	if bool(stats["orales_curl"]):
+		lines.append("Curl: orales")
+	else:
+		lines.append("Curl: none")
+	if bool(stats["humerals_mosaic"]):
+		lines.append("Mosaic: humerals")
+	else:
+		lines.append("Mosaic: none")
+	if bool(stats["apparels_yellows"]):
+		lines.append("Yellows: apparels")
+	else:
+		lines.append("Yellows: none")
+	if bool(stats["rationals_mold"]):
+		lines.append("Mold: rationals")
+	else:
+		lines.append("Mold: none")
+	if bool(stats["almuces_anthracnose"]):
+		lines.append("Anthracnose: almuces")
+	else:
+		lines.append("Anthracnose: none")
 	return lines

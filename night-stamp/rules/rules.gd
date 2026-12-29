@@ -2466,6 +2466,39 @@ const SHIFT_ENVOY := 46
 const SHIFT_FINALE := 47
 const SHIFT_EPODE := 48
 const SHIFT_RECESSIONAL := 50
+const SHIFT_SEPULTUS := 106
+const SHIFT_VISIBILIUM := 105
+const SHIFT_PECCATA := 104
+const SHIFT_MUNDI := 103
+const SHIFT_FACTA := 102
+const SHIFT_OMNIA := 101
+const SHIFT_SAECULA := 100
+const SHIFT_PATRE := 99
+const SHIFT_FILIUM := 98
+const SHIFT_UNIGENITE := 97
+const SHIFT_PROPTER := 96
+const SHIFT_GLORIFICAMUS := 95
+const SHIFT_ADORAMUS := 94
+const SHIFT_HOMINIBUS := 93
+const SHIFT_TERRA := 92
+const SHIFT_SUNT := 91
+const SHIFT_PLENI := 90
+const SHIFT_EXCELSIS := 89
+const SHIFT_SABAOTH := 88
+const SHIFT_DEO := 87
+const SHIFT_HOSANNA := 86
+const SHIFT_ALLELUIA := 85
+const SHIFT_DOMINUS := 84
+const SHIFT_GRATIAS := 83
+const SHIFT_OREMUS := 82
+const SHIFT_BENEDICAMUS := 81
+const SHIFT_ITE := 80
+const SHIFT_PAX := 79
+const SHIFT_CREDO := 78
+const SHIFT_GLORIA := 77
+const SHIFT_KYRIE := 76
+const SHIFT_AGNUS := 75
+const SHIFT_BENEDICTUS := 74
 const SHIFT_SANCTUS := 73
 const SHIFT_COMMUNION := 72
 const SHIFT_OFFERTORY := 71
@@ -4863,6 +4896,1590 @@ const FINALE_BELL := [
 
 
 
+const SEPULTUS_BELL := [
+	{
+		"id": "gyda_moster",
+		"name": "Gyda Moster",
+		"form_name": "Jigger Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 154 or 157.",
+		"rule": "drop_if_jigger_count",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 86,
+		"patience": 5,
+	},
+	{
+		"id": "sigvor_svortland",
+		"name": "Sigvor Svortland",
+		"form_name": "Guilloche Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell fifty-eight places before it is filled. Every cell on the form has no cell fifty-eight places before it, so none of them double.",
+		"rule": "double_guilloche_fill",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 87,
+		"patience": 5,
+	},
+	{
+		"id": "hallbjorg_halsnoy",
+		"name": "Hallbjorg Halsnoy",
+		"form_name": "Repousse Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly fifty-six side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine, fifty, fifty-one, fifty-two, fifty-three, fifty-four, or fifty-five side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_repousse_pay",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 88,
+		"patience": 5,
+	},
+	{
+		"id": "ingebjorg_leirvik",
+		"name": "Ingebjorg Leirvik",
+		"form_name": "Guilloche Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell fifty-eight places before it is empty. Every cell on the form has no cell fifty-eight places before it, so none of them double.",
+		"rule": "double_guilloche_blank",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 89,
+		"patience": 5,
+	},
+]
+
+
+const VISIBILIUM_BELL := [
+	{
+		"id": "olaug_seljestad",
+		"name": "Olaug Seljestad",
+		"form_name": "Crible Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 150 or 153.",
+		"rule": "drop_if_crible_count",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 82,
+		"patience": 5,
+	},
+	{
+		"id": "eiliv_tyssedal",
+		"name": "Eiliv Tyssedal",
+		"form_name": "Fluting Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell fifty-seven places before it is filled. Every cell on the form has no cell fifty-seven places before it, so none of them double.",
+		"rule": "double_fluting_fill",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 83,
+		"patience": 5,
+	},
+	{
+		"id": "asborg_austevoll",
+		"name": "Asborg Austevoll",
+		"form_name": "Granulation Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly fifty-five side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine, fifty, fifty-one, fifty-two, fifty-three, or fifty-four side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_granulation_pay",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 84,
+		"patience": 5,
+	},
+	{
+		"id": "unnveig_bremnes",
+		"name": "Unnveig Bremnes",
+		"form_name": "Fluting Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell fifty-seven places before it is empty. Every cell on the form has no cell fifty-seven places before it, so none of them double.",
+		"rule": "double_fluting_blank",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 85,
+		"patience": 5,
+	},
+]
+
+
+const PECCATA_BELL := [
+	{
+		"id": "oline_etne",
+		"name": "Oline Etne",
+		"form_name": "Dabber Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 146 or 149.",
+		"rule": "drop_if_dabber_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 78,
+		"patience": 5,
+	},
+	{
+		"id": "asgjerd_vikebygd",
+		"name": "Asgjerd Vikebygd",
+		"form_name": "Bolection Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell fifty-six places before it is filled. Every cell on the form has no cell fifty-six places before it, so none of them double.",
+		"rule": "double_bolection_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 79,
+		"patience": 5,
+	},
+	{
+		"id": "bergit_fjaera",
+		"name": "Bergit Fjaera",
+		"form_name": "Niello Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly fifty-four side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine, fifty, fifty-one, fifty-two, or fifty-three side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_niello_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 80,
+		"patience": 5,
+	},
+	{
+		"id": "torborg_alsaker",
+		"name": "Torborg Alsaker",
+		"form_name": "Bolection Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell fifty-six places before it is empty. Every cell on the form has no cell fifty-six places before it, so none of them double.",
+		"rule": "double_bolection_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 81,
+		"patience": 5,
+	},
+]
+
+
+const MUNDI_BELL := [
+	{
+		"id": "eldbjog_torsnes",
+		"name": "Eldbjog Torsnes",
+		"form_name": "Foulbite Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 142 or 145.",
+		"rule": "drop_if_foulbite_count",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 74,
+		"patience": 5,
+	},
+	{
+		"id": "ane_alvik",
+		"name": "Ane Alvik",
+		"form_name": "Cable Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell fifty-five places before it is filled. Every cell on the form has no cell fifty-five places before it, so none of them double.",
+		"rule": "double_cable_fill",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 75,
+		"patience": 5,
+	},
+	{
+		"id": "helga_vikoy",
+		"name": "Helga Vikoy",
+		"form_name": "Filigree Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly fifty-three side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine, fifty, fifty-one, or fifty-two side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_filigree_pay",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 76,
+		"patience": 5,
+	},
+	{
+		"id": "kirsten_roldal",
+		"name": "Kirsten Roldal",
+		"form_name": "Cable Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell fifty-five places before it is empty. Every cell on the form has no cell fifty-five places before it, so none of them double.",
+		"rule": "double_cable_blank",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 77,
+		"patience": 5,
+	},
+]
+
+
+const FACTA_BELL := [
+	{
+		"id": "jorun_rosendal",
+		"name": "Jorun Rosendal",
+		"form_name": "Tarlatan Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 138 or 141.",
+		"rule": "drop_if_tarlatan_count",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 70,
+		"patience": 5,
+	},
+	{
+		"id": "astri_herand",
+		"name": "Astri Herand",
+		"form_name": "Apophyge Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell fifty-four places before it is filled. Every cell on the form has no cell fifty-four places before it, so none of them double.",
+		"rule": "double_apophyge_fill",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 71,
+		"patience": 5,
+	},
+	{
+		"id": "trude_dimmelsvik",
+		"name": "Trude Dimmelsvik",
+		"form_name": "Vintage Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly fifty-two side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine, fifty, or fifty-one side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_vintage_pay",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 72,
+		"patience": 5,
+	},
+	{
+		"id": "aud_mundheim",
+		"name": "Aud Mundheim",
+		"form_name": "Apophyge Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell fifty-four places before it is empty. Every cell on the form has no cell fifty-four places before it, so none of them double.",
+		"rule": "double_apophyge_blank",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 73,
+		"patience": 5,
+	},
+]
+
+
+const OMNIA_BELL := [
+	{
+		"id": "turid_kinsarvik",
+		"name": "Turid Kinsarvik",
+		"form_name": "Stylus Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 134 or 137.",
+		"rule": "drop_if_stylus_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 66,
+		"patience": 5,
+	},
+	{
+		"id": "oddlaug_lofthus",
+		"name": "Oddlaug Lofthus",
+		"form_name": "Sima Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell fifty-three places before it is filled. Every cell on the form has no cell fifty-three places before it, so none of them double.",
+		"rule": "double_sima_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 67,
+		"patience": 5,
+	},
+	{
+		"id": "gunnbjorg_utne",
+		"name": "Gunnbjorg Utne",
+		"form_name": "Geometric Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly fifty-one side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine, or fifty side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_geometric_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 68,
+		"patience": 5,
+	},
+	{
+		"id": "hallveig_oystese",
+		"name": "Hallveig Oystese",
+		"form_name": "Sima Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell fifty-three places before it is empty. Every cell on the form has no cell fifty-three places before it, so none of them double.",
+		"rule": "double_sima_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 69,
+		"patience": 5,
+	},
+]
+
+
+const SAECULA_BELL := [
+	{
+		"id": "malfrid_ulvik",
+		"name": "Malfrid Ulvik",
+		"form_name": "Angle Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 130 or 133.",
+		"rule": "drop_if_angle_count",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 62,
+		"patience": 5,
+	},
+	{
+		"id": "ragnfrid_granvin",
+		"name": "Ragnfrid Granvin",
+		"form_name": "Thumb Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell fifty-two places before it is filled. Every cell on the form has no cell fifty-two places before it, so none of them double.",
+		"rule": "double_thumb_fill",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 63,
+		"patience": 5,
+	},
+	{
+		"id": "agot_jondal",
+		"name": "Agot Jondal",
+		"form_name": "Freeform Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly fifty side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, or forty-nine side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_freeform_pay",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 64,
+		"patience": 5,
+	},
+	{
+		"id": "hallfrid_norheimsund",
+		"name": "Hallfrid Norheimsund",
+		"form_name": "Thumb Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell fifty-two places before it is empty. Every cell on the form has no cell fifty-two places before it, so none of them double.",
+		"rule": "double_thumb_blank",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 65,
+		"patience": 5,
+	},
+]
+
+
+const PATRE_BELL := [
+	{
+		"id": "ingegjerd_undredal",
+		"name": "Ingegjerd Undredal",
+		"form_name": "Chisel Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 126 or 129.",
+		"rule": "drop_if_chisel_count",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 58,
+		"patience": 5,
+	},
+	{
+		"id": "yngvild_eidfjord",
+		"name": "Yngvild Eidfjord",
+		"form_name": "Staff Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell fifty-one places before it is filled. Every cell on the form has no cell fifty-one places before it, so none of them double.",
+		"rule": "double_staff_fill",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 59,
+		"patience": 5,
+	},
+	{
+		"id": "froydis_ullensvang",
+		"name": "Froydis Ullensvang",
+		"form_name": "Swirl Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly forty-nine side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, or forty-eight side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_swirl_pay",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 60,
+		"patience": 5,
+	},
+	{
+		"id": "gudrid_odda",
+		"name": "Gudrid Odda",
+		"form_name": "Staff Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell fifty-one places before it is empty. Every cell on the form has no cell fifty-one places before it, so none of them double.",
+		"rule": "double_staff_blank",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 61,
+		"patience": 5,
+	},
+]
+
+
+const FILIUM_BELL := [
+	{
+		"id": "dagfrid_hoyanger",
+		"name": "Dagfrid Hoyanger",
+		"form_name": "Liner Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 122 or 125.",
+		"rule": "drop_if_liner_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 54,
+		"patience": 5,
+	},
+	{
+		"id": "eydis_leikanger",
+		"name": "Eydis Leikanger",
+		"form_name": "Billet Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell fifty places before it is filled. Every cell on the form has no cell fifty places before it, so none of them double.",
+		"rule": "double_billet_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 55,
+		"patience": 5,
+	},
+	{
+		"id": "hallgjerd_aurland",
+		"name": "Hallgjerd Aurland",
+		"form_name": "Bypass Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly forty-eight side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, or forty-seven side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_bypass_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 56,
+		"patience": 5,
+	},
+	{
+		"id": "herborg_laerdal",
+		"name": "Herborg Laerdal",
+		"form_name": "Billet Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell fifty places before it is empty. Every cell on the form has no cell fifty places before it, so none of them double.",
+		"rule": "double_billet_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 57,
+		"patience": 5,
+	},
+]
+
+
+const UNIGENITE_BELL := [
+	{
+		"id": "gudbjorg_arna",
+		"name": "Gudbjorg Arna",
+		"form_name": "Stitch Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 118 or 121.",
+		"rule": "drop_if_stitch_count",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 50,
+		"patience": 5,
+	},
+	{
+		"id": "solvi_radoy",
+		"name": "Solvi Radoy",
+		"form_name": "Reglet Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell forty-nine places before it is filled. Every cell on the form has no cell forty-nine places before it, so none of them double.",
+		"rule": "double_reglet_fill",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 51,
+		"patience": 5,
+	},
+	{
+		"id": "alvdis_eivindvik",
+		"name": "Alvdis Eivindvik",
+		"form_name": "Invisible Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly forty-seven side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, forty-five, or forty-six side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_invisible_pay",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 52,
+		"patience": 5,
+	},
+	{
+		"id": "audgunn_hyllestad",
+		"name": "Audgunn Hyllestad",
+		"form_name": "Reglet Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell forty-nine places before it is empty. Every cell on the form has no cell forty-nine places before it, so none of them double.",
+		"rule": "double_reglet_blank",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 53,
+		"patience": 5,
+	},
+]
+
+
+const PROPTER_BELL := [
+	{
+		"id": "sylvi_aksdal",
+		"name": "Sylvi Aksdal",
+		"form_name": "Threader Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 114 or 117.",
+		"rule": "drop_if_threader_count",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 46,
+		"patience": 5,
+	},
+	{
+		"id": "ranveig_skjold",
+		"name": "Ranveig Skjold",
+		"form_name": "Baguette Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell forty-eight places before it is filled. Every cell on the form has no cell forty-eight places before it, so none of them double.",
+		"rule": "double_baguette_fill",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 47,
+		"patience": 5,
+	},
+	{
+		"id": "mildrid_os",
+		"name": "Mildrid Os",
+		"form_name": "Tube Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly forty-six side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, forty-four, or forty-five side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_tube_pay",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 48,
+		"patience": 5,
+	},
+	{
+		"id": "modgunn_osteroy",
+		"name": "Modgunn Osteroy",
+		"form_name": "Baguette Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell forty-eight places before it is empty. Every cell on the form has no cell forty-eight places before it, so none of them double.",
+		"rule": "double_baguette_blank",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 49,
+		"patience": 5,
+	},
+]
+
+
+const GLORIFICAMUS_BELL := [
+	{
+		"id": "solfrid_eikrem",
+		"name": "Solfrid Eikrem",
+		"form_name": "Wriggler Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 110 or 113.",
+		"rule": "drop_if_wriggler_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 42,
+		"patience": 5,
+	},
+	{
+		"id": "asbjorg_litlabo",
+		"name": "Asbjorg Litlabo",
+		"form_name": "Taenia Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell forty-seven places before it is filled. Every cell on the form has no cell forty-seven places before it, so none of them double.",
+		"rule": "double_taenia_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 43,
+		"patience": 5,
+	},
+	{
+		"id": "audhild_seim",
+		"name": "Audhild Seim",
+		"form_name": "Coronet Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly forty-five side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, forty-three, or forty-four side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_coronet_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 44,
+		"patience": 5,
+	},
+	{
+		"id": "oddbjorg_fitjar",
+		"name": "Oddbjorg Fitjar",
+		"form_name": "Taenia Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell forty-seven places before it is empty. Every cell on the form has no cell forty-seven places before it, so none of them double.",
+		"rule": "double_taenia_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 45,
+		"patience": 5,
+	},
+]
+
+
+const ADORAMUS_BELL := [
+	{
+		"id": "eldrid_fimland",
+		"name": "Eldrid Fimland",
+		"form_name": "Florentine Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 106 or 109.",
+		"rule": "drop_if_florentine_count",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 38,
+		"patience": 5,
+	},
+	{
+		"id": "haldis_hustad",
+		"name": "Haldis Hustad",
+		"form_name": "Necking Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell forty-six places before it is filled. Every cell on the form has no cell forty-six places before it, so none of them double.",
+		"rule": "double_necking_fill",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 39,
+		"patience": 5,
+	},
+	{
+		"id": "kristiane_lote",
+		"name": "Kristiane Lote",
+		"form_name": "Fishtail Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly forty-four side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, forty-two, or forty-three side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_fishtail_pay",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 40,
+		"patience": 5,
+	},
+	{
+		"id": "alvhild_skage",
+		"name": "Alvhild Skage",
+		"form_name": "Necking Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell forty-six places before it is empty. Every cell on the form has no cell forty-six places before it, so none of them double.",
+		"rule": "double_necking_blank",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 41,
+		"patience": 5,
+	},
+]
+
+
+const HOMINIBUS_BELL := [
+	{
+		"id": "otelie_ulleland",
+		"name": "Otelie Ulleland",
+		"form_name": "Bullsticker Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 102 or 105.",
+		"rule": "drop_if_bullsticker_count",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 34,
+		"patience": 5,
+	},
+	{
+		"id": "pernille_vassenden",
+		"name": "Pernille Vassenden",
+		"form_name": "Listel Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell forty-five places before it is filled. Every cell on the form has no cell forty-five places before it, so none of them double.",
+		"rule": "double_listel_fill",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 35,
+		"patience": 5,
+	},
+	{
+		"id": "renate_wiken",
+		"name": "Renate Wiken",
+		"form_name": "Martini Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly forty-three side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, forty-one, or forty-two side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_martini_pay",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 36,
+		"patience": 5,
+	},
+	{
+		"id": "dagrun_egge",
+		"name": "Dagrun Egge",
+		"form_name": "Listel Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell forty-five places before it is empty. Every cell on the form has no cell forty-five places before it, so none of them double.",
+		"rule": "double_listel_blank",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 37,
+		"patience": 5,
+	},
+]
+
+
+const TERRA_BELL := [
+	{
+		"id": "cecilie_grimstad",
+		"name": "Cecilie Grimstad",
+		"form_name": "Knife Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 98 or 101.",
+		"rule": "drop_if_knife_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 30,
+		"patience": 5,
+	},
+	{
+		"id": "gro_lervik",
+		"name": "Gro Lervik",
+		"form_name": "Annulet Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell forty-four places before it is filled. Every cell on the form has no cell forty-four places before it, so none of them double.",
+		"rule": "double_annulet_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 31,
+		"patience": 5,
+	},
+	{
+		"id": "lene_ramsvik",
+		"name": "Lene Ramsvik",
+		"form_name": "Buttercup Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly forty-two side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty, or forty-one side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_buttercup_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 32,
+		"patience": 5,
+	},
+	{
+		"id": "mille_skaale",
+		"name": "Mille Skaale",
+		"form_name": "Annulet Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell forty-four places before it is empty. Every cell on the form has no cell forty-four places before it, so none of them double.",
+		"rule": "double_annulet_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 33,
+		"patience": 5,
+	},
+]
+
+
+const SUNT_BELL := [
+	{
+		"id": "hjordis_melhus",
+		"name": "Hjordis Melhus",
+		"form_name": "Elliptical Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 94 or 97.",
+		"rule": "drop_if_elliptical_count",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 26,
+		"patience": 5,
+	},
+	{
+		"id": "lovise_okland",
+		"name": "Lovise Okland",
+		"form_name": "Echinus Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell forty-three places before it is filled. Every cell on the form has no cell forty-three places before it, so none of them double.",
+		"rule": "double_echinus_fill",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 27,
+		"patience": 5,
+	},
+	{
+		"id": "nanna_sandal",
+		"name": "Nanna Sandal",
+		"form_name": "Illusion Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly forty-one side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine, or forty side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_illusion_pay",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 28,
+		"patience": 5,
+	},
+	{
+		"id": "tora_wergeland",
+		"name": "Tora Wergeland",
+		"form_name": "Echinus Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell forty-three places before it is empty. Every cell on the form has no cell forty-three places before it, so none of them double.",
+		"rule": "double_echinus_blank",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 29,
+		"patience": 5,
+	},
+]
+
+
+const PLENI_BELL := [
+	{
+		"id": "dagny_toft",
+		"name": "Dagny Toft",
+		"form_name": "Lining Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 90 or 93.",
+		"rule": "drop_if_lining_count",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 19,
+		"patience": 5,
+	},
+	{
+		"id": "goro_ulvestad",
+		"name": "Goro Ulvestad",
+		"form_name": "Abacus Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell forty-two places before it is filled. Every cell on the form has no cell forty-two places before it, so none of them double.",
+		"rule": "double_abacus_fill",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 23,
+		"patience": 5,
+	},
+	{
+		"id": "nina_vestby",
+		"name": "Nina Vestby",
+		"form_name": "Gypsy Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly forty side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, or thirty-nine side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_gypsy_pay",
+		"lane": 1,
+		"exemption_row": 0,
+		"goal": 17,
+		"patience": 5,
+	},
+	{
+		"id": "bente_aamot",
+		"name": "Bente Aamot",
+		"form_name": "Abacus Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell forty-two places before it is empty. Every cell on the form has no cell forty-two places before it, so none of them double.",
+		"rule": "double_abacus_blank",
+		"lane": 0,
+		"exemption_row": 1,
+		"goal": 25,
+		"patience": 5,
+	},
+]
+
+
+const EXCELSIS_BELL := [
+	{
+		"id": "laila_oftedal",
+		"name": "Laila Oftedal",
+		"form_name": "Spitsticker Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 86 or 89.",
+		"rule": "drop_if_spitsticker_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "mona_paus",
+		"name": "Mona Paus",
+		"form_name": "Archivolt Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell forty-one places before it is filled. Every cell on the form has no cell forty-one places before it, so none of them double.",
+		"rule": "double_archivolt_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "vibeke_qvam",
+		"name": "Vibeke Qvam",
+		"form_name": "Solitaire Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly thirty-nine side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, or thirty-eight side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_solitaire_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "wenche_ringstad",
+		"name": "Wenche Ringstad",
+		"form_name": "Archivolt Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell forty-one places before it is empty. Every cell on the form has no cell forty-one places before it, so none of them double.",
+		"rule": "double_archivolt_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const SABAOTH_BELL := [
+	{
+		"id": "marthe_gravdal",
+		"name": "Marthe Gravdal",
+		"form_name": "Onglette Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 82 or 85.",
+		"rule": "drop_if_onglette_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "kristin_hestnes",
+		"name": "Kristin Hestnes",
+		"form_name": "Architrave Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell forty places before it is filled. Every cell on the form has no cell forty places before it, so none of them double.",
+		"rule": "double_architrave_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "synnove_langeland",
+		"name": "Synnove Langeland",
+		"form_name": "Cathedral Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly thirty-eight side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, or thirty-seven side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_cathedral_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "gudny_nordli",
+		"name": "Gudny Nordli",
+		"form_name": "Architrave Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell forty places before it is empty. Every cell on the form has no cell forty places before it, so none of them double.",
+		"rule": "double_architrave_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const DEO_BELL := [
+	{
+		"id": "oddny_hovden",
+		"name": "Oddny Hovden",
+		"form_name": "Mattoir Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 78 or 81.",
+		"rule": "drop_if_mattoir_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "gerd_brenden",
+		"name": "Gerd Brenden",
+		"form_name": "Impost Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell thirty-nine places before it is filled. Every cell on the form has no cell thirty-nine places before it, so none of them double.",
+		"rule": "double_impost_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "malin_krogh",
+		"name": "Malin Krogh",
+		"form_name": "Tension Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly thirty-seven side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, or thirty-six side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_tension_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "ronja_fossli",
+		"name": "Ronja Fossli",
+		"form_name": "Impost Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell thirty-nine places before it is empty. Every cell on the form has no cell thirty-nine places before it, so none of them double.",
+		"rule": "double_impost_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const HOSANNA_BELL := [
+	{
+		"id": "anita_kleiven",
+		"name": "Anita Kleiven",
+		"form_name": "Lozenge Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 74 or 77.",
+		"rule": "drop_if_lozenge_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "jorid_runde",
+		"name": "Jorid Runde",
+		"form_name": "Threshold Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell thirty-eight places before it is filled. Every cell on the form has no cell thirty-eight places before it, so none of them double.",
+		"rule": "double_threshold_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "camilla_melbye",
+		"name": "Camilla Melbye",
+		"form_name": "Cluster Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly thirty-six side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, thirty-four, or thirty-five side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_cluster_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "heidi_stokke",
+		"name": "Heidi Stokke",
+		"form_name": "Threshold Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell thirty-eight places before it is empty. Every cell on the form has no cell thirty-eight places before it, so none of them double.",
+		"rule": "double_threshold_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const ALLELUIA_BELL := [
+	{
+		"id": "tonje_ellingsen",
+		"name": "Tonje Ellingsen",
+		"form_name": "Echoppe Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 70 or 73.",
+		"rule": "drop_if_echoppe_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "guri_hovland",
+		"name": "Guri Hovland",
+		"form_name": "Cill Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell thirty-seven places before it is filled. Every cell on the form has no cell thirty-seven places before it, so none of them double.",
+		"rule": "double_cill_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "hege_engen",
+		"name": "Hege Engen",
+		"form_name": "Tiffany Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly thirty-five side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, thirty-three, or thirty-four side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_tiffany_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "kine_myklebust",
+		"name": "Kine Myklebust",
+		"form_name": "Cill Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell thirty-seven places before it is empty. Every cell on the form has no cell thirty-seven places before it, so none of them double.",
+		"rule": "double_cill_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const DOMINUS_BELL := [
+	{
+		"id": "valborg_evjen",
+		"name": "Valborg Evjen",
+		"form_name": "Needle Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 66 or 69.",
+		"rule": "drop_if_needle_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "arnhild_odegard",
+		"name": "Arnhild Odegard",
+		"form_name": "Larmier Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell thirty-six places before it is filled. Every cell on the form has no cell thirty-six places before it, so none of them double.",
+		"rule": "double_larmier_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "mette_berntsen",
+		"name": "Mette Berntsen",
+		"form_name": "Basket Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly thirty-four side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, thirty-two, or thirty-three side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_basket_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "eldbjorg_sandvik",
+		"name": "Eldbjorg Sandvik",
+		"form_name": "Larmier Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell thirty-six places before it is empty. Every cell on the form has no cell thirty-six places before it, so none of them double.",
+		"rule": "double_larmier_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const GRATIAS_BELL := [
+	{
+		"id": "gudveig_haaland",
+		"name": "Gudveig Haaland",
+		"form_name": "Scraper Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 62 or 65.",
+		"rule": "drop_if_scraper_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "hallvard_andresen",
+		"name": "Hallvard Andresen",
+		"form_name": "Throat Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell thirty-five places before it is filled. Every cell on the form has no cell thirty-five places before it, so none of them double.",
+		"rule": "double_throat_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "asmund_kristoffersen",
+		"name": "Asmund Kristoffersen",
+		"form_name": "Halo Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly thirty-three side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, thirty-one, or thirty-two side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_halo_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "snefrid_sivertsen",
+		"name": "Snefrid Sivertsen",
+		"form_name": "Throat Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell thirty-five places before it is empty. Every cell on the form has no cell thirty-five places before it, so none of them double.",
+		"rule": "double_throat_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const OREMUS_BELL := [
+	{
+		"id": "norunn_kristiansen",
+		"name": "Norunn Kristiansen",
+		"form_name": "Burnisher Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 58 or 61.",
+		"rule": "drop_if_burnisher_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "oddrun_gulbrandsen",
+		"name": "Oddrun Gulbrandsen",
+		"form_name": "Hood Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell thirty-four places before it is filled. Every cell on the form has no cell thirty-four places before it, so none of them double.",
+		"rule": "double_hood_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "signy_lien",
+		"name": "Signy Lien",
+		"form_name": "Pave Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly thirty-two side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty, or thirty-one side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_pave_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "torhild_birkeland",
+		"name": "Torhild Birkeland",
+		"form_name": "Hood Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell thirty-four places before it is empty. Every cell on the form has no cell thirty-four places before it, so none of them double.",
+		"rule": "double_hood_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const BENEDICAMUS_BELL := [
+	{
+		"id": "gunvor_iversen",
+		"name": "Gunvor Iversen",
+		"form_name": "Rocker Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 54 or 57.",
+		"rule": "drop_if_rocker_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "ingvild_thorsen",
+		"name": "Ingvild Thorsen",
+		"form_name": "Beak Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell thirty-three places before it is filled. Every cell on the form has no cell thirty-three places before it, so none of them double.",
+		"rule": "double_beak_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "herdis_arnesen",
+		"name": "Herdis Arnesen",
+		"form_name": "Millegrain Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly thirty-one side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, or thirty side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_millegrain_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "vigdis_antonsen",
+		"name": "Vigdis Antonsen",
+		"form_name": "Beak Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell thirty-three places before it is empty. Every cell on the form has no cell thirty-three places before it, so none of them double.",
+		"rule": "double_beak_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const ITE_BELL := [
+	{
+		"id": "ashild_jacobsen",
+		"name": "Ashild Jacobsen",
+		"form_name": "Sugarlift Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 50 or 53.",
+		"rule": "drop_if_sugarlift_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "gjertrud_tangen",
+		"name": "Gjertrud Tangen",
+		"form_name": "Drip Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell thirty-two places before it is filled. Every cell on the form has no cell thirty-two places before it, so none of them double.",
+		"rule": "double_drip_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "alfhild_svendsen",
+		"name": "Alfhild Svendsen",
+		"form_name": "Gallery Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly thirty side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, or twenty-nine side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_gallery_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "rannveig_gundersen",
+		"name": "Rannveig Gundersen",
+		"form_name": "Drip Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell thirty-two places before it is empty. Every cell on the form has no cell thirty-two places before it, so none of them double.",
+		"rule": "double_drip_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const PAX_BELL := [
+	{
+		"id": "asbjorn_karlsen",
+		"name": "Asbjorn Karlsen",
+		"form_name": "Spitbite Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 46 or 49.",
+		"rule": "drop_if_spitbite_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "oddveig_sather",
+		"name": "Oddveig Sather",
+		"form_name": "Soffit Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell thirty-one places before it is filled. Every cell on the form has no cell thirty-one places before it, so none of them double.",
+		"rule": "double_soffit_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "torbjorg_wold",
+		"name": "Torbjorg Wold",
+		"form_name": "Bail Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly twenty-nine side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, or twenty-eight side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_bail_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "magnhild_amundsen",
+		"name": "Magnhild Amundsen",
+		"form_name": "Soffit Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell thirty-one places before it is empty. Every cell on the form has no cell thirty-one places before it, so none of them double.",
+		"rule": "double_soffit_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const CREDO_BELL := [
+	{
+		"id": "kjell_opdal",
+		"name": "Kjell Opdal",
+		"form_name": "Softground Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 45 or 48.",
+		"rule": "drop_if_softground_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "bergljot_reiten",
+		"name": "Bergljot Reiten",
+		"form_name": "Fascia Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell thirty places before it is filled. Every cell on the form has no cell thirty places before it, so none of them double.",
+		"rule": "double_fascia_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "svanhild_skaar",
+		"name": "Svanhild Skaar",
+		"form_name": "Claw Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly twenty-eight side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, or twenty-seven side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_claw_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "olga_pedersen",
+		"name": "Olga Pedersen",
+		"form_name": "Fascia Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell thirty places before it is empty. Every cell on the form has no cell thirty places before it, so none of them double.",
+		"rule": "double_fascia_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const GLORIA_BELL := [
+	{
+		"id": "borgny_haugland",
+		"name": "Borgny Haugland",
+		"form_name": "Etching Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 44 or 47.",
+		"rule": "drop_if_etching_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "torunn_berglund",
+		"name": "Torunn Berglund",
+		"form_name": "Cyma Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell twenty-nine places before it is filled. Every cell on the form has no cell twenty-nine places before it, so none of them double.",
+		"rule": "double_cyma_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "halldis_solvang",
+		"name": "Halldis Solvang",
+		"form_name": "Prong Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly twenty-seven side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, or twenty-six side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_prong_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "gudrun_helle",
+		"name": "Gudrun Helle",
+		"form_name": "Cyma Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell twenty-nine places before it is empty. Every cell on the form has no cell twenty-nine places before it, so none of them double.",
+		"rule": "double_cyma_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const KYRIE_BELL := [
+	{
+		"id": "tordis_skoglund",
+		"name": "Tordis Skoglund",
+		"form_name": "Crayon Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 40 or 43.",
+		"rule": "drop_if_crayon_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "aslaug_borge",
+		"name": "Aslaug Borge",
+		"form_name": "Bead Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell twenty-eight places before it is filled. Every cell on the form has no cell twenty-eight places before it, so none of them double.",
+		"rule": "double_bead_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "ingunn_paulsen",
+		"name": "Ingunn Paulsen",
+		"form_name": "Chaton Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly twenty-six side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, or twenty-five side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_chaton_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "jorunn_fjeldstad",
+		"name": "Jorunn Fjeldstad",
+		"form_name": "Bead Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell twenty-eight places before it is empty. Every cell on the form has no cell twenty-eight places before it, so none of them double.",
+		"rule": "double_bead_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const AGNUS_BELL := [
+	{
+		"id": "ragnhild_orvik",
+		"name": "Ragnhild Orvik",
+		"form_name": "Roulette Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 39 or 42.",
+		"rule": "drop_if_roulette_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "sigrun_tveit",
+		"name": "Sigrun Tveit",
+		"form_name": "Corona Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell twenty-seven places before it is filled. Every cell on the form has no cell twenty-seven places before it, so none of them double.",
+		"rule": "double_corona_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "gunnhild_hjelle",
+		"name": "Gunnhild Hjelle",
+		"form_name": "Bezel Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly twenty-five side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, or twenty-four side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_bezel_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "reidun_knutsen",
+		"name": "Reidun Knutsen",
+		"form_name": "Corona Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell twenty-seven places before it is empty. Every cell on the form has no cell twenty-seven places before it, so none of them double.",
+		"rule": "double_corona_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
+const BENEDICTUS_BELL := [
+	{
+		"id": "idun_klepp",
+		"name": "Idun Klepp",
+		"form_name": "Stipple Toll",
+		"rule_text": "Patience drops by 2 when the number of filled cells is 38 or 41.",
+		"rule": "drop_if_stipple_count",
+		"lane": 1,
+		"exemption_row": 2,
+		"goal": 18,
+		"patience": 5,
+	},
+	{
+		"id": "unni_johansen",
+		"name": "Unni Johansen",
+		"form_name": "Cavetto Fill",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is filled and the queue cell twenty-six places before it is filled. Every cell on the form has no cell twenty-six places before it, so none of them double.",
+		"rule": "double_cavetto_fill",
+		"lane": 2,
+		"exemption_row": 1,
+		"goal": 20,
+		"patience": 5,
+	},
+	{
+		"id": "torill_larsen",
+		"name": "Torill Larsen",
+		"form_name": "Collet Pay",
+		"rule_text": "Each stamp with exactly four corner neighbors and exactly twenty-four side neighbors scores +2 once. Any other count scores its own number. Exactly four corner neighbors with four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, or twenty-three side neighbors score their own number. A lone stamp scores its own number.",
+		"rule": "yield_collet_pay",
+		"lane": 0,
+		"exemption_row": 2,
+		"goal": 16,
+		"patience": 5,
+	},
+	{
+		"id": "berit_andersen",
+		"name": "Berit Andersen",
+		"form_name": "Cavetto Blank",
+		"rule_text": "A stamp scores twice only when the queue cell one place after it is empty and the queue cell twenty-six places before it is empty. Every cell on the form has no cell twenty-six places before it, so none of them double.",
+		"rule": "double_cavetto_blank",
+		"lane": 2,
+		"exemption_row": 0,
+		"goal": 22,
+		"patience": 5,
+	},
+]
+
+
 const SANCTUS_BELL := [
 	{
 		"id": "borghild_skar",
@@ -6199,6 +7816,72 @@ static func _canonical_shift(shift_index: int) -> int:
 		return SHIFT_TITLEPAGE
 	if shift_index == SHIFT_COPYRIGHT:
 		return SHIFT_COPYRIGHT
+	if shift_index == SHIFT_SEPULTUS:
+		return SHIFT_SEPULTUS
+	if shift_index == SHIFT_VISIBILIUM:
+		return SHIFT_VISIBILIUM
+	if shift_index == SHIFT_PECCATA:
+		return SHIFT_PECCATA
+	if shift_index == SHIFT_MUNDI:
+		return SHIFT_MUNDI
+	if shift_index == SHIFT_FACTA:
+		return SHIFT_FACTA
+	if shift_index == SHIFT_OMNIA:
+		return SHIFT_OMNIA
+	if shift_index == SHIFT_SAECULA:
+		return SHIFT_SAECULA
+	if shift_index == SHIFT_PATRE:
+		return SHIFT_PATRE
+	if shift_index == SHIFT_FILIUM:
+		return SHIFT_FILIUM
+	if shift_index == SHIFT_UNIGENITE:
+		return SHIFT_UNIGENITE
+	if shift_index == SHIFT_PROPTER:
+		return SHIFT_PROPTER
+	if shift_index == SHIFT_GLORIFICAMUS:
+		return SHIFT_GLORIFICAMUS
+	if shift_index == SHIFT_ADORAMUS:
+		return SHIFT_ADORAMUS
+	if shift_index == SHIFT_HOMINIBUS:
+		return SHIFT_HOMINIBUS
+	if shift_index == SHIFT_TERRA:
+		return SHIFT_TERRA
+	if shift_index == SHIFT_SUNT:
+		return SHIFT_SUNT
+	if shift_index == SHIFT_PLENI:
+		return SHIFT_PLENI
+	if shift_index == SHIFT_EXCELSIS:
+		return SHIFT_EXCELSIS
+	if shift_index == SHIFT_SABAOTH:
+		return SHIFT_SABAOTH
+	if shift_index == SHIFT_DEO:
+		return SHIFT_DEO
+	if shift_index == SHIFT_HOSANNA:
+		return SHIFT_HOSANNA
+	if shift_index == SHIFT_ALLELUIA:
+		return SHIFT_ALLELUIA
+	if shift_index == SHIFT_DOMINUS:
+		return SHIFT_DOMINUS
+	if shift_index == SHIFT_GRATIAS:
+		return SHIFT_GRATIAS
+	if shift_index == SHIFT_OREMUS:
+		return SHIFT_OREMUS
+	if shift_index == SHIFT_BENEDICAMUS:
+		return SHIFT_BENEDICAMUS
+	if shift_index == SHIFT_ITE:
+		return SHIFT_ITE
+	if shift_index == SHIFT_PAX:
+		return SHIFT_PAX
+	if shift_index == SHIFT_CREDO:
+		return SHIFT_CREDO
+	if shift_index == SHIFT_GLORIA:
+		return SHIFT_GLORIA
+	if shift_index == SHIFT_KYRIE:
+		return SHIFT_KYRIE
+	if shift_index == SHIFT_AGNUS:
+		return SHIFT_AGNUS
+	if shift_index == SHIFT_BENEDICTUS:
+		return SHIFT_BENEDICTUS
 	if shift_index == SHIFT_SANCTUS:
 		return SHIFT_SANCTUS
 	if shift_index == SHIFT_COMMUNION:
@@ -6308,6 +7991,72 @@ static func new_run(seed_value: int, shift_index: int = SHIFT_FIRST) -> NightSta
 	state.next_iid = 0
 	for card_id in STARTING_DECK:
 		_add_library_card(state, String(card_id))
+	if state.shift == SHIFT_SEPULTUS:
+		_log(state, "The sepultus bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_VISIBILIUM:
+		_log(state, "The visibilium bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_PECCATA:
+		_log(state, "The peccata bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_MUNDI:
+		_log(state, "The mundi bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_FACTA:
+		_log(state, "The facta bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_OMNIA:
+		_log(state, "The omnia bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_SAECULA:
+		_log(state, "The saecula bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_PATRE:
+		_log(state, "The patre bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_FILIUM:
+		_log(state, "The filium bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_UNIGENITE:
+		_log(state, "The unigenite bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_PROPTER:
+		_log(state, "The propter bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_GLORIFICAMUS:
+		_log(state, "The glorificamus bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_ADORAMUS:
+		_log(state, "The adoramus bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_HOMINIBUS:
+		_log(state, "The hominibus bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_TERRA:
+		_log(state, "The terra bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_SUNT:
+		_log(state, "The sunt bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_PLENI:
+		_log(state, "The pleni bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_EXCELSIS:
+		_log(state, "The excelsis bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_SABAOTH:
+		_log(state, "The sabaoth bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_DEO:
+		_log(state, "The deo bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_HOSANNA:
+		_log(state, "The hosanna bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_ALLELUIA:
+		_log(state, "The alleluia bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_DOMINUS:
+		_log(state, "The dominus bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_GRATIAS:
+		_log(state, "The gratias bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_OREMUS:
+		_log(state, "The oremus bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_BENEDICAMUS:
+		_log(state, "The benedicamus bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_ITE:
+		_log(state, "The ite bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_PAX:
+		_log(state, "The pax bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_CREDO:
+		_log(state, "The credo bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_GLORIA:
+		_log(state, "The gloria bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_KYRIE:
+		_log(state, "The kyrie bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_AGNUS:
+		_log(state, "The agnus bell begins. Seed %d." % state.seed)
+	if state.shift == SHIFT_BENEDICTUS:
+		_log(state, "The benedictus bell begins. Seed %d." % state.seed)
 	if state.shift == SHIFT_SANCTUS:
 		_log(state, "The sanctus bell begins. Seed %d." % state.seed)
 	if state.shift == SHIFT_COMMUNION:
@@ -6496,6 +8245,72 @@ static func restart_encounter(state: NightState) -> void:
 
 
 static func shift_label(state: NightState) -> String:
+	if state.shift == SHIFT_SEPULTUS:
+		return "Sepultus bell"
+	if state.shift == SHIFT_VISIBILIUM:
+		return "Visibilium bell"
+	if state.shift == SHIFT_PECCATA:
+		return "Peccata bell"
+	if state.shift == SHIFT_MUNDI:
+		return "Mundi bell"
+	if state.shift == SHIFT_FACTA:
+		return "Facta bell"
+	if state.shift == SHIFT_OMNIA:
+		return "Omnia bell"
+	if state.shift == SHIFT_SAECULA:
+		return "Saecula bell"
+	if state.shift == SHIFT_PATRE:
+		return "Patre bell"
+	if state.shift == SHIFT_FILIUM:
+		return "Filium bell"
+	if state.shift == SHIFT_UNIGENITE:
+		return "Unigenite bell"
+	if state.shift == SHIFT_PROPTER:
+		return "Propter bell"
+	if state.shift == SHIFT_GLORIFICAMUS:
+		return "Glorificamus bell"
+	if state.shift == SHIFT_ADORAMUS:
+		return "Adoramus bell"
+	if state.shift == SHIFT_HOMINIBUS:
+		return "Hominibus bell"
+	if state.shift == SHIFT_TERRA:
+		return "Terra bell"
+	if state.shift == SHIFT_SUNT:
+		return "Sunt bell"
+	if state.shift == SHIFT_PLENI:
+		return "Pleni bell"
+	if state.shift == SHIFT_EXCELSIS:
+		return "Excelsis bell"
+	if state.shift == SHIFT_SABAOTH:
+		return "Sabaoth bell"
+	if state.shift == SHIFT_DEO:
+		return "Deo bell"
+	if state.shift == SHIFT_HOSANNA:
+		return "Hosanna bell"
+	if state.shift == SHIFT_ALLELUIA:
+		return "Alleluia bell"
+	if state.shift == SHIFT_DOMINUS:
+		return "Dominus bell"
+	if state.shift == SHIFT_GRATIAS:
+		return "Gratias bell"
+	if state.shift == SHIFT_OREMUS:
+		return "Oremus bell"
+	if state.shift == SHIFT_BENEDICAMUS:
+		return "Benedicamus bell"
+	if state.shift == SHIFT_ITE:
+		return "Ite bell"
+	if state.shift == SHIFT_PAX:
+		return "Pax bell"
+	if state.shift == SHIFT_CREDO:
+		return "Credo bell"
+	if state.shift == SHIFT_GLORIA:
+		return "Gloria bell"
+	if state.shift == SHIFT_KYRIE:
+		return "Kyrie bell"
+	if state.shift == SHIFT_AGNUS:
+		return "Agnus bell"
+	if state.shift == SHIFT_BENEDICTUS:
+		return "Benedictus bell"
 	if state.shift == SHIFT_SANCTUS:
 		return "Sanctus bell"
 	if state.shift == SHIFT_COMMUNION:
@@ -6660,6 +8475,72 @@ static func traveler(state: NightState) -> Dictionary:
 
 
 static func _roster(state: NightState) -> Array:
+	if state.shift == SHIFT_SEPULTUS:
+		return SEPULTUS_BELL
+	if state.shift == SHIFT_VISIBILIUM:
+		return VISIBILIUM_BELL
+	if state.shift == SHIFT_PECCATA:
+		return PECCATA_BELL
+	if state.shift == SHIFT_MUNDI:
+		return MUNDI_BELL
+	if state.shift == SHIFT_FACTA:
+		return FACTA_BELL
+	if state.shift == SHIFT_OMNIA:
+		return OMNIA_BELL
+	if state.shift == SHIFT_SAECULA:
+		return SAECULA_BELL
+	if state.shift == SHIFT_PATRE:
+		return PATRE_BELL
+	if state.shift == SHIFT_FILIUM:
+		return FILIUM_BELL
+	if state.shift == SHIFT_UNIGENITE:
+		return UNIGENITE_BELL
+	if state.shift == SHIFT_PROPTER:
+		return PROPTER_BELL
+	if state.shift == SHIFT_GLORIFICAMUS:
+		return GLORIFICAMUS_BELL
+	if state.shift == SHIFT_ADORAMUS:
+		return ADORAMUS_BELL
+	if state.shift == SHIFT_HOMINIBUS:
+		return HOMINIBUS_BELL
+	if state.shift == SHIFT_TERRA:
+		return TERRA_BELL
+	if state.shift == SHIFT_SUNT:
+		return SUNT_BELL
+	if state.shift == SHIFT_PLENI:
+		return PLENI_BELL
+	if state.shift == SHIFT_EXCELSIS:
+		return EXCELSIS_BELL
+	if state.shift == SHIFT_SABAOTH:
+		return SABAOTH_BELL
+	if state.shift == SHIFT_DEO:
+		return DEO_BELL
+	if state.shift == SHIFT_HOSANNA:
+		return HOSANNA_BELL
+	if state.shift == SHIFT_ALLELUIA:
+		return ALLELUIA_BELL
+	if state.shift == SHIFT_DOMINUS:
+		return DOMINUS_BELL
+	if state.shift == SHIFT_GRATIAS:
+		return GRATIAS_BELL
+	if state.shift == SHIFT_OREMUS:
+		return OREMUS_BELL
+	if state.shift == SHIFT_BENEDICAMUS:
+		return BENEDICAMUS_BELL
+	if state.shift == SHIFT_ITE:
+		return ITE_BELL
+	if state.shift == SHIFT_PAX:
+		return PAX_BELL
+	if state.shift == SHIFT_CREDO:
+		return CREDO_BELL
+	if state.shift == SHIFT_GLORIA:
+		return GLORIA_BELL
+	if state.shift == SHIFT_KYRIE:
+		return KYRIE_BELL
+	if state.shift == SHIFT_AGNUS:
+		return AGNUS_BELL
+	if state.shift == SHIFT_BENEDICTUS:
+		return BENEDICTUS_BELL
 	if state.shift == SHIFT_SANCTUS:
 		return SANCTUS_BELL
 	if state.shift == SHIFT_COMMUNION:
@@ -6811,6 +8692,10 @@ static func _roster(state: NightState) -> Array:
 
 static func ink_per_turn(state: NightState) -> int:
 	if state.relic_id == RELIC_DEEP_WELL:
+		return 4
+	if state.shift == SHIFT_VISIBILIUM and state.turn_number >= 2:
+		return 4
+	if state.shift == SHIFT_SEPULTUS and state.turn_number >= 2:
 		return 4
 	return BASE_INK
 
@@ -7288,6 +9173,204 @@ static func stamp_progress(state: NightState, card_id: String, row: int, col: in
 		return amount * 2
 	if rule == "yield_stake_pay" and _stake_pay(state, row, col):
 		return amount + 2
+	if rule == "double_guilloche_fill" and _guilloche_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_repousse_pay" and _repousse_pay(state, row, col):
+		return amount + 2
+	if rule == "double_guilloche_blank" and _guilloche_blank(state, row, col):
+		return amount * 2
+	if rule == "double_fluting_fill" and _fluting_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_granulation_pay" and _granulation_pay(state, row, col):
+		return amount + 2
+	if rule == "double_fluting_blank" and _fluting_blank(state, row, col):
+		return amount * 2
+	if rule == "double_bolection_fill" and _bolection_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_niello_pay" and _niello_pay(state, row, col):
+		return amount + 2
+	if rule == "double_bolection_blank" and _bolection_blank(state, row, col):
+		return amount * 2
+	if rule == "double_cable_fill" and _cable_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_filigree_pay" and _filigree_pay(state, row, col):
+		return amount + 2
+	if rule == "double_cable_blank" and _cable_blank(state, row, col):
+		return amount * 2
+	if rule == "double_apophyge_fill" and _apophyge_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_vintage_pay" and _vintage_pay(state, row, col):
+		return amount + 2
+	if rule == "double_apophyge_blank" and _apophyge_blank(state, row, col):
+		return amount * 2
+	if rule == "double_sima_fill" and _sima_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_geometric_pay" and _geometric_pay(state, row, col):
+		return amount + 2
+	if rule == "double_sima_blank" and _sima_blank(state, row, col):
+		return amount * 2
+	if rule == "double_thumb_fill" and _thumb_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_freeform_pay" and _freeform_pay(state, row, col):
+		return amount + 2
+	if rule == "double_thumb_blank" and _thumb_blank(state, row, col):
+		return amount * 2
+	if rule == "double_staff_fill" and _staff_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_swirl_pay" and _swirl_pay(state, row, col):
+		return amount + 2
+	if rule == "double_staff_blank" and _staff_blank(state, row, col):
+		return amount * 2
+	if rule == "double_billet_fill" and _billet_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_bypass_pay" and _bypass_pay(state, row, col):
+		return amount + 2
+	if rule == "double_billet_blank" and _billet_blank(state, row, col):
+		return amount * 2
+	if rule == "double_reglet_fill" and _reglet_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_invisible_pay" and _invisible_pay(state, row, col):
+		return amount + 2
+	if rule == "double_reglet_blank" and _reglet_blank(state, row, col):
+		return amount * 2
+	if rule == "double_baguette_fill" and _baguette_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_tube_pay" and _tube_pay(state, row, col):
+		return amount + 2
+	if rule == "double_baguette_blank" and _baguette_blank(state, row, col):
+		return amount * 2
+	if rule == "double_taenia_fill" and _taenia_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_coronet_pay" and _coronet_pay(state, row, col):
+		return amount + 2
+	if rule == "double_taenia_blank" and _taenia_blank(state, row, col):
+		return amount * 2
+	if rule == "double_necking_fill" and _necking_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_fishtail_pay" and _fishtail_pay(state, row, col):
+		return amount + 2
+	if rule == "double_necking_blank" and _necking_blank(state, row, col):
+		return amount * 2
+	if rule == "double_listel_fill" and _listel_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_martini_pay" and _martini_pay(state, row, col):
+		return amount + 2
+	if rule == "double_listel_blank" and _listel_blank(state, row, col):
+		return amount * 2
+	if rule == "double_annulet_fill" and _annulet_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_buttercup_pay" and _buttercup_pay(state, row, col):
+		return amount + 2
+	if rule == "double_annulet_blank" and _annulet_blank(state, row, col):
+		return amount * 2
+	if rule == "double_echinus_fill" and _echinus_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_illusion_pay" and _illusion_pay(state, row, col):
+		return amount + 2
+	if rule == "double_echinus_blank" and _echinus_blank(state, row, col):
+		return amount * 2
+	if rule == "double_abacus_fill" and _abacus_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_gypsy_pay" and _gypsy_pay(state, row, col):
+		return amount + 2
+	if rule == "double_abacus_blank" and _abacus_blank(state, row, col):
+		return amount * 2
+	if rule == "double_archivolt_fill" and _archivolt_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_solitaire_pay" and _solitaire_pay(state, row, col):
+		return amount + 2
+	if rule == "double_archivolt_blank" and _archivolt_blank(state, row, col):
+		return amount * 2
+	if rule == "double_architrave_fill" and _architrave_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_cathedral_pay" and _cathedral_pay(state, row, col):
+		return amount + 2
+	if rule == "double_architrave_blank" and _architrave_blank(state, row, col):
+		return amount * 2
+	if rule == "double_impost_fill" and _impost_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_tension_pay" and _tension_pay(state, row, col):
+		return amount + 2
+	if rule == "double_impost_blank" and _impost_blank(state, row, col):
+		return amount * 2
+	if rule == "double_threshold_fill" and _threshold_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_cluster_pay" and _cluster_pay(state, row, col):
+		return amount + 2
+	if rule == "double_threshold_blank" and _threshold_blank(state, row, col):
+		return amount * 2
+	if rule == "double_cill_fill" and _cill_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_tiffany_pay" and _tiffany_pay(state, row, col):
+		return amount + 2
+	if rule == "double_cill_blank" and _cill_blank(state, row, col):
+		return amount * 2
+	if rule == "double_larmier_fill" and _larmier_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_basket_pay" and _basket_pay(state, row, col):
+		return amount + 2
+	if rule == "double_larmier_blank" and _larmier_blank(state, row, col):
+		return amount * 2
+	if rule == "double_throat_fill" and _throat_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_halo_pay" and _halo_pay(state, row, col):
+		return amount + 2
+	if rule == "double_throat_blank" and _throat_blank(state, row, col):
+		return amount * 2
+	if rule == "double_hood_fill" and _hood_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_pave_pay" and _pave_pay(state, row, col):
+		return amount + 2
+	if rule == "double_hood_blank" and _hood_blank(state, row, col):
+		return amount * 2
+	if rule == "double_beak_fill" and _beak_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_millegrain_pay" and _millegrain_pay(state, row, col):
+		return amount + 2
+	if rule == "double_beak_blank" and _beak_blank(state, row, col):
+		return amount * 2
+	if rule == "double_drip_fill" and _drip_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_gallery_pay" and _gallery_pay(state, row, col):
+		return amount + 2
+	if rule == "double_drip_blank" and _drip_blank(state, row, col):
+		return amount * 2
+	if rule == "double_soffit_fill" and _soffit_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_bail_pay" and _bail_pay(state, row, col):
+		return amount + 2
+	if rule == "double_soffit_blank" and _soffit_blank(state, row, col):
+		return amount * 2
+	if rule == "double_fascia_fill" and _fascia_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_claw_pay" and _claw_pay(state, row, col):
+		return amount + 2
+	if rule == "double_fascia_blank" and _fascia_blank(state, row, col):
+		return amount * 2
+	if rule == "double_cyma_fill" and _cyma_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_prong_pay" and _prong_pay(state, row, col):
+		return amount + 2
+	if rule == "double_cyma_blank" and _cyma_blank(state, row, col):
+		return amount * 2
+	if rule == "double_bead_fill" and _bead_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_chaton_pay" and _chaton_pay(state, row, col):
+		return amount + 2
+	if rule == "double_bead_blank" and _bead_blank(state, row, col):
+		return amount * 2
+	if rule == "double_corona_fill" and _corona_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_bezel_pay" and _bezel_pay(state, row, col):
+		return amount + 2
+	if rule == "double_corona_blank" and _corona_blank(state, row, col):
+		return amount * 2
+	if rule == "double_cavetto_fill" and _cavetto_fill(state, row, col):
+		return amount * 2
+	if rule == "yield_collet_pay" and _collet_pay(state, row, col):
+		return amount + 2
+	if rule == "double_cavetto_blank" and _cavetto_blank(state, row, col):
+		return amount * 2
 	if rule == "double_ovolo_fill" and _ovolo_fill(state, row, col):
 		return amount * 2
 	if rule == "yield_bushing_pay" and _bushing_pay(state, row, col):
@@ -7571,6 +9654,72 @@ static func patience_loss(state: NightState) -> int:
 		elif rule == "drop_if_gauge_count" and _is_gauge_count(_stamp_count(state)):
 			loss = 2
 		elif rule == "drop_if_latch_count" and _is_latch_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_jigger_count" and _is_jigger_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_crible_count" and _is_crible_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_dabber_count" and _is_dabber_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_foulbite_count" and _is_foulbite_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_tarlatan_count" and _is_tarlatan_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_stylus_count" and _is_stylus_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_angle_count" and _is_angle_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_chisel_count" and _is_chisel_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_liner_count" and _is_liner_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_stitch_count" and _is_stitch_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_threader_count" and _is_threader_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_wriggler_count" and _is_wriggler_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_florentine_count" and _is_florentine_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_bullsticker_count" and _is_bullsticker_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_knife_count" and _is_knife_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_elliptical_count" and _is_elliptical_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_lining_count" and _is_lining_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_spitsticker_count" and _is_spitsticker_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_onglette_count" and _is_onglette_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_mattoir_count" and _is_mattoir_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_lozenge_count" and _is_lozenge_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_echoppe_count" and _is_echoppe_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_needle_count" and _is_needle_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_scraper_count" and _is_scraper_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_burnisher_count" and _is_burnisher_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_rocker_count" and _is_rocker_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_sugarlift_count" and _is_sugarlift_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_spitbite_count" and _is_spitbite_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_softground_count" and _is_softground_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_etching_count" and _is_etching_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_crayon_count" and _is_crayon_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_roulette_count" and _is_roulette_count(_stamp_count(state)):
+			loss = 2
+		elif rule == "drop_if_stipple_count" and _is_stipple_count(_stamp_count(state)):
 			loss = 2
 		elif rule == "drop_if_aquatint_count" and _is_aquatint_count(_stamp_count(state)):
 			loss = 2
@@ -8089,6 +10238,204 @@ static func _resolve_stamp(state: NightState, row: int, col: int, hush: bool) ->
 				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and five side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "double_nick_blank" and _nick_blank(state, row, col) and amount > raw:
 				_log(state, "%s on the %s, %s grants %d. The empty cell seven places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_guilloche_fill" and _guilloche_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell fifty-eight places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_repousse_pay" and _repousse_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and fifty-six side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_guilloche_blank" and _guilloche_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell fifty-eight places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_fluting_fill" and _fluting_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell fifty-seven places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_granulation_pay" and _granulation_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and fifty-five side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_fluting_blank" and _fluting_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell fifty-seven places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_bolection_fill" and _bolection_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell fifty-six places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_niello_pay" and _niello_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and fifty-four side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_bolection_blank" and _bolection_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell fifty-six places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_cable_fill" and _cable_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell fifty-five places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_filigree_pay" and _filigree_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and fifty-three side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_cable_blank" and _cable_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell fifty-five places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_apophyge_fill" and _apophyge_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell fifty-four places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_vintage_pay" and _vintage_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and fifty-two side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_apophyge_blank" and _apophyge_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell fifty-four places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_sima_fill" and _sima_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell fifty-three places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_geometric_pay" and _geometric_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and fifty-one side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_sima_blank" and _sima_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell fifty-three places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_thumb_fill" and _thumb_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell fifty-two places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_freeform_pay" and _freeform_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and fifty side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_thumb_blank" and _thumb_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell fifty-two places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_staff_fill" and _staff_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell fifty-one places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_swirl_pay" and _swirl_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and forty-nine side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_staff_blank" and _staff_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell fifty-one places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_billet_fill" and _billet_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell fifty places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_bypass_pay" and _bypass_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and forty-eight side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_billet_blank" and _billet_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell fifty places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_reglet_fill" and _reglet_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell forty-nine places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_invisible_pay" and _invisible_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and forty-seven side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_reglet_blank" and _reglet_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell forty-nine places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_baguette_fill" and _baguette_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell forty-eight places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_tube_pay" and _tube_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and forty-six side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_baguette_blank" and _baguette_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell forty-eight places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_taenia_fill" and _taenia_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell forty-seven places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_coronet_pay" and _coronet_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and forty-five side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_taenia_blank" and _taenia_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell forty-seven places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_necking_fill" and _necking_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell forty-six places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_fishtail_pay" and _fishtail_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and forty-four side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_necking_blank" and _necking_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell forty-six places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_listel_fill" and _listel_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell forty-five places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_martini_pay" and _martini_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and forty-three side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_listel_blank" and _listel_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell forty-five places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_annulet_fill" and _annulet_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell forty-four places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_buttercup_pay" and _buttercup_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and forty-two side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_annulet_blank" and _annulet_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell forty-four places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_echinus_fill" and _echinus_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell forty-three places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_illusion_pay" and _illusion_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and forty-one side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_echinus_blank" and _echinus_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell forty-three places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_abacus_fill" and _abacus_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell forty-two places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_gypsy_pay" and _gypsy_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and forty side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_abacus_blank" and _abacus_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell forty-two places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_archivolt_fill" and _archivolt_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell forty-one places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_solitaire_pay" and _solitaire_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and thirty-nine side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_archivolt_blank" and _archivolt_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell forty-one places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_architrave_fill" and _architrave_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell forty places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_cathedral_pay" and _cathedral_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and thirty-eight side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_architrave_blank" and _architrave_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell forty places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_impost_fill" and _impost_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell thirty-nine places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_tension_pay" and _tension_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and thirty-seven side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_impost_blank" and _impost_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell thirty-nine places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_threshold_fill" and _threshold_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell thirty-eight places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_cluster_pay" and _cluster_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and thirty-six side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_threshold_blank" and _threshold_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell thirty-eight places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_cill_fill" and _cill_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell thirty-seven places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_tiffany_pay" and _tiffany_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and thirty-five side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_cill_blank" and _cill_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell thirty-seven places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_larmier_fill" and _larmier_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell thirty-six places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_basket_pay" and _basket_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and thirty-four side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_larmier_blank" and _larmier_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell thirty-six places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_throat_fill" and _throat_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell thirty-five places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_halo_pay" and _halo_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and thirty-three side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_throat_blank" and _throat_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell thirty-five places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_hood_fill" and _hood_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell thirty-four places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_pave_pay" and _pave_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and thirty-two side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_hood_blank" and _hood_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell thirty-four places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_beak_fill" and _beak_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell thirty-three places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_millegrain_pay" and _millegrain_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and thirty-one side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_beak_blank" and _beak_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell thirty-three places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_drip_fill" and _drip_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell thirty-two places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_gallery_pay" and _gallery_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and thirty side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_drip_blank" and _drip_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell thirty-two places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_soffit_fill" and _soffit_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell thirty-one places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_bail_pay" and _bail_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and twenty-nine side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_soffit_blank" and _soffit_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell thirty-one places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_fascia_fill" and _fascia_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell thirty places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_claw_pay" and _claw_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and twenty-eight side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_fascia_blank" and _fascia_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell thirty places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_cyma_fill" and _cyma_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell twenty-nine places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_prong_pay" and _prong_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and twenty-seven side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_cyma_blank" and _cyma_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell twenty-nine places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_bead_fill" and _bead_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell twenty-eight places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_chaton_pay" and _chaton_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and twenty-six side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_bead_blank" and _bead_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell twenty-eight places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_corona_fill" and _corona_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell twenty-seven places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_bezel_pay" and _bezel_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and twenty-five side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_corona_blank" and _corona_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell twenty-seven places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_cavetto_fill" and _cavetto_fill(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The filled cell twenty-six places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "yield_collet_pay" and _collet_pay(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. Four corner neighbors and twenty-four side neighbors pay +2." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
+			elif tail_rule == "double_cavetto_blank" and _cavetto_blank(state, row, col) and amount > raw:
+				_log(state, "%s on the %s, %s grants %d. The empty cell twenty-six places before it and the empty cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "double_ovolo_fill" and _ovolo_fill(state, row, col) and amount > raw:
 				_log(state, "%s on the %s, %s grants %d. The filled cell twenty-five places before it and the filled cell one place after it double it." % [CARDS[card_id]["name"], ROW_NAMES[row], COL_NAMES[col], amount])
 			elif tail_rule == "yield_bushing_pay" and _bushing_pay(state, row, col) and amount > raw:
@@ -8565,6 +10912,1656 @@ static func _wedge_pay(state: NightState, row: int, col: int) -> bool:
 	if state.form[row][col] == null:
 		return false
 	return _diagonal_count(state, row, col) == 2
+
+
+static func _is_jigger_count(count: int) -> bool:
+	return count == 154 or count == 157
+
+
+static func _guilloche_fill(state: NightState, row: int, col: int) -> bool:
+	return _fifty_eight_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _repousse_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 56 and _diagonal_count(state, row, col) == 4
+
+
+static func _guilloche_blank(state: NightState, row: int, col: int) -> bool:
+	return _fifty_eight_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _fifty_eight_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 58
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _fifty_eight_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 58
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_crible_count(count: int) -> bool:
+	return count == 150 or count == 153
+
+
+static func _fluting_fill(state: NightState, row: int, col: int) -> bool:
+	return _fifty_seven_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _granulation_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 55 and _diagonal_count(state, row, col) == 4
+
+
+static func _fluting_blank(state: NightState, row: int, col: int) -> bool:
+	return _fifty_seven_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _fifty_seven_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 57
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _fifty_seven_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 57
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_dabber_count(count: int) -> bool:
+	return count == 146 or count == 149
+
+
+static func _bolection_fill(state: NightState, row: int, col: int) -> bool:
+	return _fifty_six_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _niello_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 54 and _diagonal_count(state, row, col) == 4
+
+
+static func _bolection_blank(state: NightState, row: int, col: int) -> bool:
+	return _fifty_six_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _fifty_six_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 56
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _fifty_six_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 56
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_foulbite_count(count: int) -> bool:
+	return count == 142 or count == 145
+
+
+static func _cable_fill(state: NightState, row: int, col: int) -> bool:
+	return _fifty_five_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _filigree_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 53 and _diagonal_count(state, row, col) == 4
+
+
+static func _cable_blank(state: NightState, row: int, col: int) -> bool:
+	return _fifty_five_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _fifty_five_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 55
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _fifty_five_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 55
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_tarlatan_count(count: int) -> bool:
+	return count == 138 or count == 141
+
+
+static func _apophyge_fill(state: NightState, row: int, col: int) -> bool:
+	return _fifty_four_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _vintage_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 52 and _diagonal_count(state, row, col) == 4
+
+
+static func _apophyge_blank(state: NightState, row: int, col: int) -> bool:
+	return _fifty_four_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _fifty_four_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 54
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _fifty_four_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 54
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_stylus_count(count: int) -> bool:
+	return count == 134 or count == 137
+
+
+static func _sima_fill(state: NightState, row: int, col: int) -> bool:
+	return _fifty_three_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _geometric_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 51 and _diagonal_count(state, row, col) == 4
+
+
+static func _sima_blank(state: NightState, row: int, col: int) -> bool:
+	return _fifty_three_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _fifty_three_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 53
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _fifty_three_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 53
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_angle_count(count: int) -> bool:
+	return count == 130 or count == 133
+
+
+static func _thumb_fill(state: NightState, row: int, col: int) -> bool:
+	return _fifty_two_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _freeform_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 50 and _diagonal_count(state, row, col) == 4
+
+
+static func _thumb_blank(state: NightState, row: int, col: int) -> bool:
+	return _fifty_two_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _fifty_two_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 52
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _fifty_two_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 52
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_chisel_count(count: int) -> bool:
+	return count == 126 or count == 129
+
+
+static func _staff_fill(state: NightState, row: int, col: int) -> bool:
+	return _fifty_one_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _swirl_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 49 and _diagonal_count(state, row, col) == 4
+
+
+static func _staff_blank(state: NightState, row: int, col: int) -> bool:
+	return _fifty_one_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _fifty_one_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 51
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _fifty_one_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 51
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_liner_count(count: int) -> bool:
+	return count == 122 or count == 125
+
+
+static func _billet_fill(state: NightState, row: int, col: int) -> bool:
+	return _fifty_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _bypass_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 48 and _diagonal_count(state, row, col) == 4
+
+
+static func _billet_blank(state: NightState, row: int, col: int) -> bool:
+	return _fifty_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _fifty_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 50
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _fifty_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 50
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_stitch_count(count: int) -> bool:
+	return count == 118 or count == 121
+
+
+static func _reglet_fill(state: NightState, row: int, col: int) -> bool:
+	return _forty_nine_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _invisible_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 47 and _diagonal_count(state, row, col) == 4
+
+
+static func _reglet_blank(state: NightState, row: int, col: int) -> bool:
+	return _forty_nine_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _forty_nine_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 49
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _forty_nine_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 49
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_threader_count(count: int) -> bool:
+	return count == 114 or count == 117
+
+
+static func _baguette_fill(state: NightState, row: int, col: int) -> bool:
+	return _forty_eight_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _tube_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 46 and _diagonal_count(state, row, col) == 4
+
+
+static func _baguette_blank(state: NightState, row: int, col: int) -> bool:
+	return _forty_eight_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _forty_eight_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 48
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _forty_eight_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 48
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_wriggler_count(count: int) -> bool:
+	return count == 110 or count == 113
+
+
+static func _taenia_fill(state: NightState, row: int, col: int) -> bool:
+	return _forty_seven_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _coronet_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 45 and _diagonal_count(state, row, col) == 4
+
+
+static func _taenia_blank(state: NightState, row: int, col: int) -> bool:
+	return _forty_seven_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _forty_seven_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 47
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _forty_seven_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 47
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_florentine_count(count: int) -> bool:
+	return count == 106 or count == 109
+
+
+static func _necking_fill(state: NightState, row: int, col: int) -> bool:
+	return _forty_six_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _fishtail_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 44 and _diagonal_count(state, row, col) == 4
+
+
+static func _necking_blank(state: NightState, row: int, col: int) -> bool:
+	return _forty_six_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _forty_six_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 46
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _forty_six_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 46
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_bullsticker_count(count: int) -> bool:
+	return count == 102 or count == 105
+
+
+static func _listel_fill(state: NightState, row: int, col: int) -> bool:
+	return _forty_five_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _martini_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 43 and _diagonal_count(state, row, col) == 4
+
+
+static func _listel_blank(state: NightState, row: int, col: int) -> bool:
+	return _forty_five_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _forty_five_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 45
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _forty_five_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 45
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_knife_count(count: int) -> bool:
+	return count == 98 or count == 101
+
+
+static func _annulet_fill(state: NightState, row: int, col: int) -> bool:
+	return _forty_four_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _buttercup_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 42 and _diagonal_count(state, row, col) == 4
+
+
+static func _annulet_blank(state: NightState, row: int, col: int) -> bool:
+	return _forty_four_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _forty_four_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 44
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _forty_four_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 44
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_elliptical_count(count: int) -> bool:
+	return count == 94 or count == 97
+
+
+static func _echinus_fill(state: NightState, row: int, col: int) -> bool:
+	return _forty_three_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _illusion_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 41 and _diagonal_count(state, row, col) == 4
+
+
+static func _echinus_blank(state: NightState, row: int, col: int) -> bool:
+	return _forty_three_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _forty_three_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 43
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _forty_three_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 43
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_lining_count(count: int) -> bool:
+	return count == 90 or count == 93
+
+
+static func _abacus_fill(state: NightState, row: int, col: int) -> bool:
+	return _forty_two_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _gypsy_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 40 and _diagonal_count(state, row, col) == 4
+
+
+static func _abacus_blank(state: NightState, row: int, col: int) -> bool:
+	return _forty_two_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _forty_two_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 42
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _forty_two_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 42
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_spitsticker_count(count: int) -> bool:
+	return count == 86 or count == 89
+
+
+static func _archivolt_fill(state: NightState, row: int, col: int) -> bool:
+	return _forty_one_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _solitaire_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 39 and _diagonal_count(state, row, col) == 4
+
+
+static func _archivolt_blank(state: NightState, row: int, col: int) -> bool:
+	return _forty_one_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _forty_one_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 41
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _forty_one_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 41
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_onglette_count(count: int) -> bool:
+	return count == 82 or count == 85
+
+
+static func _architrave_fill(state: NightState, row: int, col: int) -> bool:
+	return _forty_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _cathedral_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 38 and _diagonal_count(state, row, col) == 4
+
+
+static func _architrave_blank(state: NightState, row: int, col: int) -> bool:
+	return _forty_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _forty_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 40
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _forty_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 40
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_mattoir_count(count: int) -> bool:
+	return count == 78 or count == 81
+
+
+static func _impost_fill(state: NightState, row: int, col: int) -> bool:
+	return _thirty_nine_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _tension_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 37 and _diagonal_count(state, row, col) == 4
+
+
+static func _impost_blank(state: NightState, row: int, col: int) -> bool:
+	return _thirty_nine_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _thirty_nine_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 39
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _thirty_nine_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 39
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_lozenge_count(count: int) -> bool:
+	return count == 74 or count == 77
+
+
+static func _threshold_fill(state: NightState, row: int, col: int) -> bool:
+	return _thirty_eight_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _cluster_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 36 and _diagonal_count(state, row, col) == 4
+
+
+static func _threshold_blank(state: NightState, row: int, col: int) -> bool:
+	return _thirty_eight_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _thirty_eight_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 38
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _thirty_eight_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 38
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_echoppe_count(count: int) -> bool:
+	return count == 70 or count == 73
+
+
+static func _cill_fill(state: NightState, row: int, col: int) -> bool:
+	return _thirty_seven_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _tiffany_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 35 and _diagonal_count(state, row, col) == 4
+
+
+static func _cill_blank(state: NightState, row: int, col: int) -> bool:
+	return _thirty_seven_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _thirty_seven_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 37
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _thirty_seven_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 37
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_needle_count(count: int) -> bool:
+	return count == 66 or count == 69
+
+
+static func _larmier_fill(state: NightState, row: int, col: int) -> bool:
+	return _thirty_six_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _basket_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 34 and _diagonal_count(state, row, col) == 4
+
+
+static func _larmier_blank(state: NightState, row: int, col: int) -> bool:
+	return _thirty_six_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _thirty_six_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 36
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _thirty_six_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 36
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_scraper_count(count: int) -> bool:
+	return count == 62 or count == 65
+
+
+static func _throat_fill(state: NightState, row: int, col: int) -> bool:
+	return _thirty_five_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _halo_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 33 and _diagonal_count(state, row, col) == 4
+
+
+static func _throat_blank(state: NightState, row: int, col: int) -> bool:
+	return _thirty_five_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _thirty_five_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 35
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _thirty_five_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 35
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_burnisher_count(count: int) -> bool:
+	return count == 58 or count == 61
+
+
+static func _hood_fill(state: NightState, row: int, col: int) -> bool:
+	return _thirty_four_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _pave_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 32 and _diagonal_count(state, row, col) == 4
+
+
+static func _hood_blank(state: NightState, row: int, col: int) -> bool:
+	return _thirty_four_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _thirty_four_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 34
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _thirty_four_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 34
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_rocker_count(count: int) -> bool:
+	return count == 54 or count == 57
+
+
+static func _beak_fill(state: NightState, row: int, col: int) -> bool:
+	return _thirty_three_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _millegrain_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 31 and _diagonal_count(state, row, col) == 4
+
+
+static func _beak_blank(state: NightState, row: int, col: int) -> bool:
+	return _thirty_three_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _thirty_three_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 33
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _thirty_three_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 33
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_sugarlift_count(count: int) -> bool:
+	return count == 50 or count == 53
+
+
+static func _drip_fill(state: NightState, row: int, col: int) -> bool:
+	return _thirty_two_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _gallery_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 30 and _diagonal_count(state, row, col) == 4
+
+
+static func _drip_blank(state: NightState, row: int, col: int) -> bool:
+	return _thirty_two_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _thirty_two_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 32
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _thirty_two_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 32
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_spitbite_count(count: int) -> bool:
+	return count == 46 or count == 49
+
+
+static func _soffit_fill(state: NightState, row: int, col: int) -> bool:
+	return _thirty_one_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _bail_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 29 and _diagonal_count(state, row, col) == 4
+
+
+static func _soffit_blank(state: NightState, row: int, col: int) -> bool:
+	return _thirty_one_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _thirty_one_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 31
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _thirty_one_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 31
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_softground_count(count: int) -> bool:
+	return count == 45 or count == 48
+
+
+static func _fascia_fill(state: NightState, row: int, col: int) -> bool:
+	return _thirty_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _claw_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 28 and _diagonal_count(state, row, col) == 4
+
+
+static func _fascia_blank(state: NightState, row: int, col: int) -> bool:
+	return _thirty_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _thirty_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 30
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _thirty_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 30
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_etching_count(count: int) -> bool:
+	return count == 44 or count == 47
+
+
+static func _cyma_fill(state: NightState, row: int, col: int) -> bool:
+	return _twenty_nine_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _prong_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 27 and _diagonal_count(state, row, col) == 4
+
+
+static func _cyma_blank(state: NightState, row: int, col: int) -> bool:
+	return _twenty_nine_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _twenty_nine_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 29
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _twenty_nine_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 29
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_crayon_count(count: int) -> bool:
+	return count == 40 or count == 43
+
+
+static func _bead_fill(state: NightState, row: int, col: int) -> bool:
+	return _twenty_eight_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _chaton_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 26 and _diagonal_count(state, row, col) == 4
+
+
+static func _bead_blank(state: NightState, row: int, col: int) -> bool:
+	return _twenty_eight_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _twenty_eight_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 28
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _twenty_eight_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 28
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_roulette_count(count: int) -> bool:
+	return count == 39 or count == 42
+
+
+static func _corona_fill(state: NightState, row: int, col: int) -> bool:
+	return _twenty_seven_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _bezel_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 25 and _diagonal_count(state, row, col) == 4
+
+
+static func _corona_blank(state: NightState, row: int, col: int) -> bool:
+	return _twenty_seven_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _twenty_seven_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 27
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _twenty_seven_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 27
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
+
+
+static func _is_stipple_count(count: int) -> bool:
+	return count == 38 or count == 41
+
+
+static func _cavetto_fill(state: NightState, row: int, col: int) -> bool:
+	return _twenty_six_back(state, row, col) and _pace_fill(state, row, col)
+
+
+static func _collet_pay(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	return orthogonal_count(state, row, col) == 24 and _diagonal_count(state, row, col) == 4
+
+
+static func _cavetto_blank(state: NightState, row: int, col: int) -> bool:
+	return _twenty_six_gap(state, row, col) and _pace_blank(state, row, col)
+
+
+static func _twenty_six_back(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 26
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] != null
+
+
+static func _twenty_six_gap(state: NightState, row: int, col: int) -> bool:
+	if row < 0 or col < 0 or row > 2 or col > 2:
+		return false
+	if state.form[row][col] == null:
+		return false
+	var back_row := row
+	var back_col := col - 26
+	while back_col < 0:
+		back_row -= 1
+		back_col += 3
+	if back_row < 0:
+		return false
+	return state.form[back_row][back_col] == null
 
 
 static func _is_aquatint_count(count: int) -> bool:
@@ -10717,6 +14714,72 @@ static func _apply_result(state: NightState, result: Dictionary) -> void:
 		state.encounters_cleared += 1
 		if state.traveler_index >= _roster(state).size() - 1:
 			state.phase = "victory"
+			if state.shift == SHIFT_SEPULTUS:
+				_log(state, "The queue is empty. The sepultus bell is clear.")
+			if state.shift == SHIFT_VISIBILIUM:
+				_log(state, "The queue is empty. The visibilium bell is clear.")
+			if state.shift == SHIFT_PECCATA:
+				_log(state, "The queue is empty. The peccata bell is clear.")
+			if state.shift == SHIFT_MUNDI:
+				_log(state, "The queue is empty. The mundi bell is clear.")
+			if state.shift == SHIFT_FACTA:
+				_log(state, "The queue is empty. The facta bell is clear.")
+			if state.shift == SHIFT_OMNIA:
+				_log(state, "The queue is empty. The omnia bell is clear.")
+			if state.shift == SHIFT_SAECULA:
+				_log(state, "The queue is empty. The saecula bell is clear.")
+			if state.shift == SHIFT_PATRE:
+				_log(state, "The queue is empty. The patre bell is clear.")
+			if state.shift == SHIFT_FILIUM:
+				_log(state, "The queue is empty. The filium bell is clear.")
+			if state.shift == SHIFT_UNIGENITE:
+				_log(state, "The queue is empty. The unigenite bell is clear.")
+			if state.shift == SHIFT_PROPTER:
+				_log(state, "The queue is empty. The propter bell is clear.")
+			if state.shift == SHIFT_GLORIFICAMUS:
+				_log(state, "The queue is empty. The glorificamus bell is clear.")
+			if state.shift == SHIFT_ADORAMUS:
+				_log(state, "The queue is empty. The adoramus bell is clear.")
+			if state.shift == SHIFT_HOMINIBUS:
+				_log(state, "The queue is empty. The hominibus bell is clear.")
+			if state.shift == SHIFT_TERRA:
+				_log(state, "The queue is empty. The terra bell is clear.")
+			if state.shift == SHIFT_SUNT:
+				_log(state, "The queue is empty. The sunt bell is clear.")
+			if state.shift == SHIFT_PLENI:
+				_log(state, "The queue is empty. The pleni bell is clear.")
+			if state.shift == SHIFT_EXCELSIS:
+				_log(state, "The queue is empty. The excelsis bell is clear.")
+			if state.shift == SHIFT_SABAOTH:
+				_log(state, "The queue is empty. The sabaoth bell is clear.")
+			if state.shift == SHIFT_DEO:
+				_log(state, "The queue is empty. The deo bell is clear.")
+			if state.shift == SHIFT_HOSANNA:
+				_log(state, "The queue is empty. The hosanna bell is clear.")
+			if state.shift == SHIFT_ALLELUIA:
+				_log(state, "The queue is empty. The alleluia bell is clear.")
+			if state.shift == SHIFT_DOMINUS:
+				_log(state, "The queue is empty. The dominus bell is clear.")
+			if state.shift == SHIFT_GRATIAS:
+				_log(state, "The queue is empty. The gratias bell is clear.")
+			if state.shift == SHIFT_OREMUS:
+				_log(state, "The queue is empty. The oremus bell is clear.")
+			if state.shift == SHIFT_BENEDICAMUS:
+				_log(state, "The queue is empty. The benedicamus bell is clear.")
+			if state.shift == SHIFT_ITE:
+				_log(state, "The queue is empty. The ite bell is clear.")
+			if state.shift == SHIFT_PAX:
+				_log(state, "The queue is empty. The pax bell is clear.")
+			if state.shift == SHIFT_CREDO:
+				_log(state, "The queue is empty. The credo bell is clear.")
+			if state.shift == SHIFT_GLORIA:
+				_log(state, "The queue is empty. The gloria bell is clear.")
+			if state.shift == SHIFT_KYRIE:
+				_log(state, "The queue is empty. The kyrie bell is clear.")
+			if state.shift == SHIFT_AGNUS:
+				_log(state, "The queue is empty. The agnus bell is clear.")
+			if state.shift == SHIFT_BENEDICTUS:
+				_log(state, "The queue is empty. The benedictus bell is clear.")
 			if state.shift == SHIFT_SANCTUS:
 				_log(state, "The queue is empty. The sanctus bell is clear.")
 			if state.shift == SHIFT_COMMUNION:

@@ -68,15 +68,58 @@ const ARCOSOLIUM_AWNING := Color(0.46, 0.32, 0.24)
 const CUBICULUM_AWNING := Color(0.62, 0.54, 0.40)
 const HYPOGEUM_AWNING := Color(0.36, 0.48, 0.42)
 const CATACOMB_AWNING := Color(0.52, 0.28, 0.22)
-const WINDOW_W := 4424.0
+const MAUSOLEUM_AWNING := Color(0.62, 0.60, 0.66)
+const TUMULUS_AWNING := Color(0.50, 0.40, 0.22)
+const BARROW_AWNING := Color(0.34, 0.46, 0.26)
+const DOLMEN_AWNING := Color(0.42, 0.46, 0.54)
+const TALAYOT_AWNING := Color(0.58, 0.52, 0.34)
+const TOLMEN_AWNING := Color(0.18, 0.34, 0.38)
+const SARSEN_AWNING := Color(0.48, 0.28, 0.16)
+const GALLAN_AWNING := Color(0.30, 0.38, 0.32)
+const DYSSE_AWNING := Color(0.42, 0.32, 0.18)
+const HENGE_AWNING := Color(0.28, 0.32, 0.40)
+const CARNEDD_AWNING := Color(0.36, 0.40, 0.28)
+const FULACHT_AWNING := Color(0.48, 0.24, 0.12)
+const LEACHT_AWNING := Color(0.28, 0.38, 0.36)
+const SOUTERRAIN_AWNING := Color(0.40, 0.32, 0.18)
+const CLAVA_AWNING := Color(0.48, 0.32, 0.44)
+const QUOIT_AWNING := Color(0.30, 0.42, 0.56)
+const COURTGRAVE_AWNING := Color(0.52, 0.34, 0.32)
+const ENTRANCEGRAVE_AWNING := Color(0.32, 0.44, 0.36)
+const BOULDERBURIAL_AWNING := Color(0.44, 0.48, 0.54)
+const RINGCAIRN_AWNING := Color(0.62, 0.46, 0.28)
+const HEELCAIRN_AWNING := Color(0.36, 0.44, 0.40)
+const STALLEDCAIRN_AWNING := Color(0.50, 0.36, 0.26)
+const CHAMBEREDCAIRN_AWNING := Color(0.32, 0.40, 0.28)
+const HUNEBED_AWNING := Color(0.48, 0.42, 0.34)
+const PORTALTOMB_AWNING := Color(0.36, 0.46, 0.56)
+const WEDGEGRAVE_AWNING := Color(0.58, 0.46, 0.34)
+const COURTCAIRN_AWNING := Color(0.46, 0.54, 0.44)
+const LONGBARROW_AWNING := Color(0.64, 0.58, 0.36)
+const PASSAGEGRAVE_AWNING := Color(0.58, 0.36, 0.24)
+const GALLERYGRAVE_AWNING := Color(0.36, 0.48, 0.42)
+const PERISTALITH_AWNING := Color(0.48, 0.52, 0.58)
+const KISTVAEN_AWNING := Color(0.58, 0.42, 0.26)
+const CIST_AWNING := Color(0.40, 0.54, 0.46)
+const ORTHOSTAT_AWNING := Color(0.64, 0.50, 0.32)
+const MONOLITH_AWNING := Color(0.46, 0.48, 0.54)
+const TRILITHON_AWNING := Color(0.62, 0.42, 0.28)
+const MENHIR_AWNING := Color(0.58, 0.50, 0.34)
+const CROMLECH_AWNING := Color(0.44, 0.48, 0.34)
+const WINDOW_W := 8560.0
 
 var notice_label: Label
 var purse_label: Label
 var receipt_label: Label
 var back_button: Button
+var floor_scroll: ScrollContainer
 var _status: Dictionary = {}
 var _record: Dictionary = {}
 var _descend: Dictionary = {}
+
+const CARD_TOP := 176.0
+const CARD_H := 320.0
+const SCROLLBAR_H := 16.0
 
 
 func _ready() -> void:
@@ -97,10 +140,38 @@ func _build() -> void:
 	notice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(notice_label)
 
-	var hint := _label("The small flask can reach every lift. A finished census needs the large flask.", 16, Color(0.86, 0.78, 0.62))
+	var hint := _label("The small flask can reach every lift. A finished census needs the large flask. Slide the row for later floors.", 16, Color(0.86, 0.78, 0.62))
 	hint.position = Vector2(48, 140)
 	hint.size = Vector2(1184, 24)
 	add_child(hint)
+
+	floor_scroll = ScrollContainer.new()
+	floor_scroll.anchor_left = 0.0
+	floor_scroll.anchor_right = 1.0
+	floor_scroll.anchor_top = 0.0
+	floor_scroll.anchor_bottom = 0.0
+	floor_scroll.offset_left = 0.0
+	floor_scroll.offset_right = 0.0
+	floor_scroll.offset_top = CARD_TOP
+	floor_scroll.offset_bottom = CARD_TOP + CARD_H + SCROLLBAR_H
+	floor_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
+	floor_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	floor_scroll.follow_focus = true
+	floor_scroll.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(floor_scroll)
+	floor_scroll.gui_input.connect(_on_floor_scroll_input)
+	var hbar := floor_scroll.get_h_scroll_bar()
+	hbar.custom_minimum_size = Vector2(0, SCROLLBAR_H)
+	var grab := StyleBoxFlat.new()
+	grab.bg_color = AMBER
+	grab.set_corner_radius_all(2)
+	hbar.add_theme_stylebox_override("grabber", grab)
+	hbar.add_theme_stylebox_override("grabber_highlight", grab)
+	var board := Control.new()
+	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board.custom_minimum_size = Vector2(WINDOW_W, CARD_H)
+	board.size = Vector2(WINDOW_W, CARD_H)
+	floor_scroll.add_child(board)
 
 	var floors: Array = Rules.floors()
 	var margin := 12.0
@@ -112,8 +183,8 @@ func _build() -> void:
 	var record_size := 10 if card_w < 90.0 else (11 if card_w < 112.0 else (12 if card_w < 130.0 else (13 if card_w < 150.0 else (15 if narrow else 18))))
 	var status_size := 10 if card_w < 90.0 else (11 if card_w < 112.0 else (12 if card_w < 130.0 else (13 if card_w < 150.0 else (16 if narrow else 20))))
 	for floor in floors:
-		var card := _panel(Vector2(x, 176), Vector2(card_w, 320), _awning_for(str(floor.id)), floor.title)
-		add_child(card)
+		var card := _panel(Vector2(x, 0), Vector2(card_w, CARD_H), _awning_for(str(floor.id)), floor.title)
+		board.add_child(card)
 		var record := _label(floor.record, record_size, PARCHMENT)
 		record.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		record.clip_text = true
@@ -290,11 +361,104 @@ func _awning_for(floor_id: String) -> Color:
 		return HYPOGEUM_AWNING
 	if floor_id == "catacomb":
 		return CATACOMB_AWNING
+	if floor_id == "mausoleum":
+		return MAUSOLEUM_AWNING
+	if floor_id == "tumulus":
+		return TUMULUS_AWNING
+	if floor_id == "barrow":
+		return BARROW_AWNING
+	if floor_id == "dolmen":
+		return DOLMEN_AWNING
+	if floor_id == "cromlech":
+		return CROMLECH_AWNING
+	if floor_id == "menhir":
+		return MENHIR_AWNING
+	if floor_id == "trilithon":
+		return TRILITHON_AWNING
+	if floor_id == "monolith":
+		return MONOLITH_AWNING
+	if floor_id == "orthostat":
+		return ORTHOSTAT_AWNING
+	if floor_id == "cist":
+		return CIST_AWNING
+	if floor_id == "kistvaen":
+		return KISTVAEN_AWNING
+	if floor_id == "peristalith":
+		return PERISTALITH_AWNING
+	if floor_id == "gallerygrave":
+		return GALLERYGRAVE_AWNING
+	if floor_id == "passagegrave":
+		return PASSAGEGRAVE_AWNING
+	if floor_id == "longbarrow":
+		return LONGBARROW_AWNING
+	if floor_id == "courtcairn":
+		return COURTCAIRN_AWNING
+	if floor_id == "wedgegrave":
+		return WEDGEGRAVE_AWNING
+	if floor_id == "portaltomb":
+		return PORTALTOMB_AWNING
+	if floor_id == "hunebed":
+		return HUNEBED_AWNING
+	if floor_id == "chamberedcairn":
+		return CHAMBEREDCAIRN_AWNING
+	if floor_id == "stalledcairn":
+		return STALLEDCAIRN_AWNING
+	if floor_id == "heelcairn":
+		return HEELCAIRN_AWNING
+	if floor_id == "ringcairn":
+		return RINGCAIRN_AWNING
+	if floor_id == "boulderburial":
+		return BOULDERBURIAL_AWNING
+	if floor_id == "entrancegrave":
+		return ENTRANCEGRAVE_AWNING
+	if floor_id == "courtgrave":
+		return COURTGRAVE_AWNING
+	if floor_id == "quoit":
+		return QUOIT_AWNING
+	if floor_id == "clava":
+		return CLAVA_AWNING
+	if floor_id == "souterrain":
+		return SOUTERRAIN_AWNING
+	if floor_id == "leacht":
+		return LEACHT_AWNING
+	if floor_id == "fulacht":
+		return FULACHT_AWNING
+	if floor_id == "carnedd":
+		return CARNEDD_AWNING
+	if floor_id == "henge":
+		return HENGE_AWNING
+	if floor_id == "dysse":
+		return DYSSE_AWNING
+	if floor_id == "gallan":
+		return GALLAN_AWNING
+	if floor_id == "sarsen":
+		return SARSEN_AWNING
+	if floor_id == "tolmen":
+		return TOLMEN_AWNING
+	if floor_id == "talayot":
+		return TALAYOT_AWNING
 	return CHART_AWNING
 
 
 func _bind_descend(button: Button, floor_id: String) -> void:
 	button.pressed.connect(func() -> void: descend_requested.emit(floor_id))
+
+
+func _on_floor_scroll_input(event: InputEvent) -> void:
+	if floor_scroll == null or not (event is InputEventMouseButton):
+		return
+	var mb := event as InputEventMouseButton
+	if not mb.pressed:
+		return
+	var step := 0.0
+	if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN or mb.button_index == MOUSE_BUTTON_WHEEL_RIGHT:
+		step = 180.0
+	elif mb.button_index == MOUSE_BUTTON_WHEEL_UP or mb.button_index == MOUSE_BUTTON_WHEEL_LEFT:
+		step = -180.0
+	else:
+		return
+	floor_scroll.get_h_scroll_bar().value += step
+	floor_scroll.accept_event()
 
 
 func show_board(campaign: Rules.Campaign) -> void:

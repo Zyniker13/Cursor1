@@ -12,11 +12,12 @@ From this directory:
 godot --path .
 ```
 
-Paint with the pointer: drag a mark, right-click to erase. The keyboard moves a cursor and sets the mark:
+Paint with the pointer: drag a mark, right-click to erase. The keyboard moves a cursor and sets the mark. The flats run north of the window. The view follows the cursor, and the mouse wheel scrolls them, so a cell stays 42px on a 1920×1200 display.
 
 | Key | Action |
 | --- | --- |
 | Arrows or WASD | Move the cursor |
+| Wheel | Scroll the flats |
 | 1, 2, 3, 4, 5, 6, 7, 8, 9 | Rake, stack, cover, trail, pan, crib, ship, stall, yard |
 | 0 | Bunk |
 | B | Loft |

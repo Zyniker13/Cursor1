@@ -1523,6 +1523,8 @@ func _test_scene_boots(errors: Array) -> void:
 		var orle_style := orle_button.get_theme_stylebox("normal") as StyleBoxFlat
 		if orle_style == null or orle_style.get_border_width(SIDE_LEFT) != 3 or orle_style.border_color != Color("f0c14a"):
 			_fail(errors, "selected orle has no gold outline")
+		if orle_button.custom_minimum_size.y < 36.0 or int(orle_button.get_theme_font_size("font_size")) < 14:
+			_fail(errors, "orle button is not a readable control (h %s font %s)" % [orle_button.custom_minimum_size.y, orle_button.get_theme_font_size("font_size")])
 	node._on_key(KEY_UP)
 	node._on_key(KEY_UP)
 	node._on_key(KEY_SPACE)
@@ -1814,18 +1816,42 @@ func _test_scene_boots(errors: Array) -> void:
 		_fail(errors, "hint's last line does not name the saltire after the chief: %s" % hint_last)
 	if hint_last.find("delete orle") < hint_last.find("insert saltire") or not hint_last.contains("delete orle"):
 		_fail(errors, "hint's last line does not name the orle after the saltire: %s" % hint_last)
-	if hint != null and (int(hint.position.y) != 2352 or int(hint.size.x) != 2578 or not hint.clip_contents):
+	var window_w := int(ProjectSettings.get_setting("display/window/size/viewport_width"))
+	var window_h := int(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	if window_w > 1920 or window_h > 1143:
+		_fail(errors, "window %dx%d does not fit a 1920×1143 display" % [window_w, window_h])
+	var stretch := str(ProjectSettings.get_setting("display/window/stretch/mode"))
+	if stretch != "disabled" and stretch != "0":
+		_fail(errors, "stretch mode %s scales the board" % stretch)
+	if hint != null and (int(hint.position.y) != int(node.HINT_POS.y) or int(hint.size.x) != int(node.HINT_SIZE.x) or not hint.clip_contents):
 		_fail(errors, "hint line left its box (y %s w %s clip %s)" % [hint.position.y, hint.size.x, hint.clip_contents])
 	if hint == null or not String(hint.text).contains("\n"):
 		_fail(errors, "hint line is still one long line")
 	var panel = node.find_child("Panel", true, false)
 	if hint != null and panel != null and hint.position.x + hint.size.x > panel.position.x:
 		_fail(errors, "hint line runs under the side panel")
-	if hint != null and hint.position.y + hint.size.y > 2456.0:
+	if hint != null and hint.position.y + hint.size.y > float(window_h):
 		_fail(errors, "hint line continues past the window")
-	var map_bottom := 58.0 + float(Sim.GRID_H - Sim.GRID_NORTH) * 42.0
-	if hint != null and hint.position.y < map_bottom:
-		_fail(errors, "hint line covers the jack row")
+	if hint != null and hint.position.y < node.MAP_VIEW.end.y:
+		_fail(errors, "hint line covers the map")
+	if panel != null and (panel.position.x + panel.size.x > float(window_w) or panel.position.y + panel.size.y > float(window_h)):
+		_fail(errors, "side panel leaves the window (%s %s)" % [panel.position, panel.size])
+	if season == null or int(season.get_theme_font_size("font_size")) < 14:
+		_fail(errors, "season line is below a readable size")
+	if rules != null and int(rules.get_theme_font_size("font_size")) < 14:
+		_fail(errors, "rules text is below a readable size")
+	var saved_cursor: Vector2i = node.cursor
+	var saved_row := int(node.view_row)
+	node.cursor = Vector2i(14, -42)
+	node._reveal_cursor()
+	var orle_rect: Rect2 = node._cell_rect(14, -42)
+	node.cursor = saved_cursor
+	node.view_row = saved_row
+	if orle_rect.size.x < 40.0 or orle_rect.size.y < 40.0:
+		_fail(errors, "orle cell is smaller than a readable mark (%s)" % orle_rect.size)
+	var pane: Rect2 = node.MAP_VIEW
+	if orle_rect.position.x < pane.position.x or orle_rect.position.y < pane.position.y or orle_rect.end.x > pane.end.x or orle_rect.end.y > pane.end.y:
+		_fail(errors, "orle cell is outside the map pane (%s)" % orle_rect)
 	var spun_ship := 0
 	while int(node.sim.get_beat()) != Sim.SHIPPING and not node.sim.is_over() and spun_ship < int(Sim.CART_TICK) + 2:
 		node.sim.tick()

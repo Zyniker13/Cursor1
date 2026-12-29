@@ -14,10 +14,13 @@ boot_splash/bg_color=Color(0.91, 0.86, 0.74, 1)
 
 [display]
 
-window/size/viewport_width=5612
-window/size/viewport_height=2456
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+; 1680×1000 fits a 1920×1200 display at 1:1. Stretch stays off so the
+; window manager cannot scale the board down to an unreadable size.
+window/size/viewport_width=1680
+window/size/viewport_height=1000
+window/stretch/mode="disabled"
+window/stretch/aspect="ignore"
+window/stretch/scale=1.0
 window/handheld/orientation=1
 
 [rendering]
