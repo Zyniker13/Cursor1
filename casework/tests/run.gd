@@ -173,6 +173,7 @@ const Cromlech = preload("res://scripts/cromlech.gd")
 const Tumulus = preload("res://scripts/tumulus.gd")
 const Barrow = preload("res://scripts/barrow.gd")
 const Stela = preload("res://scripts/stela.gd")
+const Heroon = preload("res://scripts/heroon.gd")
 const Catalog = preload("res://scripts/catalog.gd")
 const Solver = preload("res://scripts/solver.gd")
 const Verdict = preload("res://scripts/verdict.gd")
@@ -514,6 +515,8 @@ const BARROW_TIMELINE := "Egbryht (barrow hand) cut the barrow in the catacomb a
 const BARROW_TRUE := {"who": "Egbryht", "place": "catacomb", "hour": "783"}
 const STELA_TIMELINE := "Egferth (stela hand) cut the stela in the sepulchre at 788, seen from the escarp, so the khaya would take the stela.\nEgfrid (khaya hand) marked the khaya on the shikomizue at 787.\nEgfrith (escarp clerk) turned the escarp in the sepulchre.\nThe zelkova was hung on the shikomizue.\nThe escarp was artabsined at 786.\nThe shikomizue was damsined at 789.\nThe sepulchre was hung at 790."
 const STELA_TRUE := {"who": "Egferth", "place": "sepulchre", "hour": "788"}
+const HEROON_TIMELINE := "Egred (heroon hand) cut the heroon in the cenotaph at 793, seen from the bastion, so the katsura would take the heroon.\nEgric (katsura hand) marked the katsura on the bokken at 792.\nEgwine (bastion clerk) turned the bastion in the cenotaph.\nThe cadaga was hung on the bokken.\nThe bastion was psilostachyined at 791.\nThe bokken was xanthatined at 794.\nThe cenotaph was hung at 795."
+const HEROON_TRUE := {"who": "Egred", "place": "cenotaph", "hour": "793"}
 
 var _failures: Array[String] = []
 var _checks := 0
@@ -1535,6 +1538,12 @@ func _initialize() -> void:
 	_test_stela_only_true_theory()
 	_test_stela_near_misses()
 	_test_stela_incomplete()
+	_test_heroon_file_shape()
+	_test_heroon_unique_model()
+	_test_heroon_each_exhibit_necessary()
+	_test_heroon_only_true_theory()
+	_test_heroon_near_misses()
+	_test_heroon_incomplete()
 	_test_solutions_differ()
 	_test_menu_opens_either_case()
 	print("menu interaction done")
@@ -87056,6 +87065,905 @@ func _test_stela_incomplete() -> void:
 		for phrase in other_slots:
 			_expect(message.find(phrase) == -1, "stela incomplete used another file's slot (%s) in: %s" % [phrase, message])
 	print("stela incomplete submissions refused with the missing slot")
+func _test_heroon_file_shape() -> void:
+	_expect(Heroon.EXHIBITS.size() == 9, "heroon exhibit count is %d" % Heroon.EXHIBITS.size())
+	_expect(Heroon.PEOPLE.size() == 3, "heroon cast should be three people")
+	_expect(Heroon.PLACES.size() == 3, "heroon room count is %d" % Heroon.PLACES.size())
+	_expect(Heroon.HOURS.size() == 5, "heroon hour list length is %d" % Heroon.HOURS.size())
+	_expect(Heroon.PEOPLE == ["Egred", "Egric", "Egwine"], "heroon cast is %s" % str(Heroon.PEOPLE))
+	_expect(Heroon.PLACES == ["cenotaph", "bastion", "bokken"], "heroon rooms are %s" % str(Heroon.PLACES))
+	_expect(Heroon.HOURS == ["791", "792", "793", "794", "795"], "heroon hours are %s" % str(Heroon.HOURS))
+	_expect(Heroon.AIMS == ["take_katsura", "spare_katsura", "set_katsura"], "heroon aims are %s" % str(Heroon.AIMS))
+	_expect(Heroon.aim_phrase("take_katsura") == "so the katsura would take the heroon", "heroon aim phrase")
+	_expect(Heroon.aim_phrase("spare_katsura") == "to spare the katsura still waiting on the heroon", "heroon spare aim")
+	_expect(Heroon.aim_phrase("set_katsura") == "to set the katsura before the cenotaph was hung", "heroon set aim")
+	_expect(Heroon.TITLE == "The heroon", "heroon title")
+	_expect(Heroon.BLURB == "The heroon left its peg at the joiner's braiding. Name who cut the heroon, the room they cut it in, and the hour.", "heroon blurb")
+	_expect(Heroon.FILE_CODE == "CW-170", "heroon file code")
+	_expect(Heroon.fields() == ["taker", "place", "hour", "katsura", "katsura_room", "katsura_hour", "seen_from", "bastion", "aim", "bastion_room", "cadaga_room", "psilostachyin_hour", "xanthatin_hour", "hang_hour"], "heroon fields are %s" % str(Heroon.fields()))
+	_expect(Heroon.PLAYER_FIELDS == ["taker", "place", "hour"], "heroon player fields")
+	_expect(Heroon.HOURS[Heroon.HOURS.size() / 2] == HEROON_TRUE["hour"], "heroon cutting should be the middle hour")
+	_expect(Heroon.HOURS[0] != HEROON_TRUE["hour"], "heroon cutting should not be the earliest hour")
+	_expect(Heroon.HOURS[Heroon.HOURS.size() - 1] != HEROON_TRUE["hour"], "heroon cutting should not be the latest hour")
+	var counts := _player_pin_counts(Heroon)
+	_expect(int(counts["taker"]) == 3 and int(counts["place"]) == 3 and int(counts["hour"]) == 3, "heroon pin counts are %s" % str(counts))
+	var loose_pin: Array = [
+		[CaseData, "spare key"],
+		[Rehearsal, "rehearsal score"],
+		[Gilt, "gilt stamp"],
+		[Ferry, "ferry bell"],
+		[Weather, "weather slate"],
+		[Loom, "loom shuttle"],
+		[Hive, "hive smoker"],
+		[Glass, "glass pontil"],
+		[Press, "press proof"],
+		[Assay, "assay cup"],
+	]
+	var rhythm: Array = [
+		[Kiln, "kiln chalk"],
+		[Tide, "tide ledger"],
+		[Night, "night bell"],
+		[Salt, "salt mark"],
+		[Wick, "wick trim"],
+		[Anneal, "glass anneal"],
+		[Graft, "orchard graft"],
+		[Dye, "dye vat"],
+		[Tar, "tar kettle"],
+		[Cork, "cork press"],
+		[Net, "net loft"],
+		[Cask, "cask hoop"],
+		[Linen, "linen fold"],
+		[Dovetail, "dovetail"],
+		[Mortise, "mortise"],
+		[Rebate, "rebate"],
+		[Housing, "housing"],
+		[Tenon, "tenon"],
+		[Bridle, "bridle"],
+		[Dado, "dado"],
+		[Spline, "spline"],
+		[Mitre, "mitre"],
+		[Lap, "lap"],
+		[Scarf, "scarf"],
+		[Finger, "finger"],
+		[Haunch, "haunch"],
+		[Dowel, "dowel"],
+		[Tongue, "tongue"],
+		[Quirk, "quirk"],
+		[Chamfer, "chamfer"],
+		[Scotia, "scotia"],
+		[Cyma, "cyma"],
+		[Cavetto, "cavetto"],
+		[Reed, "reed"],
+		[Annulet, "annulet"],
+		[Hood, "hood"],
+		[Listel, "listel"],
+		[Abacus, "abacus"],
+		[Girdle, "girdle"],
+		[Reglet, "reglet"],
+		[Gutta, "gutta"],
+		[Mutule, "mutule"],
+		[Modillion, "modillion"],
+		[Taenia, "taenia"],
+		[Apophyge, "apophyge"],
+		[Trochilus, "trochilus"],
+		[Talon, "talon"],
+		[Bellcast, "bellcast"],
+		[Metope, "metope"],
+		[Triglyph, "triglyph"],
+		[Regula, "regula"],
+		[Bowtell, "bowtell"],
+		[Cable, "cable"],
+		[Chevron, "chevron"],
+		[Volute, "volute"],
+		[Helix, "helix"],
+		[Guilloche, "guilloche"],
+		[Fret, "fret"],
+		[Meander, "meander"],
+		[Interlace, "interlace"],
+		[Diaper, "diaper"],
+		[Knotwork, "knotwork"],
+		[Strapwork, "strapwork"],
+		[Basketwork, "basketwork"],
+		[Pelta, "pelta"],
+		[Rinceau, "rinceau"],
+		[Palmette, "palmette"],
+		[Patera, "patera"],
+		[Rosette, "rosette"],
+		[Roundel, "roundel"],
+		[Boss, "boss"],
+		[Medallion, "medallion"],
+		[Cartouche, "cartouche"],
+		[Quatrefoil, "quatrefoil"],
+		[Cinquefoil, "cinquefoil"],
+		[Sexfoil, "sexfoil"],
+		[Heptfoil, "heptfoil"],
+		[Octofoil, "octofoil"],
+		[Multifoil, "multifoil"],
+		[Polyfoil, "polyfoil"],
+		[Nonfoil, "nonfoil"],
+		[Unifoil, "unifoil"],
+		[Foilwork, "foilwork"],
+		[Foilage, "foilage"],
+		[Mouchette, "mouchette"],
+		[Soufflet, "soufflet"],
+		[Dagger, "dagger"],
+		[Vesica, "vesica"],
+		[Ogive, "ogive"],
+		[Mandorla, "mandorla"],
+		[Oculus, "oculus"],
+		[Lancet, "lancet"],
+		[Rosewindow, "rosewindow"],
+		[Ballflower, "ballflower"],
+		[Nailhead, "nailhead"],
+		[Pellet, "pellet"],
+		[Zigzag, "zigzag"],
+		[Star, "star"],
+		[Saltire, "saltire"],
+		[Fleuron, "fleuron"],
+		[Crocket, "crocket"],
+		[Finial, "finial"],
+		[Gargoyle, "gargoyle"],
+		[Grotesque, "grotesque"],
+		[Telamon, "telamon"],
+		[Bucranium, "bucranium"],
+		[Aegicrane, "aegicrane"],
+		[Putto, "putto"],
+		[Atlantes, "atlantes"],
+		[Caryatid, "caryatid"],
+		[Herm, "herm"],
+		[Atlas, "atlas"],
+		[Canephora, "canephora"],
+		[Atlantid, "atlantid"],
+		[Stylite, "stylite"],
+		[Acroterium, "acroterium"],
+		[Xoanon, "xoanon"],
+		[Colossus, "colossus"],
+		[Stele, "stele"],
+		[Cippus, "cippus"],
+		[Sphinx, "sphinx"],
+		[Agalma, "agalma"],
+		[Eidolon, "eidolon"],
+		[Simulacrum, "simulacrum"],
+		[Naiskos, "naiskos"],
+		[Bretas, "bretas"],
+		[Acrolith, "acrolith"],
+		[Sphyrelaton, "sphyrelaton"],
+		[Kolossos, "kolossos"],
+		[Sanis, "sanis"],
+		[Hedos, "hedos"],
+		[Eikon, "eikon"],
+		[Cultus, "cultus"],
+		[Fetish, "fetish"],
+		[Totem, "totem"],
+		[Signum, "signum"],
+		[Imago, "imago"],
+		[Effigies, "effigies"],
+		[Statua, "statua"],
+		[Figura, "figura"],
+		[Idolum, "idolum"],
+		[Numen, "numen"],
+		[Hieron, "hieron"],
+		[Bomos, "bomos"],
+		[Naos, "naos"],
+		[Larva, "larva"],
+		[Simulacra, "simulacra"],
+		[Typus, "typus"],
+		[Species, "species"],
+		[Xoana, "xoana"],
+		[Korai, "korai"],
+		[Baetylus, "baetylus"],
+		[Massebah, "massebah"],
+		[Menhir, "menhir"],
+		[Dolmen, "dolmen"],
+		[Cromlech, "cromlech"],
+		[Tumulus, "tumulus"],
+		[Barrow, "barrow"],
+		[Stela, "stela"],
+	]
+	for row in loose_pin:
+		_expect(counts != _player_pin_counts(row[0]), "heroon copied the %s pin pattern" % row[1])
+	for row in rhythm:
+		_expect(counts == _player_pin_counts(row[0]), "heroon should keep the %s pin rhythm" % row[1])
+	var earlier: Array = []
+	earlier.append_array(loose_pin)
+	earlier.append_array(rhythm)
+	for row in earlier:
+		var book = row[0]
+		var name := str(row[1])
+		_expect(Heroon.TITLE != book.TITLE, "heroon shares a title with the %s" % name)
+		_expect(Heroon.FILE_CODE != book.FILE_CODE, "heroon shares a file code with the %s" % name)
+		_expect(_field_key(Heroon) != _field_key(book), "heroon copied the %s timeline fields" % name)
+	var seen := {}
+	var stated := {}
+	var paired_hidden := 0
+	var earlier_texts := {}
+	var earlier_sentences := {}
+	var earlier_titles := {}
+	for row in earlier:
+		for old_exhibit in row[0].EXHIBITS:
+			var old_text := str(old_exhibit["text"])
+			earlier_texts[old_text] = true
+			earlier_titles[str(old_exhibit["title"])] = true
+			for old_sentence in old_text.split(". "):
+				earlier_sentences[old_sentence.trim_suffix(".").strip_edges()] = true
+	var exhibit_titles: Array[String] = []
+	var exhibit_sources: Array[String] = []
+	for exhibit in Heroon.EXHIBITS:
+		var exhibit_id := str(exhibit["id"])
+		exhibit_titles.append(str(exhibit["title"]))
+		exhibit_sources.append(str(exhibit["source"]))
+		_expect(not seen.has(exhibit_id), "duplicate heroon id %s" % exhibit_id)
+		seen[exhibit_id] = true
+		_expect(str(exhibit["title"]) != "", "%s missing title" % exhibit_id)
+		_expect(not earlier_titles.has(str(exhibit["title"])), "%s reuses an earlier title %s" % [exhibit_id, exhibit["title"]])
+		_expect(str(exhibit["text"]).count(". ") == 1, "%s should be two short sentences" % exhibit_id)
+		_expect(not earlier_texts.has(str(exhibit["text"])), "heroon copied an earlier exhibit")
+		for sentence in str(exhibit["text"]).split(". "):
+			var cleaned := sentence.trim_suffix(".").strip_edges()
+			_expect(not earlier_sentences.has(cleaned), "heroon copied an earlier sentence: %s" % cleaned)
+		for banned in ["tarred", "rope", "kettle", "winch", "pitch", "loft", "strand", "hook", "walk", "dipped", "skein", "indigo", "pressed", "press", "cork", "bottle", "seal", "mallet", "screw", "cellar", "bench", "neck", "foxing", "dye", "vat", "mesh", "shed", "rail", "crank", "needle", "mended", "twine", "house", "cooperage", "cask", "hoop", "croze", "stave", "driver", "yard", "shop", "linen", "fold", "shears", "roller", "hem", "sheet", "crease", "drawer", "dovetail", "vise", "stile", "apron", "saw", "clamp", "peg", "mortise", "chisel", "tenon", "awl", "wedge", "bored", "ragged", "racked", "rebate", "plane", "gauge", "shoulder", "shim", "tansy", "solt", "quern", "housing", "square", "bead", "trench", "fillet", "stock", "chalk", "ewan", "maren", "hollin", "gouge", "rasp", "bevel", "guide", "harl", "neve", "luth", "nick", "bridle", "router", "scraper", "adze", "spline", "templet", "strop", "notch", "wend", "sile", "jute", "dado", "cleat", "spur", "kern", "phel", "tarn", "shavings", "mouth", "iron", "senn", "voss", "cade", "slot", "feather", "whet", "orrin", "venn", "haim", "mitre", "arris", "offcut", "saddle", "dressed", "brushed", "nye", "yew", "pry", "lap", "grain", "brad", "plough", "float", "gimlet", "cradle", "crest", "horn", "scarf", "hob", "nairn", "cole", "shaving", "blade", "spokeshave", "firmer", "paring", "drawknife", "edge", "skimmed", "film", "sole", "tang", "mare", "finger", "clem", "gale", "boyd", "pad", "badger", "jack", "socket", "catch", "chip", "burr", "flake", "buffed", "sheen", "pony", "rubbed", "face", "haunch", "cheek", "smoother", "jointer", "fore", "sliver", "pin", "rhys", "mab", "lisle", "colt", "wiped", "mote", "toe", "mist", "bed", "dowel", "bore", "auger", "bit", "brace", "curl", "chuck", "flute", "faye", "kerr", "brynn", "foal", "waxed", "honed", "speck", "gloss", "wax", "point", "shay", "dell", "glen", "tongue", "groove", "kerf", "punch", "peel", "scribe", "knife", "fence", "tallow", "tallowed", "ground", "fleck", "filly", "coat", "cutting", "grind", "ross", "pia", "jude", "quirk", "scratch", "scratched", "scratching", "snib", "ovolo", "veiner", "astragal", "gelding", "grit", "bloom", "stoned", "oiled", "score", "bolt", "grease", "merrick", "enid", "petra", "chamfer", "chamfering", "block", "file", "cove", "travisher", "cant", "stallion", "soap", "soaped", "fettle", "fettled", "wisp", "rime", "haze", "tooth", "willa", "nils", "cora", "scotia", "scotiaing", "hollow", "riffler", "scorp", "torus", "fascia", "pumiced", "peened", "whiting", "crocus", "soot", "cusp", "yearling", "pumice", "ruth", "amos", "lena", "cyma", "cymaing", "bolection", "inshave", "froe", "echinus", "corona", "rouged", "chased", "emery", "tripoli", "garnet", "beak", "jennet", "rouge", "chase", "seth", "ida", "vera", "cavetto", "cavettoing", "dentil", "bullnose", "twibil", "thumbnail", "staff", "scraped", "knurled", "sand", "birch", "cedar", "drip", "palfrey", "scrape", "knurl", "greta", "nolan", "celia", "reed", "reeding", "ogee", "nosing", "rounder", "walnut", "maple", "blued", "tempered", "oak", "elm", "larch", "deal", "weanling", "blue", "temper", "clive", "edith", "maude", "annulet", "annuleting", "beech", "burnisher", "drawshave", "spruce", "poplar", "stippled", "forged", "rowan", "withy", "osier", "billet", "hinny", "stipple", "forge", "hugo", "nina", "walter", "hood", "hooding", "sycamore", "compass", "trying", "holly", "chestnut", "glazed", "bronzed", "lime", "lamb", "boxwood", "ivory", "mule", "glaze", "bronze", "giles", "nora", "ellis", "listel", "listeling", "plinth", "trammel", "template", "alder", "quince", "plated", "doped", "umber", "sienna", "ochre", "flax", "jenny", "plate", "dope", "una", "hart", "pearl", "abacus", "abacusing", "socle", "holdfast", "hatchet", "medlar", "juniper", "glued", "graphited", "madder", "woad", "weld", "saffron", "nag", "glue", "graphite", "agnes", "simon", "felix", "girdle", "girdleing", "bole", "trestle", "fillister", "cherry", "plum", "hack", "kermes", "fustic", "archil", "brazil", "iris", "otto", "leif", "reglet", "regleting", "nave", "settle", "bodkin", "pear", "damson", "jade", "logwood", "annatto", "cochineal", "sumac", "sized", "clayed", "size", "clay", "ingrid", "tove", "remy", "gutta", "guttaing", "apse", "perch", "fid", "linden", "aspen", "stud", "henna", "cutch", "murex", "alkanet", "rosined", "stained", "rosin", "stain", "mutule", "mutuleing", "barb", "reamer", "transept", "porch", "elder", "mulberry", "marta", "freya", "signe", "turmeric", "gamboge", "orchil", "gilded", "scorched", "modillion", "modillioning", "sprig", "broach", "narthex", "aisle", "cornel", "dogwood", "hilda", "astrid", "einar", "resined", "tawed", "bram", "taenia", "taeniaing", "aglet", "slick", "cloister", "vestry", "acacia", "sorb", "elsie", "stig", "maud", "smeared", "apophyge", "apophygeing", "ferrule", "robinia", "chapel", "quire", "graver", "linnea", "rune", "sigrid", "purpurin", "emodin", "bixin", "juglone", "service", "lacquered", "inked", "anointed", "trochilus", "trochilusing", "grommet", "applewood", "laburnum", "ambulatory", "oratory", "burin", "colin", "lars", "ines", "cudbear", "litmus", "morin", "luteolin", "ambered", "copaled", "amber", "copal", "talon", "taloning", "gudgeon", "persimmon", "catalpa", "undercroft", "scriptorium", "onglette", "selwyn", "osbert", "mildred", "kaempferol", "apigenin", "chrysin", "galangin", "asphalted", "benzoined", "asphalt", "benzoin", "bellcast", "bellcasting", "cuthbert", "wulfstan", "frideswide", "hickory", "paulownia", "thimble", "triforium", "calefactory", "elliptic", "orpiment", "orpimented", "cinnabar", "cinnabared", "orcinol", "fisetin", "santalin", "haematoxylin", "metope", "metopeing", "aelfric", "leofwine", "eadgyth", "pecan", "butternut", "thole", "clerestory", "presbytery", "tinttool", "toast", "toasted", "solder", "soldered", "gyrophoric", "myricetin", "orsellinic", "zeaxanthin", "triglyph", "triglyphing", "osric", "wulfrun", "aethelthryth", "teak", "iroko", "rivet", "retrochoir", "refectory", "lozenge", "smalt", "smalted", "storax", "storaxed", "rutin", "quercetin", "genistein", "astaxanthin", "regula", "regulaing", "hereward", "godiva", "leofric", "wenge", "sapele", "spike", "dorter", "galilee", "dozuki", "myrrh", "myrrhed", "mastic", "masticed", "lawsone", "betanin", "crocin", "lycopene", "bowtell", "bowtelling", "siward", "gytha", "ealdred", "myrtle", "osage", "sling", "chevet", "locutory", "ryoba", "ylang", "ylanged", "vetiver", "vetivered", "isatin", "azurite", "malachite", "carmine", "cable", "cabling", "aelfwig", "cynesige", "wulfthryth", "magnolia", "bubinga", "becket", "pulpitum", "sedilia", "kataba", "olibanum", "olibanumed", "labdanum", "labdanumed", "realgar", "stibnite", "minium", "hypericin", "chevron", "chevroning", "aethelflaed", "byrhtnoth", "oswiu", "jatoba", "cocobolo", "staple", "reredos", "credence", "nokogiri", "coumarin", "coumarined", "vanillin", "vanillined", "berberine", "naringenin", "vitexin", "curcumin", "volute", "voluting", "aethelred", "beorhtric", "raedwald", "okoume", "meranti", "hasp", "slype", "aumbrey", "azebiki", "patchouli", "patchoulied", "japan", "japaned", "alkannin", "rhein", "physcion", "chrysophanol", "helix", "helixing", "godwin", "emma", "edward", "limba", "merbau", "clasp", "crypt", "chantry", "maebiki", "frankincense", "frankincensed", "shellac", "shellacked", "palmatine", "coptisine", "mangiferin", "baicalein", "guilloche", "guilloching", "alfred", "matilda", "stephen", "obeche", "ramin", "cotter", "garret", "oriel", "anahiki", "elemi", "elemed", "galbanum", "galbanumed", "wogonin", "nobiletin", "hesperetin", "taxifolin", "fret", "fretting", "henry", "eleanor", "richard", "ayous", "jelutong", "treenail", "attic", "loggia", "kugihiki", "guaiac", "guaiaced", "balsam", "balsamed", "oroxylin", "daidzein", "formononetin", "biochanin", "meander", "meandering", "william", "adelaide", "louis", "wawa", "nyatoh", "toggle", "solar", "tribune", "hikitori", "opopanax", "opopanaxed", "camphor", "camphored", "glycitein", "calycosin", "pratensein", "afrormosin", "interlace", "interlacing", "robert", "isabel", "geoffrey", "abachi", "purpleheart", "linch", "closet", "lectern", "mawashi", "dragonblood", "dragonblooded", "styrax", "styraxed", "corylin", "ononin", "sissotrin", "puerarin", "diaper", "diapering", "margaret", "philip", "thomas", "danta", "zebrawood", "gib", "scullery", "rood", "uba", "tacamahac", "tacamahaced", "manna", "mannaed", "cladrin", "orobol", "tectorigenin", "retusin", "knotwork", "knotworking", "john", "joan", "cecilia", "agba", "ebony", "trenail", "larder", "chancel", "anakagi", "chian", "chianed", "ladanum", "ladanumed", "odoratin", "luteone", "wighteone", "afromosin", "strapwork", "strapworking", "edmund", "alice", "cecily", "afara", "bocote", "spile", "buttery", "parvis", "yokobiki", "sagapenum", "sagapenumed", "guggul", "gugguled", "vestitol", "genistin", "trifolirhizin", "maackiain", "basketwork", "basketworking", "beatrice", "roger", "gilbert", "idigbo", "kingwood", "stopper", "dairy", "sacrarium", "kuginuki", "copaiba", "copaibaed", "tolu", "tolued", "medicagol", "sativan", "phaseollin", "coumestrol", "pelta", "peltaing", "ralph", "helen", "martin", "ofun", "pernambuco", "bung", "stillroom", "sacristy", "nomi", "ammoniac", "ammoniaced", "opoponax", "opoponaxed", "variabilin", "neobavaisoflavone", "baptigenin", "formonetin", "rinceau", "rinceauing", "nicholas", "constance", "peter", "makore", "tulipwood", "spigot", "parlour", "chapter", "kanna", "anime", "animeed", "karaya", "karayaed", "cajanin", "daidzin", "iridin", "irilone", "palmette", "palmetting", "humphrey", "margery", "osmund", "avodire", "rosewood", "plug", "chandlery", "feretory", "genno", "kino", "kinoed", "montan", "montaned", "irigenin", "iriflogenin", "tectoridin", "texasin", "patera", "pateraing", "baldwin", "hawise", "ranulf", "movingui", "satinwood", "shive", "wardrobe", "garth", "yariganna", "neroli", "nerolied", "poonac", "poonaced", "glycitin", "psoralidin", "derrone", "osajin", "rosette", "rosetting", "gervase", "rohese", "miles", "mansonia", "goncalo", "stopple", "garderobe", "parclose", "sokomaru", "propolis", "propolised", "safrole", "safroleed", "mirificin", "kwakhurin", "sophoricoside", "kievitone", "roundel", "roundeling", "piers", "lettice", "millicent", "utile", "lacewood", "tompion", "ewery", "reliquary", "mentori", "turpentine", "turpentineed", "kajeput", "kajeputed", "dalbergioidin", "secundiflorol", "corylifol", "bavachin", "boss", "bossing", "sybil", "sibyl", "idonea", "kempas", "snakewood", "faucet", "spicery", "sanctuary", "kushihiki", "cajuput", "cajuputed", "citronella", "citronellaed", "bakuchiol", "isobavachalcone", "psoralen", "angelicin", "medallion", "medallioning", "melisende", "christiana", "petronilla", "keruing", "letterwood", "dossil", "saucery", "shrine", "kamanza", "eugenol", "eugenoled", "linalool", "linalooled", "bergapten", "xanthotoxin", "imperatorin", "sphondin", "cartouche", "cartouching", "benedicta", "hildegard", "avelina", "greenheart", "ziricote", "keystone", "napery", "stoup", "sakuri", "geraniol", "geranioled", "limonene", "limoneneed", "auraptene", "trifoliol", "sativol", "phaseollidin", "quatrefoil", "quatrefoiling", "emelina", "richenda", "juliana", "okan", "pauferro", "wad", "laundry", "tympanum", "shakuri", "myrcene", "myrceneed", "ocimene", "ocimeneed", "glyceollin", "oxypeucedanin", "heraclenin", "nodakenin", "cinquefoil", "cinquefoiling", "gillian", "katherine", "clarice", "dahoma", "sucupira", "tampon", "granary", "piscina", "kogatana", "sabinene", "sabineneed", "thujone", "thujoneed", "decursin", "columbianetin", "peucedanol", "prangenin", "sexfoil", "sexfoiling", "elizabeth", "isolde", "helewise", "afzelia", "cumaru", "stoppel", "linhay", "baldachin", "mukomachi", "carvacrol", "carvacroled", "thymol", "thymoed", "marmesin", "ammidin", "ammoidin", "umbelliferone", "heptfoil", "heptfoiling", "basilia", "dionisia", "johanna", "guarea", "andiroba", "bouchon", "armoury", "carrel", "tataki", "estragole", "estragoleed", "fenchone", "fenchoneed", "scopoletin", "fraxetin", "esculetin", "daphnetin", "octofoil", "octofoiling", "felicia", "griselda", "hodierna", "peroba", "freijo", "dottle", "mews", "misericord", "sori", "geranial", "geranialed", "borneol", "borneoled", "citropten", "bergaptol", "xanthotoxol", "byakangelicol", "multifoil", "multifoiling", "muriel", "scholastica", "susanna", "angelim", "wallaba", "fauget", "byre", "lavabo", "kiri", "bisabolol", "bisabololed", "santalol", "santaloled", "peucenin", "oreoselone", "seselin", "braylin", "polyfoil", "polyfoiling", "theobald", "jocelin", "reginald", "garapa", "katalox", "quoin", "stable", "retable", "sumitsubo", "patchoulol", "patchouloled", "cedrol", "cedroled", "marmelosin", "herniarin", "nodakenetin", "columbianadin", "nonfoil", "nonfoiling", "waltheof", "gospatric", "dunstan", "afromosia", "granadillo", "howel", "privy", "pyx", "sashigane", "pulegone", "pulegoneed", "carvone", "carvoneed", "graveolone", "selinidin", "jatamansin", "toddalolactone", "unifoil", "unifoiling", "wilfrid", "oswald", "edwin", "ekki", "muiracatiara", "chime", "necessarium", "tester", "kozuchi", "cineole", "cineoleed", "fenchol", "fencholed", "micromelin", "samidin", "visnadin", "rutaretin", "foilwork", "foilworking", "edgar", "harold", "morcar", "azobe", "paurosa", "bilge", "frater", "spire", "keshi", "guaiol", "guaioled", "elemol", "elemoled", "osthol", "heraclenol", "meranzin", "notopterol", "foilage", "foilageing", "uhtred", "bertram", "maurice", "bilinga", "chechen", "deadeye", "almonry", "belfry", "uchigane", "viridiflorol", "viridifloroled", "ledol", "ledoled", "cnidilin", "deltoin", "bergamottin", "fraxidin", "mouchette", "mouchetteing", "alfric", "osbern", "turstin", "dibetou", "tauari", "sheave", "infirmary", "westwork", "masakari", "globulol", "globuloled", "spathulenol", "spathulenoled", "scoparone", "osthenol", "auraptenol", "epoxyaurapten", "soufflet", "souffleting", "wulfric", "godric", "aethelstan", "kosipo", "garapeira", "kevel", "caldarium", "anchorage", "atari", "eudesmol", "eudesmoled", "cadinol", "cadinoled", "clausarin", "poncitrin", "nordentatin", "xanthyletin", "dagger", "daggering", "thurstan", "lefric", "bernard", "tiama", "cedrinho", "belay", "atrium", "ciborium", "kigoroshi", "muurolol", "muurololed", "cubenol", "cubenoled", "luvangetin", "xanthoxyletin", "cnidicin", "ammijin", "vesica", "vesicaing", "gerard", "hubert", "oswin", "ilomba", "louro", "cringle", "warming", "confessio", "tsuki", "citronellol", "citronelloled", "carveol", "carveoled", "marmelide", "chalepensin", "geiparvarin", "felopterin", "ogive", "ogiveing", "sigeric", "wulfwig", "aelfsige", "ovangkol", "cancharana", "parrel", "dormitory", "aumbry", "nakashi", "myrtenol", "myrtenoled", "verbenol", "verbenoled", "saxalin", "pabulenol", "suberenol", "fraxinol", "mandorla", "mandorlaing", "herfast", "thorold", "wigod", "zebrano", "amburana", "clench", "parlor", "fleche", "shiage", "sabinol", "sabinoled", "thujol", "thujoled", "umbelliprenin", "prangolarin", "cedrelopsin", "trichoclin", "oculus", "oculusing", "ansketil", "drogo", "fulk", "abura", "cerejeira", "washer", "muniment", "cupola", "chona", "isopulegol", "isopulegoled", "piperitol", "piperitoled", "angenomalin", "pterysin", "sesibiricin", "disenecionyl", "lancet", "lanceting", "hamelin", "samson", "picot", "doussie", "guatambu", "eyelet", "farmery", "turret", "kiguchi", "thujanol", "thujanoled", "cedrenol", "cedrenoled", "coumurrayin", "murrayanol", "xanthoarnol", "aegelinol", "rosewindow", "rosewindowing", "hamo", "ailred", "ceolwulf", "aiele", "machiche", "seizing", "checker", "bartizan", "tanto", "widdrol", "widdroled", "khusimol", "khusimoled", "agasyllin", "grandivittin", "felamedin", "oroselol", "ballflower", "ballflowering", "ordgar", "osferth", "toki", "antiaris", "chakte", "lizard", "hostry", "belvedere", "wakizashi", "valerianol", "valerianoled", "palustrol", "palustroled", "ammein", "ammirin", "cnidimol", "toddaculin", "nailhead", "nailheading", "arnulf", "berenger", "conan", "niangon", "marupa", "fairlead", "fratry", "campanile", "tachi", "lanceol", "lanceoled", "germacrol", "germacroled", "siderin", "athamantin", "bergamotin", "diosmetin", "pellet", "pelleting", "erneis", "girold", "juhel", "kotibe", "cedrorana", "sister", "guesten", "minaret", "nodachi", "humulol", "humuloled", "myrcenol", "myrcenoled", "rhamnetin", "tamarixetin", "gossypetin", "herbacetin", "zigzag", "zigzagging", "maino", "toli", "tovi", "aninga", "jequitiba", "futtock", "vestiary", "dossal", "nata", "torreyol", "torreyoled", "nootkatol", "nootkatoled", "datiscetin", "robinetin", "limocitrin", "jaceidin", "star", "staring", "ansculf", "herluin", "turold", "longhi", "angico", "hanks", "portico", "canopy", "bisento", "curcumenol", "curcumenoled", "occidentalol", "occidentaloled", "centaureidin", "eupatilin", "cirsimaritin", "salvigenin", "saltire", "saltireing", "vitalis", "aiulf", "hacon", "mukali", "imburia", "lashing", "reclusory", "lucarne", "kanabo", "cedranol", "cedranoled", "clovenol", "clovenoled", "nevadensin", "xanthomicrol", "gardenin", "sinensetin", "fleuron", "fleuroning", "nigel", "warner", "fulbert", "frake", "vinhatico", "pendant", "daystair", "gablet", "uchigatana", "khusinol", "khusinoled", "curcumol", "curcumoled", "auranetin", "artemetin", "penduletin", "chrysoeriol", "crocket", "crocketing", "durand", "eustace", "herbert", "sapelli", "izombe", "buntline", "nightstair", "dormer", "katana", "oplodiol", "oplodioled", "shiromodiol", "shiromodioled", "diosmin", "eriodictyol", "fustin", "aromadendrin", "finial", "finialing", "swein", "bondi", "alberic", "tola", "moabi", "clewline", "collatio", "steeple", "sai", "oplopanone", "oplopanoneed", "junenol", "junenoled", "sakuranetin", "acacetin", "genkwanin", "pilloin", "gargoyle", "gargoyleing", "amaury", "ernald", "rainald", "dabema", "douka", "bowline", "auditory", "louvre", "tonfa", "rosifoliol", "rosifolioled", "pogostol", "pogostoled", "cirsilineol", "eupatorin", "casticin", "jaceosidin", "grotesque", "grotesqueing", "waleran", "brian", "drew", "etimoe", "niove", "downhaul", "dayroom", "lantern", "jutte", "shyobunol", "shyobunoled", "hedycaryol", "hedycaryoled", "cirsiliol", "sideritoflavone", "nepetin", "hispidulin", "telamon", "telamoning", "silvester", "warin", "aubrey", "bomanga", "olong", "outhaul", "calefactorium", "tholos", "kuwa", "lavandulol", "lavanduloled", "ocimenol", "ocimenoled", "scutellarein", "chrysosplenol", "eupatin", "oxyayanin", "bucranium", "bucraniuming", "joscelin", "pagan", "saer", "awoura", "imbuia", "euphroe", "novices", "aedicule", "hanbo", "ipsdienol", "ipsdienoled", "umbellulol", "umbelluloled", "quercetagetin", "patuletin", "axillarin", "cernuoside", "aegicrane", "aegicraneing", "wymond", "anschetil", "engelram", "cabreuva", "gedu", "racking", "dortoir", "tabernacle", "tanbo", "xanthorrhizol", "xanthorrhizoled", "myristicin", "myristicined", "tricin", "syringetin", "laricitrin", "rhamnocitrin", "putto", "puttoing", "jocelyn", "lucas", "payn", "opepe", "afrormosia", "serving", "consistory", "tourelle", "nunchaku", "apiol", "apioled", "asarone", "asaroneed", "ombuin", "pachypodol", "kumatakenin", "velutin", "atlantes", "atlantesing", "serlo", "wace", "yves", "antiaria", "ceiba", "worming", "pentice", "bellcote", "tekko", "croweacin", "croweacined", "carpacin", "carpacined", "caviunin", "tlatlancuayin", "munetone", "aurantinidin", "caryatid", "caryatiding", "amauri", "ernis", "rainer", "eyong", "lotofa", "rattling", "praefurnium", "aedicula", "tetsubo", "allyltetramethoxybenzene", "allyltetramethoxybenzeneed", "germacrene", "germacreneed", "cyanidin", "delphinidin", "pelargonidin", "peonidin", "herm", "herming", "hasculf", "hervey", "lancelin", "pachyloba", "ofram", "marline", "apodyterium", "tempietto", "shillelagh", "caryophyllene", "caryophylleneed", "curcumene", "curcumeneed", "petunidin", "malvidin", "pulchellidin", "hirsutidin", "atlas", "atlasing", "manasser", "milo", "rotrou", "emeri", "gmelina", "robands", "sudatorium", "monopteros", "falx", "atlantone", "atlantoneed", "nootkatone", "nootkatoneed", "capensinidin", "chrysosplenetin", "brickellin", "santin", "canephora", "canephoraing", "walchelin", "harduin", "humfrey", "ozigo", "akossika", "gaskets", "laconicum", "rotunda", "glaive", "valencene", "valenceneed", "amorphene", "amorpheneed", "mikanin", "sudachitin", "ladanein", "zapotin", "atlantid", "atlantiding", "waldin", "anketil", "ascelin", "aniere", "mukulungu", "knittle", "unctorium", "exedra", "vouge", "copaene", "copaeneed", "longifolene", "longifoleneed", "eupafolin", "cirsimarin", "dinatin", "pedalitin", "stylite", "styliteing", "fawkes", "gamel", "harding", "lingue", "kambala", "selvagee", "olearium", "mirador", "fauchard", "thujopsene", "thujopseneed", "cedrene", "cedreneed", "nodifloretin", "agehoustin", "sexangularetin", "azaleatin", "acroterium", "acroteriuming", "helgot", "odard", "radulf", "odum", "samba", "tyer", "palaestra", "gazebo", "guisarme", "cuparene", "cupareneed", "chamigrene", "chamigreneed", "noricaritin", "thymonin", "rhamnazin", "sideroxylin", "xoanon", "xoanoning", "thorkell", "ulric", "wimarc", "faveira", "imbuya", "earing", "dovecote", "lookout", "halberd", "widdrene", "widdreneed", "santalene", "santaleneed", "jatrorrhizine", "columbamine", "sanguinarine", "chelerythrine", "colossus", "colossusing", "wimund", "ailward", "ailwin", "imbiria", "canjerana", "earring", "bower", "dome", "partisan", "farnesene", "farneseneed", "elemene", "elemeneed", "nitidine", "fagaronine", "harmine", "harmalol", "stele", "steleing", "reinald", "rabel", "ralf", "virola", "roxinho", "robend", "latrine", "baldacchino", "spontoon", "cadinene", "cadineneed", "muurolene", "muuroleneed", "alizarin", "munjistin", "rubiadin", "lucidin", "cippus", "cippusing", "ranulph", "roland", "rolf", "curupixa", "timborana", "reeftackle", "hospitium", "rhenish", "trident", "camphene", "campheneed", "carene", "careneed", "crocetin", "capsanthin", "capsorubin", "violaxanthin", "sphinx", "sphinxing", "roul", "wido", "wiger", "piquia", "sapucaia", "snubber", "spital", "crowstep", "ranseur", "thujene", "thujeneed", "bourbonene", "bourboneneed", "hibiscetin", "tricetin", "hyperoside", "avicularin", "agalma", "agalmaing", "wihomarc", "wybert", "yvon", "pequi", "tanibuca", "splicing", "xystus", "aetoma", "corseque", "eremophilene", "eremophileneed", "cyperene", "cypereneed", "quercitrin", "myricitrin", "kaempferitrin", "populnin", "eidolon", "eidoloning", "guibert", "gunter", "jordan", "muirapiranga", "amescla", "bending", "peristylium", "acroterion", "partizan", "rotundene", "rotundeneed", "sativene", "sativeneed", "tiliroside", "narcissin", "lutein", "antheraxanthin", "simulacrum", "simulacruming", "ponce", "walo", "eudo", "canela", "abiurana", "mouse", "impluvium", "antefix", "jeddart", "seychellene", "seychelleneed", "patchoulene", "patchouleneed", "neoxanthin", "echinenone", "flavoxanthin", "auroxanthin", "naiskos", "naiskosing", "oddo", "guanel", "helto", "mandioqueira", "castanheira", "laniard", "oecus", "akroterion", "lochaber", "zizaene", "zizaeneed", "khusimene", "khusimeneed", "carthamin", "fucoxanthin", "diatoxanthin", "diadinoxanthin", "bretas", "bretasing", "erinald", "adam", "arnold", "aroeira", "balau", "nettles", "andron", "epistyle", "jedburgh", "silphinene", "silphineneed", "modhephene", "modhepheneed", "alloxanthin", "myxoxanthophyll", "oscillaxanthin", "siphonein", "acrolith", "acrolithing", "david", "francis", "godfrey", "kapur", "tzalam", "foxes", "gynaeceum", "pediment", "gisarme", "isocomene", "isocomeneed", "guaiazulene", "guaiazuleneed", "siphonaxanthin", "loroxanthin", "prasinoxanthin", "vaucheriaxanthin", "sphyrelaton", "sphyrelatoning", "ingram", "laurence", "oliver", "parota", "jarrah", "whip", "diaeta", "matroneum", "goedendag", "aromadendrene", "aromadendreneed", "gurjunene", "gurjuneneed", "heteroxanthin", "monadoxanthin", "crocoxanthin", "peridinin", "kolossos", "kolossosing", "quentin", "reynold", "vincent", "kauri", "totara", "splice", "cenatio", "sanctusbell", "plancon", "calamenene", "calameneneed", "calacorene", "calacoreneed", "pyrrhoxanthin", "gyroxanthin", "microxanthin", "ostroxanthin", "sanis", "sanising", "ansgot", "baldric", "frawin", "matai", "rewarewa", "shroudknot", "cenaculum", "sacring", "bardiche", "nootkatene", "nootkateneed", "ledene", "ledeneed", "mutatoxanthin", "trollixanthin", "taraxanthin", "rhodoxanthin", "hedos", "hedosing", "gerold", "giffard", "goisfrid", "puriri", "kohekohe", "crownknot", "coenaculum", "ridge", "sparth", "viridiflorene", "viridifloreneed", "guaiene", "guaieneed", "torularhodin", "neurosporene", "phytofluene", "betanidin", "eikon", "eikoning", "gundulf", "ingulf", "lanfranc", "karri", "blackbutt", "matthew", "maenianum", "barge", "korseke", "bulnesene", "bulneseneed", "cubebene", "cubebeneed", "vulgaxanthin", "indicaxanthin", "gomphrenin", "amaranthin", "cultus", "cultusing", "rainard", "sigar", "theodoric", "rimu", "tawa", "turk", "diaconicon", "verge", "ahlspiess", "eudesmene", "eudesmeneed", "vetivene", "vetiveneed", "celosianin", "miraxanthin", "portulacaxanthin", "bougainvillein", "fetish", "fetishing", "winemar", "ansfrid", "ansger", "mangeao", "pauroxo", "spanish", "prothesis", "eaves", "couse", "citral", "citraled", "neral", "neraled", "muscaflavin", "muscaaurin", "dopaxanthin", "humulone", "totem", "toteming", "baudri", "frodo", "gerald", "narra", "molave", "diamond", "pastophoria", "squint", "scythe", "fenchene", "fencheneed", "tricyclene", "tricycleneed", "lupulone", "xanthohumol", "xanthoangelol", "licochalcone", "signum", "signuming", "gerbert", "girald", "gunfrid", "yakal", "pulai", "grafting", "synthronon", "hagioscope", "pilum", "santene", "santeneed", "bornene", "borneneed", "shikonin", "indirubin", "mangostin", "pterostilbene", "imago", "imagoing", "iudhael", "judicael", "malger", "chengal", "bangkirai", "coxcombing", "templon", "fenestella", "hasta", "sylvestrene", "sylvestreneed", "dipentene", "dipenteneed", "piceid", "viniferin", "aucubin", "catalpol", "effigies", "effigiesing", "stanhard", "tihel", "turchetill", "intsia", "mengkulang", "sheepshank", "trapeza", "embrasure", "sarissa", "menthene", "mentheneed", "menthone", "menthoneed", "loganin", "piperine", "chavicine", "chavicol", "statua", "statuaing", "unspac", "aelfgar", "aelfnoth", "rengas", "keranji", "carrick", "katholikon", "merlon", "kontos", "piperitone", "piperitoneed", "eucalyptol", "eucalyptoled", "cascaroside", "aloesin", "aloenin", "chrysarobin", "figura", "figuraing", "aelfstan", "aelfweard", "aelfwine", "sepetir", "pyinkado", "stevedore", "parecclesion", "crenel", "roncone", "ascaridole", "ascaridoleed", "chrysanthenone", "chrysanthenoneed", "skyrin", "rugulosin", "citrorosein", "questin", "idolum", "idoluming", "aethelnoth", "aethelric", "fulcher", "kokko", "jobillo", "monkeyfist", "skeuophylakion", "reveal", "spetum", "menthofuran", "menthofuraned", "roseoxide", "roseoxideed", "parietin", "teloschistin", "erythroglaucin", "xanthorin", "numen", "numening", "aethelweard", "aethelwine", "aethelwulf", "tornillo", "satine", "spunyarn", "baptistery", "splay", "rawcon", "chamazulene", "chamazuleneed", "africanene", "africaneneed", "dermocybin", "dermorubin", "catenarin", "cynodontin", "hieron", "hieroning", "aelfgifu", "aelfhun", "aelfheah", "bulletwood", "mora", "baggywrinkle", "camera", "intrados", "kusarigama", "bazzanene", "bazzaneneed", "trichodiene", "trichodieneed", "averythrin", "asperthecin", "auroglaucin", "flavoglaucin", "bomos", "bomosing", "godgifu", "cnut", "sweyn", "bloodwood", "mesquite", "woolding", "compluvium", "extrados", "framea", "cuprenene", "cupreneneed", "longicyclene", "longicycleneed", "soranjidiol", "purpuroxanthin", "hystazarin", "chrysazin", "naos", "naosing", "egbert", "offa", "peada", "sassafras", "basswood", "gammoning", "vestibulum", "stringcourse", "verutum", "clovene", "cloveneed", "pentalenene", "pentaleneneed", "aurantioobtusin", "chrysoobtusin", "galiosin", "mollugin", "larva", "larvaing", "wulfhere", "aethelbald", "aethelberht", "tupelo", "willow", "batten", "lararium", "machicolation", "daneaxe", "hirsutene", "hirsuteneed", "quadrone", "quadroneed", "copareolatin", "knipholone", "aloechrysone", "aloesaponarin", "simulacra", "simulacraing", "coenwulf", "cynewulf", "ecgberht", "sequoia", "redwood", "traveler", "opisthodomos", "balistraria", "pollaxe", "sterpurene", "sterpureneed", "protoilludene", "protoilludeneed", "chrysalodin", "laccaic", "carminic", "oxysporone", "typus", "typusing", "wiglaf", "beornwulf", "burgred", "blackwood", "mogno", "nipper", "adyton", "loophole", "poleaxe", "illudol", "illudoled", "illudin", "illudined", "averufin", "aversin", "nidurufin", "dothistromin", "species", "speciesing", "eadsige", "leofgifu", "wulfgifu", "marri", "tuart", "catspaw", "megaron", "alure", "corsesque", "fomannosin", "fomannosined", "clavukerin", "clavukerined", "austdiol", "tajixanthone", "shamixanthone", "sterigmatin", "xoana", "xoanaing", "aethelgifu", "aelfthryth", "aelfled", "spottedgum", "brushbox", "prusik", "pastas", "rampart", "jumonji", "sinularene", "sinulareneed", "suberosane", "suberosaneed", "austocystin", "bostrycin", "altersolanol", "macrosporin", "korai", "koraiing", "wulfled", "sigeferth", "ealdgyth", "messmate", "stringybark", "grummet", "prostas", "battlement", "chigiriki", "africanol", "africanoled", "dactylol", "dactyloled", "torosachrysone", "citreorosein", "rubrocristin", "viocristin", "baetylus", "baetylusing", "sigered", "wigheard", "wigmund", "coachwood", "hinoki", "mousing", "martyrium", "arrowloop", "kusarifundo", "oppositol", "oppositoled", "warburganal", "warburganaled", "phomarin", "pachybasin", "asperflavin", "flavomannin", "massebah", "massebahing", "wulfred", "beorhtwulf", "beorhtsige", "sugi", "keyaki", "dogging", "cathedra", "lychnoscope", "manriki", "polygodial", "polygodialed", "albicanol", "albicanoled", "atrochrysone", "dermoxanthone", "phoenicin", "oosporein", "menhir", "menhiring", "ceolnoth", "aethelheard", "aethelhard", "belian", "alerce", "swaying", "ossuary", "lowside", "surujin", "avarone", "avaroneed", "longifolol", "longifololed", "fumigatin", "rubroglaucin", "phaeomelanin", "bostrycoidin", "dolmen", "dolmening", "sigeberht", "saebert", "saeward", "monkeypod", "beefwood", "plaiting", "charnel", "hoarding", "kyoketsu", "capsidiol", "capsidioled", "rishitin", "rishitined", "nectriafurone", "norjavanicin", "solaniol", "fusarubin", "cromlech", "cromleching", "saewulf", "ealdwulf", "ealdfrith", "columbarium", "talus", "shuriken", "lancewood", "yellowwood", "lubimin", "lubimined", "debneyol", "debneyoled", "bikaverin", "aurofusarin", "rubrofusarin", "purpurfusarin", "tumulus", "tumulusing", "osred", "oswulf", "egbin", "hypogeum", "glacis", "whitewood", "blackbean", "phytuberin", "phytuberined", "solavetivone", "solavetivoneed", "herqueinone", "atrovenetin", "duclauxin", "purpurogenone", "reeving", "barrow", "barrowing", "egbryht", "egelbert", "egelwin", "catacomb", "berm", "jo", "lignumvitae", "amboyna", "parthenolide", "parthenolideed", "costunolide", "costunolideed", "sclerotiorin", "citrinin", "rubropunctatin", "ankaflavin", "rounding", "stela", "stelaing", "egferth", "egfrid", "egfrith", "sepulchre", "escarp", "shikomizue", "khaya", "zelkova", "artabsin", "artabsined", "damsin", "damsined", "monascin", "draconin", "dramada", "bulgarhodin", "snaking"]:
+			_expect(str(exhibit["text"]).find(banned) == -1, "%s copies %s" % [exhibit_id, banned])
+		var states_player_pin := false
+		var states_unique := false
+		var player_literals := 0
+		var hidden_literals := 0
+		for literal in exhibit["literals"]:
+			stated[str(literal["value"])] = true
+			var phrase := str(literal["phrase"])
+			_expect(phrase != "" and str(exhibit["text"]).find(phrase) >= 0, "%s phrase missing from text: %s" % [exhibit_id, phrase])
+			var field := str(literal["field"])
+			if field in Heroon.PLAYER_FIELDS:
+				states_player_pin = true
+				player_literals += 1
+				var expected := Heroon.player_statement(field, str(literal["value"]))
+				_expect(phrase == expected, "%s player phrase drifted for %s" % [exhibit_id, field])
+				var repeats := 0
+				for other in Heroon.EXHIBITS:
+					for other_literal in other["literals"]:
+						if str(other_literal["field"]) == field and str(other_literal["value"]) == str(literal["value"]):
+							repeats += 1
+				_expect(repeats >= 2, "%s states %s once" % [exhibit_id, field])
+			else:
+				hidden_literals += 1
+				var owners := 0
+				for other in Heroon.EXHIBITS:
+					for other_literal in other["literals"]:
+						if str(other_literal["field"]) == field:
+							owners += 1
+				if owners == 1:
+					states_unique = true
+		if hidden_literals == 2:
+			paired_hidden += 1
+		else:
+			_expect(hidden_literals == 1, "%s states %d hidden facts" % [exhibit_id, hidden_literals])
+		_expect(states_player_pin, "%s states no player pin" % exhibit_id)
+		_expect(player_literals == 1, "%s states %d player pins" % [exhibit_id, player_literals])
+		_expect(states_unique, "%s states no fact of its own" % exhibit_id)
+	_expect(paired_hidden == 2, "heroon should have two slips with two hidden facts, found %d" % paired_hidden)
+	_expect(exhibit_titles == ["Katsura chit", "Epicocconone sight", "Cadaga bill", "Anhydrojavanicin slate", "Bastion card", "Psilostachyined slip", "Heroon leaf", "Braiding note", "Xanthatined order"], "heroon exhibit titles are %s" % str(exhibit_titles))
+	_expect(exhibit_sources == ["Egric, katsura hand", "Bastion epicocconone", "Bokken nose", "Cenotaph anhydrojavanicin", "Egwine, bastion clerk", "Bastion tote", "Katsura book", "Joiner's braiding", "Bokken card"], "heroon sources are %s" % str(exhibit_sources))
+	for hour in Heroon.HOURS:
+		_expect(stated.has(hour), "heroon hour %s is absent from the exhibits" % hour)
+
+
+func _test_heroon_unique_model() -> void:
+	var models := Solver.enumerate(Heroon.EXHIBITS, Heroon)
+	print("heroon models: %d" % models.size())
+	_expect(models.size() == 1, "expected exactly one heroon model, found %d" % models.size())
+	if models.is_empty():
+		return
+	var model: Dictionary = models[0]
+	_expect(str(model["taker"]) == "Egred", "heroon taker")
+	_expect(str(model["place"]) == "cenotaph", "heroon place")
+	_expect(str(model["hour"]) == "793", "heroon hour")
+	_expect(str(model["katsura"]) == "Egric", "heroon katsura hand")
+	_expect(str(model["katsura_room"]) == "bokken", "heroon katsura room")
+	_expect(str(model["katsura_hour"]) == "792", "heroon katsura hour")
+	_expect(str(model["seen_from"]) == "bastion", "heroon seen from")
+	_expect(str(model["bastion"]) == "Egwine", "heroon bastion")
+	_expect(str(model["aim"]) == "take_katsura", "heroon aim")
+	_expect(str(model["bastion_room"]) == "cenotaph", "heroon bastion room")
+	_expect(str(model["cadaga_room"]) == "bokken", "heroon cadaga room")
+	_expect(str(model["psilostachyin_hour"]) == "791", "heroon psilostachyin hour")
+	_expect(str(model["xanthatin_hour"]) == "794", "heroon xanthatin hour")
+	_expect(str(model["hang_hour"]) == "795", "heroon hang hour")
+	for hour in Heroon.HOURS:
+		var used := false
+		for field in Heroon.fields():
+			if str(model[field]) == hour:
+				used = true
+		_expect(used, "heroon hour %s is blank in the true timeline" % hour)
+	for place in Heroon.PLACES:
+		var place_used := false
+		for field in Heroon.fields():
+			if str(model[field]) == place:
+				place_used = true
+		_expect(place_used, "heroon room %s is blank in the true timeline" % place)
+	for person in Heroon.PEOPLE:
+		var person_used := false
+		for field in Heroon.fields():
+			if str(model[field]) == person:
+				person_used = true
+		_expect(person_used, "heroon person %s is blank in the true timeline" % person)
+	_expect(Heroon.timeline(model) == HEROON_TIMELINE, "heroon timeline drifted:\n%s" % Heroon.timeline(model))
+	for exhibit in Heroon.EXHIBITS:
+		_expect(Heroon.holds(exhibit, model), "%s rejects the heroon timeline" % exhibit["id"])
+
+
+func _test_heroon_each_exhibit_necessary() -> void:
+	var full := Solver.enumerate(Heroon.EXHIBITS, Heroon)
+	for exhibit in Heroon.EXHIBITS:
+		var exhibit_id := str(exhibit["id"])
+		var reduced := Solver.enumerate(Heroon.without(exhibit_id), Heroon)
+		print("heroon without %s: %d models" % [exhibit_id, reduced.size()])
+		_expect(reduced.size() > full.size(), "heroon %s is not necessary (%d models)" % [exhibit_id, reduced.size()])
+		var opened := false
+		for model in reduced:
+			if not Heroon.holds(exhibit, model):
+				opened = true
+				break
+		_expect(opened, "heroon %s removal did not admit a timeline it forbids" % exhibit_id)
+
+
+func _test_heroon_only_true_theory() -> void:
+	var accepted := 0
+	var rejected := 0
+	var bastion_miss := {"who": "Egric", "place": "bastion", "hour": "791"}
+	_expect(Heroon.conflicting_ids(bastion_miss).size() == 9, "Egric / bastion / 791 contradicts %d exhibits" % Heroon.conflicting_ids(bastion_miss).size())
+	for who in Heroon.PEOPLE:
+		for place in Heroon.PLACES:
+			for hour in Heroon.HOURS:
+				var theory := {"who": who, "place": place, "hour": hour}
+				if who == HEROON_TRUE["who"] and place == HEROON_TRUE["place"] and hour == HEROON_TRUE["hour"]:
+					var result: Dictionary = Verdict.submit(theory, Heroon)
+					print("heroon true theory: %s" % result["status"])
+					_expect(result["status"] == "accepted", "true heroon theory status %s" % result["status"])
+					_expect(str(result["message"]).find("fits every exhibit") >= 0, "heroon acceptance should say it fits every exhibit")
+					_expect(str(result["message"]).find(HEROON_TIMELINE) >= 0, "heroon acceptance should give the timeline")
+					_expect(str(result["message"]).find("Egred") >= 0, "heroon acceptance omits Egred")
+					_expect(str(result["message"]).find("cenotaph") >= 0, "heroon acceptance omits the cenotaph")
+					_expect(str(result["message"]).find("793") >= 0, "heroon acceptance omits 793")
+					_expect(str(result["message"]).find("so the katsura would take the heroon") >= 0, "heroon acceptance omits the katsura")
+					_expect(str(result["message"]).find("Egred (heroon hand) cut the heroon in the cenotaph at 793") >= 0, "heroon acceptance omits the herooning")
+					_expect(Heroon.conflicting_ids(theory).is_empty(), "true heroon theory conflicts with an exhibit")
+					accepted += 1
+				else:
+					_expect_rejected(theory, Heroon)
+					_expect(Heroon.conflicting_ids(theory).size() >= 2, "%s / %s / %s contradicts fewer than two exhibits" % [who, place, hour])
+					rejected += 1
+	for outsider in ["Saewulf", "Ealdwulf", "Ealdfrith", "Sigeberht", "Saebert", "Saeward", "Ceolnoth", "Aethelheard", "Aethelhard", "Wulfred", "Beorhtwulf", "Beorhtsige", "Sigered", "Wigheard", "Wigmund", "Wulfled", "Sigeferth", "Ealdgyth", "Aethelgifu", "Aelfthryth", "Aelfled", "Eadsige", "Leofgifu", "Wulfgifu", "Wiglaf", "Beornwulf", "Burgred", "Coenwulf", "Cynewulf", "Ecgberht", "Wulfhere", "Aethelbald", "Aethelberht", "Egbert", "Offa", "Peada", "Godgifu", "Cnut", "Sweyn", "Aelfgifu", "Aelfhun", "Aelfheah", "Aethelweard", "Aethelwine", "Aethelwulf", "Aethelnoth", "Aethelric", "Fulcher", "Aelfstan", "Aelfweard", "Aelfwine", "Unspac", "Aelfgar", "Aelfnoth", "Stanhard", "Tihel", "Turchetill", "Iudhael", "Judicael", "Malger", "Gerbert", "Girald", "Gunfrid", "Baudri", "Frodo", "Gerald", "Winemar", "Ansfrid", "Ansger", "Rainard", "Sigar", "Theodoric", "Gundulf", "Ingulf", "Lanfranc", "Gerold", "Giffard", "Goisfrid", "Ansgot", "Baldric", "Frawin", "Quentin", "Reynold", "Vincent", "Ingram", "Laurence", "Oliver", "David", "Francis", "Godfrey", "Erinald", "Adam", "Arnold", "Oddo", "Guanel", "Helto", "Ponce", "Walo", "Eudo", "Guibert", "Gunter", "Jordan", "Wihomarc", "Wybert", "Yvon", "Roul", "Wido", "Wiger", "Ranulph", "Roland", "Rolf", "Reinald", "Rabel", "Ralf", "Wimund", "Ailward", "Ailwin", "Thorkell", "Ulric", "Wimarc", "Helgot", "Odard", "Radulf", "Fawkes", "Gamel", "Harding", "Waldin", "Anketil", "Ascelin", "Walchelin", "Harduin", "Humfrey", "Manasser", "Milo", "Rotrou", "Hasculf", "Hervey", "Lancelin", "Amauri", "Ernis", "Rainer", "Serlo", "Wace", "Yves", "Jocelyn", "Lucas", "Payn", "Wymond", "Anschetil", "Engelram", "Joscelin", "Pagan", "Saer", "Silvester", "Warin", "Aubrey", "Waleran", "Brian", "Drew", "Amaury", "Ernald", "Rainald", "Swein", "Bondi", "Alberic", "Durand", "Eustace", "Herbert", "Nigel", "Warner", "Fulbert", "Vitalis", "Aiulf", "Hacon", "Ansculf", "Herluin", "Turold", "Maino", "Toli", "Tovi", "Erneis", "Girold", "Juhel", "Arnulf", "Berenger", "Conan", "Ordgar", "Osferth", "Toki", "Hamo", "Ailred", "Ceolwulf", "Hamelin", "Samson", "Picot", "Ansketil", "Drogo", "Fulk", "Herfast", "Thorold", "Wigod", "Sigeric", "Wulfwig", "Aelfsige", "Gerard", "Hubert", "Oswin", "Thurstan", "Lefric", "Bernard", "Wulfric", "Godric", "Aethelstan", "Alfric", "Osbern", "Turstin", "Uhtred", "Bertram", "Maurice", "Edgar", "Harold", "Morcar", "Wilfrid", "Oswald", "Edwin", "Waltheof", "Gospatric", "Dunstan", "Theobald", "Jocelin", "Reginald", "Muriel", "Scholastica", "Susanna", "Felicia", "Griselda", "Hodierna", "Basilia", "Dionisia", "Johanna", "Elizabeth", "Isolde", "Helewise", "Gillian", "Katherine", "Clarice", "Emelina", "Richenda", "Juliana", "Benedicta", "Hildegard", "Avelina", "Melisende", "Christiana", "Petronilla", "Sybil", "Sibyl", "Idonea", "Piers", "Lettice", "Millicent", "Gervase", "Rohese", "Miles", "Baldwin", "Hawise", "Ranulf", "Humphrey", "Margery", "Osmund", "Nicholas", "Constance", "Peter", "Ralph", "Helen", "Martin", "Beatrice", "Roger", "Gilbert", "Edmund", "Alice", "Cecily", "John", "Joan", "Cecilia", "Margaret", "Philip", "Thomas", "Robert", "Isabel", "Geoffrey", "William", "Adelaide", "Louis", "Henry", "Eleanor", "Richard", "Alfred", "Matilda", "Stephen", "Godwin", "Emma", "Edward", "Aethelred", "Beorhtric", "Raedwald", "Aethelflaed", "Byrhtnoth", "Oswiu", "Aelfwig", "Cynesige", "Wulfthryth", "Siward", "Gytha", "Ealdred", "Hereward", "Godiva", "Leofric", "Osric", "Wulfrun", "Aethelthryth", "Aelfric", "Leofwine", "Eadgyth", "Cuthbert", "Wulfstan", "Frideswide", "Selwyn", "Osbert", "Mildred", "Colin", "Lars", "Ines", "Linnea", "Rune", "Sigrid", "Elsie", "Stig", "Maud", "Hilda", "Astrid", "Einar", "Marta", "Freya", "Signe", "Ingrid", "Tove", "Remy", "Iris", "Otto", "Leif", "Agnes", "Simon", "Felix", "Una", "Hart", "Pearl", "Giles", "Nora", "Ellis", "Hugo", "Nina", "Walter", "Clive", "Edith", "Maude", "Greta", "Nolan", "Celia", "Seth", "Ida", "Vera", "Ruth", "Amos", "Lena", "Willa", "Nils", "Cora", "Merrick", "Enid", "Petra", "Ross", "Pia", "Jude", "Shay", "Dell", "Glen", "Faye", "Kerr", "Brynn", "Rhys", "Mab", "Lisle", "Clem", "Gale", "Boyd", "Hob", "Nairn", "Cole", "Nye", "Yew", "Pry", "Orrin", "Venn", "Haim", "Senn", "Voss", "Cade", "Kern", "Phel", "Tarn", "Quill", "Wend", "Sile", "Jute", "Harl", "Neve", "Luth", "Ewan", "Maren", "Hollin", "Tansy", "Solt", "Quern", "Arlo", "Keel", "Weske", "Doss", "Yarrow", "Peck", "Vetch", "Odell", "Brigg", "Maeve", "Jory", "Perrin", "Hester", "Gwyn", "Idris", "Brea", "Ansel", "Colm", "Rho", "Lumen", "Kit", "Sera", "Pim", "Joss", "Clinden", "Ness", "Edda", "Tess", "Ivo", "Wynn", "Quin", "Mara", "Sable", "Holt", "Lin", "Opal", "Nell"]:
+		_expect_rejected({"who": outsider, "place": "cenotaph", "hour": "793"}, Heroon)
+	print("heroon theories accepted: %d rejected: %d" % [accepted, rejected])
+	_expect(accepted == 1, "accepted %d heroon theories" % accepted)
+	_expect(rejected >= 2, "rejected %d heroon theories" % rejected)
+
+
+func _test_heroon_near_misses() -> void:
+	var misses := [
+		{"who": "Egred", "place": "cenotaph", "hour": "794", "titles": ["Heroon leaf", "Braiding note", "Xanthatined order"]},
+		{"who": "Egred", "place": "cenotaph", "hour": "792", "titles": ["Heroon leaf", "Braiding note", "Xanthatined order"]},
+		{"who": "Egred", "place": "bastion", "hour": "793", "titles": ["Anhydrojavanicin slate", "Bastion card", "Psilostachyined slip"]},
+		{"who": "Egric", "place": "cenotaph", "hour": "793", "titles": ["Katsura chit", "Epicocconone sight", "Cadaga bill"]},
+	]
+	var wrong_hour_in_bit := 0
+	var wrong_place_at_hour := 0
+	var wrong_person_in_bit := 0
+	for theory in misses:
+		_expect_rejected(theory, Heroon)
+		var result: Dictionary = Verdict.submit(theory, Heroon)
+		var message := str(result["message"])
+		_expect(Heroon.conflicting_ids(theory).size() >= 2, "near-miss should contradict at least two exhibits: %s" % message)
+		_expect(Heroon.conflicting_ids(theory).size() == 3, "near-miss should name three exhibits: %s" % message)
+		var named_at := -1
+		for title in theory["titles"]:
+			var at := message.find(str(title))
+			_expect(at >= 0, "near-miss omits %s: %s" % [title, message])
+			_expect(at > named_at, "near-miss names %s out of paper order: %s" % [title, message])
+			named_at = at
+		if str(theory["who"]) == "Egred" and str(theory["place"]) == "cenotaph" and str(theory["hour"]) != "793":
+			wrong_hour_in_bit += 1
+		if str(theory["who"]) == "Egred" and str(theory["place"]) != "cenotaph" and str(theory["hour"]) == "793":
+			wrong_place_at_hour += 1
+		if str(theory["who"]) != "Egred" and str(theory["place"]) == "cenotaph" and str(theory["hour"]) == "793":
+			wrong_person_in_bit += 1
+	print("heroon near-misses rejected: %d" % misses.size())
+	_expect(misses.size() == 4, "need four heroon near-misses, found %d" % misses.size())
+	_expect(wrong_hour_in_bit == 2, "two near-misses should keep Egred in the cenotaph at another hour")
+	_expect(wrong_place_at_hour >= 1, "a near-miss should keep Egred at 793 in another room")
+	_expect(wrong_person_in_bit >= 1, "a near-miss should keep the cenotaph at 793 for another person")
+
+func _test_heroon_incomplete() -> void:
+	var other_slots := [
+		"who took the spare key",
+		"where they took the key",
+		"at which hour they took the key",
+		"who took the rehearsal score",
+		"where they took the score",
+		"at which hour they took the score",
+		"who took the gilt stamp",
+		"where they took the stamp",
+		"at which hour they took the stamp",
+		"who took the ferry bell",
+		"where they took the bell",
+		"at which hour they took the bell",
+		"who took the weather slate",
+		"where they took the slate",
+		"at which hour they took the slate",
+		"who took the loom shuttle",
+		"where they took the shuttle",
+		"at which hour they took the shuttle",
+		"who took the hive smoker",
+		"where they took the smoker",
+		"at which hour they took the smoker",
+		"who took the glass pontil",
+		"where they took the pontil",
+		"at which hour they took the pontil",
+		"who took the press proof",
+		"where they took the proof",
+		"at which hour they took the proof",
+		"who set the assay cup",
+		"where they set the cup",
+		"at which hour they set the cup",
+		"who chalked the kiln mark",
+		"where they chalked the mark",
+		"at which hour they chalked the mark",
+		"who entered the tide ledger",
+		"where they entered the ledger",
+		"at which hour they entered the ledger",
+		"who stopped the night bell",
+		"where they stopped the bell",
+		"at which hour they stopped the bell",
+		"who scored the salt mark",
+		"where they scored the mark",
+		"at which hour they scored the mark",
+		"who trimmed the wick",
+		"where they trimmed the wick",
+		"at which hour they trimmed the wick",
+		"who annealed the gather",
+		"where they annealed the gather",
+		"at which hour they annealed the gather",
+		"who grafted the scion",
+		"where they grafted the scion",
+		"at which hour they grafted the scion",
+		"who dipped the skein",
+		"where they dipped the skein",
+		"at which hour they dipped the skein",
+		"who tarred the rope",
+		"where they tarred the rope",
+		"at which hour they tarred the rope",
+		"who pressed the cork",
+		"where they pressed the cork",
+		"at which hour they pressed the cork",
+		"who mended the net",
+		"where they mended the net",
+		"at which hour they mended the net",
+		"who drove the hoop",
+		"where they drove the hoop",
+		"at which hour they drove the hoop",
+		"who folded the linen",
+		"where they folded the linen",
+		"at which hour they folded the linen",
+		"who cut the dovetail",
+		"where they cut the dovetail",
+		"at which hour they cut the dovetail",
+		"who cut the mortise",
+		"where they cut the mortise",
+		"at which hour they cut the mortise",
+		"who cut the rebate",
+		"where they cut the rebate",
+		"at which hour they cut the rebate",
+		"who cut the housing",
+		"where they cut the housing",
+		"at which hour they cut the housing",
+		"who cut the tenon",
+		"where they cut the tenon",
+		"at which hour they cut the tenon",
+		"who cut the bridle",
+		"where they cut the bridle",
+		"at which hour they cut the bridle",
+		"who cut the dado",
+		"where they cut the dado",
+		"at which hour they cut the dado",
+		"who cut the spline",
+		"where they cut the spline",
+		"at which hour they cut the spline",
+		"who cut the mitre",
+		"where they cut the mitre",
+		"at which hour they cut the mitre",
+		"who cut the lap",
+		"where they cut the lap",
+		"at which hour they cut the lap",
+		"who cut the scarf",
+		"where they cut the scarf",
+		"at which hour they cut the scarf",
+		"who cut the finger",
+		"where they cut the finger",
+		"at which hour they cut the finger",
+		"who cut the haunch",
+		"where they cut the haunch",
+		"at which hour they cut the haunch",
+		"who cut the dowel",
+		"where they cut the dowel",
+		"at which hour they cut the dowel",
+		"who cut the tongue",
+		"where they cut the tongue",
+		"at which hour they cut the tongue",
+		"who scratched the quirk",
+		"where they scratched the quirk",
+		"at which hour they scratched the quirk",
+		"who cut the chamfer",
+		"where they cut the chamfer",
+		"at which hour they cut the chamfer",
+		"who cut the scotia",
+		"where they cut the scotia",
+		"at which hour they cut the scotia",
+		"who cut the trochilus",
+		"where they cut the trochilus",
+		"at which hour they cut the trochilus",
+		"who cut the talon",
+		"where they cut the talon",
+		"at which hour they cut the talon",
+		"who cut the bellcast",
+		"where they cut the bellcast",
+		"at which hour they cut the bellcast",
+		"who cut the metope",
+		"where they cut the metope",
+		"at which hour they cut the metope",
+		"who cut the triglyph",
+		"where they cut the triglyph",
+		"at which hour they cut the triglyph",
+		"who cut the regula",
+		"where they cut the regula",
+		"at which hour they cut the regula",
+		"who cut the bowtell",
+		"where they cut the bowtell",
+		"at which hour they cut the bowtell",
+		"who cut the cable",
+		"where they cut the cable",
+		"at which hour they cut the cable",
+		"who cut the chevron",
+		"where they cut the chevron",
+		"at which hour they cut the chevron",
+		"who cut the volute",
+		"where they cut the volute",
+		"at which hour they cut the volute",
+		"who cut the helix",
+		"where they cut the helix",
+		"at which hour they cut the helix",
+		"who cut the guilloche",
+		"where they cut the guilloche",
+		"at which hour they cut the guilloche",
+		"who cut the fret",
+		"where they cut the fret",
+		"at which hour they cut the fret",
+		"who cut the meander",
+		"where they cut the meander",
+		"at which hour they cut the meander",
+		"who cut the interlace",
+		"where they cut the interlace",
+		"at which hour they cut the interlace",
+		"who cut the diaper",
+		"where they cut the diaper",
+		"at which hour they cut the diaper",
+		"who cut the knotwork",
+		"where they cut the knotwork",
+		"at which hour they cut the knotwork",
+		"who cut the strapwork",
+		"where they cut the strapwork",
+		"at which hour they cut the strapwork",
+		"who cut the basketwork",
+		"where they cut the basketwork",
+		"at which hour they cut the basketwork",
+		"who cut the pelta",
+		"where they cut the pelta",
+		"at which hour they cut the pelta",
+		"who cut the rinceau",
+		"where they cut the rinceau",
+		"at which hour they cut the rinceau",
+		"who cut the palmette",
+		"where they cut the palmette",
+		"at which hour they cut the palmette",
+		"who cut the patera",
+		"where they cut the patera",
+		"at which hour they cut the patera",
+		"who cut the rosette",
+		"where they cut the rosette",
+		"at which hour they cut the rosette",
+		"who cut the roundel",
+		"where they cut the roundel",
+		"at which hour they cut the roundel",
+		"who cut the boss",
+		"where they cut the boss",
+		"at which hour they cut the boss",
+		"who cut the medallion",
+		"where they cut the medallion",
+		"at which hour they cut the medallion",
+		"who cut the cartouche",
+		"where they cut the cartouche",
+		"at which hour they cut the cartouche",
+		"who cut the quatrefoil",
+		"where they cut the quatrefoil",
+		"at which hour they cut the quatrefoil",
+		"who cut the cinquefoil",
+		"where they cut the cinquefoil",
+		"at which hour they cut the cinquefoil",
+		"who cut the sexfoil",
+		"where they cut the sexfoil",
+		"at which hour they cut the sexfoil",
+		"who cut the heptfoil",
+		"where they cut the heptfoil",
+		"at which hour they cut the heptfoil",
+		"who cut the octofoil",
+		"where they cut the octofoil",
+		"at which hour they cut the octofoil",
+		"who cut the multifoil",
+		"where they cut the multifoil",
+		"at which hour they cut the multifoil",
+		"who cut the polyfoil",
+		"where they cut the polyfoil",
+		"at which hour they cut the polyfoil",
+		"who cut the nonfoil",
+		"where they cut the nonfoil",
+		"at which hour they cut the nonfoil",
+		"who cut the unifoil",
+		"where they cut the unifoil",
+		"at which hour they cut the unifoil",
+		"who cut the foilwork",
+		"where they cut the foilwork",
+		"at which hour they cut the foilwork",
+		"who cut the foilage",
+		"where they cut the foilage",
+		"at which hour they cut the foilage",
+		"who cut the mouchette",
+		"where they cut the mouchette",
+		"at which hour they cut the mouchette",
+		"who cut the soufflet",
+		"where they cut the soufflet",
+		"at which hour they cut the soufflet",
+		"who cut the dagger",
+		"where they cut the dagger",
+		"at which hour they cut the dagger",
+		"who cut the vesica",
+		"where they cut the vesica",
+		"at which hour they cut the vesica",
+		"who cut the ogive",
+		"where they cut the ogive",
+		"at which hour they cut the ogive",
+		"who cut the mandorla",
+		"where they cut the mandorla",
+		"at which hour they cut the mandorla",
+		"who cut the oculus",
+		"where they cut the oculus",
+		"at which hour they cut the oculus",
+		"who cut the lancet",
+		"where they cut the lancet",
+		"at which hour they cut the lancet",
+		"who cut the rosewindow",
+		"where they cut the rosewindow",
+		"at which hour they cut the rosewindow",
+		"who cut the ballflower",
+		"where they cut the ballflower",
+		"at which hour they cut the ballflower",
+		"who cut the nailhead",
+		"where they cut the nailhead",
+		"at which hour they cut the nailhead",
+		"who cut the pellet",
+		"where they cut the pellet",
+		"at which hour they cut the pellet",
+		"who cut the zigzag",
+		"where they cut the zigzag",
+		"at which hour they cut the zigzag",
+		"who cut the star",
+		"where they cut the star",
+		"at which hour they cut the star",
+		"who cut the saltire",
+		"where they cut the saltire",
+		"at which hour they cut the saltire",
+		"who cut the fleuron",
+		"where they cut the fleuron",
+		"at which hour they cut the fleuron",
+		"who cut the crocket",
+		"where they cut the crocket",
+		"at which hour they cut the crocket",
+		"who cut the finial",
+		"where they cut the finial",
+		"at which hour they cut the finial",
+		"who cut the gargoyle",
+		"where they cut the gargoyle",
+		"at which hour they cut the gargoyle",
+		"who cut the grotesque",
+		"where they cut the grotesque",
+		"at which hour they cut the grotesque",
+		"who cut the telamon",
+		"where they cut the telamon",
+		"at which hour they cut the telamon",
+		"who cut the bucranium",
+		"where they cut the bucranium",
+		"at which hour they cut the bucranium",
+		"who cut the aegicrane",
+		"where they cut the aegicrane",
+		"at which hour they cut the aegicrane",
+		"who cut the putto",
+		"where they cut the putto",
+		"at which hour they cut the putto",
+		"who cut the atlantes",
+		"where they cut the atlantes",
+		"at which hour they cut the atlantes",
+		"who cut the caryatid",
+		"where they cut the caryatid",
+		"at which hour they cut the caryatid",
+		"who cut the herm",
+		"where they cut the herm",
+		"at which hour they cut the herm",
+		"who cut the atlas",
+		"where they cut the atlas",
+		"at which hour they cut the atlas",
+		"who cut the canephora",
+		"where they cut the canephora",
+		"at which hour they cut the canephora",
+		"who cut the atlantid",
+		"where they cut the atlantid",
+		"at which hour they cut the atlantid",
+		"who cut the stylite",
+		"where they cut the stylite",
+		"at which hour they cut the stylite",
+		"who cut the acroterium",
+		"where they cut the acroterium",
+		"at which hour they cut the acroterium",
+		"who cut the xoanon",
+		"where they cut the xoanon",
+		"at which hour they cut the xoanon",
+		"who cut the colossus",
+		"where they cut the colossus",
+		"at which hour they cut the colossus",
+		"who cut the stele",
+		"where they cut the stele",
+		"at which hour they cut the stele",
+		"who cut the cippus",
+		"where they cut the cippus",
+		"at which hour they cut the cippus",
+		"who cut the sphinx",
+		"where they cut the sphinx",
+		"at which hour they cut the sphinx",
+		"who cut the agalma",
+		"where they cut the agalma",
+		"at which hour they cut the agalma",
+		"who cut the eidolon",
+		"where they cut the eidolon",
+		"at which hour they cut the eidolon",
+		"who cut the simulacrum",
+		"where they cut the simulacrum",
+		"at which hour they cut the simulacrum",
+		"who cut the naiskos",
+		"where they cut the naiskos",
+		"at which hour they cut the naiskos",
+		"who cut the bretas",
+		"where they cut the bretas",
+		"at which hour they cut the bretas",
+		"who cut the acrolith",
+		"where they cut the acrolith",
+		"at which hour they cut the acrolith",
+		"who cut the sphyrelaton",
+		"where they cut the sphyrelaton",
+		"at which hour they cut the sphyrelaton",
+		"who cut the kolossos",
+		"where they cut the kolossos",
+		"at which hour they cut the kolossos",
+		"who cut the sanis",
+		"where they cut the sanis",
+		"at which hour they cut the sanis",
+		"who cut the hedos",
+		"where they cut the hedos",
+		"at which hour they cut the hedos",
+		"who cut the eikon",
+		"where they cut the eikon",
+		"at which hour they cut the eikon",
+		"who cut the cultus",
+		"where they cut the cultus",
+		"at which hour they cut the cultus",
+		"who cut the fetish",
+		"where they cut the fetish",
+		"at which hour they cut the fetish",
+		"who cut the totem",
+		"where they cut the totem",
+		"at which hour they cut the totem",
+		"who cut the signum",
+		"where they cut the signum",
+		"at which hour they cut the signum",
+		"who cut the imago",
+		"where they cut the imago",
+		"at which hour they cut the imago",
+		"who cut the effigies",
+		"where they cut the effigies",
+		"at which hour they cut the effigies",
+		"who cut the statua",
+		"where they cut the statua",
+		"at which hour they cut the statua",
+		"who cut the figura",
+		"where they cut the figura",
+		"at which hour they cut the figura",
+		"who cut the idolum",
+		"where they cut the idolum",
+		"at which hour they cut the idolum",
+		"who cut the numen",
+		"where they cut the numen",
+		"at which hour they cut the numen",
+		"who cut the hieron",
+		"where they cut the hieron",
+		"at which hour they cut the hieron",
+		"who cut the bomos",
+		"where they cut the bomos",
+		"at which hour they cut the bomos",
+		"who cut the naos",
+		"where they cut the naos",
+		"at which hour they cut the naos",
+		"who cut the larva",
+		"where they cut the larva",
+		"at which hour they cut the larva",
+		"who cut the simulacra",
+		"where they cut the simulacra",
+		"at which hour they cut the simulacra",
+		"who cut the typus",
+		"where they cut the typus",
+		"at which hour they cut the typus",
+		"who cut the species",
+		"where they cut the species",
+		"at which hour they cut the species",
+		"who cut the xoana",
+		"where they cut the xoana",
+		"at which hour they cut the xoana",
+		"who cut the korai",
+		"where they cut the korai",
+		"at which hour they cut the korai",
+		"who cut the baetylus",
+		"where they cut the baetylus",
+		"at which hour they cut the baetylus",
+		"who cut the massebah",
+		"where they cut the massebah",
+		"at which hour they cut the massebah",
+		"who cut the menhir",
+		"where they cut the menhir",
+		"at which hour they cut the menhir",
+		"who cut the dolmen",
+		"where they cut the dolmen",
+		"at which hour they cut the dolmen",
+		"who cut the cromlech",
+		"where they cut the cromlech",
+		"at which hour they cut the cromlech",
+		"who cut the tumulus",
+		"where they cut the tumulus",
+		"at which hour they cut the tumulus",
+		"who cut the barrow",
+		"where they cut the barrow",
+		"at which hour they cut the barrow",
+		"who cut the stela",
+		"where they cut the stela",
+		"at which hour they cut the stela",
+	]
+
+	var cases := [
+		{"theory": {"who": "", "place": "cenotaph", "hour": "793"}, "present": ["who cut the heroon"], "absent": ["where they cut the heroon", "at which hour they cut the heroon"]},
+		{"theory": {"who": "Egred", "place": "", "hour": "793"}, "present": ["where they cut the heroon"], "absent": ["who cut the heroon", "at which hour they cut the heroon"]},
+		{"theory": {"who": "Egred", "place": "cenotaph", "hour": ""}, "present": ["at which hour they cut the heroon"], "absent": ["who cut the heroon", "where they cut the heroon"]},
+		{"theory": {"who": "", "place": "", "hour": ""}, "present": ["who cut the heroon", "where they cut the heroon", "at which hour they cut the heroon"], "absent": []},
+		{"theory": {}, "present": ["who cut the heroon", "where they cut the heroon", "at which hour they cut the heroon"], "absent": []},
+		{"theory": {"who": "Egwine", "place": "", "hour": "795"}, "present": ["where they cut the heroon"], "absent": ["who cut the heroon", "at which hour they cut the heroon"]},
+	]
+	for case_row in cases:
+		var result: Dictionary = Verdict.submit(case_row["theory"], Heroon)
+		var message := str(result["message"])
+		_expect(result["status"] == "incomplete", "heroon incomplete status was %s (%s)" % [result["status"], message])
+		_expect(result["status"] != "rejected", "heroon incomplete was called rejected")
+		_expect(message.to_lower().find("wrong") == -1, "heroon incomplete message says wrong: %s" % message)
+		_expect(message.to_lower().find("conflict") == -1, "heroon incomplete message talks about a conflict: %s" % message)
+		_expect(_cited_ids(message).is_empty(), "heroon incomplete message cites exhibits: %s" % message)
+		for phrase in case_row["present"]:
+			_expect(message.find(phrase) >= 0, "heroon missing slot not named (%s) in: %s" % [phrase, message])
+		for phrase in case_row["absent"]:
+			_expect(message.find(phrase) == -1, "heroon named a filled slot (%s) in: %s" % [phrase, message])
+		for phrase in other_slots:
+			_expect(message.find(phrase) == -1, "heroon incomplete used another file's slot (%s) in: %s" % [phrase, message])
+	print("heroon incomplete submissions refused with the missing slot")
 func _test_basketwork_file_shape() -> void:
 	_expect(Basketwork.EXHIBITS.size() == 9, "basketwork exhibit count is %d" % Basketwork.EXHIBITS.size())
 	_expect(Basketwork.PEOPLE.size() == 3, "basketwork cast should be three people")
@@ -228466,7 +229374,1864 @@ func _test_solutions_differ() -> void:
 	_expect(not Stela.HOURS.has("784"), "stela hours must not take 784")
 	_expect(not Stela.HOURS.has("785"), "stela hours must not take 785")
 	_expect(not Stela.HOURS.has("205"), "stela hours must not take 205")
-	_expect(titles == ["The spare key", "The rehearsal score", "The gilt stamp", "The ferry bell", "The weather slate", "The loom shuttle", "The hive smoker", "The glass pontil", "The press proof", "The assay cup", "The kiln chalk", "The tide ledger", "The night bell", "The salt mark", "The wick trim", "The glass anneal", "The orchard graft", "The dye vat", "The tar kettle", "The cork press", "The net loft", "The cask hoop", "The linen fold", "The dovetail", "The mortise", "The rebate", "The housing", "The tenon", "The bridle", "The dado", "The spline", "The mitre", "The lap", "The scarf", "The finger", "The haunch", "The dowel", "The tongue", "The quirk", "The chamfer", "The scotia", "The cyma", "The cavetto", "The reed", "The annulet", "The hood", "The listel", "The abacus", "The girdle", "The reglet", "The gutta", "The mutule", "The modillion", "The taenia", "The apophyge", "The trochilus", "The talon", "The bellcast", "The metope", "The triglyph", "The regula", "The bowtell", "The cable", "The chevron", "The volute", "The helix", "The guilloche", "The fret", "The meander", "The interlace", "The diaper", "The knotwork", "The strapwork", "The basketwork", "The pelta", "The rinceau", "The palmette", "The patera", "The rosette", "The roundel", "The boss", "The medallion", "The cartouche", "The quatrefoil", "The cinquefoil", "The sexfoil", "The heptfoil", "The octofoil", "The multifoil", "The polyfoil", "The nonfoil", "The unifoil", "The foilwork", "The foilage", "The mouchette", "The soufflet", "The dagger", "The vesica", "The ogive", "The mandorla", "The oculus", "The lancet", "The rosewindow", "The ballflower", "The nailhead", "The pellet", "The zigzag", "The star", "The saltire", "The fleuron", "The crocket", "The finial", "The gargoyle", "The grotesque", "The telamon", "The bucranium", "The aegicrane", "The putto", "The atlantes", "The caryatid", "The herm", "The atlas", "The canephora", "The atlantid", "The stylite", "The acroterium", "The xoanon", "The colossus", "The stele", "The cippus", "The sphinx", "The agalma", "The eidolon", "The simulacrum", "The naiskos", "The bretas", "The acrolith", "The sphyrelaton", "The kolossos", "The sanis", "The hedos", "The eikon", "The cultus", "The fetish", "The totem", "The signum", "The imago", "The effigies", "The statua", "The figura", "The idolum", "The numen", "The hieron", "The bomos", "The naos", "The larva", "The simulacra", "The typus", "The species", "The xoana", "The korai", "The baetylus", "The massebah", "The menhir", "The dolmen", "The cromlech", "The tumulus", "The barrow", "The stela"], "case list is %s" % str(titles))
+	_expect(HEROON_TRUE["who"] == "Egred", "heroon taker")
+	_expect(HEROON_TRUE["place"] == "cenotaph", "heroon room")
+	_expect(HEROON_TRUE["hour"] == "793", "heroon hour")
+	for forbidden in ["Egferth", "Egfrid", "Egfrith", "Egbryht", "Egelbert", "Egelwin", "Osred", "Oswulf", "Egbin", "Saewulf", "Ealdwulf", "Ealdfrith", "Sigeberht", "Saebert", "Saeward", "Ceolnoth", "Aethelheard", "Aethelhard", "Wulfred", "Beorhtwulf", "Beorhtsige", "Sigered", "Wigheard", "Wigmund", "Wulfled", "Sigeferth", "Ealdgyth", "Aethelgifu", "Aelfthryth", "Aelfled", "Eadsige", "Leofgifu", "Wulfgifu", "Wiglaf", "Beornwulf", "Burgred", "Coenwulf", "Cynewulf", "Ecgberht", "Wulfhere", "Aethelbald", "Aethelberht", "Egbert", "Offa", "Peada", "Godgifu", "Cnut", "Sweyn", "Aelfgifu", "Aelfhun", "Aelfheah", "Aethelweard", "Aethelwine", "Aethelwulf", "Aethelnoth", "Aethelric", "Fulcher", "Aelfstan", "Aelfweard", "Aelfwine", "Unspac", "Aelfgar", "Aelfnoth", "Stanhard", "Tihel", "Turchetill", "Iudhael", "Judicael", "Malger", "Gerbert", "Girald", "Gunfrid", "Baudri", "Frodo", "Gerald", "Winemar", "Ansfrid", "Ansger", "Rainard", "Sigar", "Theodoric", "Gundulf", "Ingulf", "Lanfranc", "Gerold", "Giffard", "Goisfrid", "Ansgot", "Baldric", "Frawin", "Quentin", "Reynold", "Vincent", "Ingram", "Laurence", "Oliver", "David", "Francis", "Godfrey", "Erinald", "Adam", "Arnold", "Oddo", "Guanel", "Helto", "Ponce", "Walo", "Eudo", "Guibert", "Gunter", "Jordan", "Wihomarc", "Wybert", "Yvon", "Roul", "Wido", "Wiger", "Ranulph", "Roland", "Rolf", "Reinald", "Rabel", "Ralf", "Wimund", "Ailward", "Ailwin", "Thorkell", "Ulric", "Wimarc", "Helgot", "Odard", "Radulf", "Fawkes", "Gamel", "Harding", "Waldin", "Anketil", "Ascelin", "Walchelin", "Harduin", "Humfrey", "Manasser", "Milo", "Rotrou", "Hasculf", "Hervey", "Lancelin", "Amauri", "Ernis", "Rainer", "Serlo", "Wace", "Yves", "Jocelyn", "Lucas", "Payn", "Wymond", "Anschetil", "Engelram", "Joscelin", "Pagan", "Saer", "Silvester", "Warin", "Aubrey", "Waleran", "Brian", "Drew", "Amaury", "Ernald", "Rainald", "Swein", "Bondi", "Alberic", "Durand", "Eustace", "Herbert", "Nigel", "Warner", "Fulbert", "Vitalis", "Aiulf", "Hacon", "Ansculf", "Herluin", "Turold", "Maino", "Toli", "Tovi", "Erneis", "Girold", "Juhel", "Arnulf", "Berenger", "Conan", "Ordgar", "Osferth", "Toki", "Hamo", "Ailred", "Ceolwulf", "Hamelin", "Samson", "Picot", "Ansketil", "Drogo", "Fulk", "Herfast", "Thorold", "Wigod", "Sigeric", "Wulfwig", "Aelfsige", "Gerard", "Hubert", "Oswin", "Thurstan", "Lefric", "Bernard", "Wulfric", "Godric", "Aethelstan", "Alfric", "Osbern", "Turstin", "Uhtred", "Bertram", "Maurice", "Edgar", "Harold", "Morcar", "Wilfrid", "Oswald", "Edwin", "Waltheof", "Gospatric", "Dunstan", "Theobald", "Jocelin", "Reginald", "Muriel", "Scholastica", "Susanna", "Felicia", "Griselda", "Hodierna", "Basilia", "Dionisia", "Johanna", "Elizabeth", "Isolde", "Helewise", "Gillian", "Katherine", "Clarice", "Emelina", "Richenda", "Juliana", "Benedicta", "Hildegard", "Avelina", "Melisende", "Christiana", "Petronilla", "Sybil", "Sibyl", "Idonea", "Piers", "Lettice", "Millicent", "Gervase", "Rohese", "Miles", "Baldwin", "Hawise", "Ranulf", "Humphrey", "Margery", "Osmund", "Nicholas", "Constance", "Peter", "Ralph", "Helen", "Martin", "Beatrice", "Roger", "Gilbert", "Edmund", "Alice", "Cecily", "John", "Joan", "Cecilia", "Margaret", "Philip", "Thomas", "Robert", "Isabel", "Geoffrey", "William", "Adelaide", "Louis", "Henry", "Eleanor", "Richard", "Alfred", "Matilda", "Stephen", "Godwin", "Emma", "Edward", "Aethelred", "Beorhtric", "Raedwald", "Aethelflaed", "Byrhtnoth", "Oswiu", "Aelfwig", "Cynesige", "Wulfthryth", "Siward", "Gytha", "Ealdred", "Hereward", "Godiva", "Leofric", "Osric", "Wulfrun", "Aethelthryth", "Aelfric", "Leofwine", "Eadgyth", "Cuthbert", "Wulfstan", "Frideswide", "Selwyn", "Osbert", "Mildred", "Colin", "Lars", "Ines", "Linnea", "Rune", "Sigrid", "Elsie", "Stig", "Maud", "Hilda", "Astrid", "Einar", "Marta", "Freya", "Signe", "Ingrid", "Tove", "Remy", "Iris", "Otto", "Leif", "Agnes", "Simon", "Felix", "Una", "Hart", "Pearl", "Giles", "Nora", "Ellis", "Hugo", "Nina", "Walter", "Clive", "Edith", "Maude", "Greta", "Nolan", "Celia", "Seth", "Ida", "Vera", "Ruth", "Amos", "Lena", "Willa", "Nils", "Cora", "Merrick", "Enid", "Petra", "Ross", "Pia", "Jude", "Shay", "Dell", "Glen", "Faye", "Kerr", "Brynn", "Lisle", "Mab", "Rhys", "Clem", "Gale", "Boyd", "Hob", "Nairn", "Cole", "Nye", "Yew", "Pry", "Orrin", "Venn", "Haim", "Senn", "Voss", "Cade", "Kern", "Phel", "Tarn", "Quill", "Wend", "Sile", "Jute", "Harl", "Neve", "Luth", "Ewan", "Maren", "Hollin", "Tansy", "Solt", "Quern", "Arlo", "Keel", "Weske", "Doss", "Yarrow", "Peck", "Vetch", "Odell", "Brigg", "Maeve", "Jory", "Perrin", "Hester", "Gwyn", "Idris", "Brea", "Ansel", "Colm", "Rho", "Lumen", "Kit", "Sera", "Pim", "Joss", "Clinden", "Ness", "Edda", "Tess", "Ivo", "Wynn", "Quin", "Mara", "Sable", "Holt", "Lin", "Opal"]:
+		_expect(HEROON_TRUE["who"] != forbidden, "heroon accepted %s" % forbidden)
+	for forbidden_place in ["sepulchre", "escarp", "shikomizue", "catacomb", "berm", "jo", "hypogeum", "glacis", "bo", "columbarium", "talus", "shuriken", "charnel", "hoarding", "kyoketsu", "ossuary", "lowside", "surujin", "cathedra", "lychnoscope", "manriki", "martyrium", "arrowloop", "kusarifundo", "prostas", "battlement", "chigiriki", "pastas", "rampart", "jumonji", "megaron", "alure", "corsesque", "adyton", "loophole", "poleaxe", "opisthodomos", "balistraria", "pollaxe", "lararium", "machicolation", "daneaxe", "vestibulum", "stringcourse", "verutum", "compluvium", "extrados", "framea", "camera", "intrados", "kusarigama", "baptistery", "splay", "rawcon", "skeuophylakion", "reveal", "spetum", "parecclesion", "crenel", "roncone", "katholikon", "merlon", "kontos", "trapeza", "embrasure", "sarissa", "templon", "fenestella", "hasta", "synthronon", "hagioscope", "pilum", "pastophoria", "squint", "scythe", "prothesis", "eaves", "couse", "diaconicon", "verge", "ahlspiess", "maenianum", "barge", "korseke", "coenaculum", "ridge", "sparth", "cenaculum", "sacring", "bardiche", "cenatio", "sanctusbell", "plancon", "diaeta", "matroneum", "goedendag", "gynaeceum", "pediment", "gisarme", "andron", "epistyle", "jedburgh", "oecus", "akroterion", "lochaber", "impluvium", "antefix", "jeddart", "peristylium", "acroterion", "partizan", "xystus", "aetoma", "corseque", "spital", "crowstep", "ranseur", "hospitium", "rhenish", "trident", "latrine", "baldacchino", "spontoon", "bower", "dome", "partisan", "dovecote", "lookout", "halberd", "palaestra", "gazebo", "guisarme", "olearium", "mirador", "fauchard", "unctorium", "exedra", "vouge", "laconicum", "rotunda", "glaive", "sudatorium", "monopteros", "falx", "apodyterium", "tempietto", "shillelagh", "praefurnium", "aedicula", "tetsubo", "pentice", "bellcote", "tekko", "consistory", "tourelle", "nunchaku", "dortoir", "tabernacle", "tanbo", "novices", "aedicule", "hanbo", "calefactorium", "tholos", "kuwa", "dayroom", "lantern", "jutte", "auditory", "louvre", "tonfa", "collatio", "steeple", "sai", "nightstair", "dormer", "katana", "daystair", "gablet", "uchigatana", "reclusory", "lucarne", "kanabo", "portico", "canopy", "bisento", "vestiary", "dossal", "nata", "guesten", "minaret", "nodachi", "fratry", "campanile", "tachi", "hostry", "belvedere", "wakizashi", "checker", "bartizan", "tanto", "farmery", "turret", "kiguchi", "muniment", "cupola", "chona", "parlor", "fleche", "shiage", "dormitory", "aumbry", "nakashi", "warming", "confessio", "tsuki", "atrium", "ciborium", "kigoroshi", "caldarium", "anchorage", "atari", "infirmary", "westwork", "masakari", "almonry", "belfry", "uchigane", "frater", "spire", "keshi", "necessarium", "tester", "kozuchi", "privy", "pyx", "sashigane", "stable", "retable", "sumitsubo", "byre", "lavabo", "kiri", "mews", "misericord", "sori", "armoury", "carrel", "tataki", "linhay", "baldachin", "mukomachi", "granary", "piscina", "kogatana", "laundry", "tympanum", "shakuri", "napery", "stoup", "sakuri", "saucery", "shrine", "kamanza", "spicery", "sanctuary", "kushihiki", "ewery", "reliquary", "mentori", "garderobe", "parclose", "sokomaru", "wardrobe", "garth", "yariganna", "chandlery", "feretory", "genno", "parlour", "chapter", "kanna", "stillroom", "sacristy", "nomi", "dairy", "sacrarium", "kuginuki", "buttery", "parvis", "yokobiki", "larder", "chancel", "anakagi", "scullery", "rood", "uba", "closet", "lectern", "mawashi", "solar", "tribune", "hikitori", "attic", "loggia", "kugihiki", "garret", "oriel", "anahiki", "crypt", "chantry", "maebiki", "slype", "aumbrey", "azebiki", "reredos", "credence", "nokogiri", "pulpitum", "sedilia", "kataba", "chevet", "locutory", "ryoba", "dorter", "galilee", "dozuki", "retrochoir", "refectory", "lozenge", "clerestory", "presbytery", "tinttool", "triforium", "calefactory", "elliptic", "undercroft", "scriptorium", "onglette", "ambulatory", "oratory", "burin", "chapel", "quire", "graver", "cloister", "vestry", "slick", "narthex", "aisle", "broach", "transept", "porch", "reamer", "apse", "perch", "fid", "nave", "settle", "bodkin", "bole", "trestle", "fillister", "socle", "holdfast", "hatchet", "plinth", "trammel", "template", "sycamore", "compass", "trying", "beech", "burnisher", "drawshave", "ogee", "nosing", "rounder", "dentil", "bullnose", "twibil", "bolection", "inshave", "froe", "hollow", "riffler", "scorp", "block", "file", "travisher", "scratch", "snib", "veiner", "knife", "punch", "scribe", "bit", "auger", "brace", "jointer", "smoother", "fore", "pad", "badger", "jack", "drawknife", "spokeshave", "firmer", "plough", "float", "gimlet", "router", "scraper", "adze", "gouge", "rasp", "bevel", "saw", "square", "bead", "plane", "gauge", "mallet", "chisel", "last", "awl", "vise", "stile", "apron", "press", "loft", "bench", "shop", "yard", "cellar", "shed", "rail", "kettle", "walk", "vat", "line", "nursery", "row", "gate", "lehr", "marver", "pot", "gallery", "stair", "pan", "cistern", "rake_bay"]:
+		_expect(HEROON_TRUE["place"] != forbidden_place, "heroon accepted the %s" % forbidden_place)
+	_expect(HEROON_TRUE["place"] != "punch", "heroon accepted the punch")
+	_expect(HEROON_TRUE["place"] != "scribe", "heroon accepted the scribe")
+	_expect(HEROON_TRUE["place"] != "snib", "heroon accepted the snib")
+	_expect(HEROON_TRUE["place"] != "veiner", "heroon accepted the veiner")
+	_expect(HEROON_TRUE["place"] != "file", "heroon accepted the file")
+	_expect(HEROON_TRUE["place"] != "travisher", "heroon accepted the travisher")
+	_expect(HEROON_TRUE["place"] != "block", "heroon accepted the block")
+	_expect(HEROON_TRUE["place"] != "riffler", "heroon accepted the riffler")
+	_expect(HEROON_TRUE["place"] != "scorp", "heroon accepted the scorp")
+	_expect(HEROON_TRUE["place"] != "hollow", "heroon accepted the hollow")
+	_expect(HEROON_TRUE["place"] != "triforium", "heroon accepted the bellcast room")
+	_expect(HEROON_TRUE["place"] != "calefactory", "heroon accepted the bellcast viewpoint")
+	_expect(HEROON_TRUE["place"] != "elliptic", "heroon accepted the bellcast tool")
+	_expect(HEROON_TRUE["place"] != "clerestory", "heroon accepted the metope room")
+	_expect(HEROON_TRUE["place"] != "presbytery", "heroon accepted the metope viewpoint")
+	_expect(HEROON_TRUE["place"] != "tinttool", "heroon accepted the metope tool")
+	_expect(HEROON_TRUE["place"] != "retrochoir", "heroon accepted the triglyph room")
+	_expect(HEROON_TRUE["place"] != "refectory", "heroon accepted the triglyph viewpoint")
+	_expect(HEROON_TRUE["place"] != "lozenge", "heroon accepted the triglyph tool")
+	_expect(HEROON_TRUE["place"] != "dorter", "heroon accepted the regula room")
+	_expect(HEROON_TRUE["place"] != "galilee", "heroon accepted the regula viewpoint")
+	_expect(HEROON_TRUE["place"] != "dozuki", "heroon accepted the regula tool")
+	_expect(HEROON_TRUE["place"] != "chevet", "heroon accepted the bowtell room")
+	_expect(HEROON_TRUE["place"] != "locutory", "heroon accepted the bowtell viewpoint")
+	_expect(HEROON_TRUE["place"] != "ryoba", "heroon accepted the bowtell tool")
+	_expect(HEROON_TRUE["place"] != "pulpitum", "heroon accepted the cable room")
+	_expect(HEROON_TRUE["place"] != "sedilia", "heroon accepted the cable viewpoint")
+	_expect(HEROON_TRUE["place"] != "kataba", "heroon accepted the cable tool")
+	_expect(HEROON_TRUE["place"] != "reredos", "heroon accepted the chevron room")
+	_expect(HEROON_TRUE["place"] != "credence", "heroon accepted the chevron viewpoint")
+	_expect(HEROON_TRUE["place"] != "nokogiri", "heroon accepted the chevron tool")
+	_expect(HEROON_TRUE["place"] != "slype", "heroon accepted the volute room")
+	_expect(HEROON_TRUE["place"] != "aumbrey", "heroon accepted the volute viewpoint")
+	_expect(HEROON_TRUE["place"] != "azebiki", "heroon accepted the volute tool")
+	_expect(HEROON_TRUE["place"] != "crypt", "heroon accepted the helix room")
+	_expect(HEROON_TRUE["place"] != "chantry", "heroon accepted the helix viewpoint")
+	_expect(HEROON_TRUE["place"] != "maebiki", "heroon accepted the helix tool")
+	_expect(HEROON_TRUE["place"] != "garret", "heroon accepted the guilloche room")
+	_expect(HEROON_TRUE["place"] != "oriel", "heroon accepted the guilloche viewpoint")
+	_expect(HEROON_TRUE["place"] != "anahiki", "heroon accepted the guilloche tool")
+	_expect(HEROON_TRUE["place"] != "attic", "heroon accepted the fret room")
+	_expect(HEROON_TRUE["place"] != "loggia", "heroon accepted the fret viewpoint")
+	_expect(HEROON_TRUE["place"] != "kugihiki", "heroon accepted the fret tool")
+	_expect(HEROON_TRUE["place"] != "solar", "heroon accepted the meander room")
+	_expect(HEROON_TRUE["place"] != "tribune", "heroon accepted the meander viewpoint")
+	_expect(HEROON_TRUE["place"] != "hikitori", "heroon accepted the meander tool")
+	_expect(HEROON_TRUE["place"] != "closet", "heroon accepted the interlace room")
+	_expect(HEROON_TRUE["place"] != "lectern", "heroon accepted the interlace viewpoint")
+	_expect(HEROON_TRUE["place"] != "mawashi", "heroon accepted the interlace tool")
+	_expect(HEROON_TRUE["place"] != "scullery", "heroon accepted the diaper room")
+	_expect(HEROON_TRUE["place"] != "rood", "heroon accepted the diaper viewpoint")
+	_expect(HEROON_TRUE["place"] != "uba", "heroon accepted the diaper tool")
+	_expect(HEROON_TRUE["place"] != "larder", "heroon accepted the knotwork room")
+	_expect(HEROON_TRUE["place"] != "chancel", "heroon accepted the knotwork viewpoint")
+	_expect(HEROON_TRUE["place"] != "anakagi", "heroon accepted the knotwork tool")
+	_expect(HEROON_TRUE["place"] != "buttery", "heroon accepted the strapwork room")
+	_expect(HEROON_TRUE["place"] != "parvis", "heroon accepted the strapwork viewpoint")
+	_expect(HEROON_TRUE["place"] != "yokobiki", "heroon accepted the strapwork tool")
+	_expect(HEROON_TRUE["place"] != "dairy", "heroon accepted the basketwork room")
+	_expect(HEROON_TRUE["place"] != "sacrarium", "heroon accepted the basketwork viewpoint")
+	_expect(HEROON_TRUE["place"] != "kuginuki", "heroon accepted the basketwork tool")
+	_expect(HEROON_TRUE["place"] != "stillroom", "heroon accepted the pelta room")
+	_expect(HEROON_TRUE["place"] != "sacristy", "heroon accepted the pelta viewpoint")
+	_expect(HEROON_TRUE["place"] != "nomi", "heroon accepted the pelta tool")
+	_expect(HEROON_TRUE["place"] != "parlour", "heroon accepted the rinceau room")
+	_expect(HEROON_TRUE["place"] != "chapter", "heroon accepted the rinceau viewpoint")
+	_expect(HEROON_TRUE["place"] != "kanna", "heroon accepted the rinceau tool")
+	_expect(HEROON_TRUE["place"] != "chandlery", "heroon accepted the palmette room")
+	_expect(HEROON_TRUE["place"] != "feretory", "heroon accepted the palmette viewpoint")
+	_expect(HEROON_TRUE["place"] != "genno", "heroon accepted the palmette tool")
+	_expect(HEROON_TRUE["place"] != "wardrobe", "heroon accepted the patera room")
+	_expect(HEROON_TRUE["place"] != "garth", "heroon accepted the patera viewpoint")
+	_expect(HEROON_TRUE["place"] != "yariganna", "heroon accepted the patera tool")
+	_expect(HEROON_TRUE["place"] != "garderobe", "heroon accepted the rosette room")
+	_expect(HEROON_TRUE["place"] != "parclose", "heroon accepted the rosette viewpoint")
+	_expect(HEROON_TRUE["place"] != "sokomaru", "heroon accepted the rosette tool")
+	_expect(HEROON_TRUE["place"] != "ewery", "heroon accepted the roundel room")
+	_expect(HEROON_TRUE["place"] != "reliquary", "heroon accepted the roundel viewpoint")
+	_expect(HEROON_TRUE["place"] != "mentori", "heroon accepted the roundel tool")
+	_expect(HEROON_TRUE["place"] != "spicery", "heroon accepted the boss room")
+	_expect(HEROON_TRUE["place"] != "sanctuary", "heroon accepted the boss viewpoint")
+	_expect(HEROON_TRUE["place"] != "kushihiki", "heroon accepted the boss tool")
+	_expect(HEROON_TRUE["place"] != "saucery", "heroon accepted the medallion room")
+	_expect(HEROON_TRUE["place"] != "shrine", "heroon accepted the medallion viewpoint")
+	_expect(HEROON_TRUE["place"] != "kamanza", "heroon accepted the medallion tool")
+	_expect(HEROON_TRUE["place"] != "napery", "heroon accepted the cartouche room")
+	_expect(HEROON_TRUE["place"] != "stoup", "heroon accepted the cartouche viewpoint")
+	_expect(HEROON_TRUE["place"] != "sakuri", "heroon accepted the cartouche tool")
+	_expect(HEROON_TRUE["place"] != "laundry", "heroon accepted the quatrefoil room")
+	_expect(HEROON_TRUE["place"] != "tympanum", "heroon accepted the quatrefoil viewpoint")
+	_expect(HEROON_TRUE["place"] != "shakuri", "heroon accepted the quatrefoil tool")
+	_expect(HEROON_TRUE["place"] != "granary", "heroon accepted the cinquefoil room")
+	_expect(HEROON_TRUE["place"] != "piscina", "heroon accepted the cinquefoil viewpoint")
+	_expect(HEROON_TRUE["place"] != "kogatana", "heroon accepted the cinquefoil tool")
+	_expect(HEROON_TRUE["place"] != "linhay", "heroon accepted the sexfoil room")
+	_expect(HEROON_TRUE["place"] != "baldachin", "heroon accepted the sexfoil viewpoint")
+	_expect(HEROON_TRUE["place"] != "mukomachi", "heroon accepted the sexfoil tool")
+	_expect(HEROON_TRUE["place"] != "armoury", "heroon accepted the heptfoil room")
+	_expect(HEROON_TRUE["place"] != "carrel", "heroon accepted the heptfoil viewpoint")
+	_expect(HEROON_TRUE["place"] != "tataki", "heroon accepted the heptfoil tool")
+	_expect(HEROON_TRUE["place"] != "mews", "heroon accepted the octofoil room")
+	_expect(HEROON_TRUE["place"] != "misericord", "heroon accepted the octofoil viewpoint")
+	_expect(HEROON_TRUE["place"] != "sori", "heroon accepted the octofoil tool")
+	_expect(HEROON_TRUE["place"] != "byre", "heroon accepted the multifoil room")
+	_expect(HEROON_TRUE["place"] != "lavabo", "heroon accepted the multifoil viewpoint")
+	_expect(HEROON_TRUE["place"] != "kiri", "heroon accepted the multifoil tool")
+	_expect(HEROON_TRUE["place"] != "stable", "heroon accepted the polyfoil room")
+	_expect(HEROON_TRUE["place"] != "retable", "heroon accepted the polyfoil viewpoint")
+	_expect(HEROON_TRUE["place"] != "sumitsubo", "heroon accepted the polyfoil tool")
+	_expect(HEROON_TRUE["place"] != "privy", "heroon accepted the nonfoil room")
+	_expect(HEROON_TRUE["place"] != "pyx", "heroon accepted the nonfoil viewpoint")
+	_expect(HEROON_TRUE["place"] != "sashigane", "heroon accepted the nonfoil tool")
+	_expect(HEROON_TRUE["place"] != "necessarium", "heroon accepted the unifoil room")
+	_expect(HEROON_TRUE["place"] != "tester", "heroon accepted the unifoil viewpoint")
+	_expect(HEROON_TRUE["place"] != "kozuchi", "heroon accepted the unifoil tool")
+	_expect(HEROON_TRUE["place"] != "frater", "heroon accepted the foilwork room")
+	_expect(HEROON_TRUE["place"] != "spire", "heroon accepted the foilwork viewpoint")
+	_expect(HEROON_TRUE["place"] != "keshi", "heroon accepted the foilwork tool")
+	_expect(HEROON_TRUE["place"] != "almonry", "heroon accepted the foilage room")
+	_expect(HEROON_TRUE["place"] != "belfry", "heroon accepted the foilage viewpoint")
+	_expect(HEROON_TRUE["place"] != "uchigane", "heroon accepted the foilage tool")
+	_expect(HEROON_TRUE["place"] != "infirmary", "heroon accepted the mouchette room")
+	_expect(HEROON_TRUE["place"] != "westwork", "heroon accepted the mouchette viewpoint")
+	_expect(HEROON_TRUE["place"] != "masakari", "heroon accepted the mouchette tool")
+	_expect(HEROON_TRUE["place"] != "caldarium", "heroon accepted the soufflet room")
+	_expect(HEROON_TRUE["place"] != "anchorage", "heroon accepted the soufflet viewpoint")
+	_expect(HEROON_TRUE["place"] != "atari", "heroon accepted the soufflet tool")
+	_expect(HEROON_TRUE["place"] != "atrium", "heroon accepted the dagger room")
+	_expect(HEROON_TRUE["place"] != "ciborium", "heroon accepted the dagger viewpoint")
+	_expect(HEROON_TRUE["place"] != "kigoroshi", "heroon accepted the dagger tool")
+	_expect(HEROON_TRUE["place"] != "warming", "heroon accepted the vesica room")
+	_expect(HEROON_TRUE["place"] != "confessio", "heroon accepted the vesica viewpoint")
+	_expect(HEROON_TRUE["place"] != "tsuki", "heroon accepted the vesica tool")
+	_expect(HEROON_TRUE["place"] != "dormitory", "heroon accepted the ogive room")
+	_expect(HEROON_TRUE["place"] != "aumbry", "heroon accepted the ogive viewpoint")
+	_expect(HEROON_TRUE["place"] != "nakashi", "heroon accepted the ogive tool")
+	_expect(HEROON_TRUE["place"] != "parlor", "heroon accepted the mandorla room")
+	_expect(HEROON_TRUE["place"] != "fleche", "heroon accepted the mandorla viewpoint")
+	_expect(HEROON_TRUE["place"] != "shiage", "heroon accepted the mandorla tool")
+	_expect(HEROON_TRUE["place"] != "muniment", "heroon accepted the oculus room")
+	_expect(HEROON_TRUE["place"] != "cupola", "heroon accepted the oculus viewpoint")
+	_expect(HEROON_TRUE["place"] != "chona", "heroon accepted the oculus tool")
+	_expect(HEROON_TRUE["place"] != "farmery", "heroon accepted the lancet room")
+	_expect(HEROON_TRUE["place"] != "turret", "heroon accepted the lancet viewpoint")
+	_expect(HEROON_TRUE["place"] != "kiguchi", "heroon accepted the lancet tool")
+	_expect(HEROON_TRUE["place"] != "checker", "heroon accepted the rosewindow room")
+	_expect(HEROON_TRUE["place"] != "bartizan", "heroon accepted the rosewindow viewpoint")
+	_expect(HEROON_TRUE["place"] != "tanto", "heroon accepted the rosewindow tool")
+	_expect(HEROON_TRUE["place"] != "hostry", "heroon accepted the ballflower room")
+	_expect(HEROON_TRUE["place"] != "belvedere", "heroon accepted the ballflower viewpoint")
+	_expect(HEROON_TRUE["place"] != "wakizashi", "heroon accepted the ballflower tool")
+	_expect(HEROON_TRUE["place"] != "fratry", "heroon accepted the nailhead room")
+	_expect(HEROON_TRUE["place"] != "campanile", "heroon accepted the nailhead viewpoint")
+	_expect(HEROON_TRUE["place"] != "tachi", "heroon accepted the nailhead tool")
+	_expect(HEROON_TRUE["place"] != "guesten", "heroon accepted the pellet room")
+	_expect(HEROON_TRUE["place"] != "minaret", "heroon accepted the pellet viewpoint")
+	_expect(HEROON_TRUE["place"] != "nodachi", "heroon accepted the pellet tool")
+	_expect(HEROON_TRUE["place"] != "vestiary", "heroon accepted the zigzag room")
+	_expect(HEROON_TRUE["place"] != "dossal", "heroon accepted the zigzag viewpoint")
+	_expect(HEROON_TRUE["place"] != "nata", "heroon accepted the zigzag tool")
+	_expect(HEROON_TRUE["place"] != "portico", "heroon accepted the star room")
+	_expect(HEROON_TRUE["place"] != "canopy", "heroon accepted the star viewpoint")
+	_expect(HEROON_TRUE["place"] != "bisento", "heroon accepted the star tool")
+	_expect(HEROON_TRUE["place"] != "reclusory", "heroon accepted the saltire room")
+	_expect(HEROON_TRUE["place"] != "lucarne", "heroon accepted the saltire viewpoint")
+	_expect(HEROON_TRUE["place"] != "kanabo", "heroon accepted the saltire tool")
+	_expect(HEROON_TRUE["place"] != "daystair", "heroon accepted the fleuron room")
+	_expect(HEROON_TRUE["place"] != "gablet", "heroon accepted the fleuron viewpoint")
+	_expect(HEROON_TRUE["place"] != "uchigatana", "heroon accepted the fleuron tool")
+	_expect(HEROON_TRUE["place"] != "nightstair", "heroon accepted the crocket room")
+	_expect(HEROON_TRUE["place"] != "dormer", "heroon accepted the crocket viewpoint")
+	_expect(HEROON_TRUE["place"] != "katana", "heroon accepted the crocket tool")
+	_expect(HEROON_TRUE["place"] != "collatio", "heroon accepted the finial room")
+	_expect(HEROON_TRUE["place"] != "steeple", "heroon accepted the finial viewpoint")
+	_expect(HEROON_TRUE["place"] != "sai", "heroon accepted the finial tool")
+	_expect(HEROON_TRUE["place"] != "auditory", "heroon accepted the gargoyle room")
+	_expect(HEROON_TRUE["place"] != "louvre", "heroon accepted the gargoyle viewpoint")
+	_expect(HEROON_TRUE["place"] != "tonfa", "heroon accepted the gargoyle tool")
+	_expect(HEROON_TRUE["place"] != "dayroom", "heroon accepted the grotesque room")
+	_expect(HEROON_TRUE["place"] != "lantern", "heroon accepted the grotesque viewpoint")
+	_expect(HEROON_TRUE["place"] != "jutte", "heroon accepted the grotesque tool")
+	_expect(HEROON_TRUE["place"] != "calefactorium", "heroon accepted the telamon room")
+	_expect(HEROON_TRUE["place"] != "tholos", "heroon accepted the telamon viewpoint")
+	_expect(HEROON_TRUE["place"] != "kuwa", "heroon accepted the telamon tool")
+	_expect(HEROON_TRUE["place"] != "novices", "heroon accepted the bucranium room")
+	_expect(HEROON_TRUE["place"] != "aedicule", "heroon accepted the bucranium viewpoint")
+	_expect(HEROON_TRUE["place"] != "hanbo", "heroon accepted the bucranium tool")
+	_expect(HEROON_TRUE["place"] != "dortoir", "heroon accepted the aegicrane room")
+	_expect(HEROON_TRUE["place"] != "tabernacle", "heroon accepted the aegicrane viewpoint")
+	_expect(HEROON_TRUE["place"] != "tanbo", "heroon accepted the aegicrane tool")
+	_expect(HEROON_TRUE["place"] != "consistory", "heroon accepted the putto room")
+	_expect(HEROON_TRUE["place"] != "tourelle", "heroon accepted the putto viewpoint")
+	_expect(HEROON_TRUE["place"] != "nunchaku", "heroon accepted the putto tool")
+	_expect(HEROON_TRUE["place"] != "pentice", "heroon accepted the atlantes room")
+	_expect(HEROON_TRUE["place"] != "bellcote", "heroon accepted the atlantes viewpoint")
+	_expect(HEROON_TRUE["place"] != "tekko", "heroon accepted the atlantes tool")
+	_expect(HEROON_TRUE["place"] != "praefurnium", "heroon accepted the caryatid room")
+	_expect(HEROON_TRUE["place"] != "aedicula", "heroon accepted the caryatid viewpoint")
+	_expect(HEROON_TRUE["place"] != "tetsubo", "heroon accepted the caryatid tool")
+	_expect(HEROON_TRUE["place"] != "apodyterium", "heroon accepted the herm room")
+	_expect(HEROON_TRUE["place"] != "tempietto", "heroon accepted the herm viewpoint")
+	_expect(HEROON_TRUE["place"] != "shillelagh", "heroon accepted the herm tool")
+	_expect(HEROON_TRUE["place"] != "sudatorium", "heroon accepted the atlas room")
+	_expect(HEROON_TRUE["place"] != "monopteros", "heroon accepted the atlas viewpoint")
+	_expect(HEROON_TRUE["place"] != "falx", "heroon accepted the atlas tool")
+	_expect(HEROON_TRUE["place"] != "laconicum", "heroon accepted the canephora room")
+	_expect(HEROON_TRUE["place"] != "rotunda", "heroon accepted the canephora viewpoint")
+	_expect(HEROON_TRUE["place"] != "glaive", "heroon accepted the canephora tool")
+	_expect(HEROON_TRUE["place"] != "unctorium", "heroon accepted the atlantid room")
+	_expect(HEROON_TRUE["place"] != "exedra", "heroon accepted the atlantid viewpoint")
+	_expect(HEROON_TRUE["place"] != "vouge", "heroon accepted the atlantid tool")
+	_expect(HEROON_TRUE["place"] != "olearium", "heroon accepted the stylite room")
+	_expect(HEROON_TRUE["place"] != "mirador", "heroon accepted the stylite viewpoint")
+	_expect(HEROON_TRUE["place"] != "fauchard", "heroon accepted the stylite tool")
+	_expect(HEROON_TRUE["place"] != "palaestra", "heroon accepted the acroterium room")
+	_expect(HEROON_TRUE["place"] != "gazebo", "heroon accepted the acroterium viewpoint")
+	_expect(HEROON_TRUE["place"] != "guisarme", "heroon accepted the acroterium tool")
+	_expect(HEROON_TRUE["place"] != "dovecote", "heroon accepted the xoanon room")
+	_expect(HEROON_TRUE["place"] != "lookout", "heroon accepted the xoanon viewpoint")
+	_expect(HEROON_TRUE["place"] != "halberd", "heroon accepted the xoanon tool")
+	_expect(HEROON_TRUE["place"] != "bower", "heroon accepted the colossus room")
+	_expect(HEROON_TRUE["place"] != "dome", "heroon accepted the colossus viewpoint")
+	_expect(HEROON_TRUE["place"] != "partisan", "heroon accepted the colossus tool")
+	_expect(HEROON_TRUE["place"] != "latrine", "heroon accepted the stele room")
+	_expect(HEROON_TRUE["place"] != "baldacchino", "heroon accepted the stele viewpoint")
+	_expect(HEROON_TRUE["place"] != "spontoon", "heroon accepted the stele tool")
+	_expect(HEROON_TRUE["place"] != "hospitium", "heroon accepted the cippus room")
+	_expect(HEROON_TRUE["place"] != "rhenish", "heroon accepted the cippus viewpoint")
+	_expect(HEROON_TRUE["place"] != "trident", "heroon accepted the cippus tool")
+	_expect(HEROON_TRUE["place"] != "spital", "heroon accepted the sphinx room")
+	_expect(HEROON_TRUE["place"] != "crowstep", "heroon accepted the sphinx viewpoint")
+	_expect(HEROON_TRUE["place"] != "ranseur", "heroon accepted the sphinx tool")
+	_expect(HEROON_TRUE["place"] != "xystus", "heroon accepted the agalma room")
+	_expect(HEROON_TRUE["place"] != "aetoma", "heroon accepted the agalma viewpoint")
+	_expect(HEROON_TRUE["place"] != "corseque", "heroon accepted the agalma tool")
+	_expect(HEROON_TRUE["place"] != "peristylium", "heroon accepted the eidolon room")
+	_expect(HEROON_TRUE["place"] != "acroterion", "heroon accepted the eidolon viewpoint")
+	_expect(HEROON_TRUE["place"] != "partizan", "heroon accepted the eidolon tool")
+	_expect(HEROON_TRUE["place"] != "impluvium", "heroon accepted the simulacrum room")
+	_expect(HEROON_TRUE["place"] != "antefix", "heroon accepted the simulacrum viewpoint")
+	_expect(HEROON_TRUE["place"] != "jeddart", "heroon accepted the simulacrum tool")
+	_expect(HEROON_TRUE["place"] != "oecus", "heroon accepted the naiskos room")
+	_expect(HEROON_TRUE["place"] != "akroterion", "heroon accepted the naiskos viewpoint")
+	_expect(HEROON_TRUE["place"] != "lochaber", "heroon accepted the naiskos tool")
+	_expect(HEROON_TRUE["place"] != "andron", "heroon accepted the bretas room")
+	_expect(HEROON_TRUE["place"] != "epistyle", "heroon accepted the bretas viewpoint")
+	_expect(HEROON_TRUE["place"] != "jedburgh", "heroon accepted the bretas tool")
+	_expect(HEROON_TRUE["place"] != "gynaeceum", "heroon accepted the acrolith room")
+	_expect(HEROON_TRUE["place"] != "pediment", "heroon accepted the acrolith viewpoint")
+	_expect(HEROON_TRUE["place"] != "gisarme", "heroon accepted the acrolith tool")
+	_expect(HEROON_TRUE["place"] != "diaeta", "heroon accepted the sphyrelaton room")
+	_expect(HEROON_TRUE["place"] != "matroneum", "heroon accepted the sphyrelaton viewpoint")
+	_expect(HEROON_TRUE["place"] != "goedendag", "heroon accepted the sphyrelaton tool")
+	_expect(HEROON_TRUE["place"] != "cenatio", "heroon accepted the kolossos room")
+	_expect(HEROON_TRUE["place"] != "sanctusbell", "heroon accepted the kolossos viewpoint")
+	_expect(HEROON_TRUE["place"] != "plancon", "heroon accepted the kolossos tool")
+	_expect(HEROON_TRUE["place"] != "cenaculum", "heroon accepted the sanis room")
+	_expect(HEROON_TRUE["place"] != "sacring", "heroon accepted the sanis viewpoint")
+	_expect(HEROON_TRUE["place"] != "bardiche", "heroon accepted the sanis tool")
+	_expect(HEROON_TRUE["place"] != "coenaculum", "heroon accepted the hedos room")
+	_expect(HEROON_TRUE["place"] != "ridge", "heroon accepted the hedos viewpoint")
+	_expect(HEROON_TRUE["place"] != "sparth", "heroon accepted the hedos tool")
+	_expect(HEROON_TRUE["place"] != "maenianum", "heroon accepted the eikon room")
+	_expect(HEROON_TRUE["place"] != "barge", "heroon accepted the eikon viewpoint")
+	_expect(HEROON_TRUE["place"] != "korseke", "heroon accepted the eikon tool")
+	_expect(HEROON_TRUE["place"] != "diaconicon", "heroon accepted the cultus room")
+	_expect(HEROON_TRUE["place"] != "verge", "heroon accepted the cultus viewpoint")
+	_expect(HEROON_TRUE["place"] != "ahlspiess", "heroon accepted the cultus tool")
+	_expect(HEROON_TRUE["place"] != "prothesis", "heroon accepted the fetish room")
+	_expect(HEROON_TRUE["place"] != "eaves", "heroon accepted the fetish viewpoint")
+	_expect(HEROON_TRUE["place"] != "couse", "heroon accepted the fetish tool")
+	_expect(HEROON_TRUE["place"] != "pastophoria", "heroon accepted the totem room")
+	_expect(HEROON_TRUE["place"] != "squint", "heroon accepted the totem viewpoint")
+	_expect(HEROON_TRUE["place"] != "scythe", "heroon accepted the totem tool")
+	_expect(HEROON_TRUE["place"] != "synthronon", "heroon accepted the signum room")
+	_expect(HEROON_TRUE["place"] != "hagioscope", "heroon accepted the signum viewpoint")
+	_expect(HEROON_TRUE["place"] != "pilum", "heroon accepted the signum tool")
+	_expect(HEROON_TRUE["place"] != "templon", "heroon accepted the imago room")
+	_expect(HEROON_TRUE["place"] != "fenestella", "heroon accepted the imago viewpoint")
+	_expect(HEROON_TRUE["place"] != "hasta", "heroon accepted the imago tool")
+	_expect(HEROON_TRUE["place"] != "trapeza", "heroon accepted the effigies room")
+	_expect(HEROON_TRUE["place"] != "embrasure", "heroon accepted the effigies viewpoint")
+	_expect(HEROON_TRUE["place"] != "sarissa", "heroon accepted the effigies tool")
+	_expect(HEROON_TRUE["place"] != "katholikon", "heroon accepted the statua room")
+	_expect(HEROON_TRUE["place"] != "merlon", "heroon accepted the statua viewpoint")
+	_expect(HEROON_TRUE["place"] != "kontos", "heroon accepted the statua tool")
+	_expect(HEROON_TRUE["place"] != "parecclesion", "heroon accepted the figura room")
+	_expect(HEROON_TRUE["place"] != "crenel", "heroon accepted the figura viewpoint")
+	_expect(HEROON_TRUE["place"] != "roncone", "heroon accepted the figura tool")
+	_expect(HEROON_TRUE["place"] != "skeuophylakion", "heroon accepted the idolum room")
+	_expect(HEROON_TRUE["place"] != "reveal", "heroon accepted the idolum viewpoint")
+	_expect(HEROON_TRUE["place"] != "spetum", "heroon accepted the idolum tool")
+	_expect(HEROON_TRUE["place"] != "baptistery", "heroon accepted the numen room")
+	_expect(HEROON_TRUE["place"] != "splay", "heroon accepted the numen viewpoint")
+	_expect(HEROON_TRUE["place"] != "rawcon", "heroon accepted the numen tool")
+	_expect(HEROON_TRUE["place"] != "camera", "heroon accepted the hieron room")
+	_expect(HEROON_TRUE["place"] != "intrados", "heroon accepted the hieron viewpoint")
+	_expect(HEROON_TRUE["place"] != "kusarigama", "heroon accepted the hieron tool")
+	_expect(HEROON_TRUE["place"] != "compluvium", "heroon accepted the bomos room")
+	_expect(HEROON_TRUE["place"] != "extrados", "heroon accepted the bomos viewpoint")
+	_expect(HEROON_TRUE["place"] != "framea", "heroon accepted the bomos tool")
+	_expect(HEROON_TRUE["place"] != "vestibulum", "heroon accepted the naos room")
+	_expect(HEROON_TRUE["place"] != "stringcourse", "heroon accepted the naos viewpoint")
+	_expect(HEROON_TRUE["place"] != "verutum", "heroon accepted the naos tool")
+	_expect(HEROON_TRUE["place"] != "lararium", "heroon accepted the larva room")
+	_expect(HEROON_TRUE["place"] != "machicolation", "heroon accepted the larva viewpoint")
+	_expect(HEROON_TRUE["place"] != "daneaxe", "heroon accepted the larva tool")
+	_expect(HEROON_TRUE["place"] != "opisthodomos", "heroon accepted the simulacra room")
+	_expect(HEROON_TRUE["place"] != "balistraria", "heroon accepted the simulacra viewpoint")
+	_expect(HEROON_TRUE["place"] != "pollaxe", "heroon accepted the simulacra tool")
+	_expect(HEROON_TRUE["place"] != "adyton", "heroon accepted the typus room")
+	_expect(HEROON_TRUE["place"] != "loophole", "heroon accepted the typus viewpoint")
+	_expect(HEROON_TRUE["place"] != "poleaxe", "heroon accepted the typus tool")
+	_expect(HEROON_TRUE["place"] != "megaron", "heroon accepted the species room")
+	_expect(HEROON_TRUE["place"] != "alure", "heroon accepted the species viewpoint")
+	_expect(HEROON_TRUE["place"] != "corsesque", "heroon accepted the species tool")
+	_expect(HEROON_TRUE["place"] != "pastas", "heroon accepted the xoana room")
+	_expect(HEROON_TRUE["place"] != "rampart", "heroon accepted the xoana viewpoint")
+	_expect(HEROON_TRUE["place"] != "jumonji", "heroon accepted the xoana tool")
+	_expect(HEROON_TRUE["place"] != "prostas", "heroon accepted the korai room")
+	_expect(HEROON_TRUE["place"] != "battlement", "heroon accepted the korai viewpoint")
+	_expect(HEROON_TRUE["place"] != "chigiriki", "heroon accepted the korai tool")
+	_expect(HEROON_TRUE["place"] != "martyrium", "heroon accepted the baetylus room")
+	_expect(HEROON_TRUE["place"] != "arrowloop", "heroon accepted the baetylus viewpoint")
+	_expect(HEROON_TRUE["place"] != "kusarifundo", "heroon accepted the baetylus tool")
+	_expect(HEROON_TRUE["place"] != "cathedra", "heroon accepted the massebah room")
+	_expect(HEROON_TRUE["place"] != "lychnoscope", "heroon accepted the massebah viewpoint")
+	_expect(HEROON_TRUE["place"] != "manriki", "heroon accepted the massebah tool")
+	_expect(HEROON_TRUE["place"] != "ossuary", "heroon accepted the menhir room")
+	_expect(HEROON_TRUE["place"] != "lowside", "heroon accepted the menhir viewpoint")
+	_expect(HEROON_TRUE["place"] != "surujin", "heroon accepted the menhir tool")
+	_expect(HEROON_TRUE["place"] != "charnel", "heroon accepted the dolmen room")
+	_expect(HEROON_TRUE["place"] != "hoarding", "heroon accepted the dolmen viewpoint")
+	_expect(HEROON_TRUE["place"] != "kyoketsu", "heroon accepted the dolmen tool")
+	_expect(HEROON_TRUE["place"] != "bastion", "heroon accepted the bastion")
+	_expect(HEROON_TRUE["place"] != "bokken", "heroon accepted the bokken")
+	_expect(HEROON_TRUE["place"] != "undercroft", "heroon accepted the talon room")
+	_expect(HEROON_TRUE["place"] != "scriptorium", "heroon accepted the talon viewpoint")
+	_expect(HEROON_TRUE["place"] != "onglette", "heroon accepted the talon tool")
+	_expect(HEROON_TRUE["place"] != "ambulatory", "heroon accepted the trochilus room")
+	_expect(HEROON_TRUE["place"] != "oratory", "heroon accepted the trochilus viewpoint")
+	_expect(HEROON_TRUE["place"] != "burin", "heroon accepted the trochilus tool")
+	_expect(HEROON_TRUE["place"] != "chapel", "heroon accepted the apophyge room")
+	_expect(HEROON_TRUE["place"] != "quire", "heroon accepted the apophyge viewpoint")
+	_expect(HEROON_TRUE["place"] != "graver", "heroon accepted the apophyge tool")
+	_expect(HEROON_TRUE["place"] != "cloister", "heroon accepted the cloister")
+	_expect(HEROON_TRUE["place"] != "vestry", "heroon accepted the vestry")
+	_expect(HEROON_TRUE["place"] != "slick", "heroon accepted the slick")
+	_expect(HEROON_TRUE["place"] != "narthex", "heroon accepted the narthex")
+	_expect(HEROON_TRUE["place"] != "aisle", "heroon accepted the aisle")
+	_expect(HEROON_TRUE["place"] != "broach", "heroon accepted the broach")
+	_expect(HEROON_TRUE["place"] != "transept", "heroon accepted the transept")
+	_expect(HEROON_TRUE["place"] != "porch", "heroon accepted the porch")
+	_expect(HEROON_TRUE["place"] != "reamer", "heroon accepted the reamer")
+	_expect(HEROON_TRUE["place"] != "apse", "heroon accepted the apse")
+	_expect(HEROON_TRUE["place"] != "perch", "heroon accepted the perch")
+	_expect(HEROON_TRUE["place"] != "fid", "heroon accepted the fid")
+	_expect(HEROON_TRUE["place"] != "nave", "heroon accepted the nave")
+	_expect(HEROON_TRUE["place"] != "settle", "heroon accepted the settle")
+	_expect(HEROON_TRUE["place"] != "bodkin", "heroon accepted the bodkin")
+	_expect(HEROON_TRUE["place"] != "bole", "heroon accepted the bole")
+	_expect(HEROON_TRUE["place"] != "trestle", "heroon accepted the trestle")
+	_expect(HEROON_TRUE["place"] != "fillister", "heroon accepted the fillister")
+	_expect(HEROON_TRUE["place"] != "socle", "heroon accepted the socle")
+	_expect(HEROON_TRUE["place"] != "holdfast", "heroon accepted the holdfast")
+	_expect(HEROON_TRUE["place"] != "hatchet", "heroon accepted the hatchet")
+	_expect(HEROON_TRUE["place"] != "plinth", "heroon accepted the plinth")
+	_expect(HEROON_TRUE["place"] != "trammel", "heroon accepted the trammel")
+	_expect(HEROON_TRUE["place"] != "template", "heroon accepted the template")
+	_expect(HEROON_TRUE["place"] != "sycamore", "heroon accepted the sycamore")
+	_expect(HEROON_TRUE["place"] != "compass", "heroon accepted the compass")
+	_expect(HEROON_TRUE["place"] != "trying", "heroon accepted the trying")
+	_expect(HEROON_TRUE["place"] != "beech", "heroon accepted the beech")
+	_expect(HEROON_TRUE["place"] != "burnisher", "heroon accepted the burnisher")
+	_expect(HEROON_TRUE["place"] != "drawshave", "heroon accepted the drawshave")
+	_expect(HEROON_TRUE["place"] != "ogee", "heroon accepted the ogee")
+	_expect(HEROON_TRUE["place"] != "nosing", "heroon accepted the nosing")
+	_expect(HEROON_TRUE["place"] != "rounder", "heroon accepted the rounder")
+	_expect(HEROON_TRUE["place"] != "dentil", "heroon accepted the dentil")
+	_expect(HEROON_TRUE["place"] != "bullnose", "heroon accepted the bullnose")
+	_expect(HEROON_TRUE["place"] != "twibil", "heroon accepted the twibil")
+	_expect(HEROON_TRUE["place"] != "bolection", "heroon accepted the bolection")
+	_expect(HEROON_TRUE["place"] != "inshave", "heroon accepted the inshave")
+	_expect(HEROON_TRUE["place"] != "froe", "heroon accepted the froe")
+	_expect(HEROON_TRUE["hour"] != "111", "heroon accepted 111")
+	_expect(HEROON_TRUE["hour"] != "112", "heroon accepted 112")
+	_expect(HEROON_TRUE["hour"] != "114", "heroon accepted 114")
+	_expect(HEROON_TRUE["hour"] != "115", "heroon accepted 115")
+	_expect(HEROON_TRUE["hour"] != "106", "heroon accepted 106")
+	_expect(HEROON_TRUE["hour"] != "107", "heroon accepted 107")
+	_expect(HEROON_TRUE["hour"] != "108", "heroon accepted 108")
+	_expect(HEROON_TRUE["hour"] != "109", "heroon accepted 109")
+	_expect(HEROON_TRUE["hour"] != "110", "heroon accepted 110")
+	_expect(HEROON_TRUE["hour"] != "101", "heroon accepted 101")
+	_expect(HEROON_TRUE["hour"] != "102", "heroon accepted 102")
+	_expect(HEROON_TRUE["hour"] != "103", "heroon accepted 103")
+	_expect(HEROON_TRUE["hour"] != "104", "heroon accepted 104")
+	_expect(HEROON_TRUE["hour"] != "105", "heroon accepted 105")
+	_expect(HEROON_TRUE["hour"] != "96", "heroon accepted 96")
+	_expect(HEROON_TRUE["hour"] != "97", "heroon accepted 97")
+	_expect(HEROON_TRUE["hour"] != "98", "heroon accepted 98")
+	_expect(HEROON_TRUE["hour"] != "99", "heroon accepted 99")
+	_expect(HEROON_TRUE["hour"] != "100", "heroon accepted 100")
+	_expect(HEROON_TRUE["hour"] != "91", "heroon accepted 91")
+	_expect(HEROON_TRUE["hour"] != "92", "heroon accepted 92")
+	_expect(HEROON_TRUE["hour"] != "93", "heroon accepted 93")
+	_expect(HEROON_TRUE["hour"] != "94", "heroon accepted 94")
+	_expect(HEROON_TRUE["hour"] != "95", "heroon accepted 95")
+	_expect(HEROON_TRUE["hour"] != "88", "heroon accepted 88")
+	_expect(HEROON_TRUE["hour"] != "83", "heroon accepted 83")
+	_expect(HEROON_TRUE["hour"] != "78", "heroon accepted 78")
+	_expect(HEROON_TRUE["hour"] != "73", "heroon accepted 73")
+	_expect(HEROON_TRUE["hour"] != "68", "heroon accepted 68")
+	_expect(HEROON_TRUE["hour"] != "63", "heroon accepted 63")
+	_expect(HEROON_TRUE["hour"] != "8", "heroon accepted 8")
+	_expect(HEROON_TRUE["hour"] != "6", "heroon accepted 6")
+	_expect(HEROON_TRUE["hour"] != "3", "heroon accepted 3")
+	_expect(HEROON_TRUE["hour"] != "16", "heroon accepted 16")
+	_expect(HEROON_TRUE["hour"] != "19", "heroon accepted 19")
+	_expect(HEROON_TRUE["hour"] != "113", "heroon accepted 113")
+	_expect(HEROON_TRUE["hour"] != "121", "heroon accepted 121")
+	_expect(HEROON_TRUE["hour"] != "122", "heroon accepted 122")
+	_expect(HEROON_TRUE["hour"] != "124", "heroon accepted 124")
+	_expect(HEROON_TRUE["hour"] != "125", "heroon accepted 125")
+	_expect(HEROON_TRUE["hour"] != "116", "heroon accepted 116")
+	_expect(HEROON_TRUE["hour"] != "117", "heroon accepted 117")
+	_expect(HEROON_TRUE["hour"] != "118", "heroon accepted 118")
+	_expect(HEROON_TRUE["hour"] != "119", "heroon accepted 119")
+	_expect(HEROON_TRUE["hour"] != "120", "heroon accepted 120")
+	_expect(HEROON_TRUE["hour"] != "123", "heroon accepted 123")
+	_expect(HEROON_TRUE["hour"] != "126", "heroon accepted 126")
+	_expect(HEROON_TRUE["hour"] != "127", "heroon accepted 127")
+	_expect(HEROON_TRUE["hour"] != "129", "heroon accepted 129")
+	_expect(HEROON_TRUE["hour"] != "130", "heroon accepted 130")
+	_expect(HEROON_TRUE["hour"] != "128", "heroon accepted 128")
+	_expect(HEROON_TRUE["hour"] != "131", "heroon accepted 131")
+	_expect(HEROON_TRUE["hour"] != "132", "heroon accepted 132")
+	_expect(HEROON_TRUE["hour"] != "134", "heroon accepted 134")
+	_expect(HEROON_TRUE["hour"] != "135", "heroon accepted 135")
+	_expect(HEROON_TRUE["hour"] != "133", "heroon accepted 133")
+	_expect(HEROON_TRUE["hour"] != "136", "heroon accepted 136")
+	_expect(HEROON_TRUE["hour"] != "137", "heroon accepted 137")
+	_expect(HEROON_TRUE["hour"] != "139", "heroon accepted 139")
+	_expect(HEROON_TRUE["hour"] != "140", "heroon accepted 140")
+	_expect(HEROON_TRUE["hour"] != "138", "heroon accepted 138")
+	_expect(HEROON_TRUE["hour"] != "141", "heroon accepted 141")
+	_expect(HEROON_TRUE["hour"] != "142", "heroon accepted 142")
+	_expect(HEROON_TRUE["hour"] != "144", "heroon accepted 144")
+	_expect(HEROON_TRUE["hour"] != "145", "heroon accepted 145")
+	_expect(HEROON_TRUE["hour"] != "143", "heroon accepted 143")
+	_expect(HEROON_TRUE["hour"] != "146", "heroon accepted 146")
+	_expect(HEROON_TRUE["hour"] != "147", "heroon accepted 147")
+	_expect(HEROON_TRUE["hour"] != "149", "heroon accepted 149")
+	_expect(HEROON_TRUE["hour"] != "150", "heroon accepted 150")
+	_expect(HEROON_TRUE["hour"] != "148", "heroon accepted 148")
+	_expect(HEROON_TRUE["hour"] != "791", "heroon accepted 791")
+	_expect(HEROON_TRUE["hour"] != "792", "heroon accepted 792")
+	_expect(HEROON_TRUE["hour"] != "794", "heroon accepted 794")
+	_expect(HEROON_TRUE["hour"] != "795", "heroon accepted 795")
+	_expect(HEROON_TRUE["hour"] != "781", "heroon accepted 781")
+	_expect(HEROON_TRUE["hour"] != "782", "heroon accepted 782")
+	_expect(HEROON_TRUE["hour"] != "783", "heroon accepted 783")
+	_expect(HEROON_TRUE["hour"] != "784", "heroon accepted 784")
+	_expect(HEROON_TRUE["hour"] != "785", "heroon accepted 785")
+	_expect(HEROON_TRUE["hour"] != "776", "heroon accepted 776")
+	_expect(HEROON_TRUE["hour"] != "777", "heroon accepted 777")
+	_expect(HEROON_TRUE["hour"] != "778", "heroon accepted 778")
+	_expect(HEROON_TRUE["hour"] != "779", "heroon accepted 779")
+	_expect(HEROON_TRUE["hour"] != "780", "heroon accepted 780")
+	_expect(HEROON_TRUE["hour"] != "606", "heroon accepted 606")
+	_expect(HEROON_TRUE["hour"] != "607", "heroon accepted 607")
+	_expect(HEROON_TRUE["hour"] != "608", "heroon accepted the eidolon hour")
+	_expect(HEROON_TRUE["hour"] != "609", "heroon accepted 609")
+	_expect(HEROON_TRUE["hour"] != "610", "heroon accepted 610")
+	_expect(HEROON_TRUE["hour"] != "611", "heroon accepted 611")
+	_expect(HEROON_TRUE["hour"] != "612", "heroon accepted 612")
+	_expect(HEROON_TRUE["hour"] != "613", "heroon accepted the simulacrum hour")
+	_expect(HEROON_TRUE["hour"] != "614", "heroon accepted 614")
+	_expect(HEROON_TRUE["hour"] != "615", "heroon accepted 615")
+	_expect(HEROON_TRUE["hour"] != "616", "heroon accepted 616")
+	_expect(HEROON_TRUE["hour"] != "617", "heroon accepted 617")
+	_expect(HEROON_TRUE["hour"] != "618", "heroon accepted the naiskos hour")
+	_expect(HEROON_TRUE["hour"] != "619", "heroon accepted 619")
+	_expect(HEROON_TRUE["hour"] != "620", "heroon accepted 620")
+	_expect(HEROON_TRUE["hour"] != "621", "heroon accepted 621")
+	_expect(HEROON_TRUE["hour"] != "622", "heroon accepted 622")
+	_expect(HEROON_TRUE["hour"] != "623", "heroon accepted the bretas hour")
+	_expect(HEROON_TRUE["hour"] != "624", "heroon accepted 624")
+	_expect(HEROON_TRUE["hour"] != "625", "heroon accepted 625")
+	_expect(HEROON_TRUE["hour"] != "626", "heroon accepted 626")
+	_expect(HEROON_TRUE["hour"] != "627", "heroon accepted 627")
+	_expect(HEROON_TRUE["hour"] != "628", "heroon accepted the acrolith hour")
+	_expect(HEROON_TRUE["hour"] != "629", "heroon accepted 629")
+	_expect(HEROON_TRUE["hour"] != "630", "heroon accepted 630")
+	_expect(HEROON_TRUE["hour"] != "631", "heroon accepted 631")
+	_expect(HEROON_TRUE["hour"] != "632", "heroon accepted 632")
+	_expect(HEROON_TRUE["hour"] != "633", "heroon accepted the sphyrelaton hour")
+	_expect(HEROON_TRUE["hour"] != "634", "heroon accepted 634")
+	_expect(HEROON_TRUE["hour"] != "635", "heroon accepted 635")
+	_expect(HEROON_TRUE["hour"] != "636", "heroon accepted 636")
+	_expect(HEROON_TRUE["hour"] != "637", "heroon accepted 637")
+	_expect(HEROON_TRUE["hour"] != "638", "heroon accepted the kolossos hour")
+	_expect(HEROON_TRUE["hour"] != "639", "heroon accepted 639")
+	_expect(HEROON_TRUE["hour"] != "640", "heroon accepted 640")
+	_expect(HEROON_TRUE["hour"] != "641", "heroon accepted 641")
+	_expect(HEROON_TRUE["hour"] != "642", "heroon accepted 642")
+	_expect(HEROON_TRUE["hour"] != "643", "heroon accepted the sanis hour")
+	_expect(HEROON_TRUE["hour"] != "644", "heroon accepted 644")
+	_expect(HEROON_TRUE["hour"] != "645", "heroon accepted 645")
+	_expect(HEROON_TRUE["hour"] != "646", "heroon accepted 646")
+	_expect(HEROON_TRUE["hour"] != "647", "heroon accepted 647")
+	_expect(HEROON_TRUE["hour"] != "648", "heroon accepted the hedos hour")
+	_expect(HEROON_TRUE["hour"] != "649", "heroon accepted 649")
+	_expect(HEROON_TRUE["hour"] != "650", "heroon accepted 650")
+	_expect(HEROON_TRUE["hour"] != "651", "heroon accepted 651")
+	_expect(HEROON_TRUE["hour"] != "652", "heroon accepted 652")
+	_expect(HEROON_TRUE["hour"] != "653", "heroon accepted the eikon hour")
+	_expect(HEROON_TRUE["hour"] != "654", "heroon accepted 654")
+	_expect(HEROON_TRUE["hour"] != "655", "heroon accepted 655")
+	_expect(HEROON_TRUE["hour"] != "656", "heroon accepted 656")
+	_expect(HEROON_TRUE["hour"] != "657", "heroon accepted 657")
+	_expect(HEROON_TRUE["hour"] != "658", "heroon accepted the cultus hour")
+	_expect(HEROON_TRUE["hour"] != "659", "heroon accepted 659")
+	_expect(HEROON_TRUE["hour"] != "660", "heroon accepted 660")
+	_expect(HEROON_TRUE["hour"] != "661", "heroon accepted 661")
+	_expect(HEROON_TRUE["hour"] != "662", "heroon accepted 662")
+	_expect(HEROON_TRUE["hour"] != "663", "heroon accepted the fetish hour")
+	_expect(HEROON_TRUE["hour"] != "664", "heroon accepted 664")
+	_expect(HEROON_TRUE["hour"] != "665", "heroon accepted 665")
+	_expect(HEROON_TRUE["hour"] != "666", "heroon accepted 666")
+	_expect(HEROON_TRUE["hour"] != "667", "heroon accepted 667")
+	_expect(HEROON_TRUE["hour"] != "668", "heroon accepted the totem hour")
+	_expect(HEROON_TRUE["hour"] != "669", "heroon accepted 669")
+	_expect(HEROON_TRUE["hour"] != "670", "heroon accepted 670")
+	_expect(HEROON_TRUE["hour"] != "671", "heroon accepted 671")
+	_expect(HEROON_TRUE["hour"] != "672", "heroon accepted 672")
+	_expect(HEROON_TRUE["hour"] != "673", "heroon accepted the signum hour")
+	_expect(HEROON_TRUE["hour"] != "674", "heroon accepted 674")
+	_expect(HEROON_TRUE["hour"] != "675", "heroon accepted 675")
+	_expect(HEROON_TRUE["hour"] != "676", "heroon accepted 676")
+	_expect(HEROON_TRUE["hour"] != "677", "heroon accepted 677")
+	_expect(HEROON_TRUE["hour"] != "678", "heroon accepted the imago hour")
+	_expect(HEROON_TRUE["hour"] != "679", "heroon accepted 679")
+	_expect(HEROON_TRUE["hour"] != "680", "heroon accepted 680")
+	_expect(HEROON_TRUE["hour"] != "681", "heroon accepted 681")
+	_expect(HEROON_TRUE["hour"] != "682", "heroon accepted 682")
+	_expect(HEROON_TRUE["hour"] != "683", "heroon accepted the effigies hour")
+	_expect(HEROON_TRUE["hour"] != "684", "heroon accepted 684")
+	_expect(HEROON_TRUE["hour"] != "685", "heroon accepted 685")
+	_expect(HEROON_TRUE["hour"] != "686", "heroon accepted 686")
+	_expect(HEROON_TRUE["hour"] != "687", "heroon accepted 687")
+	_expect(HEROON_TRUE["hour"] != "688", "heroon accepted the statua hour")
+	_expect(HEROON_TRUE["hour"] != "689", "heroon accepted 689")
+	_expect(HEROON_TRUE["hour"] != "690", "heroon accepted 690")
+	_expect(HEROON_TRUE["hour"] != "691", "heroon accepted 691")
+	_expect(HEROON_TRUE["hour"] != "692", "heroon accepted 692")
+	_expect(HEROON_TRUE["hour"] != "693", "heroon accepted the figura hour")
+	_expect(HEROON_TRUE["hour"] != "694", "heroon accepted 694")
+	_expect(HEROON_TRUE["hour"] != "695", "heroon accepted 695")
+	_expect(HEROON_TRUE["hour"] != "696", "heroon accepted 696")
+	_expect(HEROON_TRUE["hour"] != "697", "heroon accepted 697")
+	_expect(HEROON_TRUE["hour"] != "698", "heroon accepted the idolum hour")
+	_expect(HEROON_TRUE["hour"] != "699", "heroon accepted 699")
+	_expect(HEROON_TRUE["hour"] != "700", "heroon accepted 700")
+	_expect(HEROON_TRUE["hour"] != "701", "heroon accepted 701")
+	_expect(HEROON_TRUE["hour"] != "702", "heroon accepted 702")
+	_expect(HEROON_TRUE["hour"] != "703", "heroon accepted the numen hour")
+	_expect(HEROON_TRUE["hour"] != "704", "heroon accepted 704")
+	_expect(HEROON_TRUE["hour"] != "705", "heroon accepted 705")
+	_expect(HEROON_TRUE["hour"] != "706", "heroon accepted 706")
+	_expect(HEROON_TRUE["hour"] != "707", "heroon accepted 707")
+	_expect(HEROON_TRUE["hour"] != "708", "heroon accepted the hieron hour")
+	_expect(HEROON_TRUE["hour"] != "709", "heroon accepted 709")
+	_expect(HEROON_TRUE["hour"] != "710", "heroon accepted 710")
+	_expect(HEROON_TRUE["hour"] != "711", "heroon accepted 711")
+	_expect(HEROON_TRUE["hour"] != "712", "heroon accepted 712")
+	_expect(HEROON_TRUE["hour"] != "713", "heroon accepted the bomos hour")
+	_expect(HEROON_TRUE["hour"] != "714", "heroon accepted 714")
+	_expect(HEROON_TRUE["hour"] != "715", "heroon accepted 715")
+	_expect(HEROON_TRUE["hour"] != "716", "heroon accepted 716")
+	_expect(HEROON_TRUE["hour"] != "717", "heroon accepted 717")
+	_expect(HEROON_TRUE["hour"] != "718", "heroon accepted the naos hour")
+	_expect(HEROON_TRUE["hour"] != "719", "heroon accepted 719")
+	_expect(HEROON_TRUE["hour"] != "720", "heroon accepted 720")
+	_expect(HEROON_TRUE["hour"] != "721", "heroon accepted 721")
+	_expect(HEROON_TRUE["hour"] != "722", "heroon accepted 722")
+	_expect(HEROON_TRUE["hour"] != "723", "heroon accepted the larva hour")
+	_expect(HEROON_TRUE["hour"] != "724", "heroon accepted 724")
+	_expect(HEROON_TRUE["hour"] != "725", "heroon accepted 725")
+	_expect(HEROON_TRUE["hour"] != "726", "heroon accepted 726")
+	_expect(HEROON_TRUE["hour"] != "727", "heroon accepted 727")
+	_expect(HEROON_TRUE["hour"] != "728", "heroon accepted the simulacra hour")
+	_expect(HEROON_TRUE["hour"] != "729", "heroon accepted 729")
+	_expect(HEROON_TRUE["hour"] != "730", "heroon accepted 730")
+	_expect(HEROON_TRUE["hour"] != "731", "heroon accepted 731")
+	_expect(HEROON_TRUE["hour"] != "732", "heroon accepted 732")
+	_expect(HEROON_TRUE["hour"] != "733", "heroon accepted the typus hour")
+	_expect(HEROON_TRUE["hour"] != "734", "heroon accepted 734")
+	_expect(HEROON_TRUE["hour"] != "735", "heroon accepted 735")
+	_expect(HEROON_TRUE["hour"] != "736", "heroon accepted 736")
+	_expect(HEROON_TRUE["hour"] != "737", "heroon accepted 737")
+	_expect(HEROON_TRUE["hour"] != "738", "heroon accepted the species hour")
+	_expect(HEROON_TRUE["hour"] != "739", "heroon accepted 739")
+	_expect(HEROON_TRUE["hour"] != "740", "heroon accepted 740")
+	_expect(HEROON_TRUE["hour"] != "741", "heroon accepted 741")
+	_expect(HEROON_TRUE["hour"] != "742", "heroon accepted 742")
+	_expect(HEROON_TRUE["hour"] != "743", "heroon accepted the xoana hour")
+	_expect(HEROON_TRUE["hour"] != "744", "heroon accepted 744")
+	_expect(HEROON_TRUE["hour"] != "745", "heroon accepted 745")
+	_expect(HEROON_TRUE["hour"] != "746", "heroon accepted 746")
+	_expect(HEROON_TRUE["hour"] != "747", "heroon accepted 747")
+	_expect(HEROON_TRUE["hour"] != "748", "heroon accepted the korai hour")
+	_expect(HEROON_TRUE["hour"] != "749", "heroon accepted 749")
+	_expect(HEROON_TRUE["hour"] != "750", "heroon accepted 750")
+	_expect(HEROON_TRUE["hour"] != "751", "heroon accepted 751")
+	_expect(HEROON_TRUE["hour"] != "752", "heroon accepted 752")
+	_expect(HEROON_TRUE["hour"] != "753", "heroon accepted the baetylus hour")
+	_expect(HEROON_TRUE["hour"] != "754", "heroon accepted 754")
+	_expect(HEROON_TRUE["hour"] != "755", "heroon accepted 755")
+	_expect(HEROON_TRUE["hour"] != "756", "heroon accepted 756")
+	_expect(HEROON_TRUE["hour"] != "757", "heroon accepted 757")
+	_expect(HEROON_TRUE["hour"] != "758", "heroon accepted the massebah hour")
+	_expect(HEROON_TRUE["hour"] != "759", "heroon accepted 759")
+	_expect(HEROON_TRUE["hour"] != "760", "heroon accepted 760")
+	_expect(HEROON_TRUE["hour"] != "761", "heroon accepted 761")
+	_expect(HEROON_TRUE["hour"] != "762", "heroon accepted 762")
+	_expect(HEROON_TRUE["hour"] != "763", "heroon accepted the menhir hour")
+	_expect(HEROON_TRUE["hour"] != "764", "heroon accepted 764")
+	_expect(HEROON_TRUE["hour"] != "765", "heroon accepted 765")
+	_expect(HEROON_TRUE["hour"] != "766", "heroon accepted 766")
+	_expect(HEROON_TRUE["hour"] != "767", "heroon accepted 767")
+	_expect(HEROON_TRUE["hour"] != "768", "heroon accepted the dolmen hour")
+	_expect(HEROON_TRUE["hour"] != "769", "heroon accepted 769")
+	_expect(HEROON_TRUE["hour"] != "770", "heroon accepted 770")
+	_expect(HEROON_TRUE["hour"] != "601", "heroon accepted 601")
+	_expect(HEROON_TRUE["hour"] != "602", "heroon accepted 602")
+	_expect(HEROON_TRUE["hour"] != "603", "heroon accepted the agalma hour")
+	_expect(HEROON_TRUE["hour"] != "604", "heroon accepted 604")
+	_expect(HEROON_TRUE["hour"] != "605", "heroon accepted 605")
+	_expect(HEROON_TRUE["hour"] != "596", "heroon accepted 596")
+	_expect(HEROON_TRUE["hour"] != "597", "heroon accepted 597")
+	_expect(HEROON_TRUE["hour"] != "598", "heroon accepted the sphinx hour")
+	_expect(HEROON_TRUE["hour"] != "599", "heroon accepted 599")
+	_expect(HEROON_TRUE["hour"] != "600", "heroon accepted 600")
+	_expect(HEROON_TRUE["hour"] != "591", "heroon accepted 591")
+	_expect(HEROON_TRUE["hour"] != "592", "heroon accepted 592")
+	_expect(HEROON_TRUE["hour"] != "593", "heroon accepted the cippus hour")
+	_expect(HEROON_TRUE["hour"] != "594", "heroon accepted 594")
+	_expect(HEROON_TRUE["hour"] != "595", "heroon accepted 595")
+	_expect(HEROON_TRUE["hour"] != "586", "heroon accepted 586")
+	_expect(HEROON_TRUE["hour"] != "587", "heroon accepted 587")
+	_expect(HEROON_TRUE["hour"] != "588", "heroon accepted the stele hour")
+	_expect(HEROON_TRUE["hour"] != "589", "heroon accepted 589")
+	_expect(HEROON_TRUE["hour"] != "590", "heroon accepted 590")
+	_expect(HEROON_TRUE["hour"] != "581", "heroon accepted 581")
+	_expect(HEROON_TRUE["hour"] != "582", "heroon accepted 582")
+	_expect(HEROON_TRUE["hour"] != "583", "heroon accepted the colossus hour")
+	_expect(HEROON_TRUE["hour"] != "584", "heroon accepted 584")
+	_expect(HEROON_TRUE["hour"] != "585", "heroon accepted 585")
+	_expect(HEROON_TRUE["hour"] != "576", "heroon accepted 576")
+	_expect(HEROON_TRUE["hour"] != "577", "heroon accepted 577")
+	_expect(HEROON_TRUE["hour"] != "578", "heroon accepted the xoanon hour")
+	_expect(HEROON_TRUE["hour"] != "579", "heroon accepted 579")
+	_expect(HEROON_TRUE["hour"] != "580", "heroon accepted 580")
+	_expect(HEROON_TRUE["hour"] != "571", "heroon accepted 571")
+	_expect(HEROON_TRUE["hour"] != "572", "heroon accepted 572")
+	_expect(HEROON_TRUE["hour"] != "573", "heroon accepted the acroterium hour")
+	_expect(HEROON_TRUE["hour"] != "574", "heroon accepted 574")
+	_expect(HEROON_TRUE["hour"] != "575", "heroon accepted 575")
+	_expect(HEROON_TRUE["hour"] != "566", "heroon accepted 566")
+	_expect(HEROON_TRUE["hour"] != "567", "heroon accepted 567")
+	_expect(HEROON_TRUE["hour"] != "568", "heroon accepted the stylite hour")
+	_expect(HEROON_TRUE["hour"] != "569", "heroon accepted 569")
+	_expect(HEROON_TRUE["hour"] != "570", "heroon accepted 570")
+	_expect(HEROON_TRUE["hour"] != "561", "heroon accepted 561")
+	_expect(HEROON_TRUE["hour"] != "562", "heroon accepted 562")
+	_expect(HEROON_TRUE["hour"] != "563", "heroon accepted the atlantid hour")
+	_expect(HEROON_TRUE["hour"] != "564", "heroon accepted 564")
+	_expect(HEROON_TRUE["hour"] != "565", "heroon accepted 565")
+	_expect(HEROON_TRUE["hour"] != "556", "heroon accepted 556")
+	_expect(HEROON_TRUE["hour"] != "557", "heroon accepted 557")
+	_expect(HEROON_TRUE["hour"] != "558", "heroon accepted the canephora hour")
+	_expect(HEROON_TRUE["hour"] != "559", "heroon accepted 559")
+	_expect(HEROON_TRUE["hour"] != "560", "heroon accepted 560")
+	_expect(HEROON_TRUE["hour"] != "551", "heroon accepted 551")
+	_expect(HEROON_TRUE["hour"] != "552", "heroon accepted 552")
+	_expect(HEROON_TRUE["hour"] != "553", "heroon accepted the atlas hour")
+	_expect(HEROON_TRUE["hour"] != "554", "heroon accepted 554")
+	_expect(HEROON_TRUE["hour"] != "555", "heroon accepted 555")
+	_expect(HEROON_TRUE["hour"] != "546", "heroon accepted 546")
+	_expect(HEROON_TRUE["hour"] != "547", "heroon accepted 547")
+	_expect(HEROON_TRUE["hour"] != "548", "heroon accepted the herm hour")
+	_expect(HEROON_TRUE["hour"] != "549", "heroon accepted 549")
+	_expect(HEROON_TRUE["hour"] != "550", "heroon accepted 550")
+	_expect(HEROON_TRUE["hour"] != "541", "heroon accepted 541")
+	_expect(HEROON_TRUE["hour"] != "542", "heroon accepted 542")
+	_expect(HEROON_TRUE["hour"] != "543", "heroon accepted the caryatid hour")
+	_expect(HEROON_TRUE["hour"] != "544", "heroon accepted 544")
+	_expect(HEROON_TRUE["hour"] != "545", "heroon accepted 545")
+	_expect(HEROON_TRUE["hour"] != "536", "heroon accepted 536")
+	_expect(HEROON_TRUE["hour"] != "537", "heroon accepted 537")
+	_expect(HEROON_TRUE["hour"] != "538", "heroon accepted the atlantes hour")
+	_expect(HEROON_TRUE["hour"] != "539", "heroon accepted 539")
+	_expect(HEROON_TRUE["hour"] != "540", "heroon accepted 540")
+	_expect(HEROON_TRUE["hour"] != "531", "heroon accepted 531")
+	_expect(HEROON_TRUE["hour"] != "532", "heroon accepted 532")
+	_expect(HEROON_TRUE["hour"] != "533", "heroon accepted the putto hour")
+	_expect(HEROON_TRUE["hour"] != "534", "heroon accepted 534")
+	_expect(HEROON_TRUE["hour"] != "535", "heroon accepted 535")
+	_expect(HEROON_TRUE["hour"] != "526", "heroon accepted 526")
+	_expect(HEROON_TRUE["hour"] != "527", "heroon accepted 527")
+	_expect(HEROON_TRUE["hour"] != "528", "heroon accepted the aegicrane hour")
+	_expect(HEROON_TRUE["hour"] != "529", "heroon accepted 529")
+	_expect(HEROON_TRUE["hour"] != "530", "heroon accepted 530")
+	_expect(HEROON_TRUE["hour"] != "521", "heroon accepted 521")
+	_expect(HEROON_TRUE["hour"] != "522", "heroon accepted 522")
+	_expect(HEROON_TRUE["hour"] != "523", "heroon accepted the bucranium hour")
+	_expect(HEROON_TRUE["hour"] != "524", "heroon accepted 524")
+	_expect(HEROON_TRUE["hour"] != "525", "heroon accepted 525")
+	_expect(HEROON_TRUE["hour"] != "516", "heroon accepted 516")
+	_expect(HEROON_TRUE["hour"] != "517", "heroon accepted 517")
+	_expect(HEROON_TRUE["hour"] != "518", "heroon accepted the telamon hour")
+	_expect(HEROON_TRUE["hour"] != "519", "heroon accepted 519")
+	_expect(HEROON_TRUE["hour"] != "520", "heroon accepted 520")
+	_expect(HEROON_TRUE["hour"] != "511", "heroon accepted 511")
+	_expect(HEROON_TRUE["hour"] != "512", "heroon accepted 512")
+	_expect(HEROON_TRUE["hour"] != "513", "heroon accepted the grotesque hour")
+	_expect(HEROON_TRUE["hour"] != "514", "heroon accepted 514")
+	_expect(HEROON_TRUE["hour"] != "515", "heroon accepted 515")
+	_expect(HEROON_TRUE["hour"] != "506", "heroon accepted 506")
+	_expect(HEROON_TRUE["hour"] != "507", "heroon accepted 507")
+	_expect(HEROON_TRUE["hour"] != "508", "heroon accepted the gargoyle hour")
+	_expect(HEROON_TRUE["hour"] != "509", "heroon accepted 509")
+	_expect(HEROON_TRUE["hour"] != "510", "heroon accepted 510")
+	_expect(HEROON_TRUE["hour"] != "501", "heroon accepted 501")
+	_expect(HEROON_TRUE["hour"] != "502", "heroon accepted 502")
+	_expect(HEROON_TRUE["hour"] != "503", "heroon accepted the finial hour")
+	_expect(HEROON_TRUE["hour"] != "504", "heroon accepted 504")
+	_expect(HEROON_TRUE["hour"] != "505", "heroon accepted 505")
+	_expect(HEROON_TRUE["hour"] != "496", "heroon accepted 496")
+	_expect(HEROON_TRUE["hour"] != "497", "heroon accepted 497")
+	_expect(HEROON_TRUE["hour"] != "498", "heroon accepted the crocket hour")
+	_expect(HEROON_TRUE["hour"] != "499", "heroon accepted 499")
+	_expect(HEROON_TRUE["hour"] != "500", "heroon accepted 500")
+	_expect(HEROON_TRUE["hour"] != "491", "heroon accepted 491")
+	_expect(HEROON_TRUE["hour"] != "492", "heroon accepted 492")
+	_expect(HEROON_TRUE["hour"] != "493", "heroon accepted the fleuron hour")
+	_expect(HEROON_TRUE["hour"] != "494", "heroon accepted 494")
+	_expect(HEROON_TRUE["hour"] != "495", "heroon accepted 495")
+	_expect(HEROON_TRUE["hour"] != "486", "heroon accepted 486")
+	_expect(HEROON_TRUE["hour"] != "487", "heroon accepted 487")
+	_expect(HEROON_TRUE["hour"] != "488", "heroon accepted the saltire hour")
+	_expect(HEROON_TRUE["hour"] != "489", "heroon accepted 489")
+	_expect(HEROON_TRUE["hour"] != "490", "heroon accepted 490")
+	_expect(HEROON_TRUE["hour"] != "481", "heroon accepted 481")
+	_expect(HEROON_TRUE["hour"] != "482", "heroon accepted 482")
+	_expect(HEROON_TRUE["hour"] != "483", "heroon accepted the star hour")
+	_expect(HEROON_TRUE["hour"] != "484", "heroon accepted 484")
+	_expect(HEROON_TRUE["hour"] != "485", "heroon accepted 485")
+	_expect(HEROON_TRUE["hour"] != "476", "heroon accepted 476")
+	_expect(HEROON_TRUE["hour"] != "477", "heroon accepted 477")
+	_expect(HEROON_TRUE["hour"] != "478", "heroon accepted the zigzag hour")
+	_expect(HEROON_TRUE["hour"] != "479", "heroon accepted 479")
+	_expect(HEROON_TRUE["hour"] != "480", "heroon accepted 480")
+	_expect(HEROON_TRUE["hour"] != "471", "heroon accepted 471")
+	_expect(HEROON_TRUE["hour"] != "472", "heroon accepted 472")
+	_expect(HEROON_TRUE["hour"] != "473", "heroon accepted the pellet hour")
+	_expect(HEROON_TRUE["hour"] != "474", "heroon accepted 474")
+	_expect(HEROON_TRUE["hour"] != "475", "heroon accepted 475")
+	_expect(HEROON_TRUE["hour"] != "466", "heroon accepted 466")
+	_expect(HEROON_TRUE["hour"] != "467", "heroon accepted 467")
+	_expect(HEROON_TRUE["hour"] != "468", "heroon accepted the nailhead hour")
+	_expect(HEROON_TRUE["hour"] != "469", "heroon accepted 469")
+	_expect(HEROON_TRUE["hour"] != "470", "heroon accepted 470")
+	_expect(HEROON_TRUE["hour"] != "461", "heroon accepted 461")
+	_expect(HEROON_TRUE["hour"] != "462", "heroon accepted 462")
+	_expect(HEROON_TRUE["hour"] != "463", "heroon accepted the ballflower hour")
+	_expect(HEROON_TRUE["hour"] != "464", "heroon accepted 464")
+	_expect(HEROON_TRUE["hour"] != "465", "heroon accepted 465")
+	_expect(HEROON_TRUE["hour"] != "456", "heroon accepted 456")
+	_expect(HEROON_TRUE["hour"] != "457", "heroon accepted 457")
+	_expect(HEROON_TRUE["hour"] != "458", "heroon accepted the rosewindow hour")
+	_expect(HEROON_TRUE["hour"] != "459", "heroon accepted 459")
+	_expect(HEROON_TRUE["hour"] != "460", "heroon accepted 460")
+	_expect(HEROON_TRUE["hour"] != "451", "heroon accepted 451")
+	_expect(HEROON_TRUE["hour"] != "452", "heroon accepted 452")
+	_expect(HEROON_TRUE["hour"] != "453", "heroon accepted the lancet hour")
+	_expect(HEROON_TRUE["hour"] != "454", "heroon accepted 454")
+	_expect(HEROON_TRUE["hour"] != "455", "heroon accepted 455")
+	_expect(HEROON_TRUE["hour"] != "446", "heroon accepted 446")
+	_expect(HEROON_TRUE["hour"] != "447", "heroon accepted 447")
+	_expect(HEROON_TRUE["hour"] != "448", "heroon accepted the oculus hour")
+	_expect(HEROON_TRUE["hour"] != "449", "heroon accepted 449")
+	_expect(HEROON_TRUE["hour"] != "450", "heroon accepted 450")
+	_expect(HEROON_TRUE["hour"] != "441", "heroon accepted 441")
+	_expect(HEROON_TRUE["hour"] != "442", "heroon accepted 442")
+	_expect(HEROON_TRUE["hour"] != "443", "heroon accepted the mandorla hour")
+	_expect(HEROON_TRUE["hour"] != "444", "heroon accepted 444")
+	_expect(HEROON_TRUE["hour"] != "445", "heroon accepted 445")
+	_expect(HEROON_TRUE["hour"] != "436", "heroon accepted 436")
+	_expect(HEROON_TRUE["hour"] != "437", "heroon accepted 437")
+	_expect(HEROON_TRUE["hour"] != "438", "heroon accepted the ogive hour")
+	_expect(HEROON_TRUE["hour"] != "439", "heroon accepted 439")
+	_expect(HEROON_TRUE["hour"] != "440", "heroon accepted 440")
+	_expect(HEROON_TRUE["hour"] != "431", "heroon accepted 431")
+	_expect(HEROON_TRUE["hour"] != "432", "heroon accepted 432")
+	_expect(HEROON_TRUE["hour"] != "433", "heroon accepted the vesica hour")
+	_expect(HEROON_TRUE["hour"] != "434", "heroon accepted 434")
+	_expect(HEROON_TRUE["hour"] != "435", "heroon accepted 435")
+	_expect(HEROON_TRUE["hour"] != "426", "heroon accepted 426")
+	_expect(HEROON_TRUE["hour"] != "427", "heroon accepted 427")
+	_expect(HEROON_TRUE["hour"] != "428", "heroon accepted the dagger hour")
+	_expect(HEROON_TRUE["hour"] != "429", "heroon accepted 429")
+	_expect(HEROON_TRUE["hour"] != "430", "heroon accepted 430")
+	_expect(HEROON_TRUE["hour"] != "421", "heroon accepted 421")
+	_expect(HEROON_TRUE["hour"] != "422", "heroon accepted 422")
+	_expect(HEROON_TRUE["hour"] != "423", "heroon accepted the soufflet hour")
+	_expect(HEROON_TRUE["hour"] != "424", "heroon accepted 424")
+	_expect(HEROON_TRUE["hour"] != "425", "heroon accepted 425")
+	_expect(HEROON_TRUE["hour"] != "416", "heroon accepted 416")
+	_expect(HEROON_TRUE["hour"] != "417", "heroon accepted 417")
+	_expect(HEROON_TRUE["hour"] != "418", "heroon accepted the mouchette hour")
+	_expect(HEROON_TRUE["hour"] != "419", "heroon accepted 419")
+	_expect(HEROON_TRUE["hour"] != "420", "heroon accepted 420")
+	_expect(HEROON_TRUE["hour"] != "411", "heroon accepted 411")
+	_expect(HEROON_TRUE["hour"] != "412", "heroon accepted 412")
+	_expect(HEROON_TRUE["hour"] != "413", "heroon accepted the foilage hour")
+	_expect(HEROON_TRUE["hour"] != "414", "heroon accepted 414")
+	_expect(HEROON_TRUE["hour"] != "415", "heroon accepted 415")
+	_expect(HEROON_TRUE["hour"] != "406", "heroon accepted 406")
+	_expect(HEROON_TRUE["hour"] != "407", "heroon accepted 407")
+	_expect(HEROON_TRUE["hour"] != "408", "heroon accepted the foilwork hour")
+	_expect(HEROON_TRUE["hour"] != "409", "heroon accepted 409")
+	_expect(HEROON_TRUE["hour"] != "410", "heroon accepted 410")
+	_expect(HEROON_TRUE["hour"] != "401", "heroon accepted 401")
+	_expect(HEROON_TRUE["hour"] != "402", "heroon accepted 402")
+	_expect(HEROON_TRUE["hour"] != "403", "heroon accepted the unifoil hour")
+	_expect(HEROON_TRUE["hour"] != "404", "heroon accepted 404")
+	_expect(HEROON_TRUE["hour"] != "405", "heroon accepted 405")
+	_expect(HEROON_TRUE["hour"] != "396", "heroon accepted 396")
+	_expect(HEROON_TRUE["hour"] != "397", "heroon accepted 397")
+	_expect(HEROON_TRUE["hour"] != "398", "heroon accepted the nonfoil hour")
+	_expect(HEROON_TRUE["hour"] != "399", "heroon accepted 399")
+	_expect(HEROON_TRUE["hour"] != "400", "heroon accepted 400")
+	_expect(HEROON_TRUE["hour"] != "391", "heroon accepted 391")
+	_expect(HEROON_TRUE["hour"] != "392", "heroon accepted 392")
+	_expect(HEROON_TRUE["hour"] != "393", "heroon accepted the polyfoil hour")
+	_expect(HEROON_TRUE["hour"] != "394", "heroon accepted 394")
+	_expect(HEROON_TRUE["hour"] != "395", "heroon accepted 395")
+	_expect(HEROON_TRUE["hour"] != "386", "heroon accepted 386")
+	_expect(HEROON_TRUE["hour"] != "387", "heroon accepted 387")
+	_expect(HEROON_TRUE["hour"] != "388", "heroon accepted the multifoil hour")
+	_expect(HEROON_TRUE["hour"] != "389", "heroon accepted 389")
+	_expect(HEROON_TRUE["hour"] != "390", "heroon accepted 390")
+	_expect(HEROON_TRUE["hour"] != "381", "heroon accepted 381")
+	_expect(HEROON_TRUE["hour"] != "382", "heroon accepted 382")
+	_expect(HEROON_TRUE["hour"] != "383", "heroon accepted the octofoil hour")
+	_expect(HEROON_TRUE["hour"] != "384", "heroon accepted 384")
+	_expect(HEROON_TRUE["hour"] != "385", "heroon accepted 385")
+	_expect(HEROON_TRUE["hour"] != "376", "heroon accepted 376")
+	_expect(HEROON_TRUE["hour"] != "377", "heroon accepted 377")
+	_expect(HEROON_TRUE["hour"] != "378", "heroon accepted the heptfoil hour")
+	_expect(HEROON_TRUE["hour"] != "379", "heroon accepted 379")
+	_expect(HEROON_TRUE["hour"] != "380", "heroon accepted 380")
+	_expect(HEROON_TRUE["hour"] != "371", "heroon accepted 371")
+	_expect(HEROON_TRUE["hour"] != "372", "heroon accepted 372")
+	_expect(HEROON_TRUE["hour"] != "373", "heroon accepted the sexfoil hour")
+	_expect(HEROON_TRUE["hour"] != "374", "heroon accepted 374")
+	_expect(HEROON_TRUE["hour"] != "375", "heroon accepted 375")
+	_expect(HEROON_TRUE["hour"] != "366", "heroon accepted 366")
+	_expect(HEROON_TRUE["hour"] != "367", "heroon accepted 367")
+	_expect(HEROON_TRUE["hour"] != "368", "heroon accepted the cinquefoil hour")
+	_expect(HEROON_TRUE["hour"] != "369", "heroon accepted 369")
+	_expect(HEROON_TRUE["hour"] != "370", "heroon accepted 370")
+	_expect(HEROON_TRUE["hour"] != "361", "heroon accepted 361")
+	_expect(HEROON_TRUE["hour"] != "362", "heroon accepted 362")
+	_expect(HEROON_TRUE["hour"] != "363", "heroon accepted the quatrefoil hour")
+	_expect(HEROON_TRUE["hour"] != "364", "heroon accepted 364")
+	_expect(HEROON_TRUE["hour"] != "365", "heroon accepted 365")
+	_expect(HEROON_TRUE["hour"] != "356", "heroon accepted 356")
+	_expect(HEROON_TRUE["hour"] != "357", "heroon accepted 357")
+	_expect(HEROON_TRUE["hour"] != "358", "heroon accepted the cartouche hour")
+	_expect(HEROON_TRUE["hour"] != "359", "heroon accepted 359")
+	_expect(HEROON_TRUE["hour"] != "360", "heroon accepted 360")
+	_expect(HEROON_TRUE["hour"] != "351", "heroon accepted 351")
+	_expect(HEROON_TRUE["hour"] != "352", "heroon accepted 352")
+	_expect(HEROON_TRUE["hour"] != "353", "heroon accepted the medallion hour")
+	_expect(HEROON_TRUE["hour"] != "354", "heroon accepted 354")
+	_expect(HEROON_TRUE["hour"] != "355", "heroon accepted 355")
+	_expect(HEROON_TRUE["hour"] != "346", "heroon accepted 346")
+	_expect(HEROON_TRUE["hour"] != "347", "heroon accepted 347")
+	_expect(HEROON_TRUE["hour"] != "348", "heroon accepted the boss hour")
+	_expect(HEROON_TRUE["hour"] != "349", "heroon accepted 349")
+	_expect(HEROON_TRUE["hour"] != "350", "heroon accepted 350")
+	_expect(HEROON_TRUE["hour"] != "341", "heroon accepted 341")
+	_expect(HEROON_TRUE["hour"] != "342", "heroon accepted 342")
+	_expect(HEROON_TRUE["hour"] != "343", "heroon accepted the roundel hour")
+	_expect(HEROON_TRUE["hour"] != "344", "heroon accepted 344")
+	_expect(HEROON_TRUE["hour"] != "345", "heroon accepted 345")
+	_expect(HEROON_TRUE["hour"] != "336", "heroon accepted 336")
+	_expect(HEROON_TRUE["hour"] != "337", "heroon accepted 337")
+	_expect(HEROON_TRUE["hour"] != "338", "heroon accepted the rosette hour")
+	_expect(HEROON_TRUE["hour"] != "339", "heroon accepted 339")
+	_expect(HEROON_TRUE["hour"] != "340", "heroon accepted 340")
+	_expect(HEROON_TRUE["hour"] != "331", "heroon accepted 331")
+	_expect(HEROON_TRUE["hour"] != "332", "heroon accepted 332")
+	_expect(HEROON_TRUE["hour"] != "333", "heroon accepted the patera hour")
+	_expect(HEROON_TRUE["hour"] != "334", "heroon accepted 334")
+	_expect(HEROON_TRUE["hour"] != "335", "heroon accepted 335")
+	_expect(HEROON_TRUE["hour"] != "326", "heroon accepted 326")
+	_expect(HEROON_TRUE["hour"] != "327", "heroon accepted 327")
+	_expect(HEROON_TRUE["hour"] != "328", "heroon accepted the palmette hour")
+	_expect(HEROON_TRUE["hour"] != "329", "heroon accepted 329")
+	_expect(HEROON_TRUE["hour"] != "330", "heroon accepted 330")
+	_expect(HEROON_TRUE["hour"] != "321", "heroon accepted 321")
+	_expect(HEROON_TRUE["hour"] != "322", "heroon accepted 322")
+	_expect(HEROON_TRUE["hour"] != "323", "heroon accepted the rinceau hour")
+	_expect(HEROON_TRUE["hour"] != "324", "heroon accepted 324")
+	_expect(HEROON_TRUE["hour"] != "325", "heroon accepted 325")
+	_expect(HEROON_TRUE["hour"] != "316", "heroon accepted 316")
+	_expect(HEROON_TRUE["hour"] != "317", "heroon accepted 317")
+	_expect(HEROON_TRUE["hour"] != "318", "heroon accepted the pelta hour")
+	_expect(HEROON_TRUE["hour"] != "319", "heroon accepted 319")
+	_expect(HEROON_TRUE["hour"] != "320", "heroon accepted 320")
+	_expect(HEROON_TRUE["hour"] != "283", "heroon accepted the fret hour")
+	_expect(HEROON_TRUE["hour"] != "313", "heroon accepted the basketwork hour")
+	_expect(HEROON_TRUE["hour"] != "308", "heroon accepted the strapwork hour")
+	_expect(HEROON_TRUE["hour"] != "303", "heroon accepted the knotwork hour")
+	_expect(HEROON_TRUE["hour"] != "298", "heroon accepted the diaper hour")
+	_expect(HEROON_TRUE["hour"] != "293", "heroon accepted the interlace hour")
+	_expect(HEROON_TRUE["hour"] != "288", "heroon accepted the meander hour")
+	_expect(HEROON_TRUE["hour"] != "278", "heroon accepted the guilloche hour")
+	_expect(HEROON_TRUE["hour"] != "273", "heroon accepted the helix hour")
+	_expect(HEROON_TRUE["hour"] != "268", "heroon accepted the volute hour")
+	_expect(HEROON_TRUE["hour"] != "263", "heroon accepted the chevron hour")
+	_expect(HEROON_TRUE["hour"] != "258", "heroon accepted the cable hour")
+	_expect(HEROON_TRUE["hour"] != "253", "heroon accepted the bowtell hour")
+	_expect(HEROON_TRUE["hour"] != "248", "heroon accepted the regula hour")
+	_expect(HEROON_TRUE["hour"] != "243", "heroon accepted the triglyph hour")
+	_expect(HEROON_TRUE["hour"] != "238", "heroon accepted the metope hour")
+	_expect(HEROON_TRUE["hour"] != "233", "heroon accepted the bellcast hour")
+	_expect(HEROON_TRUE["hour"] != "228", "heroon accepted the talon hour")
+	_expect(HEROON_TRUE["hour"] != "223", "heroon accepted the trochilus hour")
+	_expect(HEROON_TRUE["hour"] != "218", "heroon accepted the apophyge hour")
+	_expect(HEROON_TRUE["hour"] != "213", "heroon accepted 213")
+	_expect(HEROON_TRUE["hour"] != "208", "heroon accepted 208")
+	_expect(HEROON_TRUE["hour"] != "203", "heroon accepted 203")
+	_expect(HEROON_TRUE["hour"] != "198", "heroon accepted 198")
+	_expect(HEROON_TRUE["hour"] != "193", "heroon accepted 193")
+	_expect(HEROON_TRUE["hour"] != "188", "heroon accepted 188")
+	_expect(HEROON_TRUE["hour"] != "183", "heroon accepted 183")
+	_expect(HEROON_TRUE["hour"] != "178", "heroon accepted 178")
+	_expect(HEROON_TRUE["hour"] != "173", "heroon accepted 173")
+	_expect(HEROON_TRUE["hour"] != "168", "heroon accepted 168")
+	_expect(HEROON_TRUE["hour"] != "163", "heroon accepted 163")
+	_expect(HEROON_TRUE["hour"] != "158", "heroon accepted 158")
+	_expect(HEROON_TRUE["hour"] != "153", "heroon accepted 153")
+	var before_heroon: Array = before_stela.duplicate()
+	before_heroon.append([Stela, STELA_TRUE, "stela"])
+	for row in before_heroon:
+		var book = row[0]
+		var truth: Dictionary = row[1]
+		var name := str(row[2])
+		_expect(HEROON_TRUE["who"] != truth["who"], "heroon copied the %s taker" % name)
+		_expect(HEROON_TRUE["place"] != truth["place"], "heroon copied the %s room" % name)
+		_expect(HEROON_TRUE["hour"] != str(truth["hour"]), "heroon copied the %s hour" % name)
+		_expect_rejected(HEROON_TRUE, book)
+		_expect_rejected(truth, Heroon)
+	_expect(STELA_TRUE["who"] == "Egferth" and STELA_TRUE["place"] == "sepulchre" and STELA_TRUE["hour"] == "788", "the stela should still accept Egferth in the sepulchre at 788")
+	_expect(BARROW_TRUE["who"] == "Egbryht" and BARROW_TRUE["place"] == "catacomb" and BARROW_TRUE["hour"] == "783", "the barrow should still accept Egbryht in the catacomb at 783")
+	_expect(TUMULUS_TRUE["who"] == "Osred" and TUMULUS_TRUE["place"] == "hypogeum" and TUMULUS_TRUE["hour"] == "778", "the tumulus should still accept Osred in the hypogeum at 778")
+	_expect(CROMLECH_TRUE["who"] == "Saewulf" and CROMLECH_TRUE["place"] == "columbarium" and CROMLECH_TRUE["hour"] == "773", "the cromlech should still accept Saewulf in the columbarium at 773")
+	_expect(DOLMEN_TRUE["who"] == "Sigeberht" and DOLMEN_TRUE["place"] == "charnel" and DOLMEN_TRUE["hour"] == "768", "the dolmen should still accept Sigeberht in the charnel at 768")
+	_expect(MENHIR_TRUE["who"] == "Ceolnoth" and MENHIR_TRUE["place"] == "ossuary" and MENHIR_TRUE["hour"] == "763", "the menhir should still accept Ceolnoth in the ossuary at 763")
+	_expect(MASSEBAH_TRUE["who"] == "Wulfred" and MASSEBAH_TRUE["place"] == "cathedra" and MASSEBAH_TRUE["hour"] == "758", "the massebah should still accept Wulfred in the cathedra at 758")
+	_expect(BAETYLUS_TRUE["who"] == "Sigered" and BAETYLUS_TRUE["place"] == "martyrium" and BAETYLUS_TRUE["hour"] == "753", "the baetylus should still accept Sigered in the martyrium at 753")
+	_expect(KORAI_TRUE["who"] == "Wulfled" and KORAI_TRUE["place"] == "prostas" and KORAI_TRUE["hour"] == "748", "the korai should still accept Wulfled in the prostas at 748")
+	_expect(XOANA_TRUE["who"] == "Aethelgifu" and XOANA_TRUE["place"] == "pastas" and XOANA_TRUE["hour"] == "743", "the xoana should still accept Aethelgifu in the pastas at 743")
+	_expect(SPECIES_TRUE["who"] == "Eadsige" and SPECIES_TRUE["place"] == "megaron" and SPECIES_TRUE["hour"] == "738", "the species should still accept Eadsige in the megaron at 738")
+	_expect(TYPUS_TRUE["who"] == "Wiglaf" and TYPUS_TRUE["place"] == "adyton" and TYPUS_TRUE["hour"] == "733", "the typus should still accept Wiglaf in the adyton at 733")
+	_expect(SIMULACRA_TRUE["who"] == "Coenwulf" and SIMULACRA_TRUE["place"] == "opisthodomos" and SIMULACRA_TRUE["hour"] == "728", "the simulacra should still accept Coenwulf in the opisthodomos at 728")
+	_expect(LARVA_TRUE["who"] == "Wulfhere" and LARVA_TRUE["place"] == "lararium" and LARVA_TRUE["hour"] == "723", "the larva should still accept Wulfhere in the lararium at 723")
+	_expect(NAOS_TRUE["who"] == "Egbert" and NAOS_TRUE["place"] == "vestibulum" and NAOS_TRUE["hour"] == "718", "the naos should still accept Egbert in the vestibulum at 718")
+	_expect(BOMOS_TRUE["who"] == "Godgifu" and BOMOS_TRUE["place"] == "compluvium" and BOMOS_TRUE["hour"] == "713", "the bomos should still accept Godgifu in the compluvium at 713")
+	_expect(HIERON_TRUE["who"] == "Aelfgifu" and HIERON_TRUE["place"] == "camera" and HIERON_TRUE["hour"] == "708", "the hieron should still accept Aelfgifu in the camera at 708")
+	_expect(NUMEN_TRUE["who"] == "Aethelweard" and NUMEN_TRUE["place"] == "baptistery" and NUMEN_TRUE["hour"] == "703", "the numen should still accept Aethelweard in the baptistery at 703")
+	_expect(IDOLUM_TRUE["who"] == "Aethelnoth" and IDOLUM_TRUE["place"] == "skeuophylakion" and IDOLUM_TRUE["hour"] == "698", "the idolum should still accept Aethelnoth in the skeuophylakion at 698")
+	_expect(FIGURA_TRUE["who"] == "Aelfstan" and FIGURA_TRUE["place"] == "parecclesion" and FIGURA_TRUE["hour"] == "693", "the figura should still accept Aelfstan in the parecclesion at 693")
+	_expect(STATUA_TRUE["who"] == "Unspac" and STATUA_TRUE["place"] == "katholikon" and STATUA_TRUE["hour"] == "688", "the statua should still accept Unspac in the katholikon at 688")
+	_expect(EFFIGIES_TRUE["who"] == "Stanhard" and EFFIGIES_TRUE["place"] == "trapeza" and EFFIGIES_TRUE["hour"] == "683", "the effigies should still accept Stanhard in the trapeza at 683")
+	_expect(IMAGO_TRUE["who"] == "Iudhael" and IMAGO_TRUE["place"] == "templon" and IMAGO_TRUE["hour"] == "678", "the imago should still accept Iudhael in the templon at 678")
+	_expect(SIGNUM_TRUE["who"] == "Gerbert" and SIGNUM_TRUE["place"] == "synthronon" and SIGNUM_TRUE["hour"] == "673", "the signum should still accept Gerbert in the synthronon at 673")
+	_expect(TOTEM_TRUE["who"] == "Baudri" and TOTEM_TRUE["place"] == "pastophoria" and TOTEM_TRUE["hour"] == "668", "the totem should still accept Baudri in the pastophoria at 668")
+	_expect(FETISH_TRUE["who"] == "Winemar" and FETISH_TRUE["place"] == "prothesis" and FETISH_TRUE["hour"] == "663", "the fetish should still accept Winemar in the prothesis at 663")
+	_expect(CULTUS_TRUE["who"] == "Rainard" and CULTUS_TRUE["place"] == "diaconicon" and CULTUS_TRUE["hour"] == "658", "the cultus should still accept Rainard in the diaconicon at 658")
+	_expect(EIKON_TRUE["who"] == "Gundulf" and EIKON_TRUE["place"] == "maenianum" and EIKON_TRUE["hour"] == "653", "the eikon should still accept Gundulf in the maenianum at 653")
+	_expect(HEDOS_TRUE["who"] == "Gerold" and HEDOS_TRUE["place"] == "coenaculum" and HEDOS_TRUE["hour"] == "648", "the hedos should still accept Gerold in the coenaculum at 648")
+	_expect(SANIS_TRUE["who"] == "Ansgot" and SANIS_TRUE["place"] == "cenaculum" and SANIS_TRUE["hour"] == "643", "the sanis should still accept Ansgot in the cenaculum at 643")
+	_expect(KOLOSSOS_TRUE["who"] == "Quentin" and KOLOSSOS_TRUE["place"] == "cenatio" and KOLOSSOS_TRUE["hour"] == "638", "the kolossos should still accept Quentin in the cenatio at 638")
+	_expect(SPHYRELATON_TRUE["who"] == "Ingram" and SPHYRELATON_TRUE["place"] == "diaeta" and SPHYRELATON_TRUE["hour"] == "633", "the sphyrelaton should still accept Ingram in the diaeta at 633")
+	_expect(ACROLITH_TRUE["who"] == "David" and ACROLITH_TRUE["place"] == "gynaeceum" and ACROLITH_TRUE["hour"] == "628", "the acrolith should still accept David in the gynaeceum at 628")
+	_expect(BRETAS_TRUE["who"] == "Erinald" and BRETAS_TRUE["place"] == "andron" and BRETAS_TRUE["hour"] == "623", "the bretas should still accept Erinald in the andron at 623")
+	_expect(NAISKOS_TRUE["who"] == "Oddo" and NAISKOS_TRUE["place"] == "oecus" and NAISKOS_TRUE["hour"] == "618", "the naiskos should still accept Oddo in the oecus at 618")
+	_expect(SIMULACRUM_TRUE["who"] == "Ponce" and SIMULACRUM_TRUE["place"] == "impluvium" and SIMULACRUM_TRUE["hour"] == "613", "the simulacrum should still accept Ponce in the impluvium at 613")
+	_expect(EIDOLON_TRUE["who"] == "Guibert" and EIDOLON_TRUE["place"] == "peristylium" and EIDOLON_TRUE["hour"] == "608", "the eidolon should still accept Guibert in the peristylium at 608")
+	_expect(AGALMA_TRUE["who"] == "Wihomarc" and AGALMA_TRUE["place"] == "xystus" and AGALMA_TRUE["hour"] == "603", "the agalma should still accept Wihomarc in the xystus at 603")
+	_expect(SPHINX_TRUE["who"] == "Roul" and SPHINX_TRUE["place"] == "spital" and SPHINX_TRUE["hour"] == "598", "the sphinx should still accept Roul in the spital at 598")
+	_expect(CIPPUS_TRUE["who"] == "Ranulph" and CIPPUS_TRUE["place"] == "hospitium" and CIPPUS_TRUE["hour"] == "593", "the cippus should still accept Ranulph in the hospitium at 593")
+	_expect(STELE_TRUE["who"] == "Reinald" and STELE_TRUE["place"] == "latrine" and STELE_TRUE["hour"] == "588", "the stele should still accept Reinald in the latrine at 588")
+	_expect(COLOSSUS_TRUE["who"] == "Wimund" and COLOSSUS_TRUE["place"] == "bower" and COLOSSUS_TRUE["hour"] == "583", "the colossus should still accept Wimund in the bower at 583")
+	_expect(XOANON_TRUE["who"] == "Thorkell" and XOANON_TRUE["place"] == "dovecote" and XOANON_TRUE["hour"] == "578", "the xoanon should still accept Thorkell in the dovecote at 578")
+	_expect(ACROTERIUM_TRUE["who"] == "Helgot" and ACROTERIUM_TRUE["place"] == "palaestra" and ACROTERIUM_TRUE["hour"] == "573", "the acroterium should still accept Helgot in the palaestra at 573")
+	_expect(STYLITE_TRUE["who"] == "Fawkes" and STYLITE_TRUE["place"] == "olearium" and STYLITE_TRUE["hour"] == "568", "the stylite should still accept Fawkes in the olearium at 568")
+	_expect(ATLANTID_TRUE["who"] == "Waldin" and ATLANTID_TRUE["place"] == "unctorium" and ATLANTID_TRUE["hour"] == "563", "the atlantid should still accept Waldin in the unctorium at 563")
+	_expect(CANEPHORA_TRUE["who"] == "Walchelin" and CANEPHORA_TRUE["place"] == "laconicum" and CANEPHORA_TRUE["hour"] == "558", "the canephora should still accept Walchelin in the laconicum at 558")
+	_expect(ATLAS_TRUE["who"] == "Manasser" and ATLAS_TRUE["place"] == "sudatorium" and ATLAS_TRUE["hour"] == "553", "the atlas should still accept Manasser in the sudatorium at 553")
+	_expect(HERM_TRUE["who"] == "Hasculf" and HERM_TRUE["place"] == "apodyterium" and HERM_TRUE["hour"] == "548", "the herm should still accept Hasculf in the apodyterium at 548")
+	_expect(CARYATID_TRUE["who"] == "Amauri" and CARYATID_TRUE["place"] == "praefurnium" and CARYATID_TRUE["hour"] == "543", "the caryatid should still accept Amauri in the praefurnium at 543")
+	_expect(ATLANTES_TRUE["who"] == "Serlo" and ATLANTES_TRUE["place"] == "pentice" and ATLANTES_TRUE["hour"] == "538", "the atlantes should still accept Serlo in the pentice at 538")
+	_expect(PUTTO_TRUE["who"] == "Jocelyn" and PUTTO_TRUE["place"] == "consistory" and PUTTO_TRUE["hour"] == "533", "the putto should still accept Jocelyn in the consistory at 533")
+	_expect(AEGICRANE_TRUE["who"] == "Wymond" and AEGICRANE_TRUE["place"] == "dortoir" and AEGICRANE_TRUE["hour"] == "528", "the aegicrane should still accept Wymond in the dortoir at 528")
+	_expect(BUCRANIUM_TRUE["who"] == "Joscelin" and BUCRANIUM_TRUE["place"] == "novices" and BUCRANIUM_TRUE["hour"] == "523", "the bucranium should still accept Joscelin in the novices at 523")
+	_expect(TELAMON_TRUE["who"] == "Silvester" and TELAMON_TRUE["place"] == "calefactorium" and TELAMON_TRUE["hour"] == "518", "the telamon should still accept Silvester in the calefactorium at 518")
+	_expect(GROTESQUE_TRUE["who"] == "Waleran" and GROTESQUE_TRUE["place"] == "dayroom" and GROTESQUE_TRUE["hour"] == "513", "the grotesque should still accept Waleran in the dayroom at 513")
+	_expect(GARGOYLE_TRUE["who"] == "Amaury" and GARGOYLE_TRUE["place"] == "auditory" and GARGOYLE_TRUE["hour"] == "508", "the gargoyle should still accept Amaury in the auditory at 508")
+	_expect(FINIAL_TRUE["who"] == "Swein" and FINIAL_TRUE["place"] == "collatio" and FINIAL_TRUE["hour"] == "503", "the finial should still accept Swein in the collatio at 503")
+	_expect(CROCKET_TRUE["who"] == "Durand" and CROCKET_TRUE["place"] == "nightstair" and CROCKET_TRUE["hour"] == "498", "the crocket should still accept Durand in the nightstair at 498")
+	_expect(FLEURON_TRUE["who"] == "Nigel" and FLEURON_TRUE["place"] == "daystair" and FLEURON_TRUE["hour"] == "493", "the fleuron should still accept Nigel in the daystair at 493")
+	_expect(SALTIRE_TRUE["who"] == "Vitalis" and SALTIRE_TRUE["place"] == "reclusory" and SALTIRE_TRUE["hour"] == "488", "the saltire should still accept Vitalis in the reclusory at 488")
+	_expect(STAR_TRUE["who"] == "Ansculf" and STAR_TRUE["place"] == "portico" and STAR_TRUE["hour"] == "483", "the star should still accept Ansculf in the portico at 483")
+	_expect(ZIGZAG_TRUE["who"] == "Maino" and ZIGZAG_TRUE["place"] == "vestiary" and ZIGZAG_TRUE["hour"] == "478", "the zigzag should still accept Maino in the vestiary at 478")
+	_expect(PELLET_TRUE["who"] == "Erneis" and PELLET_TRUE["place"] == "guesten" and PELLET_TRUE["hour"] == "473", "the pellet should still accept Erneis in the guesten at 473")
+	_expect(NAILHEAD_TRUE["who"] == "Arnulf" and NAILHEAD_TRUE["place"] == "fratry" and NAILHEAD_TRUE["hour"] == "468", "the nailhead should still accept Arnulf in the fratry at 468")
+	_expect(BALLFLOWER_TRUE["who"] == "Ordgar" and BALLFLOWER_TRUE["place"] == "hostry" and BALLFLOWER_TRUE["hour"] == "463", "the ballflower should still accept Ordgar in the hostry at 463")
+	_expect(ROSEWINDOW_TRUE["who"] == "Hamo" and ROSEWINDOW_TRUE["place"] == "checker" and ROSEWINDOW_TRUE["hour"] == "458", "the rosewindow should still accept Hamo in the checker at 458")
+	_expect(LANCET_TRUE["who"] == "Hamelin" and LANCET_TRUE["place"] == "farmery" and LANCET_TRUE["hour"] == "453", "the lancet should still accept Hamelin in the farmery at 453")
+	_expect(OCULUS_TRUE["who"] == "Ansketil" and OCULUS_TRUE["place"] == "muniment" and OCULUS_TRUE["hour"] == "448", "the oculus should still accept Ansketil in the muniment at 448")
+	_expect(MANDORLA_TRUE["who"] == "Herfast" and MANDORLA_TRUE["place"] == "parlor" and MANDORLA_TRUE["hour"] == "443", "the mandorla should still accept Herfast in the parlor at 443")
+	_expect(OGIVE_TRUE["who"] == "Sigeric" and OGIVE_TRUE["place"] == "dormitory" and OGIVE_TRUE["hour"] == "438", "the ogive should still accept Sigeric in the dormitory at 438")
+	_expect(VESICA_TRUE["who"] == "Gerard" and VESICA_TRUE["place"] == "warming" and VESICA_TRUE["hour"] == "433", "the vesica should still accept Gerard in the warming at 433")
+	_expect(DAGGER_TRUE["who"] == "Thurstan" and DAGGER_TRUE["place"] == "atrium" and DAGGER_TRUE["hour"] == "428", "the dagger should still accept Thurstan in the atrium at 428")
+	_expect(SOUFFLET_TRUE["who"] == "Wulfric" and SOUFFLET_TRUE["place"] == "caldarium" and SOUFFLET_TRUE["hour"] == "423", "the soufflet should still accept Wulfric in the caldarium at 423")
+	_expect(MOUCHETTE_TRUE["who"] == "Alfric" and MOUCHETTE_TRUE["place"] == "infirmary" and MOUCHETTE_TRUE["hour"] == "418", "the mouchette should still accept Alfric in the infirmary at 418")
+	_expect(FOILAGE_TRUE["who"] == "Uhtred" and FOILAGE_TRUE["place"] == "almonry" and FOILAGE_TRUE["hour"] == "413", "the foilage should still accept Uhtred in the almonry at 413")
+	_expect(FOILWORK_TRUE["who"] == "Edgar" and FOILWORK_TRUE["place"] == "frater" and FOILWORK_TRUE["hour"] == "408", "the foilwork should still accept Edgar in the frater at 408")
+	_expect(UNIFOIL_TRUE["who"] == "Wilfrid" and UNIFOIL_TRUE["place"] == "necessarium" and UNIFOIL_TRUE["hour"] == "403", "the unifoil should still accept Wilfrid in the necessarium at 403")
+	_expect(NONFOIL_TRUE["who"] == "Waltheof" and NONFOIL_TRUE["place"] == "privy" and NONFOIL_TRUE["hour"] == "398", "the nonfoil should still accept Waltheof in the privy at 398")
+	_expect(POLYFOIL_TRUE["who"] == "Theobald" and POLYFOIL_TRUE["place"] == "stable" and POLYFOIL_TRUE["hour"] == "393", "the polyfoil should still accept Theobald in the stable at 393")
+	_expect(MULTIFOIL_TRUE["who"] == "Muriel" and MULTIFOIL_TRUE["place"] == "byre" and MULTIFOIL_TRUE["hour"] == "388", "the multifoil should still accept Muriel in the byre at 388")
+	_expect(OCTOFOIL_TRUE["who"] == "Felicia" and OCTOFOIL_TRUE["place"] == "mews" and OCTOFOIL_TRUE["hour"] == "383", "the octofoil should still accept Felicia in the mews at 383")
+	_expect(HEPTFOIL_TRUE["who"] == "Basilia" and HEPTFOIL_TRUE["place"] == "armoury" and HEPTFOIL_TRUE["hour"] == "378", "the heptfoil should still accept Basilia in the armoury at 378")
+	_expect(SEXFOIL_TRUE["who"] == "Elizabeth" and SEXFOIL_TRUE["place"] == "linhay" and SEXFOIL_TRUE["hour"] == "373", "the sexfoil should still accept Elizabeth in the linhay at 373")
+	_expect(CINQUEFOIL_TRUE["who"] == "Gillian" and CINQUEFOIL_TRUE["place"] == "granary" and CINQUEFOIL_TRUE["hour"] == "368", "the cinquefoil should still accept Gillian in the granary at 368")
+	_expect(QUATREFOIL_TRUE["who"] == "Emelina" and QUATREFOIL_TRUE["place"] == "laundry" and QUATREFOIL_TRUE["hour"] == "363", "the quatrefoil should still accept Emelina in the laundry at 363")
+	_expect(CARTOUCHE_TRUE["who"] == "Benedicta" and CARTOUCHE_TRUE["place"] == "napery" and CARTOUCHE_TRUE["hour"] == "358", "the cartouche should still accept Benedicta in the napery at 358")
+	_expect(MEDALLION_TRUE["who"] == "Melisende" and MEDALLION_TRUE["place"] == "saucery" and MEDALLION_TRUE["hour"] == "353", "the medallion should still accept Melisende in the saucery at 353")
+	_expect(BOSS_TRUE["who"] == "Sybil" and BOSS_TRUE["place"] == "spicery" and BOSS_TRUE["hour"] == "348", "the boss should still accept Sybil in the spicery at 348")
+	_expect(ROUNDEL_TRUE["who"] == "Piers" and ROUNDEL_TRUE["place"] == "ewery" and ROUNDEL_TRUE["hour"] == "343", "the roundel should still accept Piers in the ewery at 343")
+	_expect(ROSETTE_TRUE["who"] == "Gervase" and ROSETTE_TRUE["place"] == "garderobe" and ROSETTE_TRUE["hour"] == "338", "the rosette should still accept Gervase in the garderobe at 338")
+	_expect(PATERA_TRUE["who"] == "Baldwin" and PATERA_TRUE["place"] == "wardrobe" and PATERA_TRUE["hour"] == "333", "the patera should still accept Baldwin in the wardrobe at 333")
+	_expect(PALMETTE_TRUE["who"] == "Humphrey" and PALMETTE_TRUE["place"] == "chandlery" and PALMETTE_TRUE["hour"] == "328", "the palmette should still accept Humphrey in the chandlery at 328")
+	_expect(RINCEAU_TRUE["who"] == "Nicholas" and RINCEAU_TRUE["place"] == "parlour" and RINCEAU_TRUE["hour"] == "323", "the rinceau should still accept Nicholas in the parlour at 323")
+	_expect(PELTA_TRUE["who"] == "Ralph" and PELTA_TRUE["place"] == "stillroom" and PELTA_TRUE["hour"] == "318", "the pelta should still accept Ralph in the stillroom at 318")
+	_expect(BASKETWORK_TRUE["who"] == "Beatrice" and BASKETWORK_TRUE["place"] == "dairy" and BASKETWORK_TRUE["hour"] == "313", "the basketwork should still accept Beatrice in the dairy at 313")
+	_expect(STRAPWORK_TRUE["who"] == "Edmund" and STRAPWORK_TRUE["place"] == "buttery" and STRAPWORK_TRUE["hour"] == "308", "the strapwork should still accept Edmund in the buttery at 308")
+	_expect(KNOTWORK_TRUE["who"] == "John" and KNOTWORK_TRUE["place"] == "larder" and KNOTWORK_TRUE["hour"] == "303", "the knotwork should still accept John in the larder at 303")
+	_expect(DIAPER_TRUE["who"] == "Margaret" and DIAPER_TRUE["place"] == "scullery" and DIAPER_TRUE["hour"] == "298", "the diaper should still accept Margaret in the scullery at 298")
+	_expect(INTERLACE_TRUE["who"] == "Robert" and INTERLACE_TRUE["place"] == "closet" and INTERLACE_TRUE["hour"] == "293", "the interlace should still accept Robert in the closet at 293")
+	_expect(MEANDER_TRUE["who"] == "William" and MEANDER_TRUE["place"] == "solar" and MEANDER_TRUE["hour"] == "288", "the meander should still accept William in the solar at 288")
+	_expect(FRET_TRUE["who"] == "Henry" and FRET_TRUE["place"] == "attic" and FRET_TRUE["hour"] == "283", "the fret should still accept Henry in the attic at 283")
+	_expect(GUILLOCHE_TRUE["who"] == "Alfred" and GUILLOCHE_TRUE["place"] == "garret" and GUILLOCHE_TRUE["hour"] == "278", "the guilloche should still accept Alfred in the garret at 278")
+	_expect(HELIX_TRUE["who"] == "Godwin" and HELIX_TRUE["place"] == "crypt" and HELIX_TRUE["hour"] == "273", "the helix should still accept Godwin in the crypt at 273")
+	_expect(VOLUTE_TRUE["who"] == "Aethelred" and VOLUTE_TRUE["place"] == "slype" and VOLUTE_TRUE["hour"] == "268", "the volute should still accept Aethelred in the slype at 268")
+	_expect(CHEVRON_TRUE["who"] == "Aethelflaed" and CHEVRON_TRUE["place"] == "reredos" and CHEVRON_TRUE["hour"] == "263", "the chevron should still accept Aethelflaed in the reredos at 263")
+	_expect(CABLE_TRUE["who"] == "Aelfwig" and CABLE_TRUE["place"] == "pulpitum" and CABLE_TRUE["hour"] == "258", "the cable should still accept Aelfwig in the pulpitum at 258")
+	_expect(BOWTELL_TRUE["who"] == "Siward" and BOWTELL_TRUE["place"] == "chevet" and BOWTELL_TRUE["hour"] == "253", "the bowtell should still accept Siward in the chevet at 253")
+	_expect(REGULA_TRUE["who"] == "Hereward" and REGULA_TRUE["place"] == "dorter" and REGULA_TRUE["hour"] == "248", "the regula should still accept Hereward in the dorter at 248")
+	_expect(TRIGLYPH_TRUE["who"] == "Osric" and TRIGLYPH_TRUE["place"] == "retrochoir" and TRIGLYPH_TRUE["hour"] == "243", "the triglyph should still accept Osric in the retrochoir at 243")
+	_expect(METOPE_TRUE["who"] == "Aelfric" and METOPE_TRUE["place"] == "clerestory" and METOPE_TRUE["hour"] == "238", "the metope should still accept Aelfric in the clerestory at 238")
+	_expect(BELLCAST_TRUE["who"] == "Cuthbert" and BELLCAST_TRUE["place"] == "triforium" and BELLCAST_TRUE["hour"] == "233", "the bellcast should still accept Cuthbert in the triforium at 233")
+	_expect(TALON_TRUE["who"] == "Selwyn" and TALON_TRUE["place"] == "undercroft" and TALON_TRUE["hour"] == "228", "the talon should still accept Selwyn in the undercroft at 228")
+	_expect(APOPHYGE_TRUE["who"] == "Linnea" and APOPHYGE_TRUE["place"] == "chapel" and APOPHYGE_TRUE["hour"] == "218", "the apophyge should still accept Linnea in the chapel at 218")
+	_expect(TROCHILUS_TRUE["who"] == "Colin" and TROCHILUS_TRUE["place"] == "ambulatory" and TROCHILUS_TRUE["hour"] == "223", "the trochilus should still accept Colin in the ambulatory at 223")
+	_expect(TAENIA_TRUE["who"] == "Elsie" and TAENIA_TRUE["place"] == "cloister" and TAENIA_TRUE["hour"] == "213", "the taenia should still accept Elsie in the cloister at 213")
+	_expect(MODILLION_TRUE["who"] == "Hilda" and MODILLION_TRUE["place"] == "narthex" and MODILLION_TRUE["hour"] == "208", "the modillion should still accept Hilda in the narthex at 208")
+	_expect(MUTULE_TRUE["who"] == "Marta" and MUTULE_TRUE["place"] == "transept" and MUTULE_TRUE["hour"] == "203", "the mutule should still accept Marta in the transept at 203")
+	_expect(GUTTA_TRUE["who"] == "Ingrid" and GUTTA_TRUE["place"] == "apse" and GUTTA_TRUE["hour"] == "198", "the gutta should still accept Ingrid in the apse at 198")
+	_expect(REGLET_TRUE["who"] == "Iris" and REGLET_TRUE["place"] == "nave" and REGLET_TRUE["hour"] == "193", "the reglet should still accept Iris in the nave at 193")
+	_expect(GIRDLE_TRUE["who"] == "Agnes" and GIRDLE_TRUE["place"] == "bole" and GIRDLE_TRUE["hour"] == "188", "the girdle should still accept Agnes in the bole at 188")
+	_expect(ABACUS_TRUE["who"] == "Una" and ABACUS_TRUE["place"] == "socle" and ABACUS_TRUE["hour"] == "183", "the abacus should still accept Una in the socle at 183")
+	_expect(LISTEL_TRUE["who"] == "Giles" and LISTEL_TRUE["place"] == "plinth" and LISTEL_TRUE["hour"] == "178", "the listel should still accept Giles in the plinth at 178")
+	_expect(HOOD_TRUE["who"] == "Hugo" and HOOD_TRUE["place"] == "sycamore" and HOOD_TRUE["hour"] == "173", "the hood should still accept Hugo in the sycamore at 173")
+	_expect(ANNULET_TRUE["who"] == "Clive" and ANNULET_TRUE["place"] == "beech" and ANNULET_TRUE["hour"] == "168", "the annulet should still accept Clive in the beech at 168")
+	_expect(REED_TRUE["who"] == "Greta" and REED_TRUE["place"] == "ogee" and REED_TRUE["hour"] == "163", "the reed should still accept Greta in the ogee at 163")
+	_expect(CAVETTO_TRUE["who"] == "Seth" and CAVETTO_TRUE["place"] == "dentil" and CAVETTO_TRUE["hour"] == "158", "the cavetto should still accept Seth in the dentil at 158")
+	_expect(CYMA_TRUE["who"] == "Ruth" and CYMA_TRUE["place"] == "bolection" and CYMA_TRUE["hour"] == "153", "the cyma should still accept Ruth in the bolection at 153")
+	_expect(SCOTIA_TRUE["who"] == "Willa" and SCOTIA_TRUE["place"] == "hollow" and SCOTIA_TRUE["hour"] == "148", "the scotia should still accept Willa in the hollow at 148")
+	_expect(CHAMFER_TRUE["who"] == "Merrick" and CHAMFER_TRUE["place"] == "block" and CHAMFER_TRUE["hour"] == "143", "the chamfer should still accept Merrick in the block at 143")
+	_expect(QUIRK_TRUE["who"] == "Ross" and QUIRK_TRUE["place"] == "scratch" and QUIRK_TRUE["hour"] == "138", "the quirk should still accept Ross in the scratch at 138")
+	_expect(DOWEL_TRUE["who"] == "Faye" and DOWEL_TRUE["place"] == "bit" and DOWEL_TRUE["hour"] == "128", "the dowel should still accept Faye in the bit at 128")
+	_expect(TONGUE_TRUE["who"] == "Shay" and TONGUE_TRUE["place"] == "knife" and TONGUE_TRUE["hour"] == "133", "the tongue should still accept Shay in the knife at 133")
+	_expect(HAUNCH_TRUE["who"] == "Rhys" and HAUNCH_TRUE["place"] == "fore" and HAUNCH_TRUE["hour"] == "123", "the haunch should still accept Rhys in the fore at 123")
+	_expect(FINGER_TRUE["who"] == "Clem" and FINGER_TRUE["place"] == "pad" and FINGER_TRUE["hour"] == "118", "the finger should still accept Clem in the pad at 118")
+	for row in before_heroon:
+		var book = row[0]
+		var name := str(row[2])
+		for person in Heroon.PEOPLE:
+			_expect(not book.PEOPLE.has(person), "heroon cast repeats %s from the %s" % [person, name])
+		for place in Heroon.PLACES:
+			_expect(not book.PLACES.has(place), "heroon rooms repeat %s from the %s" % [place, name])
+		for hour in Heroon.HOURS:
+			_expect(not book.HOURS.has(hour), "heroon hours repeat %s from the %s" % [hour, name])
+	for forbidden_person in ["Egferth", "Egfrid", "Egfrith", "Egbryht", "Egelbert", "Egelwin", "Osred", "Oswulf", "Egbin", "Saewulf", "Ealdwulf", "Ealdfrith", "Sigeberht", "Saebert", "Saeward", "Ceolnoth", "Aethelheard", "Aethelhard", "Wulfred", "Beorhtwulf", "Beorhtsige", "Sigered", "Wigheard", "Wigmund", "Wulfled", "Sigeferth", "Ealdgyth", "Aethelgifu", "Aelfthryth", "Aelfled", "Eadsige", "Leofgifu", "Wulfgifu", "Wiglaf", "Beornwulf", "Burgred", "Coenwulf", "Cynewulf", "Ecgberht", "Wulfhere", "Aethelbald", "Aethelberht", "Egbert", "Offa", "Peada", "Godgifu", "Cnut", "Sweyn", "Aelfgifu", "Aelfhun", "Aelfheah", "Aethelweard", "Aethelwine", "Aethelwulf", "Aethelnoth", "Aethelric", "Fulcher", "Aelfstan", "Aelfweard", "Aelfwine", "Unspac", "Aelfgar", "Aelfnoth", "Stanhard", "Tihel", "Turchetill", "Iudhael", "Judicael", "Malger", "Gerbert", "Girald", "Gunfrid", "Baudri", "Frodo", "Gerald", "Winemar", "Ansfrid", "Ansger", "Rainard", "Sigar", "Theodoric", "Gundulf", "Ingulf", "Lanfranc", "Gerold", "Giffard", "Goisfrid", "Ansgot", "Baldric", "Frawin", "Quentin", "Reynold", "Vincent", "Ingram", "Laurence", "Oliver", "David", "Francis", "Godfrey", "Erinald", "Adam", "Arnold", "Oddo", "Guanel", "Helto", "Ponce", "Walo", "Eudo", "Guibert", "Gunter", "Jordan", "Wihomarc", "Wybert", "Yvon", "Roul", "Wido", "Wiger", "Ranulph", "Roland", "Rolf", "Reinald", "Rabel", "Ralf", "Wimund", "Ailward", "Ailwin", "Thorkell", "Ulric", "Wimarc", "Helgot", "Odard", "Radulf", "Fawkes", "Gamel", "Harding", "Waldin", "Anketil", "Ascelin", "Walchelin", "Harduin", "Humfrey", "Manasser", "Milo", "Rotrou", "Hasculf", "Hervey", "Lancelin", "Amauri", "Ernis", "Rainer", "Serlo", "Wace", "Yves", "Jocelyn", "Lucas", "Payn", "Wymond", "Anschetil", "Engelram", "Joscelin", "Pagan", "Saer", "Silvester", "Warin", "Aubrey", "Waleran", "Brian", "Drew", "Amaury", "Ernald", "Rainald", "Swein", "Bondi", "Alberic", "Durand", "Eustace", "Herbert", "Nigel", "Warner", "Fulbert", "Vitalis", "Aiulf", "Hacon", "Ansculf", "Herluin", "Turold", "Maino", "Toli", "Tovi", "Erneis", "Girold", "Juhel", "Arnulf", "Berenger", "Conan", "Ordgar", "Osferth", "Toki", "Hamo", "Ailred", "Ceolwulf", "Hamelin", "Samson", "Picot", "Ansketil", "Drogo", "Fulk", "Herfast", "Thorold", "Wigod", "Sigeric", "Wulfwig", "Aelfsige", "Gerard", "Hubert", "Oswin", "Thurstan", "Lefric", "Bernard", "Wulfric", "Godric", "Aethelstan", "Alfric", "Osbern", "Turstin", "Uhtred", "Bertram", "Maurice", "Edgar", "Harold", "Morcar", "Wilfrid", "Oswald", "Edwin", "Waltheof", "Gospatric", "Dunstan", "Theobald", "Jocelin", "Reginald", "Muriel", "Scholastica", "Susanna", "Felicia", "Griselda", "Hodierna", "Basilia", "Dionisia", "Johanna", "Elizabeth", "Isolde", "Helewise", "Gillian", "Katherine", "Clarice", "Emelina", "Richenda", "Juliana", "Benedicta", "Hildegard", "Avelina", "Melisende", "Christiana", "Petronilla", "Sybil", "Sibyl", "Idonea", "Piers", "Lettice", "Millicent", "Gervase", "Rohese", "Miles", "Baldwin", "Hawise", "Ranulf", "Humphrey", "Margery", "Osmund", "Nicholas", "Constance", "Peter", "Ralph", "Helen", "Martin", "Beatrice", "Roger", "Gilbert", "Edmund", "Alice", "Cecily", "John", "Joan", "Cecilia", "Margaret", "Philip", "Thomas", "Robert", "Isabel", "Geoffrey", "William", "Adelaide", "Louis", "Henry", "Eleanor", "Richard", "Alfred", "Matilda", "Stephen", "Godwin", "Emma", "Edward", "Aethelred", "Beorhtric", "Raedwald", "Aethelflaed", "Byrhtnoth", "Oswiu", "Aelfwig", "Cynesige", "Wulfthryth", "Siward", "Gytha", "Ealdred", "Hereward", "Godiva", "Leofric", "Osric", "Wulfrun", "Aethelthryth", "Aelfric", "Leofwine", "Eadgyth", "Cuthbert", "Wulfstan", "Frideswide", "Selwyn", "Osbert", "Mildred", "Colin", "Lars", "Ines", "Linnea", "Rune", "Sigrid", "Elsie", "Stig", "Maud", "Hilda", "Astrid", "Einar", "Marta", "Freya", "Signe", "Ingrid", "Tove", "Remy", "Iris", "Otto", "Leif", "Agnes", "Simon", "Felix", "Una", "Hart", "Pearl", "Giles", "Nora", "Ellis", "Hugo", "Nina", "Walter", "Clive", "Edith", "Maude", "Greta", "Nolan", "Celia", "Seth", "Ida", "Vera", "Ruth", "Amos", "Lena", "Willa", "Nils", "Cora", "Merrick", "Enid", "Petra", "Ross", "Pia", "Jude", "Shay", "Dell", "Glen", "Faye", "Kerr", "Brynn", "Lisle", "Mab", "Rhys", "Clem", "Gale", "Boyd", "Hob", "Nairn", "Cole", "Nye", "Yew", "Pry", "Orrin", "Venn", "Haim", "Senn", "Voss", "Cade", "Kern", "Phel", "Tarn", "Quill", "Wend", "Sile", "Jute", "Harl", "Neve", "Luth", "Ewan", "Maren", "Hollin", "Tansy", "Solt", "Quern", "Arlo", "Keel", "Weske", "Doss", "Yarrow", "Peck", "Vetch", "Odell", "Brigg", "Maeve", "Jory", "Perrin", "Hester", "Gwyn", "Idris", "Brea", "Ansel", "Colm", "Rho", "Lumen", "Kit", "Sera", "Pim", "Joss", "Clinden", "Ness", "Edda", "Tess", "Ivo", "Wynn", "Quin", "Mara", "Sable", "Holt", "Lin", "Opal"]:
+		_expect(not Heroon.PEOPLE.has(forbidden_person), "heroon cast must not take %s" % forbidden_person)
+	_expect(Heroon.role_phrase("Egred") == "the heroon hand", "the heroon should call Egred the heroon hand")
+	_expect(Heroon.role_phrase("Egric") == "the katsura hand", "the heroon should call Egric the katsura hand")
+	_expect(Heroon.role_phrase("Egwine") == "the bastion clerk", "the heroon should call Egwine the bastion clerk")
+	for forbidden_place in ["catacomb", "berm", "jo", "hypogeum", "glacis", "bo", "charnel", "hoarding", "kyoketsu", "ossuary", "lowside", "surujin", "cathedra", "lychnoscope", "manriki", "martyrium", "arrowloop", "kusarifundo", "prostas", "battlement", "chigiriki", "pastas", "rampart", "jumonji", "megaron", "alure", "corsesque", "adyton", "loophole", "poleaxe", "opisthodomos", "balistraria", "pollaxe", "lararium", "machicolation", "daneaxe", "vestibulum", "stringcourse", "verutum", "compluvium", "extrados", "framea", "camera", "intrados", "kusarigama", "baptistery", "splay", "rawcon", "skeuophylakion", "reveal", "spetum", "parecclesion", "crenel", "roncone", "katholikon", "merlon", "kontos", "trapeza", "embrasure", "sarissa", "templon", "fenestella", "hasta", "synthronon", "hagioscope", "pilum", "pastophoria", "squint", "scythe", "prothesis", "eaves", "couse", "diaconicon", "verge", "ahlspiess", "maenianum", "barge", "korseke", "coenaculum", "ridge", "sparth", "cenaculum", "sacring", "bardiche", "cenatio", "sanctusbell", "plancon", "diaeta", "matroneum", "goedendag", "gynaeceum", "pediment", "gisarme", "andron", "epistyle", "jedburgh", "oecus", "akroterion", "lochaber", "impluvium", "antefix", "jeddart", "peristylium", "acroterion", "partizan", "xystus", "aetoma", "corseque", "spital", "crowstep", "ranseur", "hospitium", "rhenish", "trident", "latrine", "baldacchino", "spontoon", "bower", "dome", "partisan", "dovecote", "lookout", "halberd", "palaestra", "gazebo", "guisarme", "olearium", "mirador", "fauchard", "unctorium", "exedra", "vouge", "laconicum", "rotunda", "glaive", "sudatorium", "monopteros", "falx", "apodyterium", "tempietto", "shillelagh", "praefurnium", "aedicula", "tetsubo", "pentice", "bellcote", "tekko", "consistory", "tourelle", "nunchaku", "dortoir", "tabernacle", "tanbo", "novices", "aedicule", "hanbo", "calefactorium", "tholos", "kuwa", "dayroom", "lantern", "jutte", "auditory", "louvre", "tonfa", "collatio", "steeple", "sai", "nightstair", "dormer", "katana", "daystair", "gablet", "uchigatana", "reclusory", "lucarne", "kanabo", "portico", "canopy", "bisento", "vestiary", "dossal", "nata", "guesten", "minaret", "nodachi", "fratry", "campanile", "tachi", "hostry", "belvedere", "wakizashi", "checker", "bartizan", "tanto", "farmery", "turret", "kiguchi", "muniment", "cupola", "chona", "parlor", "fleche", "shiage", "dormitory", "aumbry", "nakashi", "warming", "confessio", "tsuki", "atrium", "ciborium", "kigoroshi", "caldarium", "anchorage", "atari", "infirmary", "westwork", "masakari", "almonry", "belfry", "uchigane", "frater", "spire", "keshi", "necessarium", "tester", "kozuchi", "privy", "pyx", "sashigane", "stable", "retable", "sumitsubo", "byre", "lavabo", "kiri", "mews", "misericord", "sori", "armoury", "carrel", "tataki", "linhay", "baldachin", "mukomachi", "granary", "piscina", "kogatana", "laundry", "tympanum", "shakuri", "napery", "stoup", "sakuri", "saucery", "shrine", "kamanza", "spicery", "sanctuary", "kushihiki", "ewery", "reliquary", "mentori", "garderobe", "parclose", "sokomaru", "wardrobe", "garth", "yariganna", "chandlery", "feretory", "genno", "parlour", "chapter", "kanna", "stillroom", "sacristy", "nomi", "dairy", "sacrarium", "kuginuki", "buttery", "parvis", "yokobiki", "larder", "chancel", "anakagi", "scullery", "rood", "uba", "closet", "lectern", "mawashi", "solar", "tribune", "hikitori", "attic", "loggia", "kugihiki", "garret", "oriel", "anahiki", "crypt", "chantry", "maebiki", "slype", "aumbrey", "azebiki", "reredos", "credence", "nokogiri", "pulpitum", "sedilia", "kataba", "chevet", "locutory", "ryoba", "dorter", "galilee", "dozuki", "retrochoir", "refectory", "lozenge", "clerestory", "presbytery", "tinttool", "triforium", "calefactory", "elliptic", "undercroft", "scriptorium", "onglette", "ambulatory", "oratory", "burin", "chapel", "quire", "graver", "cloister", "vestry", "slick", "narthex", "aisle", "broach", "transept", "porch", "reamer", "apse", "perch", "fid", "nave", "settle", "bodkin", "bole", "trestle", "fillister", "socle", "holdfast", "hatchet", "plinth", "trammel", "template", "sycamore", "compass", "trying", "beech", "burnisher", "drawshave", "ogee", "nosing", "rounder", "dentil", "bullnose", "twibil", "bolection", "inshave", "froe", "hollow", "riffler", "scorp", "block", "file", "travisher", "scratch", "snib", "veiner", "knife", "punch", "scribe", "bit", "auger", "brace", "jointer", "smoother", "fore", "drawknife", "spokeshave", "firmer", "plough", "float", "gimlet", "router", "scraper", "adze", "gouge", "rasp", "bevel", "saw", "square", "bead", "plane", "gauge", "mallet", "chisel", "last", "awl", "vise", "stile", "apron", "press", "loft", "bench", "shop", "yard", "cellar", "shed", "rail", "kettle", "walk", "vat", "line", "nursery", "row", "gate", "lehr", "marver", "pot", "gallery", "stair", "pan", "cistern", "rake_bay"]:
+		_expect(not Heroon.PLACES.has(forbidden_place), "heroon rooms must not take the %s" % forbidden_place)
+	_expect(not Heroon.HOURS.has("6"), "heroon hours must not take 6")
+	_expect(not Heroon.HOURS.has("7"), "heroon hours must not take 7")
+	_expect(not Heroon.HOURS.has("8"), "heroon hours must not take 8")
+	_expect(not Heroon.HOURS.has("9"), "heroon hours must not take 9")
+	_expect(not Heroon.HOURS.has("10"), "heroon hours must not take 10")
+	_expect(not Heroon.HOURS.has("60"), "heroon hours must not take 60")
+	_expect(not Heroon.HOURS.has("61"), "heroon hours must not take 61")
+	_expect(not Heroon.HOURS.has("62"), "heroon hours must not take 62")
+	_expect(not Heroon.HOURS.has("63"), "heroon hours must not take 63")
+	_expect(not Heroon.HOURS.has("64"), "heroon hours must not take 64")
+	_expect(not Heroon.HOURS.has("65"), "heroon hours must not take 65")
+	_expect(not Heroon.HOURS.has("66"), "heroon hours must not take 66")
+	_expect(not Heroon.HOURS.has("67"), "heroon hours must not take 67")
+	_expect(not Heroon.HOURS.has("68"), "heroon hours must not take 68")
+	_expect(not Heroon.HOURS.has("69"), "heroon hours must not take 69")
+	_expect(not Heroon.HOURS.has("70"), "heroon hours must not take 70")
+	_expect(not Heroon.HOURS.has("71"), "heroon hours must not take 71")
+	_expect(not Heroon.HOURS.has("72"), "heroon hours must not take 72")
+	_expect(not Heroon.HOURS.has("73"), "heroon hours must not take 73")
+	_expect(not Heroon.HOURS.has("74"), "heroon hours must not take 74")
+	_expect(not Heroon.HOURS.has("75"), "heroon hours must not take 75")
+	_expect(not Heroon.HOURS.has("76"), "heroon hours must not take 76")
+	_expect(not Heroon.HOURS.has("77"), "heroon hours must not take 77")
+	_expect(not Heroon.HOURS.has("78"), "heroon hours must not take 78")
+	_expect(not Heroon.HOURS.has("79"), "heroon hours must not take 79")
+	_expect(not Heroon.HOURS.has("80"), "heroon hours must not take 80")
+	_expect(not Heroon.HOURS.has("81"), "heroon hours must not take 81")
+	_expect(not Heroon.HOURS.has("82"), "heroon hours must not take 82")
+	_expect(not Heroon.HOURS.has("83"), "heroon hours must not take 83")
+	_expect(not Heroon.HOURS.has("84"), "heroon hours must not take 84")
+	_expect(not Heroon.HOURS.has("85"), "heroon hours must not take 85")
+	_expect(not Heroon.HOURS.has("86"), "heroon hours must not take 86")
+	_expect(not Heroon.HOURS.has("87"), "heroon hours must not take 87")
+	_expect(not Heroon.HOURS.has("88"), "heroon hours must not take 88")
+	_expect(not Heroon.HOURS.has("89"), "heroon hours must not take 89")
+	_expect(not Heroon.HOURS.has("90"), "heroon hours must not take 90")
+	_expect(not Heroon.HOURS.has("91"), "heroon hours must not take 91")
+	_expect(not Heroon.HOURS.has("92"), "heroon hours must not take 92")
+	_expect(not Heroon.HOURS.has("93"), "heroon hours must not take 93")
+	_expect(not Heroon.HOURS.has("94"), "heroon hours must not take 94")
+	_expect(not Heroon.HOURS.has("95"), "heroon hours must not take 95")
+	_expect(not Heroon.HOURS.has("96"), "heroon hours must not take 96")
+	_expect(not Heroon.HOURS.has("97"), "heroon hours must not take 97")
+	_expect(not Heroon.HOURS.has("98"), "heroon hours must not take 98")
+	_expect(not Heroon.HOURS.has("99"), "heroon hours must not take 99")
+	_expect(not Heroon.HOURS.has("100"), "heroon hours must not take 100")
+	_expect(not Heroon.HOURS.has("101"), "heroon hours must not take 101")
+	_expect(not Heroon.HOURS.has("102"), "heroon hours must not take 102")
+	_expect(not Heroon.HOURS.has("103"), "heroon hours must not take 103")
+	_expect(not Heroon.HOURS.has("104"), "heroon hours must not take 104")
+	_expect(not Heroon.HOURS.has("105"), "heroon hours must not take 105")
+	_expect(not Heroon.HOURS.has("106"), "heroon hours must not take 106")
+	_expect(not Heroon.HOURS.has("107"), "heroon hours must not take 107")
+	_expect(not Heroon.HOURS.has("108"), "heroon hours must not take 108")
+	_expect(not Heroon.HOURS.has("109"), "heroon hours must not take 109")
+	_expect(not Heroon.HOURS.has("110"), "heroon hours must not take 110")
+	_expect(not Heroon.HOURS.has("111"), "heroon hours must not take 111")
+	_expect(not Heroon.HOURS.has("112"), "heroon hours must not take 112")
+	_expect(not Heroon.HOURS.has("113"), "heroon hours must not take 113")
+	_expect(not Heroon.HOURS.has("114"), "heroon hours must not take 114")
+	_expect(not Heroon.HOURS.has("115"), "heroon hours must not take 115")
+	_expect(not Heroon.HOURS.has("116"), "heroon hours must not take 116")
+	_expect(not Heroon.HOURS.has("117"), "heroon hours must not take 117")
+	_expect(not Heroon.HOURS.has("118"), "heroon hours must not take 118")
+	_expect(not Heroon.HOURS.has("119"), "heroon hours must not take 119")
+	_expect(not Heroon.HOURS.has("120"), "heroon hours must not take 120")
+	_expect(not Heroon.HOURS.has("121"), "heroon hours must not take 121")
+	_expect(not Heroon.HOURS.has("122"), "heroon hours must not take 122")
+	_expect(not Heroon.HOURS.has("123"), "heroon hours must not take 123")
+	_expect(not Heroon.HOURS.has("124"), "heroon hours must not take 124")
+	_expect(not Heroon.HOURS.has("125"), "heroon hours must not take 125")
+	_expect(not Heroon.HOURS.has("126"), "heroon hours must not take 126")
+	_expect(not Heroon.HOURS.has("127"), "heroon hours must not take 127")
+	_expect(not Heroon.HOURS.has("128"), "heroon hours must not take 128")
+	_expect(not Heroon.HOURS.has("129"), "heroon hours must not take 129")
+	_expect(not Heroon.HOURS.has("130"), "heroon hours must not take 130")
+	_expect(not Heroon.HOURS.has("131"), "heroon hours must not take 131")
+	_expect(not Heroon.HOURS.has("132"), "heroon hours must not take 132")
+	_expect(not Heroon.HOURS.has("133"), "heroon hours must not take 133")
+	_expect(not Heroon.HOURS.has("134"), "heroon hours must not take 134")
+	_expect(not Heroon.HOURS.has("135"), "heroon hours must not take 135")
+	_expect(not Heroon.HOURS.has("136"), "heroon hours must not take 136")
+	_expect(not Heroon.HOURS.has("137"), "heroon hours must not take 137")
+	_expect(not Heroon.HOURS.has("138"), "heroon hours must not take 138")
+	_expect(not Heroon.HOURS.has("139"), "heroon hours must not take 139")
+	_expect(not Heroon.HOURS.has("140"), "heroon hours must not take 140")
+	_expect(not Heroon.HOURS.has("141"), "heroon hours must not take 141")
+	_expect(not Heroon.HOURS.has("142"), "heroon hours must not take 142")
+	_expect(not Heroon.HOURS.has("143"), "heroon hours must not take 143")
+	_expect(not Heroon.HOURS.has("144"), "heroon hours must not take 144")
+	_expect(not Heroon.HOURS.has("145"), "heroon hours must not take 145")
+	_expect(not Heroon.HOURS.has("146"), "heroon hours must not take 146")
+	_expect(not Heroon.HOURS.has("147"), "heroon hours must not take 147")
+	_expect(not Heroon.HOURS.has("148"), "heroon hours must not take 148")
+	_expect(not Heroon.HOURS.has("149"), "heroon hours must not take 149")
+	_expect(not Heroon.HOURS.has("150"), "heroon hours must not take 150")
+	_expect(not Heroon.HOURS.has("151"), "heroon hours must not take 151")
+	_expect(not Heroon.HOURS.has("152"), "heroon hours must not take 152")
+	_expect(not Heroon.HOURS.has("153"), "heroon hours must not take 153")
+	_expect(not Heroon.HOURS.has("154"), "heroon hours must not take 154")
+	_expect(not Heroon.HOURS.has("155"), "heroon hours must not take 155")
+	_expect(not Heroon.HOURS.has("156"), "heroon hours must not take 156")
+	_expect(not Heroon.HOURS.has("157"), "heroon hours must not take 157")
+	_expect(not Heroon.HOURS.has("158"), "heroon hours must not take 158")
+	_expect(not Heroon.HOURS.has("159"), "heroon hours must not take 159")
+	_expect(not Heroon.HOURS.has("160"), "heroon hours must not take 160")
+	_expect(not Heroon.HOURS.has("161"), "heroon hours must not take 161")
+	_expect(not Heroon.HOURS.has("162"), "heroon hours must not take 162")
+	_expect(not Heroon.HOURS.has("163"), "heroon hours must not take 163")
+	_expect(not Heroon.HOURS.has("164"), "heroon hours must not take 164")
+	_expect(not Heroon.HOURS.has("165"), "heroon hours must not take 165")
+	_expect(not Heroon.HOURS.has("166"), "heroon hours must not take 166")
+	_expect(not Heroon.HOURS.has("167"), "heroon hours must not take 167")
+	_expect(not Heroon.HOURS.has("168"), "heroon hours must not take 168")
+	_expect(not Heroon.HOURS.has("169"), "heroon hours must not take 169")
+	_expect(not Heroon.HOURS.has("170"), "heroon hours must not take 170")
+	_expect(not Heroon.HOURS.has("171"), "heroon hours must not take 171")
+	_expect(not Heroon.HOURS.has("172"), "heroon hours must not take 172")
+	_expect(not Heroon.HOURS.has("173"), "heroon hours must not take 173")
+	_expect(not Heroon.HOURS.has("174"), "heroon hours must not take 174")
+	_expect(not Heroon.HOURS.has("175"), "heroon hours must not take 175")
+	_expect(not Heroon.HOURS.has("176"), "heroon hours must not take 176")
+	_expect(not Heroon.HOURS.has("177"), "heroon hours must not take 177")
+	_expect(not Heroon.HOURS.has("178"), "heroon hours must not take 178")
+	_expect(not Heroon.HOURS.has("179"), "heroon hours must not take 179")
+	_expect(not Heroon.HOURS.has("180"), "heroon hours must not take 180")
+	_expect(not Heroon.HOURS.has("181"), "heroon hours must not take 181")
+	_expect(not Heroon.HOURS.has("182"), "heroon hours must not take 182")
+	_expect(not Heroon.HOURS.has("183"), "heroon hours must not take 183")
+	_expect(not Heroon.HOURS.has("184"), "heroon hours must not take 184")
+	_expect(not Heroon.HOURS.has("185"), "heroon hours must not take 185")
+	_expect(not Heroon.HOURS.has("186"), "heroon hours must not take 186")
+	_expect(not Heroon.HOURS.has("187"), "heroon hours must not take 187")
+	_expect(not Heroon.HOURS.has("188"), "heroon hours must not take 188")
+	_expect(not Heroon.HOURS.has("189"), "heroon hours must not take 189")
+	_expect(not Heroon.HOURS.has("190"), "heroon hours must not take 190")
+	_expect(not Heroon.HOURS.has("191"), "heroon hours must not take 191")
+	_expect(not Heroon.HOURS.has("192"), "heroon hours must not take 192")
+	_expect(not Heroon.HOURS.has("193"), "heroon hours must not take 193")
+	_expect(not Heroon.HOURS.has("194"), "heroon hours must not take 194")
+	_expect(not Heroon.HOURS.has("195"), "heroon hours must not take 195")
+	_expect(not Heroon.HOURS.has("196"), "heroon hours must not take 196")
+	_expect(not Heroon.HOURS.has("197"), "heroon hours must not take 197")
+	_expect(not Heroon.HOURS.has("198"), "heroon hours must not take 198")
+	_expect(not Heroon.HOURS.has("199"), "heroon hours must not take 199")
+	_expect(not Heroon.HOURS.has("200"), "heroon hours must not take 200")
+	_expect(not Heroon.HOURS.has("211"), "heroon hours must not take 211")
+	_expect(not Heroon.HOURS.has("212"), "heroon hours must not take 212")
+	_expect(not Heroon.HOURS.has("213"), "heroon hours must not take 213")
+	_expect(not Heroon.HOURS.has("214"), "heroon hours must not take 214")
+	_expect(not Heroon.HOURS.has("215"), "heroon hours must not take 215")
+	_expect(not Heroon.HOURS.has("216"), "heroon hours must not take 216")
+	_expect(not Heroon.HOURS.has("217"), "heroon hours must not take 217")
+	_expect(not Heroon.HOURS.has("218"), "heroon hours must not take 218")
+	_expect(not Heroon.HOURS.has("219"), "heroon hours must not take 219")
+	_expect(not Heroon.HOURS.has("220"), "heroon hours must not take 220")
+	_expect(not Heroon.HOURS.has("221"), "heroon hours must not take 221")
+	_expect(not Heroon.HOURS.has("222"), "heroon hours must not take 222")
+	_expect(not Heroon.HOURS.has("223"), "heroon hours must not take 223")
+	_expect(not Heroon.HOURS.has("224"), "heroon hours must not take 224")
+	_expect(not Heroon.HOURS.has("225"), "heroon hours must not take 225")
+	_expect(not Heroon.HOURS.has("226"), "heroon hours must not take 226")
+	_expect(not Heroon.HOURS.has("227"), "heroon hours must not take 227")
+	_expect(not Heroon.HOURS.has("228"), "heroon hours must not take 228")
+	_expect(not Heroon.HOURS.has("229"), "heroon hours must not take 229")
+	_expect(not Heroon.HOURS.has("230"), "heroon hours must not take 230")
+	_expect(not Heroon.HOURS.has("231"), "heroon hours must not take 231")
+	_expect(not Heroon.HOURS.has("232"), "heroon hours must not take 232")
+	_expect(not Heroon.HOURS.has("233"), "heroon hours must not take 233")
+	_expect(not Heroon.HOURS.has("234"), "heroon hours must not take 234")
+	_expect(not Heroon.HOURS.has("235"), "heroon hours must not take 235")
+	_expect(not Heroon.HOURS.has("236"), "heroon hours must not take 236")
+	_expect(not Heroon.HOURS.has("237"), "heroon hours must not take 237")
+	_expect(not Heroon.HOURS.has("238"), "heroon hours must not take 238")
+	_expect(not Heroon.HOURS.has("239"), "heroon hours must not take 239")
+	_expect(not Heroon.HOURS.has("240"), "heroon hours must not take 240")
+	_expect(not Heroon.HOURS.has("241"), "heroon hours must not take 241")
+	_expect(not Heroon.HOURS.has("242"), "heroon hours must not take 242")
+	_expect(not Heroon.HOURS.has("243"), "heroon hours must not take 243")
+	_expect(not Heroon.HOURS.has("244"), "heroon hours must not take 244")
+	_expect(not Heroon.HOURS.has("245"), "heroon hours must not take 245")
+	_expect(not Heroon.HOURS.has("246"), "heroon hours must not take 246")
+	_expect(not Heroon.HOURS.has("247"), "heroon hours must not take 247")
+	_expect(not Heroon.HOURS.has("248"), "heroon hours must not take 248")
+	_expect(not Heroon.HOURS.has("249"), "heroon hours must not take 249")
+	_expect(not Heroon.HOURS.has("250"), "heroon hours must not take 250")
+	_expect(not Heroon.HOURS.has("251"), "heroon hours must not take 251")
+	_expect(not Heroon.HOURS.has("252"), "heroon hours must not take 252")
+	_expect(not Heroon.HOURS.has("253"), "heroon hours must not take 253")
+	_expect(not Heroon.HOURS.has("254"), "heroon hours must not take 254")
+	_expect(not Heroon.HOURS.has("255"), "heroon hours must not take 255")
+	_expect(not Heroon.HOURS.has("256"), "heroon hours must not take 256")
+	_expect(not Heroon.HOURS.has("257"), "heroon hours must not take 257")
+	_expect(not Heroon.HOURS.has("258"), "heroon hours must not take 258")
+	_expect(not Heroon.HOURS.has("259"), "heroon hours must not take 259")
+	_expect(not Heroon.HOURS.has("260"), "heroon hours must not take 260")
+	_expect(not Heroon.HOURS.has("261"), "heroon hours must not take 261")
+	_expect(not Heroon.HOURS.has("262"), "heroon hours must not take 262")
+	_expect(not Heroon.HOURS.has("263"), "heroon hours must not take 263")
+	_expect(not Heroon.HOURS.has("264"), "heroon hours must not take 264")
+	_expect(not Heroon.HOURS.has("265"), "heroon hours must not take 265")
+	_expect(not Heroon.HOURS.has("266"), "heroon hours must not take 266")
+	_expect(not Heroon.HOURS.has("267"), "heroon hours must not take 267")
+	_expect(not Heroon.HOURS.has("268"), "heroon hours must not take 268")
+	_expect(not Heroon.HOURS.has("269"), "heroon hours must not take 269")
+	_expect(not Heroon.HOURS.has("270"), "heroon hours must not take 270")
+	_expect(not Heroon.HOURS.has("271"), "heroon hours must not take 271")
+	_expect(not Heroon.HOURS.has("272"), "heroon hours must not take 272")
+	_expect(not Heroon.HOURS.has("273"), "heroon hours must not take 273")
+	_expect(not Heroon.HOURS.has("274"), "heroon hours must not take 274")
+	_expect(not Heroon.HOURS.has("275"), "heroon hours must not take 275")
+	_expect(not Heroon.HOURS.has("276"), "heroon hours must not take 276")
+	_expect(not Heroon.HOURS.has("277"), "heroon hours must not take 277")
+	_expect(not Heroon.HOURS.has("278"), "heroon hours must not take 278")
+	_expect(not Heroon.HOURS.has("279"), "heroon hours must not take 279")
+	_expect(not Heroon.HOURS.has("280"), "heroon hours must not take 280")
+	_expect(not Heroon.HOURS.has("281"), "heroon hours must not take 281")
+	_expect(not Heroon.HOURS.has("282"), "heroon hours must not take 282")
+	_expect(not Heroon.HOURS.has("283"), "heroon hours must not take 283")
+	_expect(not Heroon.HOURS.has("284"), "heroon hours must not take 284")
+	_expect(not Heroon.HOURS.has("285"), "heroon hours must not take 285")
+	_expect(not Heroon.HOURS.has("286"), "heroon hours must not take 286")
+	_expect(not Heroon.HOURS.has("287"), "heroon hours must not take 287")
+	_expect(not Heroon.HOURS.has("288"), "heroon hours must not take 288")
+	_expect(not Heroon.HOURS.has("289"), "heroon hours must not take 289")
+	_expect(not Heroon.HOURS.has("290"), "heroon hours must not take 290")
+	_expect(not Heroon.HOURS.has("291"), "heroon hours must not take 291")
+	_expect(not Heroon.HOURS.has("292"), "heroon hours must not take 292")
+	_expect(not Heroon.HOURS.has("293"), "heroon hours must not take 293")
+	_expect(not Heroon.HOURS.has("294"), "heroon hours must not take 294")
+	_expect(not Heroon.HOURS.has("295"), "heroon hours must not take 295")
+	_expect(not Heroon.HOURS.has("296"), "heroon hours must not take 296")
+	_expect(not Heroon.HOURS.has("297"), "heroon hours must not take 297")
+	_expect(not Heroon.HOURS.has("298"), "heroon hours must not take 298")
+	_expect(not Heroon.HOURS.has("299"), "heroon hours must not take 299")
+	_expect(not Heroon.HOURS.has("300"), "heroon hours must not take 300")
+	_expect(not Heroon.HOURS.has("301"), "heroon hours must not take 301")
+	_expect(not Heroon.HOURS.has("302"), "heroon hours must not take 302")
+	_expect(not Heroon.HOURS.has("303"), "heroon hours must not take 303")
+	_expect(not Heroon.HOURS.has("304"), "heroon hours must not take 304")
+	_expect(not Heroon.HOURS.has("305"), "heroon hours must not take 305")
+	_expect(not Heroon.HOURS.has("306"), "heroon hours must not take 306")
+	_expect(not Heroon.HOURS.has("307"), "heroon hours must not take 307")
+	_expect(not Heroon.HOURS.has("308"), "heroon hours must not take 308")
+	_expect(not Heroon.HOURS.has("309"), "heroon hours must not take 309")
+	_expect(not Heroon.HOURS.has("310"), "heroon hours must not take 310")
+	_expect(not Heroon.HOURS.has("311"), "heroon hours must not take 311")
+	_expect(not Heroon.HOURS.has("312"), "heroon hours must not take 312")
+	_expect(not Heroon.HOURS.has("313"), "heroon hours must not take 313")
+	_expect(not Heroon.HOURS.has("314"), "heroon hours must not take 314")
+	_expect(not Heroon.HOURS.has("315"), "heroon hours must not take 315")
+	_expect(not Heroon.HOURS.has("316"), "heroon hours must not take 316")
+	_expect(not Heroon.HOURS.has("317"), "heroon hours must not take 317")
+	_expect(not Heroon.HOURS.has("318"), "heroon hours must not take 318")
+	_expect(not Heroon.HOURS.has("319"), "heroon hours must not take 319")
+	_expect(not Heroon.HOURS.has("320"), "heroon hours must not take 320")
+	_expect(not Heroon.HOURS.has("321"), "heroon hours must not take 321")
+	_expect(not Heroon.HOURS.has("322"), "heroon hours must not take 322")
+	_expect(not Heroon.HOURS.has("323"), "heroon hours must not take 323")
+	_expect(not Heroon.HOURS.has("324"), "heroon hours must not take 324")
+	_expect(not Heroon.HOURS.has("325"), "heroon hours must not take 325")
+	_expect(not Heroon.HOURS.has("326"), "heroon hours must not take 326")
+	_expect(not Heroon.HOURS.has("327"), "heroon hours must not take 327")
+	_expect(not Heroon.HOURS.has("328"), "heroon hours must not take 328")
+	_expect(not Heroon.HOURS.has("329"), "heroon hours must not take 329")
+	_expect(not Heroon.HOURS.has("330"), "heroon hours must not take 330")
+	_expect(not Heroon.HOURS.has("331"), "heroon hours must not take 331")
+	_expect(not Heroon.HOURS.has("332"), "heroon hours must not take 332")
+	_expect(not Heroon.HOURS.has("333"), "heroon hours must not take 333")
+	_expect(not Heroon.HOURS.has("334"), "heroon hours must not take 334")
+	_expect(not Heroon.HOURS.has("335"), "heroon hours must not take 335")
+	_expect(not Heroon.HOURS.has("336"), "heroon hours must not take 336")
+	_expect(not Heroon.HOURS.has("337"), "heroon hours must not take 337")
+	_expect(not Heroon.HOURS.has("338"), "heroon hours must not take 338")
+	_expect(not Heroon.HOURS.has("339"), "heroon hours must not take 339")
+	_expect(not Heroon.HOURS.has("340"), "heroon hours must not take 340")
+	_expect(not Heroon.HOURS.has("341"), "heroon hours must not take 341")
+	_expect(not Heroon.HOURS.has("342"), "heroon hours must not take 342")
+	_expect(not Heroon.HOURS.has("343"), "heroon hours must not take 343")
+	_expect(not Heroon.HOURS.has("344"), "heroon hours must not take 344")
+	_expect(not Heroon.HOURS.has("345"), "heroon hours must not take 345")
+	_expect(not Heroon.HOURS.has("346"), "heroon hours must not take 346")
+	_expect(not Heroon.HOURS.has("347"), "heroon hours must not take 347")
+	_expect(not Heroon.HOURS.has("348"), "heroon hours must not take 348")
+	_expect(not Heroon.HOURS.has("349"), "heroon hours must not take 349")
+	_expect(not Heroon.HOURS.has("350"), "heroon hours must not take 350")
+	_expect(not Heroon.HOURS.has("351"), "heroon hours must not take 351")
+	_expect(not Heroon.HOURS.has("352"), "heroon hours must not take 352")
+	_expect(not Heroon.HOURS.has("353"), "heroon hours must not take 353")
+	_expect(not Heroon.HOURS.has("354"), "heroon hours must not take 354")
+	_expect(not Heroon.HOURS.has("355"), "heroon hours must not take 355")
+	_expect(not Heroon.HOURS.has("356"), "heroon hours must not take 356")
+	_expect(not Heroon.HOURS.has("357"), "heroon hours must not take 357")
+	_expect(not Heroon.HOURS.has("358"), "heroon hours must not take 358")
+	_expect(not Heroon.HOURS.has("359"), "heroon hours must not take 359")
+	_expect(not Heroon.HOURS.has("360"), "heroon hours must not take 360")
+	_expect(not Heroon.HOURS.has("361"), "heroon hours must not take 361")
+	_expect(not Heroon.HOURS.has("362"), "heroon hours must not take 362")
+	_expect(not Heroon.HOURS.has("363"), "heroon hours must not take 363")
+	_expect(not Heroon.HOURS.has("364"), "heroon hours must not take 364")
+	_expect(not Heroon.HOURS.has("365"), "heroon hours must not take 365")
+	_expect(not Heroon.HOURS.has("366"), "heroon hours must not take 366")
+	_expect(not Heroon.HOURS.has("367"), "heroon hours must not take 367")
+	_expect(not Heroon.HOURS.has("368"), "heroon hours must not take 368")
+	_expect(not Heroon.HOURS.has("369"), "heroon hours must not take 369")
+	_expect(not Heroon.HOURS.has("370"), "heroon hours must not take 370")
+	_expect(not Heroon.HOURS.has("371"), "heroon hours must not take 371")
+	_expect(not Heroon.HOURS.has("372"), "heroon hours must not take 372")
+	_expect(not Heroon.HOURS.has("373"), "heroon hours must not take 373")
+	_expect(not Heroon.HOURS.has("374"), "heroon hours must not take 374")
+	_expect(not Heroon.HOURS.has("375"), "heroon hours must not take 375")
+	_expect(not Heroon.HOURS.has("376"), "heroon hours must not take 376")
+	_expect(not Heroon.HOURS.has("377"), "heroon hours must not take 377")
+	_expect(not Heroon.HOURS.has("378"), "heroon hours must not take 378")
+	_expect(not Heroon.HOURS.has("379"), "heroon hours must not take 379")
+	_expect(not Heroon.HOURS.has("380"), "heroon hours must not take 380")
+	_expect(not Heroon.HOURS.has("381"), "heroon hours must not take 381")
+	_expect(not Heroon.HOURS.has("382"), "heroon hours must not take 382")
+	_expect(not Heroon.HOURS.has("383"), "heroon hours must not take 383")
+	_expect(not Heroon.HOURS.has("384"), "heroon hours must not take 384")
+	_expect(not Heroon.HOURS.has("385"), "heroon hours must not take 385")
+	_expect(not Heroon.HOURS.has("386"), "heroon hours must not take 386")
+	_expect(not Heroon.HOURS.has("387"), "heroon hours must not take 387")
+	_expect(not Heroon.HOURS.has("388"), "heroon hours must not take 388")
+	_expect(not Heroon.HOURS.has("389"), "heroon hours must not take 389")
+	_expect(not Heroon.HOURS.has("390"), "heroon hours must not take 390")
+	_expect(not Heroon.HOURS.has("391"), "heroon hours must not take 391")
+	_expect(not Heroon.HOURS.has("392"), "heroon hours must not take 392")
+	_expect(not Heroon.HOURS.has("393"), "heroon hours must not take 393")
+	_expect(not Heroon.HOURS.has("394"), "heroon hours must not take 394")
+	_expect(not Heroon.HOURS.has("395"), "heroon hours must not take 395")
+	_expect(not Heroon.HOURS.has("396"), "heroon hours must not take 396")
+	_expect(not Heroon.HOURS.has("397"), "heroon hours must not take 397")
+	_expect(not Heroon.HOURS.has("398"), "heroon hours must not take 398")
+	_expect(not Heroon.HOURS.has("399"), "heroon hours must not take 399")
+	_expect(not Heroon.HOURS.has("400"), "heroon hours must not take 400")
+	_expect(not Heroon.HOURS.has("401"), "heroon hours must not take 401")
+	_expect(not Heroon.HOURS.has("402"), "heroon hours must not take 402")
+	_expect(not Heroon.HOURS.has("403"), "heroon hours must not take 403")
+	_expect(not Heroon.HOURS.has("404"), "heroon hours must not take 404")
+	_expect(not Heroon.HOURS.has("405"), "heroon hours must not take 405")
+	_expect(not Heroon.HOURS.has("406"), "heroon hours must not take 406")
+	_expect(not Heroon.HOURS.has("407"), "heroon hours must not take 407")
+	_expect(not Heroon.HOURS.has("408"), "heroon hours must not take 408")
+	_expect(not Heroon.HOURS.has("409"), "heroon hours must not take 409")
+	_expect(not Heroon.HOURS.has("410"), "heroon hours must not take 410")
+	_expect(not Heroon.HOURS.has("411"), "heroon hours must not take 411")
+	_expect(not Heroon.HOURS.has("412"), "heroon hours must not take 412")
+	_expect(not Heroon.HOURS.has("413"), "heroon hours must not take 413")
+	_expect(not Heroon.HOURS.has("414"), "heroon hours must not take 414")
+	_expect(not Heroon.HOURS.has("415"), "heroon hours must not take 415")
+	_expect(not Heroon.HOURS.has("416"), "heroon hours must not take 416")
+	_expect(not Heroon.HOURS.has("417"), "heroon hours must not take 417")
+	_expect(not Heroon.HOURS.has("418"), "heroon hours must not take 418")
+	_expect(not Heroon.HOURS.has("419"), "heroon hours must not take 419")
+	_expect(not Heroon.HOURS.has("420"), "heroon hours must not take 420")
+	_expect(not Heroon.HOURS.has("421"), "heroon hours must not take 421")
+	_expect(not Heroon.HOURS.has("422"), "heroon hours must not take 422")
+	_expect(not Heroon.HOURS.has("423"), "heroon hours must not take 423")
+	_expect(not Heroon.HOURS.has("424"), "heroon hours must not take 424")
+	_expect(not Heroon.HOURS.has("425"), "heroon hours must not take 425")
+	_expect(not Heroon.HOURS.has("426"), "heroon hours must not take 426")
+	_expect(not Heroon.HOURS.has("427"), "heroon hours must not take 427")
+	_expect(not Heroon.HOURS.has("428"), "heroon hours must not take 428")
+	_expect(not Heroon.HOURS.has("429"), "heroon hours must not take 429")
+	_expect(not Heroon.HOURS.has("430"), "heroon hours must not take 430")
+	_expect(not Heroon.HOURS.has("431"), "heroon hours must not take 431")
+	_expect(not Heroon.HOURS.has("432"), "heroon hours must not take 432")
+	_expect(not Heroon.HOURS.has("433"), "heroon hours must not take 433")
+	_expect(not Heroon.HOURS.has("434"), "heroon hours must not take 434")
+	_expect(not Heroon.HOURS.has("435"), "heroon hours must not take 435")
+	_expect(not Heroon.HOURS.has("436"), "heroon hours must not take 436")
+	_expect(not Heroon.HOURS.has("437"), "heroon hours must not take 437")
+	_expect(not Heroon.HOURS.has("438"), "heroon hours must not take 438")
+	_expect(not Heroon.HOURS.has("439"), "heroon hours must not take 439")
+	_expect(not Heroon.HOURS.has("440"), "heroon hours must not take 440")
+	_expect(not Heroon.HOURS.has("441"), "heroon hours must not take 441")
+	_expect(not Heroon.HOURS.has("442"), "heroon hours must not take 442")
+	_expect(not Heroon.HOURS.has("443"), "heroon hours must not take 443")
+	_expect(not Heroon.HOURS.has("444"), "heroon hours must not take 444")
+	_expect(not Heroon.HOURS.has("445"), "heroon hours must not take 445")
+	_expect(not Heroon.HOURS.has("446"), "heroon hours must not take 446")
+	_expect(not Heroon.HOURS.has("447"), "heroon hours must not take 447")
+	_expect(not Heroon.HOURS.has("448"), "heroon hours must not take 448")
+	_expect(not Heroon.HOURS.has("449"), "heroon hours must not take 449")
+	_expect(not Heroon.HOURS.has("450"), "heroon hours must not take 450")
+	_expect(not Heroon.HOURS.has("451"), "heroon hours must not take 451")
+	_expect(not Heroon.HOURS.has("452"), "heroon hours must not take 452")
+	_expect(not Heroon.HOURS.has("453"), "heroon hours must not take 453")
+	_expect(not Heroon.HOURS.has("454"), "heroon hours must not take 454")
+	_expect(not Heroon.HOURS.has("455"), "heroon hours must not take 455")
+	_expect(not Heroon.HOURS.has("456"), "heroon hours must not take 456")
+	_expect(not Heroon.HOURS.has("457"), "heroon hours must not take 457")
+	_expect(not Heroon.HOURS.has("458"), "heroon hours must not take 458")
+	_expect(not Heroon.HOURS.has("459"), "heroon hours must not take 459")
+	_expect(not Heroon.HOURS.has("460"), "heroon hours must not take 460")
+	_expect(not Heroon.HOURS.has("461"), "heroon hours must not take 461")
+	_expect(not Heroon.HOURS.has("462"), "heroon hours must not take 462")
+	_expect(not Heroon.HOURS.has("463"), "heroon hours must not take 463")
+	_expect(not Heroon.HOURS.has("464"), "heroon hours must not take 464")
+	_expect(not Heroon.HOURS.has("465"), "heroon hours must not take 465")
+	_expect(not Heroon.HOURS.has("466"), "heroon hours must not take 466")
+	_expect(not Heroon.HOURS.has("467"), "heroon hours must not take 467")
+	_expect(not Heroon.HOURS.has("468"), "heroon hours must not take 468")
+	_expect(not Heroon.HOURS.has("469"), "heroon hours must not take 469")
+	_expect(not Heroon.HOURS.has("470"), "heroon hours must not take 470")
+	_expect(not Heroon.HOURS.has("471"), "heroon hours must not take 471")
+	_expect(not Heroon.HOURS.has("472"), "heroon hours must not take 472")
+	_expect(not Heroon.HOURS.has("473"), "heroon hours must not take 473")
+	_expect(not Heroon.HOURS.has("474"), "heroon hours must not take 474")
+	_expect(not Heroon.HOURS.has("475"), "heroon hours must not take 475")
+	_expect(not Heroon.HOURS.has("476"), "heroon hours must not take 476")
+	_expect(not Heroon.HOURS.has("477"), "heroon hours must not take 477")
+	_expect(not Heroon.HOURS.has("478"), "heroon hours must not take 478")
+	_expect(not Heroon.HOURS.has("479"), "heroon hours must not take 479")
+	_expect(not Heroon.HOURS.has("480"), "heroon hours must not take 480")
+	_expect(not Heroon.HOURS.has("481"), "heroon hours must not take 481")
+	_expect(not Heroon.HOURS.has("482"), "heroon hours must not take 482")
+	_expect(not Heroon.HOURS.has("483"), "heroon hours must not take 483")
+	_expect(not Heroon.HOURS.has("484"), "heroon hours must not take 484")
+	_expect(not Heroon.HOURS.has("485"), "heroon hours must not take 485")
+	_expect(not Heroon.HOURS.has("486"), "heroon hours must not take 486")
+	_expect(not Heroon.HOURS.has("487"), "heroon hours must not take 487")
+	_expect(not Heroon.HOURS.has("488"), "heroon hours must not take 488")
+	_expect(not Heroon.HOURS.has("489"), "heroon hours must not take 489")
+	_expect(not Heroon.HOURS.has("490"), "heroon hours must not take 490")
+	_expect(not Heroon.HOURS.has("491"), "heroon hours must not take 491")
+	_expect(not Heroon.HOURS.has("492"), "heroon hours must not take 492")
+	_expect(not Heroon.HOURS.has("493"), "heroon hours must not take 493")
+	_expect(not Heroon.HOURS.has("494"), "heroon hours must not take 494")
+	_expect(not Heroon.HOURS.has("495"), "heroon hours must not take 495")
+	_expect(not Heroon.HOURS.has("496"), "heroon hours must not take 496")
+	_expect(not Heroon.HOURS.has("497"), "heroon hours must not take 497")
+	_expect(not Heroon.HOURS.has("498"), "heroon hours must not take 498")
+	_expect(not Heroon.HOURS.has("499"), "heroon hours must not take 499")
+	_expect(not Heroon.HOURS.has("500"), "heroon hours must not take 500")
+	_expect(not Heroon.HOURS.has("501"), "heroon hours must not take 501")
+	_expect(not Heroon.HOURS.has("502"), "heroon hours must not take 502")
+	_expect(not Heroon.HOURS.has("503"), "heroon hours must not take 503")
+	_expect(not Heroon.HOURS.has("504"), "heroon hours must not take 504")
+	_expect(not Heroon.HOURS.has("505"), "heroon hours must not take 505")
+	_expect(not Heroon.HOURS.has("506"), "heroon hours must not take 506")
+	_expect(not Heroon.HOURS.has("507"), "heroon hours must not take 507")
+	_expect(not Heroon.HOURS.has("508"), "heroon hours must not take 508")
+	_expect(not Heroon.HOURS.has("509"), "heroon hours must not take 509")
+	_expect(not Heroon.HOURS.has("510"), "heroon hours must not take 510")
+	_expect(not Heroon.HOURS.has("511"), "heroon hours must not take 511")
+	_expect(not Heroon.HOURS.has("512"), "heroon hours must not take 512")
+	_expect(not Heroon.HOURS.has("513"), "heroon hours must not take 513")
+	_expect(not Heroon.HOURS.has("514"), "heroon hours must not take 514")
+	_expect(not Heroon.HOURS.has("515"), "heroon hours must not take 515")
+	_expect(not Heroon.HOURS.has("516"), "heroon hours must not take 516")
+	_expect(not Heroon.HOURS.has("517"), "heroon hours must not take 517")
+	_expect(not Heroon.HOURS.has("518"), "heroon hours must not take 518")
+	_expect(not Heroon.HOURS.has("519"), "heroon hours must not take 519")
+	_expect(not Heroon.HOURS.has("520"), "heroon hours must not take 520")
+	_expect(not Heroon.HOURS.has("521"), "heroon hours must not take 521")
+	_expect(not Heroon.HOURS.has("522"), "heroon hours must not take 522")
+	_expect(not Heroon.HOURS.has("523"), "heroon hours must not take 523")
+	_expect(not Heroon.HOURS.has("524"), "heroon hours must not take 524")
+	_expect(not Heroon.HOURS.has("525"), "heroon hours must not take 525")
+	_expect(not Heroon.HOURS.has("526"), "heroon hours must not take 526")
+	_expect(not Heroon.HOURS.has("527"), "heroon hours must not take 527")
+	_expect(not Heroon.HOURS.has("528"), "heroon hours must not take 528")
+	_expect(not Heroon.HOURS.has("529"), "heroon hours must not take 529")
+	_expect(not Heroon.HOURS.has("530"), "heroon hours must not take 530")
+	_expect(not Heroon.HOURS.has("531"), "heroon hours must not take 531")
+	_expect(not Heroon.HOURS.has("532"), "heroon hours must not take 532")
+	_expect(not Heroon.HOURS.has("533"), "heroon hours must not take 533")
+	_expect(not Heroon.HOURS.has("534"), "heroon hours must not take 534")
+	_expect(not Heroon.HOURS.has("535"), "heroon hours must not take 535")
+	_expect(not Heroon.HOURS.has("536"), "heroon hours must not take 536")
+	_expect(not Heroon.HOURS.has("537"), "heroon hours must not take 537")
+	_expect(not Heroon.HOURS.has("538"), "heroon hours must not take 538")
+	_expect(not Heroon.HOURS.has("539"), "heroon hours must not take 539")
+	_expect(not Heroon.HOURS.has("540"), "heroon hours must not take 540")
+	_expect(not Heroon.HOURS.has("541"), "heroon hours must not take 541")
+	_expect(not Heroon.HOURS.has("542"), "heroon hours must not take 542")
+	_expect(not Heroon.HOURS.has("543"), "heroon hours must not take 543")
+	_expect(not Heroon.HOURS.has("544"), "heroon hours must not take 544")
+	_expect(not Heroon.HOURS.has("545"), "heroon hours must not take 545")
+	_expect(not Heroon.HOURS.has("546"), "heroon hours must not take 546")
+	_expect(not Heroon.HOURS.has("547"), "heroon hours must not take 547")
+	_expect(not Heroon.HOURS.has("548"), "heroon hours must not take 548")
+	_expect(not Heroon.HOURS.has("549"), "heroon hours must not take 549")
+	_expect(not Heroon.HOURS.has("550"), "heroon hours must not take 550")
+	_expect(not Heroon.HOURS.has("551"), "heroon hours must not take 551")
+	_expect(not Heroon.HOURS.has("552"), "heroon hours must not take 552")
+	_expect(not Heroon.HOURS.has("553"), "heroon hours must not take 553")
+	_expect(not Heroon.HOURS.has("554"), "heroon hours must not take 554")
+	_expect(not Heroon.HOURS.has("555"), "heroon hours must not take 555")
+	_expect(not Heroon.HOURS.has("556"), "heroon hours must not take 556")
+	_expect(not Heroon.HOURS.has("557"), "heroon hours must not take 557")
+	_expect(not Heroon.HOURS.has("558"), "heroon hours must not take 558")
+	_expect(not Heroon.HOURS.has("559"), "heroon hours must not take 559")
+	_expect(not Heroon.HOURS.has("560"), "heroon hours must not take 560")
+	_expect(not Heroon.HOURS.has("561"), "heroon hours must not take 561")
+	_expect(not Heroon.HOURS.has("562"), "heroon hours must not take 562")
+	_expect(not Heroon.HOURS.has("563"), "heroon hours must not take 563")
+	_expect(not Heroon.HOURS.has("564"), "heroon hours must not take 564")
+	_expect(not Heroon.HOURS.has("565"), "heroon hours must not take 565")
+	_expect(not Heroon.HOURS.has("566"), "heroon hours must not take 566")
+	_expect(not Heroon.HOURS.has("567"), "heroon hours must not take 567")
+	_expect(not Heroon.HOURS.has("568"), "heroon hours must not take 568")
+	_expect(not Heroon.HOURS.has("569"), "heroon hours must not take 569")
+	_expect(not Heroon.HOURS.has("570"), "heroon hours must not take 570")
+	_expect(not Heroon.HOURS.has("571"), "heroon hours must not take 571")
+	_expect(not Heroon.HOURS.has("572"), "heroon hours must not take 572")
+	_expect(not Heroon.HOURS.has("573"), "heroon hours must not take 573")
+	_expect(not Heroon.HOURS.has("574"), "heroon hours must not take 574")
+	_expect(not Heroon.HOURS.has("575"), "heroon hours must not take 575")
+	_expect(not Heroon.HOURS.has("576"), "heroon hours must not take 576")
+	_expect(not Heroon.HOURS.has("577"), "heroon hours must not take 577")
+	_expect(not Heroon.HOURS.has("578"), "heroon hours must not take 578")
+	_expect(not Heroon.HOURS.has("579"), "heroon hours must not take 579")
+	_expect(not Heroon.HOURS.has("580"), "heroon hours must not take 580")
+	_expect(not Heroon.HOURS.has("581"), "heroon hours must not take 581")
+	_expect(not Heroon.HOURS.has("582"), "heroon hours must not take 582")
+	_expect(not Heroon.HOURS.has("583"), "heroon hours must not take 583")
+	_expect(not Heroon.HOURS.has("584"), "heroon hours must not take 584")
+	_expect(not Heroon.HOURS.has("585"), "heroon hours must not take 585")
+	_expect(not Heroon.HOURS.has("586"), "heroon hours must not take 586")
+	_expect(not Heroon.HOURS.has("587"), "heroon hours must not take 587")
+	_expect(not Heroon.HOURS.has("588"), "heroon hours must not take 588")
+	_expect(not Heroon.HOURS.has("589"), "heroon hours must not take 589")
+	_expect(not Heroon.HOURS.has("590"), "heroon hours must not take 590")
+	_expect(not Heroon.HOURS.has("591"), "heroon hours must not take 591")
+	_expect(not Heroon.HOURS.has("592"), "heroon hours must not take 592")
+	_expect(not Heroon.HOURS.has("593"), "heroon hours must not take 593")
+	_expect(not Heroon.HOURS.has("594"), "heroon hours must not take 594")
+	_expect(not Heroon.HOURS.has("595"), "heroon hours must not take 595")
+	_expect(not Heroon.HOURS.has("596"), "heroon hours must not take 596")
+	_expect(not Heroon.HOURS.has("597"), "heroon hours must not take 597")
+	_expect(not Heroon.HOURS.has("598"), "heroon hours must not take 598")
+	_expect(not Heroon.HOURS.has("599"), "heroon hours must not take 599")
+	_expect(not Heroon.HOURS.has("600"), "heroon hours must not take 600")
+	_expect(not Heroon.HOURS.has("601"), "heroon hours must not take 601")
+	_expect(not Heroon.HOURS.has("602"), "heroon hours must not take 602")
+	_expect(not Heroon.HOURS.has("603"), "heroon hours must not take 603")
+	_expect(not Heroon.HOURS.has("604"), "heroon hours must not take 604")
+	_expect(not Heroon.HOURS.has("605"), "heroon hours must not take 605")
+	_expect(not Heroon.HOURS.has("606"), "heroon hours must not take 606")
+	_expect(not Heroon.HOURS.has("607"), "heroon hours must not take 607")
+	_expect(not Heroon.HOURS.has("608"), "heroon hours must not take 608")
+	_expect(not Heroon.HOURS.has("609"), "heroon hours must not take 609")
+	_expect(not Heroon.HOURS.has("610"), "heroon hours must not take 610")
+	_expect(not Heroon.HOURS.has("611"), "heroon hours must not take 611")
+	_expect(not Heroon.HOURS.has("612"), "heroon hours must not take 612")
+	_expect(not Heroon.HOURS.has("613"), "heroon hours must not take 613")
+	_expect(not Heroon.HOURS.has("614"), "heroon hours must not take 614")
+	_expect(not Heroon.HOURS.has("615"), "heroon hours must not take 615")
+	_expect(not Heroon.HOURS.has("616"), "heroon hours must not take 616")
+	_expect(not Heroon.HOURS.has("617"), "heroon hours must not take 617")
+	_expect(not Heroon.HOURS.has("618"), "heroon hours must not take 618")
+	_expect(not Heroon.HOURS.has("619"), "heroon hours must not take 619")
+	_expect(not Heroon.HOURS.has("620"), "heroon hours must not take 620")
+	_expect(not Heroon.HOURS.has("621"), "heroon hours must not take 621")
+	_expect(not Heroon.HOURS.has("622"), "heroon hours must not take 622")
+	_expect(not Heroon.HOURS.has("623"), "heroon hours must not take 623")
+	_expect(not Heroon.HOURS.has("624"), "heroon hours must not take 624")
+	_expect(not Heroon.HOURS.has("625"), "heroon hours must not take 625")
+	_expect(not Heroon.HOURS.has("626"), "heroon hours must not take 626")
+	_expect(not Heroon.HOURS.has("627"), "heroon hours must not take 627")
+	_expect(not Heroon.HOURS.has("628"), "heroon hours must not take 628")
+	_expect(not Heroon.HOURS.has("629"), "heroon hours must not take 629")
+	_expect(not Heroon.HOURS.has("630"), "heroon hours must not take 630")
+	_expect(not Heroon.HOURS.has("631"), "heroon hours must not take 631")
+	_expect(not Heroon.HOURS.has("632"), "heroon hours must not take 632")
+	_expect(not Heroon.HOURS.has("633"), "heroon hours must not take 633")
+	_expect(not Heroon.HOURS.has("634"), "heroon hours must not take 634")
+	_expect(not Heroon.HOURS.has("635"), "heroon hours must not take 635")
+	_expect(not Heroon.HOURS.has("636"), "heroon hours must not take 636")
+	_expect(not Heroon.HOURS.has("637"), "heroon hours must not take 637")
+	_expect(not Heroon.HOURS.has("638"), "heroon hours must not take 638")
+	_expect(not Heroon.HOURS.has("639"), "heroon hours must not take 639")
+	_expect(not Heroon.HOURS.has("640"), "heroon hours must not take 640")
+	_expect(not Heroon.HOURS.has("641"), "heroon hours must not take 641")
+	_expect(not Heroon.HOURS.has("642"), "heroon hours must not take 642")
+	_expect(not Heroon.HOURS.has("643"), "heroon hours must not take 643")
+	_expect(not Heroon.HOURS.has("644"), "heroon hours must not take 644")
+	_expect(not Heroon.HOURS.has("645"), "heroon hours must not take 645")
+	_expect(not Heroon.HOURS.has("646"), "heroon hours must not take 646")
+	_expect(not Heroon.HOURS.has("647"), "heroon hours must not take 647")
+	_expect(not Heroon.HOURS.has("648"), "heroon hours must not take 648")
+	_expect(not Heroon.HOURS.has("649"), "heroon hours must not take 649")
+	_expect(not Heroon.HOURS.has("650"), "heroon hours must not take 650")
+	_expect(not Heroon.HOURS.has("651"), "heroon hours must not take 651")
+	_expect(not Heroon.HOURS.has("652"), "heroon hours must not take 652")
+	_expect(not Heroon.HOURS.has("653"), "heroon hours must not take 653")
+	_expect(not Heroon.HOURS.has("654"), "heroon hours must not take 654")
+	_expect(not Heroon.HOURS.has("655"), "heroon hours must not take 655")
+	_expect(not Heroon.HOURS.has("656"), "heroon hours must not take 656")
+	_expect(not Heroon.HOURS.has("657"), "heroon hours must not take 657")
+	_expect(not Heroon.HOURS.has("658"), "heroon hours must not take 658")
+	_expect(not Heroon.HOURS.has("659"), "heroon hours must not take 659")
+	_expect(not Heroon.HOURS.has("660"), "heroon hours must not take 660")
+	_expect(not Heroon.HOURS.has("661"), "heroon hours must not take 661")
+	_expect(not Heroon.HOURS.has("662"), "heroon hours must not take 662")
+	_expect(not Heroon.HOURS.has("663"), "heroon hours must not take 663")
+	_expect(not Heroon.HOURS.has("664"), "heroon hours must not take 664")
+	_expect(not Heroon.HOURS.has("665"), "heroon hours must not take 665")
+	_expect(not Heroon.HOURS.has("666"), "heroon hours must not take 666")
+	_expect(not Heroon.HOURS.has("667"), "heroon hours must not take 667")
+	_expect(not Heroon.HOURS.has("668"), "heroon hours must not take 668")
+	_expect(not Heroon.HOURS.has("669"), "heroon hours must not take 669")
+	_expect(not Heroon.HOURS.has("670"), "heroon hours must not take 670")
+	_expect(not Heroon.HOURS.has("671"), "heroon hours must not take 671")
+	_expect(not Heroon.HOURS.has("672"), "heroon hours must not take 672")
+	_expect(not Heroon.HOURS.has("673"), "heroon hours must not take 673")
+	_expect(not Heroon.HOURS.has("674"), "heroon hours must not take 674")
+	_expect(not Heroon.HOURS.has("675"), "heroon hours must not take 675")
+	_expect(not Heroon.HOURS.has("676"), "heroon hours must not take 676")
+	_expect(not Heroon.HOURS.has("677"), "heroon hours must not take 677")
+	_expect(not Heroon.HOURS.has("678"), "heroon hours must not take 678")
+	_expect(not Heroon.HOURS.has("679"), "heroon hours must not take 679")
+	_expect(not Heroon.HOURS.has("680"), "heroon hours must not take 680")
+	_expect(not Heroon.HOURS.has("681"), "heroon hours must not take 681")
+	_expect(not Heroon.HOURS.has("682"), "heroon hours must not take 682")
+	_expect(not Heroon.HOURS.has("683"), "heroon hours must not take 683")
+	_expect(not Heroon.HOURS.has("684"), "heroon hours must not take 684")
+	_expect(not Heroon.HOURS.has("685"), "heroon hours must not take 685")
+	_expect(not Heroon.HOURS.has("686"), "heroon hours must not take 686")
+	_expect(not Heroon.HOURS.has("687"), "heroon hours must not take 687")
+	_expect(not Heroon.HOURS.has("688"), "heroon hours must not take 688")
+	_expect(not Heroon.HOURS.has("689"), "heroon hours must not take 689")
+	_expect(not Heroon.HOURS.has("690"), "heroon hours must not take 690")
+	_expect(not Heroon.HOURS.has("691"), "heroon hours must not take 691")
+	_expect(not Heroon.HOURS.has("692"), "heroon hours must not take 692")
+	_expect(not Heroon.HOURS.has("693"), "heroon hours must not take 693")
+	_expect(not Heroon.HOURS.has("694"), "heroon hours must not take 694")
+	_expect(not Heroon.HOURS.has("695"), "heroon hours must not take 695")
+	_expect(not Heroon.HOURS.has("696"), "heroon hours must not take 696")
+	_expect(not Heroon.HOURS.has("697"), "heroon hours must not take 697")
+	_expect(not Heroon.HOURS.has("698"), "heroon hours must not take 698")
+	_expect(not Heroon.HOURS.has("699"), "heroon hours must not take 699")
+	_expect(not Heroon.HOURS.has("700"), "heroon hours must not take 700")
+	_expect(not Heroon.HOURS.has("701"), "heroon hours must not take 701")
+	_expect(not Heroon.HOURS.has("702"), "heroon hours must not take 702")
+	_expect(not Heroon.HOURS.has("703"), "heroon hours must not take 703")
+	_expect(not Heroon.HOURS.has("704"), "heroon hours must not take 704")
+	_expect(not Heroon.HOURS.has("705"), "heroon hours must not take 705")
+	_expect(not Heroon.HOURS.has("706"), "heroon hours must not take 706")
+	_expect(not Heroon.HOURS.has("707"), "heroon hours must not take 707")
+	_expect(not Heroon.HOURS.has("708"), "heroon hours must not take 708")
+	_expect(not Heroon.HOURS.has("709"), "heroon hours must not take 709")
+	_expect(not Heroon.HOURS.has("710"), "heroon hours must not take 710")
+	_expect(not Heroon.HOURS.has("711"), "heroon hours must not take 711")
+	_expect(not Heroon.HOURS.has("712"), "heroon hours must not take 712")
+	_expect(not Heroon.HOURS.has("713"), "heroon hours must not take 713")
+	_expect(not Heroon.HOURS.has("714"), "heroon hours must not take 714")
+	_expect(not Heroon.HOURS.has("715"), "heroon hours must not take 715")
+	_expect(not Heroon.HOURS.has("716"), "heroon hours must not take 716")
+	_expect(not Heroon.HOURS.has("717"), "heroon hours must not take 717")
+	_expect(not Heroon.HOURS.has("718"), "heroon hours must not take 718")
+	_expect(not Heroon.HOURS.has("719"), "heroon hours must not take 719")
+	_expect(not Heroon.HOURS.has("720"), "heroon hours must not take 720")
+	_expect(not Heroon.HOURS.has("721"), "heroon hours must not take 721")
+	_expect(not Heroon.HOURS.has("722"), "heroon hours must not take 722")
+	_expect(not Heroon.HOURS.has("723"), "heroon hours must not take 723")
+	_expect(not Heroon.HOURS.has("724"), "heroon hours must not take 724")
+	_expect(not Heroon.HOURS.has("725"), "heroon hours must not take 725")
+	_expect(not Heroon.HOURS.has("726"), "heroon hours must not take 726")
+	_expect(not Heroon.HOURS.has("727"), "heroon hours must not take 727")
+	_expect(not Heroon.HOURS.has("728"), "heroon hours must not take 728")
+	_expect(not Heroon.HOURS.has("729"), "heroon hours must not take 729")
+	_expect(not Heroon.HOURS.has("730"), "heroon hours must not take 730")
+	_expect(not Heroon.HOURS.has("731"), "heroon hours must not take 731")
+	_expect(not Heroon.HOURS.has("732"), "heroon hours must not take 732")
+	_expect(not Heroon.HOURS.has("733"), "heroon hours must not take 733")
+	_expect(not Heroon.HOURS.has("734"), "heroon hours must not take 734")
+	_expect(not Heroon.HOURS.has("735"), "heroon hours must not take 735")
+	_expect(not Heroon.HOURS.has("736"), "heroon hours must not take 736")
+	_expect(not Heroon.HOURS.has("737"), "heroon hours must not take 737")
+	_expect(not Heroon.HOURS.has("738"), "heroon hours must not take 738")
+	_expect(not Heroon.HOURS.has("739"), "heroon hours must not take 739")
+	_expect(not Heroon.HOURS.has("740"), "heroon hours must not take 740")
+	_expect(not Heroon.HOURS.has("741"), "heroon hours must not take 741")
+	_expect(not Heroon.HOURS.has("742"), "heroon hours must not take 742")
+	_expect(not Heroon.HOURS.has("743"), "heroon hours must not take 743")
+	_expect(not Heroon.HOURS.has("744"), "heroon hours must not take 744")
+	_expect(not Heroon.HOURS.has("745"), "heroon hours must not take 745")
+	_expect(not Heroon.HOURS.has("746"), "heroon hours must not take 746")
+	_expect(not Heroon.HOURS.has("747"), "heroon hours must not take 747")
+	_expect(not Heroon.HOURS.has("748"), "heroon hours must not take 748")
+	_expect(not Heroon.HOURS.has("749"), "heroon hours must not take 749")
+	_expect(not Heroon.HOURS.has("750"), "heroon hours must not take 750")
+	_expect(not Heroon.HOURS.has("751"), "heroon hours must not take 751")
+	_expect(not Heroon.HOURS.has("752"), "heroon hours must not take 752")
+	_expect(not Heroon.HOURS.has("753"), "heroon hours must not take 753")
+	_expect(not Heroon.HOURS.has("754"), "heroon hours must not take 754")
+	_expect(not Heroon.HOURS.has("755"), "heroon hours must not take 755")
+	_expect(not Heroon.HOURS.has("756"), "heroon hours must not take 756")
+	_expect(not Heroon.HOURS.has("757"), "heroon hours must not take 757")
+	_expect(not Heroon.HOURS.has("758"), "heroon hours must not take 758")
+	_expect(not Heroon.HOURS.has("759"), "heroon hours must not take 759")
+	_expect(not Heroon.HOURS.has("760"), "heroon hours must not take 760")
+	_expect(not Heroon.HOURS.has("761"), "heroon hours must not take 761")
+	_expect(not Heroon.HOURS.has("762"), "heroon hours must not take 762")
+	_expect(not Heroon.HOURS.has("763"), "heroon hours must not take 763")
+	_expect(not Heroon.HOURS.has("764"), "heroon hours must not take 764")
+	_expect(not Heroon.HOURS.has("765"), "heroon hours must not take 765")
+	_expect(not Heroon.HOURS.has("766"), "heroon hours must not take 766")
+	_expect(not Heroon.HOURS.has("767"), "heroon hours must not take 767")
+	_expect(not Heroon.HOURS.has("768"), "heroon hours must not take 768")
+	_expect(not Heroon.HOURS.has("769"), "heroon hours must not take 769")
+	_expect(not Heroon.HOURS.has("770"), "heroon hours must not take 770")
+	_expect(not Heroon.HOURS.has("206"), "heroon hours must not take 206")
+	_expect(not Heroon.HOURS.has("207"), "heroon hours must not take 207")
+	_expect(not Heroon.HOURS.has("208"), "heroon hours must not take 208")
+	_expect(not Heroon.HOURS.has("209"), "heroon hours must not take 209")
+	_expect(not Heroon.HOURS.has("210"), "heroon hours must not take 210")
+	_expect(not Heroon.HOURS.has("201"), "heroon hours must not take 201")
+	_expect(not Heroon.HOURS.has("202"), "heroon hours must not take 202")
+	_expect(not Heroon.HOURS.has("203"), "heroon hours must not take 203")
+	_expect(not Heroon.HOURS.has("204"), "heroon hours must not take 204")
+	_expect(not Heroon.HOURS.has("771"), "heroon hours must not take 771")
+	_expect(not Heroon.HOURS.has("772"), "heroon hours must not take 772")
+	_expect(not Heroon.HOURS.has("773"), "heroon hours must not take 773")
+	_expect(not Heroon.HOURS.has("774"), "heroon hours must not take 774")
+	_expect(not Heroon.HOURS.has("775"), "heroon hours must not take 775")
+	_expect(not Heroon.HOURS.has("776"), "heroon hours must not take 776")
+	_expect(not Heroon.HOURS.has("777"), "heroon hours must not take 777")
+	_expect(not Heroon.HOURS.has("778"), "heroon hours must not take 778")
+	_expect(not Heroon.HOURS.has("779"), "heroon hours must not take 779")
+	_expect(not Heroon.HOURS.has("780"), "heroon hours must not take 780")
+	_expect(not Heroon.HOURS.has("781"), "heroon hours must not take 781")
+	_expect(not Heroon.HOURS.has("782"), "heroon hours must not take 782")
+	_expect(not Heroon.HOURS.has("783"), "heroon hours must not take 783")
+	_expect(not Heroon.HOURS.has("784"), "heroon hours must not take 784")
+	_expect(not Heroon.HOURS.has("785"), "heroon hours must not take 785")
+	_expect(not Heroon.HOURS.has("205"), "heroon hours must not take 205")
+	_expect(titles == ["The spare key", "The rehearsal score", "The gilt stamp", "The ferry bell", "The weather slate", "The loom shuttle", "The hive smoker", "The glass pontil", "The press proof", "The assay cup", "The kiln chalk", "The tide ledger", "The night bell", "The salt mark", "The wick trim", "The glass anneal", "The orchard graft", "The dye vat", "The tar kettle", "The cork press", "The net loft", "The cask hoop", "The linen fold", "The dovetail", "The mortise", "The rebate", "The housing", "The tenon", "The bridle", "The dado", "The spline", "The mitre", "The lap", "The scarf", "The finger", "The haunch", "The dowel", "The tongue", "The quirk", "The chamfer", "The scotia", "The cyma", "The cavetto", "The reed", "The annulet", "The hood", "The listel", "The abacus", "The girdle", "The reglet", "The gutta", "The mutule", "The modillion", "The taenia", "The apophyge", "The trochilus", "The talon", "The bellcast", "The metope", "The triglyph", "The regula", "The bowtell", "The cable", "The chevron", "The volute", "The helix", "The guilloche", "The fret", "The meander", "The interlace", "The diaper", "The knotwork", "The strapwork", "The basketwork", "The pelta", "The rinceau", "The palmette", "The patera", "The rosette", "The roundel", "The boss", "The medallion", "The cartouche", "The quatrefoil", "The cinquefoil", "The sexfoil", "The heptfoil", "The octofoil", "The multifoil", "The polyfoil", "The nonfoil", "The unifoil", "The foilwork", "The foilage", "The mouchette", "The soufflet", "The dagger", "The vesica", "The ogive", "The mandorla", "The oculus", "The lancet", "The rosewindow", "The ballflower", "The nailhead", "The pellet", "The zigzag", "The star", "The saltire", "The fleuron", "The crocket", "The finial", "The gargoyle", "The grotesque", "The telamon", "The bucranium", "The aegicrane", "The putto", "The atlantes", "The caryatid", "The herm", "The atlas", "The canephora", "The atlantid", "The stylite", "The acroterium", "The xoanon", "The colossus", "The stele", "The cippus", "The sphinx", "The agalma", "The eidolon", "The simulacrum", "The naiskos", "The bretas", "The acrolith", "The sphyrelaton", "The kolossos", "The sanis", "The hedos", "The eikon", "The cultus", "The fetish", "The totem", "The signum", "The imago", "The effigies", "The statua", "The figura", "The idolum", "The numen", "The hieron", "The bomos", "The naos", "The larva", "The simulacra", "The typus", "The species", "The xoana", "The korai", "The baetylus", "The massebah", "The menhir", "The dolmen", "The cromlech", "The tumulus", "The barrow", "The stela", "The heroon"], "case list is %s" % str(titles))
 
 
 
@@ -228480,7 +231245,7 @@ func _test_menu_opens_either_case() -> void:
 		root._ready()
 	var menu_blob := _visible_label_blob(root)
 	_expect(get_root().size == Vector2i(1280, 800), "case window is %s" % str(get_root().size))
-	_expect(menu_blob.find("One hundred sixty-nine files") >= 0, "menu does not offer one hundred sixty-six files: %s" % menu_blob)
+	_expect(menu_blob.find("One hundred seventy files") >= 0, "menu does not offer one hundred sixty-six files: %s" % menu_blob)
 	_expect(menu_blob.find("CW-07") >= 0, "menu omits CW-07")
 	_expect(menu_blob.find("The hive smoker") >= 0, "menu omits The hive smoker")
 	_expect(menu_blob.find("CW-08") >= 0, "menu omits CW-08")
@@ -228697,6 +231462,7 @@ func _test_menu_opens_either_case() -> void:
 	_expect(menu_blob.find("The tumulus left its peg at the joiner's reeving.") >= 0, "menu omits the tumulus blurb: %s" % menu_blob)
 	_expect(menu_blob.find("The barrow left its peg at the joiner's rounding.") >= 0, "menu omits the barrow blurb: %s" % menu_blob)
 	_expect(menu_blob.find("The stela left its peg at the joiner's snaking.") >= 0, "menu omits the stela blurb: %s" % menu_blob)
+	_expect(menu_blob.find("The heroon left its peg at the joiner's braiding.") >= 0, "menu omits the heroon blurb: %s" % menu_blob)
 	_expect(root.get_child_count() > 0, "main scene built %d children" % root.get_child_count())
 	_press(root, "How to play")
 	var howto := _visible_label_blob(root)
@@ -228813,10 +231579,11 @@ func _test_menu_opens_either_case() -> void:
 	_expect(_find_visible_button(root, "Open The taenia") != null, "menu is missing The taenia")
 	_expect(_find_visible_button(root, "Open The apophyge") != null, "menu is missing The apophyge")
 	RunEarly.new().continue_menu_rehearsal(self, root)
+	RunMid.new().continue_menu_from_heroon(self, root)
 	RunMid.new().continue_menu_from_stela(self, root)
 	RunMid.new().continue_menu_from_barrow(self, root)
-	RunMid.new().continue_menu_from_tumulus(self, root)
-	RunMid.new().continue_menu_from_cromlech(self, root)
+	RunEarlyB.new().continue_menu_from_tumulus(self, root)
+	RunEarlyB.new().continue_menu_from_cromlech(self, root)
 	continue_menu_from_dolmen(root)
 	continue_menu_from_menhir(root)
 	continue_menu_from_massebah(root)
@@ -245077,7 +247844,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																								var baetylus_top := baetylus_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																								var baetylus_bottom := baetylus_top + baetylus_rect.size.y
 																																																																																																																																																																																																																								print("scrolled bottom Open The baetylus %s..%s" % [baetylus_top, baetylus_bottom])
-																																																																																																																																																																																																																								_expect(baetylus_top < 0, "Open The baetylus is still inside the window once The stela is on the list (%s)" % baetylus_top)
+																																																																																																																																																																																																																								_expect(baetylus_top < 0, "Open The baetylus is still inside the window once The heroon is on the list (%s)" % baetylus_top)
 																																																																																																																																																																																																																								_expect(baetylus_rect.position.x >= 0.0 and baetylus_rect.position.x + baetylus_rect.size.x <= 1280.0, "Open The baetylus is outside the window horizontally %s" % baetylus_rect)
 																																																																																																																																																																																																																								var baetylus_code := _find_visible_label(root, "CW-162   The baetylus")
 																																																																																																																																																																																																																								_expect(baetylus_code != null, "file list omits the CW-162 label")
@@ -245086,7 +247853,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																									var baetylus_code_top := baetylus_code_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																									var baetylus_code_bottom := baetylus_code_top + baetylus_code_rect.size.y
 																																																																																																																																																																																																																									print("scrolled CW-162 %s..%s" % [baetylus_code_top, baetylus_code_bottom])
-																																																																																																																																																																																																																									_expect(baetylus_code_top < 0, "CW-162 is still inside the window once The stela is on the list (%s)" % baetylus_code_top)
+																																																																																																																																																																																																																									_expect(baetylus_code_top < 0, "CW-162 is still inside the window once The heroon is on the list (%s)" % baetylus_code_top)
 																																																																																																																																																																																																																									var massebah_button := _find_visible_button(root, "Open The massebah")
 																																																																																																																																																																																																																									_expect(massebah_button != null, "file list is missing Open The massebah")
 																																																																																																																																																																																																																									if massebah_button != null:
@@ -245324,7 +248091,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																										var massebah_top := massebah_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																										var massebah_bottom := massebah_top + massebah_rect.size.y
 																																																																																																																																																																																																																										print("scrolled bottom Open The massebah %s..%s" % [massebah_top, massebah_bottom])
-																																																																																																																																																																																																																										_expect(massebah_top < 0, "Open The massebah is still inside the window once The stela is on the list (%s)" % massebah_top)
+																																																																																																																																																																																																																										_expect(massebah_top < 0, "Open The massebah is still inside the window once The heroon is on the list (%s)" % massebah_top)
 																																																																																																																																																																																																																										_expect(massebah_rect.position.x >= 0.0 and massebah_rect.position.x + massebah_rect.size.x <= 1280.0, "Open The massebah is outside the window horizontally %s" % massebah_rect)
 																																																																																																																																																																																																																										var massebah_code := _find_visible_label(root, "CW-163   The massebah")
 																																																																																																																																																																																																																										_expect(massebah_code != null, "file list omits the CW-163 label")
@@ -245333,7 +248100,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																											var massebah_code_top := massebah_code_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																											var massebah_code_bottom := massebah_code_top + massebah_code_rect.size.y
 																																																																																																																																																																																																																											print("scrolled CW-163 %s..%s" % [massebah_code_top, massebah_code_bottom])
-																																																																																																																																																																																																																											_expect(massebah_code_top < 0, "CW-163 is still inside the window once The stela is on the list (%s)" % massebah_code_top)
+																																																																																																																																																																																																																											_expect(massebah_code_top < 0, "CW-163 is still inside the window once The heroon is on the list (%s)" % massebah_code_top)
 																																																																																																																																																																																																																											var menhir_button := _find_visible_button(root, "Open The menhir")
 																																																																																																																																																																																																																											_expect(menhir_button != null, "file list is missing Open The menhir")
 																																																																																																																																																																																																																											if menhir_button != null:
@@ -245573,7 +248340,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																												var menhir_top := menhir_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																												var menhir_bottom := menhir_top + menhir_rect.size.y
 																																																																																																																																																																																																																												print("scrolled bottom Open The menhir %s..%s" % [menhir_top, menhir_bottom])
-																																																																																																																																																																																																																												_expect(menhir_top < 0, "Open The menhir is still inside the window once The stela is on the list (%s)" % menhir_top)
+																																																																																																																																																																																																																												_expect(menhir_top < 0, "Open The menhir is still inside the window once The heroon is on the list (%s)" % menhir_top)
 																																																																																																																																																																																																																												_expect(menhir_rect.position.x >= 0.0 and menhir_rect.position.x + menhir_rect.size.x <= 1280.0, "Open The menhir is outside the window horizontally %s" % menhir_rect)
 																																																																																																																																																																																																																												var menhir_code := _find_visible_label(root, "CW-164   The menhir")
 																																																																																																																																																																																																																												_expect(menhir_code != null, "file list omits the CW-164 label")
@@ -245582,7 +248349,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																													var menhir_code_top := menhir_code_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																													var menhir_code_bottom := menhir_code_top + menhir_code_rect.size.y
 																																																																																																																																																																																																																													print("scrolled CW-164 %s..%s" % [menhir_code_top, menhir_code_bottom])
-																																																																																																																																																																																																																													_expect(menhir_code_top < 0, "CW-164 is still inside the window once The stela is on the list (%s)" % menhir_code_top)
+																																																																																																																																																																																																																													_expect(menhir_code_top < 0, "CW-164 is still inside the window once The heroon is on the list (%s)" % menhir_code_top)
 																																																																																																																																																																																																																													var dolmen_button := _find_visible_button(root, "Open The dolmen")
 																																																																																																																																																																																																																													_expect(dolmen_button != null, "file list is missing Open The dolmen")
 																																																																																																																																																																																																																													if dolmen_button != null:
@@ -245824,7 +248591,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																														var dolmen_top := dolmen_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																														var dolmen_bottom := dolmen_top + dolmen_rect.size.y
 																																																																																																																																																																																																																														print("scrolled bottom Open The dolmen %s..%s" % [dolmen_top, dolmen_bottom])
-																																																																																																																																																																																																																														_expect(dolmen_top >= -0.5 and dolmen_bottom <= apophyge_page + 0.5, "Open The dolmen is outside the window when the file list is scrolled to the bottom (%s)" % dolmen_top)
+																																																																																																																																																																																																																														_expect(dolmen_top < 0, "Open The dolmen is still inside the window once The heroon is on the list (%s)" % dolmen_top)
 																																																																																																																																																																																																																														_expect(dolmen_rect.position.x >= 0.0 and dolmen_rect.position.x + dolmen_rect.size.x <= 1280.0, "Open The dolmen is outside the window horizontally %s" % dolmen_rect)
 																																																																																																																																																																																																																														var dolmen_code := _find_visible_label(root, "CW-165   The dolmen")
 																																																																																																																																																																																																																														_expect(dolmen_code != null, "file list omits the CW-165 label")
@@ -245833,7 +248600,7 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																															var dolmen_code_top := dolmen_code_rect.position.y - apophyge_max_scroll
 																																																																																																																																																																																																																															var dolmen_code_bottom := dolmen_code_top + dolmen_code_rect.size.y
 																																																																																																																																																																																																																															print("scrolled CW-165 %s..%s" % [dolmen_code_top, dolmen_code_bottom])
-																																																																																																																																																																																																																															_expect(dolmen_code_top >= -0.5 and dolmen_code_bottom <= apophyge_page + 0.5, "CW-165 is outside the window when the file list is scrolled to the bottom (%s)" % dolmen_code_top)
+																																																																																																																																																																																																																															_expect(dolmen_code_top < 0, "CW-165 is still inside the window once The heroon is on the list (%s)" % dolmen_code_top)
 																																																																																																																																																																																																																															var cromlech_button := _find_visible_button(root, "Open The cromlech")
 																																																																																																																																																																																																																															_expect(cromlech_button != null, "file list is missing Open The cromlech")
 																																																																																																																																																																																																																															if cromlech_button != null:
@@ -246153,6 +248920,28 @@ func _expect_open_buttons_fit_the_case_window() -> void:
 																																																																																																																																																																																																																																						var stela_code_bottom := stela_code_top + stela_code_rect.size.y
 																																																																																																																																																																																																																																						print("scrolled CW-169 %s..%s" % [stela_code_top, stela_code_bottom])
 																																																																																																																																																																																																																																						_expect(stela_code_top >= -0.5 and stela_code_bottom <= apophyge_page + 0.5, "CW-169 is outside the window when the file list is scrolled to the bottom (%s)" % stela_code_top)
+																																																																																																																																																																																																																																					var heroon_button := _find_visible_button(root, "Open The heroon")
+																																																																																																																																																																																																																																					_expect(heroon_button != null, "file list is missing Open The heroon")
+																																																																																																																																																																																																																																					if heroon_button != null:
+																																																																																																																																																																																																																																						var heroon_rect := _content_rect(heroon_button)
+																																																																																																																																																																																																																																						print("heroon content top ", heroon_rect.position.y)
+																																																																																																																																																																																																																																						_expect(heroon_rect.position.y == stela_rect.position.y + card_stride, "heroon content top is not one card below the stela")
+																																																																																																																																																																																																																																						_expect(stela_rect.position.y == 25008.0, "stela content top moved to %s" % stela_rect.position.y)
+																																																																																																																																																																																																																																						if card_stride == 147.0:
+																																																																																																																																																																																																																																							_expect(heroon_rect.position.y == 25155.0, "heroon content top is %s" % heroon_rect.position.y)
+																																																																																																																																																																																																																																						var heroon_top := heroon_rect.position.y - apophyge_max_scroll
+																																																																																																																																																																																																																																						var heroon_bottom := heroon_top + heroon_rect.size.y
+																																																																																																																																																																																																																																						print("scrolled bottom Open The heroon %s..%s" % [heroon_top, heroon_bottom])
+																																																																																																																																																																																																																																						_expect(heroon_top >= -0.5 and heroon_bottom <= apophyge_page + 0.5, "Open The heroon is outside the window when the file list is scrolled to the bottom (%s)" % heroon_top)
+																																																																																																																																																																																																																																						_expect(heroon_rect.position.x >= 0.0 and heroon_rect.position.x + heroon_rect.size.x <= 1280.0, "Open The heroon is outside the window horizontally %s" % heroon_rect)
+																																																																																																																																																																																																																																						var heroon_code := _find_visible_label(root, "CW-170   The heroon")
+																																																																																																																																																																																																																																						_expect(heroon_code != null, "file list omits the CW-170 label")
+																																																																																																																																																																																																																																						if heroon_code != null:
+																																																																																																																																																																																																																																							var heroon_code_rect := _content_rect(heroon_code)
+																																																																																																																																																																																																																																							var heroon_code_top := heroon_code_rect.position.y - apophyge_max_scroll
+																																																																																																																																																																																																																																							var heroon_code_bottom := heroon_code_top + heroon_code_rect.size.y
+																																																																																																																																																																																																																																							print("scrolled CW-170 %s..%s" % [heroon_code_top, heroon_code_bottom])
+																																																																																																																																																																																																																																							_expect(heroon_code_top >= -0.5 and heroon_code_bottom <= apophyge_page + 0.5, "CW-170 is outside the window when the file list is scrolled to the bottom (%s)" % heroon_code_top)
 
 func _content_rect(control: Control) -> Rect2:
 	var rect := control.get_global_rect()
