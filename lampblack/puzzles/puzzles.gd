@@ -3,7 +3,7 @@ extends RefCounted
 
 const Rules = preload("res://rules/rules.gd")
 
-## Eighty-two wings of the closed museum. Each solution is a list of actions the rules
+## Eighty-three wings of the closed museum. Each solution is a list of actions the rules
 ## accept. Tokens are R L U D, W for wait, and T0 / T1 for lamps.
 
 
@@ -221,6 +221,8 @@ static func _puzzle(number: int, title: String, lesson: String, rows: PackedStri
 		wing_number = number - 482
 	elif wing == "Mogadore Wing":
 		wing_number = number - 488
+	elif wing == "Mohair Wing":
+		wing_number = number - 494
 	return {
 		"number": number,
 		"wing": wing,
@@ -332,6 +334,7 @@ static func _all() -> Array:
 	puzzles.append_array(_merino_wing())
 	puzzles.append_array(_mockado_wing())
 	puzzles.append_array(_mogadore_wing())
+	puzzles.append_array(_mohair_wing())
 	return puzzles
 
 
@@ -9537,6 +9540,120 @@ static func _mogadore_wing() -> Array:
 			[_guard(1, 1, [Vector2i(1, 1)], 0)],
 			"L R U U T0 D D D L L L",
 			"Mogadore Wing"
+		),
+	]
+
+
+static func _mohair_wing() -> Array:
+	return [
+		_puzzle(
+			495,
+			"The Dark Mohair",
+			"This room is about the rule that the mohair starts dark.",
+			PackedStringArray([
+				"#########",
+				"#Gx.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Mohair Wing"
+		),
+		_puzzle(
+			496,
+			"The Hidden Mohair",
+			"This room is about the rule that the guard does not see a lit tile through the dark mohair.",
+			PackedStringArray([
+				"#########",
+				"#Gx.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#.......#",
+				"#..x....#",
+				"#..G....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3), _lamp(3, 6, "s", 2)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0), _guard(3, 8, [Vector2i(3, 8)], 3)],
+			"L R U U T0 D D D L L L",
+			"Mohair Wing"
+		),
+		_puzzle(
+			497,
+			"The Passed Mohair",
+			"This room is about the rule that a second lamp's light passes through the dark mohair.",
+			PackedStringArray([
+				"#########",
+				"#########",
+				"#Gx.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+			]),
+			[_lamp(3, 2, "w", 3)],
+			[_guard(1, 2, [Vector2i(1, 2)], 0)],
+			"L R U U T0 D D D L L L",
+			"Mohair Wing"
+		),
+		_puzzle(
+			498,
+			"The Open Mohair",
+			"This room is about the rule that a guard can enter the dark mohair.",
+			PackedStringArray([
+				"##########",
+				"#Gx.....##",
+				"#..#....##",
+				"#..GS...##",
+				"#X......##",
+				"##########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Mohair Wing"
+		),
+		_puzzle(
+			499,
+			"The Mohair Step",
+			"This room is about the rule that the early step onto the dark mohair succeeds and the mohair stays dark.",
+			PackedStringArray([
+				"#########",
+				"#Gx.....#",
+				"#..#....#",
+				"#..GS...#",
+				"#X......#",
+				"#########",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Mohair Wing"
+		),
+		_puzzle(
+			500,
+			"The Last Mohair",
+			"This room is about the rule that the leaving step succeeds, a dark mohair lights, and a lit mohair goes dark.",
+			PackedStringArray([
+				"#########",
+				"#Gx.....#",
+				"#..#....#",
+				"#.xGS...#",
+				"#X......#",
+				"#.x.....#",
+				"#########",
+			]),
+			[_lamp(3, 1, "w", 3)],
+			[_guard(1, 1, [Vector2i(1, 1)], 0)],
+			"L R U U T0 D D D L L L",
+			"Mohair Wing"
 		),
 	]
 
